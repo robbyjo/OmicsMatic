@@ -36,6 +36,10 @@ final class CloneTrackingCli {
                   Frequency-only individuals contribute to prevalence but cannot establish recurrence.
                 clone-tracking recurrence-table --input R006.xlsx --out NEW
                   Check the published Table 1 frequencies and Table 3 panel. See docs/literature/aml-recurrence.md.
+                clone-tracking recurrence-compare --source cohorts --input events.tsv --subjects subjects.tsv --genes genes.tsv --out NEW
+                clone-tracking recurrence-compare --source r006 --input R006.xlsx --out NEW
+                  Two-sided Fisher tests for recurrent genes at >=4% discovery frequency. Check WARNINGS.md.
+                  The R006 workbook audit uses 323 comparators. Figure 1c labels 762. See docs/literature/aml-comparison.md.
                 clone-tracking screen --input reviewed.tsv --out NEW
                   Apply reported R006 exome event filters to supplied numerical annotations.
                 Research only. Inspect WARNINGS.md. SKIP3 restore inputs. FAIL2 correct data or flags.
@@ -49,8 +53,9 @@ final class CloneTrackingCli {
                 case "track" -> Set.of("input","out","cutoff");
                 case "cells" -> Set.of("input","out","markers","filter");
                 case "screen","recurrence-table" -> Set.of("input","out");
+                case "recurrence-compare" -> Set.of("input","source","subjects","genes","out");
                 case "recurrence" -> Set.of("input","subjects","genes","out");
-                default -> throw new IOException("Choose isis, track, cells, screen, recurrence, recurrence-table, tapestri-cells or tapestri-variants");
+                default -> throw new IOException("Choose isis, track, cells, screen, recurrence, recurrence-table, recurrence-compare, tapestri-cells or tapestri-variants");
             };
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),keys);
             if (args[0].equals("isis")) return IsisPanel.run(opts,out,err);
@@ -61,6 +66,7 @@ final class CloneTrackingCli {
                     case "track" -> track(file.path(),dir,opts,m,w);
                     case "cells" -> cells(file.path(),dir,opts,m,w);
                     case "screen" -> screen(file.path(),dir,m,w);
+                    case "recurrence-compare" -> AmlComparison.run(file,dir,opts,m,w);
                     case "recurrence" -> AmlRecurrence.count(file,dir,opts,m,w);
                     case "recurrence-table" -> AmlRecurrence.published(file,dir,m,w);
                 }

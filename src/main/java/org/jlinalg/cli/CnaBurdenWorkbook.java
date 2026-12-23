@@ -16,14 +16,14 @@ import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
-/** Strict, value-only import of recurrence, panel and CNA tables in the R006 supplement. */
+/** Strict, value-only import of recurrence, panel, clonal hematopoiesis and CNA tables in the R006 supplement. */
 final class CnaBurdenWorkbook {
     private CnaBurdenWorkbook() {}
     private static final String REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
     private static final int MAX_XML = 4 * 1024 * 1024;
 
     static List<List<String>> read(Path path, int table) throws IOException {
-        if (table != 1 && table != 3 && table != 5 && table != 6) throw new IOException("Choose R006 supplementary table 1, 3, 5 or 6");
+        if (table != 1 && table != 3 && table != 5 && table != 6 && table != 7) throw new IOException("Choose R006 supplementary table 1, 3, 5, 6 or 7");
         try (var zip = new ZipFile(path.toFile())) {
             if (zip.stream().map(e -> e.getName()).distinct().count() != zip.size())
                 throw new IOException("Duplicate workbook parts");
@@ -134,9 +134,11 @@ final class CnaBurdenWorkbook {
         List<String> header = switch (table) {
             case 1 -> List.of("Recurrently mutated genes", "Black patients (n=100)", "White patients (n=323)");
             case 3 -> List.of("Gene");
+            case 7 -> List.of("Sample ID", "Percent", "Gene", "MANE HGVS");
             case 5 -> List.of("Sample ID", "2022 ELN genetic-risk group", "Number of CNAs");
             default -> List.of("Sample ID", "NGS CNA", "CNA number by NGS");
         };
+        boolean cna = table == 5 || table == 6;
         String note = table == 5 ? "Abbreviation: CNA, copy number abnormality."
                 : "Abbreviations: chr, chromosome; CNA, copy number abnormality, CN-LOH, copy neutral loss of heterozygosity; NGS, next-generation sequencing.";
         var samples = new HashSet<String>();
@@ -147,10 +149,10 @@ final class CnaBurdenWorkbook {
             number++;
             if (!row.getAttribute("r").equals(Integer.toString(number)))
                 throw new IOException("Missing, duplicate or out-of-order row in R006 table " + table);
-            var fields = new ArrayList<String>(3);
+            var fields = new ArrayList<String>(header.size());
             for (var cell : children(row, "c")) {
-                if (fields.size() == 3) throw new IOException("Extra cell in R006 table " + table + " row " + number);
-                String address = String.valueOf("ABC".charAt(fields.size())) + number;
+                if (fields.size() == header.size()) throw new IOException("Extra cell in R006 table " + table + " row " + number);
+                String address = String.valueOf("ABCD".charAt(fields.size())) + number;
                 if (!address.equals(cell.getAttribute("r")))
                     throw new IOException("Missing or duplicate cell in R006 table " + table + " row " + number);
                 fields.add(value(cell, strings));
@@ -163,14 +165,14 @@ final class CnaBurdenWorkbook {
             } else if (table == 1 && number == rows.size() && fields.size() == 1
                     && fields.get(0).startsWith("a Variant allele fraction cut-off")) {
                 break;
-            } else if (table >= 5 && number == rows.size() && fields.equals(List.of(note))) {
-                // The original workbook ends each table with a single abbreviation cell.
+            } else if (cna && number == rows.size() && fields.equals(List.of(note))) {
+                // The original workbook ends each CNA table with a single abbreviation cell.
                 break;
             } else {
                 if (fields.size() != header.size() || fields.stream().anyMatch(s -> s.isBlank() || !s.equals(s.strip())
-                        || s.chars().anyMatch(Character::isISOControl)) || (table >= 5 && !fields.get(2).matches("[0-9]+")))
+                        || s.chars().anyMatch(Character::isISOControl)) || (cna && !fields.get(2).matches("[0-9]+")))
                     throw new IOException("Invalid or incomplete fields in R006 table " + table + " row " + number);
-                if (!samples.add(fields.get(0))) throw new IOException("Duplicate identifier in R006 table " + table);
+                if (table != 7 && !samples.add(fields.get(0))) throw new IOException("Duplicate identifier in R006 table " + table);
                 result.add(List.copyOf(fields));
             }
         }

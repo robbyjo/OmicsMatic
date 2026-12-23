@@ -1,5 +1,7 @@
 # Count recurrent genes across patients
 
+[Compare discovery and comparator cohorts](aml-comparison.md) and audit the Table 7 patient tally.
+
 The [R006 AML study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11549055/) counted a gene as recurrent when at least two distinct patients had qualifying protein-altering, nonsynonymous variants. A patient with multiple qualifying observations in a gene counts once. These Java 17 commands work with reviewed human observations or the published workbook.
 
 **Confirm cohort membership and coverage first.** The workbook provides frequencies. It cannot establish the original per-patient assignments, the membership of the two patients excluded from recurrence selection, or the complete false-positive exclusion list. Both commands skip Churchill. They do not call variants, predict clones or provide clinical interpretations.

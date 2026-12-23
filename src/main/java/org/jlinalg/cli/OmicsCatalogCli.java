@@ -207,6 +207,10 @@ final class OmicsCatalogCli {
                     + "For local P042 threshold review only, "
                     + "use p042-somatic-qc --input evidence.tsv --out NEW. Check the reported tumor VAF <= 0.05. "
                     + "Supply the mapping quality and panel frequency. Keep caller evidence separate.";
+            case "review-sas", "review-tibco-spotfire-s" -> "For R006 use clone-tracking recurrence-compare "
+                    + "for the Table 1 Fisher tests and the Table 7 patient tally. Read aml-comparison.md. "
+                    + "Figure 1c labels a different denominator. The paper lists statistical packages jointly. "
+                    + "See aml-statistics.md for outcome comparisons.";
             case "review-churchill" -> "Skip Churchill execution. Its original study configuration is unavailable. "
                     + "Use gatk-tools --method cna-burden for R006 Tables 5 and 6. Review the conflicting group counts. "
                     + "Use gatk-tools --method genotype-hets to review R006 allele counts. No LOH call is made. "

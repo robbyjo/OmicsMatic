@@ -27,7 +27,7 @@ final class AmlRecurrence {
         }
     }
 
-    private static void verify(Pin pin) throws IOException {
+    static void verify(Pin pin) throws IOException {
         pin.check();
         if (!pin.sha256().equals(FollowupSupport.hash(pin.path())))
             throw new IOException("Input changed during analysis");
@@ -68,7 +68,7 @@ final class AmlRecurrence {
         throw new IOException("Use 0 or 1 for each flag");
     }
 
-    private static BigDecimal fraction(String value) throws IOException {
+    static BigDecimal fraction(String value) throws IOException {
         if (value.length() <= 128 && value.matches("(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?")) {
             try {
                 BigDecimal v = new BigDecimal(value);
@@ -96,8 +96,18 @@ final class AmlRecurrence {
         return samples;
     }
 
+    interface Counts {
+        // A negative count denotes an incompatible reported percentage.
+        void accept(String gene, boolean discovery, int patients, int carriers, boolean selected);
+    }
+
     static void count(Pin events, Path dir, Map<String,String> opts, Map<String,Object> meta,
                       List<String> warnings) throws IOException {
+        count(events, dir, opts, meta, warnings, (gene, discovery, n, count, selected) -> {});
+    }
+
+    static void count(Pin events, Path dir, Map<String,String> opts, Map<String,Object> meta,
+                      List<String> warnings, Counts counts) throws IOException {
         if (!opts.containsKey("subjects") || !opts.containsKey("genes"))
             throw new VariantScoreAnalysis.Unavailable("Supply --subjects and --genes with the reviewed event table");
         var roster = input(opts, "subjects");
@@ -165,6 +175,7 @@ final class AmlRecurrence {
                     if (keep) selected++;
                     if (keep && qualifying >= 2) both++;
                     if (four) atLeastFour++;
+                    counts.accept(entry.getKey(), cohort.equals(D), n, count, keep);
                     result.printRecord(entry.getKey(), cohort, g.panel ? 1 : 0, n, eligible, count, qualifying,
                             (double) count / n, qualifying >= 2 ? "RECURRENT" : "BELOW_TWO",
                             keep ? 1 : 0, four ? 1 : 0);
@@ -209,6 +220,11 @@ final class AmlRecurrence {
     }
 
     static void published(Pin book, Path dir, Map<String,Object> meta, List<String> warnings) throws IOException {
+        published(book, dir, meta, warnings, (gene, discovery, n, count, selected) -> {});
+    }
+
+    static void published(Pin book, Path dir, Map<String,Object> meta, List<String> warnings,
+                          Counts counts) throws IOException {
         if (!BOOK.equals(book.sha256()))
             throw new IOException("Restore the original R006 Supplementary Tables 1–16 workbook. Check its SHA-256");
         var published = CnaBurdenWorkbook.read(book.path(), 1);
@@ -242,6 +258,8 @@ final class AmlRecurrence {
                     status = "AT_LEAST_TWO";
                     recurrent++;
                 }
+                counts.accept(gene, true, 100, a, true);
+                counts.accept(gene, false, 323, b, true);
                 out.printRecord(gene, panel.contains(gene) ? 1 : 0, row.get(1), a, a >= 4 ? 1 : 0,
                         row.get(2), b < 0 ? "NA" : b, status);
             }
