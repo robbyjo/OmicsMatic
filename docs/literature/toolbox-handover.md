@@ -18,6 +18,8 @@
 
 [Select gene–environment interactions](logistf/SELECTION.md) for binary or quantitative outcomes and inspect all 100 published R040 discovery sets.
 
+[Convert PLINK arrays to VCF](plink-vcf.md) with separate BED/BIM/FAM paths, UK Biobank marker QC and chromosome-specific output. Check reference orientation and ploidy before use.
+
 [Prepare ancestry-weighted LD](meta-ld.md) with explicit effective sizes for SuSiE. Verify the reference groups and inspect marker exclusions and the P200 Z-score comparison before fitting.
 
 [Run two-stage LD clumping](gwas-groups.md) for P200. Review the definition of previously occupied regions and the reference sample count.

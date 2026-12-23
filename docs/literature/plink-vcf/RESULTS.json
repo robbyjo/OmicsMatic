@@ -1,0 +1,503 @@
+{
+  "scope": "Human genotype array VCF export. UK Biobank public marker metadata with simulated genotypes and identifiers. No UK Biobank participant records, hosted execution, lift-over or phasing.",
+  "runtime": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+  "executable_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+  "verifier_sha256": "2203bc224e872644ac04f318052cefe83a5c8a1ec599b5146ce9d3c5c11fe979",
+  "helper_sha256": "f0e48cc2bb51a545acaed430b8ae69a6bc98fbda9b9b4108cf42e114eb9c143c",
+  "reference_script_sha256": "dd96d9388b01618a26783d8830b7bb4b31094bb2452ba13f9f040e9f7b8948ce",
+  "public_inputs_sha256": "fc38474e20df7f2b54150faeae5ad396cbe97ee3df1917d5cbc91c6984ac4ed6",
+  "articles": [
+    {
+      "paper_id": "R036",
+      "doi": "10.1038/s41586-025-09357-5",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12527933.1/PMC12527933.1.xml",
+      "sha256": "de7c74db9f7080809cdc399abb1bbd725f2c044221f6d9e1e3fdeaf36c7f7131"
+    },
+    {
+      "paper_id": "R047",
+      "doi": "10.1038/s41586-025-09272-9",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/PMC12443626.1.xml",
+      "sha256": "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175"
+    }
+  ],
+  "supplement": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+    "sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13",
+    "word_paragraph": 2269
+  },
+  "historical": {
+    "source": "https://codeload.github.com/chrchang/plink-ng/zip/b15c19f9a0900db1da5e1d595e1c86186c5bb633",
+    "source_sha256": "5cc9974ebc27a1f9bb00cdedbf04b50b1eb107c5157f450e55331df78f74f021",
+    "version": "PLINK v1.90b5NL 64-bit (14 Nov 2017)",
+    "make": [
+      "make",
+      "-j1",
+      "-f",
+      "Makefile.std",
+      "NO_LAPACK=1",
+      "ZLIB=-lz",
+      "CXXFLAGS=-std=gnu++11 -DNOLAPACK -DDYNAMIC_ZLIB -O1 -fcommon",
+      "CFLAGS=-std=gnu++11 -DNOLAPACK -DDYNAMIC_ZLIB -O1 -fcommon"
+    ],
+    "sha256": "f26272f03141f5a492f1d0da14311c4c53183ef055c4762f5b45d6dc1a5cad3b",
+    "gpp": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "checks_sha256": "c8689e680588408103894211bcbf8683812d50817f924f792306671733230762",
+    "r036_record_comparisons": 23,
+    "matched_all": true
+  },
+  "notes": [
+    "PLINK 1.90b5 used the upstream release-day source with dynamic zlib and LAPACK disabled. Its R036 VCF sample header and all selected records matched PLINK 1.9.0. The exact study binaries and genotypes are unknown.",
+    "R036 default sample names and founder-major reference alleles are assumptions. The public phasing filter reproduces the reported 670741 autosomal and 16601 X sites. Another 1239 XY flags are outside that scope.",
+    "R047 allele and sample options follow Supplementary Note 3. The comparison recreates the QC VCF from Resource 1955 and explicitly supplies REF as PLINK A2.",
+    "SHA-256 per chromosome covers the sample header and selected records including all genotypes, with LF line endings. Contig definitions were also compared to PLINK 1.9.0."
+  ],
+  "results": {
+    "edge_cases": {
+      "clean": {
+        "keep": {
+          "fields": 6600,
+          "sha256": "60231e89488f209e15be1c0bfdcaa0fe6637331a7411e7a1118d98a3158f3af2",
+          "variants": 600
+        },
+        "major": {
+          "fields": 6600,
+          "sha256": "8f1d26a921026ba2937580bb3e91a71345bdd5841df8fb337c2f72144752c9d0",
+          "variants": 600
+        }
+      },
+      "male-het": {
+        "keep": {
+          "fields": 6600,
+          "sha256": "b23cbb3106e1d005e27b63bbd409cbe9e43d10cf1a0bea65e1e644ec138159eb",
+          "variants": 600
+        },
+        "major": {
+          "fields": 6600,
+          "sha256": "1d8d1fcddac8d2bbdaf3b08383d8d1af410a8a1ea8c25844987449cbb7168bde",
+          "variants": 600
+        }
+      },
+      "no-founders": {
+        "keep": {
+          "fields": 6600,
+          "sha256": "60231e89488f209e15be1c0bfdcaa0fe6637331a7411e7a1118d98a3158f3af2",
+          "variants": 600
+        },
+        "major": {
+          "fields": 6600,
+          "sha256": "60231e89488f209e15be1c0bfdcaa0fe6637331a7411e7a1118d98a3158f3af2",
+          "variants": 600
+        }
+      },
+      "no-parents": {
+        "keep": {
+          "fields": 6600,
+          "sha256": "60231e89488f209e15be1c0bfdcaa0fe6637331a7411e7a1118d98a3158f3af2",
+          "variants": 600
+        },
+        "major": {
+          "fields": 6600,
+          "sha256": "a18e7b1a3fdf08f786c1223bca4ad43305afaa672bfa9340d6e858bd767f97ee",
+          "variants": 600
+        }
+      },
+      "nonmale-y": {
+        "keep": {
+          "fields": 6600,
+          "sha256": "af552914152833c76cdd3a5c29a299356839916e7240c190ab9e7352f250f0ab",
+          "variants": 600
+        },
+        "major": {
+          "fields": 6600,
+          "sha256": "1fdde42ad0c15f3e91ca6965a9b6a3d1164117ee395b4987fe59957713d9bdac",
+          "variants": 600
+        }
+      }
+    },
+    "exit_checks": [
+      3,
+      2
+    ],
+    "filtered_x": {
+      "fields": 11,
+      "sha256": "7f31036c8a9d304633d2134bdbd42fda115c46de140fab8363c55c8c9ea91a16",
+      "variants": 1
+    },
+    "r036": {
+      "chromosomes": {
+        "1": {
+          "fields": 598752,
+          "sha256": "0c12f6945c5548a26153fd1bb351e2aae23a9b01f0d4f32d4626a4bb019b2feb",
+          "variants": 54432
+        },
+        "10": {
+          "fields": 363946,
+          "sha256": "bea354f36d6068b0e7052faef58bba5cd6a33db9199cec71d143713fec4cd256",
+          "variants": 33086
+        },
+        "11": {
+          "fields": 372097,
+          "sha256": "daba49156b590e6df0df52d60508a30a26e3b44be5bcc4279b77d8b2eb47e518",
+          "variants": 33827
+        },
+        "12": {
+          "fields": 352121,
+          "sha256": "1f96157c3894555f4b47488c2e58a5b72fbcf31d6fe3188f98c7c54950c9252a",
+          "variants": 32011
+        },
+        "13": {
+          "fields": 245784,
+          "sha256": "a2ec663a3704dbecc04121e7e6beabccd28265fb12b5e86c651a90ffe423a0f8",
+          "variants": 22344
+        },
+        "14": {
+          "fields": 238788,
+          "sha256": "462574efbbb2b7a5d102d655bcd653acd99ddcdab0252b5f9b0ef428bb576042",
+          "variants": 21708
+        },
+        "15": {
+          "fields": 234146,
+          "sha256": "292a3f78ab2fac679b8f0ccf8deda26814c30e0be9fdf0ffa9d4cfd108dc268f",
+          "variants": 21286
+        },
+        "16": {
+          "fields": 267454,
+          "sha256": "eae6f3ba0b39fe183ce82e12801505dcbe721c8ed9769f66ddc1f6804e7cd1ba",
+          "variants": 24314
+        },
+        "17": {
+          "fields": 251416,
+          "sha256": "c07f34b9336db3e89707f2fe629f7568598e9f33a5e1d53211c539b4900a1eeb",
+          "variants": 22856
+        },
+        "18": {
+          "fields": 213752,
+          "sha256": "23741c6e2084cda29c4209b578732a8d1e3b21373b2b2e317deb54c5afcdb29f",
+          "variants": 19432
+        },
+        "19": {
+          "fields": 218295,
+          "sha256": "6faf17850ad91e43b9f66c1baf65e3c9f3e800efea529cca34e2d983da10b286",
+          "variants": 19845
+        },
+        "2": {
+          "fields": 587763,
+          "sha256": "b5f1775cb0b1be671adababe08955f725436edc798229f902d53c3e11e3b877a",
+          "variants": 53433
+        },
+        "20": {
+          "fields": 192665,
+          "sha256": "0c107a60c58a3f7cca49a1950c13c1bb48d5984fa39a2287444eb2d83940f749",
+          "variants": 17515
+        },
+        "21": {
+          "fields": 109340,
+          "sha256": "47b9f236762c577d7283a053347dbc8c4f59a810965140e6accbff881d887fee",
+          "variants": 9940
+        },
+        "22": {
+          "fields": 122760,
+          "sha256": "0a635ef20e0b0fbe5931770083b97e977d19cd1ba02c9c80abde06d1011a7471",
+          "variants": 11160
+        },
+        "23": {
+          "fields": 182611,
+          "sha256": "6282b90006de71210dd8759303a3a6f428dfd6247e58f75d6b1b3eda85cbfd7a",
+          "variants": 16601
+        },
+        "3": {
+          "fields": 494285,
+          "sha256": "65a3b03229579ac8c8fd85490681ab756a56ffefb2669c04326c8d15e3dcdb7a",
+          "variants": 44935
+        },
+        "4": {
+          "fields": 458458,
+          "sha256": "3fa1e04830396da16a5396301317321e0c797180a238dcf60bbd7eaffb40f8f2",
+          "variants": 41678
+        },
+        "5": {
+          "fields": 440220,
+          "sha256": "b747a76cc87d31e9885e28dd750d1fd523b6b3260645a97c0cb013c0b71275d9",
+          "variants": 40020
+        },
+        "6": {
+          "fields": 511665,
+          "sha256": "71d7dbb5efd2ed0f55a688a5dfbb6a8c574e1bfcc510b89f927a1de6809333c1",
+          "variants": 46515
+        },
+        "7": {
+          "fields": 403502,
+          "sha256": "e9befbc816904a0f3fc61478be72451f1878da64d6c95bc6eca5183982b7cf2f",
+          "variants": 36682
+        },
+        "8": {
+          "fields": 375551,
+          "sha256": "de537c0a38a86402e87968471ab4c62e071e82433074888edb4700a06174df2f",
+          "variants": 34141
+        },
+        "9": {
+          "fields": 325391,
+          "sha256": "fe42754d51e66cbf84fcba2b5c119642e4ed63187f94ca5cb034366f486da3cf",
+          "variants": 29581
+        }
+      },
+      "ref_from": {
+        ".": 118084,
+        "A1": 193357,
+        "A2": 493985
+      },
+      "status": {
+        "KEPT": 687342,
+        "NOT_PHASING_INPUT": 115771,
+        "OMIT_XY": 1357,
+        "OUTSIDE_R036": 956
+      }
+    },
+    "r047": {
+      "chromosomes": {
+        "chr1": {
+          "fields": 698357,
+          "sha256": "18e1fa742fb2c0e2fc2f2fb041726c667dd1b3bced0a2bac9614d14da9b73226",
+          "variants": 63487
+        },
+        "chr10": {
+          "fields": 421388,
+          "sha256": "7d1a4d63554c8b9223d1887fc0acdfc7171599083f3c17c5506e655c43933438",
+          "variants": 38308
+        },
+        "chr11": {
+          "fields": 449064,
+          "sha256": "4e59a9f0901cc0c581d3cdb9f67fc8e7030dba94311dfb49fc3e66fcfdb721e4",
+          "variants": 40824
+        },
+        "chr12": {
+          "fields": 410322,
+          "sha256": "535e78b41942edb62c7254c3cdea1cec9bc880f451388a7cc4b8508836611334",
+          "variants": 37302
+        },
+        "chr13": {
+          "fields": 294866,
+          "sha256": "f9b23d964cf1e71fa2980e244ba9ebbae9fd4c6daf162e995750cce782f5ba15",
+          "variants": 26806
+        },
+        "chr14": {
+          "fields": 280599,
+          "sha256": "0e0035947c8ff5cf8cb9669383791ab326db3b2cbf78706ac2b462c1fa3f0baf",
+          "variants": 25509
+        },
+        "chr15": {
+          "fields": 269137,
+          "sha256": "be3d21d94b403e3a39a3177dfe7586c4f748d05a6127b9a9a7bef07a35cc47f2",
+          "variants": 24467
+        },
+        "chr16": {
+          "fields": 318560,
+          "sha256": "243d2bef4508dd24528b5fcb64845fa954bee90e3bd40d246a8b752344e42fd3",
+          "variants": 28960
+        },
+        "chr17": {
+          "fields": 317185,
+          "sha256": "f2caed016cc157fbdd0dfdd8519a7013b7c7b5c5003ca29c16632a7324178962",
+          "variants": 28835
+        },
+        "chr18": {
+          "fields": 241582,
+          "sha256": "bc6c3780d6cda9cd577ca2e742117f3c74cbee368e6dded11c41c9078ab7abaf",
+          "variants": 21962
+        },
+        "chr19": {
+          "fields": 288046,
+          "sha256": "24d3e233931bbcda9295c88cd98679ebbf971b8004fb72ac65a2a9152ebfd4f8",
+          "variants": 26186
+        },
+        "chr2": {
+          "fields": 681626,
+          "sha256": "bac180ffc638e4cf0149f52d9f6cba2c842049c3aec146f05faaf5229810a089",
+          "variants": 61966
+        },
+        "chr20": {
+          "fields": 219549,
+          "sha256": "313253bb4cabe34142495f4bf3a277591353820e30fe5b1614c46bd863bbae8c",
+          "variants": 19959
+        },
+        "chr21": {
+          "fields": 124762,
+          "sha256": "7b4a69dda2212c8a97e74210dcca9621e9ee2890e1939ade63670e400025291e",
+          "variants": 11342
+        },
+        "chr22": {
+          "fields": 142648,
+          "sha256": "04e8da122bdcecc1406806d6b0c2b881208e60e3e3c28ca1115a5545c38b6f87",
+          "variants": 12968
+        },
+        "chr3": {
+          "fields": 575300,
+          "sha256": "f24b63775df3497a9b16cf2d512a56af8bd50fad5c4fafee9216ca2e907f9c53",
+          "variants": 52300
+        },
+        "chr4": {
+          "fields": 521873,
+          "sha256": "0b16c75f985204b0e41bba456056919f94af0fc6febc8525d52a7281c3ad20a3",
+          "variants": 47443
+        },
+        "chr5": {
+          "fields": 509454,
+          "sha256": "6f1c128f2271fbd9e180654b45b02608d2509a95aaf9e3bea62fee1cdeaa3d0e",
+          "variants": 46314
+        },
+        "chr6": {
+          "fields": 590645,
+          "sha256": "c4cc8cc207a3b959bde0d476427e60fb267b542b6d82755922dd5f4cec286a9d",
+          "variants": 53695
+        },
+        "chr7": {
+          "fields": 469942,
+          "sha256": "43b0fc938a1345ab548043916f6782040083d39c6b8984a3b0d114eb3ce6d60f",
+          "variants": 42722
+        },
+        "chr8": {
+          "fields": 424501,
+          "sha256": "2b0ca54753de7dce817c8ac09973fee2f8f5f6acdfa4c8b397720638a088ec4e",
+          "variants": 38591
+        },
+        "chr9": {
+          "fields": 377410,
+          "sha256": "ba28848d9781ab633f315f61ab767fd6bd4a8519d8c6b750cf98f1e54202f06a",
+          "variants": 34310
+        },
+        "chrM": {
+          "fields": 2915,
+          "sha256": "213fb014bd79a96ccfc0143c4b87e4dd8fab27ad676c6a28f495946fbe22a923",
+          "variants": 265
+        },
+        "chrX": {
+          "fields": 207427,
+          "sha256": "b33aa440d868f9c208cf01effb2428e7ab1cd672227dc358185da36689118ac2",
+          "variants": 18857
+        },
+        "chrY": {
+          "fields": 7601,
+          "sha256": "73b4ea1cda9c8046d4aa7eab0c83e10b387468be396fa70829dfd831987677e9",
+          "variants": 691
+        }
+      },
+      "ref_from": {
+        ".": 1357,
+        "A1": 402035,
+        "A2": 402034
+      },
+      "status": {
+        "KEPT": 804069,
+        "OMIT_XY": 1357
+      }
+    },
+    "reference_counts": {
+      "1": [
+        63487,
+        54432
+      ],
+      "10": [
+        38308,
+        33086
+      ],
+      "11": [
+        40824,
+        33827
+      ],
+      "12": [
+        37302,
+        32011
+      ],
+      "13": [
+        26806,
+        22344
+      ],
+      "14": [
+        25509,
+        21708
+      ],
+      "15": [
+        24467,
+        21286
+      ],
+      "16": [
+        28960,
+        24314
+      ],
+      "17": [
+        28835,
+        22856
+      ],
+      "18": [
+        21962,
+        19432
+      ],
+      "19": [
+        26186,
+        19845
+      ],
+      "2": [
+        61966,
+        53433
+      ],
+      "20": [
+        19959,
+        17515
+      ],
+      "21": [
+        11342,
+        9940
+      ],
+      "22": [
+        12968,
+        11160
+      ],
+      "23": [
+        18857,
+        16601
+      ],
+      "24": [
+        691,
+        0
+      ],
+      "25": [
+        1357,
+        1239
+      ],
+      "26": [
+        265,
+        0
+      ],
+      "3": [
+        52300,
+        44935
+      ],
+      "4": [
+        47443,
+        41678
+      ],
+      "5": [
+        46314,
+        40020
+      ],
+      "6": [
+        53695,
+        46515
+      ],
+      "7": [
+        42722,
+        36682
+      ],
+      "8": [
+        38591,
+        34141
+      ],
+      "9": [
+        34310,
+        29581
+      ]
+    },
+    "simulated_people": 11,
+    "version": "PLINK v1.9.0 64-bit (27 Sep 2026)"
+  }
+}

@@ -91,12 +91,19 @@ public final class PlinkBedDataset implements AutoCloseable {
      * scoring/association overloads preserve their resolved-allele requirement.
      */
     public static PlinkBedDataset open(Path prefix, Set<String> requested, Limits limits, AllelePolicy policy) throws IOException {
-        Objects.requireNonNull(prefix, "BED prefix"); Objects.requireNonNull(requested, "Requested variants");
+        Objects.requireNonNull(prefix, "BED prefix");
+        return openFiles(Path.of(prefix + ".bed"), Path.of(prefix + ".bim"), Path.of(prefix + ".fam"),
+                requested, limits, policy);
+    }
+
+    /** Opens separate BED, BIM and FAM paths with the same checks as a common prefix. */
+    public static PlinkBedDataset openFiles(Path bed, Path bim, Path fam, Set<String> requested,
+                                            Limits limits, AllelePolicy policy) throws IOException {
+        Objects.requireNonNull(requested, "Requested variants");
         Objects.requireNonNull(limits, "BED limits");Objects.requireNonNull(policy,"Allele admission policy");
         if (requested.size() > limits.maximumSelectedVariants()) throw new IOException("Selected-variant limit exceeded");
         for (String id : requested) token(id, "requested variant ID");
         Set<String> ids = Set.copyOf(requested);
-        Path bed = Path.of(prefix + ".bed"), bim = Path.of(prefix + ".bim"), fam = Path.of(prefix + ".fam");
         for (Path path : List.of(bed,bim,fam)) if (!Files.isRegularFile(path)) throw new IOException("Missing BED-set input: " + path);
         long metadataBytes;
         try { metadataBytes = Math.addExact(Files.size(bim),Files.size(fam)); }

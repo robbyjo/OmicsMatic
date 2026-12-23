@@ -1,0 +1,28 @@
+{
+  "uri": "gs://fhs-data/joehanes/omicsmatic/references/ukb/resource-1955/fc38474e20df7f2b5415/markers.txt.gz",
+  "generation": "1798017240385626",
+  "bytes": 14239169,
+  "sha256": "fc38474e20df7f2b54150faeae5ad396cbe97ee3df1917d5cbc91c6984ac4ed6",
+  "md5Hash": "o+jRuvfU1H2oW8bPf9R3Yg==",
+  "crc32c": "uIQMSQ==",
+  "verified_full_readback_sha256": "fc38474e20df7f2b54150faeae5ad396cbe97ee3df1917d5cbc91c6984ac4ed6",
+  "description": "Nine fields of the public UK Biobank Resource 1955 marker annotation, with no participant genotypes. For concordance and phasing selection.",
+  "resource": "https://biobank.ndph.ox.ac.uk/ukb/refer.cgi?id=1955",
+  "source": {
+    "sha256": "364ad445ea4f54920d04ef1a9de084273707bb788e6e6b0a1c194c96a0b4fe47",
+    "bytes": 371289758,
+    "reduced_sha256": "a7212144262ed712a5cd2bf2abb9f8e939c6646eeb4c86e4d17e24a531a336d8",
+    "url": "https://biobank.ndph.ox.ac.uk/ukb/ukb/auxdata/ukb_snp_qc.txt"
+  },
+  "md5_original": "466d1e77a834defedabfc24cb520d967",
+  "uncompressed_bytes": 45556996,
+  "source_files": {
+    "markers.txt": "a7212144262ed712a5cd2bf2abb9f8e939c6646eeb4c86e4d17e24a531a336d8",
+    "markers.txt.gz": "fc38474e20df7f2b54150faeae5ad396cbe97ee3df1917d5cbc91c6984ac4ed6"
+  },
+  "restore": [
+    "gcloud storage cp \"gs://fhs-data/joehanes/omicsmatic/references/ukb/resource-1955/fc38474e20df7f2b5415/markers.txt.gz#1798017240385626\" markers.txt.gz",
+    "Check SHA-256 fc38474e20df7f2b54150faeae5ad396cbe97ee3df1917d5cbc91c6984ac4ed6 before use.",
+    "Pass markers.txt.gz to --ukb-qc directly. To rebuild the same uncompressed file from the public table, run python tools/literature/plink_vcf/reference.py --out markers.txt."
+  ]
+}
