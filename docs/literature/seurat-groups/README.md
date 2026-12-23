@@ -1,5 +1,7 @@
 # Seurat group summaries in Java
 
+[Choose variable genes and integration features](features.md) from sparse RNA counts or supplied per-dataset ranks.
+
 For paired embeddings use [weighted nearest neighbors](wnn.md). The WNN command consumes two reductions and produces directed neighbors and two sparse graphs.
 
 Use `seurat-groups` to sum counts, calculate group means or plot detection and expression. It also [renders grouped heatmaps](heatmap.md) for expression or accessibility. It accepts one supplied assay layer. It does not infer cell types, merge objects or normalize counts. The commands need no R installation.

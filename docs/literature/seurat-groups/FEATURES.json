@@ -1,0 +1,333 @@
+{
+  "scope": "One RNA counts layer and selection from supplied variable feature ranks. The reference uses public control matrices, including artificial partitions. No study-level reproduction.",
+  "papers": {
+    "P010": {
+      "pmcid": "PMC12893904",
+      "doi": "10.1038/s41586-025-09873-4",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893904.1/PMC12893904.1.xml",
+      "sha256": "62fd9528e3787d24540f52ceed420bc03837a9537193cd1d8a1784141be7a539"
+    },
+    "P031": {
+      "pmcid": "PMC12872457",
+      "doi": "10.1038/s41586-025-09829-8",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12872457.1/PMC12872457.1.xml",
+      "sha256": "1f122595499f067f2952b77b53333a1a1fdd3d8384854f75720b6f43d37fc308"
+    },
+    "P093": {
+      "pmcid": "PMC11631762",
+      "doi": "10.1038/s41588-024-01993-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631762.1/PMC11631762.1.xml",
+      "sha256": "37130a443e1833164a36bb6611403327b264d1787dff85beac9aa06e8450b9c3"
+    },
+    "P096": {
+      "pmcid": "PMC11631765",
+      "doi": "10.1038/s41588-024-01990-6",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631765.1/PMC11631765.1.xml",
+      "sha256": "e16128f393592bb55ac3b086fa232d9fde09335c51b00ce363af3e9a7867463e"
+    }
+  },
+  "source_commit": "75dfa8603befe31505e6287d32dc86c607732bd6",
+  "source_sha256": {
+    "R/preprocessing5.R": "49b7914dae39abe2b6257a09555f035dced7543d99ad06643ae86e4f0270442d",
+    "src/data_manipulation.cpp": "97b9684dcf4786d69184290c34807014557ab80156000962fad158cb75e8565c"
+  },
+  "reference_input": {
+    "source": "https://cran.r-project.org/src/contrib/SoupX_1.6.2.tar.gz",
+    "source_version": "SoupX 1.6.2",
+    "sha256": "9b6226cd7c0691498a874d5c029f8ff81fd2060295c298985397521c1f7ee3a5",
+    "bytes": 4962415,
+    "member": "SoupX/data/PBMC_sc.RData",
+    "member_bytes": 3859036,
+    "member_sha256": "6ce9a1348e8e8e2a578388a1b506c862cd96e7da67f26b3a308b3e762e13217e"
+  },
+  "validation": {
+    "reference_sha256": "ce39545bd2c62a6bfaa8f5f481254a8443661f1ae65596ffae37008341e11537",
+    "verifier_sha256": "d7572efda0a8644330cc97ca24d5b06766afc320dc0c096cc532c58efc73ab24",
+    "reference_files_sha256_windows": {
+      "cases.tsv": "cde8ca5fa10c018ef60121ad4840cfff779169052a5dbbdbfdaa2685fb22a653",
+      "custom1/statistics.tsv": "0d3a4e49ee8dfd0648936345b62e0b4d0eb7b12ef9cd32e5605d14150405532b",
+      "custom2/statistics.tsv": "754bcc1f87d6bca9dc280ed52531bd81423de2e78f339b27adb350daa2bdda7a",
+      "custom3/statistics.tsv": "7061bf7a4df0af1cbc075c7b7d8cd247bf144b7dde40ced4b710ba87a37bc8d7",
+      "custom4/statistics.tsv": "e6c4a3eac974623930689bb66d4f452bcd5541cb716aeff1faf154b5245ccce0",
+      "full/cells.tsv": "69ee8c5905d86cde83e70af94fcf92ac9cdaa427438774f3d1bfd94435af667b",
+      "full/genes.tsv": "517b2fd590dee16f2db16b80e7d8ec25da62ec956f59264c5338ff903c4da4ea",
+      "full/matrix.mtx": "38edfeb8b18ddcf10e1528146ca4d875976284418a406274fe7d74d4c6703c99",
+      "full/statistics.tsv": "db29421dfbaac1db87c8438d24d9d32388ba8211da4fdd4ddbd6782ddaab0bb8",
+      "integration.tsv": "10776e40686372fcf17fbb60abaf4b4cbf906d3afeb65d53f3b3e5621e03c877",
+      "part1/cells.tsv": "270c7e4d0f8d13dfe743a49a24f9d2cf99b3b405622dafd2bfb095df959d337e",
+      "part1/genes.tsv": "b39d09d82177312c2d300a43a778eb4f65432e860942a6f87e7de98317e4d8d7",
+      "part1/matrix.mtx": "0f267ea2f9dbf7bc9b0b34f8ec1a6415b985a290fe8b4479fbda7905ac5e1d28",
+      "part1/statistics.tsv": "e429d0cc5d280803aefa3a054c83646eed67934337ebf86c2ab575feadfaf74e",
+      "part2/cells.tsv": "621dda6506621a1147c1b6931a2f9a89c711c0eed2da8b189f7a06fcbd2a7ccc",
+      "part2/genes.tsv": "91d10b1cef22ff23e4ca55ecad4a06910b0d7b967f89800a3563a861d43c818a",
+      "part2/matrix.mtx": "822081d3ed320a429faf030e82124e648b714a9be6ba8acd9769211450e4757d",
+      "part2/statistics.tsv": "13b5b70e6cabaffa5b89e2c26b3c072ec3d4c852cbf75d380f5b2dc69ac2f2ad",
+      "part3/cells.tsv": "d6bcef3e8f3a02af00ebf64a46ac278fbd11f3808ad733b37664b1ede98d71e1",
+      "part3/genes.tsv": "03e0fac0f0d89b0f76feb239493c06b83920b9ca43fa16b0453ffc9847a61550",
+      "part3/matrix.mtx": "8dca2db5bb6f990d9ecdee0d14db40052c0638ac38e8f9705ed2511febd1f13c",
+      "part3/statistics.tsv": "ab5825ac37efefb73ec6e8e3f0bd2d94bc070a9c109a34c18329c5d6cc12b3a9",
+      "pooled/features.tsv": "4d726d4938ff9a7c7c3a60bf842de824ec04d577390fc01a3af6c5658c1e83fb",
+      "reference.tsv": "179073c81cc163b1b62373b58900b6098429310ea3316171bcc80a3e912d96c4",
+      "small/cells.tsv": "68a3447a61c78280da797c4e02f4b9c3dbff3a4e82b7dad55e220a11506b491c",
+      "small/genes.tsv": "a4de5fec9c5311905005f3db32818704800f879ecf26b28ef1c0f86835da917c",
+      "small/matrix.mtx": "0940d4b29167442a1b1d931560ea272b2fa6127bf33b216f4cf701fdc98e6c9a",
+      "small/statistics.tsv": "e7cda3c5fd25176923566ae9f9c42f2d5ffd6d1edb798d42d99c4fcdd33bca6d",
+      "smallclip/cells.tsv": "68a3447a61c78280da797c4e02f4b9c3dbff3a4e82b7dad55e220a11506b491c",
+      "smallclip/genes.tsv": "a4de5fec9c5311905005f3db32818704800f879ecf26b28ef1c0f86835da917c",
+      "smallclip/matrix.mtx": "0940d4b29167442a1b1d931560ea272b2fa6127bf33b216f4cf701fdc98e6c9a",
+      "smallclip/statistics.tsv": "32184eefb9bd8778bde9c308ab9a91178a1f64e255658f975f38bba500eef98a",
+      "tied/features.tsv": "73ded5c12fc64e5417ddb8141bb4c8a6dc9c33408f736510391f9729dfa304fa"
+    },
+    "comparison": {
+      "reference": {
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "Seurat": "5.6.0",
+        "SeuratObject": "5.4.0",
+        "Matrix": "1.7.5",
+        "collation": "C",
+        "threads": "1",
+        "object_keys": "Temporary C-sorted Feature%07d keys in object checks only. Original IDs restored.",
+        "pbmc_reserved_ids": "15",
+        "small_reserved_ids": "0"
+      },
+      "vst": {
+        "native-full": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 379,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 33694,
+          "cells": 2170,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1104298949472774e-12,
+            "variance_standardized": 1.110609435793525e-12
+          }
+        },
+        "r_trend-full": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 33694,
+          "cells": 2170,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          }
+        },
+        "native-part1": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 571,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 32229,
+          "cells": 724,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 7.88351788454372e-13,
+            "variance_standardized": 7.886558528376897e-13
+          }
+        },
+        "r_trend-part1": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 32229,
+          "cells": 724,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          }
+        },
+        "native-part2": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 693,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 32229,
+          "cells": 723,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 6.543944663164833e-13,
+            "variance_standardized": 6.543948073532181e-13
+          }
+        },
+        "r_trend-part2": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 32229,
+          "cells": 723,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          }
+        },
+        "native-part3": {
+          "selected": 2000,
+          "shared": 1999,
+          "positions_changed": 512,
+          "reference_only": [
+            "CPSF2"
+          ],
+          "candidate_only": [
+            "RASGEF1B"
+          ],
+          "features": 32229,
+          "cells": 723,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 6.482884193368519e-13,
+            "variance_standardized": 6.482685888338084e-13
+          }
+        },
+        "r_trend-part3": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 32229,
+          "cells": 723,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          }
+        },
+        "native-small": {
+          "selected": 40,
+          "shared": 40,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 230,
+          "cells": 80,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 8.554279092369352e-15,
+            "variance_standardized": 9.106555157881609e-15
+          }
+        },
+        "r_trend-small": {
+          "selected": 40,
+          "shared": 40,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 230,
+          "cells": 80,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          }
+        },
+        "native-smallclip": {
+          "selected": 60,
+          "shared": 60,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 230,
+          "cells": 80,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 8.198095076003716e-15,
+            "variance_standardized": 4.516338265896474e-15
+          }
+        },
+        "r_trend-smallclip": {
+          "selected": 60,
+          "shared": 60,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "features": 230,
+          "cells": 80,
+          "max_relative_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          }
+        }
+      },
+      "integration": {
+        "supplied-pooled": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "candidates": 3882,
+          "not_shared": 415
+        },
+        "native-pooled": {
+          "selected": 2000,
+          "shared": 1994,
+          "positions_changed": 1196,
+          "reference_only": [
+            "ETV2",
+            "FSTL3",
+            "NLGN2",
+            "SH3BGR",
+            "SNAI1",
+            "TRAV17"
+          ],
+          "candidate_only": [
+            "CTD-2515A14.1",
+            "IGHV1-69-2",
+            "RASGEF1B",
+            "RP11-739B23.1",
+            "ZNF486",
+            "ZNF571-AS1"
+          ],
+          "candidates": 3881,
+          "not_shared": 414
+        },
+        "r_trend-pooled": {
+          "selected": 2000,
+          "shared": 2000,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "candidates": 3882,
+          "not_shared": 415
+        },
+        "supplied-tied": {
+          "selected": 5,
+          "shared": 5,
+          "positions_changed": 0,
+          "reference_only": [],
+          "candidate_only": [],
+          "candidates": 9,
+          "not_shared": 1
+        }
+      }
+    }
+  }
+}

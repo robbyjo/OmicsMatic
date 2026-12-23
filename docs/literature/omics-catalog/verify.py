@@ -352,6 +352,8 @@ def check_results(dest, expected, data, stderr, origin, warning):
     for t in selected:
         key = t["tool_id"]
         assert t["next_step"].strip()
+        if key == "seurat":
+            assert "docs/literature/seurat-groups/features.md" in t["next_step"]
         if key in {"review-sas", "review-tibco-spotfire-s", "review-churchill"}:
             assert "docs/literature/frequency-audit.md" in t["next_step"]
             if key == "review-churchill":
@@ -398,6 +400,14 @@ def check_searches(command, source, stamp, data, root):
     queries = [
         ("all", [], lambda r: True),
         ("external", ["--catalog", str(source.resolve())], lambda r: True),
+        ("p010_features", ["--paper", "P010", "--id", "seurat"],
+         lambda r: r["paper_id"] == "P010" and r["tool_id"] == "seurat"),
+        ("p031_features", ["--paper", "P031", "--id", "seurat"],
+         lambda r: r["paper_id"] == "P031" and r["tool_id"] == "seurat"),
+        ("p093_features", ["--paper", "P093", "--id", "seurat"],
+         lambda r: r["paper_id"] == "P093" and r["tool_id"] == "seurat"),
+        ("p096_features", ["--paper", "P096", "--id", "seurat"],
+         lambda r: r["paper_id"] == "P096" and r["tool_id"] == "seurat"),
         ("r006_frequencies", ["--paper", "R006", "--id", "review-sas"],
          lambda r: r["paper_id"] == "R006" and r["tool_id"] == "review-sas"),
         ("r006_churchill", ["--paper", "R006", "--id", "review-churchill"],

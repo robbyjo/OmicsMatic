@@ -472,7 +472,10 @@ final class OmicsCatalogCli {
                     +"Skip original caller execution. Mono identifies the runtime only. See fusionmap.md.";
             case "review-enfusion" -> "Use fusion-reports published for grouped lists, fusion-reports combine for "
                     + "single-sample caller reports, or study-stats enfusion for exact ordered breakpoint review.";
-            case "seurat" -> "Use seurat-module --expression DATA.tsv --modules MODULES.tsv --out NEW "
+            case "seurat" -> "Use seurat-groups vst for variable RNA features (P010, P031, P093) and "
+                    + "seurat-groups integration-features for cross-dataset ranking (P031, P096). "
+                    + "Read docs/literature/seurat-groups/features.md. "
+                    + "Use seurat-module --expression DATA.tsv --modules MODULES.tsv --out NEW "
                     + "for native AddModuleScore on one normalized layer. Check gene names and control sizes. "
                     + "See docs/literature/seurat-module/README.md. "
                     + "Use seurat-groups aggregate for cell-type and donor counts (P187), average for group "

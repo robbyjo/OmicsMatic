@@ -411,6 +411,17 @@ class OmicsCatalogCliTest {
         }
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"P010","P031","P093","P096"})
+    void seuratFeaturesKeepTheReportedUses(String paper) throws IOException {
+        run(0,"--id","seurat","--paper",paper);
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("seurat-groups vst"));
+        assertTrue(tools.contains("seurat-groups integration-features"));
+        assertTrue(tools.contains("docs/literature/seurat-groups/features.md"));
+        assertEquals(2,read("observations.tsv").lines().count());
+    }
+
     @Test void r006BurdenIsSeparateFromChurchill() throws IOException {
         run(0,"--paper","R006","--id","review-churchill");
         assertTrue(read("tools.tsv").contains("Skip Churchill execution"));

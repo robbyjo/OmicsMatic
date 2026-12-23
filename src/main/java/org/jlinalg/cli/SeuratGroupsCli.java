@@ -12,6 +12,13 @@ final class SeuratGroupsCli {
     private SeuratGroupsCli() {}
 
     private static final String HELP = """
+            seurat-groups vst --matrix COUNTS.mtx --genes FEATURES.tsv --cells BARCODES.tsv --out NEW
+              [--nfeatures 2000] [--span 0.3] [--clip auto] [--feature-type "Gene Expression"]
+              [--rscript PATH [--timeout 600]] for the R stats::loess trend instead of Java LOESS.
+              Use raw sparse RNA counts and headerless feature and barcode files.
+            seurat-groups integration-features --datasets LIST.tsv [--nfeatures 2000] --out NEW
+              Supply dataset and statistics columns. Preserve unselected genes with rank NA.
+              See docs/literature/seurat-groups/features.md for assumptions, tie behavior and limits.
             seurat-groups aggregate|average|dotplot|heatmap --matrix FILE --cells META.tsv
               --group-by FIELD[,FIELD...] --out NEW [--genes GENES.tsv]
               [--features SUBSET.tsv] [--levels ORDER.tsv]
@@ -53,6 +60,8 @@ final class SeuratGroupsCli {
         }
         try {
             String op = args[0];
+            if (op.equals("vst") || op.equals("integration-features"))
+                return SeuratFeatures.run(op, Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("wnn")) return SeuratWnn.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             var allowed = new HashSet<>(List.of("matrix", "genes", "cells", "features", "group-by", "levels", "out"));
             switch (op) {
@@ -64,7 +73,7 @@ final class SeuratGroupsCli {
                 }
                 case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
                         "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
-                default -> throw new IllegalArgumentException("Choose aggregate, average, dotplot or heatmap");
+                default -> throw new IllegalArgumentException("Choose vst, integration-features, aggregate, average, dotplot, heatmap or wnn");
             }
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {
