@@ -1,5 +1,7 @@
 # CrossMap coordinate conversion
 
+For the R047 PLINK arrays use [gwas-liftover array-vcf](array-liftover.md). This native Java command follows CrossMap 0.2.7 for VCF records. It retains ALT and genotype codes even on the reverse strand.
+
 The source build provides `crossmap-tools` for original CrossMap **0.5.2** and
 **0.6.3**. Select an edition and BED, VCF or BigWig explicitly. Original programs
 perform the conversion; Java captures complete inputs/results, checks the

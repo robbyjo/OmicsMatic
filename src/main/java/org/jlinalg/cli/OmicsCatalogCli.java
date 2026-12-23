@@ -487,6 +487,9 @@ final class OmicsCatalogCli {
                     + "For residual ranking before quantitative tests use plink-tools --task quantitative "
                     + "--model prepare. See docs/literature/plink-quantitative.md. "
                     + "For the original runtime, " + PlinkRuntime.setup();
+            case "crossmap" -> "For R047 lift PLINK array VCFs with gwas-liftover array-vcf using the CrossMap 0.2.7 rules. "
+                    + "Review REF, strand and genotype flags before concordance. See docs/literature/array-liftover.md. "
+                    + "Use crossmap-tools for the separate 0.5.2 and 0.6.3 workflows.";
             case "plink" -> "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "
                     + "Run plink-tools --task glm --engine native for quantitative or binary BED associations. "

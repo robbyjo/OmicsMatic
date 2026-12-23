@@ -1,5 +1,7 @@
 # GWAS coordinates, alleles and annotations
 
+For the R047 PLINK arrays use [gwas-liftover array-vcf](array-liftover.md). This native Java command follows CrossMap 0.2.7 for VCF records. It retains ALT and genotype codes even on the reverse strand.
+
 Check the source assembly, target assembly, chain direction, contig names and effect allele before combining association results. A coordinate match alone does not establish allele agreement.
 
 ## Paper scope

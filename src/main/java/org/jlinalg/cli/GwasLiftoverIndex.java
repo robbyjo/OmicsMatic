@@ -6,10 +6,12 @@ import java.nio.file.*;
 import java.util.*;
 import org.jlinalg.genetics.ChainLiftover;
 
-/** All-hit point projection. The interval engine rejects multiple qualifying hits. */
+/** All-hit point and individual block projections on zero-based coordinates. */
 final class GwasLiftoverIndex {
     private record Block(long start, long end, String dest, long origin, boolean reverse, long score, long chain) {}
     record Hit(String chrom, long position, String strand, long score, long chain) {}
+    record Projection(String chrom, long start, long end, boolean reverse, long chain,
+                      long coveredStart, long coveredEnd) {}
     private static final class Chrom {
         private final List<Block> blocks = new ArrayList<>();
         private long[] rightmost;
@@ -19,6 +21,27 @@ final class GwasLiftoverIndex {
             long end = 0;
             for (int i = 0; i < blocks.size(); i++) rightmost[i] = end = Math.max(end, blocks.get(i).end);
         }
+        List<Projection> project(long start, long end) {
+            // Skip the prefix whose blocks all end before or at the query start.
+            int lo = 0, hi = rightmost.length;
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                if (rightmost[mid] <= start) lo = mid + 1;
+                else hi = mid;
+            }
+            var found = new ArrayList<Projection>();
+            for (int i = lo; i < blocks.size(); i++) {
+                Block b = blocks.get(i);
+                if (b.start >= end) break;
+                if (b.end <= start) continue;
+                long left = Math.max(start, b.start), right = Math.min(end, b.end);
+                // On the reverse strand origin denotes the last included target base.
+                long target = b.reverse ? b.origin + 1 - (right - b.start) : b.origin + (left - b.start);
+                found.add(new Projection(b.dest, target, target + (right - left), b.reverse, b.chain, left, right));
+            }
+            return found;
+        }
+
         List<Hit> hits(long pos, String strand) {
             int lo = 0, hi = blocks.size();
             while (lo < hi) {
@@ -80,6 +103,13 @@ final class GwasLiftoverIndex {
     }
 
     boolean known(String chrom) { return chromosomes.containsKey(chrom); }
+
+    /** Return every clipped block in source order, preserving overlapping and adjacent mappings. */
+    List<Projection> project(String chrom, long start, long end) {
+        if (start < 0 || end < start) throw new IllegalArgumentException("Expected a zero-based half-open interval");
+        var source = chromosomes.get(chrom);
+        return source == null || start == end ? List.of() : source.project(start, end);
+    }
 
     List<Hit> lookup(String chrom, long pos, String strand) {
         var source = chromosomes.get(chrom);

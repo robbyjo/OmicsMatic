@@ -6,7 +6,7 @@ The [UK Biobank paper](https://doi.org/10.1038/s41586-025-09272-9) and [Suppleme
 
 OmicsMatic implements that documented operation in Java. The [catalog supplement and checks](sevenbridges-nrd/RESULTS.json) link it to R047 and the original tool records. The internal parser, its output formatting, the private data and the [hosted workflows](sevenbridges-rheo.md) remain unverified. No hosted account is required for this command.
 
-For the R047 array side, [convert PLINK genotypes to VCF](plink-vcf.md) in the source assembly. Lift coordinates, check alleles against the target assembly and sort and index the converted records before comparing them with sequencing calls.
+For the R047 array side, [convert PLINK genotypes to VCF](plink-vcf.md) in the source assembly. [Lift coordinates with the CrossMap 0.2.7 profile](array-liftover.md), check alleles against the target assembly and sort and index the converted records before comparing them with sequencing calls.
 
 [Review deCODE and Sanger QC](cohort-qc.md) for R047. Check the center before applying the 95% proper pairing threshold.
 

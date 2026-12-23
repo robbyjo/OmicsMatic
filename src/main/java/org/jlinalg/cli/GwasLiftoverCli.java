@@ -13,6 +13,10 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 final class GwasLiftoverCli {
     private GwasLiftoverCli() {}
     private static final String HELP = """
+            gwas-liftover array-vcf --input ARRAY.vcf_OR_DIRECTORY --chain SOURCE_TO_TARGET --target TARGET.fa --out NEW
+              Native CrossMap 0.2.7 VCF rules for R047. Supply a plain target FASTA and adjacent .fai.
+              Use PLINK GT records. Review records.tsv and WARNINGS.md before sorting or comparing genotypes.
+              Reference alleles can change while ALT and GT stay fixed, even on the reverse strand.
             gwas-liftover points --input POINTS.tsv --chain SOURCE_TO_TARGET --out NEW
               Columns id chrom pos [strand]. Preserves all mappings including repeats.
             gwas-liftover alleles --input SNVS.tsv --target TARGET.fa [--chain SOURCE_TO_TARGET] --out NEW
@@ -36,6 +40,7 @@ final class GwasLiftoverCli {
         try {
             String op = args[0];
             Set<String> allowed = switch (op) {
+                case "array-vcf" -> Set.of("input","chain","target","out");
                 case "points" -> Set.of("input","chain","base","out");
                 case "alleles" -> Set.of("input","chain","target","base","out");
                 case "bcftools","transanno-vcf" -> Set.of("input","chain","source","target","timeout","out",
@@ -45,6 +50,10 @@ final class GwasLiftoverCli {
             };
             var options = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
             return VariantScoreAnalysis.execute("gwas-liftover",op,options,out,err,(dir,m,w)-> {
+                if (op.equals("array-vcf")) {
+                    ArrayLift.run(options,dir,m,w);
+                    return;
+                }
                 var inputs = new LinkedHashMap<String,Pin>();
                 inputs.put("input",input(options,"input"));
                 if (!op.equals("alleles") || options.containsKey("chain")) inputs.put("chain",input(options,"chain"));

@@ -1,0 +1,397 @@
+{
+  "study": "R047",
+  "doi": "10.1038/s41586-025-09272-9",
+  "operation": "gwas-liftover array-vcf",
+  "supplement": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+    "sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13",
+    "word_paragraph": 2269
+  },
+  "verifier_sha256": "8ba8d64a0a91f089eb3854b184a07c6d804df264f4e5a012f44a6cd0b457d4eb",
+  "fixtures_sha256": "cb608aa0fc8b1ad832221ffcbcbd36c74c64e605666a2505c138d1e4957d1167",
+  "plink_verifier_sha256": "2203bc224e872644ac04f318052cefe83a5c8a1ec599b5146ce9d3c5c11fe979",
+  "scope": "Reconstruction with public Resource 1955 marker annotations and 11 simulated samples. No original genotypes or rejected marker roster. LF-normalized SHA-256 of records without VCF headers, in source order. Genotypes and all fixed fields included.",
+  "target_sha256": "5be01555d98347fdb3714dc84c6f77c9d8bc774adcf32c6f7a8fa06f5baf5e51",
+  "chain_sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+  "inputs": {
+    "hg19ToHg38.over.chain.gz": {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz",
+      "sha256": "5c0598e500ceb5a78c73086929e8ef993aec309bcafb595139b53d440b125a1d",
+      "bytes": 227698
+    },
+    "hg38.fa.gz": {
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+      "sha256": "c1dd87068c254eb53d944f71e51d1311964fce8de24d6fc0effc9c61c01527d4",
+      "bytes": 983659424
+    }
+  },
+  "markers": {
+    "resource": "https://biobank.ndph.ox.ac.uk/ukb/refer.cgi?id=1955",
+    "annotation": {
+      "sha256": "364ad445ea4f54920d04ef1a9de084273707bb788e6e6b0a1c194c96a0b4fe47",
+      "bytes": 371289758,
+      "reduced_sha256": "a7212144262ed712a5cd2bf2abb9f8e939c6646eeb4c86e4d17e24a531a336d8",
+      "url": "https://biobank.ndph.ox.ac.uk/ukb/ukb/auxdata/ukb_snp_qc.txt"
+    },
+    "reduction": "tools/literature/plink_vcf/reference.py",
+    "reduction_sha256": "dd96d9388b01618a26783d8830b7bb4b31094bb2452ba13f9f040e9f7b8948ce"
+  },
+  "original": {
+    "release": "0.2.7",
+    "python": "Python 2.7.18",
+    "script_sha256": "ad872376ecbc381bf3aaa3feadc42bb8da3ab025603e4c50a5e380d63317e691",
+    "source_distribution_sha256": "edaef71757c4ae5182f5c8fd6350d096118919c02ff46660944e8db4ff5d6341",
+    "source_file_sha256": "818ae5febdbe7a7bcdf8994f9ab7cb1afd430a07740050dbcda328cec4b71c2b",
+    "packages": {
+      "libffi7": {
+        "url": "https://deb.debian.org/debian/pool/main/libf/libffi/libffi7_3.3-6_amd64.deb",
+        "sha256": "30ca89bfddae5fa6e0a2a044f22b6e50cd17c4bc6bc850c579819aeab7101f0f",
+        "size": 23096,
+        "version": "3.3-6"
+      },
+      "libssl1.1": {
+        "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl1.1_1.1.1w-0+deb11u1_amd64.deb",
+        "sha256": "aadf8b4b197335645b230c2839b4517aa444fd2e8f434e5438c48a18857988f7",
+        "size": 1565664,
+        "version": "1.1.1w-0+deb11u1"
+      },
+      "libpython2.7-minimal": {
+        "url": "https://deb.debian.org/debian/pool/main/p/python2.7/libpython2.7-minimal_2.7.18-8+deb11u1_amd64.deb",
+        "sha256": "85833c92314011b89bbead6f9a5a7a360b5ee4f9b95e001225afead4ebf9f7d3",
+        "size": 397032,
+        "version": "2.7.18-8+deb11u1"
+      },
+      "libpython2.7-stdlib": {
+        "url": "https://deb.debian.org/debian/pool/main/p/python2.7/libpython2.7-stdlib_2.7.18-8+deb11u1_amd64.deb",
+        "sha256": "3e627d6d8992b853e000b8a4c09dda613fb767cdb711a2eac20ebc9f867b593c",
+        "size": 1863736,
+        "version": "2.7.18-8+deb11u1"
+      },
+      "python2.7-minimal": {
+        "url": "https://deb.debian.org/debian/pool/main/p/python2.7/python2.7-minimal_2.7.18-8+deb11u1_amd64.deb",
+        "sha256": "44f0cdc1a343303d31c55fcb3a6402cfe326adf749ec30e375e6e0c0c5f7c1f7",
+        "size": 1301072,
+        "version": "2.7.18-8+deb11u1"
+      },
+      "pysam": {
+        "url": "https://files.pythonhosted.org/packages/68/7b/a54f66a8b126c0d6eefa3f71ebdd46bf967c0452759b553432e845e927f3/pysam-0.15.4-cp27-cp27mu-manylinux2010_x86_64.whl",
+        "sha256": "3d5158231cab88cb8a931b78f34fb6eb939a093cb8d5273452cc12d3206e445e",
+        "size": 9812940,
+        "version": "0.15.4"
+      },
+      "bx-python": {
+        "url": "https://files.pythonhosted.org/packages/0a/3d/6c983944c8146978ef29ceec82559ae262d780a21b9e2cbc8630445f9abb/bx_python-0.8.8-cp27-cp27mu-manylinux1_x86_64.whl",
+        "sha256": "3b95b02d032df9f59214e7b06e9579dd1fbb97a718d62d97b8bbb7c56bf6d7b5",
+        "size": 3526150,
+        "version": "0.8.8"
+      },
+      "numpy": {
+        "url": "https://files.pythonhosted.org/packages/3a/5f/47e578b3ae79e2624e205445ab77a1848acdaa2929a00eeef6b16eaaeb20/numpy-1.16.6-cp27-cp27mu-manylinux1_x86_64.whl",
+        "sha256": "1680c8d5086a88d293dfd1a10b6429a09140cacee878034fa2308472ec835db4",
+        "size": 17008014,
+        "version": "1.16.6"
+      },
+      "CrossMap": {
+        "url": "https://files.pythonhosted.org/packages/66/16/510c67508f3c61435b7546df9d397b6a6565c46d3e8d95aef0243b2b38f9/CrossMap-0.2.7-py2-none-any.whl",
+        "sha256": "8ab44c46b17243eb382d1c1043c452f8e3cbe67c79a0d92e21f005eb6b1955ef",
+        "size": 84520,
+        "version": "0.2.7"
+      },
+      "six": {
+        "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+        "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+        "size": 11053,
+        "version": "1.16.0"
+      }
+    },
+    "platform": "Debian Python 2.7.18, x86_64 Linux, isolated wheel directories",
+    "fasta_index_identical_entries": 455
+  },
+  "records": {
+    "chr1.vcf": {
+      "mapped": {
+        "rows": 63272,
+        "sha256": "dc367317a0f36d4d93e8ca6a81fc426a5150a5492ca20d6b4f27bb0a9e76f45d"
+      },
+      "unmapped": {
+        "rows": 215,
+        "sha256": "7f6a21655731f4c19e22899a51a05b144add54855851782298da0f3b9bd0e0fc"
+      }
+    },
+    "chr10.vcf": {
+      "mapped": {
+        "rows": 38269,
+        "sha256": "59ea6c8691ed4c504a07217c8ca6a9a0dba320b320b54c7a084ba8addfcc4f2b"
+      },
+      "unmapped": {
+        "rows": 39,
+        "sha256": "8ef60e52126c2050a2694caf746a93ba94d667d96b1346ad92840487edb05ef7"
+      }
+    },
+    "chr11.vcf": {
+      "mapped": {
+        "rows": 40788,
+        "sha256": "bb59e7cfab2fcaf64e27cd338b6cd41d08aa9f640e992cd0e6b14a95ec1c9429"
+      },
+      "unmapped": {
+        "rows": 36,
+        "sha256": "adc8f88c32cad50294af0550587161193969d66574d6d07b030f24fe03f60bf9"
+      }
+    },
+    "chr12.vcf": {
+      "mapped": {
+        "rows": 37285,
+        "sha256": "83c6e477978b172ba88a06238642ec4d25b5d2aa33e41289ccabb5fda181b768"
+      },
+      "unmapped": {
+        "rows": 17,
+        "sha256": "8bef5e16bf84fe5cddc1f788eeb8b55b9b2ff547d3a632010b9a8684313b3db2"
+      }
+    },
+    "chr13.vcf": {
+      "mapped": {
+        "rows": 26802,
+        "sha256": "3ea655a60077d67a497470696db91a6ef118d90ae384f84ab6210e053bb97421"
+      },
+      "unmapped": {
+        "rows": 4,
+        "sha256": "f88a11f14c35e59a8800975f71ea8bc121c2e8e144c5b68f1c7bf0b716c08a66"
+      }
+    },
+    "chr14.vcf": {
+      "mapped": {
+        "rows": 25350,
+        "sha256": "46e0d00d8e569865b7c88fcc63be2951063e9bbb995e490399bbe594284ce3bf"
+      },
+      "unmapped": {
+        "rows": 159,
+        "sha256": "1042bb817db8909a172972cf32836cf5f42dbcb952e678fe4f1296af8314a75f"
+      }
+    },
+    "chr15.vcf": {
+      "mapped": {
+        "rows": 24443,
+        "sha256": "5d208c76f1ec7e253e050d7762c204cf38a5372543101e705ccc137ada7b09ea"
+      },
+      "unmapped": {
+        "rows": 24,
+        "sha256": "194fad4b94326641ce058f18ceedcb875def1adac7d5c0644d207f46329a2618"
+      }
+    },
+    "chr16.vcf": {
+      "mapped": {
+        "rows": 28959,
+        "sha256": "2b5f74550323f52c395496786b68096c0fa1bea00289d87f6171c540ed7255a6"
+      },
+      "unmapped": {
+        "rows": 1,
+        "sha256": "5d67dc34f4fddec2ee9d61cf6444e2f1f79158057b7cceb35e174b29293045e4"
+      }
+    },
+    "chr17.vcf": {
+      "mapped": {
+        "rows": 28637,
+        "sha256": "17e08c6f2b940dd8a2ce68e4355527c18bba080d5a6dd7d9a39499fbabe2de4e"
+      },
+      "unmapped": {
+        "rows": 198,
+        "sha256": "28b6f06806d9d5a9908e33c85cc6543af0aa1377619dee6c9b332f7960ee3578"
+      }
+    },
+    "chr18.vcf": {
+      "mapped": {
+        "rows": 21953,
+        "sha256": "d10793b6b1dac18eee55c3ea449a490cef1db28ebd539f729b36fdf5f6eb7e36"
+      },
+      "unmapped": {
+        "rows": 9,
+        "sha256": "67dd43738a30bef78be269fc633224cd556670bc8a775a5ee3396f08e1cd6fc7"
+      }
+    },
+    "chr19.vcf": {
+      "mapped": {
+        "rows": 25849,
+        "sha256": "676b238d90151f8edb235fbe993a3c9bd955888b99c0a69215250c471adf179e"
+      },
+      "unmapped": {
+        "rows": 337,
+        "sha256": "a74a8841139603b6ff2eb9fed7da3d37a71d3126d79868d48db7683e6c8cca3f"
+      }
+    },
+    "chr2.vcf": {
+      "mapped": {
+        "rows": 61924,
+        "sha256": "f4cd79a09fa81706a27687460ea996103eb1f89f58e26e74db8af8eb9d7fb43f"
+      },
+      "unmapped": {
+        "rows": 42,
+        "sha256": "6da711f55b6f542b84a896ef9eda35bc58fdc4f0332da098fa1ddc9051ad6bfd"
+      }
+    },
+    "chr20.vcf": {
+      "mapped": {
+        "rows": 19941,
+        "sha256": "76f99369ad13a706058f1a6b83ddae3b3627a66f1178374c1d0302a72597f6bf"
+      },
+      "unmapped": {
+        "rows": 18,
+        "sha256": "80a2678dd8d048fa54400f21d81c928ecc178b46cde8c21a0e72b9da766642c9"
+      }
+    },
+    "chr21.vcf": {
+      "mapped": {
+        "rows": 11330,
+        "sha256": "a6389142916b0631f5a59ea2a2374fbcafc5e45d767793a280075fc695443315"
+      },
+      "unmapped": {
+        "rows": 12,
+        "sha256": "ffabbf0a2360c0f5ddf83fc83a04b37426b43cc10c97bd55b0e2c0aef6384545"
+      }
+    },
+    "chr22.vcf": {
+      "mapped": {
+        "rows": 12837,
+        "sha256": "16fd3f82da0d1bec59091a45ca89a2acfa02ffb23196877b81fcfde2e9f4b58c"
+      },
+      "unmapped": {
+        "rows": 131,
+        "sha256": "ff169345ffd8d8ad4b336af6cd5d9389bae44a43a7e9bf3edc51fd745fb4b18b"
+      }
+    },
+    "chr3.vcf": {
+      "mapped": {
+        "rows": 52259,
+        "sha256": "06f46c9f4140cf5aceb2267a04981abd13d68957c85e6967294633451a60020a"
+      },
+      "unmapped": {
+        "rows": 41,
+        "sha256": "bcf029155ca872bd731cb0878a550d6621eca0f012880f84bc8d1fe1c74c4be3"
+      }
+    },
+    "chr4.vcf": {
+      "mapped": {
+        "rows": 47421,
+        "sha256": "1eb3e5cae3d8c2de5e9c473c81fa0ce9a3dbab8cbea39a8b1f4787172f634520"
+      },
+      "unmapped": {
+        "rows": 22,
+        "sha256": "e828bcf084d1392a6f655555cb49c8b646149ee3746c312a87bf45dca3d4afb5"
+      }
+    },
+    "chr5.vcf": {
+      "mapped": {
+        "rows": 46308,
+        "sha256": "cf39f0c4b962aafdc1a810ea31654fe5353edd2f3df72e65120647aca49c00c4"
+      },
+      "unmapped": {
+        "rows": 6,
+        "sha256": "081c153be2502ced53a511646bc3903cccc6f0c87e59117050c3b1f41a5d4409"
+      }
+    },
+    "chr6.vcf": {
+      "mapped": {
+        "rows": 53646,
+        "sha256": "da18fd13c66a1b2482f032656262e052991d536eaa1fdacaef7134bd1ef01a33"
+      },
+      "unmapped": {
+        "rows": 49,
+        "sha256": "fd9cd926aa3fbdd0a66794f90d5c19a865ad18a93cc7764c9ca5218ca4541cd4"
+      }
+    },
+    "chr7.vcf": {
+      "mapped": {
+        "rows": 42608,
+        "sha256": "bd8a6ced2013903ae70a636c7182792d618f3697340152e96f11daca47bcf024"
+      },
+      "unmapped": {
+        "rows": 114,
+        "sha256": "c0729665c56732eaf2f1aee63a574cbd114b94e2a3a6d00e8f1a5653345de820"
+      }
+    },
+    "chr8.vcf": {
+      "mapped": {
+        "rows": 38488,
+        "sha256": "6a6ccdba1fa9448b8679ab04145281a4ad78ebf2af740875a3481e97359f954d"
+      },
+      "unmapped": {
+        "rows": 103,
+        "sha256": "60c918f5d365a2f4e23e68fa60ffa8795ad9aebd6814885ae21b1c59a53ffb66"
+      }
+    },
+    "chr9.vcf": {
+      "mapped": {
+        "rows": 34265,
+        "sha256": "ba24437af9f7b69c7557fc8e6a62c61313204f18db155d9272a0215335aa0bd3"
+      },
+      "unmapped": {
+        "rows": 45,
+        "sha256": "1a8f7fd359edd4836451334e31f62944e4be8b77bc2cfb895d7e300881461664"
+      }
+    },
+    "chrM.vcf": {
+      "mapped": {
+        "rows": 211,
+        "sha256": "9dd6867d6f7b02b6e106ecf05d1c7bcc2726ec040cc7335f19755fdfb0729d86"
+      },
+      "unmapped": {
+        "rows": 54,
+        "sha256": "3aa75f22fd4b6951bab6da4f6c1bf69733f54dbfc1de2ac5e2e067ddb156d9b3"
+      }
+    },
+    "chrX.vcf": {
+      "mapped": {
+        "rows": 18597,
+        "sha256": "279c357cb277a13f75b077b1e9e3053b00ecd2002124c75fb6637538e6f89f6d"
+      },
+      "unmapped": {
+        "rows": 260,
+        "sha256": "bc042b61a2bda7665267e3a045e4492c178ae207cb9c7c5d28a698b42af0df91"
+      }
+    },
+    "chrY.vcf": {
+      "mapped": {
+        "rows": 677,
+        "sha256": "6afec102a77ae88a6a5a144aebbc243d0d9727c3a381dbd57b7c8d8dc837e81f"
+      },
+      "unmapped": {
+        "rows": 14,
+        "sha256": "4accc286400cf83d96bdfc6e3ae57bfec1e9d49e177e0a6a4c5a1c075aba0dc3"
+      }
+    }
+  },
+  "results": {
+    "summary": {
+      "TOTAL": 804069,
+      "MAPPED": 802119,
+      "NO_HIT": 323,
+      "MULTIPLE_BLOCKS": 1,
+      "REF_EQUALS_ALT": 1626,
+      "MAPPED_NEEDING_REVIEW": 1116,
+      "MITOCHONDRIAL": 265,
+      "MITOCHONDRIAL_REJECTED": 54,
+      "MITOCHONDRIAL_UNCHANGED_REF_MATCH": 265,
+      "NON_MITOCHONDRIAL_REJECTED": 1896,
+      "AMBIGUOUS_REF": 1,
+      "CLIPPED_REF": 2,
+      "REF_CHANGED": 1108,
+      "REVERSE_ALT_UNCHANGED": 967
+    },
+    "mitochondrial": {
+      "MAPPED": 211,
+      "NO_HIT": 2,
+      "REF_EQUALS_ALT": 52
+    },
+    "record_streams": 50,
+    "genotype_fields": 8844759,
+    "rejected": 1950,
+    "reported_rejected": 1896,
+    "difference": 54,
+    "original_participant_data": false
+  },
+  "synthetic": {
+    "total": 22,
+    "mapped": 14,
+    "unmapped": 8
+  },
+  "diagnostic": "Our 1,950 rejections include 54 on chrM. The 1,896 non-mitochondrial rejections match the published total numerically. The original rejected marker list is unavailable. Of 211 accepted mitochondrial markers, 136 changed REF. All 265 source REF alleles match target chrM at unchanged positions. This comparison cannot establish the historical chain or justify changing the original output."
+}

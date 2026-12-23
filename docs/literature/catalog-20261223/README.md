@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Convert UK Biobank array VCFs to GRCh38](../array-liftover.md) with the historical CrossMap 0.2.7 rules. Review changed reference alleles, strand and rejected markers before calculating concordance.
+
 [Check all four LIANA+ objective terms](../causal-fit.md) for each R046 solver seed. The original Gurobi analysis requires a private license and the missing study weights.
 
 [Compare brain QTLs with GWAS signals](../brain-coloc.md) per probe. For P183, review the quantitative sample-size rule and distinguish gene counts from trait-specific loci.
