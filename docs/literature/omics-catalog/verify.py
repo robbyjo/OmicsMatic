@@ -498,6 +498,12 @@ def check_searches(command, source, stamp, data, root):
     if stamp != FIRST:
         queries.append(("explicit", ["--snapshot", stamp], lambda r: True))
     if stamp == CURRENT:
+        queries.append(("p130_second_ids", ["--paper", "P130", "--id", "data-table"],
+                        lambda r: r["paper_id"] == "P130" and r["tool_id"] == "data-table"))
+        queries.append(("p130_king", ["--paper", "P130", "--id", "king"],
+                        lambda r: r["paper_id"] == "P130" and r["tool_id"] == "king"))
+        queries.append(("p168_king", ["--paper", "P168", "--id", "king"],
+                        lambda r: r["paper_id"] == "P168" and r["tool_id"] == "king"))
         queries.append(("p249_pca", ["--paper", "P249", "--id", "plink2"],
                         lambda r: r["paper_id"] == "P249" and r["tool_id"] == "plink2"))
         queries.append(("p073_pca", ["--paper", "P073", "--id", "plink"],
@@ -577,7 +583,7 @@ def check_searches(command, source, stamp, data, root):
     for name in ("p032_enrichplot", "p032_stringr"):
         assert results[name]["observations"] == results[name]["paper_tool_pairs"] == int(stamp == CURRENT)
     if stamp == CURRENT:
-        for key in ("p249_pca", "p073_pca"):
+        for key in ("p249_pca", "p073_pca", "p130_king", "p168_king", "p130_second_ids"):
             assert results[key]["observations"] == results[key]["paper_tool_pairs"] == 1
         assert results["p073_bars"]["observations"] == 1
         assert results["p073_bars"]["paper_tool_pairs"] == 1

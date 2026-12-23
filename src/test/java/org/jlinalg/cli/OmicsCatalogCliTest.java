@@ -1837,4 +1837,22 @@ class OmicsCatalogCliTest {
         assertTrue(commands.contains("docs/literature/plink-genetic-pca.md"));
         if(paper.equals("P249"))assertTrue(commands.contains("P191 on --engine plink2 --algorithm approx"));
     }
+
+    @ParameterizedTest
+    @CsvSource({"P130","P168","R042"})
+    void kingCandidateReviewIsSeparateFromAutomaticRemoval(String paper)throws IOException {
+        run(0,"--paper",paper,"--id","king");
+        assertEquals(1,totals().get("observations"));
+        var commands=read("tools.tsv");
+        assertTrue(commands.contains("study-stats king-cohorts"));
+        assertTrue(commands.contains("For P130 use --prefer-group NACC after confirming shared identities"));
+        assertTrue(commands.contains("docs/literature/king-cohorts.md"));
+    }
+
+    @org.junit.jupiter.api.Test
+    void p130TableExportHasNoImplicitRemoval() throws IOException {
+        run(0,"--paper","P130","--id","data-table");
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("tools.tsv").contains("king-cohorts --source kin0 to export FID2 and ID2"));
+    }
 }

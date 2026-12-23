@@ -21,6 +21,11 @@ final class StudyStatsCli {
                 Effective test count for one cis region. Put variant first and diploid sample dosages in order.
               eigenmt-adjust
                 Input gene, variant, nominal_p and effective_tests. Minimum per gene then BH across genes.
+              king-cohorts --source kin0|con|seg|king227 --roster TSV --prefer-group LABEL [--review TSV]
+                Read a headered KING report as --input. For the private original Windows runtime
+                use --source king227 --input FILE.bed --king EXE --report seg|con [--timeout SECONDS].
+                Supply FID IID GROUP in roster order. Review pairs before choosing which samples to keep.
+                For P130 check second-ids.txt separately. See docs/literature/king-cohorts.md.
               unrelated --roster TSV (--degree N | --threshold X) [--max-states 1000000]
                 Exact maximum unrelated set. Roster header id. Pair columns id1,id2 and either degree (<=N)
                 or relatedness (>X). Unlisted pairs count as unrelated. Include isolated samples in the roster.
@@ -174,6 +179,7 @@ final class StudyStatsCli {
                 case "simplem" -> "quant";
                 case "eigenmt-adjust" -> "";
                 case "eigenmt" -> "window variance";
+                case "king-cohorts" -> "source roster prefer-group review king report timeout";
                 case "unrelated" -> "roster degree threshold max-states";
                 case "ptdt" -> "child mother father by id";
                 case "ptdt-summary" -> "mean se n";
@@ -203,6 +209,7 @@ final class StudyStatsCli {
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
                 else if (op.equals("eigenmt")) StudyEigenMt.run(pin.path(),dir,opts,manifest);
+                else if (op.equals("king-cohorts")) StudyKingCohorts.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("unrelated")) StudyUnrelated.run(pin.path(),dir,opts,manifest,warnings);
                 else if (Set.of("he","greml-ldms","mph-original").contains(op))
                     StudyHeritability.run(op,pin.path(),dir,opts,manifest,warnings);

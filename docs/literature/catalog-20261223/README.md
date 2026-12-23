@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Review KING matches across cohorts](../king-cohorts.md) with the native Java selector or a private KING 2.2.7 installation. For P130 compare the second-ID export with confirmed overlap before excluding records.
+
 [Fit genetic principal components in Java](../plink-genetic-pca.md) with separate frequency and fitting samples. Check the weights and projection policy. P191 requires the randomized upstream option.
 
 [Draw stacked bars and total counts](../ggplot2/BARS.md) in Java. P073 Figure 3a and its workbook give different totals. Choose the source explicitly.

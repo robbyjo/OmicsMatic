@@ -1,0 +1,327 @@
+{
+  "scope": "Review candidates across two cohorts. No original P130 sample decisions were accessible.",
+  "version": "KING 2.2.7 Windows x86-64",
+  "private_runtime": true,
+  "study_release": "https://doi.org/10.5281/zenodo.11090130",
+  "study_id": "P130",
+  "reviewed_articles": {
+    "P130": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549054.1/PMC11549054.1.xml",
+      "sha256": "e00efd75a02cad1832124959e83265bf1730a2db63e9be61f1a7bd7a1c7937af",
+      "pmcid": "PMC11549054",
+      "doi": "10.1038/s41588-024-01939-9",
+      "matches": [
+        {
+          "index": 68,
+          "sha256": "22d006ae63c752aa9298dae4b8f9a95beb202874726a40a5740d1ecac49edee4"
+        }
+      ],
+      "paragraphs": 94,
+      "supplement": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549054.1/41588_2024_1939_MOESM1_ESM.pdf",
+        "sha256": "0e5479d4d773f86f00159d470bcc55a518122489c59261c3861d00d6495f2342",
+        "page": 3,
+        "bytes": 470954,
+        "page_text_sha256": "8a6665be3cc0d7bcbf891afa79a7e1a897b6f6005915c4dbc7892a738cc0a298"
+      }
+    },
+    "P168": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447103.1/PMC13447103.1.xml",
+      "sha256": "58370632a5383a7b5d8e9a2598ccff1249cbcac2a40f86f2a62afe653989d5d3",
+      "pmcid": "PMC13447103",
+      "doi": "10.1038/s41588-026-02697-6",
+      "matches": [
+        {
+          "index": 43,
+          "sha256": "7983e1639638911ad392921d1709faa10d9d47dc1bad50be061c5d064f5fae68"
+        }
+      ],
+      "paragraphs": 68
+    },
+    "R042": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13391353.1/PMC13391353.1.xml",
+      "sha256": "ba1393fe5055ea0deb5e730a85c8e5c3431ba05e192597c9df9c46fd0b9b6b0c",
+      "pmcid": "PMC13391353",
+      "doi": "10.1038/s41586-026-10532-5",
+      "matches": [],
+      "paragraphs": 56,
+      "supplement": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13391353.1/41586_2026_10532_MOESM1_ESM.pdf",
+        "sha256": "5f12391cc0a709bd39c7d60027faf04d4d3fa7034a2ab83dbbd6c05d766bfff5",
+        "page": 4,
+        "bytes": 7486728,
+        "page_text_sha256": "8a304df7fb8b70a6427392e7765a4dafc37ff7baf03b28f47e564fcc130cdfdd"
+      }
+    }
+  },
+  "reported_data_table_check": "R version 4.4.1 (2024-06-14 ucrt) 1.14.10 2.0.3",
+  "additional_R_inputs": {
+    "data.table_1.14.10.zip": {
+      "url": "https://packagemanager.posit.co/cran/2024-01-15/bin/windows/contrib/4.3/data.table_1.14.10.zip",
+      "sha256": "3b870ef060e9c3c579b1871dc54c5b31fc9c07be4c0dee6c617f7f15c371d71d"
+    },
+    "magrittr_2.0.3.zip": {
+      "url": "https://packagemanager.posit.co/cran/2024-01-15/bin/windows/contrib/4.3/magrittr_2.0.3.zip",
+      "sha256": "d68fea1ddb6e2bcd837bbd6ad30f336d51e4b185c537eaecbe3e1d3d3b434804"
+    }
+  },
+  "limitations": [
+    "R step 10 requires a separate .kin0 report. Neither original command in the controlled comparison wrote that file.",
+    "The R script converted digit-only IDs from 002 003 to 2 3. Java maintained the exact string keys.",
+    "Prepared public controls cannot establish the original overlap count or membership."
+  ],
+  "validation": {
+    "verifier_sha256": "c2c721e39318040c75d7a705acda4d2b629974618d1e917142feb17d454b32b0",
+    "panel_script_sha256": "36f1f9c1b4654f39fd52a5fe2ff5f8268a4f0332e596c5e3e1c5da140a812c70",
+    "paper_guide_sha256": "c1e48a589bfe033211144e8ebe4b1296321b1dc5f063ad34e4ba134967e7ab8a",
+    "control_archive_sha256": "80cd2df5e6ffaf511e70771cc1b2246f2dde3d4bda8d5c906b0fbf59eb324f93",
+    "king_windows_sha256": "bb536db9d357af51d92c626c981f235f9a6b03f5bbf325ad070122b3d1b0b483",
+    "source_archive_sha256": "5995ae4b0997e04da92474023d2b42b63546351b1d8d889875e97e8219ad67d9",
+    "source_R_sha256": "e212044a59cb2d4b82dc9b0f468888b61d4084a2df5884f40fe7b9aa7f509850",
+    "source_shell_sha256": "29be547b25c4f786e30ef017d530b313e8f8f8b4b890c5d79b37038929976468",
+    "reference_versions": "R version 4.6.1 (2026-06-24 ucrt) 1.18.6.1 2.0.5",
+    "historical_cohort_reproduced": false,
+    "panel": {
+      "sha256": {
+        "1000G.EUR.QC.1.bed": "13daae3e06a3e6fd77cc9f5792fc53c8f2ab9ba0c95fef818f78d4d2b7c94287",
+        "1000G.EUR.QC.1.bim": "871f2a9416994d1b4f630f7b6d2afd9b818762c16a3d854ac5cc1b4bb2c2c4a0",
+        "1000G.EUR.QC.1.fam": "a9d7b791e70aec4903a62d11c44d2a9c7fc9104351523c090c6c7f32dbd0c1ce",
+        "expression.gz": "6516de0924d2e2a13a46cbd0b35510acf6e90c3c7d53d22c4243730ede59353a"
+      },
+      "chromosome": 1,
+      "source_variants": 779354,
+      "source_samples": 489,
+      "expression_columns": 462,
+      "intersection": 344,
+      "interval_bp": 4000,
+      "selected_variants": 53960,
+      "variants": 53960,
+      "missing_calls": 0,
+      "distinct_samples": 24,
+      "samples": 28,
+      "group_a": 16,
+      "group_b": 12,
+      "overlaps": 4,
+      "b_before_a": 2,
+      "b_after_a": 2,
+      "cross_cohort_pairs": 192,
+      "outputs": {
+        "cohort.bed": "9164eb92d8669c0cfd972d15fd2165d3d429b1450729f8f626e1f8a3fe8a6b88",
+        "cohort.bim": "37e7d8e9a5c6c227bd5f8f921e035c267a29f764aa0d84517de8c51079696290",
+        "cohort.fam": "9428d3f89b7afdd8f82e44c4525b0650fabf15a22ab05bf26cd5c162a22e33f0",
+        "roster.tsv": "a40d4d5d241dabb97b0d9b915a43e034041dc3371d2e5ac9d3e3d55e23258a1d",
+        "truth.tsv": "63fd0caceb14b8974de5244063061d961eb1086be9b1b8b2ec8668f08cd10b73"
+      }
+    },
+    "screens": {
+      "synthetic-con": {
+        "arguments": [
+          "--duplicate"
+        ],
+        "pairs": 1,
+        "original_sha256": "8080a0332291f04b12503efe9d035343500a0c950299f663e21d874d2b72be66",
+        "second_in_preferred": 1
+      },
+      "synthetic-seg": {
+        "arguments": [
+          "--ibdseg",
+          "--degree",
+          "2"
+        ],
+        "pairs": 1,
+        "original_sha256": "0a6c10e00005dda3eba5f120238c3a35420e6916e49a29c0dc1cf3eb995101f5",
+        "second_in_preferred": 1
+      },
+      "public-con": {
+        "arguments": [
+          "--duplicate"
+        ],
+        "pairs": 4,
+        "original_sha256": "8850aa1f9a7ab0ef225284c7d0b587c1cad4c6e16397e78e4b3f35ef37530149",
+        "second_in_preferred": 2
+      },
+      "public-seg": {
+        "arguments": [
+          "--ibdseg",
+          "--degree",
+          "2"
+        ],
+        "pairs": 4,
+        "original_sha256": "e837dc047f63a33937bfe8ee0cafe82e080acbd787474b92fa778f1026ebb239",
+        "second_in_preferred": 2
+      },
+      "unique-con": {
+        "arguments": [
+          "--duplicate"
+        ],
+        "pairs": 0,
+        "original_sha256": "5678b851752b3706fb21a15376ee24ee4013fc7bf33f33c4c1c344d2135e20cc"
+      }
+    },
+    "projections": {
+      "linux": {
+        "rows": 118,
+        "agrees": true,
+        "java": "b4f49d8aad61664634e5d1491ffe687216c911b7d9c96932275dd447131e3a0b",
+        "r": "b4f49d8aad61664634e5d1491ffe687216c911b7d9c96932275dd447131e3a0b"
+      },
+      "guide": {
+        "rows": 3,
+        "agrees": true,
+        "java": "3173e1b42493af0b18c4ba2414d15ae4a4308d38caabf5c4447c17d6d612c0f6",
+        "r": "3173e1b42493af0b18c4ba2414d15ae4a4308d38caabf5c4447c17d6d612c0f6"
+      },
+      "digits": {
+        "rows": 1,
+        "agrees": false,
+        "java": "e9d6eb13d1182089654df2f124f886275fb689349a11ad452ec02bb991ace1e4",
+        "r": "337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81"
+      },
+      "reversed": {
+        "rows": 4,
+        "agrees": true,
+        "java": "0aba6ca21390ec56aadc1f85cde26458b37fd60adb168ff93ff4e08a20bbf534",
+        "r": "0aba6ca21390ec56aadc1f85cde26458b37fd60adb168ff93ff4e08a20bbf534"
+      }
+    },
+    "comparisons": {
+      "synthetic-con": {
+        "reviewed": true,
+        "rows": 1,
+        "pairs": 1,
+        "kept": 15,
+        "removed": 1
+      },
+      "synthetic-con-reverse": {
+        "reviewed": true,
+        "rows": 1,
+        "pairs": 1,
+        "kept": 15,
+        "removed": 1
+      },
+      "synthetic-seg": {
+        "reviewed": true,
+        "rows": 1,
+        "pairs": 1,
+        "kept": 15,
+        "removed": 1
+      },
+      "synthetic-seg-reverse": {
+        "reviewed": true,
+        "rows": 1,
+        "pairs": 1,
+        "kept": 15,
+        "removed": 1
+      },
+      "public-con": {
+        "reviewed": true,
+        "rows": 4,
+        "pairs": 4,
+        "kept": 24,
+        "removed": 4
+      },
+      "public-con-reverse": {
+        "reviewed": true,
+        "rows": 4,
+        "pairs": 4,
+        "kept": 24,
+        "removed": 4
+      },
+      "public-seg": {
+        "reviewed": true,
+        "rows": 4,
+        "pairs": 4,
+        "kept": 24,
+        "removed": 4
+      },
+      "public-seg-reverse": {
+        "reviewed": true,
+        "rows": 4,
+        "pairs": 4,
+        "kept": 24,
+        "removed": 4
+      },
+      "no-match": {
+        "reviewed": false,
+        "rows": 0,
+        "pairs": 0
+      },
+      "no-match-reviewed": {
+        "reviewed": true,
+        "rows": 0,
+        "pairs": 0,
+        "kept": 12,
+        "removed": 0
+      },
+      "linux": {
+        "reviewed": false,
+        "rows": 118,
+        "pairs": 118
+      },
+      "guide": {
+        "reviewed": true,
+        "rows": 3,
+        "pairs": 3,
+        "kept": 4,
+        "removed": 1
+      },
+      "preview": {
+        "reviewed": false,
+        "rows": 3,
+        "pairs": 3
+      },
+      "digits": {
+        "reviewed": false,
+        "rows": 1,
+        "pairs": 1
+      },
+      "reversed": {
+        "reviewed": true,
+        "rows": 4,
+        "pairs": 3,
+        "kept": 4,
+        "removed": 1
+      },
+      "twin": {
+        "reviewed": true,
+        "rows": 1,
+        "pairs": 1,
+        "kept": 15,
+        "removed": 1
+      }
+    },
+    "recovery": {
+      "headerless": 2,
+      "pending": 3,
+      "missing": 3,
+      "unknown": 2,
+      "wrong-type": 2,
+      "unavailable": 3,
+      "unrecognized": 2,
+      "roster-mismatch": 2,
+      "conflict": 2
+    }
+  },
+  "sensitivity": {
+    "reports": {
+      "con": {
+        "rows": 3,
+        "kept": 23,
+        "removed": 3,
+        "source_sha256": "f31b9c4c8c85aa730308ed3b23e17bb87fbcc699be07860da63a17c2e644b1ab"
+      },
+      "seg": {
+        "rows": 3,
+        "kept": 24,
+        "removed": 2,
+        "source_sha256": "0b9cae100ac4195f3cc8a169e48aeb27411c957264ba119adedd32aedb7a9ed7"
+      }
+    },
+    "verifier_sha256": "991680d061f417293f563f86573526f62217a084839b071b034773fa49a00f5c",
+    "bed_sha256": "91ed0b9c348d26d386ebbb6cb01ad4d5ecd4ad5dc1abb1d7ad67390d976a2d81",
+    "observed_concordance": 0.97675,
+    "partial_match_report": "FS",
+    "partial_match_IBD2": 0.4957,
+    "actual_pedigree_inferred": false
+  }
+}

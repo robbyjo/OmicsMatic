@@ -537,6 +537,13 @@ final class OmicsCatalogCli {
                     + "For P244 use ldsc-tools gleanr-covariance with fitted diagnostics, screen and sample SDs. "
                     + "Check trait order and docs/literature/ldsc-gleanr.md before interpreting overlap. "
                     + "See docs/literature/ldsc-munge/README.md and ldsc-tools --help for regression options.";
+            case "data-table" -> "For P130 use study-stats king-cohorts --source kin0 to export FID2 and ID2 "
+                    + "in report order. Verify identifiers and cohort membership. See docs/literature/king-cohorts.md. "
+                    + "For general table operations use table-tools --help.";
+            case "king" -> "Use study-stats king-cohorts to review duplicate candidates across two cohorts. "
+                    + "For P130 use --prefer-group NACC after confirming shared identities. "
+                    + "Inspect the second-ID export separately. See docs/literature/king-cohorts.md. "
+                    + "For a native kinship screen use plink-tools --task king --help.";
             case "plink2" -> "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
                     + "For P249 review the chromosome 1 panel. Keep P191 on --engine plink2 --algorithm approx. "
                     + "See docs/literature/plink-genetic-pca.md. "
