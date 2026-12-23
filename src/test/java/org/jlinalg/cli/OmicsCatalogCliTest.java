@@ -65,6 +65,17 @@ class OmicsCatalogCliTest {
         assertEquals(2,read("observations.tsv").lines().count());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"P046","P168","P201"})
+    void limmaPointsToAdjustmentAndOriginalModels(String paper) throws IOException {
+        run(0,"--paper",paper,"--id","limma");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("limma-tools remove-batch --matrix"));
+        assertTrue(tools.contains("docs/literature/limma-batch.md"));
+        assertTrue(tools.contains("docs/literature/LIMMA_WORKFLOWS.md"));
+        assertEquals(2,read("observations.tsv").lines().count());
+    }
+
     @Test void p107UsesPairedCohortsBeforePooling() throws IOException {
         run(0,"--paper","P107","--id","metal");
         String tools = read("tools.tsv");

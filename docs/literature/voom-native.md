@@ -1,5 +1,7 @@
 # Native voom for expression and eQTL analysis
 
+Pass the log CPM matrix and optional precision weights to [native batch adjustment](limma-batch.md). Check that you retain your experimental design.
+
 `limma-tools voom` takes a dense count matrix and produces log₂ counts per million (CPM), observation-level precision weights and covariate-adjusted expression. It runs in Java. Use the indicated effect columns to decide which parts of the fitted signal to restore to the weighted residuals.
 
 The statistical reference is [limma 3.68.5](https://github.com/bioc/limma/blob/RELEASE_3_23/R/voom.R). The weighted adjustment follows the [authors' function](https://github.com/LiChen1990/lncRNA_circRNA_eQTL/blob/532bb9334753e4c753ca92c5d8afb34ec6215a97/eQTL_mapping/HBCC.circRNA.eQTL.com.txt#L59-L106) and its [application to circular junctions](https://github.com/LiChen1990/lncRNA_circRNA_eQTL/blob/532bb9334753e4c753ca92c5d8afb34ec6215a97/eQTL_mapping/HBCC.circRNA.eQTL.com.txt#L167-L187) from [P183](https://doi.org/10.1016/j.ajhg.2025.11.012).

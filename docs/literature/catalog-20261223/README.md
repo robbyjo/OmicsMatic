@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Explore native limma batch adjustment](../limma-batch.md) for log RNA and protein measurements, with a paired-donor example from P046.
+
 This edition covers 23 December 2023 through 23 December 2026. It includes 63 Nature, 102 Nature Genetics and 85 American Journal of Human Genetics papers. Each has a distinct PMID, PMCID and DOI.
 
 [Paper list](papers.tsv) · [Tool uses and sources](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Supplementary versions](version-evidence.tsv) · [Tool guides](../toolbox-handover.md)

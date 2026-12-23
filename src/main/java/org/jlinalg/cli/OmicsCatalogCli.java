@@ -177,6 +177,8 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "limma" -> "Use limma-tools remove-batch --matrix log.tsv --batch batch.tsv --design design.tsv --out NEW "
+                    + "for exploratory adjustment. See docs/literature/limma-batch.md and docs/literature/LIMMA_WORKFLOWS.md.";
             case "edger" -> "Use edger-normalize filter --counts counts.tsv --rule filterByExpr --out NEW. "
                     + "Choose published count or CPM thresholds explicitly. Use sum-tech-reps for mapped replicates. "
                     + "See docs/literature/edger-filter.md and docs/literature/EDGER_MODELS.md.";
