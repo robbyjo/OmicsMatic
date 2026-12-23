@@ -1,6 +1,6 @@
 # Cytoscape in six omics studies
 
-Use [term-network](literature/term-network.md) for the P098 weighted GO graph. The [network command](vignettes/network-followup.md) also exports GraphML for inspection. The [original five studies](literature/cytoscape/SOURCE-ROLES.json) and [current catalog](literature/catalog-20261221/tool-uses.tsv) distinguish visualization, saved sessions and app-specific work. Five of the six papers report a version.
+Use [term-network](literature/term-network.md) for the P098 weighted GO graph. The [network command](vignettes/network-followup.md) also exports GraphML for inspection. The [original five studies](literature/cytoscape/SOURCE-ROLES.json) and [current catalog](literature/catalog-20261223/tool-uses.tsv) distinguish visualization, saved sessions and app-specific work. Five of the six papers report a version.
 
 | Paper | Cytoscape | Use in the paper |
 | --- | --- | --- |

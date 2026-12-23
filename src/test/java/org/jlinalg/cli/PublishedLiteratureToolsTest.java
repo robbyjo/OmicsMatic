@@ -4,6 +4,7 @@ package org.jlinalg.cli;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -37,7 +38,7 @@ class PublishedLiteratureToolsTest {
     @CsvSource({"flye,flye inspect", "pilon,pilon changes", "centrimo,centrimo enrich-sites",
             "gtdb-tk,gtdbtk summarize", "winnowmap,winnowmap support"})
     void datedPublication(String label,String operation) throws IOException {
-        for (String version : List.of("20261215","20261220","20261221")) {
+        for (String version : List.of("20261215","20261220","20261221","20261223")) {
             Path folder = tmp.resolve(version);
             invoke(0,"omics-catalog","search","--snapshot",version,"--id",label,"--out",folder.toString());
             String row = Files.readAllLines(folder.resolve("tools.tsv")).get(1);
@@ -48,5 +49,14 @@ class PublishedLiteratureToolsTest {
                 assertTrue(row.contains(operation),row);
             }
         }
+    }
+
+    @Test
+    void defaultSearchMatchesDecember23Tables() throws IOException {
+        Path standard = tmp.resolve("default"), dated = tmp.resolve("20261223");
+        invoke(0,"omics-catalog","search","--out",standard.toString());
+        invoke(0,"omics-catalog","search","--snapshot","20261223","--out",dated.toString());
+        for (String file : List.of("summary.tsv","papers.tsv","observations.tsv","tools.tsv","skipped.tsv"))
+            assertEquals(-1L, Files.mismatch(standard.resolve(file),dated.resolve(file)),file);
     }
 }

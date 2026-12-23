@@ -1,0 +1,190 @@
+{
+  "window": [
+    "2023-12-23",
+    "2026-12-23"
+  ],
+  "previous": "20261221",
+  "baseline": {
+    "papers.tsv": "0175e3a766896e2ba9d6886b5bff15dcd820394beae379578e665c219cf7f88e",
+    "tool-uses.tsv": "d767af8aa7ec49c6166251b2c83b6b8be565a0939fefb334771ea8db7d0d3916",
+    "implementation-status.tsv": "bc35975d4e2755f5137c9b22bcdfcb95c90092acedd3c337357cbec6b1a53670",
+    "version-evidence.tsv": "162e667f5a8bc49a88e835457ab05342220182fa9d960bfe3e012fd26aa9aefa",
+    "../public-source-backlog-20261221.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [
+    "P172"
+  ],
+  "new_tools": [
+    {
+      "tool_id": "deepphewas",
+      "tool": "DeepPheWAS",
+      "project_status": "needs-project-review",
+      "source_publication": "",
+      "public_source_url": "-"
+    },
+    {
+      "tool_id": "zen",
+      "tool": "ZEN",
+      "project_status": "missing",
+      "source_publication": "",
+      "public_source_url": "-"
+    }
+  ],
+  "added": [
+    {
+      "paper": {
+        "paper_id": "R053",
+        "first_publication_date": "2025-06-23",
+        "journal": "American Journal of Human Genetics",
+        "title": "Single-cell transcriptome-wide Mendelian randomization and colocalization analyses uncover cell-specific mechanisms in atherosclerotic cardiovascular disease",
+        "authors": "Ray A, Alabarse P, Malik R, Sargurupremraj M, Bernhagen J, Dichgans M, Baumeister SE, Georgakis MK.",
+        "doi": "10.1016/j.ajhg.2025.06.001",
+        "pmid": "40555237",
+        "pmcid": "PMC12256824",
+        "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12256824/"
+      },
+      "files": {
+        "PMC12256824.1.xml": {
+          "sha256": "bb8e92c8f105e151fcfd89b13ade7fc5a6184439d75a17a10fd8803874ccf9d3",
+          "bytes": 145859,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml",
+          "md5": "2c74c9acedf61801a270cfff56e46f91"
+        },
+        "R053-mmc1.pdf": {
+          "sha256": "60b3d50545d3b9b5daebc3554c33ac05fa89fe535c3eb9e5ce50520a0a0b27a0",
+          "bytes": 1177809,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc1.pdf",
+          "md5": "f3f9129f817887375a2bacfcaaa1b78d"
+        },
+        "R053-mmc2.xlsx": {
+          "sha256": "0660d0d26ff2803b9795c9956c006da81c99f506b3d1adc429d4a9349d83beb7",
+          "bytes": 10389945,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc2.xlsx",
+          "md5": "94b6d874cf3bcac444f6cef2e635e20d"
+        },
+        "R053-mmc3.pdf": {
+          "sha256": "b40d240bb115662b5fb7ad5ab1c718e5d42910e5d956094ea653e4e308102d14",
+          "bytes": 8747860,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc3.pdf",
+          "md5": "0e4f4b985661a4d07f2f15e2c2097f54"
+        }
+      },
+      "xml": "PMC12256824.1.xml",
+      "supplement": "R053-mmc1.pdf",
+      "license": "CC BY",
+      "is_retracted_at_review": false,
+      "observations": [
+        {
+          "tool_id": "twosamplemr",
+          "version": "",
+          "use": "Selected cis-eQTLs at P < 1e-5 and used clump_data to retain instruments with pairwise LD below r² 0.1 in replication analyses.",
+          "section": "Replication instruments",
+          "anchor": {
+            "section": "body",
+            "paragraph": 12,
+            "sha256": "240ddd5faa5b9685d68fe102e8df07c1db84c02175dbcf435e26c30688c1096e"
+          }
+        },
+        {
+          "tool_id": "twosamplemr",
+          "version": "0.6.8",
+          "use": "Aligned exposure and outcome alleles with harmonise_data. Used a Wald ratio for one instrument or inverse-variance weighting for several instruments, then controlled the false discovery rate.",
+          "section": "Mendelian randomization",
+          "anchor": {
+            "section": "body",
+            "paragraph": 15,
+            "sha256": "2d4a80afc60d6ae3a5b344c221e9e1d8d650649f53bee3bb09513afbe2287d78"
+          }
+        },
+        {
+          "tool_id": "review-r",
+          "version": "",
+          "use": "Ran the TwoSampleMR package in R for the discovery analysis across 14 immune cell types. The R version was unspecified.",
+          "section": "Statistical environment",
+          "anchor": {
+            "section": "body",
+            "paragraph": 15,
+            "sha256": "2d4a80afc60d6ae3a5b344c221e9e1d8d650649f53bee3bb09513afbe2287d78"
+          }
+        },
+        {
+          "tool_id": "coloc",
+          "version": "5.2.3",
+          "use": "Applied coloc.abf to replicated associations with one instrument. Used marginal priors of 1e-4 and a shared prior of 1e-5. The threshold for a shared signal was a posterior probability of at least 0.8.",
+          "section": "Single-instrument colocalization",
+          "anchor": {
+            "section": "body",
+            "paragraph": 17,
+            "sha256": "302096bdff693a4aaf6e54bd2f43ebbed3686749179168d0fa0cea5032f5dea3"
+          }
+        },
+        {
+          "tool_id": "coloc",
+          "version": "5.2.3",
+          "use": "Used coloc.susie for associations with multiple instruments and retained the largest posterior probability for a shared signal across credible sets.",
+          "section": "Multiple-instrument colocalization",
+          "anchor": {
+            "section": "body",
+            "paragraph": 17,
+            "sha256": "302096bdff693a4aaf6e54bd2f43ebbed3686749179168d0fa0cea5032f5dea3"
+          }
+        },
+        {
+          "tool_id": "deepphewas",
+          "version": "",
+          "use": "Assigned UK Biobank phenotypes from hospital and death records. The study required more than one matching ICD-10 code per case, excluded sex-specific phenotypes and retained 1,312 phenotypes with at least 100 cases each.",
+          "section": "Phenome-wide analysis",
+          "anchor": {
+            "section": "body",
+            "paragraph": 18,
+            "sha256": "8580c8e011c3c4590d18a607dc9bffe1527d3d67274e9043fe34b765e4800d0a"
+          }
+        },
+        {
+          "tool_id": "seurat",
+          "version": "5.1.0",
+          "use": "Filtered cells from 15 carotid plaques, normalized and scaled expression, selected features and integrated samples with anchors. Used principal components for clustering and markers for annotation.",
+          "section": "Single-cell expression",
+          "anchor": {
+            "section": "body",
+            "paragraph": 19,
+            "sha256": "53f00f4c54fd724ffcf39e5c423841749ce23465dcedc232a7dc4041b5e9092a"
+          }
+        },
+        {
+          "tool_id": "umap",
+          "version": "",
+          "use": "Visualized integrated single-cell expression profiles from the 15 carotid plaque samples in two dimensions. The authors did not identify a separate UMAP release.",
+          "section": "Figure S3",
+          "anchor": {
+            "section": "supplement",
+            "page": 4,
+            "sha256": "4891370b7491d136db213b6c2ad6addd34a745d7bf45b591031d1c4b54e9f4ed"
+          }
+        },
+        {
+          "tool_id": "zen",
+          "version": "3.3",
+          "use": "Recorded and processed carotid plaque images acquired with a ZEISS LSM 980 confocal microscope.",
+          "section": "Confocal imaging",
+          "anchor": {
+            "section": "body",
+            "paragraph": 20,
+            "sha256": "e9bdabe2578e2954d893d18d0cc80b37caaf0c67b246f0512fc6a50091d887dc"
+          }
+        },
+        {
+          "tool_id": "review-locuszoom",
+          "version": "",
+          "use": "Displayed regional associations around LIPA for monocyte expression, coronary artery disease and large artery stroke to illustrate colocalization.",
+          "section": "Figure 4A",
+          "anchor": {
+            "section": "body",
+            "paragraph": 34,
+            "sha256": "bbd15e63e38cc873f66e6d15f5441cac77171594d22c7500e58b159d38dadcab"
+          }
+        }
+      ]
+    }
+  ]
+}

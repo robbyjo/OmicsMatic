@@ -244,7 +244,7 @@ tasks.named('sourcesJar') {
     from(ibdseqDir) { into 'third-party/ibdseq' }
 }
 tasks.named('processResources') {
-    ['20261215', '20261220', '20261221'].each { snapshot ->
+    ['20261215', '20261220', '20261221', '20261223'].each { snapshot ->
         from("docs/literature/catalog-$snapshot") {
             include 'papers.tsv', 'tool-uses.tsv', 'implementation-status.tsv', 'version-evidence.tsv'
             into "org/jlinalg/catalog-$snapshot"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the December 21 edition without downloading any literature."""
+"""Check the December 21 and 23 editions without downloading any literature."""
 import json
 import unittest
 
@@ -106,6 +106,41 @@ class WindowTest(unittest.TestCase):
     def test_positive_page_required(self):
         self.review["added"][-1]["observations"][-1]["anchor"]["page"] = 0
         self.assertRaisesRegex(ValueError, "Invalid evidence location", self.rebuild)
+
+
+class December23WindowTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261223"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261221"
+
+    def test_exact_rebuild_and_study_turnover(self):
+        rebuilt = build(self.previous, self.review)
+        for name, data in rebuilt.items():
+            self.assertEqual(data, (self.folder / name).read_bytes())
+        self.assertEqual(["P172"], self.review["retired"])
+        uses = rebuilt["tool-uses.tsv"].decode().splitlines()[1:]
+        prior = (self.previous / "tool-uses.tsv").read_text(encoding="utf-8").splitlines()[1:]
+        kept = [s for s in prior if not s.startswith("P172\t")]
+        self.assertEqual(4328, len(kept))
+        self.assertEqual(kept, uses[:len(kept)])
+        self.assertEqual(["R053"] * 10, [row.split("\t")[0] for row in uses[len(kept):]])
+        self.assertEqual(1, sum("mmc1.pdf#page=4" in s and "supplement page 4" in s for s in uses[-10:]))
+
+    def test_unapproved_retirement(self):
+        self.review["retired"].append("P072")
+        self.assertRaisesRegex(ValueError, "Retirement list", build, self.previous, self.review)
+
+    def test_reject_duplicate_article_identifier(self):
+        earlier = (self.previous / "papers.tsv").read_text(encoding="utf-8").splitlines()
+        first_doi = earlier[1].split("\t")[earlier[0].split("\t").index("doi")]
+        self.review["added"][0]["paper"]["doi"] = first_doi
+        self.assertRaisesRegex(ValueError, "Duplicate or missing doi", build, self.previous, self.review)
+
+    def test_reject_invalid_supplement_location(self):
+        item, = [o for o in self.review["added"][0]["observations"] if o["anchor"]["section"] == "supplement"]
+        item["anchor"]["page"] = 0
+        self.assertRaisesRegex(ValueError, "Invalid evidence location", build, self.previous, self.review)
 
 
 if __name__ == "__main__":

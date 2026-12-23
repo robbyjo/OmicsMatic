@@ -1,0 +1,43 @@
+# Omics and GWAS tools in 250 papers
+
+This edition covers 23 December 2023 through 23 December 2026. It includes 63 Nature, 102 Nature Genetics and 85 American Journal of Human Genetics papers. Each has a distinct PMID, PMCID and DOI.
+
+[Paper list](papers.tsv) · [Tool uses and sources](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Supplementary versions](version-evidence.tsv) · [Tool guides](../toolbox-handover.md)
+
+**Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, nine needing review and three excluded by the user. These affect 67 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
+
+## Find an analysis
+
+Use a fresh output directory for each search. Replace `omicsmatic.jar` with the executable JAR path. Searches run offline and do not start the listed software.
+
+```sh
+java -jar omicsmatic.jar omics-catalog search --out catalog --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --paper R053 --out cardiovascular --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --paper PMC12256824 --id coloc --release 5.2.3 --out coloc --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --snapshot 20261221 --paper P172 --out max-study --no-config --no-log
+```
+
+The catalog links 4,338 uses to 3,928 distinct paper–tool pairs and 1,039 labels. A single tool can have several roles in a study. The 923 labels with a tested operation include 521 native Java subsets and 402 adapters. They occur in 4,024 records. Check the supported operation, software version and required inputs before treating a study workflow as reproducible. The remaining 93 labels outside the tested and skipped groups cover 63 external annotations, 23 aliases, two existing lookups, four runtimes and one existing adapter.
+
+A blank version means the source did not identify a release. Eight of the 158 supplementary version citations differ from the main entry. Review both sources before choosing a version. For SKIP3 restore the catalog files. For FAIL2 check the options or malformed data and retry with a fresh output path.
+
+## What changed
+
+[Ray et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12256824/) joined the catalog as R053. The study analyzes single-cell expression and cardiovascular GWAS data. Its ten entries distinguish the following operations.
+
+| Tool or runtime | Use and scope |
+| --- | --- |
+| TwoSampleMR 0.6.8 and R | The authors used clumping for replication instruments, harmonized alleles and selected a Wald ratio or inverse-variance weighting by instrument count. The paper identifies the discovery package version. It gives no separate clumping or R release. |
+| coloc 5.2.3 | The single-instrument analysis used `coloc.abf`. For multiple instruments the authors used `coloc.susie` and the maximum posterior probability for a shared signal across credible sets. |
+| DeepPheWAS | The authors assigned UK Biobank phenotypes using hospital and death records. **Skip this assignment** until the mapping, exclusions, software and authorized cohort are available. The separate PheWAS R package cannot establish this workflow. |
+| Seurat 5.1.0 and UMAP | The authors integrated single-cell data from 15 carotid plaques and visualized the cells in two dimensions. [Figure S3](https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc1.pdf#page=4) reports UMAP without a separate release. |
+| ZEISS ZEN 3.3 | **Skip acquisition and processing** without compatible equipment and a user-supplied licensed installation. The study used a ZEISS LSM 980 microscope. |
+| LocusZoom | Figure 4A displays regional associations for monocyte LIPA expression and two cardiovascular outcomes. |
+
+P172 was published on 22 December 2023 and falls outside the current window. Its 11 observations remain searchable in the [December 21 catalog](../catalog-20261221/README.md). The 249 retained papers keep all 4,328 of their uses and all 158 supplementary version citations. Select `--snapshot 20261221`, `20261220` or `20261215` to query prior editions.
+
+## Reproduce the review
+
+[Review decisions and hashes](review.json) identify the four source files, nine article paragraph links and one PDF page link. The open-source pipeline is mentioned in the article's availability statement. This alone does not establish a separate execution of the repository. The P086 correction and the limits of the [DESeq2 validation](../deseq2-vst.md) still apply.
+
+Run `python tools/literature/roll_catalog.py --edition 20261223` from the repository root to reconstruct and verify the tables. For source checks, install `pypdf==6.12.0` where permitted, save the versioned files under the names listed in `review.json` and add `--sources DIRECTORY`. The checker verifies all four checksums and the one-based paragraph and page references. Run `python docs/literature/omics-catalog/verify.py --jar PATH --out check.json` with a new destination to check the packaged resources and searches across all four editions.

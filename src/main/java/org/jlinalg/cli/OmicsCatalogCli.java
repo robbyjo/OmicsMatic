@@ -14,7 +14,7 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 /** Offline search of the paper, observation, implementation and supplementary version indexes. */
 final class OmicsCatalogCli {
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -555,6 +555,10 @@ final class OmicsCatalogCli {
             case "cytof_software" ->
                     "Skip CyTOF 7.1 acquisition without the instrument and software. For existing MCD v2 files, "
                     +"use imc-prepare list, then export or convert with --acquisition ID. See docs/literature/mcd.md.";
+            case "deepphewas" -> "Skip DeepPheWAS assignment until the original software and phenotype definitions are verified. "
+                    + "R053 requires an authorized cohort, the matching ICD-10 mapping and exclusions. The PheWAS R package is separate.";
+            case "zen" -> "Skip ZEN acquisition and processing. R053 used ZEISS ZEN 3.3 with an LSM 980. "
+                    + "Users need compatible equipment and their own licensed software.";
             case "review-nis-elements-basic-research" ->
                     "Skip acquisition without the required instrument and software. Offline analysis cannot verify acquisition.";
             default -> "";
