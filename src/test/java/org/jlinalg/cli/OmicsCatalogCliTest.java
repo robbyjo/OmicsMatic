@@ -125,6 +125,22 @@ class OmicsCatalogCliTest {
         String tools = read("tools.tsv");
         assertTrue(tools.contains("clusterprofiler\t"));
         boolean added = snapshot.equals("20261223");
+        for (var id : List.of("enrichplot", "stringr")) {
+            assertEquals(added, tools.contains(id + "\t" + id + "\tnative-subset-validated\t"));
+        }
+        var scripts = read("observations.tsv").lines()
+                .filter(s -> s.contains("Statistical_analyses.zip")).toList();
+        assertEquals(added ? 12 : 0, scripts.size());
+        if (added) {
+            assertEquals(53, totals().get("observations"));
+            assertEquals(51, totals().get("paper_tool_pairs"));
+            assertEquals(2, scripts.stream().filter(s -> s.contains("\tdeseq2\t") ||
+                    s.contains("\trtracklayer\t")).count());
+            assertTrue(scripts.stream().anyMatch(s -> s.contains("#L45,L46") && s.contains("MYC_UP.V1_UP")));
+            assertTrue(scripts.stream().anyMatch(s -> s.contains("#L145") && s.contains("str_extract")));
+            assertTrue(tools.contains("S18 alone cannot reconstruct the plot"));
+            assertTrue(tools.contains("--pattern '[^-]+'"));
+        }
         assertEquals(added, tools.contains("pathfindr\tpathfindR\tnative-subset-validated\t"));
         var matches = read("observations.tsv").lines().filter(s -> s.contains("\tP032\tpathfindr\t")).toList();
         assertEquals(added ? 1 : 0, matches.size());
@@ -1382,13 +1398,15 @@ class OmicsCatalogCliTest {
         assertEquals(!december23,ids.contains("P172"));
         assertEquals(december23,ids.contains("R053"));
         if (december23) {
-            assertEquals(Map.of("papers",250,"labels",1041,"paper_tool_pairs",3930,"observations",4340,
+            assertEquals(Map.of("papers",250,"labels",1043,"paper_tool_pairs",3940,"observations",4352,
                     "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
             var prior = Path.of("docs","literature","catalog-20261221","implementation-status.tsv");
             var retained = new HashSet<String>();
             Files.readAllLines(prior).stream().skip(1).forEach(s -> retained.add(s.split("\t",2)[0]));
             assertTrue(retained.add("deepphewas"));
             assertTrue(retained.add("pathfindr"));
+            assertTrue(retained.add("enrichplot"));
+            assertTrue(retained.add("stringr"));
             assertTrue(retained.add("snftool"));
             assertTrue(retained.add("zen"));
             var current = new HashSet<String>();

@@ -1,0 +1,426 @@
+{
+  "scope": [
+    "enrichplot gseaplot panels on supplied ranks and exact memberships, plus stringr first matches for fixed text or one repeated character class.",
+    "The unmodified DOSE and enrichplot functions run with a minimal R object and separate ggplot2 panels. SVG layout is independent. No claim of pixel equivalence or original GSEA inference.",
+    "S18 set sizes and leading edges do not establish the full rankings and memberships. The six labels were verified separately against stringr."
+  ],
+  "versions": {
+    "DOSE": "3.30.5",
+    "enrichplot": "1.24.4",
+    "stringr": "1.6.0",
+    "ggplot2": "4.0.3",
+    "R": "4.6.1",
+    "releases_confirmed_for_original_run": false
+  },
+  "study": {
+    "paper_id": "P032",
+    "doi": "10.1038/s41586-024-08314-y",
+    "original_run_reproduced": false,
+    "archives": {
+      "tables": {
+        "name": "data_tables.zip",
+        "bytes": 57967623,
+        "sha256": "dc9e2efb04d24f1a6d4b8db6a8b1d5cd01c935777c3740088be339de5b5062b4",
+        "url": "https://zenodo.org/api/records/13924126/files/data_tables.zip/content"
+      },
+      "scripts": {
+        "name": "Statistical_analyses.zip",
+        "bytes": 32489,
+        "sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+        "url": "https://zenodo.org/api/records/13924126/files/Statistical_analyses.zip/content"
+      }
+    },
+    "script02": {
+      "name": "Statistical_analyses/02_DESeq2_H3K27ac_CUTnRUN_KOs_5000bp.R",
+      "bytes": 24708,
+      "sha256": "bad97e46cc202c6ad0ebce7f217b0176d483cc651b2a8edbbda7191db33382d5",
+      "lines": [
+        2,
+        36,
+        136,
+        145
+      ],
+      "variable": "koL_tf",
+      "function": "stringr::str_extract",
+      "pattern": "[^-]+",
+      "input_count": 6,
+      "output": "labels.tsv",
+      "labels_sha256": "f63c77b4a4735901a5584bd51d0c02382f3a541f3acadb8e3ec957415338338d"
+    },
+    "script10": {
+      "name": "Statistical_analyses/10_GSEA_analysis_MED12_KO.R",
+      "bytes": 2354,
+      "sha256": "6e43f327290353b2f9357ece08b3ced83062269c72ae57d02351811ee2cd588f",
+      "lines": [
+        3,
+        13,
+        20,
+        21,
+        24,
+        25,
+        28,
+        29,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41,
+        45,
+        46
+      ],
+      "function": "enrichplot::gseaplot",
+      "by": "all",
+      "geneSetID": "MYC_UP.V1_UP",
+      "title": "MYC_UP.V1_UP",
+      "unfiltered_source": "20230119_DESeq2_output_independent_comparisons.csv",
+      "unfiltered_source_in_supplied_archives": false,
+      "ranking": "Nonmissing log2FoldChange named by gene_name, sorted descending within each condition.",
+      "membership": "Human msigdbr gs_name and gene_symbol. Exact version unreported."
+    },
+    "s18": {
+      "name": "data_tables/S18_GSEA_output_clusterprofiler_MED12_KO.xlsx",
+      "bytes": 194770,
+      "sha256": "a82c6d0462e6becae90b62ef8d37484de24a6d81361e39ca7d947b493eadb802",
+      "sheet": "20240515_GSEA_output_clusterpro",
+      "rows": 573,
+      "unique_terms": 525,
+      "by_condition": {
+        "Resting": {
+          "rows": 376,
+          "positive_ES": 178,
+          "negative_ES": 198,
+          "repeated_core_tokens_rows": 5
+        },
+        "Stimulated": {
+          "rows": 197,
+          "positive_ES": 29,
+          "negative_ES": 168,
+          "repeated_core_tokens_rows": 6
+        }
+      }
+    },
+    "targets": {
+      "Resting": {
+        "excel_row": 44,
+        "ID": "MYC_UP.V1_UP",
+        "setSize": 159,
+        "enrichmentScore": -0.51698069948255,
+        "NES": -2.01713963588167,
+        "pvalue": 1.916974207846317e-08,
+        "p.adjust": 1.116971832036964e-05,
+        "qvalue": 1.0629000197728049e-05,
+        "rank": 3485,
+        "leading_edge": "tags=58%, list=13%, signal=50%",
+        "core_token_count": 92,
+        "distinct_core_tokens": 92,
+        "marker_rank": null
+      },
+      "Stimulated": {
+        "excel_row": 442,
+        "ID": "MYC_UP.V1_UP",
+        "setSize": 161,
+        "enrichmentScore": -0.468992830963928,
+        "NES": -1.70423257191029,
+        "pvalue": 4.129880248058293e-05,
+        "p.adjust": 0.0160226646300821,
+        "qvalue": 0.0150708860744527,
+        "rank": 9327,
+        "leading_edge": "tags=65%, list=35%, signal=42%",
+        "core_token_count": 104,
+        "distinct_core_tokens": 104,
+        "marker_rank": null
+      }
+    },
+    "warnings": [
+      "S18 contains reported statistics. The two original GSEA plots remain unverified.",
+      "Recover the full unfiltered ranked input and exact msigdbr release or saved GSEA objects. Do not use the significant-only S6 table.",
+      "S18 core_enrichment contains leading-edge tokens only. Eleven rows contain repeated tokens. These lists cannot recover complete memberships.",
+      "S18 rank is a result statistic. Compute the plot marker as the first position closest to the reported ES on the complete running curve.",
+      "Script 02 labels are a separate string extraction fixture. They are unrelated to the plotted ranking."
+    ]
+  },
+  "validation": {
+    "reference_sha256": "1249157500fabe26d2122de6e243e10423cb0def29130e8a09a886e4e73a34db",
+    "verifier_sha256": "d771beab6d911aed59583f9fc749168ac35c2019acb8f7c7aef683c28a4154d5",
+    "sources": {
+      "gsea.R": [
+        "https://raw.githubusercontent.com/bioc/DOSE/f2882c1bf60496619a3ff40b434ade673ee0c460/R/gsea.R",
+        "272c4e6db86f4231c37b97196c44c6cc1173fb8597543ab3351ad56191b34412"
+      ],
+      "theme.R": [
+        "https://raw.githubusercontent.com/bioc/DOSE/f2882c1bf60496619a3ff40b434ade673ee0c460/R/simplot.R",
+        "230200c5ea572734ca34e9160b24286063020c58a3513866017995dda45805dc"
+      ],
+      "gseaplot.R": [
+        "https://raw.githubusercontent.com/bioc/enrichplot/ae4470158b2c3e423ef997cb2b7e2ae423ac5b01/R/gseaplot.R",
+        "1a0b9baf6a2e193f3c81c82fbffd3dc167dafc7505793f7cff790c780e979b38"
+      ],
+      "geneList.rda": [
+        "https://raw.githubusercontent.com/bioc/DOSE/f2882c1bf60496619a3ff40b434ade673ee0c460/data/geneList.rda",
+        "701376a57945475bd7e364dd2cda97c3780833dd23c9b8f7c5bb48bf62afac05"
+      ],
+      "DGN_PATHID2EXTID.rda": [
+        "https://raw.githubusercontent.com/bioc/DOSE/f2882c1bf60496619a3ff40b434ade673ee0c460/data/DGN_PATHID2EXTID.rda",
+        "3ac866f95e64c5167de5efa6acc8a63b852a7c20d5e71eff4e08d70df5936115"
+      ]
+    },
+    "modes": [
+      "all",
+      "preranked",
+      "runningScore"
+    ],
+    "study_label_rows": 6,
+    "labels": {
+      "class": {
+        "rows": 25,
+        "matches": 21,
+        "sha256": "d560522cd66d9a6240d2a5d9e5502869c65853ee1283a9c9d0a5b85c55021f9c"
+      },
+      "word": {
+        "rows": 25,
+        "matches": 19,
+        "sha256": "ee7293ef2016a1cdefd3af73789724b574d96f6e5c92cf402c1bef454f0ead9b"
+      },
+      "literal": {
+        "rows": 25,
+        "matches": 2,
+        "sha256": "cfa3867e8beef90a6ff51484fcab51760a00c92e3df5cd4703d7aebb3923be2b"
+      }
+    },
+    "plots": {
+      "dose-15": {
+        "reference": {
+          "term": "C0000921",
+          "ranked": "12495",
+          "hits": "21",
+          "computed_es": "-0.29387158657978474",
+          "reported_es": "-0.29387158657978474",
+          "marker_rank": "12452",
+          "exponent": "1"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 2.220446049250313e-16,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "3658ef0bf542336ed1fb7cd64e41b18bc7855f18819fe0eec23c43e378972845",
+          "curve.tsv": "68061f2db473c9d515220049a2a30c070607b98fbb8482acb1ff265b8ceb69de"
+        }
+      },
+      "dose-50": {
+        "reference": {
+          "term": "C0000731",
+          "ranked": "12495",
+          "hits": "90",
+          "computed_es": "-0.22742961961570041",
+          "reported_es": "-0.22742961961570041",
+          "marker_rank": "11788",
+          "exponent": "1"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 0,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "142e4cf82e95d0c64453f7b4839b0baafa27e74bed08a33bd3c5b2308feacfbf",
+          "curve.tsv": "8e25a21f3c7235fe1817b9a11c761c32b086452d933d96a2453d20c2a46e5538"
+        }
+      },
+      "dose-150": {
+        "reference": {
+          "term": "C0000737",
+          "ranked": "12495",
+          "hits": "248",
+          "computed_es": "-0.20697649273982155",
+          "reported_es": "-0.20697649273982155",
+          "marker_rank": "10130",
+          "exponent": "1"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 0,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "eab45e5d90bc698d4b85b95d371a8561a0164002446ce89b1430402bb5250d86",
+          "curve.tsv": "4dd567b2ff78f6831734077a8b4fb02b6350cee39d44f17f003d0aaaca9e5a93"
+        }
+      },
+      "dose-400": {
+        "reference": {
+          "term": "C0001973",
+          "ranked": "12495",
+          "hits": "486",
+          "computed_es": "-0.31392772388832235",
+          "reported_es": "-0.31392772388832235",
+          "marker_rank": "10249",
+          "exponent": "1"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 2.220446049250313e-16,
+          "ymin": 6.938893903907228e-18,
+          "ymax": 6.938893903907228e-18
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "5a182a1196c902afd439470fcb03e843f1b18fdb8ccec7a07783fdc443f7f708",
+          "curve.tsv": "4ab760e7def879c2e93fd996cb069a3183d7de7d70034c446e3d8138dd8f5922"
+        }
+      },
+      "positive": {
+        "reference": {
+          "term": "P",
+          "ranked": "8",
+          "hits": "3",
+          "computed_es": "0.81818181818181812",
+          "reported_es": "0.81818181818181812",
+          "marker_rank": "2",
+          "exponent": "1"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 0,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "91213c4d2d75d3e71d36cda998e936b4597e0889af6a6dc106828bbabec99182",
+          "curve.tsv": "347c159678b880eaeaca516fca3fcc1bc4f744aedeb30efbf0607c26b9cf0f42"
+        }
+      },
+      "negative": {
+        "reference": {
+          "term": "N",
+          "ranked": "8",
+          "hits": "3",
+          "computed_es": "-0.91836734693877553",
+          "reported_es": "-0.91836734693877553",
+          "marker_rank": "6",
+          "exponent": "2"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 0,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "b56cf9a6975e71948ddb877bc8250fa27d34f16173d380a0224328cac0058fd7",
+          "curve.tsv": "05b628c2aaa685d503aaed252c3b7e72275ab5ccb85dbb88ee2dcb8ced5b8ba1"
+        }
+      },
+      "unweighted": {
+        "reference": {
+          "term": "U",
+          "ranked": "8",
+          "hits": "3",
+          "computed_es": "0.59999999999999998",
+          "reported_es": "0.59999999999999998",
+          "marker_rank": "5",
+          "exponent": "0"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 0,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "14e27fa381a6bf45e0f6f4ba1f2700c3e1d5a3951eaffb5813857a4c2d6949f2",
+          "curve.tsv": "e1480a18df2f48aaab1809f4e04c9298f3ba4b745ee943b478717cbdafae22e5"
+        }
+      },
+      "closest": {
+        "reference": {
+          "term": "C",
+          "ranked": "8",
+          "hits": "3",
+          "computed_es": "0.63361474909538251",
+          "reported_es": "0.13",
+          "marker_rank": "5",
+          "exponent": "0.5"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 0,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "58d54db11ae02a076527b0f68decc8dc3aef6543833cc7b101433bd62068e187",
+          "curve.tsv": "26eb3f47dbf03f9778ea5425e7ba0313f9512080eb576c0156fdeee78dab175c"
+        }
+      },
+      "tie": {
+        "reference": {
+          "term": "T",
+          "ranked": "4",
+          "hits": "2",
+          "computed_es": "-0.5",
+          "reported_es": "0",
+          "marker_rank": "2",
+          "exponent": "0"
+        },
+        "max_absolute_error": {
+          "geneList": 0,
+          "runningScore": 0,
+          "ymin": 0,
+          "ymax": 0
+        },
+        "same_tables_in_all_modes": {
+          "summary.tsv": "b89949c41a512a91845816d7ef1f7f52d58afaaa338061a2660bcb80fa135b0b",
+          "curve.tsv": "64c38a03896db42720af06fb62a553766d4b42d5e0b2c59b5e00c826398f0b0e"
+        }
+      }
+    },
+    "exit_codes": {
+      "missing": 3,
+      "invalid": 2
+    },
+    "study_check": {
+      "exits": {
+        "normal": 0,
+        "unavailable": 3,
+        "swapped": 2
+      },
+      "outputs": {
+        "labels.tsv": "f63c77b4a4735901a5584bd51d0c02382f3a541f3acadb8e3ec957415338338d",
+        "reported.tsv": "4ba2a09464b08b86a7401b2ab387a11435289b478508a883d7cb22f74ce6e73a",
+        "study.json": "9c79aee24f378a97fa47bd27b5f8127103e4ba256ac47f3a9fe7ecfcc75e575f"
+      },
+      "source": "f1905e4e7ec55c522800950296b2aa7082fc67f9e3d05fd5b8abd16ec669fae7"
+    },
+    "study_reproduced": false,
+    "cases": 9,
+    "checked_positions": 50016,
+    "largest_absolute_error": 2.220446049250313e-16,
+    "checked_svgs_per_jar": 27,
+    "identical_svg_bytes_across_packages": true,
+    "same_cli_table_bytes_across_packages": true,
+    "score_to_plot": {
+      "term": "C0000737",
+      "ranked": "12495",
+      "hits": "248",
+      "computed_es": "-0.20697649273982155",
+      "reported_es": "-0.2069764927397727",
+      "marker_rank": "10130"
+    },
+    "score_to_plot_absolute_difference": 4.884981308350689e-14,
+    "source_files": {
+      "src/main/java/org/jlinalg/cli/EnrichmentToolsCli.java": "8451777525dce1751aac68f4ff3cfba1fdf13a16936ba8a036a4e192d86a8393",
+      "src/main/java/org/jlinalg/cli/GseaPlotCli.java": "c26b4cc4c18d67b42b8719da4a185819add9527aa9b107cc95edd8a1670d9ab9",
+      "src/main/java/org/jlinalg/enrichment/GseaPlot.java": "2059eba382845ea6f3be6495c188ed80103aef7aae453667a3abee7169f5d205",
+      "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "b20f3526768ec34519ca061b9eceda6425b69dc0a35b4dd1b901a6ec7018bc0e",
+      "src/main/java/org/jlinalg/cli/StringExtractCli.java": "dcdf77c5b318901ff066821246a9ee706b2528066f8d0d200f57c8a1ef103ec0",
+      "tools/literature/gseaplot/study.py": "f1905e4e7ec55c522800950296b2aa7082fc67f9e3d05fd5b8abd16ec669fae7",
+      "tools/literature/gseaplot/reference.R": "1249157500fabe26d2122de6e243e10423cb0def29130e8a09a886e4e73a34db",
+      "tools/literature/gseaplot/verify.py": "d771beab6d911aed59583f9fc749168ac35c2019acb8f7c7aef683c28a4154d5"
+    }
+  }
+}

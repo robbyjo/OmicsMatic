@@ -42,6 +42,20 @@
       "project_status": "native-subset-validated",
       "source_publication": "published",
       "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/enrichment/PathfindR.java"
+    },
+    {
+      "tool_id": "enrichplot",
+      "tool": "enrichplot",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/enrichment/GseaPlot.java"
+    },
+    {
+      "tool_id": "stringr",
+      "tool": "stringr",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/StringExtractCli.java"
     }
   ],
   "added": [
@@ -223,6 +237,138 @@
       "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/PMC11754113.1.xml",
       "source_sha256": "44df1e91dbc025680203535757e487d29cfe251baab78512eeda7d08aa9c018a",
       "source_file": "P032.xml"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "limma",
+      "version": "",
+      "use": "Removed donor or batch effects from variance-stabilized measurements with removeBatchEffect before principal component analysis.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/09_DESeq2_Teff_H3K4me1-3_SELA_treated.R#L476,L564",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "review-biocparallel",
+      "version": "",
+      "use": "Configured parallel differential expression calculations using MulticoreParam with ten workers for DESeq2.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R#L79,L87,L95,L103",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "review-ggrepel",
+      "version": "",
+      "use": "Positioned labels with geom_text_repel to reduce overlap in a statistical plot.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/01_write_signficiant_hits_table.R#L131",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "readxl",
+      "version": "",
+      "use": "Imported the S6 worksheet with read_excel before the enrichment analysis.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/06_PathfindR_analysis_bulk_RNAseq.R#L11",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "dplyr",
+      "version": "",
+      "use": "Filtered S6 by adjusted P value, selected and renamed three pathfindR input columns and subset the table by condition.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/06_PathfindR_analysis_bulk_RNAseq.R#L12,L44,L64",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "tibble",
+      "version": "",
+      "use": "Converted result row names to a gene_id column with rownames_to_column.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R#L125,L129,L133,L137",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "tidyr",
+      "version": "",
+      "use": "Reshaped normalized count summaries from wide to long and back with gather and spread.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/05_normalize_gene_counts_aavs1_conditions.R#L70,L79",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "readr",
+      "version": "",
+      "use": "Read count and sample metadata files with read_delim.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R#L18,L38",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "deseq2",
+      "version": "",
+      "use": "Applied vst to counts and inspected variation across samples with plotPCA after covariate adjustment.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/09_DESeq2_Teff_H3K4me1-3_SELA_treated.R#L474,L478,L562,L571",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "rtracklayer",
+      "version": "",
+      "use": "Imported the GENCODE v41 basic annotation GTF to associate counts with gene annotations.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/03_DESeq2_MED_KO_bulk_RNAseq.R#L25",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "enrichplot",
+      "version": "",
+      "use": "Plotted ranked metrics and running enrichment scores for MYC_UP.V1_UP in resting and stimulated samples using gseaplot with both panels.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/10_GSEA_analysis_MED12_KO.R#L45,L46",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "stringr",
+      "version": "",
+      "use": "Extracted the first nonempty run of characters other than a hyphen from each condition label using str_extract before assembling sample names.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Statistical_analyses/02_DESeq2_H3K27ac_CUTnRUN_KOs_5000bp.R#L145",
+      "source_url": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "source_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+      "source_file": "P032-scripts.zip"
     }
   ]
 }

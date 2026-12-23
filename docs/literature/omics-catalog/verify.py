@@ -301,14 +301,24 @@ def latest_transition(old, new, review):
     assert len(old["records"]) - len(preserved) == 11
     tail = new["records"][len(preserved):]
     additional = check_appended(tail, review, preserved, new["metadata"])
-    assert additional == 2
-    incoming, fusion, enrichment = tail[:-additional], tail[-2], tail[-1]
+    assert additional == 14
+    incoming = tail[:-additional]
+    fusion, enrichment = tail[10:12]
+    scripts = tail[12:]
+    assert [r["tool_id"] for r in scripts] == [
+        "limma", "review-biocparallel", "review-ggrepel", "readxl", "dplyr", "tibble", "tidyr", "readr",
+        "deseq2", "rtracklayer", "enrichplot", "stringr"]
+    for row in scripts:
+        assert row["paper_id"] == "P032" and not row["version"]
+        assert row["source_url"] == "https://zenodo.org/records/13924126/files/Statistical_analyses.zip"
+        assert row["evidence_kind"] == "released analysis code" and "#L" in row["evidence_section"]
+    assert sum(row["paper_id"] == "P032" for row in new["records"]) == 53
     assert len(incoming) == 10 and {r["paper_id"] for r in incoming} == {"R053"}
     assert [r["tool_id"] for r in incoming] == [
         "twosamplemr", "twosamplemr", "review-r", "coloc", "coloc", "deepphewas", "seurat", "umap",
         "zen", "review-locuszoom"]
     introduced = sorted(new["metadata"].keys() - old["metadata"].keys())
-    assert introduced == ["deepphewas", "pathfindr", "snftool", "zen"]
+    assert introduced == ["deepphewas", "enrichplot", "pathfindr", "snftool", "stringr", "zen"]
     assert before["P032"]["pmcid"] == "PMC11754113"
     assert (enrichment["paper_id"], enrichment["tool_id"], enrichment["version"]) == ("P032", "pathfindr", "1.6.4")
     assert enrichment["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/PMC11754113.1.xml"
@@ -358,6 +368,10 @@ def check_results(dest, expected, data, stderr, origin, warning):
     for t in selected:
         key = t["tool_id"]
         assert t["next_step"].strip()
+        if key in ("enrichplot", "stringr"):
+            method = "gseaplot" if key == "enrichplot" else "str-extract"
+            assert "enrichment-tools " + method in t["next_step"]
+            assert "docs/literature/gseaplot.md" in t["next_step"]
         if key == "pathfindr":
             for term in ("enrichment-tools pathfindr", "--networks", "--search-jar", "docs/literature/pathfindr.md"):
                 assert term in t["next_step"]
@@ -447,6 +461,11 @@ def check_searches(command, source, stamp, data, root):
         ("p107_metal", ["--paper", "P107", "--id", "metal"],
          lambda r: r["paper_id"] == "P107" and r["tool_id"] == "metal"),
         ("metal", ["--id", "metal"], lambda r: r["tool_id"] == "metal"),
+        ("p032_enrichplot", ["--paper", "P032", "--id", "enrichplot"],
+         lambda r: r["paper_id"] == "P032" and r["tool_id"] == "enrichplot"),
+        ("p032_stringr", ["--paper", "P032", "--id", "stringr"],
+         lambda r: r["paper_id"] == "P032" and r["tool_id"] == "stringr"),
+        ("p032_roles", ["--paper", "P032"], lambda r: r["paper_id"] == "P032"),
         ("p032_pathfindr", ["--paper", "P032", "--id", "pathfindr", "--edition", "1.6.4"],
          lambda r: r["paper_id"] == "P032" and r["tool_id"] == "pathfindr" and r["version"] == "1.6.4"),
         ("p195_snf", ["--paper", "P195", "--id", "snftool"],
@@ -535,6 +554,11 @@ def check_searches(command, source, stamp, data, root):
     assert results["published_model"]["paper_tool_pairs"] == 1
     for name in ("module", "runtime_spelling", "partial"):
         assert results[name]["observations"] == 0, (stamp, name)
+    for name in ("p032_enrichplot", "p032_stringr"):
+        assert results[name]["observations"] == results[name]["paper_tool_pairs"] == int(stamp == CURRENT)
+    if stamp == CURRENT:
+        assert results["p032_roles"]["observations"] == 53
+        assert results["p032_roles"]["paper_tool_pairs"] == 51
     assert results["p032_pathfindr"]["observations"] == int(stamp == CURRENT)
     assert results["p032_pathfindr"]["paper_tool_pairs"] == int(stamp == CURRENT)
     assert results["p195_snf"]["observations"] == int(stamp == CURRENT)
@@ -550,7 +574,7 @@ def check_searches(command, source, stamp, data, root):
         assert results[paper]["papers"] == int(paper in added), paper
         same_export(root, stamp, paper, paper + "_external")
     if stamp == CURRENT:
-        assert results["all"] == dict(papers=250, labels=1041, observations=4340, paper_tool_pairs=3930,
+        assert results["all"] == dict(papers=250, labels=1043, observations=4352, paper_tool_pairs=3940,
                                       supplementary_citations=158, different_versions=8, skip_labels=22)
         assert results["R053"] == dict(papers=1, labels=8, observations=10, paper_tool_pairs=8,
                                        supplementary_citations=0, different_versions=0, skip_labels=1)

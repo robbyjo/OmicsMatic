@@ -189,6 +189,12 @@ final class OmicsCatalogCli {
                     + "Pair e43+e44 and e33 within each cohort. Verify independent strata and allele alignment. "
                     + "See docs/literature/metal-contrast.md. For standard pooling see docs/literature/metal-native.md. " + apexFrequencies();
             case "apex" -> apexFrequencies();
+            case "enrichplot" -> "Use enrichment-tools gseaplot --ranking FILE --memberships FILE --term ID "
+                    + "--reported-es VALUE --out NEW. For P032 supply the original full rankings and gene sets. "
+                    + "S18 alone cannot reconstruct the plot. See docs/literature/gseaplot.md.";
+            case "stringr" -> "Use enrichment-tools str-extract --input FILE --column NAME --pattern '[^-]+' "
+                    + "--out NEW for P032 labels. Supports one repeated character class or --fixed LITERAL. "
+                    + "See docs/literature/gseaplot.md.";
             case "pathfindr" -> "Use enrichment-tools pathfindr --input FILE --pin FILE --gmt FILE --networks FILE "
                     + "--out NEW. To run the search, replace --networks FILE with --search-jar FILE. "
                     + "For P032 check the 5 and 10 gene minima in script 06. Table S12 covers KEGG only. "

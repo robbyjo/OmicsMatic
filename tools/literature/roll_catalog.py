@@ -152,6 +152,72 @@ def qualify_existing(manifest, tools):
                           public_source_url="https://github.com/robbyjo/OmicsMatic/blob/main/" + source)
 
 
+# The paper's article-level uses and supplementary version citations stay untouched.
+# A single Zenodo archive supports multiple distinct uses, including two already
+# known packages used for different operations in different scripts.
+P032_ZIP = "P032-scripts.zip"
+P032_URL = "https://zenodo.org/records/13924126/files/Statistical_analyses.zip"
+P032_SHA256 = "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78"
+P032_SCRIPTS = {
+    1: ("01_write_signficiant_hits_table.R", "c2071c5b29ab1718ab503a2ed9c87396f24e9458db70a166232981372445031c"),
+    2: ("02_DESeq2_H3K27ac_CUTnRUN_KOs_5000bp.R", "bad97e46cc202c6ad0ebce7f217b0176d483cc651b2a8edbbda7191db33382d5"),
+    3: ("03_DESeq2_MED_KO_bulk_RNAseq.R", "ca685105b664d328605b26e05243160d666dbaa1b04cc397868af9608e291754"),
+    5: ("05_normalize_gene_counts_aavs1_conditions.R", "bf529d46edd6cd0c1c80465553497ea800bdbac76e7cb734ac70fa7382234eb8"),
+    6: ("06_PathfindR_analysis_bulk_RNAseq.R", "3e5d78206d830372432cee0cb3d1f862f61008235d9a2cf18009250d03cc77cb"),
+    9: ("09_DESeq2_Teff_H3K4me1-3_SELA_treated.R", "5663ea679c0c5da06fc51f435bbdc68f11535cf5dff3ae735b71b48c57126427"),
+    10: ("10_GSEA_analysis_MED12_KO.R", "6e43f327290353b2f9357ece08b3ced83062269c72ae57d02351811ee2cd588f"),
+}
+# Each entry gives the script number, one-based call sites, and the package
+# attachment for unqualified calls. Loading a package alone is not a tool use.
+P032_CALLS = {
+    "limma": (9, {476: "limma::removeBatchEffect(", 564: "limma::removeBatchEffect("}, {}),
+    "review-biocparallel": (3, dict.fromkeys((79, 87, 95, 103), "BiocParallel::MulticoreParam(10L)"), {}),
+    "review-ggrepel": (1, {131: "geom_text_repel("}, {111: "library(ggrepel)"}),
+    "readxl": (6, {11: "read_excel("}, {5: "library(readxl)"}),
+    "dplyr": (6, {12: "dplyr::filter(", 44: "dplyr::select(", 64: "dplyr::filter(condition == ko)"}, {}),
+    "tibble": (3, dict.fromkeys((125, 129, 133, 137), 'tibble::rownames_to_column("gene_id")'), {}),
+    "tidyr": (5, {70: "gather(", 79: "spread("}, {3: "library(tidyverse)"}),
+    "readr": (3, {18: "read_delim(", 38: "read_delim("}, {3: "library(tidyverse)"}),
+    "deseq2": (9, {474: "vst(", 478: "plotPCA(", 562: "vst(", 571: "plotPCA("}, {7: "library(DESeq2)"}),
+    "rtracklayer": (3, {25: "rtracklayer::import("}, {}),
+    "enrichplot": (10, {45: "gseaplot(", 46: "gseaplot("}, {3: "library(enrichplot)"}),
+    "stringr": (2, {145: 'str_extract(ko, "[^-]+")'}, {2: "library(stringr)"}),
+}
+
+
+def p032_member(number):
+    return "Statistical_analyses/" + P032_SCRIPTS[number][0]
+
+
+def verify_p032_observation(item, paper):
+    key = item["tool_id"]
+    require(item["paper_id"] == "P032" and paper["pmcid"] == "PMC11754113" and
+            paper["doi"] == "10.1038/s41586-024-08314-y" and key in P032_CALLS, "Unlinked P032 script")
+    number, calls, _ = P032_CALLS[key]
+    section = p032_member(number) + "#" + ",".join(f"L{i}" for i in calls)
+    require(item["source_file"] == P032_ZIP and item["source_url"] == P032_URL and
+            item["source_sha256"] == P032_SHA256 and item["evidence_section"] == section and
+            item["evidence_kind"] == "released analysis code" and item["version"] == "",
+            "Incorrect P032 code evidence for " + key)
+
+
+def verify_p032_scripts(data):
+    """Verify the pinned R files and call sites in memory, without running the scripts."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        lines = {}
+        for number, (_, checksum) in P032_SCRIPTS.items():
+            member = p032_member(number)
+            require(archive.namelist().count(member) == 1, "Missing or ambiguous P032 member " + member)
+            script = archive.read(member)
+            require(digest(script) == checksum, "Changed P032 script " + member)
+            lines[number] = script.decode("utf-8-sig").splitlines()
+    for key, (number, calls, imports) in P032_CALLS.items():
+        for line, term in {**imports, **calls}.items():
+            require(1 <= line <= len(lines[number]) and term in lines[number][line - 1]
+                    and not lines[number][line - 1].lstrip().startswith("#"),
+                    f"Missing P032 call or import for {key} on line {line}")
+
+
 def additional_uses(manifest, retained, tools, uses, sources=None):
     """Append primary observations only. Shared files may cite different pages."""
     items = manifest.get("additional_uses", [])
@@ -163,7 +229,7 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
         return paper, tool, " ".join(summary.casefold().split())
 
     seen = {identity(r["paper_id"], r["tool_id"], r["use_summary"]) for r in uses}
-    files, urls, rows = {}, {}, []
+    files, urls, rows, script_tools = {}, {}, [], []
     for item in items:
         require(isinstance(item, dict) and item.keys() == ADDITIONAL_FIELDS, "Invalid additional use fields")
         require(all(isinstance(v, str) and v.isprintable() and v == v.strip() and (v or k == "version")
@@ -176,6 +242,9 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
         seen.add(key)
 
         name, checksum, url = item["source_file"], item["source_sha256"], item["source_url"]
+        if name == P032_ZIP or url == P032_URL or checksum == P032_SHA256:
+            verify_p032_observation(item, retained[paper])
+            script_tools.append(tool)
         require(re.fullmatch(re.escape(paper) + r"(?:-[A-Za-z0-9_-]+)?\.[A-Za-z0-9]+", name),
                 "Invalid or unlinked source file " + name)
         require(re.fullmatch(r"[0-9a-f]{64}", checksum), "Invalid SHA-256 for " + name)
@@ -200,12 +269,17 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
                          use_summary=summary, evidence_kind=item["evidence_kind"],
                          evidence_section=item["evidence_section"], source_url=url))
 
+    if script_tools:
+        require(script_tools == list(P032_CALLS), "Incomplete, repeated or reordered P032 script review")
     if sources is not None:
         for name, _, checksum in files.values():
             source = sources / name
             require(source.is_file() and source.resolve().parent == sources.resolve(),
                     "Missing or misplaced primary source " + name)
-            require(digest(source.read_bytes()) == checksum, "Changed primary source " + name)
+            data = source.read_bytes()
+            require(digest(data) == checksum, "Changed primary source " + name)
+            if name == P032_ZIP:
+                verify_p032_scripts(data)
     return rows
 
 

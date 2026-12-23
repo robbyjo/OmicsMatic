@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Draw ranked enrichment curves and extract sample labels](gseaplot.md) with the new native commands. For P032 a full ranking and the complete gene set are required. S18 supplies the scores only.
+
 [Run pathfindR network enrichment](pathfindr.md) with scored subnetworks or the original 1.6.4 search JAR. For P032 the archived condition filter returns zero rows. Use full condition labels only for a documented sensitivity analysis.
 
 [Seurat feature selection](seurat-groups/features.md) now supports single-layer VST and integration rankings. Inspect near ties before using the native selection. Supply Rscript to match the reference trend. P096 uses supplied ranks after SCTransform.
@@ -10,7 +12,7 @@
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,340 uses across 3,930 paper–tool pairs and 1,041 labels. Of those labels, 926 have tested operations, including 524 native Java subsets and 402 upstream adapters.
+[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,352 uses across 3,940 paper–tool pairs and 1,043 labels. Of those labels, 928 have tested operations, including 526 native Java subsets and 402 upstream adapters.
 
 **[Review skipped analyses](#skipped-analyses-for-23-december-2026).** The 22 skipped labels affect 66 uses across 53 papers. Eleven tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 

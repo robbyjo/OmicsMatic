@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Check the December 21 and 23 editions without downloading any literature."""
+import csv
+import io
 import json
 import unittest
+from unittest.mock import patch
+import zipfile
 
-from roll_catalog import ROOT, build
+from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, verify_p032_scripts
 
 
 class WindowTest(unittest.TestCase):
@@ -124,10 +128,83 @@ class December23WindowTest(unittest.TestCase):
         kept = [s for s in prior if not s.startswith("P172\t")]
         self.assertEqual(4328, len(kept))
         self.assertEqual(kept, uses[:len(kept)])
-        self.assertEqual(["R053"] * 10 + ["P195", "P032"], [row.split("\t")[0] for row in uses[len(kept):]])
+        self.assertEqual(["R053"] * 10 + ["P195"] + ["P032"] * 13, [row.split("\t")[0] for row in uses[len(kept):]])
         self.assertEqual(1, sum("mmc1.pdf#page=4" in s and "supplement page 4" in s for s in uses[len(kept):len(kept) + 10]))
 
+    def test_p032_scripts_preserve_old_rows_and_update_only_usage_counts(self):
+        current = build(self.previous, self.review)
+        self.review["additional_uses"] = self.review["additional_uses"][:2]
+        prior = build(self.previous, self.review)
+        for name in ("papers.tsv", "version-evidence.tsv", "../public-source-backlog-20261223.tsv"):
+            self.assertEqual(current[name], prior[name])
+        prefix = prior["tool-uses.tsv"]
+        self.assertEqual(digest(prefix), "963b75c566c38d7cd9601e135beafdf1deaf2f5ba92d03b51396b79b2efda52c")
+        self.assertTrue(current["tool-uses.tsv"].startswith(prefix))
+        tail = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))[4340:]
+        expected = ["limma", "review-biocparallel", "review-ggrepel", "readxl", "dplyr", "tibble", "tidyr",
+                    "readr", "deseq2", "rtracklayer", "enrichplot", "stringr"]
+        self.assertEqual([r["tool_id"] for r in tail], expected)
+        for r in tail:
+            self.assertEqual((r["paper_id"], r["version"], r["evidence_kind"]),
+                             ("P032", "", "released analysis code"))
+            self.assertEqual(r["source_url"], "https://zenodo.org/records/13924126/files/Statistical_analyses.zip")
+            self.assertRegex(r["evidence_section"], r"^Statistical_analyses/.+\.R#L\d+(,L\d+)*$")
+
+        def statuses(data):
+            stream = io.StringIO(data["implementation-status.tsv"].decode())
+            return {r["tool_id"]: r for r in csv.DictReader(stream, delimiter="\t")}
+
+        before, after = statuses(prior), statuses(current)
+        self.assertEqual(after.keys() - before.keys(), {"enrichplot", "stringr"})
+        for tool, row in before.items():
+            if tool in expected:
+                row["observations"] = str(int(row["observations"]) + 1)
+                if tool not in ("deseq2", "rtracklayer"):
+                    row["papers"] = str(int(row["papers"]) + 1)
+            self.assertEqual(after[tool], row, tool)
+        for tool in ("enrichplot", "stringr"):
+            row = after[tool]
+            self.assertEqual((row["papers"], row["observations"], row["project_status"], row["source_publication"]),
+                             ("1", "1", "native-subset-validated", "published"))
+
+    def test_reject_unlinked_p032_code_and_unreported_version(self):
+        items = self.review["additional_uses"]
+        for k, v in {"source_url": "https://zenodo.org/records/1/files/Statistical_analyses.zip",
+                     "source_file": "P032-other.zip", "source_sha256": "0" * 64, "paper_id": "P195",
+                     "evidence_kind": "article", "evidence_section": items[3]["evidence_section"],
+                     "version": "1.32.0"}.items():
+            with self.subTest(field=k):
+                changed = items[:2] + [dict(items[2], **{k: v})] + items[3:]
+                self.assertRaisesRegex(ValueError, "P032", build, self.previous,
+                                       dict(self.review, additional_uses=changed))
+        for changed in (items[:-1], items[:2] + items[2:][::-1]):
+            self.assertRaisesRegex(ValueError, "P032 script review", build, self.previous,
+                                   dict(self.review, additional_uses=changed))
+
+    def test_p032_archive_requires_exact_member_digest_and_uncommented_call(self):
+        def archive(name, script):
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w") as z:
+                z.writestr(name, script)
+            return buf.getvalue()
+
+        path = "Statistical_analyses/example.R"
+        data = b"library(stringr)\nstr_extract(x, 'a')\n"
+        payload = archive(path, data)
+        scripts = {2: ("example.R", digest(data))}
+        calls = {"stringr": (2, {2: "str_extract("}, {1: "library(stringr)"})}
+        with patch.dict(P032_SCRIPTS, scripts, clear=True), patch.dict(P032_CALLS, calls, clear=True):
+            verify_p032_scripts(payload)
+            self.assertRaisesRegex(ValueError, "Missing or ambiguous", verify_p032_scripts, archive("wrong.R", data))
+            self.assertRaisesRegex(ValueError, "Changed P032 script", verify_p032_scripts, archive(path, data + b"\n"))
+            for changed in (b"library(stringr)\n# str_extract(x, 'a')", b"library(stringr)\n",
+                            b"library(another)\nstr_extract(x, 'a')"):
+                P032_SCRIPTS[2] = ("example.R", digest(changed))
+                self.assertRaisesRegex(ValueError, "Missing P032 call or import", verify_p032_scripts,
+                                       archive(path, changed))
+
     def test_p032_appends_one_versioned_pathfindr_use_after_snf(self):
+        self.review["additional_uses"] = self.review["additional_uses"][:2]
         current = build(self.previous, self.review)
         item = self.review["additional_uses"].pop()
         self.assertEqual(("P032", "pathfindr", "1.6.4"), (item["paper_id"], item["tool_id"], item["version"]))
