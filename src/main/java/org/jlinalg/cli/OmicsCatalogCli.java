@@ -555,6 +555,8 @@ final class OmicsCatalogCli {
             case "cytof_software" ->
                     "Skip CyTOF 7.1 acquisition without the instrument and software. For existing MCD v2 files, "
                     +"use imc-prepare list, then export or convert with --acquisition ID. See docs/literature/mcd.md.";
+            case "phewas-r" -> "Use phewas map-codes for diagnosis mapping and phewas associate for adjusted "
+                    + "score or genotype tests. Check outcome coding and missing records. See phewas-association.md.";
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
                     + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
                     + "authorized records and matching definitions. See deepphewas.md.";

@@ -21,6 +21,10 @@ The catalog links 4,338 uses to 3,928 distinct paper–tool pairs and 1,039 labe
 
 A blank version means the source did not identify a release. Eight of the 158 supplementary version citations differ from the main entry. Review both sources before choosing a version. For SKIP3 restore the catalog files. For FAIL2 check the options or malformed data and retry with a fresh output path.
 
+## PheWAS association testing
+
+[Fit covariate-adjusted models in Java](../phewas-association.md) using prepared phenotypes, scores or genotypes. P090 and P235 report related analyses. Check the original study thresholds separately from the package’s default decisions.
+
 ## What changed
 
 [Ray et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12256824/) joined the catalog as R053. The study analyzes single-cell expression and cardiovascular GWAS data. Its ten entries distinguish the following operations.

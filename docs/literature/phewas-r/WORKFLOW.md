@@ -44,6 +44,10 @@ PHEWAS_SOURCE_ROOT="$PWD/phewas-0.99.6-source" \
 - **Some diagnoses have no mapping.** Read `results/unmapped.tsv`. Check the vocabulary label and source code before interpreting a count. A successful run can return zero mapped rows.
 - **The international release has 139 mappings with an empty phecode.** Direct mapping preserves the empty value. Enabling roll-up drops those 139 mappings because the hierarchy has no entry for that value. Of the affected ICD10 diagnosis codes, 105 then have no output and 34 retain another phecode. The clinical-modification table has no missing hierarchy entries. Inspect the warning and rerun with `--rollup false` when you need all direct records.
 
+## Association testing
+
+[Run phewas associate](../phewas-association.md) once you have constructed eligible outcomes and a participant-level predictor table. Raw mapping rows alone are insufficient.
+
 ## What the four studies used
 
 P090 dated its software to 12 March 2018 and named Phecode Map 1.2. P141 used diagnoses to define rare-variant phenotypes. P147 used PheCode Map 1.2 for eMERGE-III. P235 described an ICD-10 to ICD-9 conversion and a two-related-code case threshold. Reconstructing any participant-level association requires the corresponding historical vocabulary, diagnoses, case and control rules, eligibility and regression inputs. [Four study methods and sources](FOUR-STUDIES.md)

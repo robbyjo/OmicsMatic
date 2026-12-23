@@ -120,7 +120,7 @@
 
 [Analyze copy-number timing and focal amplification](cna-timing.md) from existing P042 tables or Sequenza calls. Review differences between the script and Methods before interpreting results. CancerVision execution remains skipped.
 
-[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). The current sample has 4,338 uses and 1,039 labels. Of these, 924 have a tested operation. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
+[Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). The current sample has 4,338 uses and 1,039 labels. Of these, 924 have a tested operation. [Run PheWAS models](phewas-association.md) with scores, genotypes and explicitly coded outcomes. Check the published P235 precision limits before comparing results. [Run shaPRS](shaprs.md) for two-study effects and signed LD. Check overlap and fallback rows before downstream scoring. [Use r2redux](r2redux.md) to estimate accuracy intervals and compare two scores. Check whether the analysis requires signed correlations or squared correlations.
 
 [Check protein-group FDR](protein-group-fdr.md) on existing score tables. Compare reported ratios within ties and send the selected rows to TMT quantification. Licensed MaxQuant execution remains pending.
 

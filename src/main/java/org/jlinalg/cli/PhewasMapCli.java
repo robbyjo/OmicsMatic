@@ -31,6 +31,7 @@ final class PhewasMapCli {
             phewas map-codes --input events.tsv[.gz] --reference DIR --out NEW
             phewas map-codes --input events.tsv --map vocab.tsv --rollup-map hierarchy.tsv --out NEW
 
+            phewas associate --help    Fit binary or quantitative outcomes against scores or genotypes.
             phewas deep --help     Assign unrestricted DeepPheWAS phenotypes from prepared ICD10 records.
 
             Input columns must include vocabulary_id and code. Keep diagnosis codes as text.
@@ -54,9 +55,10 @@ final class PhewasMapCli {
             out.print(HELP);
             return 0;
         }
+        if (args[0].equals("associate")) return PhewasAssociationCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
         if (args[0].equals("deep")) return DeepPhewasCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
         if (!args[0].equals("map-codes")) {
-            err.println("FAIL2. Use phewas map-codes, phewas deep or phewas --help.");
+            err.println("FAIL2. Use phewas map-codes, phewas deep, phewas associate or phewas --help.");
             return 2;
         }
         if (args.length == 2 && args[1].equals("--help")) { out.print(HELP); return 0; }
