@@ -23,8 +23,10 @@ public final class EdgeRNormalizationCli {
     private static final class Unavailable extends IOException { private static final long serialVersionUID=1L; Unavailable(String message){super(message);} }
     public static void main(String[] args){System.exit(run(args,System.out,System.err));}
     public static int run(String[] args,PrintStream out,PrintStream err) {
+        if (args.length>0 && (args[0].equals("filter") || args[0].equals("sum-tech-reps")))
+            return EdgeRFilter.run(args,out,err);
         try {
-            if(args.length==1&&args[0].equals("--help")){out.println("EdgeRNormalizationCli --request request.json | --verify capture\n"+SCOPE+"\n"+ACTION);return 0;}
+            if(args.length==1&&args[0].equals("--help")){out.print(EdgeRFilter.HELP);out.println("EdgeRNormalizationCli --request request.json | --verify capture\n"+SCOPE+"\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]).toAbsolutePath().normalize());out.println("Verified complete native edgeR capture by recomputing its saved inputs. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Use --help, --request JSON, or --verify CAPTURE");
             Path source=Path.of(args[1]).toAbsolutePath().normalize();byte[] original=bounded(source,2_000_000);var raw=object(SimpleJson.parse(utf8(original)),"request");

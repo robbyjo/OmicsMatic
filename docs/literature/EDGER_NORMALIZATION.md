@@ -1,5 +1,7 @@
 # Native edgeR count-matrix normalization
 
+[Filter genes and combine technical replicates](edger-filter.md) in Java. Choose edgeR filtering or a study threshold for P104, P182, P183, P212 or P237. Review the input groups and library sizes first.
+
 **Native Java normalization is implemented and qualified. At this checkpoint,
 cumulative edgeR catalog admission and differential-model workflows remain open.** This adds
 no admitted family or review credit yet. The catalog at this checkpoint stays at 138 integrations,

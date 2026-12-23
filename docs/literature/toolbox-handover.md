@@ -6,6 +6,8 @@
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
+[Filter genes and combine technical replicates](edger-filter.md) in Java. Choose edgeR filtering or a study threshold for P104, P182, P183, P212 or P237. Review the input groups and library sizes first.
+
 [Add pooled METAL frequencies to APEX signals](apex/FREQUENCIES.md) for P212. Choose gene-specific or shared markers and check the reported allele before using a frequency.
 
 [Calculate a GWAS effect difference within each cohort](metal-contrast.md) for P107, then combine the differences with inverse-variance weights. Check the effect allele and unmatched strata before interpreting the pooled result.

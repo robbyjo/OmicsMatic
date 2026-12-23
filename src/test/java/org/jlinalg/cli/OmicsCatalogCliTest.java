@@ -55,6 +55,16 @@ class OmicsCatalogCliTest {
         assertEquals(2,read("observations.tsv").lines().count());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"P104","P182","P183","P212","P237"})
+    void edgerListsSeparateExpressionFilters(String paper) throws IOException {
+        run(0,"--paper",paper,"--id","edger");
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("edger-normalize filter --counts"));
+        assertTrue(tools.contains("docs/literature/edger-filter.md"));
+        assertEquals(2,read("observations.tsv").lines().count());
+    }
+
     @Test void p107UsesPairedCohortsBeforePooling() throws IOException {
         run(0,"--paper","P107","--id","metal");
         String tools = read("tools.tsv");

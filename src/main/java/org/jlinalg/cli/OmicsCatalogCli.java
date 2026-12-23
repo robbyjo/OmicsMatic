@@ -177,6 +177,9 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "edger" -> "Use edger-normalize filter --counts counts.tsv --rule filterByExpr --out NEW. "
+                    + "Choose published count or CPM thresholds explicitly. Use sum-tech-reps for mapped replicates. "
+                    + "See docs/literature/edger-filter.md and docs/literature/EDGER_MODELS.md.";
             case "metal" -> "For P107 use metal-native --contrast p107 --estimates pairs.tsv --out NEW. "
                     + "Pair e43+e44 and e33 within each cohort. Verify independent strata and allele alignment. "
                     + "See docs/literature/metal-contrast.md. For standard pooling see docs/literature/metal-native.md. " + apexFrequencies();

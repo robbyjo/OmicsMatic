@@ -1,0 +1,88 @@
+{
+  "object": "gs://fhs-data/joehanes/omicsmatic/references/edger-filter/P237-5199296d0481924e/published.zip#1798041380786002",
+  "bytes": 4315437,
+  "generation": "1798041380786002",
+  "sha256": "5199296d0481924e6f964df2bfc522373b3003364050a8875dcb31bfbfaeb6f6",
+  "crc32c": "ln4j4Q==",
+  "complete_exact_generation_readback": true,
+  "members": {
+    "P104.xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649572.1/PMC13649572.1.xml",
+      "doi": "10.1038/s41588-026-02733-5",
+      "bytes": 241428,
+      "sha256": "069c1e7784693dbecc01711ccd1bca4d6d7ff4ab526e584b8e14cd48f88ece4c",
+      "pmcid": "PMC13649572",
+      "paragraph": 40,
+      "paragraph_sha256": "8f56cc6ea1fcdbe011923913864570aecad15fc58911304eac5e098ac83bb6b3"
+    },
+    "P182.xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639091.1/PMC11639091.1.xml",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "bytes": 267249,
+      "sha256": "b589ed5447b0ff4c20b6247ebdecffb9cddca11626b5617e15ab6ef05a1b2f05",
+      "pmcid": "PMC11639091",
+      "paragraph": 13,
+      "paragraph_sha256": "6a8fd2789c8b3297586f67de1ccb42bb758b3d83dd550b60139f31d5646af3c1"
+    },
+    "P183.xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824624.1/PMC12824624.1.xml",
+      "doi": "10.1016/j.ajhg.2025.11.012",
+      "bytes": 190302,
+      "sha256": "034abc1017e16e690c326f296d26127bd0c8b1e233de50581545960895ec5c90",
+      "pmcid": "PMC12824624",
+      "paragraph": 17,
+      "paragraph_sha256": "3a0c4cccba6681622283f2ead9837d7a1608880ed6daa0f83a2115782de9cbca"
+    },
+    "P212.xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12614742.1/PMC12614742.1.xml",
+      "doi": "10.1016/j.ajhg.2025.09.003",
+      "bytes": 181017,
+      "sha256": "8cc39245aa1424ee75ae680c319d80c8a48e7dc5481eb22bb7c486cc379978dd",
+      "pmcid": "PMC12614742",
+      "paragraph": 10,
+      "paragraph_sha256": "0755e48ea00cbef2242307a451edbac198e2e8cf11d0fe0bdcf6ad9b6bbd214f"
+    },
+    "P237.xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087474.1/PMC13087474.1.xml",
+      "doi": "10.1016/j.ajhg.2026.02.014",
+      "bytes": 286437,
+      "sha256": "65b34496823ff9f4c8d3757493b88c25072e17673bf363f06317a4a44739c7e1",
+      "pmcid": "PMC13087474",
+      "paragraph": 12,
+      "paragraph_sha256": "05c7fe9bc06d1edc524057b5448c12d646643308fc382d4ac752230158ae8b16"
+    },
+    "GSE222365_counts_expanded_study.txt.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222365/suppl/GSE222365_counts_expanded_study.txt.gz",
+      "bytes": 1868078,
+      "sha256": "3d7a02573dcb632d1476bbee47e0b5f977df58ddcb931f2c9bf13d23f98a9b56",
+      "used_in_filter": true
+    },
+    "GSE222365_counts_pilot_study.txt.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222365/suppl/GSE222365_counts_pilot_study.txt.gz",
+      "bytes": 738874,
+      "sha256": "1624c23e64b1e887025da8275d81bfb1900b5e9d1a15bda0011620e4f84aa30b",
+      "used_in_filter": true
+    },
+    "GSE208440_Count_matrix.txt.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208440/suppl/GSE208440_Count_matrix.txt.gz",
+      "bytes": 541138,
+      "sha256": "149a42e573c280016fd1ad1c617e6ef777027c4a1a58aa6ffb0374ad95076e10",
+      "used_in_filter": false
+    }
+  },
+  "restore": [
+    "gcloud",
+    "storage",
+    "cp",
+    "gs://fhs-data/joehanes/omicsmatic/references/edger-filter/P237-5199296d0481924e/published.zip#1798041380786002",
+    "published.zip"
+  ],
+  "unpack": [
+    "python",
+    "-m",
+    "zipfile",
+    "-e",
+    "published.zip",
+    "published"
+  ]
+}

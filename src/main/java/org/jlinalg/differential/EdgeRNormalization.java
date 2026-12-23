@@ -240,7 +240,7 @@ public final class EdgeRNormalization {
     private static double[] column(double[][] x,int j){double[] v=new double[x.length];for(int i=0;i<x.length;i++)v[i]=x[i][j];return v;}
     private static double mean(double[] values){return sum(values,values.length)/values.length;}
     private static double sumWithoutNaN(double[] values,int n){double[] good=new double[n];int k=0;for(int i=0;i<n;i++)if(!Double.isNaN(values[i]))good[k++]=values[i];return sum(good,k);}
-    private static double sum(double[] values,int n) {
+    static double sum(double[] values,int n) {
         double result=0,correction=0;
         for(int i=0;i<n;i++) {
             double x=values[i],next=result+x;
@@ -249,7 +249,7 @@ public final class EdgeRNormalization {
         }
         return result+correction;
     }
-    private static int dimensions(double[][] counts,double[] sizes) {
+    static int dimensions(double[][] counts,double[] sizes) {
         Objects.requireNonNull(counts,"counts");int n=counts.length==0?(sizes==null?0:sizes.length):Objects.requireNonNull(counts[0],"row").length;
         if(n==0)throw new IllegalArgumentException("Require at least one sample; empty features require explicit sample library sizes");
         if(sizes!=null&&sizes.length!=n)throw new IllegalArgumentException("Library sizes must match sample columns exactly; no recycling");
@@ -259,7 +259,7 @@ public final class EdgeRNormalization {
         }
         return n;
     }
-    private static double[] libraries(double[][] counts,double[] sizes,int n) {
+    static double[] libraries(double[][] counts,double[] sizes,int n) {
         double[] libs=sizes==null?new double[n]:sizes.clone();
         if(sizes==null)for(int j=0;j<n;j++){double[] column=column(counts,j);libs[j]=sum(column,column.length);}
         for(double lib:libs)if(!Double.isFinite(lib)||lib<0)throw new IllegalArgumentException("Library sizes must be finite and nonnegative; no repair");return libs;
