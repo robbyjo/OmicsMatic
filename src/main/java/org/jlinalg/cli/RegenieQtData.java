@@ -15,7 +15,13 @@ import static org.jlinalg.cli.RegenieToolsCli.strings;
 
 /** Bind a single quantitative or binary trait and its predictions to exact PLINK sample pairs. */
 record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
-                     Map<Integer, double[]> predictions, boolean rint) {
+                     Map<Integer, double[]> predictions, boolean rint, byte[] sex) {
+    // Autosomal gene tests clone the fitted data without needing FAM sex.
+    RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
+                  Map<Integer, double[]> predictions, boolean rint) {
+        this(indices, y, covariates, predictions, rint, new byte[indices.length]);
+    }
+
     private static final Set<String> BASE = Set.of("method", "phenotype-columns", "allele-order",
             "genotypes", "min-mac", "out");
     private static final Set<String> DIRECT = Set.of("loco", "phenotypes", "covariates",
@@ -31,17 +37,34 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         String type = binary ? "binary" : "quantitative";
         Set<String> correction = Set.of("correction", "p-threshold", "firth-se", "approx-carriers");
         boolean sealed = o.containsKey("model");
+        boolean single = "qt-java".equals(o.get("method")) || "bt-java".equals(o.get("method"));
         var extra = sealed ? Set.of("model", "genome-build") : DIRECT;
         for (String key : o.keySet()) {
+            if (single && (key.equals("genome-build") || key.equals("sex-specific")
+                    || key.equals("skip-dosage-comp") || key.equals("x-profile")))
+                continue;
             if (binary && (correction.contains(key) || !sealed && key.equals("binary-coding"))) continue;
             if (binary && key.equals("rint") || !BASE.contains(key) && !extra.contains(key))
                 throw new IOException("--" + key + " does not apply to this " + o.get("method") + " input mode");
         }
         String trait = required(o, "phenotype-columns");
         if (names(trait).size() != 1) throw new IOException("Choose one " + type + " phenotype");
+        if ((sealed || o.containsKey("genome-build") || o.containsKey("skip-dosage-comp") || o.containsKey("x-profile"))
+                && !Set.of("b37", "b38").contains(required(o, "genome-build")))
+            throw new IOException("Specify --genome-build b37 or b38");
+        String profile = o.getOrDefault("x-profile", "4.1.3");
+        if (sealed && !profile.equals("4.1.3"))
+            throw new IOException("Sealed models require --x-profile 4.1.3");
+        if (o.containsKey("skip-dosage-comp")) bool(o, "skip-dosage-comp", false);
+        byte stratum = 0;
+        if (o.containsKey("sex-specific")) {
+            stratum = switch (required(o, "sex-specific")) {
+                case "male" -> 1;
+                case "female" -> 2;
+                default -> throw new IOException("Specify --sex-specific male or female");
+            };
+        }
         if (sealed) {
-            if (!Set.of("b37", "b38").contains(required(o, "genome-build")))
-                throw new IOException("Specify the fit's genome build b37 or b38");
             Path fit = Files.createDirectory(dir.resolve("fit"));
             try {
                 var model = RegenieToolsCli.loadModel(o, fit, hashes);
@@ -57,7 +80,8 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                     throw new IOException("Sealed file set or prediction list differs from the fitted phenotype");
                 return align(bed, trait, fit.resolve("phenotypes.tsv"), fit.resolve("covariates.tsv"),
                         cov, strings(model.get("categorical")), fit.resolve("predictions/p0.loco"),
-                        (boolean)model.get("rint"), kind(binary, String.valueOf(model.get("binary_coding"))), warnings);
+                        (boolean)model.get("rint"), kind(binary, String.valueOf(model.get("binary_coding"))),
+                        stratum, false, warnings);
             } finally {
                 removeTree(fit);
             }
@@ -71,7 +95,8 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         return align(bed, trait, pin(o, "phenotypes", hashes), cov.isEmpty() ? null : pin(o, "covariates", hashes),
                 cov, o.containsKey("categorical") ? names(o.get("categorical")) : List.of(),
                 pin(o, "loco", hashes), bool(o, "rint", false),
-                kind(binary, o.getOrDefault("binary-coding", "0/1")), warnings);
+                kind(binary, o.getOrDefault("binary-coding", "0/1")), stratum,
+                stratum == 2 && profile.equals("2.2.4"), warnings);
     }
 
     private static Kind kind(boolean binary, String coding) throws IOException {
@@ -97,7 +122,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
 
     private static RegenieQtData align(RegenieInputs.Genotypes bed, String trait, Path phenotype,
             Path covariates, List<String> columns, List<String> categorical, Path loco, boolean rint, Kind kind,
-            List<String> warnings) throws IOException {
+            byte stratum, boolean legacyFemale, List<String> warnings) throws IOException {
         if (!columns.containsAll(categorical) || new HashSet<>(categorical).size() != categorical.size())
             throw new IOException("Select unique categorical covariates from the fitted columns");
         var y = index(RegenieTables.read(phenotype, List.of(trait), Set.of(), kind));
@@ -108,16 +133,34 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         int total = bed.sampleKeys().size();
         double[] values = new double[total];
         int[] indices = new int[total];
-        int missingY = 0, missingX = 0;
+        byte[] sex = new byte[total];
+        int missingY = 0, missingX = 0, otherSex = 0, unknownSex = 0, legacyUnknown = 0;
         try (var fam = Files.newBufferedReader(bed.files().get(2))) {
             for (int i = 0; i < total; i++) {
                 String key = bed.sampleKeys().get(i);
-                String[] pair = fam.readLine().strip().split("\\s+", 3);
+                String[] pair = fam.readLine().strip().split("\\s+", 6);
                 Sample id = new Sample(pair[0], pair[1]);
                 Row ph = y.remove(key), cv = x.get(key);
                 if (!id.upstreamKey().equals(key) || ph != null && !id.equals(ph.sample())
                         || cv != null && !id.equals(cv.sample()))
                     throw new IOException("Ambiguous FID_IID across FAM and tables at row " + (i+1));
+                // Keep malformed codes distinct from a genuine unknown (0). Autosomal
+                // combined analyses do not depend on sex and retain their old admission.
+                byte code = switch (pair[4]) {
+                    case "0" -> 0;
+                    case "1" -> 1;
+                    case "2" -> 2;
+                    default -> -1;
+                };
+                if (legacyFemale && code == 0) {
+                    legacyUnknown++;
+                } else if (stratum != 0 && code != stratum) {
+                    if (code < 0) throw new IOException("Check FAM sex at row " + (i+1)
+                            + ". Use 1 for male, 2 for female or 0 for unknown");
+                    if (code == 0) unknownSex++;
+                    else otherSex++;
+                    continue;
+                }
                 if (ph == null || ph.cells().get(0).equals("NA")) { missingY++; continue; }
                 if (!columns.isEmpty()) {
                     if (cv == null || cv.cells().contains("NA")) { missingX++; continue; }
@@ -125,9 +168,19 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                 }
                 values[keys.size()] = Double.parseDouble(ph.cells().get(0)) - (kind == Kind.BINARY_ONE_TWO ? 1 : 0);
                 indices[keys.size()] = i;
+                sex[keys.size()] = code;
                 keys.add(key);
             }
         }
+        if (legacyFemale)
+            warnings.add("REGENIE 2.2.4. Female selection includes FAM sex 0 (unknown) as female."
+                    + " Unknown samples admitted before complete-case checks=" + legacyUnknown
+                    + ". Verify the study's coding before interpreting the result.");
+        if (stratum != 0)
+            warnings.add("SEX-SPECIFIC STEP 2. Selected " + (stratum == 1 ? "male" : "female")
+                    + " samples by FAM sex. Excluded other sex=" + otherSex + ", unknown sex=" + unknownSex
+                    + " before checking phenotypes and covariates. Complete samples=" + keys.size()
+                    + ". Confirm the step-1 predictions and covariates match the intended stratum.");
         if (missingY + missingX + y.size() > 0)
             warnings.add("SAMPLE EXCLUSIONS. Missing phenotype=" + missingY + ", then incomplete covariates="
                     + missingX + ", phenotype rows outside FAM=" + y.size() + ". Verify the retained cohort.");
@@ -154,6 +207,6 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
             }
         }
         return new RegenieQtData(Arrays.copyOf(indices, n), Arrays.copyOf(values, n), design,
-                RegenieLoco.read(loco, keys), rint);
+                RegenieLoco.read(loco, keys), rint, Arrays.copyOf(sex, n));
     }
 }

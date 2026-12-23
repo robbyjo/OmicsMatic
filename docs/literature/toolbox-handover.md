@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Run single-variant tests on chromosome X](regenie-x.md) with REGENIE predictions for quantitative or binary traits. Check FAM sex, genome build, dosage compensation and chromosome 23 predictions before interpreting the results.
+
 [Fit conditional cell-type regressions](ldsc-seg.md) for prepared LD scores as in P150 and P162. Check SNP order, shared baseline annotations and each control set before interpreting the positive-tail tests.
 
 [Draw ranked enrichment curves and extract sample labels](gseaplot.md) with the new native commands. For P032 a full ranking and the complete gene set are required. S18 supplies the scores only.

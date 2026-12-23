@@ -10,9 +10,10 @@ import java.nio.file.Path;
 import java.util.*;
 import jdistlib.Normal;
 import org.jlinalg.genetics.RegenieInputs;
+import org.jlinalg.genetics.RegenieX;
 import static org.jlinalg.cli.FollowupSupport.*;
 
-/** Single-trait REGENIE step-2 score test for autosomal, diploid PLINK hard calls. */
+/** Single-trait REGENIE step-2 score test for PLINK hard calls on autosomes and X. */
 final class RegenieQt {
     private RegenieQt() {}
 
@@ -54,7 +55,7 @@ final class RegenieQt {
             } else if (burden) {
                 var masks = RegenieMasks.read(o, bed, hashes, warnings);
                 RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings, null, binary ? o : null);
-            } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, binary ? o : null);
+            } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, o);
             var sources = new LinkedHashMap<String,String>();
             for (var input : hashes.entrySet()) {
                 if (!hash(input.getKey()).equals(input.getValue()))
@@ -93,7 +94,14 @@ final class RegenieQt {
 
     private static void test(RegenieInputs.Genotypes bed, RegenieQtData data, boolean first, double minMac,
             Path dir, Map<String,Object> manifest, List<String> warnings,
-            Map<String,String> binary) throws IOException {
+            Map<String,String> options) throws IOException {
+        var binary = RegenieQtData.binary(options) ? options : null;
+        String build = options.get("genome-build");
+        String profile = options.getOrDefault("x-profile", "4.1.3");
+        boolean skip = bool(options, "skip-dosage-comp", false);
+        if (!RegenieX.PROFILES.contains(profile) || skip && !profile.equals("4.1.3"))
+            throw new IOException("Check --x-profile. Only 4.1.3 supports --skip-dosage-comp true");
+        long xRows = 0, maleHets = 0;
         int n = data.indices().length;
         var basis = basis(data.covariates(), n);
         var bt = binary == null ? null : new RegenieBt(binary, data, basis, manifest, warnings);
@@ -110,23 +118,31 @@ final class RegenieQt {
         try (var bytes = new BufferedInputStream(Files.newInputStream(bed.files().get(0)));
              var variants = Files.newBufferedReader(bed.files().get(1));
              var result = VariantScoreAnalysis.output(dir, "results.tsv", header.toArray(String[]::new));
+             var audit = build == null ? null : VariantScoreAnalysis.output(dir, "x-variants.tsv",
+                     "CHROM", "GENPOS", "ID", "REGION", "N_OBSERVED", "N_MALE", "N_HET_MALE", "AN",
+                     "AC", "MAC", "A1FREQ", "MEAN_DOSAGE");
              var excluded = VariantScoreAnalysis.output(dir, "excluded.tsv", "CHROM", "GENPOS", "ID",
                      "N_OBSERVED", "MAC", "REASON")) {
             bytes.skipNBytes(3); // magic and length already checked by RegenieInputs
             for (String row; (row = variants.readLine()) != null;) {
                 total++;
                 String[] v = row.strip().split("\\s+");
-                int chr = Integer.parseInt(v[0]);
-                if (chr < 1 || chr > 22 || !v[0].equals(Integer.toString(chr)) || Integer.parseInt(v[3]) < 1
+                boolean isX = v[0].equals("23") || v[0].equals("X") || v[0].equals("chrX") || v[0].equals("chr23");
+                int chr = isX ? 23 : Integer.parseInt(v[0]);
+                int pos = Integer.parseInt(v[3]);
+                String key = Integer.toString(chr);
+                if ((!isX && (chr < 1 || chr > 22 || !v[0].equals(key))) || pos < 1
                         || v[4].equals(v[5]) || unknown(v[4]) || unknown(v[5]))
-                    throw new IOException("Require numeric autosome 1-22, positive position and distinct alleles at BIM row " + total);
+                    throw new IOException("Require autosome 1-22 or X, positive position and distinct alleles at BIM row " + total);
+                if (chr == 23 && build == null)
+                    throw new IOException("Supply --genome-build b37 or b38 for chromosome X and LOCO row 23");
                 double[] residual = data.predictions().get(chr);
                 if (residual == null) throw new IOException("Missing LOCO chromosome " + chr);
                 // For quantitative tests subtract the standardized LOCO prediction once.
-                Double sr = scales.get(v[0]);
+                Double sr = scales.get(key);
                 if (bt == null && sr == null) {
-                    sr = residualScale(residual, y, df, v[0]);
-                    scales.put(v[0], sr);
+                    sr = residualScale(residual, y, df, key);
+                    scales.put(key, sr);
                 }
                 if (bytes.readNBytes(packed, 0, packed.length) != packed.length)
                     throw new IOException("Truncated BED at variant " + v[1]);
@@ -140,22 +156,35 @@ final class RegenieQt {
                     ac += count;
                     observed++;
                 }
-                long mac = Math.min(ac, 2L * observed - ac);
+                double mac = Math.min(ac, 2L * observed - ac);
+                double mean = (double) ac / observed;
+                double frequency = mean / 2;
+                if (chr == 23) {
+                    var counts = RegenieX.code(build, pos, profile, skip, data.sex(), g);
+                    xRows++;
+                    maleHets += counts.maleHeterozygotes();
+                    mac = counts.mac();
+                    mean = counts.meanDosage();
+                    frequency = counts.frequency();
+                    audit.printRecord(chr, v[3], v[1], counts.region(), observed, counts.males(),
+                            counts.maleHeterozygotes(), counts.alleleNumber(), counts.alleleCount(), mac,
+                            observed == 0 ? "NA" : frequency, observed == 0 ? "NA" : mean);
+                }
+                String macText = mac == (long) mac ? Long.toString((long) mac) : Double.toString(mac);
                 if (mac == 0 || mac < minMac) {
-                    excluded.printRecord(chr, v[3], v[1], observed, mac,
+                    excluded.printRecord(chr, v[3], v[1], observed, macText,
                             observed == 0 ? "NO_CALLS" : mac == 0 ? "MONOMORPHIC" : "LOW_MAC");
                     continue;
                 }
-                double mean = (double)ac / observed;
                 if (observed < n)
                     for (int i = 0; i < n; i++) if (Double.isNaN(g[i])) g[i] = mean;
                 if (bt != null) {
                     var value = bt.test(chr, residual, g, mac, mean > 1);
                     if (value.reason() != null) {
-                        excluded.printRecord(chr, v[3], v[1], observed, mac, value.reason());
+                        excluded.printRecord(chr, v[3], v[1], observed, macText, value.reason());
                         continue;
                     }
-                    result.printRecord(chr, v[3], v[1], v[first ? 4 : 5], v[first ? 5 : 4], mean / 2,
+                    result.printRecord(chr, v[3], v[1], v[first ? 4 : 5], v[first ? 5 : 4], frequency,
                             observed, "ADD", value.beta(), value.se(), value.chisq(), value.logP(),
                             value.scoreLogP(), value.method());
                     imputed += n - observed;
@@ -164,15 +193,41 @@ final class RegenieQt {
                 }
                 Score value = score(g, basis, residual, sy, sr, v[1]);
                 if (value == null) {
-                    excluded.printRecord(chr, v[3], v[1], observed, mac, "NO_RESIDUAL_VARIANCE");
+                    excluded.printRecord(chr, v[3], v[1], observed, macText, "NO_RESIDUAL_VARIANCE");
                     continue;
                 }
-                result.printRecord(chr, v[3], v[1], v[first ? 4 : 5], v[first ? 5 : 4], mean / 2,
+                result.printRecord(chr, v[3], v[1], v[first ? 4 : 5], v[first ? 5 : 4], frequency,
                         observed, "ADD", value.beta, value.se, value.chisq, value.logP);
                 imputed += n - observed;
                 tested++;
             }
             if (bytes.read() != -1 || total != bed.variants()) throw new IOException("Inconsistent BED/BIM lengths");
+        }
+        if (xRows != 0) {
+            int males = 0, unknown = 0;
+            for (byte sex : data.sex()) {
+                if (sex == 1) males++;
+                if (sex == 0) unknown++;
+            }
+            manifest.put("x_variants", xRows);
+            manifest.put("x_profile", profile);
+            manifest.put("x_build", build);
+            manifest.put("skip_dosage_compensation", skip);
+            manifest.put("x_male_heterozygotes", maleHets);
+            manifest.put("complete_male", males);
+            manifest.put("complete_unknown_sex", unknown);
+            warnings.add("CHROMOSOME X. Verify FAM sex, assembly, diploid BED coding and LOCO row 23. "
+                    + "Review x-variants.tsv for allele counts, reported frequency and model dosage.");
+            if (profile.equals("2.2.4") || profile.equals("3.1.1"))
+                warnings.add("LEGACY X. Male allele counts use one copy across all of X including PAR. Verify --x-profile.");
+            if (unknown > 0) warnings.add("UNKNOWN SEX. " + unknown
+                    + " complete samples have FAM code 0. Treated as diploid. Check sex QC before interpretation.");
+            if (maleHets > 0) warnings.add("MALE HETEROZYGOTES. Retained " + maleHets
+                    + " calls under single-copy counting. Check ploidy and x-variants.tsv before interpretation.");
+        } else if (options.containsKey("x-profile") || options.containsKey("skip-dosage-comp")) {
+            throw new IOException("X-specific settings requested without chromosome X variants");
+        } else if (build != null) {
+            Files.delete(dir.resolve("x-variants.tsv"));
         }
         if (tested == 0) throw new IOException(bt == null ? "No testable variants. Check MAC, genotype calls and covariates" : "No testable binary variants. Check MAC, calls, covariates and Firth convergence");
         if (total != tested) warnings.add("EXCLUDED " + (total - tested) + " VARIANTS. Review excluded.tsv and verify MAC and covariates.");

@@ -1078,6 +1078,12 @@ class OmicsCatalogCliTest {
         assertTrue(read("observations.tsv").contains("Compared principal-component QTL"));
     }
 
+    @Test void regenieXIsDiscoverableForP074() throws IOException {
+        run(0,"--id","regenie","--paper","P074");
+        assertTrue(read("tools.tsv").contains("LOCO row 23"));
+        assertTrue(read("tools.tsv").contains("docs/literature/regenie-x.md"));
+    }
+
     @Test void ldscSegIsDiscoverableForP162() throws IOException {
         run(0,"--id","ldsc","--paper","P162");
         assertTrue(read("tools.tsv").contains("ldsc-tools h2-cts --scores TSV --counts TSV --tests TSV"));

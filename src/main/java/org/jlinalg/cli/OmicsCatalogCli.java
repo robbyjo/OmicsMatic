@@ -664,6 +664,8 @@ final class OmicsCatalogCli {
                     + "and regenie-vc.md for SKAT, SKAT-O and ACAT-V. "
                     + "Use rgc-java for quantitative SBAT and GENE_P. Review partial results in WARNINGS.md. "
                     + "Use bt-burden-java for case-control burdens. Verify Firth settings and case counts. "
+                    + "For chromosome X use qt-java or bt-java with --genome-build b37 or b38 and LOCO row 23. "
+                    + "Check FAM sex, --sex-specific and --x-profile in docs/literature/regenie-x.md. "
                     + "Use the original runtime for step 1 and unsupported methods. Skip if unavailable.";
             case "phewas-r" -> "Use phewas map-codes for diagnosis mapping and phewas associate for adjusted "
                     + "score or genotype tests. Check outcome coding and missing records. See phewas-association.md.";

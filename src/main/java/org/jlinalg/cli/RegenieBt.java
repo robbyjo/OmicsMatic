@@ -77,6 +77,11 @@ final class RegenieBt {
     }
 
     Result test(int chr, double[] prediction, double[] g, long mac, boolean flip) throws IOException {
+        return test(chr, prediction, g, (double) mac, flip);
+    }
+
+    // Non-PAR male heterozygotes contribute one half to the allele count.
+    Result test(int chr, double[] prediction, double[] g, double mac, boolean flip) throws IOException {
         if (chromosome != chr) {
             nullFit = RegenieFirth.fit(y, x, prediction, new double[x.length], x.length, false);
             fixed = null;

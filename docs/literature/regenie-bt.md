@@ -1,5 +1,7 @@
 # Case-control GWAS with REGENIE predictions in Java
 
+[Run single-variant tests on chromosome X](regenie-x.md) with REGENIE predictions for quantitative or binary traits. Check FAM sex, genome build, dosage compensation and chromosome 23 predictions before interpreting the results.
+
 Use `regenie-tools --method bt-java` for the additive, single-marker test of one binary phenotype on autosomes 1–22. Supply diploid PLINK BED hard calls and matched step-1 leave-one-chromosome-out (LOCO) predictions on the logit scale. The Java command covers step 2. No additional software or network access is needed to test existing predictions.
 
 **Check coding and correction before interpreting results.** The defaults are 0 for control, 1 for case and no correction. An uncorrected score test can be unreliable with rare alleles or imbalanced outcomes. Use the actual study settings. Review `WARNINGS.md`, `analysis-status.json` and `excluded.tsv`. A failed Firth correction never returns a substitute uncorrected association.

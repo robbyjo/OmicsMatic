@@ -372,6 +372,9 @@ def check_results(dest, expected, data, stderr, origin, warning):
             method = "gseaplot" if key == "enrichplot" else "str-extract"
             assert "enrichment-tools " + method in t["next_step"]
             assert "docs/literature/gseaplot.md" in t["next_step"]
+        if key == "regenie":
+            assert "--sex-specific" in t["next_step"] and "LOCO row 23" in t["next_step"]
+            assert "docs/literature/regenie-x.md" in t["next_step"]
         if key == "ldsc":
             assert "ldsc-tools h2-cts --scores TSV --counts TSV --tests TSV" in t["next_step"]
             assert "docs/literature/ldsc-seg.md" in t["next_step"]

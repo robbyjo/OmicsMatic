@@ -22,7 +22,7 @@ final class RegenieToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err){
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
-            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.add("loco");allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
+            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.addAll(Set.of("loco","sex-specific","skip-dosage-comp","x-profile"));allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
                     "site-maf-lt","min-homs","adjust"));
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
@@ -231,7 +231,7 @@ final class RegenieToolsCli {
              [--covariates FILE --covariate-columns LIST [--categorical LIST]]
           [--correction none|firth|firth-approx --p-threshold P [--firth-se true|false]]
           [--approx-carriers true|false] for the 4.1.3 sparse approximation (default false).
-          Additive autosomal binary score test with LOCO logit offsets. Default coding 0/1.
+          Additive binary score test on autosomes and X with LOCO logit offsets. Default coding 0/1.
           For either Firth mode supply a threshold. Review failed corrections in excluded.tsv.
           SKIP3 restore missing files. FAIL2 correct inputs and use a fresh directory.
           See docs/literature/regenie-bt.md for assumptions, version differences and replay.
@@ -261,10 +261,17 @@ final class RegenieToolsCli {
           --model SINGLE_QT_FIT --genome-build b37|b38
           OR --loco FILE --phenotypes FILE [--rint true|false]
              [--covariates FILE --covariate-columns LIST [--categorical LIST]]
-          Java step 2 only. Autosomes 1-22, observed quantitative phenotype, additive BED calls.
+          Java step 2 only. Autosomes 1-22 and X, observed quantitative phenotype, additive BED calls.
           Supply matched step-1 predictions. No REGENIE runtime or download in this mode.
           Read results.tsv for test statistics and excluded.tsv for untested variants.
           Missing file skips (3), invalid analysis fails (2). Check WARNINGS.md before using results.
+
+        Chromosome X and sex strata for bt-java and qt-java single variants
+          X or 23 requires --genome-build b37|b38 and LOCO row 23. Use diploid-coded male BED calls.
+          [--sex-specific male|female] filters the whole analysis using FAM sex before fitting.
+          [--x-profile 2.2.4|3.1.1|3.2.2|3.2.5|4.1.3] [--skip-dosage-comp true|false]
+          Default 4.1.3 uses PAR boundaries and compensated male dosage. Review x-variants.tsv.
+          See docs/literature/regenie-x.md before interpreting allele frequencies and MAC.
 
         regenie-tools --method fit|test|genes --runtime MANAGED_HOME --out NEW_DIR
           --format bed|bgen|pgen --genotypes PREFIX_OR_BGEN --genome-build b37|b38
