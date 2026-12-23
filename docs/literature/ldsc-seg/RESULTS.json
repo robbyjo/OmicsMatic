@@ -1,0 +1,179 @@
+{
+  "operation": "ldsc-tools h2-cts",
+  "scope": "Prepared target, control and baseline panels with genome-ordered precomputed scores. Studies assessed using published coefficients. No individual data or claim of original cohort fits.",
+  "validation": {
+    "archive_sha256": "4f37fcda381da2d71adb0d791845b4f687fb622893fd66071ced2a77d7e0a3ad",
+    "ldsc_script_sha256": "54407516590cfa771be596f0ebc0527ffa5999adb52ef48220c59d3a829884c1",
+    "sources": {
+      "P244.xlsx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12461026.1/mmc2.xlsx",
+        "sha256": "a7d1b1f61656657d055d457e97088d2fa64c6e301f563726b6ebb94122ab830e"
+      },
+      "P244.xml": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12461026.1/PMC12461026.1.xml",
+        "sha256": "250ef7fbc9597963ec0d7314ab4d2953be35ad0df78845173024dcbd652f0b8d"
+      },
+      "P150.xlsx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM4_ESM.xlsx",
+        "sha256": "da262037585d3247156b02c3fe2205b00a121c4002bf8f53669b670d0a46b506"
+      },
+      "P162.xlsx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447099.1/41588_2026_2704_MOESM4_ESM.xlsx",
+        "sha256": "57ddbd9a9dcfb5a97d47d4e6fb6f26b7eadd1d6c5598572ca3fdcabf6ad4660a"
+      },
+      "P150.xml": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+        "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91"
+      },
+      "P162.xml": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447099.1/PMC13447099.1.xml",
+        "sha256": "1f1d4b8eb03a53709a11d3296915ed22763c2cc953b307cbdb5bdc31a925adb5"
+      }
+    },
+    "regression": {
+      "status": "PASS",
+      "scope": "Synthetic prepared scores",
+      "models": 10,
+      "references": [
+        "ldsc 2.0.1 --h2-cts",
+        "CBIIT 6c67395 Hsq"
+      ],
+      "blocks": 20,
+      "abs_tolerance": {
+        "Coefficient": 1e-15,
+        "Coefficient_std_error": 1e-15,
+        "Coefficient_P_value": 1e-10
+      },
+      "rel_tolerance": 1e-08,
+      "cases": {
+        "default": {
+          "models": 5,
+          "baseline_columns": 4,
+          "largest_fit": 7,
+          "intercept": "free",
+          "chisq_max": 100.0,
+          "snps": 503,
+          "retained": 501,
+          "max_abs_error": {
+            "Coefficient": 3.1234339930002325e-21,
+            "Coefficient_std_error": 4.658681209898652e-21,
+            "Coefficient_P_value": 1.7763568394002505e-15
+          }
+        },
+        "fixed": {
+          "models": 5,
+          "baseline_columns": 52,
+          "largest_fit": 55,
+          "intercept": 1,
+          "chisq_max": 16.0,
+          "snps": 503,
+          "retained": 498,
+          "max_abs_error": {
+            "Coefficient": 2.9116757561866574e-21,
+            "Coefficient_std_error": 1.4823076576950256e-21,
+            "Coefficient_P_value": 2.6645352591003757e-15
+          }
+        }
+      }
+    },
+    "published": {
+      "rows": 747,
+      "families": {
+        "P150-ST.22": {
+          "rows": 205,
+          "rounded": false,
+          "significant": 14,
+          "marked": 14,
+          "max_abs_p_difference": 2.1094237467877974e-15,
+          "largest_difference_row": 113
+        },
+        "P150-ST.23": {
+          "rows": 489,
+          "rounded": false,
+          "significant": 25,
+          "marked": 25,
+          "max_abs_p_difference": 1.9984014443252818e-15,
+          "largest_difference_row": 136
+        },
+        "P150-ST.24": {
+          "rows": 3,
+          "rounded": false,
+          "significant": 1,
+          "marked": 1,
+          "max_abs_p_difference": 1.1102230246251565e-15,
+          "largest_difference_row": 6
+        },
+        "P162-ST13-broad": {
+          "rows": 8,
+          "rounded": true,
+          "significant": 1,
+          "marked": 1,
+          "max_abs_p_difference": 0.004502897168971787,
+          "largest_difference_row": 13
+        },
+        "P162-ST13-immune": {
+          "rows": 11,
+          "rounded": true,
+          "significant": 2,
+          "marked": 2,
+          "max_abs_p_difference": 0.005141054499316011,
+          "largest_difference_row": 27
+        },
+        "P162-ST14-DICE": {
+          "rows": 15,
+          "rounded": false,
+          "significant": 1,
+          "marked": 3,
+          "max_abs_p_difference": 9.992007221626409e-16,
+          "largest_difference_row": 20
+        },
+        "P162-Table2": {
+          "rows": 16,
+          "rounded": true,
+          "significant": 1,
+          "marked": 1,
+          "max_abs_p_difference": 0.004851727980951237,
+          "largest_difference_row": 4
+        }
+      },
+      "rounded_rows": 35,
+      "max_abs_errors": {
+        "z_ratio": 0.0,
+        "p_erfc": 2.220446049250313e-16,
+        "bonferroni_erfc": 8.881784197001252e-16,
+        "published_p": 2.1094237467877974e-15,
+        "published_adjusted_p": 3.8968828164342995e-14,
+        "published_z": 1.1546319456101628e-14
+      },
+      "marking_differences": [
+        "P162-ST14-DICE row 7",
+        "P162-ST14-DICE row 8"
+      ],
+      "published_p_decision_mismatches": 0,
+      "excluded": "P150 ST.27 contains selected results only."
+    },
+    "selected": {
+      "rows": 6380,
+      "factors": 58,
+      "tissues": 110,
+      "max_abs_p_error": 2.0539125955565396e-15,
+      "max_relative_p_error": 2.2211451532641393e-13,
+      "complete_family": false,
+      "fdr_recomputed": false
+    },
+    "study_regressions_reproduced": false,
+    "verifier_sha256": "ddf3db3308214ede099a67e22897fefa62d05d4636400f4d22cccbf4eb892151",
+    "reference_sha256": "1ad316194b780d5818ece5be65f1db0e21b8af51834d5988fdaea876f84311d7",
+    "study_script_sha256": "a04f4e2967655e2c7a26aa78b1e0751bc1df863447c58fd4312a51f96f498fb5",
+    "probe_sha256": "f43bed2983953f7d3257f1edbe84411917423f3b232cc8b9c6065b2ed07cb018",
+    "source_files": {
+      "src/main/java/org/jlinalg/xwas/LdscSegRegression.java": "49b12a678ad984ab23fd03dd4e74487cbf080b9ee26be03a8ad6c49dc20b67c1",
+      "src/main/java/org/jlinalg/cli/LdscSeg.java": "2bc6a6ecc70b0e325baf03ab712f800b694c54c449ed2610e3a94d5837d5aff1",
+      "src/main/java/org/jlinalg/cli/LdscSegPanel.java": "4c1e7acc9d41fb46bba6328b09bde80e92822513df43a6260dbabbb8d7fcd653",
+      "src/main/java/org/jlinalg/cli/LdscToolsCli.java": "037b75950f08f9fa66c74a88d34e1eba306f971968dce02baef678455b6272c9",
+      "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "bc5f272331dcd7d925b90dc2043ac2df619ff1beff7dbb22f694d4ad429b1b5f",
+      "src/test/java/org/jlinalg/cli/LdscSegTest.java": "fb92dbecb3d449192060fa8d547f812044f5be344b97495f8d7796994a0c1719",
+      "src/test/java/org/jlinalg/xwas/LdscSegRegressionTest.java": "6dd17b6283ea89746491af3562ba5d2c84fc8976102ea3d9c1eeca21048a009d"
+    }
+  }
+}

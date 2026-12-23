@@ -21,6 +21,10 @@ public final class LdscToolsCli {
         try {
             if (args.length > 0) {
                 String operation = args[0];
+                if (operation.equals("h2-cts") && (Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h"))) {
+                    output.println(LdscSeg.HELP);
+                    return 0;
+                }
                 if (operation.equals("annotations"))
                     return LdscAnnotations.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("matched"))
@@ -32,6 +36,7 @@ public final class LdscToolsCli {
                 if (operation.equals("rg-batch"))
                     return LdscBatch.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 Set<String> options = switch (operation) {
+                    case "h2-cts" -> LdscSeg.OPTIONS;
                     case "h2-original", "rg-original" -> LdscOriginal.OPTIONS;
                     case "gleanr-covariance" -> GleanrCovariance.OPTIONS;
                     case "effective-traits" -> LdscEffectiveTraits.OPTIONS;
@@ -63,6 +68,7 @@ public final class LdscToolsCli {
                     return VariantScoreAnalysis.execute("ldsc-tools", operation, values, output, error,
                             (dir, manifest, warnings) -> {
                         switch (operation) {
+                            case "h2-cts" -> LdscSeg.run(values, dir, manifest, warnings);
                             case "h2-original", "rg-original" -> LdscOriginal.run(operation, values, dir, manifest, warnings);
                             case "wgs-ld-scores" -> LdscWgsScores.run(values, dir, manifest, warnings);
                             case "gleanr-covariance" -> GleanrCovariance.run(values, dir, manifest, warnings);
@@ -94,6 +100,7 @@ public final class LdscToolsCli {
                 output.print(LdscMunge.HELP);
                 output.print(LdscBatch.HELP);
                 output.print(LdscExpression.HELP);
+                output.print(LdscSeg.HELP);
                 output.println(LdscAnnotations.HELP);
                 output.println(LdscMatched.HELP);
                 output.println("ldsc-tools rg --request UTF8_JSON\n  Native prepared two-trait Hsq/Gencov/RG with explicit allele alignment, three intercept choices and correlation-reportability policy. Use rg --help.\n");

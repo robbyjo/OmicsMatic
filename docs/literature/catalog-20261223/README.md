@@ -1,5 +1,7 @@
 # Omics and GWAS tools in 250 papers
 
+[Fit conditional cell-type regressions](../ldsc-seg.md) for prepared LD scores as in P150 and P162. Check SNP order, shared baseline annotations and each control set before interpreting the positive-tail tests.
+
 [Select variable genes and integration features](../seurat-groups/features.md) for Seurat workflows in P010, P031, P093 and P096. Use the optional R trend for comparisons at close rank boundaries.
 
 [Audit rounded percentages and Fisher tests](../frequency-audit.md) from R006 or an aggregate table. Confirm the INFL3 and IFNL3 labels before comparison.

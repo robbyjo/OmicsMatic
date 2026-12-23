@@ -1,5 +1,7 @@
 # Omics toolbox handover, 23 December 2026
 
+[Fit conditional cell-type regressions](ldsc-seg.md) for prepared LD scores as in P150 and P162. Check SNP order, shared baseline annotations and each control set before interpreting the positive-tail tests.
+
 [Draw ranked enrichment curves and extract sample labels](gseaplot.md) with the new native commands. For P032 a full ranking and the complete gene set are required. S18 supplies the scores only.
 
 [Run pathfindR network enrichment](pathfindr.md) with scored subnetworks or the original 1.6.4 search JAR. For P032 the archived condition filter returns zero rows. Use full condition labels only for a documented sensitivity analysis.
