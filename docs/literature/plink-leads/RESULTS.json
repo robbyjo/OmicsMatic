@@ -1,0 +1,170 @@
+{
+  "scope": "Regional lead selection, independent LD partitions and physical interval merging. Simulated PLINK comparison and two published table checks. No participant-level replication.",
+  "upstream": "https://www.cog-genomics.org/plink/1.9/postproc#clump",
+  "runtime": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+  "executable_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+  "verifier_sha256": "12c334d5eddbfc29063a55ad810e525999b2db3cd5c41a7bb1c6b3e450206751",
+  "helper_sha256": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331",
+  "studies": [
+    {
+      "paper_id": "P023",
+      "doi": "10.1038/s41586-025-09866-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893915.1/PMC12893915.1.xml",
+      "sha256": "989d0e8ee8940ea7fc2fb7f27aff84c87a65df3f0028cdbfadb0f7463ccdbd4b"
+    },
+    {
+      "paper_id": "P035",
+      "doi": "10.1038/s41586-025-09820-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/PMC12779569.1.xml",
+      "sha256": "10aa594789c55d0c3a1a2700463dbacaccf945c49458aa0d7d78dca230b257e1"
+    },
+    {
+      "paper_id": "P120",
+      "doi": "10.1038/s41588-025-02410-z",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695664.1/PMC12695664.1.xml",
+      "sha256": "ad29e87183d5d3d8e0f53b1664e810b0e421f278833ca0c34cb6157612659371"
+    },
+    {
+      "paper_id": "P162",
+      "doi": "10.1038/s41588-026-02704-w",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447099.1/PMC13447099.1.xml",
+      "sha256": "1f1d4b8eb03a53709a11d3296915ed22763c2cc953b307cbdb5bdc31a925adb5"
+    },
+    {
+      "paper_id": "P097",
+      "doi": "10.1038/s41588-025-02413-w",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695657.1/PMC12695657.1.xml",
+      "sha256": "12a61d748afa7a2a4f2d5e5491e64d9710f68655ea775f0240b68ff8669a8419"
+    }
+  ],
+  "notes": [
+    "Each cutoff uses a fresh PLINK 1.9 run on the best association per simulated marker. Every trait assignment must map back to the same marker group.",
+    "P035 checks inclusive interval distances on printed Table 41 windows. Four printed sets in Table 42 lack 11 membership keys.",
+    "P097 checks minimum P within supplied ST2 groups. LD was not re-estimated from participant data. The literal 10 Mb rule on ST2 alone suppresses three published pairs. All reported primary pairs are preserved for both supplied group checks.",
+    "P023, P120 and P162 motivate settings only. No original cohort inputs were used."
+  ],
+  "results": {
+    "studies": {
+      "P035": {
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/41586_2025_9820_MOESM3_ESM.xlsx",
+        "sha256": "fd849f24da3744d8a57c40b16fb5afb6e1968d33a68544aa1c548c1509a6d765",
+        "bytes": 3271298,
+        "intervals": 412,
+        "merged": 109,
+        "matched": 109,
+        "exact": 105,
+        "unlisted_members_by_group": [
+          [
+            "AUD_MD_6_31459342",
+            "AUD_SCZ_6_32904661",
+            "OUD_SCZ_6_32904661"
+          ],
+          [
+            "ADHD_SCZ_2_200902672"
+          ],
+          [
+            "ANX_SCZ_18_53200117",
+            "AUD_SCZ_18_52751708",
+            "AUD_SCZ_18_53200117",
+            "MD_SCZ_18_53200117"
+          ],
+          [
+            "ANX_SCZ_5_88743219",
+            "MD_SCZ_5_88764302",
+            "PTSD_SCZ_5_88764302"
+          ]
+        ]
+      },
+      "P097": {
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695657.1/41588_2025_2413_MOESM10_ESM.xlsx",
+        "sha256": "7214c9fb3b735de3962b65cafa27668ada0461ed1475c2856f3b58ab939775c8",
+        "bytes": 20069447,
+        "primary_pairs": 364,
+        "proteins": 343,
+        "markers": 327,
+        "literal_10Mb_retained": 361,
+        "literal_10Mb_suppressed": [
+          {
+            "trait": "PROT002266_NP1",
+            "chr": "6",
+            "pos": "31322470",
+            "id": "6:31322470:C:G",
+            "p": "6.9610000000000005E-51",
+            "row": "16",
+            "retained_id": "6:29916391:A:C",
+            "distance_bp": "1406079"
+          },
+          {
+            "trait": "PROT013234_NP3",
+            "chr": "2",
+            "pos": "91864430",
+            "id": "2:91864430:C:A",
+            "p": "2.9870000000000001E-12",
+            "row": "113",
+            "retained_id": "2:90104710:C:T",
+            "distance_bp": "1759720"
+          },
+          {
+            "trait": "PROT013234_NP3",
+            "chr": "2",
+            "pos": "95457526",
+            "id": "2:95457526:A:G",
+            "p": "1.27E-10",
+            "row": "133",
+            "retained_id": "2:90104710:C:T",
+            "distance_bp": "5352816"
+          }
+        ],
+        "supplied_partitions": {
+          "0.9": {
+            "supplied_loci": 308,
+            "labeled_sentinels_matched": 306,
+            "singletons_without_sentinel": {
+              "162": "9:136132754:C:A",
+              "91": "13:24943133:C:T"
+            }
+          },
+          "0.6": {
+            "supplied_loci": 295,
+            "labeled_sentinels_matched": 293,
+            "singletons_without_sentinel": {
+              "155": "9:136132754:C:A",
+              "89": "13:24943133:C:T"
+            }
+          }
+        }
+      }
+    },
+    "simulated": {
+      "founders": 128,
+      "variants": 224,
+      "pairs": 288,
+      "comparisons": {
+        "0.9": {
+          "marker_assignments": 224,
+          "pairs": 288,
+          "clumps": 128
+        },
+        "0.6": {
+          "marker_assignments": 224,
+          "pairs": 288,
+          "clumps": 96
+        }
+      },
+      "simulated_panel_sha256": "e9a68b60f149f3a91031c648c37d1089f780a888a881f524e9e9d519ef82ae07"
+    },
+    "examples": [
+      "java -jar omicsmatic.jar plink-clump leads --input hits.tsv --genome-build GRCh37 --scope pooled --bfile panel --kb 250 --r2-list 0.9,0.6 --span members --out ld --no-config --no-log",
+      "java -jar omicsmatic.jar plink-clump leads --input intervals.tsv --genome-build GRCh37 --scope pooled --span input --merge-bp 100000 --gap le --out merged --no-config --no-log",
+      "java -jar omicsmatic.jar plink-clump leads --input proteins.tsv --genome-build GRCh37 --scope pooled --lead-bp 10000000 --cutoff 5e-8 --boundary strict --out regional --no-config --no-log",
+      "java -jar omicsmatic.jar plink-clump leads --input groups-0.9.tsv --genome-build GRCh37 --scope trait --merge-bp 1000000 --gap le --out groups-0.9 --no-config --no-log",
+      "java -jar omicsmatic.jar plink-clump leads --input groups-0.6.tsv --genome-build GRCh37 --scope trait --merge-bp 1000000 --gap le --out groups-0.6 --no-config --no-log"
+    ],
+    "exit_checks": [
+      3,
+      3,
+      2,
+      2
+    ]
+  }
+}

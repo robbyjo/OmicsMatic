@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Select regional leads and merge loci](../plink-leads.md) for P023, P035, P097, P120 and P162. Inspect the reported P035 membership and P097 sentinel differences before comparing locus counts.
+
 For P097, [test age and sex, prepare ranked protein traits or search for conditional associations](../plink-quantitative.md). Check missing samples, the normalization convention and the stopping decision.
 
 For P224, P150 and R039, [fit autosomal PLINK association models in Java](../plink-strata.md). Check group assignment, allele order and per-model sample counts. Inspect failed fits before interpreting results.

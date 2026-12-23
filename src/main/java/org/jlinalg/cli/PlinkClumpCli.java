@@ -52,9 +52,11 @@ final class PlinkClumpCli {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && args[0].equals("leads")) return PlinkLeads.run(args, out, err);
         if (args.length == 0 || Arrays.asList(args).contains("--help") || args[0].equals("-h") || args[0].equals("help")) {
             out.print(HELP);
             out.print(GleanrPriority.HELP);
+            out.print(PlinkLeads.HELP);
             return 0;
         }
         try {
@@ -154,7 +156,7 @@ final class PlinkClumpCli {
         for (Pin pin : pins.values()) pin.check();
     }
 
-    private static Set<String> selection(Pin file, boolean pairs) throws IOException {
+    static Set<String> selection(Pin file, boolean pairs) throws IOException {
         if (file == null) return null;
         var keys = new HashSet<String>();
         try (var in = FollowupSupport.textReader(file.path())) {
@@ -170,7 +172,7 @@ final class PlinkClumpCli {
         return keys;
     }
 
-    private static int[] founders(PlinkBedDataset bed, Set<String> keep, List<String> warnings) throws IOException {
+    static int[] founders(PlinkBedDataset bed, Set<String> keep, List<String> warnings) throws IOException {
         var samples = bed.samples();
         int[] selected = new int[samples.size()];
         int size = 0;
