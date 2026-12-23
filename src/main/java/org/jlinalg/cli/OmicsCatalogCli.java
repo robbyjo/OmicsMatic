@@ -286,7 +286,10 @@ final class OmicsCatalogCli {
             case "bambi" -> "Use bambi run with original Sanger bambi for run folder demultiplexing and CRAM output. "
                     + "Use bambi decode --input reads.bam --barcodes tags.tsv --out NEW for native assignment. "
                     + "Check unassigned templates. See docs/literature/catalog-20261220/README.md.";
+            case "vcftools" -> "For R047 use ukb-array-index --sort vcftools on the mapped VCFs. "
+                    + "See docs/literature/array-sort.md. For population statistics and variant filtering see docs/vcftools.md.";
             case "bgzip", "tabix" -> "Run ukb-array-index --input sorted.vcf --out NEW for BGZF and TBI. "
+                    + "For R047 add --sort vcftools on mapped VCFs. See docs/literature/array-sort.md. "
                     + "Supply a plain sorted VCF of literal alleles. Keep the output pair together. "
                     + "This covers the R047 array step only. Skip CRAM and the separate 0.2.6 role. P247 used tabix on prepared VCFs. "
                     + "See docs/literature/catalog-20261220/README.md.";

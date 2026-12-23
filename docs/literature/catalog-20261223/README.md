@@ -6,6 +6,8 @@ This edition covers 23 December 2023 through 23 December 2026. It includes 63 Na
 
 **Read `skipped.tsv` and `WARNINGS.md` first.** The search reports 11 missing tools, eight needing review and three excluded by the user. These affect 66 records in 53 papers. Follow the `next_step` instructions in `tools.tsv`. If a required installation, license or input is unavailable, skip that analysis. Keep private licenses and credentials out of the repository.
 
+[Sort and index lifted array VCFs](../array-sort.md) with Java. Use the mapped directory, inspect the target contigs per file and review the original assembly warnings before checking concordance.
+
 [Compare HDAC3 protein measurements](../ibaq-sensitivity.md) with pooled and Welch tests. Check which decisions depend on missing-value imputation. The licensed MaxQuant search remains skipped.
 
 [Convert UK Biobank array VCFs to GRCh38](../array-liftover.md) with the historical CrossMap 0.2.7 rules. Review changed reference alleles, strand and rejected markers before calculating concordance.

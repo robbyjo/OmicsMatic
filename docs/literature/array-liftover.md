@@ -19,7 +19,7 @@ For the index, use `java -jar omicsmatic.jar hts-tools --method fasta-index --in
 
 ## Inspect the output
 
-For split inputs, `mapped/` and `unmapped/` each contain a VCF per chromosome. Single-file runs produce `mapped.vcf` and `unmapped.vcf`. Unmapped rows retain their original source coordinates. All mapped records preserve input order. The Java writer identifies the conversion in one metadata line and omits local path and timestamp headers from the original program. Original contig metadata may describe the old assembly or PLINK's last marker plus one. Validate the target dictionary, then sort, compress and index before [checking concordance](sevenbridges-nrd.md).
+For split inputs, `mapped/` and `unmapped/` each contain a VCF per chromosome. Single-file runs produce `mapped.vcf` and `unmapped.vcf`. Unmapped rows retain their original source coordinates. All mapped records preserve input order. The Java writer identifies the conversion in one metadata line and omits local path and timestamp headers from the original program. Original contig metadata may describe the old assembly or PLINK's last marker plus one. Validate the target dictionary, then [sort, compress and index](array-sort.md) before [checking concordance](sevenbridges-nrd.md).
 
 The [original 0.2.7 VCF routine](https://pypi.org/project/CrossMap/0.2.7/) examines the half-open REF span starting at POS minus one. The Java implementation uses the same rules. See `records.tsv` for the input file, row, coordinates, hit count, chain, strand, status and review flags.
 

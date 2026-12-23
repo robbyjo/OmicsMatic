@@ -2,6 +2,8 @@
 
 Use `vcftools` to estimate population differentiation (FST), nucleotide diversity (π) or linkage disequilibrium (LD), or to filter variants. Four operations run in Java. Four run a user-supplied VCFtools executable. Supply a new output directory for each analysis. All examples accept plain or gzip-compressed VCF input.
 
+For UK Biobank array VCFs use [chromosomal sorting, BGZF and TBI](literature/array-sort.md) after coordinate conversion. That operation reads plain VCFs.
+
 ## Choose an operation
 
 | Command | Analysis | Main output |
