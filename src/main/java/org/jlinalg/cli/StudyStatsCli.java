@@ -91,6 +91,11 @@ final class StudyStatsCli {
               compare --outcome COL --add COL[,COL...] [--adjust COL[,COL...]] [--family gaussian|binomial]
                 Fit nested models on the same observations. Gaussian partial R-squared and likelihood ratio,
                 or logistic likelihood ratio with AUC and standard errors. Enter numeric predictors, no intercept.
+              genetic-parallel --method pca|fa --sampling V.tsv [--covariance full|diagonal]
+                Input named S_Stand with unit diagonal and matching V_Stand in lower triangle
+                column order. Defaults --replicates 1000 --percentile 0.95 --seed 150519.
+                Optional --audit true saves normals and FA triangles. FA requires --rscript FILE with
+                Matrix and psych [--timeout 3600]. Review WARNINGS.md and genetic-parallel.md.
               binomial --source table|p144
                 Test counts using greater, less, two.sided or strict.greater. Supply a TSV with
                 family, id, successes, trials, probability, alternative, tests and rule, or the
@@ -164,6 +169,7 @@ final class StudyStatsCli {
                 case "ptdt-summary" -> "mean se n";
                 case "auc-se" -> "auc positive negative";
                 case "compare" -> "outcome add adjust family";
+                case "genetic-parallel" -> "method sampling covariance replicates percentile seed audit rscript timeout";
                 case "binomial" -> "source";
                 case "mr-replication" -> "source map signals";
                 case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
@@ -176,7 +182,8 @@ final class StudyStatsCli {
             return VariantScoreAnalysis.execute("study-stats",op,opts,out,err,(dir,manifest,warnings) -> {
                 var pin = input(opts,"input");
                 manifest.put("input_sha256",pin.sha256());
-                if (op.equals("binomial")) StudyBinomial.run(pin,dir,opts,manifest,warnings);
+                if (op.equals("genetic-parallel")) StudyGeneticParallel.run(pin.path(),dir,opts,manifest,warnings);
+                else if (op.equals("binomial")) StudyBinomial.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);

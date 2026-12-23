@@ -1,5 +1,7 @@
 # Exploratory factor analysis for genetic correlations
 
+Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic parallel analysis](genetic-parallel.md) before choosing a model. P150 used factor eigenvalues. Supply both standardized LDSC matrices and review the crossing rules.
+
 Use `r-stats factor` for maximum-likelihood exploratory factor analysis (EFA) of a small, named trait covariance or correlation matrix. It runs in Java with no R installation. The optional validation scripts use R. This command accepts precomputed estimates. It does not estimate genetic correlations, correct for sample overlap, select the number of factors or fit a confirmatory model.
 
 **Check the input and warnings before interpreting a model.** Use the correct population, genomic partition, allele orientation and trait definitions. Do not use the heritability estimates or standard errors from a mixed display as correlations. If a matrix fails validation, obtain the unrounded, correctly partitioned estimates. The command never smooths or drops traits to force a fit.

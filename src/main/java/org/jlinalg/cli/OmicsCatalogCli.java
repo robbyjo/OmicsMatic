@@ -453,6 +453,9 @@ final class OmicsCatalogCli {
                     + "Prepare signed ancestry-weighted LD with susie-tools meta-ld for P200. See docs/literature/meta-ld.md. "
                     + "For P127 use susie-tools condition-list "
                     + "with effect-specific posterior probabilities. See docs/literature/remeta/README.md.";
+            case "genomicsem" -> "Use genomicsem-prep or genomicsem-tools with qualified R inputs. "
+                    + "For genetic parallel analysis use study-stats genetic-parallel with S_Stand and V_Stand. "
+                    + "P150 used factor spectra. Skip FA without psych and Matrix. See genetic-parallel.md.";
             case "review-r-stats" -> "Use r-stats --help for supported original workflows. "
                     + "For exact aggregate count tests use study-stats binomial. See binomial-enrichment.md "
                     + "for direction concordance and the P144 correction discrepancy.";
