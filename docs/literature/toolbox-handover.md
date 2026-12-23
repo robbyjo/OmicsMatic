@@ -2,7 +2,7 @@
 
 [Search the current 250 papers](catalog-20261223/README.md) or open the [tool uses](catalog-20261223/tool-uses.tsv) and [implementation status](catalog-20261223/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,338 uses across 3,928 paper–tool pairs and 1,039 labels. Of those labels, 924 have tested operations, including 522 native Java subsets and 402 upstream adapters.
 
-**Review skipped analyses.** The 22 skipped labels affect 66 uses across 53 papers. Eleven tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
+**[Review skipped analyses](#skipped-analyses-for-23-december-2026).** The 22 skipped labels affect 66 uses across 53 papers. Eleven tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
@@ -185,6 +185,49 @@
 [Review GC-FID trace integration for R049](chemstation.md). Check reported denominators, overlapping peaks and class assignments before profiling. The paired instrument files are public validation examples. The original participant chromatograms are unavailable.
 
 **Pending work.** Filter with `--status missing` for 11 labels or `--status needs-project-review` for 8 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+
+## Skipped analyses for 23 December 2026
+
+**Skip these 22 labels when running the 23 December edition.** The [status table](catalog-20261223/implementation-status.tsv) and [study records](catalog-20261223/tool-uses.tsv) identify 66 uses in 53 papers. This leaves 19 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261223/papers.tsv). Keep private credentials and licensed software outside Git.
+
+Use the [catalog search](catalog-20261223/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
+
+### Missing implementations
+
+| Tool | Papers | Action |
+| --- | --- | --- |
+| MaxQuant | P014, P032, P144, P230 | Leave licensed searches pending. For existing files see [protein groups](protein-group-fdr.md), [P144 reporter signals](maxquant-tmt.md) and [P230 iBAQ](reporter-quant.md). A new search requires an eligible installation and the original study settings. |
+| MaxDIA | P014 | Leave the licensed module pending. Confirm the MaxQuant module version and settings before comparing searches. Use the [P014 export audit](maxquant-workflows.md) for released results. |
+| LoupeR | P087 | Users supply their own eligible LoupeR 1.1.4 converter and 10x data. Keep conversion pending. [Prepare RNA data and labels](louper-export.md) offline. |
+| Gurobi | R046 | Supply your own licensed installation and private license configuration. Keep Gurobi pending until the original solver is verified. [LIANA+ checks](causal-fit.md) identify the separate SciPy results. |
+| CancerVision | P042 | Obtain the study's execution configuration and authorized comparison data before claiming pipeline agreement. Review existing calls with [copy-number timing](cna-timing.md) or [MATH](math-score.md) where applicable. |
+| CyTOF software | P040 | Acquisition requires the original instrument and software. Use the [MCD guide](mcd.md) only for existing image files. |
+| ZEN | R053 | Image acquisition requires compatible microscopy equipment and licensed software. Seek the authors' measurement definitions and validation images. The [MR results](mr-replication.md) cover a separate analysis. |
+| AutoDock Vina | P006 | No validated operation is available. Keep this entry pending a review of the paper's reported software version and published results. |
+| DeepSTARR | P138 | Leave the analysis skipped. A citation alone cannot establish agreement with the authors' reported results. |
+| GraftM | P054 | Keep the original analysis pending. Check the authors' software attribution and availability of a published comparison report. |
+| ICE Analysis | P011 | Leave the analysis skipped. Confirm the exact software identity and whether a published results report is available for review. |
+
+### Operations awaiting review
+
+| Tool | Papers | Action |
+| --- | --- | --- |
+| Churchill | R006 | Obtain the original configuration and authorized reference calls before comparing the workflow. [Recurrence](aml-recurrence.md) and [matched-site checks](gatk-hets.md) cover downstream summaries. |
+| Velsera Seven Bridges | R047 | Hosted execution requires a permitted deployment, app revisions, data access and approval of charges. Use the [offline concordance checks](sevenbridges-nrd.md) for existing reports. |
+| Seven Bridges RHEO | R047 | Confirm the account, authorized automation package and costs before any live run. [Local client checks](sevenbridges-rheo.md) cover requests only. |
+| NIS-Elements Basic Research | R046 | Verify instrument access and software eligibility with the imaging facility. Offline summaries cannot verify microscope acquisition. |
+| Rerio | P110 | Keep the original analysis pending until the reported model and authorized historical runtime are available for validation. A different basecaller cannot establish equivalence. |
+| AlphaFold 3 | R042 | Require an authorized evaluation and evidence for the specific reported operation. Existing structure lookups do not validate predictions. |
+| longread_umi | P054 | Keep this label pending until the software release and its role in the published study can be verified. |
+| medaka | P054 | Keep this label pending until its release and the reported operation have been reviewed separately from other tools in the paper. |
+
+### Excluded by request
+
+| Tool | Papers | Action |
+| --- | --- | --- |
+| Cell Ranger | 40 | Skip installation and execution. |
+| Cell Ranger ARC | 2 | Skip installation and execution. |
+| Cell Ranger ATAC | 2 | Skip installation and execution. |
 
 ## Earlier work through 20 December
 
@@ -632,7 +675,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The current edition has 11 missing labels and 9 awaiting review. After the multi-paper license deferrals, the remaining labels each occur in one paper. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The [23 December checklist](#skipped-analyses-for-23-december-2026) lists the open items. MaxQuant appears in four studies. Each other open item occurs in one. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |
