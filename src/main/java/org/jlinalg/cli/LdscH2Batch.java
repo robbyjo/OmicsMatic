@@ -50,23 +50,38 @@ final class LdscH2Batch {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        return execute(args, out, err, "h2-batch", HELP, OPTIONS, (dir, opts, meta, warnings) -> {
+            var result = analyse(dir, opts, meta, warnings);
+            return new Counts(result.ok, result.skipped, result.failed);
+        });
+    }
+
+    record Counts(int ok, int skipped, int failed) {}
+    @FunctionalInterface
+    interface Runner {
+        Counts run(Path dir, Map<String,String> opts, Map<String,Object> meta, List<String> warnings)
+                throws IOException;
+    }
+
+    static int execute(String[] args, PrintStream out, PrintStream err, String name,
+                       String help, Set<String> keys, Runner runner) {
         args = Arrays.stream(args).filter(s -> !s.equals("--no-config") && !s.equals("--no-log"))
                 .toArray(String[]::new);
         if (args.length == 0 || args.length == 1 && Set.of("-h","--help").contains(args[0])) {
-            out.print(HELP);
+            out.print(help);
             return 0;
         }
         var warnings = new ArrayList<String>();
         int[] exit = {0};
         try {
-            var opts = options(args, OPTIONS);
-            externalTransaction(opts, "ldsc-tools h2-batch", (root, manifest) -> {
+            var opts = options(args, keys);
+            externalTransaction(opts, "ldsc-tools " + name, (root, manifest) -> {
                 Path dir = Files.createDirectory(root.resolve("work"));
-                LdscH2Report result = null;
+                Counts result = null;
                 try {
-                    result = analyse(dir, opts, manifest, warnings);
+                    result = runner.run(dir, opts, manifest, warnings);
                     exit[0] = result.failed > 0 ? 2 : result.skipped > 0 ? 3 : 0;
-                } catch (IOException | IllegalArgumentException ex) {
+                } catch (IOException | IllegalArgumentException | ArithmeticException ex) {
                     exit[0] = missing(ex) ? 3 : 2;
                     warnings.add("No batch results admitted. " + message(ex));
                 }
@@ -93,20 +108,20 @@ final class LdscH2Batch {
             });
             warnings.stream().limit(10).forEach(err::println);
             if (warnings.size() > 10) err.println("Review all notices in WARNINGS.md.");
-            out.println("LDSC h2-batch " + opts.get("out") + ". Check analysis-status.json before using estimates.");
+            out.println("LDSC " + name + " " + opts.get("out") + ". Check analysis-status.json before using estimates.");
             return exit[0];
         } catch (Exception ex) {
-            err.println("FAIL2. " + message(ex) + ". Check ldsc-tools h2-batch --help and use a new output directory.");
+            err.println("FAIL2. " + message(ex) + ". Check ldsc-tools " + name + " --help and use a new output directory.");
             return 2;
         }
     }
 
-    private static boolean missing(Exception ex) {
+    static boolean missing(Exception ex) {
         return ex instanceof VariantScoreAnalysis.Unavailable || ex instanceof NoSuchFileException
                 || ex instanceof AccessDeniedException;
     }
 
-    private static String message(Exception ex) {
+    static String message(Exception ex) {
         return Objects.toString(ex.getMessage(), ex.getClass().getSimpleName()).replaceAll("[\\r\\n\\t]", " ");
     }
 

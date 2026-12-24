@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit stratified LD score regression in Java](ldsc-stratified-panels.md) with `ldsc-tools partitioned`. Combine baseline and target scores, check each trait’s SNP coverage and use the overlap table for overlapping categories.
+
 [Screen pairwise IBD in Java](plink-genome.md) with `plink-tools --task genome`. Choose the PI_HAT cutoff and boundary explicitly. Check unresolved pairs before deciding which samples to keep. Use [KING](plink-king.md) separately for kinship thresholds.
 
 [Estimate univariate LDSC heritability in Java](ldsc-h2-batch.md) with `ldsc-tools h2-batch`. Supply one trait list and a shared LD panel. Each GWAS keeps its own SNP intersection. Review `traits.tsv`, `WARNINGS.md` and the requested scale before interpreting `estimates.tsv`.

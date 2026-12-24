@@ -87,16 +87,33 @@ public final class StratifiedLdsc {
      */
     public static Result fit(double[] chiSquare,double[][] ldScores,double[] weightLdScore,
             double[] sampleSize,double[] annotationVariants,int blocks,Double fixedIntercept) {
+        return fitJoint(chiSquare,ldScores,weightLdScore,sampleSize,annotationVariants,blocks,fixedIntercept,false);
+    }
+
+    /**
+     * Fixed-initial weighted fit for shared, read-only whole-genome LD panels.
+     * M contains signed annotation sums for quantitative columns and counts for binary
+     * columns. Every sum must be nonzero and the total positive. Keep inputs stable.
+     */
+    public static Result fitPanels(double[] chiSquare,double[][] ldScores,double[] weightLdScore,
+            double[] sampleSize,double[] annotationVariants,int blocks,Double fixedIntercept) {
+        return fitJoint(chiSquare,ldScores,weightLdScore,sampleSize,annotationVariants,blocks,fixedIntercept,true);
+    }
+
+    private static Result fitJoint(double[] chiSquare,double[][] ldScores,double[] weightLdScore,
+            double[] sampleSize,double[] annotationVariants,int blocks,Double fixedIntercept,boolean panels) {
         require(chiSquare!=null&&ldScores!=null&&weightLdScore!=null&&sampleSize!=null&&annotationVariants!=null,"Complete prepared arrays required");
         int n=chiSquare.length,k=annotationVariants.length,p=k+(fixedIntercept==null?1:0);
         require(k>=2&&k<=MAXIMUM_ANNOTATIONS&&n>=p+1&&n<=MAXIMUM_ROWS&&ldScores.length==n&&weightLdScore.length==n&&sampleSize.length==n,"Matching complete rows and 2..256 annotation columns required");
         require(blocks>=2&&blocks<=Math.min(n,MAXIMUM_BLOCKS)&&(fixedIntercept==null||Double.isFinite(fixedIntercept)),"Declare 2..10000 blocks and a finite fixed intercept or null");
         long width=(long)p*(p+1)/2+p;
-        require((long)n*k<=MAXIMUM_DESIGN_CELLS&&(long)blocks*width<=MAXIMUM_BLOCK_CELLS&&(long)n*p*p+(long)blocks*p*p*p<=MAXIMUM_GRAM_OPERATIONS,"Complete partitioned design exceeds declared cell/operation capacity; no truncation");
+        long cellLimit=panels?256_000_000L:MAXIMUM_DESIGN_CELLS;
+        long workLimit=panels?40_000_000_000L:MAXIMUM_GRAM_OPERATIONS;
+        require((long)n*k<=cellLimit&&(long)blocks*width<=MAXIMUM_BLOCK_CELLS&&(long)n*p*p+(long)blocks*p*p*p<=workLimit,"Complete partitioned design exceeds declared cell/operation capacity; no truncation");
         for(double[] row:ldScores)require(row!=null&&row.length==k,"Every row must contain all declared annotation scores");
-        double[] y=chiSquare.clone(),ns=sampleSize.clone(),wld=weightLdScore.clone(),m=annotationVariants.clone();double[][] ld=copy(ldScores);
+        double[] y=chiSquare.clone(),ns=sampleSize.clone(),wld=weightLdScore.clone(),m=annotationVariants.clone();double[][] ld=panels?ldScores:copy(ldScores);
         Sum sm=new Sum(),sn=new Sum(),sy=new Sum(),snx=new Sum();double[] totalLd=new double[n];
-        for(double count:m){require(Double.isFinite(count)&&count>0,"Positive finite reference annotation counts required");sm.add(count);}double mtot=positive(sm.value());
+        for(double count:m){require(Double.isFinite(count)&&(panels?count!=0:count>0),"Check finite nonzero reference counts and the annotation model");sm.add(count);}double mtot=positive(sm.value());
         for(int i=0;i<n;i++) {
             require(ld[i].length==k&&Double.isFinite(y[i])&&y[i]>=0&&Double.isFinite(wld[i])&&Double.isFinite(ns[i])&&ns[i]>0,"Finite complete chi-square>=0, LD, weight-LD and positive N rows required; no filtering");
             Sum sx=new Sum();for(double score:ld[i])sx.add(finite(score));totalLd[i]=sx.value();
@@ -107,14 +124,14 @@ public final class StratifiedLdsc {
         double[] w=new double[n],scales=new double[p];
         for(int i=0;i<n;i++) {
             double expected=finite(int0+bounded*ns[i]/mtot*Math.max(1,totalLd[i]));w[i]=positive(1/(2*expected*expected)/Math.max(1,wld[i]));
-            for(int j=0;j<k;j++){ld[i][j]=finite(ns[i]*ld[i][j]/nbar);scales[j]=Math.max(scales[j],Math.abs(ld[i][j]));}
+            for(int j=0;j<k;j++){double scaled=finite(ns[i]*ld[i][j]/nbar);scales[j]=Math.max(scales[j],Math.abs(scaled));}
         }
         for(int j=0;j<k;j++)positive(scales[j]);if(fixedIntercept==null)scales[k]=1;
         int[] boundaries=separators(n,blocks);int cells=(int)width;double[][] pieces=new double[blocks][cells];double maxWeight=Arrays.stream(w).max().orElseThrow();
         for(int block=0;block<blocks;block++) {
             double[] correction=new double[cells],x=new double[p];
             for(int i=boundaries[block];i<boundaries[block+1];i++) {
-                for(int j=0;j<k;j++)x[j]=ld[i][j]/scales[j];if(fixedIntercept==null)x[k]=1;
+                for(int j=0;j<k;j++)x[j]=(ns[i]*ld[i][j]/nbar)/scales[j];if(fixedIntercept==null)x[k]=1;
                 double wi=positive(w[i]/maxWeight),response=fixedIntercept==null?y[i]:finite(y[i]-fixedIntercept);int cell=0;
                 for(int j=0;j<p;j++)for(int l=0;l<=j;l++)add(pieces[block],correction,cell++,finite(wi*x[j]*x[l]));
                 for(int j=0;j<p;j++)add(pieces[block],correction,cell++,finite(wi*x[j]*response));
@@ -132,7 +149,7 @@ public final class StratifiedLdsc {
         for(int j=0;j<k;j++) {cat[j]=finite(m[j]*estimates[j]);sumCat.add(cat[j]);for(int l=0;l<k;l++){allocationCov[j][l]=finite(m[j]*m[l]*cov[j][l]);sumVar.add(allocationCov[j][l]);}}
         double total=finite(sumCat.value());require(total!=0,"Zero total heritability makes original proportions undefined");double totalSe=finite(Math.sqrt(sumVar.value()));
         double[] prop=new double[k],propJ=new double[k],mprop=new double[k],enrichment=new double[k];double[][] ratios=new double[blocks][k];
-        for(int j=0;j<k;j++){prop[j]=finite(cat[j]/total);mprop[j]=positive(m[j]/mtot);enrichment[j]=finite(estimates[j]/(total/mtot));}
+        for(int j=0;j<k;j++){prop[j]=finite(cat[j]/total);mprop[j]=panels?finite(m[j]/mtot):positive(m[j]/mtot);enrichment[j]=finite(estimates[j]/(total/mtot));}
         for(int block=0;block<blocks;block++) {
             Sum denom=new Sum();for(int j=0;j<k;j++)denom.add(finite(m[j]*deletes[block][j]));require(denom.value()!=0,"Zero delete total heritability makes original ratio jackknife undefined");
             for(int j=0;j<k;j++)ratios[block][j]=finite(m[j]*deletes[block][j]/denom.value());
@@ -152,17 +169,32 @@ public final class StratifiedLdsc {
      * Enrichment P uses the original two-sided Student t tail with df=blocks.
      */
     public static Overlap overlap(Result fit,double[][] overlap,double universeVariants) {
+        return overlapSummary(fit,overlap,universeVariants,true);
+    }
+
+    /**
+     * Weighted overlap from full-universe annotation products. Signed quantitative
+     * sums are not set sizes. Check row alignment and the sums against M first.
+     */
+    public static Overlap overlapProducts(Result fit,double[][] products,double universeVariants) {
+        return overlapSummary(fit,products,universeVariants,false);
+    }
+
+    private static Overlap overlapSummary(Result fit,double[][] overlap,double universeVariants,boolean binary) {
         require(fit!=null&&overlap!=null,"Fit and complete overlap matrix required");int k=fit.annotations();require(overlap.length==k&&Double.isFinite(universeVariants)&&universeVariants>0,"Positive finite unique-universe M and matching overlap matrix required");
         double[] m=fit.annotationVariants(),est=fit.estimates(),prop=fit.proportions();double[][] ov=copy(overlap),cov=fit.covariance(),propCov=fit.proportionCovariance();
-        for(int j=0;j<k;j++)require(ov[j].length==k&&m[j]<=universeVariants,"Binary annotation counts must fit the declared unique universe");
+        for(int j=0;j<k;j++)require(ov[j].length==k&&(!binary||m[j]>0&&m[j]<=universeVariants),"Check overlap dimensions and binary counts against the universe");
         double[] mp=new double[k],hp=new double[k],hpSe=new double[k],enrich=new double[k],enrichSe=new double[k],logp=new double[k],coef=Arrays.copyOf(est,k),coefSe=new double[k],z=new double[k],diff=new double[k],diffSe=new double[k];Double[] pv=new Double[k];
         for(int j=0;j<k;j++) {
             double[] map=new double[k],contrast=new double[k];
             for(int l=0;l<k;l++) {
-                double value=ov[j][l];require(Double.isFinite(value)&&value>=0&&value<=Math.min(m[j],m[l])&&value==ov[l][j]&&(j!=l||value==m[j])&&value>=Math.max(0,m[j]+m[l]-universeVariants),"Require finite symmetric binary overlap counts, exact M diagonal and valid universe bounds");
+                double value=ov[j][l];
+                require(Double.isFinite(value)&&value==ov[l][j],"Require finite symmetric annotation products");
+                if(binary) require(value>=0&&value<=Math.min(m[j],m[l])&&(j!=l||value==m[j])&&value>=Math.max(0,m[j]+m[l]-universeVariants),"Require binary overlap counts, exact M diagonal and valid universe bounds");
+                else require(ov[j][j]>0&&Math.abs(value)<=Math.sqrt(ov[j][j])*Math.sqrt(ov[l][l])*(1+1e-10),"Invalid annotation products");
                 map[l]=finite(value/m[l]);contrast[l]=m[j]==universeVariants?0:finite(value/m[j]-(m[l]-value)/(universeVariants-m[j]));
             }
-            mp[j]=positive(m[j]/universeVariants);hp[j]=dot(map,prop);hpSe[j]=finite(Math.sqrt(Math.max(0,quadratic(map,propCov))));enrich[j]=finite(hp[j]/mp[j]);enrichSe[j]=finite(hpSe[j]/mp[j]);
+            mp[j]=binary?positive(m[j]/universeVariants):finite(m[j]/universeVariants);hp[j]=dot(map,prop);hpSe[j]=finite(Math.sqrt(Math.max(0,quadratic(map,propCov))));enrich[j]=finite(hp[j]/mp[j]);enrichSe[j]=finite(hpSe[j]/mp[j]);
             diff[j]=dot(contrast,coef);diffSe[j]=finite(Math.sqrt(quadratic(contrast,cov)));
             if(diffSe[j]==0){pv[j]=null;logp[j]=Double.NaN;}else{double statistic=finite(Math.abs(diff[j]/diffSe[j]));pv[j]=finite(Math.min(1,2*T.cumulative(statistic,fit.blocks(),false,false)));logp[j]=Math.min(0,Math.log(2)+T.cumulative(statistic,fit.blocks(),false,true));}
             coefSe[j]=finite(Math.sqrt(cov[j][j]));require(coefSe[j]!=0,"Original overlapping coefficient z diagnostic is undefined with zero SE; no overlap summary admitted");z[j]=finite(coef[j]/coefSe[j]);

@@ -1,5 +1,7 @@
 # Estimate SNP heritability for a set of GWAS
 
+For joint baseline and target LD scores, use [stratified LD score regression](ldsc-stratified-panels.md). The partitioned model uses its own weights, filtering and annotation counts.
+
 Use `ldsc-tools h2-batch` for an unpartitioned, single-trait LDSC analysis of one or more munged summary files. The Java command reads a shared LD reference once and fits each trait separately. A marker absent from one GWAS can still contribute to another. Use [rg-batch](ldsc-batch.md) for correlations, where each pair needs the same SNPs and aligned alleles. Use [Genomic SEM](../GENOMICSEM_PREPARATION.md) for a joint sampling covariance matrix.
 
 **Check `analysis-status.json`, `WARNINGS.md` and every row of `traits.tsv`.** A partial batch preserves successful fits. Report only traits with status `OK` after reviewing the reference, marker coverage and uncertainty.
