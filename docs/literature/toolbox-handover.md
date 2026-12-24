@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Build exact Scanpy neighborhood graphs in Java](scanpy-neighbors.md) with `scanpy-tools neighbors`. Select the intended representation and review cutoff ties. Use `--export-umap true` to pass the graph directly to `cell-embed`. See the [ten study notes](scanpy-neighbors/paper-uses.tsv).
+
 [Fit masked PCA on single-cell expression in Java](scanpy-pca.md) with `scanpy-tools pca`. Keep the full fit separate from the downstream PC selection. See the [11 study settings](scanpy-pca/paper-uses.tsv).
 
 [Fit linear, logistic and Firth dosage models in Java](plink-dosage-native.md) with `plink-tools --task dosage --operation glm --engine native`. Confirm ALT orientation and check the variant ledger for separation.

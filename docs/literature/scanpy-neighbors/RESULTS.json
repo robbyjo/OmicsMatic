@@ -1,0 +1,592 @@
+{
+  "scope": "Exact search and sparse Scanpy neighbor graphs on explicit representations. Each JAR checked independently. Six synthetic cases in each release, plus Jaccard, a stored H5AD graph and two PBMC panels for 1.13.0. Totals count directed entries in each comparison. No study participants refit.",
+  "jar_sha256": {
+    "public": "df2d13c92f7075437daf1f0a4ed85753885090bb3c3a1bb2e5176749f62ce0a2",
+    "cumulative": "9cfb4fef9f905e75ccb0edafe03ba2222509d8cbc6ecb54483ba7cd0faf8dcd4"
+  },
+  "tests_per_package": 4275,
+  "checker_sha256": "17744ac1e8a68c203fe5bdd9aa3c6bad4326d4f1983fde0ec6f3bc3eb9b67290",
+  "comparison_sha256": {
+    "integrated2-191.json": "9c38bc9ef6758a07dc074561f41653d20d151d772dffc5580aa20f17dfed157a",
+    "public-191.json": "b07c3eb1b0de627e93df8bcaff7d7954b56cb60e385e25f263c151793d3828f4",
+    "integrated2-110.json": "4e682cbf8f499d98400c083c90b76a99b97e122cca09768874cf978c44a41895",
+    "public-110.json": "1e4156895858f79bba19f1b86ff703e6a619604e496e90c0c65bd330c62cd70f",
+    "integrated2-113.json": "c653912e38f9b9246246b05620cb633ea0b81ceab4ab36f380342248c258c446",
+    "public-113.json": "130fcf3e39c0ebf1b2db3aa6cd091b4cce02175740b9f3c817af6aa3a15527a1"
+  },
+  "totals_per_jar": {
+    "connectivities": 53718,
+    "distances": 37220
+  },
+  "max_absolute_error": {
+    "connectivities": 2.682209014892578e-06,
+    "distances": 2.6645352591003757e-14
+  },
+  "editions": {
+    "1.9.1": {
+      "cases": {
+        "cosine-prefix": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 472,
+          "dimensions": 12,
+          "distances": 423,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 3.3306690738754696e-16
+          },
+          "method": "umap",
+          "metric": "cosine",
+          "n_neighbors": 10,
+          "n_pcs": 7,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.7"
+        },
+        "defaults": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 896,
+          "dimensions": 12,
+          "distances": 658,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 1.3322676295501878e-15
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 15,
+          "n_pcs": 12,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.7"
+        },
+        "gauss-even": {
+          "absolute_tolerance": {
+            "connectivities": 2e-11,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 374,
+          "dimensions": 12,
+          "distances": 282,
+          "max_abs_error": {
+            "connectivities": 3.3306690738754696e-16,
+            "distances": 6.661338147750939e-16
+          },
+          "method": "gauss",
+          "metric": "euclidean",
+          "n_neighbors": 7,
+          "n_pcs": 5,
+          "solver": null,
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.7"
+        },
+        "gauss-odd": {
+          "absolute_tolerance": {
+            "connectivities": 2e-11,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 476,
+          "dimensions": 12,
+          "distances": 329,
+          "max_abs_error": {
+            "connectivities": 1.1102230246251565e-16,
+            "distances": 0.0
+          },
+          "method": "gauss",
+          "metric": "manhattan",
+          "n_neighbors": 8,
+          "n_pcs": 12,
+          "solver": null,
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.7"
+        },
+        "manhattan": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 476,
+          "dimensions": 12,
+          "distances": 329,
+          "max_abs_error": {
+            "connectivities": 2.175569534301758e-06,
+            "distances": 0.0
+          },
+          "method": "umap",
+          "metric": "manhattan",
+          "n_neighbors": 8,
+          "n_pcs": 12,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.7"
+        },
+        "single-neighbor": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 76,
+          "dimensions": 12,
+          "distances": 47,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 8.881784197001252e-16
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 2,
+          "n_pcs": 12,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.7"
+        }
+      },
+      "checker_sha256": "17744ac1e8a68c203fe5bdd9aa3c6bad4326d4f1983fde0ec6f3bc3eb9b67290",
+      "h5ad_sha256": null,
+      "max_abs_error": {
+        "connectivities": 2.175569534301758e-06,
+        "distances": 1.3322676295501878e-15
+      },
+      "pbmc_sha256": null,
+      "totals": {
+        "connectivities": 2770,
+        "distances": 2068
+      },
+      "versions": {
+        "anndata": "0.8.0",
+        "h5py": "3.16.0",
+        "numba": "0.60.0",
+        "numpy": "1.26.4",
+        "scanpy": "1.9.1",
+        "scikit-learn": "1.3.2",
+        "scipy": "1.11.4",
+        "umap-learn": "0.5.7"
+      }
+    },
+    "1.10.4": {
+      "cases": {
+        "cosine-prefix": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 472,
+          "dimensions": 12,
+          "distances": 423,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 3.3306690738754696e-16
+          },
+          "method": "umap",
+          "metric": "cosine",
+          "n_neighbors": 10,
+          "n_pcs": 7,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.12"
+        },
+        "defaults": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 896,
+          "dimensions": 12,
+          "distances": 658,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 1.3322676295501878e-15
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 15,
+          "n_pcs": 12,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.12"
+        },
+        "gauss-even": {
+          "absolute_tolerance": {
+            "connectivities": 2e-11,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 374,
+          "dimensions": 12,
+          "distances": 282,
+          "max_abs_error": {
+            "connectivities": 3.3306690738754696e-16,
+            "distances": 8.881784197001252e-16
+          },
+          "method": "gauss",
+          "metric": "euclidean",
+          "n_neighbors": 7,
+          "n_pcs": 5,
+          "solver": null,
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.12"
+        },
+        "gauss-odd": {
+          "absolute_tolerance": {
+            "connectivities": 2e-11,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 476,
+          "dimensions": 12,
+          "distances": 329,
+          "max_abs_error": {
+            "connectivities": 1.1102230246251565e-16,
+            "distances": 0.0
+          },
+          "method": "gauss",
+          "metric": "manhattan",
+          "n_neighbors": 8,
+          "n_pcs": 12,
+          "solver": null,
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.12"
+        },
+        "manhattan": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 476,
+          "dimensions": 12,
+          "distances": 329,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 0.0
+          },
+          "method": "umap",
+          "metric": "manhattan",
+          "n_neighbors": 8,
+          "n_pcs": 12,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.12"
+        },
+        "single-neighbor": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 76,
+          "dimensions": 12,
+          "distances": 47,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 8.881784197001252e-16
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 2,
+          "n_pcs": 12,
+          "solver": "bisection",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.5.12"
+        }
+      },
+      "checker_sha256": "17744ac1e8a68c203fe5bdd9aa3c6bad4326d4f1983fde0ec6f3bc3eb9b67290",
+      "h5ad_sha256": null,
+      "max_abs_error": {
+        "connectivities": 3.3306690738754696e-16,
+        "distances": 1.3322676295501878e-15
+      },
+      "pbmc_sha256": null,
+      "totals": {
+        "connectivities": 2770,
+        "distances": 2068
+      },
+      "versions": {
+        "anndata": "0.10.9",
+        "h5py": "3.16.0",
+        "numba": "0.60.0",
+        "numpy": "1.26.4",
+        "scanpy": "1.10.4",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.13.1",
+        "umap-learn": "0.5.12"
+      }
+    },
+    "1.13.0": {
+      "cases": {
+        "archived": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 60,
+          "connectivities": 710,
+          "dimensions": 10,
+          "distances": 540,
+          "max_abs_error": {
+            "connectivities": 2.682209014892578e-06,
+            "distances": 3.552713678800501e-15
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 10,
+          "n_pcs": 10,
+          "solver": "newton",
+          "source": "original/reference.h5ad",
+          "umap_version": "0.6.0"
+        },
+        "cosine-prefix": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 472,
+          "dimensions": 12,
+          "distances": 423,
+          "max_abs_error": {
+            "connectivities": 1.1920928955078125e-07,
+            "distances": 3.3306690738754696e-16
+          },
+          "method": "umap",
+          "metric": "cosine",
+          "n_neighbors": 10,
+          "n_pcs": 7,
+          "solver": "newton",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "defaults": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 896,
+          "dimensions": 12,
+          "distances": 658,
+          "max_abs_error": {
+            "connectivities": 1.1920928955078125e-07,
+            "distances": 1.3322676295501878e-15
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 15,
+          "n_pcs": 12,
+          "solver": "newton",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "gauss-even": {
+          "absolute_tolerance": {
+            "connectivities": 2e-11,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 374,
+          "dimensions": 12,
+          "distances": 282,
+          "max_abs_error": {
+            "connectivities": 3.3306690738754696e-16,
+            "distances": 8.881784197001252e-16
+          },
+          "method": "gauss",
+          "metric": "euclidean",
+          "n_neighbors": 7,
+          "n_pcs": 5,
+          "solver": null,
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "gauss-odd": {
+          "absolute_tolerance": {
+            "connectivities": 2e-11,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 476,
+          "dimensions": 12,
+          "distances": 329,
+          "max_abs_error": {
+            "connectivities": 1.1102230246251565e-16,
+            "distances": 0.0
+          },
+          "method": "gauss",
+          "metric": "manhattan",
+          "n_neighbors": 8,
+          "n_pcs": 12,
+          "solver": null,
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "jaccard": {
+          "absolute_tolerance": {
+            "connectivities": 2e-11,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 398,
+          "dimensions": 12,
+          "distances": 376,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 3.3306690738754696e-16
+          },
+          "method": "jaccard",
+          "metric": "cosine",
+          "n_neighbors": 9,
+          "n_pcs": 12,
+          "solver": null,
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "manhattan": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 476,
+          "dimensions": 12,
+          "distances": 329,
+          "max_abs_error": {
+            "connectivities": 1.1920928955078125e-07,
+            "distances": 0.0
+          },
+          "method": "umap",
+          "metric": "manhattan",
+          "n_neighbors": 8,
+          "n_pcs": 12,
+          "solver": "newton",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "pbmc-cosine": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 700,
+          "connectivities": 28400,
+          "dimensions": 50,
+          "distances": 20300,
+          "max_abs_error": {
+            "connectivities": 5.960464477539062e-07,
+            "distances": 1.7763568394002505e-15
+          },
+          "method": "umap",
+          "metric": "cosine",
+          "n_neighbors": 30,
+          "n_pcs": 50,
+          "solver": "newton",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "pbmc-euclidean": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 700,
+          "connectivities": 15900,
+          "dimensions": 50,
+          "distances": 9800,
+          "max_abs_error": {
+            "connectivities": 1.0132789611816406e-06,
+            "distances": 2.6645352591003757e-14
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 15,
+          "n_pcs": 50,
+          "solver": "newton",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        },
+        "single-neighbor": {
+          "absolute_tolerance": {
+            "connectivities": 3e-05,
+            "distances": 2e-11
+          },
+          "cells": 47,
+          "connectivities": 76,
+          "dimensions": 12,
+          "distances": 47,
+          "max_abs_error": {
+            "connectivities": 0.0,
+            "distances": 8.881784197001252e-16
+          },
+          "method": "umap",
+          "metric": "euclidean",
+          "n_neighbors": 2,
+          "n_pcs": 12,
+          "solver": "newton",
+          "source": "scanpy.pp.neighbors",
+          "umap_version": "0.6.1"
+        }
+      },
+      "checker_sha256": "17744ac1e8a68c203fe5bdd9aa3c6bad4326d4f1983fde0ec6f3bc3eb9b67290",
+      "h5ad_sha256": "d0f1c11132cd91bb38749d074b3c33fc717e265dbe43b872c8fc2190a392e719",
+      "max_abs_error": {
+        "connectivities": 2.682209014892578e-06,
+        "distances": 2.6645352591003757e-14
+      },
+      "pbmc_sha256": "1afd91a3e8edca5f7a5ecb9c6caed1a471b4046f51e6ad033677e42ffac11358",
+      "totals": {
+        "connectivities": 48178,
+        "distances": 33084
+      },
+      "versions": {
+        "anndata": "0.14.0",
+        "h5py": "3.16.0",
+        "numba": "0.68.1",
+        "numpy": "2.5.5",
+        "scanpy": "1.13.0",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1",
+        "umap-learn": "0.6.1"
+      }
+    }
+  },
+  "interpretation": "Neighbor IDs, ranks and positive edge sets matched. Bisection used for the tested historical versions and safeguarded Newton for 1.13.0. Duplicate profiles, cutoff ties and approximate searches can give different graphs. The archived control uses the original recorded PCA scores.",
+  "paper_notes_sha256": "70fcd67428ccfd2a909890baac24b3cc8446612812e49c6dd281ff0c13f44799",
+  "paragraph_numbering": "zero-based ./body//p",
+  "study_roles": 10,
+  "pca_to_umap": {
+    "commands": [
+      "scanpy-tools pca --matrix counts.tsv --cells cells.tsv --components 7 --dtype float64 --exclude-pcs 1,3 --out fit",
+      "scanpy-tools neighbors --matrix fit/results/selected-scores.tsv --n-neighbors 15 --export-umap true --out neighbors",
+      "cell-embed --method umap --engine java --nodes neighbors/results/nodes.tsv --graph neighbors/results/graph.tsv --init random --seed 7 --out layout"
+    ],
+    "selected_axes": [
+      "PC2",
+      "PC4",
+      "PC5",
+      "PC6",
+      "PC7"
+    ],
+    "cells": 25,
+    "distances": 350,
+    "undirected_edges": 222,
+    "no_weight_changes": true,
+    "hashes": {
+      "counts.tsv": "5e2897d796bbace6c81698bd242010fb293254221d220ff89d9925ff515027eb",
+      "selected-scores.tsv": "45c3bcc9111f1d6a81f483c3d4a8fbd81764eddd2a9a544c1b8c78c426ec028f",
+      "graph.tsv": "ba18313fd99c281891c0feb2fafbcb918f4fbc0eb9ae22e06a3c47ce34bca4fa",
+      "results.tsv": "7a0902206f7602cfd77ec80aad8b90563e4c8bf48667c4bd2027b43ed033072d"
+    }
+  }
+}

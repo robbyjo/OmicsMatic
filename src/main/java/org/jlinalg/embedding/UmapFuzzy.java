@@ -47,7 +47,7 @@ public final class UmapFuzzy {
             throw new IllegalArgumentException("Too many neighbours to index. Reduce --neighbors or supply a sparse graph");
 
         long[] edges = precomputed ? fromDistances(data, width) : fromFeatures(data, cosine, width);
-        return calibrate(edges, n, width, localConnectivity, mix);
+        return calibrate(edges, n, width, localConnectivity, mix, false);
     }
 
     private static void checkParameters(double localConnectivity, double mix) {
@@ -57,7 +57,8 @@ public final class UmapFuzzy {
             throw new IllegalArgumentException("Fuzzy union fraction must be in [0, 1]");
     }
 
-    private static Graph calibrate(long[] edges, int n, int width, double localConnectivity, double mix) {
+    private static Graph calibrate(long[] edges, int n, int width, double localConnectivity, double mix,
+                                   boolean newton) {
         int neighbors = width + 1;
         double sum = 0;
         for (long edge : edges) sum += distance(edge);
@@ -68,7 +69,7 @@ public final class UmapFuzzy {
             int start = row * width, end = start + width;
             Arrays.sort(edges, start, end);
             float rho = offset(edges, start, end, localConnectivity);
-            float sigma = smooth(edges, start, end, rho, target, globalMean);
+            float sigma = smooth(edges, start, end, rho, target, globalMean, 0, newton);
             sigmas[row] = sigma;
             rhos[row] = rho;
             // Reuse the heap as directed CSR, now keyed by column and carrying strength.
@@ -94,6 +95,20 @@ public final class UmapFuzzy {
     public static RankedGraph fromNeighbors(int[][] indices, double[][] distances, String mode,
                                              double localConnectivity, double mix) {
         checkParameters(localConnectivity, mix);
+        return ranked(indices, distances, mode, localConnectivity, mix, false, false);
+    }
+
+    /**
+     * Scanpy supplies ordered nonself distances, with one implicit self slot.
+     * Use safeguarded Newton with umap-learn 0.6.1 and bisection with 0.5.x.
+     * For Scanpy k=2 a single nonself entry is sufficient.
+     */
+    public static Graph scanpy(int[][] indices, double[][] distances, boolean newton) {
+        return ranked(indices, distances, "umap-learn", 1, 1, true, newton).graph();
+    }
+
+    private static RankedGraph ranked(int[][] indices, double[][] distances, String mode,
+                                      double localConnectivity, double mix, boolean scanpy, boolean newton) {
         boolean uwot = "uwot".equals(mode);
         if (!uwot && !"umap-learn".equals(mode))
             throw new IllegalArgumentException("Choose --knn-mode uwot or umap-learn");
@@ -101,8 +116,8 @@ public final class UmapFuzzy {
                 || indices.length < 3 || indices[0] == null)
             throw new IllegalArgumentException("Supply matching neighbor indices and distances for at least three rows");
         int n = indices.length, k = indices[0].length;
-        if (k < 2 || k >= n || (long)n * k > MAX_ARRAY || n >= MAX_ARRAY)
-            throw new IllegalArgumentException("Require 2 <= nonself neighbor count < rows and an indexable table");
+        if (k < (scanpy ? 1 : 2) || k >= n || (long)n * k > MAX_ARRAY || n >= MAX_ARRAY)
+            throw new IllegalArgumentException("Require " + (scanpy ? 1 : 2) + " <= nonself neighbor count < rows and an indexable table");
         int[] seen = new int[n];
         long[] edges = new long[n*k];
         double sum = 0;
@@ -121,7 +136,7 @@ public final class UmapFuzzy {
                 else edges[i*k+j] = ((long)Float.floatToRawIntBits(d == 0 ? 0 : (float)d) << 32) | to;
             }
         }
-        if (!uwot) return new RankedGraph(calibrate(edges,n,k,localConnectivity,mix),0);
+        if (!uwot) return new RankedGraph(calibrate(edges,n,k,localConnectivity,mix,newton),0);
 
         // uwot list input keeps rank one for rho and membership, omitting it only
         // from the bandwidth search. Distances and the search use doubles.
@@ -288,24 +303,37 @@ public final class UmapFuzzy {
         return fraction <= TOLERANCE ? base : (float)(base + fraction * (distance(edges[first+lower]) - base));
     }
 
-    private static float smooth(long[] edges, int start, int end, float rho, double target, float globalMean) {
-        return smooth(edges, start, end, rho, target, globalMean, 0);
-    }
-
     // The first distance is omitted from the search but contributes to the scale floor.
     // It is zero for training, and may be nonzero in a query neighborhood.
     static float smooth(long[] edges, int start, int end, float rho, double target,
                         float globalMean, float firstDistance) {
+        return smooth(edges, start, end, rho, target, globalMean, firstDistance, false);
+    }
+
+    private static float smooth(long[] edges, int start, int end, float rho, double target,
+                                float globalMean, float firstDistance, boolean newton) {
         float left = 0, right = Float.POSITIVE_INFINITY, sigma = 1;
         for (int step = 0; step < 64; step++) {
             float mass = 0;
+            double slope = 0;
             for (int i = start; i < end; i++) {
                 float delta = distance(edges[i]) - rho;
-                mass += delta <= 0 ? 1 : (float)Math.exp(-delta / sigma);
+                float weight = delta <= 0 ? 1 : (float)Math.exp(-delta / sigma);
+                mass += weight;
+                if (newton && delta > 0) slope += delta * weight;
             }
             if (Math.abs(mass - target) < TOLERANCE) break;
             if (mass > target) right = sigma;
             else left = sigma;
+            // Newton in inverse bandwidth. Fall back to the bracket if the step escapes it.
+            if (newton && slope > 0) {
+                double beta = 1.0 / sigma + (mass - target) / slope;
+                double candidate = 1.0 / beta;
+                if (left < candidate && candidate < right) {
+                    sigma = (float)candidate;
+                    continue;
+                }
+            }
             sigma = Float.isInfinite(right) ? 2 * sigma : (left + right) / 2;
         }
         double mean = globalMean;
