@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
-EDITION = DOCS / "catalog-20261224"
+EDITION = DOCS / "catalog-20261224-r2"
 
 
 def records(name):
@@ -16,6 +16,14 @@ def records(name):
 
 
 class CatalogHandoverTest(unittest.TestCase):
+    def test_search_links_and_counts(self):
+        text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
+        for name in ("README.md", "tool-uses.tsv", "implementation-status.tsv"):
+            self.assertIn(f"]({EDITION.name}/{name})", text)
+        uses = list(records("tool-uses.tsv"))
+        pairs = {(r["paper_id"], r["tool_id"]) for r in uses}
+        self.assertIn(f"{len(uses):,} uses across {len(pairs):,} paper–tool pairs", text)
+
     def test_pending_filter_counts(self):
         text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
         pending = [line for line in text.splitlines() if line.startswith("**Pending work.**")]

@@ -68,7 +68,7 @@ Use `--cell-cycle true` with exactly two sets named `S` and `G2M`. Omit `--ctrl-
 
 ## Paper evidence
 
-The [scoring notes](scanpy-score/paper-uses.tsv) supplement the [frozen 250-paper catalog](catalog-20261224/tool-uses.tsv). They include separate human and mouse uses for P048 and an additional cell-cycle role in R021. The notes distinguish the ambiguous Palantir description from the confirmed calls. The scoring steps do not pin a specific release.
+The [scoring notes](scanpy-score/paper-uses.tsv) supplement the [frozen 250-paper catalog](catalog-20261224/tool-uses.tsv). [Revision 2](catalog-20261224-r2/README.md) adds the R021 cell-cycle observation to search. The notes include separate human and mouse uses for P048 and an additional cell-cycle role in R021. The notes distinguish the ambiguous Palantir description from the confirmed calls. The scoring steps do not pin a specific release.
 
 | Paper | Application and limits |
 | --- | --- |

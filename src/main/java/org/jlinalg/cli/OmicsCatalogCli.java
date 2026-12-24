@@ -17,12 +17,12 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
                 [--search TEXT] [--status STATUS] [--edition VERSION | --release VERSION]
-                [--snapshot DATE | --catalog DIRECTORY]
+                [--snapshot ID | --catalog DIRECTORY]
               With no filters, export the whole bundled index. Combine filters to narrow results.
               --paper accepts a paper ID, DOI, PMID or PMCID. --tool matches a display name.
               --id selects an exact tool ID, including when display names are ambiguous.
@@ -34,7 +34,7 @@ final class OmicsCatalogCli {
                 letters and digits, with . _ + or - between parts. Keep the prefix if present.
                 Items may be separated by commas, semicolons or the word and. Notes in
                 parentheses are ignored. For other wording use --edition with the full field.
-              --snapshot selects a bundled catalog by date. Choose from %s.
+              --snapshot selects a bundled catalog by date and optional revision. Choose from %s.
                 The default is %s.
               --catalog reads the four published TSV files from a local directory instead.
               Check skipped.tsv first for affected papers, reasons and actions.
@@ -215,9 +215,22 @@ final class OmicsCatalogCli {
                     + "--matrix fused/distances.tsv --out map. Check sample order and docs/literature/snf.md. "
                     + "See docs/literature/umap-native.md for numeric matrices and weighted graphs. "
                     + "The default Python adapter requires a separate runtime. Skip it if unavailable.";
+            case "scanpy" -> "For R021 use scanpy-tools score-genes --matrix EXPR --cells CELLS.tsv "
+                    + "--sets SETS.tsv --cell-cycle true --out NEW. Supply S and G2M gene sets and use continuous scores. "
+                    + "The paper does not specify the scoring helper. See docs/literature/scanpy-score.md. "
+                    + "For the upstream workflow see scanpy-tools --help. Skip unavailable external steps.";
+            case "leiden" -> "Use cell-embed --method leiden --engine java --nodes NODES --graph GRAPH "
+                    + "--resolution VALUE --out NEW with each undirected edge once. R043 used lineage-specific values. "
+                    + "R045 leaves resolution unspecified. For upstream optimization replace --engine java with "
+                    + "--python PYTHON. Memberships can differ. Skip unavailable runtimes. See docs/community-clustering.md.";
+            case "louvain" -> "Use cell-embed --method louvain --python PYTHON --nodes NODES --graph GRAPH --out NEW "
+                    + "or igraph louvain --edges E.tsv --seed INTEGER --out NEW. Skip unavailable runtimes. "
+                    + "P250 does not identify the graph. Do not infer edges from the projection. See docs/community-clustering.md.";
             case "tsne" -> "For R006 use cell-embed --method tsne --metric spearman --perplexity 10 "
                     + "--iterations 1000 with corrected expression. Confirm the 400-gene panel and distance convention. "
-                    + "See tsne-spearman.md. For P003 use sklearn tsne on the six supplied features.";
+                    + "See tsne-spearman.md. For P003 use sklearn tsne on the six supplied features. "
+                    + "For P250 use cell-embed --method tsne --matrix FEATURES.tsv --perplexity VALUE --out NEW "
+                    + "with one ICD-10 code per obs_id and MILTON feature scores. The caption gives no perplexity.";
             case "svimmer" -> "Use svimmer --input files.txt --chromosomes chr20 --out NEW for v0.1 site merging. "
                     + "Supply one VCF per line from the same assembly. Check type aliases and tied coordinates. "
                     + "Joint genotyping is separate. See docs/literature/catalog-20261220/README.md.";

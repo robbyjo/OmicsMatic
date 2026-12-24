@@ -8,7 +8,44 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, verify_article_anchors, verify_p032_scripts
+from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
+
+
+class RevisionTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261224-r2"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261224"
+
+    def test_reproduces_revision_without_renumbering_old_uses(self):
+        current = build(self.previous, self.review)
+        self.assertIn("../public-source-backlog-20261224-r2.tsv", current)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data)
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        self.assertTrue(current["tool-uses.tsv"].startswith((self.previous / "tool-uses.tsv").read_bytes()))
+        rows = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4362, len(rows))
+        self.assertEqual(3949, len({(u["paper_id"], u["tool_id"]) for u in rows}))
+        self.assertTrue(all(not u["version"] for u in rows[-5:]))
+
+    def test_invalid_revision_or_parent(self):
+        for rev in (0, -2, True, "2", 2.0, None):
+            with self.subTest(rev=rev):
+                self.assertRaisesRegex(ValueError, "Invalid catalog revision", edition_id, dict(self.review, revision=rev))
+        self.assertRaisesRegex(ValueError, "preceding edition", edition_id, dict(self.review, revision=3))
+        self.assertEqual("20261224-r3", edition_id(dict(self.review, revision=3, previous="20261224-r2")))
+
+    def test_caption_requires_distinct_evidence_for_each_use(self):
+        tsne, louvain = self.review["additional_uses"][-2:]
+        data = b"<article><body>" + b"<p/>" * 19 + b"<p>t-SNE MILTON-derived FISs ICD10</p></body></article>"
+        verify_article_anchors(data, tsne)
+        self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data, louvain)
+        verify_article_anchors(data.replace(b"ICD10", b"ICD10 Louvain"), louvain)
+        for item in self.review["additional_uses"]:
+            self.assertRaisesRegex(ValueError, "Incorrect article location", verify_article_anchors, data,
+                                   dict(item, evidence_section="Methods / body paragraph 1"))
 
 
 class WindowTest(unittest.TestCase):

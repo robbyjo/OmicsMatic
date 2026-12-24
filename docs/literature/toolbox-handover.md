@@ -1,6 +1,8 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
-[Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) adds explicit Leiden evidence for R043 and R045 beyond the frozen catalog.
+[Search the revised catalog](catalog-20261224-r2/README.md) with `omics-catalog search --out NEW`. Review `skipped.tsv` first. The five new observations cover R021 cell-cycle scores, R043 and R045 clustering, and P250 projection and cluster colors. Pass `--snapshot 20261224` for the original edition.
+
+[Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) details the human studies, including R043 and R045.
 
 **R038 source update.** The full-text record changed after the 24 December snapshot. The article identifiers and 87 body paragraphs remain consistent in count. Use the [corrected Extended Data Fig. 2b](https://doi.org/10.1038/s41586-026-11508-1) before comparing figure values. The original hash remains in the frozen audit. No Leiden settings come from R038.
 
@@ -156,7 +158,7 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261224/README.md) or open the [tool uses](catalog-20261224/tool-uses.tsv) and [implementation status](catalog-20261224/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,357 uses across 3,945 paper–tool pairs and 1,046 labels. Of those labels, 933 have tested operations, including 530 native Java subsets and 403 upstream adapters.
+[Search the current 250 papers](catalog-20261224-r2/README.md) or open the [tool uses](catalog-20261224-r2/tool-uses.tsv) and [implementation status](catalog-20261224-r2/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,362 uses across 3,949 paper–tool pairs and 1,046 labels. Of those labels, 933 have tested operations, including 530 native Java subsets and 403 upstream adapters.
 
 **[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 20 skipped labels affect 64 uses across 52 papers. Nine tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 

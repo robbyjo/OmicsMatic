@@ -221,6 +221,11 @@ def verify_p032_scripts(data):
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("R021", "scanpy"): {45: ("scVI", "continuous", "S_score", "G2M_score", "scanpy")},
+    ("R043", "leiden"): {48: ("sc.tl.leiden", "0.03"), 50: ("sc.tl.leiden", "0.1 to 1.5", "MCC")},
+    ("R045", "leiden"): {52: ("Harmony", "50 components", "100 neighbours", "Leiden")},
+    ("P250", "tsne"): {20: ("t-SNE", "MILTON-derived FISs", "ICD10")},
+    ("P250", "louvain"): {20: ("ICD10", "Louvain", "t-SNE")},
     ("P191", "aouprs"): {14: ("AoUPRS", "GRCh38")},
     ("P193", "siri"): {6: ("SIRI", "GTEx"), 7: ("SIRI",), 13: ("SIRI",)},
     ("P175", "maxentscan"): {12: ("VEP", "MaxEntScan", "GRCh38")},
@@ -467,6 +472,17 @@ def cite_retained_use(manifest, retained, uses, citations, sources):
                           evidence_type=review["evidence_type"], source_url=review["source_url"]))
 
 
+def edition_id(manifest):
+    day = date.fromisoformat(manifest["window"][1]).strftime("%Y%m%d")
+    revision = manifest.get("revision", 1)
+    require(type(revision) is int and revision >= 1, "Invalid catalog revision")
+    if revision == 1:
+        return day
+    prior = day if revision == 2 else f"{day}-r{revision - 1}"
+    require(manifest["previous"] == prior, "Revision must follow preceding edition")
+    return f"{day}-r{revision}"
+
+
 def build(previous, manifest, sources=None, release_sources=None):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
@@ -570,21 +586,23 @@ def build(previous, manifest, sources=None, release_sources=None):
         output[name] = table(original[0].keys(), updated)
     backlog = [dict(t, papers=by_id[t["tool_id"]]["papers"], observations=by_id[t["tool_id"]]["observations"])
                for t in old if t["tool_id"] in by_id]
-    output["../public-source-backlog-" + last.strftime("%Y%m%d") + ".tsv"] = table(backlog_fields, backlog)
+    output["../public-source-backlog-" + edition_id(manifest) + ".tsv"] = table(backlog_fields, backlog)
     return output
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261224")
+    parser.add_argument("--edition", default="20261224-r2")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
     args = parser.parse_args()
-    date.fromisoformat(args.edition)
+    if not re.fullmatch(r"[0-9]{8}(?:-r(?:[2-9]|[1-9][0-9]+))?", args.edition):
+        parser.error("Expected YYYYMMDD with an optional revision starting at -r2")
+    date.fromisoformat(args.edition[:8])
     dest = ROOT / ("catalog-" + args.edition)
     manifest = json.loads((dest / "review.json").read_bytes())
-    require(manifest["window"][1].replace("-", "") == args.edition, "Wrong edition")
+    require(edition_id(manifest) == args.edition, "Wrong edition")
     previous = ROOT / ("catalog-" + manifest["previous"])
     for filename, checksum in manifest["baseline"].items():
         require(digest((previous / filename).read_bytes()) == checksum, "Changed baseline " + filename)

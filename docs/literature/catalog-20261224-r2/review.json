@@ -1,0 +1,75 @@
+{
+  "window": [
+    "2023-12-24",
+    "2026-12-24"
+  ],
+  "revision": 2,
+  "previous": "20261224",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "ae9185686848f16897502e7dc922958c1d341bfc9de62045f2dbe90843b5ad09",
+    "implementation-status.tsv": "e6d929ed3a3dbb51fc23005bc8fc1d1b017b06005fbe5982d079279e76f6a0f8",
+    "version-evidence.tsv": "0600938ec9611327b4325681ee1631561491df5d8a89708e8bc97602739a402c",
+    "../public-source-backlog-20261224.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "R021",
+      "tool_id": "scanpy",
+      "version": "",
+      "use": "Used Scanpy S and G2M cell-cycle scores as continuous covariates in scVI integration before CellHint label harmonization.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / CellHint label harmonization / body paragraph 45",
+      "source_file": "R021.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11578895.1/PMC11578895.1.xml",
+      "source_sha256": "ce23a68b80e4078c97f54e018b7bc9aa71cbc28b4ed5ce84cefc303faaf9ba0a"
+    },
+    {
+      "paper_id": "R043",
+      "tool_id": "leiden",
+      "version": "",
+      "use": "Used Scanpy sc.tl.leiden at resolution 0.03 for initial cell groups, then screened resolutions from 0.1 to 1.5 within each lineage and selected clusters using quality and reproducibility criteria.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Single-cell RNA-sequencing quality control and cell clustering / body paragraphs 48 and 50",
+      "source_file": "R043.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13441992.1/PMC13441992.1.xml",
+      "source_sha256": "260ee34e683ae719529ab461c34c6178ae9cfad9cd208657eadb7584459d213d"
+    },
+    {
+      "paper_id": "R045",
+      "tool_id": "leiden",
+      "version": "",
+      "use": "Identified nuclear RNA clusters with Leiden on a 100-neighbor graph built from 50 components after Harmony correction. Reviewed marker expression and repeated clustering after exclusions.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / snRNA-seq processing and analysis pipeline / body paragraph 52",
+      "source_file": "R045.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12267058.1/PMC12267058.1.xml",
+      "source_sha256": "364169c2046674d00934fe76be6f4f9319b9ba1a08348acf509d81b04e58ae53"
+    },
+    {
+      "paper_id": "P250",
+      "tool_id": "tsne",
+      "version": "",
+      "use": "Projected diseases across the UK Biobank phenome with t-SNE using MILTON feature-importance scores. Each point represented one ICD-10 code.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Figure 4e / body paragraph 20",
+      "source_file": "P250.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11390475.1/PMC11390475.1.xml",
+      "source_sha256": "eb9935faa515e738af21fb78f2131f9be0ded5b408354b2cd9481a7d55e08a2a"
+    },
+    {
+      "paper_id": "P250",
+      "tool_id": "louvain",
+      "version": "",
+      "use": "Colored the ICD-10 disease points in the MILTON t-SNE projection by Louvain cluster. The caption does not specify the clustering graph or resolution.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Figure 4e / body paragraph 20",
+      "source_file": "P250.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11390475.1/PMC11390475.1.xml",
+      "source_sha256": "eb9935faa515e738af21fb78f2131f9be0ded5b408354b2cd9481a7d55e08a2a"
+    }
+  ]
+}
