@@ -17,6 +17,8 @@ public final class GenomicsemToolsCli {
     private GenomicsemToolsCli() { }
     public static void main(String[] args){int c=run(args,System.out,System.err);if(c!=0)System.exit(c);}
     static int run(String[] args,PrintStream out,PrintStream err){
+        if (args.length > 0 && args[0].equals("conditional"))
+            return GeneticConditionalCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         Path root=null;
         try{
             if(Arrays.equals(args,new String[]{"--help"})){out.println(help());return 0;}
@@ -80,7 +82,7 @@ public final class GenomicsemToolsCli {
         var bindings=read(root.resolve("input-binding.json"));require(bindings.keySet().equals(GenomicsemContracts.roles(text(request.get("operation"),"operation"))),"Changed source-input binding roles");for(var entry:bindings.entrySet()){var b=object(entry.getValue());String captured="inputs/"+GenomicsemContracts.filename(entry.getKey());require(captured.equals(b.get("captured"))&&same(b.get("identity"),captures.get(captured)),"Changed source/captured input identity binding");if(mode.equals("RUN"))require(Objects.equals(b.get("declared"),object(original.get("inputs")).get(entry.getKey())),"Changed original declared input path");}
         var input=GenomicsemData.inputs(root,request);require(same(input.summary(),read(root.resolve("input-audit.json"))),"Changed derived input audit");var audit=GenomicsemAudit.evaluate(root,request,input,true);require(Boolean.TRUE.equals(audit.get("results_admitted"))&&same(audit,read(root.resolve("scientific-audit.json")))&&same(audit,manifest.get("scientific_summary")),"Changed or unreportable derived scientific audit");require(same(read(root.resolve("runtime-before.json")),read(root.resolve("runtime-after.json"))),"Observed runtime changed during original fit");return request;
     }
-    static String help(){return """
+    static String help(){return GeneticConditionalCli.HELP + """
         genomicsem-tools --request JSON | --inspect CAPTURE | --help
         Original pinned GenomicSEM prepared COMMONFACTOR,USERMODEL,
         COMMONFACTOR_GWAS,USER_GWAS,COMMONFACTOR_TSEM,USER_TSEM.

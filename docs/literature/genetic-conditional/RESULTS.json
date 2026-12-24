@@ -1,0 +1,717 @@
+{
+  "scope": "Two-predictor saturated models using prepared summary matrices. Workbooks test point estimates only. R022 remains unresolved. No GWAS reruns or study-level inference.",
+  "source": {
+    "verifier_sha256": "7013e8c3dee157938b85d7d8bb695c5392d24b50dfc45828beee42334c05245e",
+    "r_sha256": "2243fde0f6f634ac93332354288832e1bffa1b4db9937f9309f78a067a671194",
+    "studies_sha256": "9ff5d53746f546c930c08e9a401d64c59a4399859ce81e55551973a08a7361fc",
+    "runtime": "R version 4.6.1 (2026-06-24 ucrt)",
+    "python_and_openpyxl": "3.13.13 3.1.5",
+    "reference_sources": {
+      "risk.RData": {
+        "url": "https://raw.githubusercontent.com/AnnaFurtjes/genomicPCA/87b3d2e3948d0fca43bd98116b7bbf6e43bf3253/data/risk_taking_stand.RData",
+        "bytes": 1658,
+        "sha256": "21fff945c2ccfa20a52403d679da552c517eb5d379f27ee1d663085894e60f25"
+      },
+      "R022.R": {
+        "url": "https://raw.githubusercontent.com/QinqinHuang/NDC_polygenic/ac418268b564f4e7be73a20df4587dac3df6bc19/1_3_rgen_external_traits_with_NDC_conditioning_on_EA_GenomicSEM_mediation.R",
+        "bytes": 11800,
+        "sha256": "58e34528421e8d24c695ee00cd6f781497282fdcaa7cd6d9dbb62f7292a75278"
+      },
+      "P140.sh": {
+        "url": "https://raw.githubusercontent.com/rosacheesman/Fields_genetics/7827a342759add6d4eaa9afb73246c1a0db63640/meta/5_gwas_by_sub.sh",
+        "bytes": 6444,
+        "sha256": "3bb10dcd3b17efd5fc4a38cc9489d1b948759750581117a84b3bb2cc17c73fde"
+      },
+      "usermodel.R": {
+        "url": "https://raw.githubusercontent.com/GenomicSEM/GenomicSEM/da95d431a4709693d07eae55e172ade55526948b/R/usermodel.R",
+        "bytes": 33339,
+        "sha256": "7820cbdc6827bff81692bf10924718234e91a52d67d9fed45f016dab9fea31b7"
+      }
+    }
+  },
+  "inputs": {
+    "P125.xlsx": {
+      "sha256": "f95d20495dbc03cf58f9b70cba02ac23e0dbe2e21cca519dd92223dca65976a8",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695632.1/41588_2025_2396_MOESM4_ESM.xlsx"
+    },
+    "P140.xlsx": {
+      "sha256": "3cf2a733d24e4cc5a7a7c182fb98e41d6c855bdbfe480bd1cc8277e7ebf40929",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695639.1/41588_2025_2391_MOESM4_ESM.xlsx"
+    },
+    "R022.xlsx": {
+      "sha256": "2e179171c6b1dc39c7ac617f7f1281cc4c0faa6443a064b65abb0b16a9a03bb8",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11634775.1/41586_2024_8217_MOESM4_ESM.xlsx"
+    },
+    "risk.RData": {
+      "sha256": "21fff945c2ccfa20a52403d679da552c517eb5d379f27ee1d663085894e60f25",
+      "url": "https://raw.githubusercontent.com/AnnaFurtjes/genomicPCA/87b3d2e3948d0fca43bd98116b7bbf6e43bf3253/data/risk_taking_stand.RData"
+    }
+  },
+  "studies": [
+    {
+      "paper_id": "P035",
+      "pmcid": "PMC12779569",
+      "doi": "10.1038/s41586-025-09820-3",
+      "section": "Methods / Genomic SEM / Genome-wide models",
+      "role": "Used Genomic SEM to model shared genetic liability across 14 psychiatric traits, compare common and five-factor structures, perform stratified factor/residual-variance enrichment and run multivariate GWAS with factor-specific heterogeneity tests.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/PMC12779569.1.xml",
+      "sha256": "10aa594789c55d0c3a1a2700463dbacaccf945c49458aa0d7d78dca230b257e1",
+      "checks": [
+        {
+          "position": 5,
+          "terms": [
+            "GenomicSEM",
+            "genomic SEM"
+          ],
+          "sha256": "6c79534bb7506faa11a556d452c5ba0ac053dd272e9e044d55436eb06be612a0"
+        },
+        {
+          "position": 6,
+          "terms": [
+            "GenomicSEM",
+            "genomic SEM"
+          ],
+          "sha256": "934df73661855993dd3b850792a446533b1c72529b630c4ffc9a62a4b57ddd01"
+        },
+        {
+          "position": 9,
+          "terms": [
+            "genomic SEM",
+            "genomic structural equation"
+          ],
+          "sha256": "555a32e4ff1ad099fd22fa93073e6eccb03b19badb73ff0c8391de44dfaa1df1"
+        },
+        {
+          "position": 10,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "f7fcaa7ba6068ec39410e0e9c1564cae9724306f5cfe1073293bb42f80e71feb"
+        },
+        {
+          "position": 17,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ea6961497995ecd0a8b2df69fac885cbff709ef9e4df8639c1b497f641916a73"
+        },
+        {
+          "position": 18,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "6d2cc75abeedb8c56bd0b10fdff57edde82cd3030d7ed8eac80ff60ad6035124"
+        },
+        {
+          "position": 20,
+          "terms": [
+            "Genomic SEM",
+            "genomic SEM"
+          ],
+          "sha256": "a7e7b4c791beafda86aaf6e7f8aead08621a8db5b607aced2917dbef0ff6c2d3"
+        },
+        {
+          "position": 21,
+          "terms": [
+            "Genomic SEM",
+            "genomic SEM"
+          ],
+          "sha256": "eae435bd53954aa836f88d256e4a2d34d0bf2e14ed6d1189b9d8ee624d342f56"
+        },
+        {
+          "position": 38,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ee907a181889daa53ee2f16c56fb0cdc19fcf5592c7af9919c9d8f02a7d4e584"
+        },
+        {
+          "position": 39,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "16413db811a9e9b2641438711c43121ec869eb3bfec2cad3370bc8ed7fc3941c"
+        },
+        {
+          "position": 41,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ecaac65b26ccfaf03e3a82cd0c3aef03ce814f4d69bf72ea355c2dcfe8117863"
+        },
+        {
+          "position": 48,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "26a32e9e4e14a263a68cc24e3bd7facf1e3e656529a01c1eddbb7e847216ae7a"
+        }
+      ]
+    },
+    {
+      "paper_id": "P125",
+      "pmcid": "PMC12695632",
+      "doi": "10.1038/s41588-025-02396-8",
+      "section": "Methods / Genomic SEM",
+      "role": "Used Genomic SEM to compare eoMDD and loMDD genetic correlations with other phenotypes and estimate each subtype-specific association while controlling for the other subtype.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695632.1/PMC12695632.1.xml",
+      "sha256": "de3e59462cf22b3d65cc08b2a1a99bc6d4df47a9da9a5849ca84e732ef935aa3",
+      "checks": [
+        {
+          "position": 1,
+          "terms": [
+            "subtype-specific genetic"
+          ],
+          "sha256": "f721ecb904229073afca5320899851fb55ce246cceebdaa292b4c55f78f1451a"
+        },
+        {
+          "position": 11,
+          "terms": [
+            "genomic SEM",
+            "genomic structural equation"
+          ],
+          "sha256": "bff474a5a7abe626e4fdb7dfaf7d2a6a60188e7581812c10f9207daf4ecc4752"
+        },
+        {
+          "position": 12,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "e06e34736e8e8673b6f50251005210ea8fcdcc7fa56296d24b3410b607ab56bb"
+        },
+        {
+          "position": 30,
+          "terms": [
+            "Genomic SEM",
+            "genomic SEM"
+          ],
+          "sha256": "b16e9a58cccd0af6d69ab742b1eae2413729fe2baa28295d85343f6ad0e38155"
+        }
+      ]
+    },
+    {
+      "paper_id": "P131",
+      "pmcid": "PMC13553304",
+      "doi": "10.1038/s41588-026-02735-3",
+      "section": "Methods / Data selection and processing",
+      "role": "Modeled genetic factors and trait relationships and performed multivariate genome-wide and transcriptome-wide analyses.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553304.1/PMC13553304.1.xml",
+      "sha256": "90e44c85365c5b2fcb01d0ddaeb787fd6080bfe57d7010643fbc8fc6d85199f7",
+      "checks": [
+        {
+          "position": 4,
+          "terms": [
+            "genomic structural equation"
+          ],
+          "sha256": "07ca2fc0ad70c07a1a5dfa10491e7d2cde32a6b6ca966d3c1418d454d87be2c7"
+        },
+        {
+          "position": 13,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "dc2c0c7ddfec4c663957aa36e658e8db54b3b75a72d09d3b69224ec5f13b5123"
+        },
+        {
+          "position": 16,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "4d71082a9e353996826258bd28ceb7e6f8486d8fc8bfd9fa4085c99b403c81b8"
+        },
+        {
+          "position": 25,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "d959b66ae172370659ff769e25092c0503deff34a2f1f52461e2a96b92f923e9"
+        },
+        {
+          "position": 34,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "4982c156dd0a39f80f6a658c70275b6940ecafdef972bb2abb0bc5bf18159da2"
+        },
+        {
+          "position": 35,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "d7b0a506664b3630240318d11fb0cba1d1d5e1497bd132240ddd8bffb3ba3ed2"
+        },
+        {
+          "position": 38,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "c5aa160d7f79ebf2d8e156867e487b4d0c6c9bcb1199140d039520c0fd623c88"
+        },
+        {
+          "position": 39,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "dfe7c90bb412d6d4fb137c291ba89908be20302acc8145ee68eec35480d8e351"
+        },
+        {
+          "position": 43,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "1877f46ccbc54031e983a6f70b317fbe741a875c041076b0245d7a31bfcc36d1"
+        },
+        {
+          "position": 45,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ea5bb08c8a1d5b51fdd213d02692678a00bb31e1cd64ad5d3bfb8ba18dcc911e"
+        },
+        {
+          "position": 46,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "454682c4690ff2ea9b1ae67c41f1826ed33ec2f6cfb87b9bb8d1342045b2d6b7"
+        },
+        {
+          "position": 47,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ff6c1fd718f0e5c0cf1a0c51864b03720425486da1fb4f4a9988137f0c2ee587"
+        },
+        {
+          "position": 51,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "5b2d19e08f67ed0a5151bd41822950fc327d6c95e751c3cae090ebccb971c631"
+        },
+        {
+          "position": 52,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ed42a82ec7bcea17c55a8318b044f5b43a87b2f3fa5bd2108c11e00798735cae"
+        },
+        {
+          "position": 56,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "61cb6e7809722c4eaee20f2d04507fb088d4d320e0709875db3a6e6709946177"
+        }
+      ]
+    },
+    {
+      "paper_id": "P140",
+      "pmcid": "PMC12695639",
+      "doi": "10.1038/s41588-025-02391-z",
+      "section": "Methods / Analyses / GWAS-by-subtraction analyses controlling for educational attainment",
+      "role": "Used Genomic SEM for educational-attainment-adjusted GWAS by subtraction using SNP-level Cholesky models, SNP heritabilities/genetic correlations and dependent heritability comparisons across adjustment models.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695639.1/PMC12695639.1.xml",
+      "sha256": "8c13ed981b47641215038fa34dab2cc3e2aadeccba1e81769249159fe8dfef00",
+      "checks": [
+        {
+          "position": 14,
+          "terms": [
+            "GWAS-by-subtraction",
+            "Genomic Structural Equation"
+          ],
+          "sha256": "092836edb9063358d8b16b5444186d71273542e4a8f8925035155fa92099a38d"
+        },
+        {
+          "position": 20,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "d79e574513e84071e9e85ccd9b7d39e844a82cb97b2da24e0cf3dc275b9ca451"
+        },
+        {
+          "position": 23,
+          "terms": [
+            "GWAS-by-subtraction"
+          ],
+          "sha256": "8ecfaa05891450126df0b3b2fae1365ce34d873cfaa9a4e57199a8030879072e"
+        },
+        {
+          "position": 67,
+          "terms": [
+            "Cholesky"
+          ],
+          "sha256": "cdbfe30cb262fc82958e58e41fcf755e494bfb99dc3c60075f5c599c66bd7cba"
+        },
+        {
+          "position": 68,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "6a0d52dd23292debd8ae47c4bc6e8c2467ad9eda35cb69f5d3a47f8fcbfb6cc6"
+        },
+        {
+          "position": 70,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "15a1b1afc75420ee844961421a301a9fb041d91ffd41e23e487312669a01107a"
+        },
+        {
+          "position": 72,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "e676342c2d79af8d7aa1dd62e667a4ca8b40b812cf382625f38d4b19d5fc835d"
+        },
+        {
+          "position": 73,
+          "terms": [
+            "GWAS by subtraction"
+          ],
+          "sha256": "b9b810c7c236bef46cc012d60917e9193c9fd06d7cf8e92cdc4b26dbc529c4c8"
+        }
+      ]
+    },
+    {
+      "paper_id": "P150",
+      "pmcid": "PMC11549047",
+      "doi": "10.1038/s41588-024-01933-1",
+      "section": "Methods / Parallel analysis",
+      "role": "Used Genomic SEM LDSC genetic/sampling covariance matrices for parallel analysis, compared single/correlated/hierarchical factor models for seven MetS components, and ran hierarchical multivariate GWAS with Q_SNP heterogeneity testing.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+      "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91",
+      "checks": [
+        {
+          "position": 4,
+          "terms": [
+            "Genomic SEM",
+            "genomic structural equation"
+          ],
+          "sha256": "dda904095ecfc13eae2e3c61f7990b9101b1cfc8f94db4f97641af725c9a9a07"
+        },
+        {
+          "position": 5,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "79d9e7cca362666dc015fc932b05068387c3197f6210ad61ed94279c5dceb83a"
+        },
+        {
+          "position": 8,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "a774bb377db3a4f15fe866fd0317de83e91b599f4d98b52b8e6ba3a8f6c593a5"
+        },
+        {
+          "position": 9,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "57c7f7bfd921f46aa8e09eebf7980c975913e127e389e196d27b2fcc9ba2beab"
+        },
+        {
+          "position": 13,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "62c4a3bdc877296cc093af0c36420cb0c03da576eef9ab5b00c93711466ddc9d"
+        },
+        {
+          "position": 16,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "0f0bbcde7fc87a1687a62a460a418f4432461bd64a99a39a5f0153ecb97dad8f"
+        },
+        {
+          "position": 44,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "ecd5f10463770d1a52ea3138647a3f2836b5345b36b5ae6c064ad95c519456da"
+        },
+        {
+          "position": 45,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "ded7f30e88f6a664fe0f0e1f5867b248f87ee3021a3f128051f45c3fa6cb91a3"
+        },
+        {
+          "position": 51,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "b8a1ab00ea375e547b74da68521fa538575e8b4b9b00e3021c377e04eacc0a6a"
+        },
+        {
+          "position": 62,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "bb23cfd017e151ac6847b59034a2f02700ecdb72c6aea4b61dd52c487b099041"
+        },
+        {
+          "position": 66,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "acc7241c3b25609b4ba6a03107d301d388490a4ee12542f4a9948e1394c92107"
+        },
+        {
+          "position": 74,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "2f87476465169f1a2689944763c6f6bc8b7abc13bf563fb5b28d16e595f4d04c"
+        }
+      ]
+    },
+    {
+      "paper_id": "R022",
+      "pmcid": "PMC11634775",
+      "doi": "10.1038/s41586-024-08217-y",
+      "section": "Methods / Genetic correlations",
+      "role": "Separated cognitive and educational components of genetic correlations with brain-related traits.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11634775.1/PMC11634775.1.xml",
+      "sha256": "2f83b7b76a58bf883a8b8343b78c47e8eefc0204dd6f7686339ad4c081f4f118",
+      "checks": [
+        {
+          "position": 9,
+          "terms": [
+            "GWAS-by-subtraction",
+            "GenomicSEM"
+          ],
+          "sha256": "c9fe858c52b9229363153e485c713a97086808b784c1550caaf2c308a32db44d"
+        },
+        {
+          "position": 10,
+          "terms": [
+            "GenomicSEM"
+          ],
+          "sha256": "655195b3883bed8e94fc162b9c5f6a5726deb8a19af4addc1ebd70e7bfec085a"
+        },
+        {
+          "position": 66,
+          "terms": [
+            "GenomicSEM",
+            "genomic structural equation"
+          ],
+          "sha256": "39712949e54e3be2f4591988c4f750094e09f70f926b0336e729c55bb3a46e98"
+        }
+      ]
+    },
+    {
+      "paper_id": "R039",
+      "pmcid": "PMC12571882",
+      "doi": "10.1038/s41586-025-09542-6",
+      "section": "Methods / Heritability, genetic correlation, and genomicSEM",
+      "role": "Compared age-based, geography-based and alternative genetic factor models across six autism GWAS.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12571882.1/PMC12571882.1.xml",
+      "sha256": "b9c7143a1e3d25770b6d49bafb714a78f793a11a94c8beb166f7a674828de364",
+      "checks": [
+        {
+          "position": 57,
+          "terms": [
+            "genomicSEM"
+          ],
+          "sha256": "0e5b06390f5245cdb08cb5679ebd5bae02b965621a8e1e0d3081630ef4af5432"
+        },
+        {
+          "position": 95,
+          "terms": [
+            "genomicSEM"
+          ],
+          "sha256": "6bdafb97c8ab0292ffc58ce445091c326a9e003dd935d95542f3e3fe81a8bc32"
+        },
+        {
+          "position": 101,
+          "terms": [
+            "genomicSEM"
+          ],
+          "sha256": "99dffe0867d1fca096237b4a0ab7f980281057fd03310d4613c5ed5aff2e2c4c"
+        }
+      ]
+    }
+  ],
+  "jar_sha256": {
+    "public": "98e2ae027408b8a0f2dd941c47e912c47bd83bd1fef3472047339d21158f48d8",
+    "integrated": "89de080c9fcbe77e8e2e6479b90befee218bfb2250caa8f2442e2137323abd4a"
+  },
+  "reference": {
+    "cases": {
+      "basic4": {
+        "max_scaled_error": {
+          "estimate": 2.220446049250313e-16,
+          "lower": 2.220446049250313e-16,
+          "p": 1.3335686721571705e-17,
+          "se": 1.0408340855860843e-17,
+          "upper": 2.220446049250313e-16,
+          "z": 1.5692076588065966e-15
+        },
+        "rows": 60
+      },
+      "cholesky2": {
+        "max_scaled_error": {
+          "estimate": 5.551115123125783e-17,
+          "lower": 5.551115123125783e-17,
+          "p": 2.052593149028995e-225,
+          "se": 3.469446951953614e-18,
+          "upper": 5.551115123125783e-17,
+          "z": 2.2824549556947793e-16
+        },
+        "rows": 14
+      },
+      "hierarchical6": {
+        "max_scaled_error": {
+          "estimate": 1.6653345369377348e-16,
+          "lower": 2.498001805406602e-16,
+          "p": 5.551115123125783e-16,
+          "se": 4.163336342344337e-17,
+          "upper": 2.220446049250313e-16,
+          "z": 1.2380285153939092e-15
+        },
+        "rows": 106
+      },
+      "nonperfect4": {
+        "max_scaled_error": {
+          "estimate": 1.6653345369377348e-16,
+          "lower": 2.220446049250313e-16,
+          "p": 2.2768245622195593e-17,
+          "se": 1.3877787807814457e-17,
+          "upper": 2.220446049250313e-16,
+          "z": 1.1780869988897756e-15
+        },
+        "rows": 60
+      },
+      "regression3": {
+        "max_scaled_error": {
+          "estimate": 2.7755575615628914e-16,
+          "lower": 2.7755575615628914e-16,
+          "p": 6.395098751769968e-20,
+          "se": 1.0408340855860843e-17,
+          "upper": 2.636779683484747e-16,
+          "z": 1.3099711405570143e-15
+        },
+        "rows": 37
+      },
+      "risk": {
+        "max_scaled_error": {
+          "estimate": 1.1102230246251565e-16,
+          "lower": 1.3877787807814457e-16,
+          "p": 6.38378239159465e-16,
+          "se": 2.7755575615628914e-17,
+          "upper": 1.1102230246251565e-16,
+          "z": 1.6414048771028562e-15
+        },
+        "rows": 60
+      },
+      "risk_permuted": {
+        "max_scaled_error": {
+          "estimate": 1.1102230246251565e-16,
+          "lower": 1.3877787807814457e-16,
+          "p": 7.216449660063518e-16,
+          "se": 2.7755575615628914e-17,
+          "upper": 1.1102230246251565e-16,
+          "z": 1.7906235022940253e-15
+        },
+        "rows": 60
+      }
+    },
+    "limits": "Absolute error divided by max(1, abs(reference)) below 1e-10. For P above 1e-290 also require relative error below 1e-8. Base R independent solves and complex-step gradients."
+  },
+  "workbook_checks": {
+    "P125": {
+      "beta": {
+        "computed_minus_reported_at_largest": 0.001088525801433639,
+        "count": 44,
+        "largest_discrepancy": "Longevity / Late-onset MDD",
+        "max_abs_error": 0.001088525801433639,
+        "mean_abs_error": 0.00039367472559809
+      },
+      "comparison": "S8 rounded rg versus S9 STD_Genotype",
+      "input_predictor_rg": 0.577,
+      "joint_predictor_rg_interval_at_3_decimal_rounding": [
+        0.5765,
+        0.5767932267673701
+      ],
+      "targets": 22
+    },
+    "P140": {
+      "adjustment_loading": {
+        "computed_minus_reported_at_largest": -4.56350068844813e-10,
+        "count": 10,
+        "largest_discrepancy": "engineering",
+        "max_abs_error": 4.56350068844813e-10,
+        "mean_abs_error": 1.1547092171326767e-10
+      },
+      "comparison": "Table 8 pre-adjustment rg versus Table 7 STD_Genotype",
+      "shared_loading": {
+        "computed_minus_reported_at_largest": -4.838398224369864e-05,
+        "count": 10,
+        "largest_discrepancy": "health",
+        "max_abs_error": 4.838398224369864e-05,
+        "mean_abs_error": 2.4491304656263853e-05
+      },
+      "standardized_residual_loading": {
+        "computed_minus_reported_at_largest": 5.514762523650685e-05,
+        "count": 10,
+        "largest_discrepancy": "natural_sci",
+        "max_abs_error": 5.514762523650685e-05,
+        "mean_abs_error": 1.5510712126409754e-05
+      }
+    },
+    "R022": {
+      "CP": {
+        "computed_minus_reported": -0.002767900054854916,
+        "implied_EA_CP_rg": 0.683441185522449,
+        "predicted_from_opposite_direction": -0.14606790005485493,
+        "reported_residual_rg": -0.1433,
+        "rounding_bounds": [
+          0.683245323191581,
+          0.6836370724390571
+        ]
+      },
+      "EA": {
+        "computed_minus_reported": 0.0021371769714566002,
+        "implied_EA_CP_rg": 0.6802429220262153,
+        "predicted_from_opposite_direction": -0.3303628230285434,
+        "reported_residual_rg": -0.3325,
+        "rounding_bounds": [
+          0.6799969130090382,
+          0.6804889719144821
+        ]
+      },
+      "comparison": "Table S4 internal consistency only. EA-CP rg inferred, not observed."
+    }
+  },
+  "negative": {
+    "duplicates": 2,
+    "last_missing": 3,
+    "missing_v": 3,
+    "mixed": 2,
+    "no_manifest": 3,
+    "no_variance": 2,
+    "overspecified": 2
+  },
+  "example": {
+    "T1": {
+      "estimate": 0.29217012380380547,
+      "lower": 0.24535900749237347,
+      "p": 2.070063268846512e-34,
+      "se": 0.023883661475757777,
+      "upper": 0.33898124011523745,
+      "z": 12.233054136207796
+    },
+    "T2": {
+      "estimate": 0.5013080832990383,
+      "lower": 0.45444557328574253,
+      "p": 1.3249580283949435e-97,
+      "se": 0.023909883234049835,
+      "upper": 0.5481705933123341,
+      "z": 20.96656342449763
+    }
+  }
+}

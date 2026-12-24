@@ -1,5 +1,7 @@
 # Genetic parallel analysis for GWAS traits
 
+For paired predictor comparisons using prepared S and V, see [conditional genetic regression](genetic-conditional.md).
+
 Use `study-stats genetic-parallel` to compare a genetic correlation matrix with simulated matrices under a null of unrelated traits. Each simulated estimate carries sampling error. The full analysis allows errors in different entries to be correlated.
 
 **Choose the spectrum before looking at the result.** For [P150](https://pmc.ncbi.nlm.nih.gov/articles/PMC11549047/), [Supplementary Figures 2 and 15](https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM1_ESM.pdf#page=24) show full-covariance **factor** differences. Both plots point to three factors. PCA answers a different question. If the original matrices or R packages are unavailable, skip the affected analysis. Never substitute an identity sampling matrix, a diagonal of squared errors read from a figure or an available PCA count for the missing analysis.
