@@ -1,0 +1,1248 @@
+{
+  "scope": "Unmodified susieR 0.14.2 and coloc 5.2.3 package examples, all with simulated phenotypes. The signed case uses the R042 initial variance and uniform prior. R045 cases use a simulated adjusted correlation panel and independent weights. These are software comparisons.",
+  "model": "Known sample size, standardized RSS, unit residual variance, all member pairs for purity",
+  "jar_sha256": {
+    "public": "39dc6efc6e51bfd27fa0ae3fbd6c1a0cf9cdc3785831b475951ce6e284c09cd4",
+    "integrated": "4a8e2de624b19e3303df4765625929369e6c8e63aa6c10ad812456d90d0c416f"
+  },
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/SusieRssFit.java": "af55168a6c5e25677d8b3201f5e9a37f7c93af08ed6efc695eaf55c208cd7201",
+    "src/main/java/org/jlinalg/cli/SusieRssSolver.java": "fe4acfc2c639012eb1c38ddaf2ec157cf3d9689ab683c16e4b93807432c93bde",
+    "src/main/java/org/jlinalg/cli/SusieRssInput.java": "e66ea6d8733505421bcf2b834035149a202d60dce7b47ad4d9ffea61daee777a",
+    "src/main/java/org/jlinalg/cli/SusieWorkflowCli.java": "ceecbdb1bd484506deb3dd0fb2259ed4bc99b094ea00fda2c29c073f1f3e0a29",
+    "tools/literature/susie_rss/reference_fit.R": "9b75cb20aa4c07d57e7ab08407e6d302ee779156cac4772382e60f0dbd43619f",
+    "tools/literature/susie_rss/compare_fit.py": "420212e4cad0925dd1df7f0dfee868caa851d5dd2a76ed055154a7aefc4da30f"
+  },
+  "reference_packages": [
+    {
+      "file": "coloc_5.2.3.zip",
+      "source": "https://cloud.r-project.org/bin/windows/contrib/4.6/coloc_5.2.3.zip",
+      "sha256": "cea9d4ed9760e517fcc4bba6c99f486310fbc57b0cea709e3b1df72ea301583c",
+      "installed_files_verified": 48
+    },
+    {
+      "file": "susieR_0.14.2.zip",
+      "source": "https://cloud.r-project.org/bin/windows/contrib/4.6/susieR_0.14.2.zip",
+      "sha256": "bde34eb6c80c8272b162c7c067023bf32f21139e48db42458e2b0dfe90e9dd97",
+      "installed_files_verified": 75
+    }
+  ],
+  "reference_note": "The installed susieR binary was built for R 4.6.2 and loaded with R 4.6.1. All 14 reference fits converged.",
+  "papers": [
+    {
+      "paper_id": "P090",
+      "doi": "10.1038/s41588-024-01952-y",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631752.1/PMC11631752.1.xml",
+      "article_sha256": "02d7324ce0ef727ade8cf4906f5b89ef8910eb22a01d48fa5c9ef03830858590",
+      "body_paragraphs_zero_based": {
+        "31": "e1cd916bf21b9caa0a870c92892e39042d6e3d3713f5836a5e46bda62a19712f"
+      }
+    },
+    {
+      "paper_id": "P092",
+      "doi": "10.1038/s41588-026-02755-z",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649587.1/PMC13649587.1.xml",
+      "article_sha256": "fc014a5aa8da660c539697a0420623b1288783da0719eb32c7d0b637989eeae2",
+      "body_paragraphs_zero_based": {
+        "68": "522b92ab2bed682437649b4c2e501725ab545777adb91e2ea38fcc84c17b69c8"
+      }
+    },
+    {
+      "paper_id": "P168",
+      "doi": "10.1038/s41588-026-02697-6",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447103.1/PMC13447103.1.xml",
+      "article_sha256": "58370632a5383a7b5d8e9a2598ccff1249cbcac2a40f86f2a62afe653989d5d3",
+      "body_paragraphs_zero_based": {
+        "54": "efbd5f13e4ac785432ed4021837bb0de31eb2b4309e483b379beec4fbf87143d"
+      }
+    },
+    {
+      "paper_id": "P169",
+      "doi": "10.1038/s41588-024-01900-w",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/PMC11525171.1.xml",
+      "article_sha256": "9721ac14aac202b398949497fec6f28902dbbfc06060c8926d4cf56ca9bbb97d",
+      "body_paragraphs_zero_based": {
+        "6": "1832d4d05bda95100c3e9ef7dff26654fe6c718cb10a73ab66399919392a9a60",
+        "45": "a8e3a22e8ca6ef8046c242489dd62f47c247e7aa7e4f5f2d4e8c9b530f9f4595"
+      }
+    },
+    {
+      "paper_id": "R038",
+      "doi": "10.1038/s41586-025-09720-6",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/PMC12851931.1.xml",
+      "article_sha256": "0dd1c7f36bf36c0050b32ae3ee93d2e370b65f7f577503ceca74f7c1360aa96a",
+      "body_paragraphs_zero_based": {
+        "65": "cf142cee07aa4aece5b4334bd13beafbf6f16b8b9ffbad48e07206db8658a935",
+        "66": "397062dfa9826182f5c912a7815f86d5f9e2cedae860130253f86450577aa5ca"
+      }
+    },
+    {
+      "paper_id": "R042",
+      "doi": "10.1038/s41586-026-10532-5",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13391353.1/PMC13391353.1.xml",
+      "article_sha256": "ba1393fe5055ea0deb5e730a85c8e5c3431ba05e192597c9df9c46fd0b9b6b0c",
+      "body_paragraphs_zero_based": {
+        "38": "851386c2e9fe830ab84099ce4ae2014c57073d477c973c5a98896628ba00aef2",
+        "40": "e7647e13e76d64151e17a1fc48141c514036eb764f62c99961d59963225cc740"
+      }
+    },
+    {
+      "paper_id": "R045",
+      "doi": "10.1038/s41586-025-09083-y",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12267058.1/PMC12267058.1.xml",
+      "article_sha256": "364169c2046674d00934fe76be6f4f9319b9ba1a08348acf509d81b04e58ae53",
+      "body_paragraphs_zero_based": {
+        "70": "d856581a34d8f31d103ae0db09d35665c771520ac7580ace300a66d3136b06e9"
+      }
+    }
+  ],
+  "author_script": {
+    "url": "https://raw.githubusercontent.com/mjgirgenti/PTSDsnDLPFC/147df49c4551eee49bd2535b056d4efbbabd29ff/GWAS/Finemap/finemap_susie.R",
+    "sha256": "9e96d681e15d9b99ee62c6e084b5dcabe99076f6029710b8156c4e956c009abb",
+    "lines": [
+      198,
+      219
+    ]
+  },
+  "purity_filter_example": {
+    "set": "1",
+    "effect": "2",
+    "coverage": "0.9999999998602562",
+    "min_abs_corr": "1.0",
+    "mean_abs_corr": "1.0",
+    "median_abs_corr": "1.0",
+    "member_mass": "0.9999997549554253"
+  },
+  "settings": [
+    {
+      "case": "chr8",
+      "source": "N2finemapping columns 301-1000 simulated response 1",
+      "n": "574",
+      "L": "10",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "700",
+      "niter": "10",
+      "converged": "TRUE",
+      "sets": "2"
+    },
+    {
+      "case": "chr19",
+      "source": "N3finemapping columns 351-850 simulated response 1",
+      "n": "574",
+      "L": "10",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "500",
+      "niter": "6",
+      "converged": "TRUE",
+      "sets": "3"
+    },
+    {
+      "case": "reference",
+      "source": "SummaryConsistency simulated flip reversed",
+      "n": "10000",
+      "L": "10",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "200",
+      "niter": "6",
+      "converged": "TRUE",
+      "sets": "1"
+    },
+    {
+      "case": "coloc_D1",
+      "source": "coloc_test_data D1 simulated",
+      "n": "1000",
+      "L": "10",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "500",
+      "niter": "2",
+      "converged": "TRUE",
+      "sets": "1"
+    },
+    {
+      "case": "coloc_D3",
+      "source": "coloc_test_data D3 simulated",
+      "n": "1000",
+      "L": "10",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "500",
+      "niter": "8",
+      "converged": "TRUE",
+      "sets": "2"
+    },
+    {
+      "case": "coloc_D4",
+      "source": "coloc_test_data D4 simulated",
+      "n": "1000",
+      "L": "10",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "500",
+      "niter": "2",
+      "converged": "TRUE",
+      "sets": "1"
+    },
+    {
+      "case": "signed",
+      "source": "Synthetic signed AR with R042 uniform priors and initial variance",
+      "n": "1200",
+      "L": "5",
+      "scaled_prior_variance": "0.10000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "24",
+      "niter": "3",
+      "converged": "TRUE",
+      "sets": "2"
+    },
+    {
+      "case": "weighted",
+      "source": "Synthetic signed AR with nonuniform and zero weights",
+      "n": "1200",
+      "L": "5",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "9.9999999999999995e-07",
+      "max_iter": "100",
+      "coverage": "0.90000000000000002",
+      "min_abs_corr": "0.5",
+      "variants": "24",
+      "niter": "4",
+      "converged": "TRUE",
+      "sets": "2"
+    },
+    {
+      "case": "fixed",
+      "source": "Synthetic fixed prior variance",
+      "n": "1200",
+      "L": "3",
+      "scaled_prior_variance": "0.02",
+      "estimate_prior_variance": "FALSE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0",
+      "variants": "24",
+      "niter": "4",
+      "converged": "TRUE",
+      "sets": "3"
+    },
+    {
+      "case": "null",
+      "source": "Synthetic null scores",
+      "n": "1200",
+      "L": "3",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "24",
+      "niter": "2",
+      "converged": "TRUE",
+      "sets": "0"
+    },
+    {
+      "case": "tie",
+      "source": "Synthetic singular LD and tied scores",
+      "n": "500",
+      "L": "1",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.80000000000000004",
+      "min_abs_corr": "0.5",
+      "variants": "6",
+      "niter": "2",
+      "converged": "TRUE",
+      "sets": "1"
+    },
+    {
+      "case": "purity",
+      "source": "Synthetic filtered first set",
+      "n": "2000",
+      "L": "2",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.5",
+      "variants": "6",
+      "niter": "3",
+      "converged": "TRUE",
+      "sets": "1"
+    },
+    {
+      "case": "r045",
+      "source": "Simulated R045 settings with lambda 0.1",
+      "n": "186689",
+      "L": "5",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.45000000000000001",
+      "variants": "40",
+      "niter": "3",
+      "converged": "TRUE",
+      "sets": "2"
+    },
+    {
+      "case": "r045_weighted",
+      "source": "Simulated R045 settings with lambda 0.1 and annotation weights",
+      "n": "186689",
+      "L": "5",
+      "scaled_prior_variance": "0.20000000000000001",
+      "estimate_prior_variance": "TRUE",
+      "tol": "0.001",
+      "max_iter": "100",
+      "coverage": "0.94999999999999996",
+      "min_abs_corr": "0.45000000000000001",
+      "variants": "40",
+      "niter": "3",
+      "converged": "TRUE",
+      "sets": "2"
+    }
+  ],
+  "comparison": {
+    "runtime": [
+      "R version 4.6.1 (2026-06-24 ucrt)",
+      "susieR=0.14.2",
+      "coloc=5.2.3",
+      "estimate_residual_variance=FALSE",
+      "estimate_prior_method=optim",
+      "n_purity=Inf"
+    ],
+    "reference_cases_sha256": "c56bd5ad3d7732306c2a73d6a4069b3453d558e4643b8b123ae3e7ee0c44b529",
+    "default_tolerance": 1e-07,
+    "tolerances": {
+      "lbf_variable": 1e-06,
+      "pip": 1e-08,
+      "member_mass": 1e-08,
+      "coverage": 1e-08,
+      "min_abs_corr": 1e-12,
+      "mean_abs_corr": 1e-12,
+      "median_abs_corr": 1e-12
+    },
+    "scale": "max(1, abs(reference))",
+    "totals": {
+      "pip": 3088,
+      "effects": 89,
+      "posterior": 29802,
+      "elbo": 58,
+      "sets": 23,
+      "members": 138
+    },
+    "maximum_scaled_error": {
+      "V": 6.037526187330222e-09,
+      "alpha": 2.5922416331536358e-09,
+      "coverage": 4.8595494295256e-10,
+      "elbo": 2.070187494075165e-10,
+      "lbf": 4.849960492861845e-09,
+      "lbf_variable": 2.9336423601478145e-07,
+      "mean_abs_corr": 1.1102230246251565e-16,
+      "median_abs_corr": 2.220446049250313e-16,
+      "member_mass": 4.8595494295256e-10,
+      "min_abs_corr": 1.1102230246251565e-16,
+      "mu": 2.8273492392802413e-09,
+      "mu2": 2.7476654285152335e-10,
+      "pip": 9.082055107967335e-10,
+      "posterior_mean": 6.899147919625648e-10
+    },
+    "cases": [
+      {
+        "case": "chr8",
+        "source": "N2finemapping columns 301-1000 simulated response 1",
+        "counts": {
+          "pip": 700,
+          "effects": 10,
+          "posterior": 7000,
+          "elbo": 10,
+          "sets": 2,
+          "members": 46
+        },
+        "maximum_scaled_error": {
+          "pip": 5.429479088547851e-10,
+          "posterior_mean": 1.2122614023724054e-10,
+          "V": 5.737533392835559e-09,
+          "lbf": 9.96816996033907e-10,
+          "alpha": 5.429479088547851e-10,
+          "mu": 5.888528414876859e-10,
+          "mu2": 2.7476654285152335e-10,
+          "lbf_variable": 3.383340263507506e-08,
+          "elbo": 9.404435769305412e-11,
+          "coverage": 1.4081091848083815e-10,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 1.1102230246251565e-16,
+          "member_mass": 1.4081091848083815e-10
+        },
+        "maximum_absolute_error": {
+          "pip": 5.429479088547851e-10,
+          "posterior_mean": 1.2122614023724054e-10,
+          "V": 5.737533392835559e-09,
+          "lbf": 4.693586674875405e-08,
+          "alpha": 5.429479088547851e-10,
+          "mu": 5.888528414876859e-10,
+          "mu2": 2.7476654285152335e-10,
+          "lbf_variable": 4.838701528342426e-08,
+          "elbo": 7.227049536595587e-08,
+          "coverage": 1.4081091848083815e-10,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 1.1102230246251565e-16,
+          "member_mass": 1.4081091848083815e-10
+        },
+        "java_sha256": {
+          "pip.tsv": "f235ba8d428e5fdbd4e01f68c1613a3c8fa86859de60fb89b9cb3f7c64aa0383",
+          "effects.tsv": "9ada99a941f2dcfde2a9d2c1e1895df3e58488924ad8b020df42a42d3c4b5412",
+          "posterior.tsv": "cc6feab95696af7adb873df781b9dfa588917aeab80c932517d55ac37f75e910",
+          "elbo.tsv": "facd74b101efcba49cbd87ee42e623882b9b2cced5518845c1ae2f1b715df410",
+          "sets.tsv": "b5d9788db123f8df08733f76f268dd15941c1f0e5d3971528956ea0c71303963",
+          "members.tsv": "c04889592b1af238823930dfbaf08b894c98934e544f2d03409f9199b11c3766"
+        },
+        "reference_sha256": {
+          "effects.tsv": "cdbe2f4f3227db671ba1ba0da020964275e2e572491b8fcc6dec6245e9bf06c0",
+          "elbo.tsv": "616409b5e83d3beb29a3ea1de3de3fad69702d51d69619e400dd84d0f80191cd",
+          "ld.tsv": "7a901f4c4bde490baf455dd3efd08281c779b71d9fb3aa809c4b7b1df2e4ff5f",
+          "members.tsv": "c04889592b1af238823930dfbaf08b894c98934e544f2d03409f9199b11c3766",
+          "pip.tsv": "ed44d8be6270ecd457119cc7f20d0ac457eb78e8400a054109b00cbc17a6b269",
+          "posterior.tsv": "0856ace4b5158feec5f582a181cb50a8295a131312fdf1e50b5b762b1bd93d77",
+          "sets.tsv": "496d5b35cdec7bf3b57a97c065717390d2a59e1883059e3c7e21757885ec03ae",
+          "variants.tsv": "ea05e252bf0ac3d9b6b36c7dd67c6881f118b1a082463f21a862c1c85bcdc46e"
+        }
+      },
+      {
+        "case": "chr19",
+        "source": "N3finemapping columns 351-850 simulated response 1",
+        "counts": {
+          "pip": 500,
+          "effects": 10,
+          "posterior": 5000,
+          "elbo": 6,
+          "sets": 3,
+          "members": 32
+        },
+        "maximum_scaled_error": {
+          "pip": 3.9517122907284374e-10,
+          "posterior_mean": 3.0731885092283306e-10,
+          "V": 6.037526187330222e-09,
+          "lbf": 1.7863173526516287e-09,
+          "alpha": 3.951730609408344e-10,
+          "mu": 5.102314126759211e-10,
+          "mu2": 2.6398262742421963e-10,
+          "lbf_variable": 5.330295738126267e-08,
+          "elbo": 2.070187494075165e-10,
+          "coverage": 3.686140281899952e-11,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 1.1102230246251565e-16,
+          "member_mass": 3.686140281899952e-11
+        },
+        "maximum_absolute_error": {
+          "pip": 3.9517122907284374e-10,
+          "posterior_mean": 3.0731885092283306e-10,
+          "V": 6.037526187330222e-09,
+          "lbf": 1.2067076227140205e-08,
+          "alpha": 3.951730609408344e-10,
+          "mu": 5.102314126759211e-10,
+          "mu2": 2.6398262742421963e-10,
+          "lbf_variable": 5.330295738126267e-08,
+          "elbo": 1.6215517462114803e-07,
+          "coverage": 3.686140281899952e-11,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 1.1102230246251565e-16,
+          "member_mass": 3.686140281899952e-11
+        },
+        "java_sha256": {
+          "pip.tsv": "f7fafa896d25dda6673a67bb237412917fbece9764e2008731d3a70fbdf3283f",
+          "effects.tsv": "932a1f31c19cfdeb2623a945e0de9e72c7be6ae3e4d30124089a02d681e08844",
+          "posterior.tsv": "c6f7b0134f25e0a4b29de87ced81eb3162c170ce8e30785a38aa5bc3f7ddb8f7",
+          "elbo.tsv": "b2901588e70839fd502f72bf92288e764f5f6881df7758ee3aff38154ddc946a",
+          "sets.tsv": "6d17c9e3c7c08ed42105af530f8c8b9a719b60b5e30df8242a89102055c8b77b",
+          "members.tsv": "0a14add9bba2d7b93907538a0cc7e541534d4d1c11b6faef4c467497f2b67a1d"
+        },
+        "reference_sha256": {
+          "effects.tsv": "2c68cd90e1fbd6e323dedf624592175cc07313a2ed66613124df8e1607f3c248",
+          "elbo.tsv": "2a8a32dc47f412e2264de7ad44f942a79e88be576f4ee1967ac607db258943fb",
+          "ld.tsv": "040277fc2be35d8d247bd1675999e700e28bde8f8ef623806f4adf5fd8d1ba99",
+          "members.tsv": "0a14add9bba2d7b93907538a0cc7e541534d4d1c11b6faef4c467497f2b67a1d",
+          "pip.tsv": "daed9ab6df224e2fa490f412c5b302c26953b3fd0c83e6b405d68fadffe054fc",
+          "posterior.tsv": "b933e94df4d9f6bca0e7aa91032717af0be0cafaf4092d66f32e0275d55e0e40",
+          "sets.tsv": "a428ef278d6e63839c10c4a2efb0688bd244121696447e1e7db4af08512f5665",
+          "variants.tsv": "a51838b331b0c8c1853c0ca490777abb4a716ffc184674fc7973a191f7f8d447"
+        }
+      },
+      {
+        "case": "reference",
+        "source": "SummaryConsistency simulated flip reversed",
+        "counts": {
+          "pip": 200,
+          "effects": 10,
+          "posterior": 2000,
+          "elbo": 6,
+          "sets": 1,
+          "members": 5
+        },
+        "maximum_scaled_error": {
+          "pip": 4.747870985255531e-10,
+          "posterior_mean": 7.999329497410113e-11,
+          "V": 2.364696580908765e-09,
+          "lbf": 2.969274603970007e-09,
+          "alpha": 2.5922416331536358e-09,
+          "mu": 2.8273492392802413e-09,
+          "mu2": 4.250001863430981e-11,
+          "lbf_variable": 2.9336423601478145e-07,
+          "elbo": 9.621332122905623e-14,
+          "coverage": 1.1102230246251565e-16,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 2.220446049250313e-16,
+          "member_mass": 1.1102230246251565e-16
+        },
+        "maximum_absolute_error": {
+          "pip": 4.747870985255531e-10,
+          "posterior_mean": 7.999329497410113e-11,
+          "V": 2.364696580908765e-09,
+          "lbf": 4.7700751792945084e-08,
+          "alpha": 2.5922416331536358e-09,
+          "mu": 2.8273492392802413e-09,
+          "mu2": 4.250001863430981e-11,
+          "lbf_variable": 2.9336423601478145e-07,
+          "elbo": 1.356966095045209e-09,
+          "coverage": 1.1102230246251565e-16,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 2.220446049250313e-16,
+          "member_mass": 1.1102230246251565e-16
+        },
+        "java_sha256": {
+          "pip.tsv": "2a5ddbd89ab9c09a8a7549e32438336b5d0d0dac166fe68d4012ea7daeb49462",
+          "effects.tsv": "cff9cccc48810cfd2219ac0e0f784387116e2ea1c54b2072df8cec90c0bb3829",
+          "posterior.tsv": "10f90cde4ea10ca505990b50c46b19ac55541d63cea25d6efe8aaff909df3df7",
+          "elbo.tsv": "15324bb923e9f07f8850b3fbc6ccac89aeb9ef1ffda6a1653ea5c32ee02f8b3b",
+          "sets.tsv": "3a8d5ebe8f9f546c86818bb69ac1d80676efd975fa83843dab823da8167bd143",
+          "members.tsv": "2c3535d88181cde5e4312b289b67e202c89e07b445ba2e5a9ee158a8e9609309"
+        },
+        "reference_sha256": {
+          "effects.tsv": "fee6665dd6747a9b56043803c63ea7104091fedea7ef952098443e9501e5a520",
+          "elbo.tsv": "f71dba806b4d6009d0973ac1e63b1a131b1d9c80bf7a3769ce6f1ce22a2e122b",
+          "ld.tsv": "0a3a2253b8362c2a34f13b30727fb9bd0448842229e724c4a00e2959bf6b5c7a",
+          "members.tsv": "2c3535d88181cde5e4312b289b67e202c89e07b445ba2e5a9ee158a8e9609309",
+          "pip.tsv": "579798622494bb40de451124f3c46c5dd80f1b95d0d9ebe2eee65949c5a9dd18",
+          "posterior.tsv": "888b23bc8328e6e04188d692385e3dcc2ec02a700650dde0910bb926410ac1ce",
+          "sets.tsv": "60a5d36e5aba9b029803761c75ddc46ec18caffbe1ca7526eccd30a78e4526ce",
+          "variants.tsv": "9ae8dbf3f73e63a2a6fb6e5b80fc89d625061a95208670718db4822d5fa153f0"
+        }
+      },
+      {
+        "case": "coloc_D1",
+        "source": "coloc_test_data D1 simulated",
+        "counts": {
+          "pip": 500,
+          "effects": 10,
+          "posterior": 5000,
+          "elbo": 2,
+          "sets": 1,
+          "members": 1
+        },
+        "maximum_scaled_error": {
+          "pip": 1.1576273273306015e-10,
+          "posterior_mean": 2.0134643952118836e-10,
+          "V": 2.916520233653408e-09,
+          "lbf": 0.0,
+          "alpha": 1.1576273273306015e-10,
+          "mu": 1.79675774258925e-10,
+          "mu2": 9.062431360895573e-11,
+          "lbf_variable": 2.190094927634334e-08,
+          "elbo": 1.630007356015909e-16,
+          "coverage": 1.1576273273306015e-10,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 1.1576273273306015e-10
+        },
+        "maximum_absolute_error": {
+          "pip": 1.1576273273306015e-10,
+          "posterior_mean": 2.0134643952118836e-10,
+          "V": 2.916520233653408e-09,
+          "lbf": 0.0,
+          "alpha": 1.1576273273306015e-10,
+          "mu": 1.79675774258925e-10,
+          "mu2": 9.062431360895573e-11,
+          "lbf_variable": 2.2691342582703555e-08,
+          "elbo": 2.2737367544323206e-13,
+          "coverage": 1.1576273273306015e-10,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 1.1576273273306015e-10
+        },
+        "java_sha256": {
+          "pip.tsv": "d8bc080b7c3dd716db0d2df972abd5a363877a177763f5472e733d9efa82fcf2",
+          "effects.tsv": "4a01778d8d167e703c36c315bc7f8c4bb4f44b2597f7455056da5c1b2b0c3363",
+          "posterior.tsv": "3a40ef3c2f35ebab2a414d280891af1bb45ae8cc085a6ac593a8cb22682ad851",
+          "elbo.tsv": "6623ba620a96dc588c704cab5b8276085039dc572e691c66fee9e3b46020a33d",
+          "sets.tsv": "496a3fc9e657a4cd92a9477732fdd507702a0830d3c4e39e10fbbecf065ba2e2",
+          "members.tsv": "70efc95f552a425f4ba93d0cda7df25910ec76319652a60c5693cb3733e2d9fc"
+        },
+        "reference_sha256": {
+          "effects.tsv": "5911cf5a203c8ed65a3c55ca961a96ea12d13b5176e748bb354bff6b4bf857dd",
+          "elbo.tsv": "c676cfe601147d406d8432befa421cf68d1b4e5f90a79af868b1953df0b8ad5e",
+          "ld.tsv": "3dba71dde1da6a3e163d036f3ec2c98647594b800150827e5953abc4d6e34c0f",
+          "members.tsv": "70efc95f552a425f4ba93d0cda7df25910ec76319652a60c5693cb3733e2d9fc",
+          "pip.tsv": "533f4ca59f7b8299715710dc70d3491c8a55eb1f1f093eae655d40f4844d7877",
+          "posterior.tsv": "d74654511e8142e685d0c3a847fe25f9ba65c4196e7f95aaf47c574e83c26ff9",
+          "sets.tsv": "633435d5f1f9a6ecb0de5daa13526bf19c3739d32f93bc3b4c33eed9d2527a18",
+          "variants.tsv": "f9b5535ff483be70a4577c2015091e5e071b9782b234ce262f0b38e7a89ce01c"
+        }
+      },
+      {
+        "case": "coloc_D3",
+        "source": "coloc_test_data D3 simulated",
+        "counts": {
+          "pip": 500,
+          "effects": 10,
+          "posterior": 5000,
+          "elbo": 8,
+          "sets": 2,
+          "members": 16
+        },
+        "maximum_scaled_error": {
+          "pip": 9.082055107967335e-10,
+          "posterior_mean": 2.963381345866267e-10,
+          "V": 5.1897349057083986e-09,
+          "lbf": 4.849960492861845e-09,
+          "alpha": 9.082083418654463e-10,
+          "mu": 4.251075602645926e-10,
+          "mu2": 1.3145374372358631e-10,
+          "lbf_variable": 7.674909430210874e-08,
+          "elbo": 4.964541285794899e-12,
+          "coverage": 4.367509687241977e-10,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 0.0,
+          "member_mass": 4.367509687241977e-10
+        },
+        "maximum_absolute_error": {
+          "pip": 9.082055107967335e-10,
+          "posterior_mean": 2.963381345866267e-10,
+          "V": 5.1897349057083986e-09,
+          "lbf": 9.633064834702054e-08,
+          "alpha": 9.082083418654463e-10,
+          "mu": 4.251075602645926e-10,
+          "mu2": 1.3145374372358631e-10,
+          "lbf_variable": 1.370245676923787e-07,
+          "elbo": 6.8062036007177085e-09,
+          "coverage": 4.367509687241977e-10,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 0.0,
+          "member_mass": 4.367509687241977e-10
+        },
+        "java_sha256": {
+          "pip.tsv": "cb8dfef01aa2f665b1001f7c46250697e32d644cedac762ff91952d71d98f827",
+          "effects.tsv": "ff053260ed8ab33088b1c059b1f0a4ce60e4c974d73084660f8ace1fe93a7e22",
+          "posterior.tsv": "1690afcf178815a09cfc507d0fcec62dfbd641eb774a46299857db3d5bac2613",
+          "elbo.tsv": "0f5d619706e5fb21012f969f050a572fd38316a72e3834169800c7e15cfbf342",
+          "sets.tsv": "3073180324737003f0c1eb67d941b8c99f05b5ffb9b29b93c99a7fb89ca8f9f9",
+          "members.tsv": "6f40edcbd3fa63efb87a14443dc6377ba23bef33e91505385a927b0d0774381f"
+        },
+        "reference_sha256": {
+          "effects.tsv": "9d80a73278a75659c9a70641cca0546a8a14609cb1014bf191fd6488348cfc30",
+          "elbo.tsv": "c26cc0696a56d0e1616f6001de246b0d840dabfce634e088ac66337eed410f3d",
+          "ld.tsv": "a95f1c81c7004242f20d2e7fc4974a5155223c2ba4900664b4879e077fa20b7a",
+          "members.tsv": "6f40edcbd3fa63efb87a14443dc6377ba23bef33e91505385a927b0d0774381f",
+          "pip.tsv": "9b6d670d1a11ec1fb26e6c95494472f44b873cb134ea49df17e96fdf216c6aef",
+          "posterior.tsv": "f1f63bacccc7bdda0aded9a50e23e2ac2a6c4e436e36c7b60fe795c5cb0bb6bd",
+          "sets.tsv": "168738d50955021a63b0dbaf2924c01cd1d6c125ad32502da501f6d86175e554",
+          "variants.tsv": "c8a1205476462cc586ee271de04f92df1f260fa5244d44e8e11d11d94029db77"
+        }
+      },
+      {
+        "case": "coloc_D4",
+        "source": "coloc_test_data D4 simulated",
+        "counts": {
+          "pip": 500,
+          "effects": 10,
+          "posterior": 5000,
+          "elbo": 2,
+          "sets": 1,
+          "members": 2
+        },
+        "maximum_scaled_error": {
+          "pip": 8.790126404534249e-10,
+          "posterior_mean": 6.553736442427294e-10,
+          "V": 4.079149504288004e-09,
+          "lbf": 1.561542367370838e-16,
+          "alpha": 8.790126404534249e-10,
+          "mu": 5.355075827218059e-10,
+          "mu2": 2.1061219435125622e-10,
+          "lbf_variable": 4.999450919918047e-08,
+          "elbo": 1.615945455746654e-16,
+          "coverage": 4.8595494295256e-10,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 1.1102230246251565e-16,
+          "member_mass": 4.8595494295256e-10
+        },
+        "maximum_absolute_error": {
+          "pip": 8.790126404534249e-10,
+          "posterior_mean": 6.553736442427294e-10,
+          "V": 4.079149504288004e-09,
+          "lbf": 1.7763568394002505e-15,
+          "alpha": 8.790126404534249e-10,
+          "mu": 5.355075827218059e-10,
+          "mu2": 2.1061219435125622e-10,
+          "lbf_variable": 5.232611965944045e-08,
+          "elbo": 2.2737367544323206e-13,
+          "coverage": 4.8595494295256e-10,
+          "min_abs_corr": 1.1102230246251565e-16,
+          "mean_abs_corr": 1.1102230246251565e-16,
+          "median_abs_corr": 1.1102230246251565e-16,
+          "member_mass": 4.8595494295256e-10
+        },
+        "java_sha256": {
+          "pip.tsv": "4fc3395f996479857dbd09da03f8bbd431d73afeac1673eeb73ccebc364f43de",
+          "effects.tsv": "094c159bf71d8d8f7e86ae4fc6e235798bba33358f8ff3aae19b9435520c8301",
+          "posterior.tsv": "78166287fbbb900558ce5f0dbb51bd9971e5e1221ffd58ebe48e375d98cd1a05",
+          "elbo.tsv": "2f03c9e638824874423e8c97db538d93f7faff06ac55fccf461a21bd8c395a4e",
+          "sets.tsv": "334fbffdfbdd5b4790f456609f429661ffe3ca8fb88dbcd918f7298809e309e3",
+          "members.tsv": "ef33d4e6913233345d8eb3b2be1fb6812842612c2c03bbfe5246a4dceed80029"
+        },
+        "reference_sha256": {
+          "effects.tsv": "3560a39fc8928349fee6ec6871ee4418783666f8726a9e876d31579d47076b1b",
+          "elbo.tsv": "168ac9c8c34a3b8833956ea443235fd3637490f37cd056a2aab9263b78b58202",
+          "ld.tsv": "a95f1c81c7004242f20d2e7fc4974a5155223c2ba4900664b4879e077fa20b7a",
+          "members.tsv": "ef33d4e6913233345d8eb3b2be1fb6812842612c2c03bbfe5246a4dceed80029",
+          "pip.tsv": "2c67ce23694fbd94d8e7c831c44bb194082b359628725bc5c772ee0c3b9ab071",
+          "posterior.tsv": "ab2948cb8582f8771690d0945b8ec6d2900dce8ed792363fedf4ece166b18a4a",
+          "sets.tsv": "fd177ca2fb1eb69c6be42428a1456cf0f2034bb0190f0d887c0775a020b96f73",
+          "variants.tsv": "2c0ee778102c67992292cc57b6516546dd5678193fa77c16924c35eda45dd508"
+        }
+      },
+      {
+        "case": "signed",
+        "source": "Synthetic signed AR with R042 uniform priors and initial variance",
+        "counts": {
+          "pip": 24,
+          "effects": 5,
+          "posterior": 120,
+          "elbo": 3,
+          "sets": 2,
+          "members": 2
+        },
+        "maximum_scaled_error": {
+          "pip": 2.960465206314211e-11,
+          "posterior_mean": 5.793343027526987e-10,
+          "V": 3.175398940319374e-09,
+          "lbf": 7.924688507800907e-11,
+          "alpha": 2.960465206314211e-11,
+          "mu": 5.751835396861082e-10,
+          "mu2": 1.8904157059185245e-10,
+          "lbf_variable": 5.2658578275632806e-08,
+          "elbo": 1.98856667243408e-12,
+          "coverage": 2.960465206314211e-11,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 2.960465206314211e-11
+        },
+        "maximum_absolute_error": {
+          "pip": 2.960465206314211e-11,
+          "posterior_mean": 5.793343027526987e-10,
+          "V": 3.175398940319374e-09,
+          "lbf": 9.942091594439262e-10,
+          "alpha": 2.960465206314211e-11,
+          "mu": 5.751835396861082e-10,
+          "mu2": 1.8904157059185245e-10,
+          "lbf_variable": 5.67709350640655e-08,
+          "elbo": 3.3398919185856357e-09,
+          "coverage": 2.960465206314211e-11,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 2.960465206314211e-11
+        },
+        "java_sha256": {
+          "pip.tsv": "239da4ecb94a69b4665c4294c664629b175687e3722fed466c66d32d8ec59e9f",
+          "effects.tsv": "343caee7fcc8987ecf12fa4dd1a074f0091d4d3db621d398fc68719d9ed8dee1",
+          "posterior.tsv": "1a9d53e68e4ddcd17481123b61eeee5da944bb8c4e4746afce477622826e0249",
+          "elbo.tsv": "2a71fe12e7bf25bdbad09613c383e89c0a6675766a4b66602e07e36a6d44356b",
+          "sets.tsv": "38b81145cc3f51ebb23bfb43fc8c6da8df99d6ee537b898df8ddf6e6b99c083e",
+          "members.tsv": "d0d03a84de4778eca9841da1a801d12bee7b3ddc34efd7027032d3daab2714d9"
+        },
+        "reference_sha256": {
+          "effects.tsv": "b3a7069619cad47a20553b06aeb19ad6b57baacef4ed089d9e10cb4ec0574de3",
+          "elbo.tsv": "5a1bf8a80ab734f2f926a0d4afed687861e6fb4cc54d99e9093d47031a74a2a3",
+          "ld.tsv": "f4dab8908223fd9fbf823710c7d2e8d307aebc0902c57c193da49c03fbf81ed6",
+          "members.tsv": "d0d03a84de4778eca9841da1a801d12bee7b3ddc34efd7027032d3daab2714d9",
+          "pip.tsv": "a214144518d9f0554e4eb5c051a03b79768fe07249db703f2f842b432f8edc2f",
+          "posterior.tsv": "2aa2ce971e77b3c1d9a226e9b0e855395ba2fc6da700b0e14e7bc8ba5cc0f7fa",
+          "sets.tsv": "eba164e9d8f2e430837504274826431536e99f63ca63271e5d63b7d5a6381e3c",
+          "variants.tsv": "b38835341324b598baf14aece4bfdc760cdd55126e8e220af1c0ea01811da714"
+        }
+      },
+      {
+        "case": "weighted",
+        "source": "Synthetic signed AR with nonuniform and zero weights",
+        "counts": {
+          "pip": 24,
+          "effects": 5,
+          "posterior": 120,
+          "elbo": 4,
+          "sets": 2,
+          "members": 2
+        },
+        "maximum_scaled_error": {
+          "pip": 2.1259660698547123e-12,
+          "posterior_mean": 6.899147919625648e-10,
+          "V": 3.839867153410115e-09,
+          "lbf": 6.65981381637743e-11,
+          "alpha": 2.1259660698547123e-12,
+          "mu": 6.896155868574283e-10,
+          "mu2": 2.2667941482201748e-10,
+          "lbf_variable": 6.488365733581247e-08,
+          "elbo": 5.744137204573039e-12,
+          "coverage": 2.1259660698547123e-12,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 2.1259660698547123e-12
+        },
+        "maximum_absolute_error": {
+          "pip": 2.1259660698547123e-12,
+          "posterior_mean": 6.899147919625648e-10,
+          "V": 3.839867153410115e-09,
+          "lbf": 9.920775312366459e-10,
+          "alpha": 2.1259660698547123e-12,
+          "mu": 6.896155868574283e-10,
+          "mu2": 2.2667941482201748e-10,
+          "lbf_variable": 6.894639303922645e-08,
+          "elbo": 9.637687981012277e-09,
+          "coverage": 2.1259660698547123e-12,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 2.1259660698547123e-12
+        },
+        "java_sha256": {
+          "pip.tsv": "da0d2173e4cbd3bdd5992ce55fe7124c4c4246239e34ed3f5d7a217aa0a16ae7",
+          "effects.tsv": "6a5204ee206182d69537713597e427312519ab94028a4d27bd39b49660e47463",
+          "posterior.tsv": "40154e3c06f1188a41fc07ad1cb0f32cb2616f67304e2fcea98095a5f4685292",
+          "elbo.tsv": "c158e3c2d8b42eca7634f97b12d5d30cc86da962b3c62b3dd141eb5fd057459a",
+          "sets.tsv": "5da729a16b643d227e829e798138d68ff5f98601210aa6ad9064d4718a7d894b",
+          "members.tsv": "d0d03a84de4778eca9841da1a801d12bee7b3ddc34efd7027032d3daab2714d9"
+        },
+        "reference_sha256": {
+          "effects.tsv": "3a5c213fef98dca6f20cf048fd4042cf5d0efb845d28d325fac90749fcd7b60b",
+          "elbo.tsv": "be2adf0cc3f6d97b35d75534848dc409b248a8ea62346cbb73d1e44a554d20d0",
+          "ld.tsv": "f4dab8908223fd9fbf823710c7d2e8d307aebc0902c57c193da49c03fbf81ed6",
+          "members.tsv": "d0d03a84de4778eca9841da1a801d12bee7b3ddc34efd7027032d3daab2714d9",
+          "pip.tsv": "d21220caab2db6b8e34ef2dd456426df47b5469b5cc38a02b4d857fb4eef4c10",
+          "posterior.tsv": "3d5d3106c3bb54686cfc173d19fc9f14a17a5d36d22d8f3b7a4093d369139e89",
+          "sets.tsv": "561e5697793c0d8a023d3623172dd8b7bcac049711a6dc7775d5413eebb4ce9c",
+          "variants.tsv": "4c6c7cd71fa946ce3641b3681b0eb7d71224a05ab2c4b58f24a6d3c963674be2"
+        }
+      },
+      {
+        "case": "fixed",
+        "source": "Synthetic fixed prior variance",
+        "counts": {
+          "pip": 24,
+          "effects": 3,
+          "posterior": 72,
+          "elbo": 4,
+          "sets": 3,
+          "members": 25
+        },
+        "maximum_scaled_error": {
+          "pip": 1.1102230246251565e-16,
+          "posterior_mean": 1.3552527156068805e-18,
+          "V": 0.0,
+          "lbf": 3.219672548939721e-16,
+          "alpha": 4.163336342344337e-17,
+          "mu": 2.7755575615628914e-17,
+          "mu2": 6.938893903907228e-18,
+          "lbf_variable": 7.771561172376096e-16,
+          "elbo": 1.3546050972977828e-16,
+          "coverage": 0.0,
+          "min_abs_corr": 1.0842021724855044e-19,
+          "mean_abs_corr": 2.7755575615628914e-17,
+          "median_abs_corr": 1.3877787807814457e-17,
+          "member_mass": 0.0
+        },
+        "maximum_absolute_error": {
+          "pip": 1.1102230246251565e-16,
+          "posterior_mean": 1.3552527156068805e-18,
+          "V": 0.0,
+          "lbf": 3.552713678800501e-15,
+          "alpha": 4.163336342344337e-17,
+          "mu": 2.7755575615628914e-17,
+          "mu2": 6.938893903907228e-18,
+          "lbf_variable": 3.552713678800501e-15,
+          "elbo": 2.2737367544323206e-13,
+          "coverage": 0.0,
+          "min_abs_corr": 1.0842021724855044e-19,
+          "mean_abs_corr": 2.7755575615628914e-17,
+          "median_abs_corr": 1.3877787807814457e-17,
+          "member_mass": 0.0
+        },
+        "java_sha256": {
+          "pip.tsv": "01067de49065f556722ac350242e66273eefff1fe205cdde47989216346395d2",
+          "effects.tsv": "d4f8a82aab9732830cade15eaaab3bd9f7b976c146b0cfab1597070d4b3d021b",
+          "posterior.tsv": "f33928ff84079d14c9342444180c93b4532b681b45ddfa919708710f53ad5645",
+          "elbo.tsv": "d4070b2834dfde89bb09d569bbc223a5f4ced6104dcd530a1fb8b51fea7bda60",
+          "sets.tsv": "15913c09353b3e4089d1e31ccad07b8ecae99d9d4868e26b3afb764e441dc5c0",
+          "members.tsv": "0dbcee1eb6989f7df286d200bfcc3cb6a4bc8b33916b209ab032ad935bb917a1"
+        },
+        "reference_sha256": {
+          "effects.tsv": "1619ff016f0769011d9ae3c17cbb1d53ca9952f3d181381263333f980fd3edff",
+          "elbo.tsv": "9dc984c74a63282db8074b9f0390f5e14032b44767c513af5502d67911117ce1",
+          "ld.tsv": "f4dab8908223fd9fbf823710c7d2e8d307aebc0902c57c193da49c03fbf81ed6",
+          "members.tsv": "0dbcee1eb6989f7df286d200bfcc3cb6a4bc8b33916b209ab032ad935bb917a1",
+          "pip.tsv": "7911a0517ee23ad5279027ea972da3ea9405c815d68b74948bcc1f165472a4c1",
+          "posterior.tsv": "4ba4c60a2eeddbce00b721d263355adb001c97409c6bf2fa560cf1cafcac63a9",
+          "sets.tsv": "4502b03d8e0f26ef3636b5856b9c89c54762435a861fd9c7725a917e454ded24",
+          "variants.tsv": "b38835341324b598baf14aece4bfdc760cdd55126e8e220af1c0ea01811da714"
+        }
+      },
+      {
+        "case": "null",
+        "source": "Synthetic null scores",
+        "counts": {
+          "pip": 24,
+          "effects": 3,
+          "posterior": 72,
+          "elbo": 2,
+          "sets": 0,
+          "members": 0
+        },
+        "maximum_scaled_error": {
+          "pip": 0.0,
+          "posterior_mean": 0.0,
+          "V": 0.0,
+          "lbf": 0.0,
+          "alpha": 0.0,
+          "mu": 0.0,
+          "mu2": 0.0,
+          "lbf_variable": 0.0,
+          "elbo": 0.0
+        },
+        "maximum_absolute_error": {
+          "pip": 0.0,
+          "posterior_mean": 0.0,
+          "V": 0.0,
+          "lbf": 0.0,
+          "alpha": 0.0,
+          "mu": 0.0,
+          "mu2": 0.0,
+          "lbf_variable": 0.0,
+          "elbo": 0.0
+        },
+        "java_sha256": {
+          "pip.tsv": "7a3c40b35d521195fefa88ae506012b27958079a0ef3fb173d26f2395db60d82",
+          "effects.tsv": "edb75ae2982c19f793f7d6fd57c726b4182f1d6e9d0605486cd5ba7bb0665467",
+          "posterior.tsv": "f0ac61213833e6a9c2a1b777a18351338cf939d27f5c3444b6bc228b8ae9788a",
+          "elbo.tsv": "2ae4187ab64a72d98a7e8fe07432b8439ae9bca8de62de60eed7184a3bf16b71",
+          "sets.tsv": "b36692af88b48e5d62ae159719b174b8aeeb9b228a335730cfac5551e605cbec",
+          "members.tsv": "17f60701f80a73f22f08f5c563647f985658f488f5c23926fe74b7ff0972766e"
+        },
+        "reference_sha256": {
+          "effects.tsv": "fff38ddbd4794ac491e2df83460dd282c6cf6e959cbd416249e102c5bb450ae6",
+          "elbo.tsv": "2ae4187ab64a72d98a7e8fe07432b8439ae9bca8de62de60eed7184a3bf16b71",
+          "ld.tsv": "f4dab8908223fd9fbf823710c7d2e8d307aebc0902c57c193da49c03fbf81ed6",
+          "members.tsv": "17f60701f80a73f22f08f5c563647f985658f488f5c23926fe74b7ff0972766e",
+          "pip.tsv": "db2744a6e29beebe77256b341dd6bdf079d6a1cd916b7646496e62b78eb62e80",
+          "posterior.tsv": "003154cb44a626d9f815066bb954a22b5b0773fe6dfaeebf5f0e875919cdbe1f",
+          "sets.tsv": "b36692af88b48e5d62ae159719b174b8aeeb9b228a335730cfac5551e605cbec",
+          "variants.tsv": "822d742e315b2689ed4e09a55588ef3a8ae15dd71a4d0bf4b226da0860aaed9c"
+        }
+      },
+      {
+        "case": "tie",
+        "source": "Synthetic singular LD and tied scores",
+        "counts": {
+          "pip": 6,
+          "effects": 1,
+          "posterior": 6,
+          "elbo": 2,
+          "sets": 1,
+          "members": 2
+        },
+        "maximum_scaled_error": {
+          "pip": 1.9984014443252818e-15,
+          "posterior_mean": 1.7075793556919905e-10,
+          "V": 2.9829914094392507e-09,
+          "lbf": 0.0,
+          "alpha": 1.887379141862766e-15,
+          "mu": 3.415149829599784e-10,
+          "mu2": 1.7470967728083764e-10,
+          "lbf_variable": 1.2711243294889232e-08,
+          "elbo": 0.0,
+          "coverage": 3.774758283725532e-15,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 3.774758283725532e-15
+        },
+        "maximum_absolute_error": {
+          "pip": 1.9984014443252818e-15,
+          "posterior_mean": 1.7075793556919905e-10,
+          "V": 2.9829914094392507e-09,
+          "lbf": 0.0,
+          "alpha": 1.887379141862766e-15,
+          "mu": 3.415149829599784e-10,
+          "mu2": 1.7470967728083764e-10,
+          "lbf_variable": 2.212385719069232e-08,
+          "elbo": 0.0,
+          "coverage": 3.774758283725532e-15,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 3.774758283725532e-15
+        },
+        "java_sha256": {
+          "pip.tsv": "6cbf5f9f15049d183b564932179f8a93004a6bd8bc04311d0ab77d1b9b9de57d",
+          "effects.tsv": "f83ecd8ca1b795603ed4cd40b09a9b79f8eae12ee64be6510dd8d2fbad588236",
+          "posterior.tsv": "d85e71dcd085c46ef3b5650a325fb1b517548a247cab36b0ea909f767eb6caa3",
+          "elbo.tsv": "6956e2a28c93fe43644f81596b000ca157330a83f4b20584d9e2ad4c432fdb2a",
+          "sets.tsv": "e5af8753f6921ebde98e590830938d91032bb8f12808fdc1a9ae444c8d6bef61",
+          "members.tsv": "13529587cee404ac571fc07d18a2d4e3c9da7c87d655815245d6d891dee2eccb"
+        },
+        "reference_sha256": {
+          "effects.tsv": "63070f56d1a77f2612ab7a8fba1bccb9d4555d1117fca773a32fb92ce170c228",
+          "elbo.tsv": "d60e13fc2bebe2adf0ea9de62c9b854bd434c293b6f35c80265ef6f76150d685",
+          "ld.tsv": "83e898208391adafb9a0162fc4cc118f5e6f24bbfa6cf4ff4be7678462d26f45",
+          "members.tsv": "13529587cee404ac571fc07d18a2d4e3c9da7c87d655815245d6d891dee2eccb",
+          "pip.tsv": "1142b247cebe34391ca4dfb0e4d4ad4ee81e1901d701626cecf1e9bc9da89b38",
+          "posterior.tsv": "362953c1e07a572e44486a0f576ec8b1d609f1ce51e2ca5b75cb736079fe6cdb",
+          "sets.tsv": "0b86474806d57c9df2a765dffeec543c6c932308390e9858f17bd17397a27534",
+          "variants.tsv": "07e4d8f207f6639c5ce1cd287ec3a6d48f52e0130b1623c3af9eb72819723879"
+        }
+      },
+      {
+        "case": "purity",
+        "source": "Synthetic filtered first set",
+        "counts": {
+          "pip": 6,
+          "effects": 2,
+          "posterior": 12,
+          "elbo": 3,
+          "sets": 1,
+          "members": 1
+        },
+        "maximum_scaled_error": {
+          "pip": 9.547918011776346e-15,
+          "posterior_mean": 2.2742285832322295e-10,
+          "V": 1.4769631212496748e-09,
+          "lbf": 1.0452826419632841e-15,
+          "alpha": 9.547918011776346e-15,
+          "mu": 2.2742163707789587e-10,
+          "mu2": 6.166296293019791e-11,
+          "lbf_variable": 4.0538335799311653e-08,
+          "elbo": 2.2539820367963667e-13,
+          "coverage": 0.0,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 9.547918011776346e-15
+        },
+        "maximum_absolute_error": {
+          "pip": 9.547918011776346e-15,
+          "posterior_mean": 2.2742285832322295e-10,
+          "V": 1.4769631212496748e-09,
+          "lbf": 2.1316282072803006e-14,
+          "alpha": 9.547918011776346e-15,
+          "mu": 2.2742163707789587e-10,
+          "mu2": 6.166296293019791e-11,
+          "lbf_variable": 4.0538335799311653e-08,
+          "elbo": 6.316440703812987e-10,
+          "coverage": 0.0,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 9.547918011776346e-15
+        },
+        "java_sha256": {
+          "pip.tsv": "131c1f1bb473e63d0d79dd60e41fdf4bcc07b45104001ddc012fe7800ed0837e",
+          "effects.tsv": "35ae323f9a4f9fb566cf64cde305b0e12143ee2bd3869fb46bc2e25aff0cb874",
+          "posterior.tsv": "1764f7ba12f4bd56335efb37f754ed9300c530413a721c931eac6e1647a8d610",
+          "elbo.tsv": "88e8719151268cf68ed085be3c0ffbe65d1114848f6a0d26ad68a22913869650",
+          "sets.tsv": "8610299351291c4acbae1a97afafc0b640c040dd6aa5fa142eb7f350c6500d8c",
+          "members.tsv": "4d6026abff9594f76f4dfba554446abb3375d12b356514cdd330f4c25914e81d"
+        },
+        "reference_sha256": {
+          "effects.tsv": "594099f2235f2c137daeee3d8f864d2f0c83ddcb86e7437493eaba3390896caa",
+          "elbo.tsv": "e61d4fbc95a5451d8019f3f05eb0685883a182ea60a11463e6d6534fd9cd874b",
+          "ld.tsv": "2a910646d4f6adeb37c6696aca3a62e50b2fb677c198a984dece3e87351f6a51",
+          "members.tsv": "4d6026abff9594f76f4dfba554446abb3375d12b356514cdd330f4c25914e81d",
+          "pip.tsv": "e756957f89932d08279a9677ebe8c5559677451f11bfcf8775fa3065bd68114f",
+          "posterior.tsv": "48580e9ca4ecabdef8abfdc6585a0396f51c040367f45299aba8e7b9e85835b4",
+          "sets.tsv": "c12f7fc27107b91396ded8ae572d98527d430f6c4d55880db45982f19c09f38d",
+          "variants.tsv": "9f59be94a564db364382a46badaa364f75a8c38ccc7335e7edaf60cd19ff9135"
+        }
+      },
+      {
+        "case": "r045",
+        "source": "Simulated R045 settings with lambda 0.1",
+        "counts": {
+          "pip": 40,
+          "effects": 5,
+          "posterior": 200,
+          "elbo": 3,
+          "sets": 2,
+          "members": 2
+        },
+        "maximum_scaled_error": {
+          "pip": 1.836308882730009e-13,
+          "posterior_mean": 1.9704723963620552e-14,
+          "V": 6.096712761374801e-15,
+          "lbf": 2.6155116285855346e-13,
+          "alpha": 1.836308882730009e-13,
+          "mu": 1.8055001937966608e-14,
+          "mu2": 4.2782617726278005e-16,
+          "lbf_variable": 2.183719871595713e-11,
+          "elbo": 0.0,
+          "coverage": 1.836308882730009e-13,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 1.836308882730009e-13
+        },
+        "maximum_absolute_error": {
+          "pip": 1.836308882730009e-13,
+          "posterior_mean": 1.9704723963620552e-14,
+          "V": 6.096712761374801e-15,
+          "lbf": 2.0321522242738865e-12,
+          "alpha": 1.836308882730009e-13,
+          "mu": 1.8055001937966608e-14,
+          "mu2": 4.2782617726278005e-16,
+          "lbf_variable": 2.3080204414327454e-11,
+          "elbo": 0.0,
+          "coverage": 1.836308882730009e-13,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 1.836308882730009e-13
+        },
+        "java_sha256": {
+          "pip.tsv": "d570f72d3de8d97b127d2f4a9f00bb518af46e9366dd1be2a48bc44e5d5854e0",
+          "effects.tsv": "9c8d5e9495327ed60950e2b6e6064bee7222d51e22abb39bf18ae90ddc4429d6",
+          "posterior.tsv": "fd721824280c54f2fb85dafaef6f6d166be3eb7fbbd63f82e750fd507f6a7fd1",
+          "elbo.tsv": "36fe8beb302c7ec3b368454ab826d2f8d1832a44ff10c437a266620871f80af3",
+          "sets.tsv": "5d92d8d3b02cf851cf594436ed9b301d6c5eec6e7517fc9ba29e745b52a96fd7",
+          "members.tsv": "4338b3d474c40ada6ffd35f965619ad6bd5b6678eaa2a62c2891453de485a84d"
+        },
+        "reference_sha256": {
+          "effects.tsv": "b7466f0f9fa32c6ffaf40eb007432dbc7aac0d137447d361a1e2c70e47f04566",
+          "elbo.tsv": "95fd70852a8974a82714aa93fde9aa93c9e15cd4cad2c136699c408ffb7fc752",
+          "ld.tsv": "e1e9b963b581bb739fce4db4667de280252c74ae8018a0fced872c97e288ad6e",
+          "members.tsv": "4338b3d474c40ada6ffd35f965619ad6bd5b6678eaa2a62c2891453de485a84d",
+          "pip.tsv": "86c0df210c370eabc346e5da0bf8b43458e4ab194df9d73ef5b89e23af7880dd",
+          "posterior.tsv": "8d47af0ff14af2fdabc0456315bab207ad3baacbca3e8d815c459b9570698797",
+          "sets.tsv": "e49b06e6c774160799f696ff3f1b1316006a08ca9e41c7e3004b477c6bd86ac7",
+          "variants.tsv": "fc45aecbe7d84278f7339c20e2c7bb686e19e8a23a3602aab82367a654ea0d4a"
+        }
+      },
+      {
+        "case": "r045_weighted",
+        "source": "Simulated R045 settings with lambda 0.1 and annotation weights",
+        "counts": {
+          "pip": 40,
+          "effects": 5,
+          "posterior": 200,
+          "elbo": 3,
+          "sets": 2,
+          "members": 2
+        },
+        "maximum_scaled_error": {
+          "pip": 1.7763568394002505e-15,
+          "posterior_mean": 6.189493362285248e-15,
+          "V": 4.503504773961664e-15,
+          "lbf": 3.003920753957505e-13,
+          "alpha": 1.7763568394002505e-15,
+          "mu": 1.600911243848646e-14,
+          "mu2": 1.7813441693936838e-16,
+          "lbf_variable": 1.4388046309932179e-11,
+          "elbo": 0.0,
+          "coverage": 1.7763568394002505e-15,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 1.7763568394002505e-15
+        },
+        "maximum_absolute_error": {
+          "pip": 1.7763568394002505e-15,
+          "posterior_mean": 6.189493362285248e-15,
+          "V": 4.503504773961664e-15,
+          "lbf": 4.4213521732672234e-12,
+          "alpha": 1.7763568394002505e-15,
+          "mu": 1.600911243848646e-14,
+          "mu2": 1.7813441693936838e-16,
+          "lbf_variable": 1.5651924201165457e-11,
+          "elbo": 0.0,
+          "coverage": 1.7763568394002505e-15,
+          "min_abs_corr": 0.0,
+          "mean_abs_corr": 0.0,
+          "median_abs_corr": 0.0,
+          "member_mass": 1.7763568394002505e-15
+        },
+        "java_sha256": {
+          "pip.tsv": "b9f5c3b855b15150097ae1c1e9b9e6761753393b06d9b9de226fd658a626d091",
+          "effects.tsv": "71531773385fc1c35eb0af7752f83e5c9549b278e28f8a93c9c1e2d2365fedda",
+          "posterior.tsv": "371a2691aa5c8ec988f2c4e580c1b03c7674c56691114a0411b9a46c5a29c4d2",
+          "elbo.tsv": "7746852330b6c379b4a610324f85cbc4eb535f1642c9235cbedff404de53abcd",
+          "sets.tsv": "e3dbc7434e19d15dfdcc5800469aae12f2d1716e299d9d79e60edeba647777de",
+          "members.tsv": "4338b3d474c40ada6ffd35f965619ad6bd5b6678eaa2a62c2891453de485a84d"
+        },
+        "reference_sha256": {
+          "effects.tsv": "dd8d8edc52b46c971fe02493f5bc4b8e0ca34ec85c039869ee8d7196fb717e8b",
+          "elbo.tsv": "d912a18c26a8cb5aa74bb278cf6b3120d671e0173d6d7ba5016d55bacfb7c279",
+          "ld.tsv": "e1e9b963b581bb739fce4db4667de280252c74ae8018a0fced872c97e288ad6e",
+          "members.tsv": "4338b3d474c40ada6ffd35f965619ad6bd5b6678eaa2a62c2891453de485a84d",
+          "pip.tsv": "8bbde8b6aed7b3ad202b46de8132cc757b04983747da3144342995d9657d6caf",
+          "posterior.tsv": "e174b1ac3b9d9f3c9e684a4e73cec9c2d957765bbd60151878d8abf166c9431c",
+          "sets.tsv": "7cad84bdd097924cfff415c350cbd00459e86cd2bd52f05ceda73fabd442ab1a",
+          "variants.tsv": "39956c0e39c3c354392a6287d348f558aec0ff55cfd7fd81e60cd3c9bd6859a4"
+        }
+      }
+    ]
+  }
+}

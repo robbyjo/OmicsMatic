@@ -15,12 +15,27 @@ import static org.jlinalg.cli.FollowupSupport.textReader;
 import static org.jlinalg.cli.SusieWorkflowFiles.number;
 
 /** Ordered RSS summary statistics and signed, unphased LD. No variant or allele reconciliation. */
-record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] missing) {
+record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] missing, double[] priorWeights) {
+    SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] missing) {
+        this(ids, z, ld, missing, null);
+    }
+
     private static final int MAX_VARIANTS = 5_000;
     private static final double EPS = 1e-12;
 
     static SusieRssInput read(Map<String,String> opts, Map<String,Object> manifest, List<String> warnings)
             throws IOException {
+        return read(opts, manifest, warnings, false);
+    }
+
+    static SusieRssInput forFit(Map<String,String> opts, Map<String,Object> manifest, List<String> warnings)
+            throws IOException {
+        return read(opts, manifest, warnings, true);
+    }
+
+    private static SusieRssInput read(Map<String,String> opts, Map<String,Object> manifest, List<String> warnings,
+                                      boolean fit) throws IOException {
+        double[] prior = null;
         String format = opts.getOrDefault("ld-format","tsv");
         String policy = opts.getOrDefault("missing-z","error");
         if (!Set.of("tsv","plink2").contains(format)) throw new IOException("Choose --ld-format tsv or plink2");
@@ -44,9 +59,10 @@ record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] miss
                 throw new IOException("Require variant_id, z or variant_id, beta, standard_error with optional final prior_weight");
             int width = (beta ? 3 : 2) + (weighted ? 1 : 0);
             double weight = 0;
+            if (weighted && fit) prior = new double[MAX_VARIANTS];
             for (String line; (line = reader.readLine()) != null;) {
                 int index = ids.size();
-                if (index >= MAX_VARIANTS) throw new IOException("RSS diagnostics accept at most 5000 variants per locus");
+                if (index >= MAX_VARIANTS) throw new IOException("RSS analyses accept at most 5000 variants per locus");
                 String[] row = line.split("\t",-1);
                 if (row.length != width) throw new IOException("Unexpected variants width at line "+(index+2));
                 String id = row[0];
@@ -59,6 +75,7 @@ record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] miss
                         double w = number(row[width-1]);
                         if (w < 0) throw new IOException("Negative prior weight");
                         weight += w;
+                        if (fit) prior[index] = w;
                     }
                     if (beta) {
                         double b = number(row[1]), se = number(row[2]);
@@ -79,13 +96,13 @@ record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] miss
             if (weighted) {
                 if (!(weight > 0) || !Double.isFinite(weight))
                     throw new IOException("Prior weights must have a positive finite total");
-                warnings.add("The RSS diagnostic does not use prior_weight. These values were checked and left out of the calculation.");
+                if (!fit) warnings.add("The RSS diagnostic does not use prior_weight. These values were checked and left out of the calculation.");
             }
             manifest.put("summary_columns",List.of(header.split("\t")));
         }
         if (replaced > 0) warnings.add("Replaced "+replaced+" NA z scores with zero by request. Inspect the missing flags.");
         int n = ids.size();
-        if (n < 2) throw new IOException("RSS diagnostics require at least two variants");
+        if (n < 2) throw new IOException("RSS analyses require at least two variants");
         // Reserve space for dense eigendecomposition and subsequent transforms, not just one LD copy.
         Runtime runtime = Runtime.getRuntime();
         long available = runtime.maxMemory() - (runtime.totalMemory()-runtime.freeMemory());
@@ -102,7 +119,8 @@ record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] miss
         manifest.put("ld_sha256",matrix.sha256());
         manifest.put("missing_z_policy",policy);
         manifest.put("missing_z_count",replaced);
-        return new SusieRssInput(List.copyOf(ids),Arrays.copyOf(z,n),ld,Arrays.copyOf(missing,n));
+        return new SusieRssInput(List.copyOf(ids),Arrays.copyOf(z,n),ld,Arrays.copyOf(missing,n),
+                prior == null ? null : Arrays.copyOf(prior,n));
     }
 
     private static void text(Path path,List<String> ids,double[][] ld) throws IOException {

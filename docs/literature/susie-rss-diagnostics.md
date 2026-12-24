@@ -1,6 +1,6 @@
 # Check signed LD against GWAS summary statistics
 
-Use `susie-tools rss-diagnostic` before fine-mapping a locus. It runs in Java without R. A larger fitted `s` can indicate a mismatch between the Z scores and the linkage disequilibrium (LD) matrix. Inspect the evidence at individual variants before changing anything. Fitting credible sets is a separate [SuSiE workflow](../vignettes/susie-tools.md).
+Use `susie-tools rss-diagnostic` before fine-mapping a locus. It runs in Java without R. A larger fitted `s` can indicate a mismatch between the Z scores and the linkage disequilibrium (LD) matrix. Inspect the evidence at individual variants before changing anything. For credible sets, [fit an RSS model in Java](susie-rss-fit.md) or use the [original R workflow](../vignettes/susie-tools.md).
 
 **Verify effect alleles, genome build, ancestry, sample size and phenotype first.** Identical IDs alone cannot establish agreement. A mismatched reference, different sample sets, imputation or unmodeled effects can also produce unusual residuals. No command here flips alleles or excludes variants.
 

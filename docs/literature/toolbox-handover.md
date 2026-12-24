@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fine-map a locus with SuSiE RSS in Java](susie-rss-fit.md) using `susie-tools rss-fit`. Match signed LD with the summary variants in allele and file order. Review convergence and the retained member mass before interpreting credible sets. The susieR 0.14.2 comparison covers independent examples with simulated phenotypes.
+
 [Score S and G2M expression in Java](seurat-module/cell-cycle.md) with `seurat-module cycle`. Review missing markers and ties. The KP4 comparison uses P134's deposited RNA and independently chosen preprocessing. It does not reproduce the published phase labels or apply P046 regression.
 
 [Classify prepared GraftM 0.14 placements](graftm.md) with `graftm classify`. Supply classified placement JSON and a taxonomy table for assignments and counts. Use `graftm abundance` separately to examine published P054 nitrogen-cycle counts. Neither command searches raw reads, aligns sequences, builds marker packages or runs the placement engine. Full P054 reproduction remains pending.
