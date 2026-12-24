@@ -138,6 +138,7 @@ final class PlinkScoreParts {
         if (pcs != null && !Set.of("sample","population").contains(standardize))
             throw new IOException("With --pcs choose --standardize sample or population");
         Spec first = null;
+        var engines = new TreeMap<String,String>();
         try (var ledger = Files.newBufferedWriter(dir.resolve("chromosomes.tsv"))) {
             ledger.write(HEADER + "\n");
             for (var item : dirs.entrySet()) {
@@ -147,7 +148,7 @@ final class PlinkScoreParts {
                 Path status = pin.read(prefix+"status",d.resolve("analysis-status.json"));
                 Path receipt = pin.read(prefix+"part",d.resolve("score-part.tsv"));
                 Path source = pin.read(prefix+"manifest",d.resolve("manifest.yaml"));
-                verifyStatus(source,status,receipt,chr,warnings);
+                engines.put("chr"+chr,verifyStatus(source,status,receipt,chr,warnings));
                 var lines = Files.readAllLines(receipt);
                 if (lines.size() != 2 || !HEADER.equals(lines.get(0))) throw new IOException("Invalid score-part.tsv");
                 String[] f = lines.get(1).split("\t",-1);
@@ -170,6 +171,10 @@ final class PlinkScoreParts {
                 ledger.write(lines.get(1) + "\n");
             }
         }
+        manifest.put("score_engines",engines);
+        if (new HashSet<>(engines.values()).size() > 1)
+            warnings.add("WARNING. Mixed Java and PLINK 2 score reports. PLINK rounds chromosome sums. "
+                    + "Use one engine for all chromosomes when precision affects comparisons.");
         manifest.put("score_model_id",first.model());
         manifest.put("score_scope",scope);
         manifest.put("score_chromosomes",List.copyOf(dirs.keySet()));
@@ -177,7 +182,14 @@ final class PlinkScoreParts {
         if (pcs != null) PlinkScoreAdjustment.adjust(pcs,dir,standardize,manifest);
     }
 
-    private static void verifyStatus(Path source, Path status, Path receipt, int chr, List<String> warnings)
+    private static boolean knownEngine(Map<?,?> manifest) {
+        if (manifest.containsKey("score_engine"))
+            return PlinkNativeScore.ENGINE.equals(manifest.get("score_engine"))
+                    && "java".equals(manifest.get("engine")) && !manifest.containsKey("upstream_engine");
+        return "plink2".equals(manifest.get("upstream_engine")) && !manifest.containsKey("engine");
+    }
+
+    private static String verifyStatus(Path source, Path status, Path receipt, int chr, List<String> warnings)
             throws IOException {
         var settings = new org.yaml.snakeyaml.LoaderOptions();
         settings.setAllowDuplicateKeys(false);
@@ -186,7 +198,7 @@ final class PlinkScoreParts {
         try (var in = Files.newBufferedReader(source)) { raw = yaml.load(in); }
         Object state = SimpleJson.parse(Files.readString(status));
         if (!(raw instanceof Map<?,?> m) || !"plink-tools dosage".equals(m.get("operation"))
-                || !"score".equals(m.get("dosage_operation")) || !"plink2".equals(m.get("upstream_engine"))
+                || !"score".equals(m.get("dosage_operation")) || !knownEngine(m)
                 || !(m.get("output_sha256") instanceof Map<?,?> hashes)
                 || !hash(receipt).equals(hashes.get("score-part.tsv")) || !hash(status).equals(hashes.get("analysis-status.json"))
                 || !(state instanceof Map<?,?> result) || !"0".equals(String.valueOf(result.get("exit_code")))
@@ -195,5 +207,6 @@ final class PlinkScoreParts {
             throw new IOException("Require a successful, unchanged score directory for chromosome " + chr);
         if ("completed-with-warnings".equals(result.get("status")))
             warnings.add("WARNING. Check chromosome " + chr + " WARNINGS.md and weight-audit.tsv before interpreting the sum.");
+        return m.containsKey("score_engine") ? PlinkNativeScore.ENGINE : "plink2";
     }
 }

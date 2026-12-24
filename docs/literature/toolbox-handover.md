@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
+
 [Search the revised catalog](catalog-20261224-r2/README.md) with `omics-catalog search --out NEW`. Review `skipped.tsv` first. The five new observations cover R021 cell-cycle scores, R043 and R045 clustering, and P250 projection and cluster colors. Pass `--snapshot 20261224` for the original edition.
 
 [Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) details the human studies, including R043 and R045.

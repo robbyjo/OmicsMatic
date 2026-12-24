@@ -1,4 +1,4 @@
-# Apply PRS-CS weights with PLINK 2 and sum scores in Java
+# Apply PRS-CS weights to dosages in Java or PLINK 2
 
 **Use per-allele posterior effects for A1.** Confirm the genome build, strand, training and target population, and any overlap exclusions before scoring. The six columns cannot identify standardized-genotype effects. Never submit those as per-allele effects. Protect the output directories as study data. They contain sample IDs, scores, commands and file paths.
 
@@ -12,9 +12,29 @@
 
 These operations start with estimated posterior effects. Weight fitting, ancestry inference, disease prediction and replication of participant-level results are outside this check. Resolve allele coding and population differences explicitly. An identical model ID is a user declaration and cannot establish shared training provenance.
 
+## Native Java scoring
+
+Use the Java engine for one diploid autosome with VCF DS or GP or layout-2 BGEN. No PLINK installation is required for this route. The original adapter remains the default. Use the original route for PGEN input or pedigree-aware allele frequencies.
+
+```sh
+java -jar omicsmatic.jar plink-tools --task dosage --operation score --engine native \
+  --vcf chr6.vcf --dosage DS --weights chr6.txt --chromosome 6 --model-id demo \
+  --missing omit --absent fail --ambiguous drop --mhc 200-300 --out chr6-native
+```
+
+This runs on the synthetic example below. Its interval is for the example only. For GP change the dosage selector to `--dosage GP`. For BGEN replace the two VCF options with `--bgen chr6.bgen --ref-mode ref-first` or `ref-last` according to the allele order. Supply `--sample chr6.sample` when using Oxford IDs. Confirm the genome build and effect scale first.
+
+**Inspect `WARNINGS.md` and the two audits before interpreting scores.** Check `weight-audit.tsv` for missing IDs, allele orientation and exclusions. Check `score-dosages.tsv` for observed counts, absent genotypes and imputation per marker. The [dosage readers](plink-dosage-native.md) preserve fractional genotypes on a 1/16,384 grid. When A1 is REF the scorer uses two minus ALT dosage. A missing VCF field can fall back to a called GT. An explicit zero-mass GP triple remains missing.
+
+* `--missing omit` skips each unobserved call. A sample with no observed alleles has zero sum, zero denominator and undefined average. Do not interpret that zero as genetic evidence.
+* `--missing mean` requires at least 50 samples treated as founders. The per-marker fill is the mean observed A1 dosage, or one copy when every genotype at that marker is missing. The latter raises a warning. Native scoring rejects Oxford parent columns for this policy. Use PLINK 2 to account for pedigree information.
+* The named dosage sum and allele count cover observed calls only. Imputed calls contribute to the weighted sum and denominator. The Java engine retains double precision with compensated summation. PLINK prints rounded sums. A mixed-engine combination records a warning. Use a single engine throughout a close numerical comparison.
+
+Both engines produce compatible chromosome directories. The native manifest records `engine: java` and `score_engine: java-dosage-v1`. Native scoring reads one genotype vector at a time. Allow heap space for the panel identifiers and the full weight table for one chromosome in either engine. Keep each complete result directory for `score-combine`.
+
 ## 1. Score one chromosome
 
-Use the [locked Windows PLINK 2 installation and panel formats](plink-dosage.md). In a permitted environment, install only once in a fresh private directory.
+For the default adapter use the [locked Windows PLINK 2 installation and panel formats](plink-dosage.md). In a permitted environment, install only once in a fresh private directory.
 
 ```text
 python tools/literature/install_plink.py --home PRIVATE_HOME --allow-install --allow-download
@@ -67,7 +87,7 @@ java -jar omicsmatic.jar plink-tools --task dosage --operation score --vcf chr6.
 * `--missing omit` uses PLINK's `no-mean-imputation`. The denominator counts observed alleles. `--missing mean` lets PLINK estimate frequencies on the supplied panel and impute missing calls. Its denominator includes both alleles per variant. This profile does not override PLINK's minimum-sample safeguard. Check ancestry and founder counts. A missing dosage can fall back to a genotype during import.
 * For alternatives to `--vcf FILE --dosage DS`, use `--dosage GP` with a matching VCF, `--pfile PREFIX` or `--bgen FILE --ref-mode ref-first|ref-last` with optional `--sample FILE`. Confirm retained dosages and sample IDs. Use unique FID/IID pairs without nonzero SID. An absent FID is represented by 0.
 
-Inspect `weight-audit.tsv` for every submitted row, `weights.tsv` for the signed coefficients passed to PLINK, and the original [score report](https://www.cog-genomics.org/plink/2.0/formats#sscore) in `result.sscore`. The command checks the marker set in `result.sscore.vars`, the PSAM order, diploid counts and the relationship between averages and sums. Keep the complete result directory including `score-part.tsv`, `analysis-status.json` and `manifest.yaml`.
+Inspect `weight-audit.tsv` for every submitted row, `weights.tsv` for the signed coefficients used for scoring, and the [score report](https://www.cog-genomics.org/plink/2.0/formats#sscore) in `result.sscore`. The command checks the marker set in `result.sscore.vars`, the PSAM order, diploid counts and the relationship between averages and sums. Keep the complete result directory including `score-part.tsv`, `analysis-status.json` and `manifest.yaml`.
 
 ## 2. Sum chromosome scores and choose the standardization
 
@@ -103,3 +123,13 @@ python -B tools/literature/plink_dosage/check_score.py --java JAVA_EXE --jar omi
 ```
 
 The control uses 32 people and 32 SNPs per autosome, synthetic positive and negative effects on both REF and ALT, rotated sample order and ten synthetic covariates. All 704 per-person chromosome reports matched direct PLINK 2 output, covering 22,528 dosages. The verifier checks the printed dosage total at three decimal places and scores at six significant digits, then compares the combined sums, Z scores and PC fit to independent calculations. These are software checks on public inputs. They establish no individual disease risk.
+
+### Reproduce the native comparison
+
+The [synthetic checks](plink-dosage-native/SCORE-CHECKS.json) use 64 samples on chromosomes 1 and 6, both missingness policies, both A1 orientations, VCF DS and GP, and BGEN in both allele orders. They compare 1,024 chromosome scores with a separate direct PLINK 2 call and check 512 combined sample totals and 256 adapter scores. The dosage comparison allows half a unit in the third decimal place and a small floating-point tolerance. The score comparison accounts for six significant digits in the reference output. These checks do not validate an individual study’s training model or participants.
+
+With Python 3.11 or newer and the locked Windows installation, choose a fresh working directory and report filename. The command creates synthetic inputs and temporary reports under `--work`. Leave the reference check skipped if that installation is unavailable.
+
+```sh
+python -B tools/literature/plink_dosage/check_native_score.py --java JAVA_EXE --jar omicsmatic.jar --home PRIVATE_HOME --work NEW_DIR --out check.json
+```

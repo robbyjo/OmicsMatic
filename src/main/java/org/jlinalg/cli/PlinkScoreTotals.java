@@ -14,12 +14,12 @@ import java.util.TreeMap;
 final class PlinkScoreTotals {
     private PlinkScoreTotals() {}
 
-    private static final String HEADER =
+    static final String HEADER =
             "#FID\tIID\tALLELE_CT\tDENOM\tNAMED_ALLELE_DOSAGE_SUM\tBETA_AVG\tBETA_SUM";
     private record Id(String fid, String iid) {}
 
     // Neumaier summation retains small chromosome contributions when large effects cancel.
-    private static class Sum {
+    static class Sum {
         private double sum, correction;
         void add(double value) {
             double next = sum + value;

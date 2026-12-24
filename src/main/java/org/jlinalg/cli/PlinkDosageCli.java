@@ -25,7 +25,9 @@ final class PlinkDosageCli {
           Supply CHR DIRECTORY for completed score operations. See docs/literature/plink-score.md.
         Java glm: add --engine native for VCF DS/GP or BGEN. Effects count ALT (omit-ref).
           No PLINK installation or runtime options. See docs/literature/plink-dosage-native.md.
-        Original PLINK 2 operations (default, glm accepts --engine plink2) require --home SEALED_HOME
+        Java score: add --engine native for diploid VCF DS/GP or BGEN. Effects count A1.
+          Mean imputation requires at least 50 samples treated as founders. See docs/literature/plink-score.md.
+        Original PLINK 2 operations (default, glm and score accept --engine plink2) require --home SEALED_HOME
         or JLINALG_PLINK_HOME
         and one panel: --pfile PREFIX | --vcf VCF --dosage DS|GP |
                        --bgen BGEN --ref-mode ref-first|ref-last [--sample SAMPLE]
@@ -50,7 +52,7 @@ final class PlinkDosageCli {
     private static final Set<String> PANEL = Set.of("pfile","vcf","dosage","bgen","ref-mode","sample",
             "home","timeout-seconds","threads","memory-mib");
     private static final Map<String,Set<String>> EXTRA = Map.of(
-            "score",Set.of("weights","chromosome","model-id","missing","absent","ambiguous","mhc"),
+            "score",Set.of("engine","weights","chromosome","model-id","missing","absent","ambiguous","mhc"),
             "score-combine",Set.of("parts","scope","standardize","pcs"),
             "glm",Set.of("engine","cohort","model","binary-coding","covariates","profile","contrasts","missing"),
             "ld",Set.of("stat","allele-order"),
@@ -176,11 +178,15 @@ final class PlinkDosageCli {
             if ("native".equals(o.get("engine"))) {
                 for (var name : List.of("pfile","home","threads","timeout-seconds","memory-mib"))
                     if (o.containsKey(name)) throw new IOException("--" + name + " requires --engine plink2");
-                PlinkNativeDosage.run(o, file("cohort"), o.containsKey("vcf") ? file("vcf") : file("bgen"),
-                        o.containsKey("sample") ? file("sample") : null, p107, dir, manifest, warnings);
+                Path panel = file(o.containsKey("vcf") ? "vcf" : "bgen");
+                Path sample = o.containsKey("sample") ? file("sample") : null;
+                if (op.equals("score"))
+                    PlinkNativeScore.run(o, file("weights"), panel, sample, dir, manifest, warnings);
+                else
+                    PlinkNativeDosage.run(o, file("cohort"), panel, sample, p107, dir, manifest, warnings);
             } else {
                 if (!"plink2".equals(o.getOrDefault("engine","plink2")))
-                    throw new IOException("Select --engine native or plink2 for dosage GLM");
+                    throw new IOException("Select --engine native or plink2 for dosage GLM or scoring");
                 upstream(op);
             }
         }

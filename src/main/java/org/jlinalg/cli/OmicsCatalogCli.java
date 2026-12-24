@@ -574,6 +574,9 @@ final class OmicsCatalogCli {
                     + "Check the pruning window and order in docs/literature/plink-native-pruning.md. "
                     + "Use plink-tools --task glm --engine native for additive autosomal BED tests. "
                     + "See docs/literature/plink-strata.md for P224, P150 and R039. "
+                    + "For P088, P114 and P150 use plink-tools --task dosage --operation score --engine native "
+                    + "with per-allele A1 effects and VCF DS/GP or BGEN. Review weight-audit.tsv before score-combine. "
+                    + "See docs/literature/plink-score.md. "
                     + "For residual ranking before quantitative tests use plink-tools --task quantitative "
                     + "--model prepare. See docs/literature/plink-quantitative.md. "
                     + "For the original runtime, " + PlinkRuntime.setup();
