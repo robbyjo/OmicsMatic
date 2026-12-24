@@ -1,5 +1,7 @@
 # Map intron retention QTLs in one tissue
 
+[Screen QTL markers against GWAS associations](ld-screen.md) after matching panel identifiers. Direct marker overlaps and LD estimates are reported separately.
+
 Use `study-stats retention-qtl` for [Park and Xing, AJHG, P193](https://pmc.ncbi.nlm.nih.gov/articles/PMC12808957/). Here PI is the fraction of transcripts retaining an intron. The molecular trait differs from the transcript isoform ratios reviewed elsewhere under the same abbreviation. Run each tissue separately. Keep individual genotypes, alignments, covariates and PI measurements private.
 
 **Check the status before reading the results.** Each command requires a fresh output directory. Exit 3 (SKIP3) means a required file or eligible donor roster is unavailable. Restore it and retry. Exit 2 (FAIL2) indicates an invalid input or computation failure. Check column names, sample membership and coordinates. Neither failure publishes partial tables. Even after exit 0, inspect `WARNINGS.md`, `manifest.yaml`, fit status and excluded records. A missing estimate does not establish absence of an effect.

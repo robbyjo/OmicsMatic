@@ -37,9 +37,11 @@ final class VcftoolsCli {
             corresponding phased chromosomes. Supply calls on a common phase across each pair.
             Missing diploid calls are excluded pairwise. Undefined correlations are written as NaN.
             vcftools fst-original|pi-original|filter-original|ld-original --help
-            """ + VcftoolsFst.WINDOW_HELP + VcftoolsPiWindows.HELP;
+            """ + VcftoolsLdScreen.HELP + VcftoolsFst.WINDOW_HELP + VcftoolsPiWindows.HELP;
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && args[0].equals("ld-screen"))
+            return VcftoolsLdScreen.run(Arrays.copyOfRange(args, 1, args.length), out, err);
         if (args.length > 0 && args[0].equals("fst-windows"))
             return VcftoolsFst.run(Arrays.copyOfRange(args, 1, args.length), out, err, true);
         if (args.length > 0 && args[0].equals("pi-windows"))
@@ -202,7 +204,7 @@ final class VcftoolsCli {
         return sites;
     }
 
-    private static byte parseGt(String gt, Estimator mode, String id) throws IOException {
+    static byte parseGt(String gt, Estimator mode, String id) throws IOException {
         if (gt.equals(".|.") || (mode == Estimator.GENOTYPE && gt.equals("./."))) return -1;
         if (gt.length() != 3 || (gt.charAt(0) != '0' && gt.charAt(0) != '1')
                 || (gt.charAt(2) != '0' && gt.charAt(2) != '1')

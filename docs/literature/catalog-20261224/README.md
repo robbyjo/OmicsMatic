@@ -28,6 +28,8 @@ The [published methods](https://doi.org/10.1016/j.ajhg.2026.05.014) of Biji et a
 
 [Fit the P193 intron retention model](../retention-qtl.md) on one tissue, check published PI and genotype pairs or review Zenodo summary archives. The native operation uses supplied covariates for sensitivity analyses. Review rejected records before interpreting leads.
 
+[Screen QTL and GWAS marker lists](../ld-screen.md) for P193 with the native `vcftools ld-screen` command. The Table S2 comparison preserves grouped introns and separates direct marker overlaps from calculated LD.
+
 ## Splice-site scores in three studies
 
 - [P175](https://doi.org/10.1016/j.ajhg.2026.07.002) included MaxEntScan in Ensembl VEP annotations of GRCh38 candidate variants.

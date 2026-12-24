@@ -1,6 +1,6 @@
 # VCFtools population statistics
 
-Use `vcftools` to estimate population differentiation (FST), nucleotide diversity (π) or linkage disequilibrium (LD), or to filter variants. Four operations run in Java. Four run a user-supplied VCFtools executable. Supply a new output directory for each analysis. All examples accept plain or gzip-compressed VCF input.
+Use `vcftools` to estimate population differentiation (FST), nucleotide diversity (π) or linkage disequilibrium (LD), or to filter variants. Five operations run in Java. Four run a user-supplied VCFtools executable. Supply a new output directory for each analysis. All examples accept plain or gzip-compressed VCF input.
 
 For UK Biobank array VCFs use [chromosomal sorting, BGZF and TBI](literature/array-sort.md) after coordinate conversion. That operation reads plain VCFs.
 
@@ -12,6 +12,7 @@ For UK Biobank array VCFs use [chromosomal sorting, BGZF and TBI](literature/arr
 | `fst-windows` | Weighted FST and mean site FST in genomic windows | `windows.tsv` and an input-wide `summary.tsv` |
 | `pi-windows` | Windowed nucleotide diversity using the VCFtools 0.1.16 denominator | `windows.tsv` |
 | `ld-pairs` | Dosage or phased-allele R² for pairs of named variants | `ld.tsv` |
+| [`ld-screen`](literature/ld-screen.md) | Screen QTL and GWAS marker lists, keep direct overlaps separate and check reported pairs | `links.tsv`, `event-traits.tsv` and optional `reported.tsv` |
 | `fst-original` | Original per-site or windowed FST | `result.weir.fst` or `result.windowed.weir.fst` |
 | `pi-original` | Original per-site or windowed nucleotide diversity | `result.sites.pi` or `result.windowed.pi` |
 | `filter-original` | Original allele-frequency and genotype-completeness filtering | `result.recode.vcf` |

@@ -6,6 +6,8 @@
 
 [Map intron retention QTLs](retention-qtl.md) with `study-stats retention-qtl` for P193. Supply one tissue and matching donors. The optional sensitivity analysis uses existing covariates. For public tissue archives, check rejected rows and partial leads before comparing results.
 
+[Screen QTL markers against GWAS associations](ld-screen.md) using the native Java command `vcftools ld-screen`. Check direct overlaps, population and estimator before interpreting an LD threshold. See the Table S2 audit for P193.
+
 [Lift the six eMERGE models](emerge-weights.md) from GRCh37 to GRCh38 for P191. Review excluded sites and indels before using the weights. The verified hypercholesterolemia model uses column 2 for the effect allele.
 
 [Calculate raw scores in Java](aouprs.md) for P191 using one prepared table or all six. Confirm whether missing genotypes were sparse reference calls and review locus coverage before [calibration](prs-calibration.md).
