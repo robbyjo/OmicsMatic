@@ -10,7 +10,7 @@ native analysis never falls back to a subprocess.
 | --- | --- | --- |
 | Local GSEApy enrichment | `gseapy-native` | One supplied local library, explicit background, source identifier preparation or already prepared literal identifiers, one-sided ORA and original BH family |
 | MultiQC report subset | `sequence-qc --engine native --method multiqc` | Explicit FastQC ZIP/Cutadapt JSON reports and native equivalents; source identities, findings and complete source data retained in a self-contained HTML report |
-| Basic SAMtools operations | `hts-tools --engine native` | SAM/BAM filtering, coordinate/lexicographic sorting, BAI indexing and complete 1.24 flagstat categories |
+| Basic SAMtools operations | `hts-tools --engine native` | SAM/BAM filtering, [filtered coordinate merge](literature/sam-native-merge.md), coordinate/lexicographic sorting, BAI indexing and complete 1.24 flagstat categories |
 | Basic FASTQ QC | `sequence-qc --engine native --method fastqc` | Every-record raw length, quality, base-composition and GC measurements; unbinned per-base distributions |
 | Adapter trimming | `sequence-qc --engine native --method cutadapt` | Cutadapt 5.2 regular 3-prime adapter/indel/wildcard/tie/prefilter rules, fixed left cut, Phred+33 quality trimming and paired minimum-length filtering |
 | HTSeq file counts | `htseq-tools --engine native --request ...` | Explicit 2.1.2 SAM/BAMÃ¢â‚¬â€œplain-GTF preparation, name/position pairing and deterministic NONE/ALL/FRACTION counting; complete native replay verification |
@@ -122,8 +122,11 @@ search or implicit installation. Native analysis rejects `--python`/`--cores`.
 
 ## SAM/BAM operations
 
-Native `sam-view` applies explicit MAPQ, required/excluded flags and inclusive
-one-based regions while streaming the input; it needs no input index. Native
+Native `sam-merge` pools coordinate-sorted lanes from a file list. Check
+`inputs.tsv` for per-lane counts and unresolved sample or program identifiers.
+Both `sam-merge` and `sam-view` accept exact or minimum MAPQ, minimum query
+length, flag masks and inclusive one-based regions while streaming without
+an input index. See the [filter definitions](literature/sam-native-merge.md). Native
 `sam-sort` supports coordinate or lexical read-name order, spilling to disk after
 `--max-records-in-ram` records (default100000). Equal-key order, header
 serialization and compressed BAM bytes need not match SAMtools. Full records,

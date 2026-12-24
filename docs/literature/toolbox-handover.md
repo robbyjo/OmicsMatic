@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Pool sorted SAM/BAM files in Java](sam-native-merge.md) with `hts-tools --method sam-merge --engine native`. Inspect `inputs.tsv` before interpreting sample counts. Use `--exact-mapq 60` when the study requires equality. A minimum of 60 also keeps MAPQ 255.
+
 [Fit Harmony in Java](harmony-fit.md) with `cell-embed --method harmony --engine java`. The implementation follows harmonypy 0.0.10. Check the objective and warnings before using corrected PCs. Keep donor and batch as separate columns when that matches the original design.
 
 [Test fitted DESeq2 coefficients in Java](deseq2-wald.md) with `deseq2-tools wald`. Keep the complete family and check `audit.tsv` for missing tests. An effect-size cutoff on selected rows differs from testing a nonzero threshold.

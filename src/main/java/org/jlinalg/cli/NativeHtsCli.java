@@ -22,12 +22,13 @@ final class NativeHtsCli {
     private NativeHtsCli() { }
     static int run(Map<String,String> options,PrintStream out,PrintStream err) {
         String method=options.get("method");
-        if(!Set.of("sam-view","sam-sort","sam-index","sam-flagstat").contains(method)) {
-            err.println("Native HTS supports sam-view, sam-sort, sam-index and sam-flagstat; select --engine upstream explicitly for the other operations.");return 2;
+        if(!Set.of("sam-view","sam-sort","sam-index","sam-flagstat","sam-merge").contains(method)) {
+            err.println("Native HTS supports sam-view, sam-sort, sam-index, sam-merge and sam-flagstat; select --engine upstream explicitly for the other operations.");return 2;
         }
         if(options.containsKey("samtools")||options.containsKey("bcftools")||options.containsKey("threads")||options.containsKey("memory-mb")) {
             err.println("Native HTS does not accept external executables, --threads or --memory-mb. Sorting uses explicit --max-records-in-ram (not an OS byte quota).");return 2;
         }
+        if(method.equals("sam-merge"))return NativeSamMerge.run(options,out,err);
         return NativeToolSupport.run(options,"native-hts-"+method,(directory,manifest)->{
             Path input=Path.of(required(options,"input")).toAbsolutePath().normalize();
             if(!Files.isRegularFile(input)||!input.toString().toLowerCase(Locale.ROOT).matches(".*\\.(sam|bam)$"))throw new IOException("Require a local .sam or .bam input; no CRAM/remote input");
@@ -42,12 +43,12 @@ final class NativeHtsCli {
                     for(var record:reader){check(deadline);stats.add(record);count++;}
                     Files.writeString(directory.resolve("flagstat.json"),NextflowJson.json(stats.groups())+"\n");retained=count;
                 }else if(method.equals("sam-view")) {
-                    int mapq=integer(options,"min-mapq",0,0,255),required=integer(options,"require-flags",0,0,4095),excluded=integer(options,"exclude-flags",0,0,4095);
+                    var selection=SamSelection.parse(options);
                     var region=options.containsKey("region")?region(options.get("region"),reader.getFileHeader()):null;
                     try(var writer=new SAMFileWriterFactory().setUseAsyncIo(false).makeBAMWriter(reader.getFileHeader(),true,bam)) {
                         for(var record:reader) {
                             check(deadline);count++;
-                            if(record.getMappingQuality()<mapq||(record.getFlags()&required)!=required||(record.getFlags()&excluded)!=0)continue;
+                            if(!selection.test(record))continue;
                             if(region!=null&&(record.getReadUnmappedFlag()||!record.getReferenceName().equals(region.contig())||record.getAlignmentStart()>region.end()||record.getAlignmentEnd()<region.start()))continue;
                             writer.addAlignment(record);retained++;
                         }
@@ -80,15 +81,15 @@ final class NativeHtsCli {
             Files.writeString(directory.resolve("WARNINGS.md"),manifest.get("scope")+"\nSorting capacity is a record count, not a hard RAM quota. Empty selections are not evidence of biological absence.\n");
         },out,err);
     }
-    private record Region(String contig,int start,int end) { }
-    private static Region region(String text,SAMFileHeader header)throws IOException {
+    record Region(String contig,int start,int end) { }
+    static Region region(String text,SAMFileHeader header)throws IOException {
         var matcher=java.util.regex.Pattern.compile("([^:\\s]+):([0-9]+)-([0-9]+)").matcher(text);
         if(!matcher.matches())throw new IOException("Region requires exact CHR:START-END, one-based inclusive");
         int start=Integer.parseInt(matcher.group(2)),end=Integer.parseInt(matcher.group(3));var sequence=header.getSequence(matcher.group(1));
         if(start<1||end<start||sequence==null||end>sequence.getSequenceLength())throw new IOException("Region is absent from/outside the input reference dictionary");
         return new Region(sequence.getSequenceName(),start,end);
     }
-    private static SamReaderFactory factory() {
+    static SamReaderFactory factory() {
         return SamReaderFactory.makeDefault().validationStringency(ValidationStringency.SILENT)
             .enable(SamReaderFactory.Option.INCLUDE_SOURCE_IN_RECORDS,SamReaderFactory.Option.DONT_MEMORY_MAP_INDEX).disable(SamReaderFactory.Option.CACHE_FILE_BASED_INDEXES);
     }
@@ -101,7 +102,7 @@ final class NativeHtsCli {
             return count;
         }
     }
-    private static void index(Path bam,Path index)throws IOException {
+    static void index(Path bam,Path index)throws IOException {
         try(var reader=factory().open(bam)){BAMIndexer.createIndex(reader,index);}
         try(var reader=factory().open(SamInputResource.of(bam).index(index))){if(!reader.hasIndex())throw new IOException("Native BAI output is unreadable");}
     }

@@ -1,6 +1,6 @@
 # Merge coordinate-sorted alignment files with SAMtools
 
-Use `hts-tools --method sam-merge` to combine sequencing lanes, replicates or per-cell alignment files into a single BAM. The Java command runs SAMtools 1.24 with HTSlib 1.24. It checks coordinate order, reference lengths, alignment records and the read-group and program metadata associated with each record.
+Use `hts-tools --method sam-merge` to combine sequencing lanes, replicates or per-cell alignment files into a single BAM. For a Java-only merge, including optional filters and a BAI, follow the [native pooling guide](literature/sam-native-merge.md). The default command runs SAMtools 1.24 with HTSlib 1.24. It checks coordinate order, reference lengths, alignment records and the read-group and program metadata associated with each record.
 
 Create a UTF-8 text file with one local SAM or BAM path per line. Relative paths start at the directory containing the list. Spaces in filenames are literal. Each entry contributes its reads, so listing a file twice includes its reads twice. The following list pools two lanes of one donor.
 

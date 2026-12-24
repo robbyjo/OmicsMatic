@@ -27,8 +27,10 @@ final class HtsToolsCli {
     private static final String VERSION = "1.24";
     private static final Set<String> COMMON = Set.of("method", "input", "samtools", "bcftools", "out", "threads", "timeout", "engine");
     private static final Map<String, Set<String>> SPECIFIC = Map.ofEntries(
-        Map.entry("sam-view", Set.of("min-mapq", "require-flags", "exclude-flags", "region")),
-        Map.entry("sam-merge", Set.of("seed")),
+        Map.entry("sam-view", Set.of("min-mapq", "exact-mapq", "min-query-length", "require-flags", "exclude-flags",
+                "require-any-flags", "exclude-all-flags", "region")),
+        Map.entry("sam-merge", Set.of("seed", "create-index", "min-mapq", "exact-mapq", "min-query-length",
+                "require-flags", "exclude-flags", "require-any-flags", "exclude-all-flags", "region")),
         Map.entry("sam-sort", Set.of("sort-order", "memory-mb", "create-index", "max-records-in-ram")), Map.entry("sam-index", Set.of()), Map.entry("sam-flagstat", Set.of()),
         Map.entry("sam-markdup", Set.of("remove-duplicates", "memory-mb", "optical-distance")),
         Map.entry("sam-mpileup", Set.of("reference", "region", "min-mapq", "min-baseq", "max-depth", "baq", "exclude-flags")),
@@ -51,6 +53,8 @@ final class HtsToolsCli {
             if(engine.equals("native"))return NativeHtsCli.run(o,output,error);
             if(!engine.equals("upstream"))throw new IllegalArgumentException("engine must be native or upstream");
             if(o.containsKey("max-records-in-ram"))throw new IllegalArgumentException("max-records-in-ram requires --engine native");
+            if (method.equals("sam-merge") && o.keySet().stream().anyMatch(k -> !COMMON.contains(k) && !k.equals("seed")))
+                throw new IllegalArgumentException("Use --engine native to select records or create an index during sam-merge");
             String provider = method.equals("sam-merge") ? o.getOrDefault(tool, "samtools") : required(o, tool);
             if (o.containsKey("threads") && Set.of("sam-mpileup", "bcf-stats").contains(method)) throw new IllegalArgumentException("--threads does not apply to " + method);
             int threads = integer(o, "threads", 0, 0, 16), timeout = integer(o, "timeout", 3600, 1, 86400);
@@ -124,14 +128,17 @@ final class HtsToolsCli {
         String name = input.toString().toLowerCase(Locale.ROOT);
         if (!name.endsWith(".sam") && !name.endsWith(".bam")) throw new IOException("SAMtools adapter requires local .sam/.bam input; CRAM is not exposed");
         Region region = o.containsKey("region") ? Region.parse(o.get("region")) : null;
-        int mapq = integer(o, "min-mapq", 0, 0, 255), require = integer(o, "require-flags", 0, 0, 4095), exclude = integer(o, "exclude-flags", 0, 0, 4095);
-        Predicate<SAMRecord> predicate = r -> r.getMappingQuality() >= mapq && (r.getFlags() & require) == require && (r.getFlags() & exclude) == 0
+        var selection = SamSelection.parse(o);
+        int mapq = selection.minimum();
+        Predicate<SAMRecord> predicate = r -> selection.test(r)
             && (region == null || (!r.getReadUnmappedFlag() && r.getReferenceName().equals(region.contig) && r.getAlignmentStart() <= region.end && r.getAlignmentEnd() >= region.start));
         SamCounts before = scan(input, r -> true, null); metrics.put("input_records", Long.toString(before.count));
         var command = new ArrayList<String>(List.of(exe)); Path bam = dir.resolve("alignment.bam");
         switch (method) {
             case "sam-view" -> {
-                command.addAll(List.of("view", "-@", Integer.toString(threads), "-b", "-q", Integer.toString(mapq), "-f", Integer.toString(require), "-F", Integer.toString(exclude), "-o", bam.toString(), input.toString()));
+                command.addAll(List.of("view", "-@", Integer.toString(threads), "-b"));
+                selection.addViewArguments(command);
+                command.addAll(List.of("-o", bam.toString(), input.toString()));
                 if (region != null) { manifest.put("alignment_index_sha256", hash(indexedBam(input, region))); command.add(region.text()); }
                 checked(command, dir, "external", null, timeout, session);
                 SamCounts expected = scan(input, predicate, null), after = scan(bam, r -> true, null);
@@ -372,7 +379,10 @@ final class HtsToolsCli {
     private static final class DependencyUnavailable extends IOException { private static final long serialVersionUID=1L; DependencyUnavailable(String message) { super(message); } }
     static String help() { return """
         hts-tools --method METHOD --input LOCAL_FILE --out NEW_DIR [--threads 0 --timeout 3600]
-        --engine native: Java-only sam-view, sam-sort, sam-index and sam-flagstat.
+        --engine native: Java-only sam-view, sam-sort, sam-index, sam-merge and sam-flagstat.
+          sam-merge accepts a UTF-8 list of coordinate-ordered local SAM/BAM paths,
+          --seed 1, --create-index false and the sam-view filters below.
+          See docs/literature/sam-native-merge.md for header handling and warnings.
           Native selection streams SAM/BAM and needs no index. Native sorting accepts
           --max-records-in-ram 100000, --sort-order coordinate|queryname, --create-index false;
           query names are lexicographic; equal-key order/compression are not byte-identical upstream.
@@ -386,7 +396,9 @@ final class HtsToolsCli {
             With no --samtools argument this method looks up samtools on PATH.
             Files must agree on reference lengths and produce a coherent coordinate order.
             Optional --seed INTEGER makes the generated suffixes for header ID collisions reproducible.
-          sam-view: SAM/BAM -> alignment.bam; --min-mapq 0 --require-flags 0 --exclude-flags 0
+          sam-view: SAM/BAM -> alignment.bam. Choose --min-mapq 0 or --exact-mapq Q.
+            --min-query-length 0 includes hard clips. Masks use decimal integers, zero disables.
+            --require-flags 0 --exclude-flags 0 --require-any-flags 0 --exclude-all-flags 0
             Optional --region CHR:START-END requires indexed BAM; coordinates one-based inclusive.
           sam-sort: SAM/BAM -> alignment.bam; --sort-order coordinate|queryname --memory-mb 256
             --create-index false. Queryname uses explicit lexicographical -N (not natural -n).
