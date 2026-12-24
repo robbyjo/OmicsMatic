@@ -9,10 +9,12 @@ final class RegenieRidge {
     private RegenieRidge() {}
     static final int GRID_SIZE = 5;
     private static final double[] H2 = {0.01, 0.25, 0.50, 0.75, 0.99};
-    record Candidate(double h2, double penalty, double mse, boolean selected) {}
+    record Candidate(double h2, double penalty, double loss, boolean selected) {}
     record Result(double[][] loco, Candidate[] candidates) {}
 
-    private static double penalty(int markers, int grid) {
+    static double h2(int grid) { return H2[grid]; }
+
+    static double penalty(int markers, int grid) {
         return markers * (1 - H2[grid]) / H2[grid];
     }
 
@@ -23,7 +25,34 @@ final class RegenieRidge {
     }
 
     static double[][] block(double[][] x, double[] y, int markers, int folds) throws IOException {
-        var predictions = crossFit(x, y, markers, folds, null);
+        return scale(crossFit(x, y, markers, folds, null));
+    }
+
+    // PRESS identity. One factorization per penalty suffices for all n held-out rows.
+    static double[][] leaveOneOut(double[][] x, double[] y, int markers) throws IOException {
+        int n = y.length;
+        var system = gram(x, y, 0, n);
+        double[][] predictions = new double[GRID_SIZE][n];
+        double[] row = new double[x.length];
+        for (int g = 0; g < GRID_SIZE; g++) {
+            double[][] lower = factor(system, penalty(markers, g));
+            double[] beta = solution(lower, system);
+            for (int i = 0; i < n; i++) {
+                double fitted = 0;
+                for (int j = 0; j < x.length; j++) {
+                    row[j] = x[j][i];
+                    fitted += row[j] * beta[j];
+                }
+                forward(lower, row);
+                double hat = RegenieQt.dot(row, row);
+                if (!(hat < 1)) throw new IOException("Unstable marker leverage. Check block size and cohort");
+                predictions[g][i] = (fitted - hat * y[i]) / (1 - hat);
+            }
+        }
+        return scale(predictions);
+    }
+
+    private static double[][] scale(double[][] predictions) throws IOException {
         for (double[] column : predictions) {
             double mean = 0;
             for (double value : column) mean += value;
@@ -68,12 +97,16 @@ final class RegenieRidge {
                 for (int i = begin; i < end; i++) contribution[i] += x[j][i] * coefficient;
             }
         }
-        for (int i = 0; i < n; i++) {
+        return new Result(excludeChromosome(loco), candidates);
+    }
+
+    static double[][] excludeChromosome(double[][] loco) {
+        for (int i = 0; i < loco[0].length; i++) {
             double full = 0;
             for (double[] row : loco) full += row[i];
             for (double[] row : loco) row[i] = full - row[i];
         }
-        return new Result(loco, candidates);
+        return loco;
     }
 
     private static double[][] crossFit(double[][] x, double[] y, int markers, int folds,
@@ -143,13 +176,15 @@ final class RegenieRidge {
 
     /** Cholesky factorization of the positively penalized system, then two triangular solves. */
     private static double[] solve(double[][] system, double lambda) throws IOException {
+        return solution(factor(system, lambda), system);
+    }
+
+    static double[][] factor(double[][] system, double lambda) throws IOException {
         int n = system.length;
         double[][] lower = new double[n][];
-        double[] beta = new double[n];
         for (int i = 0; i < n; i++) {
             double[] row = lower[i] = Arrays.copyOf(system[i], i + 1);
             row[i] += lambda;
-            double b = system[i][i + 1];
             for (int j = 0; j <= i; j++) {
                 double value = row[j];
                 for (int k = 0; k < j; k++) value -= row[k] * lower[j][k];
@@ -159,15 +194,31 @@ final class RegenieRidge {
                     row[i] = Math.sqrt(value);
                 } else {
                     row[j] = value / lower[j][j];
-                    b -= row[j] * beta[j];
                 }
             }
-            beta[i] = b / row[i];
         }
-        for (int i = n - 1; i >= 0; i--) {
-            beta[i] /= lower[i][i];
-            for (int j = 0; j < i; j++) beta[j] -= lower[i][j] * beta[i];
-        }
+        return lower;
+    }
+
+    private static double[] solution(double[][] lower, double[][] system) {
+        double[] beta = new double[system.length];
+        for (int i = 0; i < beta.length; i++) beta[i] = system[i][i + 1];
+        substitute(lower, beta);
         return beta;
+    }
+
+    private static void forward(double[][] lower, double[] rhs) {
+        for (int i = 0; i < rhs.length; i++) {
+            for (int j = 0; j < i; j++) rhs[i] -= lower[i][j] * rhs[j];
+            rhs[i] /= lower[i][i];
+        }
+    }
+
+    static void substitute(double[][] lower, double[] rhs) {
+        forward(lower, rhs);
+        for (int i = rhs.length - 1; i >= 0; i--) {
+            rhs[i] /= lower[i][i];
+            for (int j = 0; j < i; j++) rhs[j] -= lower[i][j] * rhs[i];
+        }
     }
 }

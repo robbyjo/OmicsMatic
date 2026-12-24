@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit case-control REGENIE predictions in Java](regenie-bt-fit.md) with `regenie-tools --method bt-fit-java`. Declare control and case codes. Verify `folds.tsv` for the 5,000-person cutoff and inspect held-out loss in `cv.tsv`. Pass the fit to `bt-java --model FIT`. Review the Firth differences before using corrected estimates.
+
 [Fit quantitative REGENIE predictions in Java](regenie-qt-fit.md) with `regenie-tools --method qt-fit-java`. Check the cohort in `folds.tsv` and the prediction error in `cv.tsv`. Pass the fitted directory to `regenie-tools --method qt-java --model FIT` with the matching build and trait.
 
 [Run autosomal genotype QC in Java](plink-native-qc.md) with `plink-tools --task qc --engine native`. Choose the order explicitly. For a per-chromosome sample check, add `--maximum-chromosome-sample-missing` and review `chromosome-missingness.tsv` alongside `final-threshold-violations.tsv`.

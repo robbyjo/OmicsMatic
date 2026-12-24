@@ -1,5 +1,7 @@
 # Case-control GWAS with REGENIE predictions in Java
 
+[Fit binary predictions in Java](regenie-bt-fit.md) with `regenie-tools --method bt-fit-java` on an autosomal BED panel. Check coding and fold membership before using `--model FIT` in step 2.
+
 [Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.
 
 [Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.
@@ -14,7 +16,7 @@ For [case-control gene burdens](regenie-bt-burden.md), use the same binary input
 
 ## Choose the fitted inputs
 
-- For a single-trait binary model from the [upstream fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md), supply `--model FIT_DIR --genome-build b37` or `b38` and the fitted `--phenotype-columns NAME`. The reader checks version, declared build, coding, file hashes and prediction list. Do not override the sealed phenotype, covariates, coding or predictions.
+- For a single-trait binary model from [bt-fit-java](regenie-bt-fit.md) or the [upstream fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md), supply `--model FIT_DIR --genome-build b37` or `b38` and the fitted `--phenotype-columns NAME`. The reader checks version, declared build, coding, file hashes and prediction list. Do not override the sealed phenotype, covariates, coding or predictions.
 - For external predictions, supply `--phenotypes FILE --phenotype-columns NAME --loco FILE`. Use `--binary-coding 1/2` if controls are 1 and cases are 2. Supply the original `--covariates FILE --covariate-columns LIST`, with any `--categorical LIST` selected from those covariates. The model includes an intercept. Categorical variables need 2–32 observed levels. Use a full-rank design. The command excludes incomplete samples before aligning predictions.
 - Tables are whitespace-delimited with `FID IID` followed by named columns and `NA` for missing values. An uncompressed LOCO file starts with `FID_IID` followed by joined sample keys. Supply one numeric chromosome and its predictions per row. Use unique identifiers. The reader checks joined-key collisions against original sample pairs. External predictions alone cannot prove cohort identity, phenotype definition or genome build.
 
@@ -77,6 +79,6 @@ These are fixture-specific regression limits. The verifier also permits 0.51 uni
 
 ## How the studies used REGENIE
 
-The [catalog](catalog-20261221/tool-uses.tsv) includes 36 uses across 34 papers. Examples relevant to this operation include [P088 cardiomyopathy](https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/), [P123 multiple sclerosis](https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/), [P140 FinnGen educational fields](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695639/) and [R028 lichen planus](https://pmc.ncbi.nlm.nih.gov/articles/PMC11179409/). The [P107 Alzheimer analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC13649558/) used dosage data and needs the original dosage path.
+The [catalog](catalog-20261224/tool-uses.tsv) includes 36 uses across 34 papers. Examples relevant to this operation include [P088 cardiomyopathy](https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/), [P123 multiple sclerosis](https://pmc.ncbi.nlm.nih.gov/articles/PMC13553293/), [P140 FinnGen educational fields](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695639/) and [R028 lichen planus](https://pmc.ncbi.nlm.nih.gov/articles/PMC11179409/). The [P107 Alzheimer analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC13649558/) used dosage data and needs the original dosage path.
 
 P126 reports approximate Firth with SE adjustment and a threshold of 0.999 for UKB, GERA and MGBB and 0.05 for All of Us. Preserve the cohort-specific MAC, covariates and sample restrictions when using those data. The examples demonstrate the statistical settings on synthetic hard calls. They do not recreate the study's imputation, individual-level cohorts, original software patch levels or subsequent meta-analysis.

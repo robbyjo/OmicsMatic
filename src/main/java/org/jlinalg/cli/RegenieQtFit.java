@@ -13,26 +13,30 @@ import java.util.*;
 import org.jlinalg.genetics.RegenieInputs;
 import static org.jlinalg.cli.FollowupSupport.*;
 
-/** Native single quantitative trait step 1 for autosomal BED. */
+/** Native single-trait step 1 for autosomal BED. */
 final class RegenieQtFit {
     private RegenieQtFit() {}
 
     private static final Set<String> OPTIONS = Set.of("method", "format", "genotypes", "allele-order",
             "genome-build", "phenotypes", "phenotype-columns", "covariates", "covariate-columns",
-            "categorical", "block-size", "folds", "rint", "out");
+            "categorical", "block-size", "folds", "rint", "binary-coding", "out");
     private static final MathContext LOCO_PRECISION = new MathContext(6, RoundingMode.HALF_EVEN);
 
     static int run(Map<String,String> options, PrintStream out, PrintStream err) {
-        return VariantScoreAnalysis.execute("regenie-tools", "qt-fit-java", options, out, err,
+        return VariantScoreAnalysis.execute("regenie-tools", options.get("method"), options, out, err,
                 (dir, manifest, warnings) -> fit(options, dir, manifest, warnings));
     }
 
     private static void fit(Map<String,String> o, Path dir, Map<String,Object> manifest,
                             List<String> warnings) throws Exception {
-        for (String option : o.keySet()) if (!OPTIONS.contains(option))
-            throw new IOException("--" + option + " is unused for qt-fit-java");
+        boolean binary = "bt-fit-java".equals(o.get("method"));
+        for (String option : o.keySet())
+            if (!OPTIONS.contains(option) || option.equals(binary ? "rint" : "binary-coding"))
+                throw new IOException("--" + option + " is unused for " + o.get("method"));
+        if (binary && !Set.of("0/1", "1/2").contains(required(o, "binary-coding")))
+            throw new IOException("Declare --binary-coding 0/1 or 1/2");
         if (!o.getOrDefault("format", "bed").equals("bed"))
-            throw new IOException("Native quantitative fitting requires --format bed");
+            throw new IOException("Native fitting requires --format bed");
         if (!Set.of("b37", "b38").contains(required(o, "genome-build")))
             throw new IOException("Declare --genome-build b37 or b38");
         String order = required(o, "allele-order");
@@ -40,7 +44,7 @@ final class RegenieQtFit {
             throw new IOException("Choose --allele-order first or last");
         String trait = required(o, "phenotype-columns");
         if (RegenieToolsCli.names(trait).size() != 1)
-            throw new IOException("Choose one quantitative phenotype per fit");
+            throw new IOException("Choose one phenotype per fit");
         if (o.containsKey("covariates") != o.containsKey("covariate-columns")
                 || o.containsKey("categorical") && !o.containsKey("covariates"))
             throw new IOException("Supply --covariates and --covariate-columns together before --categorical");
@@ -60,29 +64,39 @@ final class RegenieQtFit {
             Path path = RegenieQtData.pin(o, option, hashes);
             normalized.put(option, path.toString());
         }
-        normalized.put("trait", "quantitative");
+        normalized.put("trait", binary ? "binary" : "quantitative");
         normalized.put("missing", "complete");
         var notices = new LinkedHashSet<String>();
         var model = RegenieToolsCli.prepareFit(normalized, dir, hashes, notices);
         warnings.addAll(notices);
         var data = RegenieQtData.forFit(bed, trait, dir,
                 RegenieToolsCli.strings(model.get("covariate_columns")),
-                RegenieToolsCli.strings(model.get("categorical")), rint, warnings);
+                RegenieToolsCli.strings(model.get("categorical")), rint, o.get("binary-coding"), warnings);
         int n = data.indices().length;
         int folds = integer(o, "folds", 5, 2, n);
         if (folds > n) throw new IOException("Choose --folds no greater than the number of complete samples");
         if (n != bed.sampleKeys().size())
             warnings.add("COMPLETE CASES. Folds use the retained FAM order after exclusions. Use this same "
                     + "prefiltered cohort when comparing to an external fit. Check folds.tsv.");
-        if (Arrays.stream(data.y()).distinct().limit(3).count() < 3)
+        if (!binary && Arrays.stream(data.y()).distinct().limit(3).count() < 3)
             throw new IOException("Require at least three observed values for this quantitative fit");
         var basis = RegenieQt.basis(data.covariates(), n);
-        if (RegenieQt.quantitative(data, basis, manifest, warnings) < 1e-6)
+        boolean loo = binary && n < RegenieBtFit.LOO_THRESHOLD;
+        double[] raw = binary ? data.y().clone() : null;
+        if (binary) {
+            model.put("requested_folds", folds);
+            if (loo) {
+                folds = n;
+                warnings.add("LEAVE-ONE-OUT. Fewer than 5000 complete samples. REGENIE uses one fold "
+                        + "per sample. Check folds.tsv before reusing the model.");
+            }
+            RegenieBtFit.prepare(data.y(), basis, folds, loo, manifest);
+        } else if (RegenieQt.quantitative(data, basis, manifest, warnings) < 1e-6)
             throw new IOException("Residual phenotype SD below 1e-6. Review covariates and trait scale");
         int markers = Math.toIntExact(bed.variants());
         int columns = Math.multiplyExact(panel.size(), RegenieRidge.GRID_SIZE);
         int largest = panel.stream().mapToInt(Block::size).max().orElseThrow();
-        checkWorkspace(n, largest, columns, folds);
+        checkWorkspace(n, largest, columns, loo ? 1 : folds, binary, basis.size());
         double[][] stack = new double[columns][];
         int[] chrom = new int[columns];
         int col = 0;
@@ -102,14 +116,17 @@ final class RegenieQtFit {
                 }
                 report.printRecord(1 + col / RegenieRidge.GRID_SIZE, block.chromosome(), block.first(),
                         block.first() + block.size() - 1, block.size(), missing);
-                for (double[] predictor : RegenieRidge.block(genotypes, data.y(), markers, folds)) {
+                var predictors = loo ? RegenieRidge.leaveOneOut(genotypes, data.y(), markers)
+                        : RegenieRidge.block(genotypes, data.y(), markers, folds);
+                for (double[] predictor : predictors) {
                     chrom[col] = block.chromosome();
                     stack[col++] = predictor;
                 }
             }
             if (stream.read() != -1) throw new IOException("Extra BED rows after the selected BIM panel");
         }
-        var result = RegenieRidge.combine(stack, chrom, data.y(), folds);
+        var result = binary ? RegenieBtFit.combine(stack, chrom, raw, basis, folds, loo)
+                : RegenieRidge.combine(stack, chrom, data.y(), folds);
         Map<String,Integer> sorted = new TreeMap<>();
         try (var report = VariantScoreAnalysis.output(dir, "folds.tsv", "fam_row", "FID_IID", "fold")) {
             for (int f = 0; f < folds; f++) {
@@ -123,16 +140,16 @@ final class RegenieQtFit {
         }
         if (sorted.size() != n) throw new IOException("Duplicate prediction keys after sample selection");
         model.put("engine", "OmicsMatic-Java");
-        model.put("method", "qt-fit-java");
+        model.put("method", o.get("method"));
         model.put("block_size", blockSize);
         model.put("blocks", panel.size());
         model.put("folds", folds);
         model.put("complete_samples", n);
         model.put("markers", markers);
         model.put("fit_panel_sha256", hashes.get(bed.files().get(0)));
-        try (var cv = VariantScoreAnalysis.output(dir, "cv.tsv", "h2", "penalty", "mse", "selected")) {
+        try (var cv = VariantScoreAnalysis.output(dir, "cv.tsv", "h2", "penalty", binary ? "mean_nll" : "mse", "selected")) {
             for (var row : result.candidates()) {
-                cv.printRecord(row.h2(), row.penalty(), row.mse(), row.selected());
+                cv.printRecord(row.h2(), row.penalty(), row.loss(), row.selected());
                 if (row.selected()) model.put("selected_h2", row.h2());
             }
         }
@@ -147,8 +164,9 @@ final class RegenieQtFit {
             sources.put(entry.getKey().toString(), entry.getValue());
         }
         manifest.put("fit_inputs_sha256", sources);
-        manifest.put("implementation", "Java quantitative step 1, REGENIE 4.1.3 default ridge grids");
-        manifest.put("fold_assignment", "Complete FAM order, last fold receives the remainder");
+        manifest.put("implementation", "Java " + model.get("trait") + " step 1, REGENIE 4.1.3 default ridge grids");
+        manifest.put("fold_assignment", loo ? "Leave one complete sample out"
+                : "Complete FAM order, last fold receives the remainder");
         RegenieToolsCli.finishModel(dir, model, List.of(trait), Map.of(trait, sorted.keySet()), manifest);
     }
 
@@ -185,8 +203,10 @@ final class RegenieQtFit {
 
     // Include the dense level-1 stack, one level-0 block, three lower triangles,
     // per-fold coefficients, and room for the LOCO matrix and working vectors.
-    private static void checkWorkspace(int n, int largest, int columns, int folds) throws IOException {
-        double size = Math.min(n, Math.max(largest, columns));
+    private static void checkWorkspace(int n, int largest, int columns, int folds,
+                                       boolean binary, int rank) throws IOException {
+        double size = binary ? Math.max(Math.max(largest, columns), rank)
+                : Math.min(n, Math.max(largest, columns));
         double bytes = 8 * (n * (80.0 + columns + largest) + 1.5 * size * size
                 + (double)folds * columns * RegenieRidge.GRID_SIZE) + 128 * (size + columns + (double)folds);
         Runtime vm = Runtime.getRuntime();

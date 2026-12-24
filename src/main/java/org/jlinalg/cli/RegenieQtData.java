@@ -129,9 +129,9 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
     }
 
     static RegenieQtData forFit(RegenieInputs.Genotypes bed, String trait, Path directory,
-            List<String> columns, List<String> categorical, boolean rint, List<String> warnings) throws IOException {
+            List<String> columns, List<String> categorical, boolean rint, String coding, List<String> warnings) throws IOException {
         return align(bed, trait, directory.resolve("phenotypes.tsv"), directory.resolve("covariates.tsv"),
-                columns, categorical, null, rint, Kind.QUANTITATIVE, (byte) 0, false, warnings, null);
+                columns, categorical, null, rint, kind(coding != null, coding), (byte) 0, false, warnings, null);
     }
 
     private static RegenieQtData align(RegenieInputs.Genotypes bed, String trait, Path phenotype,

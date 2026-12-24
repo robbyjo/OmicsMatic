@@ -27,7 +27,7 @@ final class RegenieToolsCli {
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
-            if (method.equals("qt-fit-java")) return RegenieQtFit.run(o, out, err);
+            if (method.equals("qt-fit-java") || method.equals("bt-fit-java")) return RegenieQtFit.run(o, out, err);
             if (method.equals("qt-java") || method.equals("bt-java") || method.equals("bt-burden-java") || method.equals("burden-java") || method.equals("vc-java") || method.equals("rgc-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
@@ -129,8 +129,9 @@ final class RegenieToolsCli {
     private static boolean knownEngine(Map<?,?> model) {
         if ("REGENIE".equals(model.get("engine"))) return true;
         return "OmicsMatic-Java".equals(model.get("engine"))
-                && "qt-fit-java".equals(model.get("method"))
-                && "quantitative".equals(model.get("trait")) && "complete".equals(model.get("missing"))
+                && (("qt-fit-java".equals(model.get("method")) && "quantitative".equals(model.get("trait")))
+                    || ("bt-fit-java".equals(model.get("method")) && "binary".equals(model.get("trait"))))
+                && "complete".equals(model.get("missing"))
                 && model.get("phenotype_columns") instanceof List<?> traits && traits.size() == 1;
     }
     static Map<String,Object> loadModel(Map<String,String> o,Path dir,Map<Path,String> inputs)throws Exception {
@@ -237,6 +238,15 @@ final class RegenieToolsCli {
           and two levels of held-out ridge prediction. No external runtime is needed.
           Inspect WARNINGS.md when present, folds.tsv, blocks.tsv and cv.tsv before using
           --model NEW_DIR in qt-java. See docs/literature/regenie-qt-fit.md.
+
+        regenie-tools --method bt-fit-java --genotypes BED_PREFIX --allele-order first|last
+          --phenotypes FILE --phenotype-columns NAME --genome-build b37|b38 --binary-coding 0/1|1/2
+          [--covariates FILE --covariate-columns LIST [--categorical LIST]]
+          [--block-size 100] [--folds 5] --out NEW_DIR
+          Native case-control step 1 on ordered autosomal BED blocks. Below 5000 complete samples,
+          leave-one-out validation overrides --folds. Otherwise every fold needs cases and controls.
+          Check WARNINGS.md when present, folds.tsv and cv.tsv before using --model NEW_DIR in
+          bt-java or bt-burden-java. See docs/literature/regenie-bt-fit.md.
 
         regenie-tools --method bt-burden-java --genotypes BED_PREFIX --phenotype-columns NAME
           Supply the bt-java inputs and correction settings below with --annotations FILE --set-list FILE
