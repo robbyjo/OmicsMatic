@@ -19,7 +19,7 @@ final class ScaterAssay {
     final double totalVariance;
     final int droppedForScale;
 
-    private ScaterAssay(List<String> cells, List<String> features, int[] start, int[] index, double[] values,
+    ScaterAssay(List<String> cells, List<String> features, int[] start, int[] index, double[] values,
                         double[] offset, double totalVariance, int droppedForScale) {
         this.cells=cells; this.features=features; this.start=start; this.index=index;
         this.values=values; this.offset=offset; this.totalVariance=totalVariance; this.droppedForScale=droppedForScale;
@@ -69,7 +69,7 @@ final class ScaterAssay {
         }
     }
 
-    private static int[] starts(int[] counts) throws IOException {
+    static int[] starts(int[] counts) throws IOException {
         int[] start=new int[counts.length+1];
         long sum=0;
         for (int i=0;i<counts.length;i++) {

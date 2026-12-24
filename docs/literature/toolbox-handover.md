@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit masked PCA on single-cell expression in Java](scanpy-pca.md) with `scanpy-tools pca`. Keep the full fit separate from the downstream PC selection. See the [11 study settings](scanpy-pca/paper-uses.tsv).
+
 [Fit linear, logistic and Firth dosage models in Java](plink-dosage-native.md) with `plink-tools --task dosage --operation glm --engine native`. Confirm ALT orientation and check the variant ledger for separation.
 
 [Score gene sets and assign cell-cycle phases](scanpy-score.md) with `scanpy-tools score-genes`. Review sampled control genes and sample medians with the [four-paper scoring notes](scanpy-score/paper-uses.tsv).

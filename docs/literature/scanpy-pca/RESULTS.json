@@ -1,0 +1,578 @@
+{
+  "scope": "Native centered PCA on prepared gene by cell matrices. No refits of study participants. Each JAR was compared independently. Totals include both input encodings of the same 1.13.0 archived H5AD in each environment. The three generated cases use each installed version directly. Only the 1.13.0 run includes bundled PBMC.",
+  "jar_sha256": {
+    "public": "ddda3bdc80a454ee06db2aa1b915f1864dde4dc947c4e616f1ce460fd67dfa7d",
+    "cumulative": "6f9a819dd951342a63445156d9b3c1e49e8e74028c57151b60a747a789618d4f"
+  },
+  "tests_per_package": 4232,
+  "checker_sha256": "4a34f64dd0869bde1fd441360e9002ea02f47ef704467a3a0eab1cb93a11ff70",
+  "comparison_sha256": {
+    "integrated-191.json": "dccc25d4fd3061838aa83c82ab39e82b5c086b0290773714fc2e8a6ace7a468f",
+    "public-191.json": "50571ecea87c6b56264bcc67fcc74ae1591e2bfd8369a24c69565b08bdc7b4b8",
+    "integrated-110.json": "592a0a5e9db0edc08b0345963083180084f7cf344bd6764f18f57a2f019bd83c",
+    "public-110.json": "fe09711ad1304a510d7cbb803c25d230e2e5f6e26ce53847c9de18fdc9d3e3c7",
+    "integrated-113.json": "8a015e3f958c626dc78e297095aa62c92f498b43fc9e1de475c4a1c71b1f82d2",
+    "public-113.json": "5ad0dbff8f3ee3d766615bbde30895025c6e181b31680144af2429e59aae5639"
+  },
+  "totals_per_jar": {
+    "components": 293,
+    "excluded_zeros": 15930,
+    "loadings": 74580,
+    "scores": 70970
+  },
+  "max_absolute_error": {
+    "cumulative": 1.1102230246251565e-15,
+    "loadings": 3.9216407898834404e-12,
+    "ratio": 1.1102230246251565e-15,
+    "scores": 5.477152065225255e-11,
+    "variance": 4.547473508864641e-13
+  },
+  "editions": {
+    "1.9.1": {
+      "cases": {
+        "archived-mtx": {
+          "cells": 60,
+          "components": 10,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 400,
+          "features": 40,
+          "genes": 80,
+          "loadings": 800,
+          "max_abs_error": {
+            "cumulative": 5.551115123125783e-16,
+            "loadings": 1.502270530195915e-14,
+            "ratio": 4.163336342344337e-16,
+            "scores": 9.137135492665038e-14,
+            "variance": 1.687538997430238e-14
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5",
+            "PC6",
+            "PC7",
+            "PC8",
+            "PC9",
+            "PC10"
+          ],
+          "scores": 600,
+          "solver": "sparse",
+          "source": "original/reference.h5ad"
+        },
+        "archived-tsv": {
+          "cells": 60,
+          "components": 10,
+          "dtype": "float64",
+          "encoding": "tsv",
+          "excluded_zeros": 400,
+          "features": 40,
+          "genes": 80,
+          "loadings": 800,
+          "max_abs_error": {
+            "cumulative": 3.3306690738754696e-16,
+            "loadings": 1.0796918914479647e-14,
+            "ratio": 3.0531133177191805e-16,
+            "scores": 7.771561172376096e-14,
+            "variance": 1.2434497875801753e-14
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5",
+            "PC6",
+            "PC7",
+            "PC8",
+            "PC9",
+            "PC10"
+          ],
+          "scores": 600,
+          "solver": "dense",
+          "source": "original/reference.h5ad"
+        },
+        "sparse": {
+          "cells": 460,
+          "components": 12,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 1740,
+          "features": 435,
+          "genes": 580,
+          "loadings": 6960,
+          "max_abs_error": {
+            "cumulative": 8.881784197001252e-16,
+            "loadings": 3.920280766678275e-12,
+            "ratio": 8.881784197001252e-16,
+            "scores": 5.4756865708327496e-11,
+            "variance": 3.979039320256561e-13
+          },
+          "orientation": "sample",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 5520,
+          "solver": "sparse",
+          "source": "scanpy.pp.pca"
+        },
+        "tall": {
+          "cells": 220,
+          "components": 20,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 220,
+          "features": 36,
+          "genes": 47,
+          "loadings": 940,
+          "max_abs_error": {
+            "cumulative": 8.881784197001252e-16,
+            "loadings": 1.620370504440416e-13,
+            "ratio": 8.881784197001252e-16,
+            "scores": 6.175060462965121e-13,
+            "variance": 3.979039320256561e-13
+          },
+          "orientation": "sample",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 4400,
+          "solver": "auto",
+          "source": "scanpy.pp.pca"
+        },
+        "wide": {
+          "cells": 30,
+          "components": 29,
+          "dtype": "float64",
+          "encoding": "tsv",
+          "excluded_zeros": 0,
+          "features": 90,
+          "genes": 90,
+          "loadings": 2610,
+          "max_abs_error": {
+            "cumulative": 2.220446049250313e-16,
+            "loadings": 7.421840919619171e-14,
+            "ratio": 2.220446049250313e-16,
+            "scores": 5.482281295599023e-13,
+            "variance": 1.1368683772161603e-13
+          },
+          "orientation": "sample",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 870,
+          "solver": "auto",
+          "source": "scanpy.pp.pca"
+        }
+      },
+      "checker_sha256": "4a34f64dd0869bde1fd441360e9002ea02f47ef704467a3a0eab1cb93a11ff70",
+      "h5ad_sha256": "d0f1c11132cd91bb38749d074b3c33fc717e265dbe43b872c8fc2190a392e719",
+      "pbmc_sha256": null,
+      "totals": {
+        "components": 81,
+        "excluded_zeros": 2760,
+        "loadings": 12110,
+        "scores": 11990
+      },
+      "versions": {
+        "anndata": "0.8.0",
+        "h5py": "3.16.0",
+        "numpy": "1.26.4",
+        "scanpy": "1.9.1",
+        "scikit-learn": "1.3.2",
+        "scipy": "1.11.4"
+      }
+    },
+    "1.10.4": {
+      "cases": {
+        "archived-mtx": {
+          "cells": 60,
+          "components": 10,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 400,
+          "features": 40,
+          "genes": 80,
+          "loadings": 800,
+          "max_abs_error": {
+            "cumulative": 5.551115123125783e-16,
+            "loadings": 1.502270530195915e-14,
+            "ratio": 4.163336342344337e-16,
+            "scores": 9.137135492665038e-14,
+            "variance": 1.687538997430238e-14
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5",
+            "PC6",
+            "PC7",
+            "PC8",
+            "PC9",
+            "PC10"
+          ],
+          "scores": 600,
+          "solver": "sparse",
+          "source": "original/reference.h5ad"
+        },
+        "archived-tsv": {
+          "cells": 60,
+          "components": 10,
+          "dtype": "float64",
+          "encoding": "tsv",
+          "excluded_zeros": 400,
+          "features": 40,
+          "genes": 80,
+          "loadings": 800,
+          "max_abs_error": {
+            "cumulative": 3.3306690738754696e-16,
+            "loadings": 1.0796918914479647e-14,
+            "ratio": 3.0531133177191805e-16,
+            "scores": 7.771561172376096e-14,
+            "variance": 1.2434497875801753e-14
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5",
+            "PC6",
+            "PC7",
+            "PC8",
+            "PC9",
+            "PC10"
+          ],
+          "scores": 600,
+          "solver": "dense",
+          "source": "original/reference.h5ad"
+        },
+        "sparse": {
+          "cells": 460,
+          "components": 12,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 1740,
+          "features": 435,
+          "genes": 580,
+          "loadings": 6960,
+          "max_abs_error": {
+            "cumulative": 9.992007221626409e-16,
+            "loadings": 3.920280766678275e-12,
+            "ratio": 9.992007221626409e-16,
+            "scores": 5.4756865708327496e-11,
+            "variance": 3.979039320256561e-13
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 5520,
+          "solver": "sparse",
+          "source": "scanpy.pp.pca"
+        },
+        "tall": {
+          "cells": 220,
+          "components": 20,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 220,
+          "features": 36,
+          "genes": 47,
+          "loadings": 940,
+          "max_abs_error": {
+            "cumulative": 9.992007221626409e-16,
+            "loadings": 1.620370504440416e-13,
+            "ratio": 9.992007221626409e-16,
+            "scores": 6.175060462965121e-13,
+            "variance": 3.979039320256561e-13
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 4400,
+          "solver": "auto",
+          "source": "scanpy.pp.pca"
+        },
+        "wide": {
+          "cells": 30,
+          "components": 29,
+          "dtype": "float64",
+          "encoding": "tsv",
+          "excluded_zeros": 0,
+          "features": 90,
+          "genes": 90,
+          "loadings": 2610,
+          "max_abs_error": {
+            "cumulative": 2.220446049250313e-16,
+            "loadings": 7.421840919619171e-14,
+            "ratio": 2.220446049250313e-16,
+            "scores": 5.482281295599023e-13,
+            "variance": 1.1368683772161603e-13
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 870,
+          "solver": "auto",
+          "source": "scanpy.pp.pca"
+        }
+      },
+      "checker_sha256": "4a34f64dd0869bde1fd441360e9002ea02f47ef704467a3a0eab1cb93a11ff70",
+      "h5ad_sha256": "d0f1c11132cd91bb38749d074b3c33fc717e265dbe43b872c8fc2190a392e719",
+      "pbmc_sha256": null,
+      "totals": {
+        "components": 81,
+        "excluded_zeros": 2760,
+        "loadings": 12110,
+        "scores": 11990
+      },
+      "versions": {
+        "anndata": "0.10.9",
+        "h5py": "3.16.0",
+        "numpy": "1.26.4",
+        "scanpy": "1.10.4",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.13.1"
+      }
+    },
+    "1.13.0": {
+      "cases": {
+        "archived-mtx": {
+          "cells": 60,
+          "components": 10,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 400,
+          "features": 40,
+          "genes": 80,
+          "loadings": 800,
+          "max_abs_error": {
+            "cumulative": 5.551115123125783e-16,
+            "loadings": 1.502270530195915e-14,
+            "ratio": 4.163336342344337e-16,
+            "scores": 9.137135492665038e-14,
+            "variance": 1.687538997430238e-14
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5",
+            "PC6",
+            "PC7",
+            "PC8",
+            "PC9",
+            "PC10"
+          ],
+          "scores": 600,
+          "solver": "sparse",
+          "source": "original/reference.h5ad"
+        },
+        "archived-tsv": {
+          "cells": 60,
+          "components": 10,
+          "dtype": "float64",
+          "encoding": "tsv",
+          "excluded_zeros": 400,
+          "features": 40,
+          "genes": 80,
+          "loadings": 800,
+          "max_abs_error": {
+            "cumulative": 3.3306690738754696e-16,
+            "loadings": 1.0796918914479647e-14,
+            "ratio": 3.0531133177191805e-16,
+            "scores": 7.771561172376096e-14,
+            "variance": 1.2434497875801753e-14
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5",
+            "PC6",
+            "PC7",
+            "PC8",
+            "PC9",
+            "PC10"
+          ],
+          "scores": 600,
+          "solver": "dense",
+          "source": "original/reference.h5ad"
+        },
+        "pbmc": {
+          "cells": 700,
+          "components": 50,
+          "dtype": "float32",
+          "encoding": "tsv",
+          "excluded_zeros": 7650,
+          "features": 612,
+          "genes": 765,
+          "loadings": 38250,
+          "max_abs_error": {
+            "cumulative": 7.216449660063518e-16,
+            "loadings": 2.8077644376178768e-12,
+            "ratio": 2.498001805406602e-16,
+            "scores": 2.9103830456733704e-11,
+            "variance": 1.5276668818842154e-13
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC2",
+            "PC4",
+            "PC5",
+            "PC6",
+            "PC7",
+            "PC8",
+            "PC9",
+            "PC10",
+            "PC11",
+            "PC12",
+            "PC13",
+            "PC14",
+            "PC15",
+            "PC16",
+            "PC17",
+            "PC18",
+            "PC19",
+            "PC20",
+            "PC21",
+            "PC22",
+            "PC23",
+            "PC24",
+            "PC25",
+            "PC26",
+            "PC27",
+            "PC28",
+            "PC29",
+            "PC30",
+            "PC31",
+            "PC32",
+            "PC33",
+            "PC34",
+            "PC35",
+            "PC36",
+            "PC37",
+            "PC38",
+            "PC39",
+            "PC40",
+            "PC41",
+            "PC42",
+            "PC43",
+            "PC44",
+            "PC45",
+            "PC46",
+            "PC47",
+            "PC48",
+            "PC49",
+            "PC50"
+          ],
+          "scores": 35000,
+          "solver": "auto",
+          "source": "scanpy.pp.pca"
+        },
+        "sparse": {
+          "cells": 460,
+          "components": 12,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 1740,
+          "features": 435,
+          "genes": 580,
+          "loadings": 6960,
+          "max_abs_error": {
+            "cumulative": 1.1102230246251565e-15,
+            "loadings": 3.9216407898834404e-12,
+            "ratio": 1.1102230246251565e-15,
+            "scores": 5.477152065225255e-11,
+            "variance": 4.547473508864641e-13
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 5520,
+          "solver": "sparse",
+          "source": "scanpy.pp.pca"
+        },
+        "tall": {
+          "cells": 220,
+          "components": 20,
+          "dtype": "float64",
+          "encoding": "mtx",
+          "excluded_zeros": 220,
+          "features": 36,
+          "genes": 47,
+          "loadings": 940,
+          "max_abs_error": {
+            "cumulative": 5.551115123125783e-16,
+            "loadings": 1.596500709410975e-13,
+            "ratio": 5.551115123125783e-16,
+            "scores": 6.830092047493963e-13,
+            "variance": 1.7053025658242404e-13
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 4400,
+          "solver": "auto",
+          "source": "scanpy.pp.pca"
+        },
+        "wide": {
+          "cells": 30,
+          "components": 29,
+          "dtype": "float64",
+          "encoding": "tsv",
+          "excluded_zeros": 0,
+          "features": 90,
+          "genes": 90,
+          "loadings": 2610,
+          "max_abs_error": {
+            "cumulative": 7.771561172376096e-16,
+            "loadings": 1.4063403219743975e-14,
+            "ratio": 7.771561172376096e-16,
+            "scores": 6.640521466039218e-14,
+            "variance": 4.547473508864641e-13
+          },
+          "orientation": "feature",
+          "retained": [
+            "PC1"
+          ],
+          "scores": 870,
+          "solver": "auto",
+          "source": "scanpy.pp.pca"
+        }
+      },
+      "checker_sha256": "4a34f64dd0869bde1fd441360e9002ea02f47ef704467a3a0eab1cb93a11ff70",
+      "h5ad_sha256": "d0f1c11132cd91bb38749d074b3c33fc717e265dbe43b872c8fc2190a392e719",
+      "pbmc_sha256": "1afd91a3e8edca5f7a5ecb9c6caed1a471b4046f51e6ad033677e42ffac11358",
+      "totals": {
+        "components": 131,
+        "excluded_zeros": 10410,
+        "loadings": 50360,
+        "scores": 46990
+      },
+      "versions": {
+        "anndata": "0.14.0",
+        "h5py": "3.16.0",
+        "numpy": "2.5.5",
+        "scanpy": "1.13.0",
+        "scikit-learn": "1.10.0",
+        "scipy": "1.18.1"
+      }
+    }
+  },
+  "interpretation": "Use sample sign orientation for the tested 1.9.1 with sklearn 1.3.2 and feature for the other tested pairs. The archived comparison always uses the recorded feature convention. No sign realignment in the checker. Repeated eigenvalues can change the basis.",
+  "paper_notes_sha256": "e96aeed64a3a70be843d700a707294a6657e1341d30fbe5150627a32fdfec0bc",
+  "paragraph_numbering": "zero-based ./body//p",
+  "study_roles": 11
+}

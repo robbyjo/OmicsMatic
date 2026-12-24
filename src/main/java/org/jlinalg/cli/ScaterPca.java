@@ -19,6 +19,10 @@ final class ScaterPca {
     private ScaterPca() {}
 
     static Fit fit(ScaterAssay a, int k, String solver) throws IOException {
+        return fit(a,k,solver,1e-8);
+    }
+
+    static Fit fit(ScaterAssay a, int k, String solver, double residualTolerance) throws IOException {
         int n=a.cells.size(), p=a.features.size();
         long elements=(long)n*p;
         boolean small=elements<=2_000_000 && Math.min(n,p)<=256;
@@ -56,7 +60,10 @@ final class ScaterPca {
                 method="cached selected-feature covariance";
             }
         }
-        int limit=(int)Math.min(p,Math.max(48L,2L*k+32));
+        // Keep more search directions around clustered trailing axes for tight fits.
+        long width=residualTolerance<1e-8 ? 4L*k+64 : Math.max(48L,2L*k+32);
+        int limit=(int)Math.min(p,width);
+        double directionTolerance=Math.min(1e-12,residualTolerance*0.01);
         if (Math.max((long)limit*p*40,(long)p*k*8)>Runtime.getRuntime().maxMemory()*0.6)
             throw new IOException("PCA basis exceeds heap capacity. Reduce --components or increase Java -Xmx");
         var random=new Random(2718L);
@@ -69,7 +76,7 @@ final class ScaterPca {
             for (int j=0;j<basis.size();j++) {
                 double[] v=multiply.apply(basis.get(j));
                 products++; applied.add(v);
-                if (basis.size()<limit && !append(basis,v.clone(),1e-12*norm(v))) addRandom(basis,p,random);
+                if (basis.size()<limit && !append(basis,v.clone(),directionTolerance*norm(v))) addRandom(basis,p,random);
             }
             double[][] projected=new double[limit][limit];
             for (int j=0;j<limit;j++) {
@@ -101,15 +108,15 @@ final class ScaterPca {
                 double sign=v[pivot]<0 ? -1 : 1;
                 for (int j=0;j<p;j++) rotation[j][pc]=sign*v[j];
             }
-            if (maxResidual<=1e-8) return new Fit(rotation,lambda,method,products,maxResidual);
+            if (maxResidual<=residualTolerance) return new Fit(rotation,lambda,method,products,maxResidual);
             if (limit==p) break;
             basis.clear();
             for (double[] v:next) {
                 if (!append(basis,v,1e-12)) throw new IOException("Loss of orthogonality in the PCA basis");
             }
         }
-        throw new IOException("The PCA eigenvectors did not reach the 1e-8 covariance residual tolerance. "
-                +"Check the input scale, reduce --components or use pca-original");
+        throw new IOException("The PCA eigenvectors did not reach the "+residualTolerance+" covariance residual tolerance. "
+                +"Check the input scale, reduce --components or use the corresponding original PCA workflow");
     }
 
     private static double[][] covariance(ScaterAssay a) {
