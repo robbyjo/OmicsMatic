@@ -121,7 +121,12 @@ final class FiveVoteInputs {
     }
 
     Row read(Table t, Table selected) throws IOException {
-        if (!t.field("genome_build").equals(build)) throw t.invalid("Input build differs from --build");
+        return read(t, selected, null);
+    }
+
+    // Recheck the same identities, consequence vocabulary, counts and duplicates for saved numeric votes.
+    Row read(Table t, Table selected, State[] saved) throws IOException {
+        if (saved == null && !t.field("genome_build").equals(build)) throw t.invalid("Input build differs from --build");
         String chrom = GwasCatalogTables.chrom(t.id("chrom")), ref = t.id("ref"), alt = t.id("alt");
         int pos = GwasCatalogTables.pos(t.id("pos"));
         if (chrom == null || pos < 1 || ref.equals(alt) || !DNA.matcher(ref).matches() || !DNA.matcher(alt).matches())
@@ -141,8 +146,11 @@ final class FiveVoteInputs {
         }
         Long count = count(t);
         register(t, new Allele(chrom, pos, ref, alt), gene, aaf, count);
-        State[] votes = new State[CALLS.size()];
-        for (int i = 0; i < votes.length; i++) votes[i] = vote(t, i);
+        State[] votes = saved;
+        if (votes == null) {
+            votes = new State[CALLS.size()];
+            for (int i = 0; i < votes.length; i++) votes[i] = vote(t, i);
+        }
         var mask = new MissenseMask(terms, zeroOnly, votes);
         return new Row(gene, aaf, count, votes, mask, !mask.missense() && terms.contains("missense_variant"));
     }

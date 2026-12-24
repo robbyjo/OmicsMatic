@@ -24,9 +24,13 @@ final class RegenieToolsCli {
         try{
             var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.addAll(Set.of("pred-list","loco","sex-specific","skip-dosage-comp","x-profile"));allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
                     "site-maf-lt","min-homs","require-minor","adjust","min-info","info-gt","panel-qc"));
+            allowed.addAll(RegenieFive.FLAGS);
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
+            if (!Collections.disjoint(o.keySet(), RegenieFive.FLAGS)
+                    && !Set.of("burden-java", "bt-burden-java").contains(method))
+                throw new IllegalArgumentException("--five-votes applies only to burden-java or bt-burden-java");
             if (method.equals("qt-fit-java") || method.equals("bt-fit-java")) return RegenieQtFit.run(o, out, err);
             if (method.equals("qt-java") || method.equals("bt-java") || method.equals("bt-burden-java") || method.equals("burden-java") || method.equals("vc-java") || method.equals("rgc-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
@@ -247,6 +251,13 @@ final class RegenieToolsCli {
           leave-one-out validation overrides --folds. Otherwise every fold needs cases and controls.
           Check WARNINGS.md when present, folds.tsv and cv.tsv before using --model NEW_DIR in
           bt-java or bt-burden-java. See docs/literature/regenie-bt-fit.md.
+
+        For burden-java and bt-burden-java use --five-votes DIR --genome-build b37|b38
+          in place of --annotations, --set-list, --masks and --aaf-bins to use reviewed
+          missense-votes five output. Keep --mask-rule and the usual LOCO and BED options.
+          Optional --five-masks plof,five,plof_five --five-bins LE_0.01,SINGLETON.
+          Defaults to all seven masks and all study bins. Resolve NA membership first.
+          See docs/literature/regenie-five.md for allele order and fixed-bin checks.
 
         regenie-tools --method bt-burden-java --genotypes BED_PREFIX --phenotype-columns NAME
           Supply the bt-java inputs and correction settings below with --annotations FILE --set-list FILE

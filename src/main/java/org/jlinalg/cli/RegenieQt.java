@@ -61,6 +61,7 @@ final class RegenieQt {
                 var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o)
                         : burden && binary ? RegenieBtBurden.traitOptions(o)
                         : burden ? RegenieMasks.traitOptions(o) : o;
+                if (burden) RegenieFive.prepare(o, trait);
                 var panel = RegenieImputation.read(o, bed, hashes, manifest, warnings);
                 var data = RegenieQtData.read(trait, bed, dir, hashes, warnings, panel);
                 manifest.put("engine", joint ? "Java REGENIE quantitative RGC gene tests"
@@ -78,7 +79,9 @@ final class RegenieQt {
                 } else if (vc) {
                     RegenieVc.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
                 } else if (burden) {
-                    var masks = RegenieMasks.read(o, bed, hashes, warnings);
+                    var masks = o.containsKey("five-votes")
+                            ? RegenieFive.read(o, bed, hashes, dir, manifest, warnings)
+                            : RegenieMasks.read(o, bed, hashes, warnings);
                     RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings, null, binary ? o : null);
                 } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, o, panel);
             }

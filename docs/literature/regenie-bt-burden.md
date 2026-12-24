@@ -1,5 +1,7 @@
 # Case-control gene burdens with REGENIE predictions
 
+For [fixed five-predictor memberships](regenie-five.md), supply `--five-votes DIR` and an explicit assembly. Omit `--site-maf-lt` and independent frequency bins.
+
 Use `regenie-tools --method bt-burden-java` to test one binary trait against gene masks in autosomal PLINK BED data. The Java step runs offline with existing leave-one-chromosome-out (LOCO) predictions. The [original fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) can provide step 1.
 
 **Check the design first.** Confirm the case definition, coding, assembly, sample identifiers, covariates, counted allele and LOCO scale. Incorrect coding can reverse the interpretation of an association. Check case and control counts in `results.tsv`, the actual sites in `membership.tsv`, exclusions and any warnings before interpreting estimates or adjusted results.

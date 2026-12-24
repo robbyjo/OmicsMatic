@@ -91,7 +91,16 @@ final class RegenieBurden {
                     boolean eligible = ac > 0 && ac < 2L * observed;
                     boolean filtered = eligible && bt != null && bt.excludeSite(ac, observed);
                     boolean matched = false, used = false;
-                    if (eligible && !filtered) for (var mask : group) {
+                    if (eligible && !filtered && site.fixed() >= 0) {
+                        // Fixed membership was checked against the supplied stratum before this fit.
+                        // Do not re-bin on complete cases or carry singletons above strict cutoffs.
+                        for (long bits = site.fixed(); bits != 0; bits &= bits - 1) {
+                            var mask = group.get(Long.numberOfTrailingZeros(bits));
+                            matched = used = true;
+                            mask.include(calls, masks.rule());
+                            members.printRecord(mask.id, site.id(), site.category(), observed, aaf, "fixed");
+                        }
+                    } else if (eligible && !filtered) for (var mask : group) {
                         if (!mask.categories.contains(site.category())) continue;
                         matched = true;
                         boolean singletonBin = mask.bin.cutoff() == 0;

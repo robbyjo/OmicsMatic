@@ -1,5 +1,7 @@
 # Quantitative gene burden tests with REGENIE predictions
 
+For [fixed five-predictor memberships](regenie-five.md), use `--five-votes DIR` and an explicit assembly. This mode preserves the original study bins when the complete analysis sample changes.
+
 Use `regenie-tools --method burden-java` to test one quantitative phenotype against sets of annotated autosomal variants. It reuses [the Java quantitative score test](regenie-qt.md) after collapsing genotypes. It requires matched leave-one-chromosome-out (LOCO) predictions from step 1. This mode runs locally without REGENIE once those predictions exist.
 
 **Check the counted allele and the fit first.** Set `--allele-order` to the position of the **reference** allele in the BIM file. With `last`, Java counts the first allele. Reversing the order changes site frequencies and can change mask membership. Match the phenotype, covariates, transformation, genome build and sample identifiers to the fit. An external prediction file cannot establish those choices by itself.

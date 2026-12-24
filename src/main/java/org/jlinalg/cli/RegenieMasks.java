@@ -11,7 +11,9 @@ import static org.jlinalg.cli.FollowupSupport.*;
 
 record RegenieMasks(String rule, String test, List<Bin> bins, List<Gene> genes,
                     Map<String,Set<String>> definitions) {
-    record Site(String id, String category, long index) {}
+    record Site(String id, String category, long index, long fixed) {
+        Site(String id, String category, long index) { this(id, category, index, -1); }
+    }
     record Gene(String name, int chr, int pos, List<Site> sites) {}
     record Bin(String label, double cutoff) {}
     private record Group(int chr, int pos, Map<String,String> members) {}
@@ -78,6 +80,12 @@ record RegenieMasks(String rule, String test, List<Bin> bins, List<Gene> genes,
 
     static RegenieMasks read(Map<String,String> o, RegenieInputs.Genotypes bed, Map<Path,String> hashes,
                              List<String> warnings) throws IOException {
+        String test = coding(o);
+        String rule = required(o, "mask-rule");
+        return readFiles(o, bed, hashes, warnings, rule, test);
+    }
+
+    static String coding(Map<String,String> o) throws IOException {
         String rule = required(o, "mask-rule");
         String test = switch (o.getOrDefault("test", "additive")) {
             case "additive" -> "ADD";
@@ -88,6 +96,11 @@ record RegenieMasks(String rule, String test, List<Bin> bins, List<Gene> genes,
         if (!Set.of("max", "sum", "comphet").contains(rule))
             throw new IOException("Choose max, sum or comphet for --mask-rule");
         if (rule.equals("sum") && !test.equals("ADD")) throw new IOException("Sum masks require additive coding");
+        return test;
+    }
+
+    private static RegenieMasks readFiles(Map<String,String> o, RegenieInputs.Genotypes bed, Map<Path,String> hashes,
+                                          List<String> warnings, String rule, String test) throws IOException {
         var bins = cutoffs(required(o, "aaf-bins"));
         var groups = new LinkedHashMap<String,Group>();
         var locations = new HashMap<String,Location>();

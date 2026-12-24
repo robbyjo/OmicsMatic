@@ -1,5 +1,7 @@
 # Five-predictor missense masks for gene tests
 
+Feed the verified output directory into [quantitative or binary burden tests](regenie-five.md) with `--five-votes` to keep the supplied AAF and singleton decisions.
+
 **Check the profile, selected coding transcript and prediction rules before any test.** The two papers leave choices open. Each user supplies already classified calls or individual dbNSFP labels. The command builds seven overlapping sets of variants per gene and applies alternate allele frequency (AAF) and singleton criteria. It runs no predictors, association tests or clinical interpretation.
 
 ## Run on one cohort or stratum
