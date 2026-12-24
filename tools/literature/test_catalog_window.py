@@ -290,9 +290,9 @@ class December24WindowTest(unittest.TestCase):
                          current["../public-source-backlog-20261224.tsv"])
         self.assertEqual(250, len(current["papers.tsv"].splitlines()) - 1)
 
-    def test_p191_appends_only_unversioned_aouprs_and_preserves_hail(self):
-        tool, = self.review["new_tools"]
-        item, = self.review["additional_uses"]
+    def test_unversioned_aouprs_and_siri_preserve_hail_and_star(self):
+        tool, siri = self.review["new_tools"]
+        item, retention = self.review["additional_uses"]
         source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/AouPrsCli.java"
         self.assertEqual(dict(tool_id="aouprs", tool="AoUPRS", project_status="native-subset-validated",
                               source_publication="published", public_source_url=source), tool)
@@ -310,17 +310,40 @@ class December24WindowTest(unittest.TestCase):
         self.assertIn(b"P191\thail\tHail\t0.2.130\t", prior)
         use = "\t".join(("P191", "aouprs", "AoUPRS", "", item["use"], "article",
                          item["evidence_section"], item["source_url"]))
-        self.assertEqual(prior + (use + "\n").encode(), current["tool-uses.tsv"])
+        siri_source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/SiriCli.java"
+        self.assertEqual(dict(tool_id="siri", tool="SIRI", project_status="native-subset-validated",
+                              source_publication="published", public_source_url=siri_source), siri)
+        self.assertEqual(("P193", "siri", "", "article"),
+                         (retention["paper_id"], retention["tool_id"], retention["version"], retention["evidence_kind"]))
+        self.assertEqual("P193.xml", retention["source_file"])
+        self.assertEqual("https://pmc-oa-opendata.s3.amazonaws.com/PMC12808957.1/PMC12808957.1.xml", retention["source_url"])
+        self.assertEqual("c6ed664e11e3e118dd8eda5db826ca7afe87613dce0cce6817700881f7839708", retention["source_sha256"])
+        self.assertIn("body paragraphs 6, 7 and 13", retention["evidence_section"])
+        for term in ("GTEx v8", "Ensembl 87", "U introns", "merging replicates"):
+            self.assertIn(term, retention["use"])
+        self.assertIn(b"P193\tstar\tSTAR\t2.7.0d\t", prior)
+        second = "\t".join(("P193", "siri", "SIRI", "", retention["use"], "article",
+                            retention["evidence_section"], retention["source_url"]))
+        self.assertEqual(prior + (use + "\n" + second + "\n").encode(), current["tool-uses.tsv"])
         status = (self.previous / "implementation-status.tsv").read_bytes()
         added = f"aouprs\tAoUPRS\tnative-subset-validated\t1\t1\tpublished\t{source}\n".encode()
+        added += f"siri\tSIRI\tnative-subset-validated\t1\t1\tpublished\t{siri_source}\n".encode()
         self.assertEqual(status + added, current["implementation-status.tsv"])
         rows = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
-        self.assertEqual(4353, len(rows))
-        self.assertEqual(3941, len({(row["paper_id"], row["tool_id"]) for row in rows}))
-        self.assertEqual(1044, len(current["implementation-status.tsv"].splitlines()) - 1)
+        self.assertEqual(4354, len(rows))
+        self.assertEqual(3942, len({(row["paper_id"], row["tool_id"]) for row in rows}))
+        self.assertEqual(1045, len(current["implementation-status.tsv"].splitlines()) - 1)
+
+    def test_reject_wrong_p193_article_or_duplicate_retention_use(self):
+        scoring, retention = self.review["additional_uses"]
+        wrong = retention["source_url"].replace("PMC12808957", "PMC13384252")
+        self.review["additional_uses"] = [scoring, dict(retention, source_url=wrong)]
+        self.assertRaisesRegex(ValueError, "Source does not match P193", build, self.previous, self.review)
+        self.review["additional_uses"] = [scoring, retention, dict(retention, use=retention["use"].upper())]
+        self.assertRaisesRegex(ValueError, "Duplicate additional use P193/siri", build, self.previous, self.review)
 
     def test_reject_wrong_p191_article_or_duplicate_scoring_use(self):
-        item, = self.review["additional_uses"]
+        item, _ = self.review["additional_uses"]
         wrong = item["source_url"].replace("PMC13384252", "PMC11639096")
         self.review["additional_uses"] = [dict(item, source_url=wrong)]
         self.assertRaisesRegex(ValueError, "Source does not match P191", build, self.previous, self.review)

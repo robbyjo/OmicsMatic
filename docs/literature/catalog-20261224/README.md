@@ -2,9 +2,9 @@
 
 **24 December 2026 (UTC)** · [Papers](papers.tsv) · [How each tool was used](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Version evidence](version-evidence.tsv) · [Skipped analyses and next steps](../toolbox-handover.md#skipped-analyses-for-24-december-2026)
 
-This three-year window starts on 24 December 2023. It includes 102 Nature Genetics papers, 85 American Journal of Human Genetics papers and 63 Nature papers. The 4,353 recorded uses represent 3,941 distinct paper and tool pairs and 1,044 labels. Versions in the source tables are the reported versions. An empty version means the review did not establish one.
+This three-year window starts on 24 December 2023. It includes 102 Nature Genetics papers, 85 American Journal of Human Genetics papers and 63 Nature papers. The 4,354 recorded uses represent 3,942 distinct paper and tool pairs and 1,045 labels. Versions in the source tables are the reported versions. An empty version means the review did not establish one.
 
-**929 labels have a tested operation.** There are 527 native Java subsets and 402 adapters for upstream tools. Check the operation, prerequisites and limits for your study. A tested subset does not establish that every use of the tool is available. Other records cover aliases, annotations, existing lookups, an existing adapter and general runtimes.
+**930 labels have a tested operation.** There are 528 native Java subsets and 402 adapters for upstream tools. Check the operation, prerequisites and limits for your study. A tested subset does not establish that every use of the tool is available. Other records cover aliases, annotations, existing lookups, an existing adapter and general runtimes.
 
 **22 labels are skipped across 66 uses in 53 papers.** Eleven tools have no validated implementation, eight need project review and three were excluded. Check `skipped.tsv` and `WARNINGS.md` even when a search succeeds. A successful search only retrieves information. For analysis commands, exit 3 means supply the required inputs or eligible software. Exit 2 means review the error and correct the inputs or options. Retry in a new directory.
 
@@ -20,6 +20,12 @@ The [published methods](https://doi.org/10.1016/j.ajhg.2026.05.014) of Biji et a
 
 **[Calculate raw scores in Java](../aouprs.md)** with prepared GRCh38 weights and matching genotype rows. Choose the mode according to the original call representation. Review missing calls, multiallelic sites, repeated positions and coverage before calibration. Keep individual results private.
 
+## Measuring intron retention in P193
+
+[Park and Xing](https://doi.org/10.1016/j.ajhg.2025.10.002) used SIRI with Ensembl 87 to quantify intron retention in GTEx v8. They selected uniquely annotated U introns for irQTL analysis. In a separate analysis they used SIRI on merged replicates after STAR alignment. The study did not specify a SIRI version.
+
+[Measure retention in Java](../siri.md) from local STAR BAM files. Confirm library orientation, read length and anchor settings. Check the raw counts and audit before using the U-only table. Apply the study's coverage, variability and exclusion rules separately.
+
 ## Search locally
 
 Build with `gradlew.bat executableJar` on Windows or `./gradlew executableJar` on Linux. Use the resulting file under `build/cli` in place of `omicsmatic.jar`. Choose fresh output directories.
@@ -28,13 +34,14 @@ Build with `gradlew.bat executableJar` on Windows or `./gradlew executableJar` o
 java -jar omicsmatic.jar omics-catalog search --out catalog --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P191 --out p191 --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P191 --id aouprs --out scoring --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --paper P193 --id siri --out retention --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --snapshot 20261223 --paper P191 --out previous --no-config --no-log
 ```
 
-P191 has twelve observations here and eleven in the [previous edition](../catalog-20261223/README.md). Use `--id` for a specific label. A text search for AoUPRS can also match the Hail description. An older compatible JAR can load this edition with `--catalog docs/literature/catalog-20261224`.
+P191 has twelve observations here and eleven in the [previous edition](../catalog-20261223/README.md). P193 has nine here and eight previously. Use `--id` for a specific label. A text search for AoUPRS can also match the Hail description. An older compatible JAR can load this edition with `--catalog docs/literature/catalog-20261224`.
 
 ## Verify the tables
 
-The [review manifest](review.json) pins the previous tables and version 2 of the article XML. Its body paragraph 14 is under Methods, Genetic data analysis and genome-wide association study, PGS calculation. The paper roster, prior observations, citations and previous implementation records are unchanged.
+The [review manifest](review.json) pins the previous tables and both XML sources. The P191 scoring description appears in body paragraph 14 of version 2. P193 describes SIRI in body paragraphs 6, 7 and 13 of version 1. The paper roster, prior observations, citations and previous implementation records are unchanged.
 
-From the repository root, run `python tools/literature/roll_catalog.py --edition 20261224`. For the source check, save the [original XML](https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml) as `P191.xml` and add `--sources` followed by its directory. The verifier compares the file digest to the reviewed version. Run `python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out check.json` to test the bundled catalog.
+From the repository root, run `python tools/literature/roll_catalog.py --edition 20261224`. For the source check, save [P191.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml) and [P193.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC12808957.1/PMC12808957.1.xml) under those names in one folder. Add `--sources` followed by that folder to check both digests. Run `python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out check.json` to test the bundled catalog.

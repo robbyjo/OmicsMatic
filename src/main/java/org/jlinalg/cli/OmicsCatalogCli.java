@@ -713,6 +713,10 @@ final class OmicsCatalogCli {
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
                     + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
                     + "authorized records and matching definitions. See deepphewas.md.";
+            case "siri" -> "Use study-stats siri --input samples.tsv --gtf annotations.gtf --length N --anchor N "
+                    + "--read P|S --lib unstrand|first|second --out NEW with local STAR BAMs. Check library orientation, "
+                    + "read length, raw counts, splice support and the audit. Review intron.PI.txt and the U-only table. "
+                    + "Apply study filters and exclusions separately. See docs/literature/siri.md.";
             case "aouprs" -> "Use prs-validation aouprs for single-shot scoring on prepared GRCh38 calls and weights. "
                     + "Check the MT or VDS missing genotype policy, multiallelic calls and coverage before "
                     + "prs-validation calibrate. See docs/literature/aouprs.md.";

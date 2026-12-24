@@ -1,0 +1,211 @@
+{
+  "paper_id": "P193",
+  "doi": "10.1016/j.ajhg.2025.10.002",
+  "pmcid": "PMC12808957",
+  "source_body_paragraphs": [
+    6,
+    7,
+    13
+  ],
+  "operation": "study-stats siri",
+  "scope": "Intron annotation and retention quantification. No GTEx participants, tissue filtering, irQTL fit or study replication.",
+  "comparator": {
+    "commit": "20d10d0cdc9cca369222734698b2485970dac8bb",
+    "paper_version_specified": false,
+    "python": "2.7.18",
+    "pysam": "0.15.4",
+    "samtools": [
+      "samtools 1.19.2",
+      "Using htslib 1.19"
+    ],
+    "harness_sha256": "eeca920e4014ff35714564296b503c5b1ea9a425815fcfee5454a0b241eace90"
+  },
+  "sources": {
+    "README.md": {
+      "sha256": "d76b0c2a9b4af61c8ff0c113a5c8ca0c32084333f82da40bbd5c2770e3a6c78d",
+      "bytes": 7446,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/README.md"
+    },
+    "bin/SIRI": {
+      "sha256": "11db0461e071debc3bd3d923444bea25a596270b29e790c73471c193461be280",
+      "bytes": 3873,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/bin/SIRI"
+    },
+    "SIRI/parse_bam.py": {
+      "sha256": "6d98753cd58ee05757f4a4cf46dcfb1e9e057489c1a8e890e817402ee5cdf94d",
+      "bytes": 18072,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/SIRI/parse_bam.py"
+    },
+    "SIRI/gtf2intron_gtf.py": {
+      "sha256": "85504d76333741f84ccb3f4ef4bdacab8d415897138c61df0f769ad6ae0da31c",
+      "bytes": 10419,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/SIRI/gtf2intron_gtf.py"
+    },
+    "SIRI/count2intron_fi.py": {
+      "sha256": "d019f13ac9cbcbc58043dbbdde7809eaa8f3482681a9a884388a18ae7637812e",
+      "bytes": 10402,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/SIRI/count2intron_fi.py"
+    },
+    "test/test.gtf": {
+      "sha256": "320d4146fc22b0d1c0a19e1efdd8f5c406b48617b400785ce1108e3dcb01819f",
+      "bytes": 176897,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/test/test.gtf"
+    },
+    "test/test_R1.bam": {
+      "sha256": "de879dbd42f461909051a398fbdec9d7e93b54f1c4c33daf8153da1c2c0b828c",
+      "bytes": 820331,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/test/test_R1.bam"
+    },
+    "test/test_R2.bam": {
+      "sha256": "d8e78bbe2bf8d542cea11b33e33673db9f5ddb494c93c65fb3243ddf181a82f8",
+      "bytes": 755478,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/test/test_R2.bam"
+    },
+    "test/SIRI_test.sh": {
+      "sha256": "4cc8b585bb5396b7b25a3f67ff46c0a4a36c0f52d1d5edb930116f95029f3ddb",
+      "bytes": 127,
+      "source": "https://raw.githubusercontent.com/Xinglab/siri/20d10d0cdc9cca369222734698b2485970dac8bb/test/SIRI_test.sh"
+    },
+    "P193.xml": {
+      "sha256": "c6ed664e11e3e118dd8eda5db826ca7afe87613dce0cce6817700881f7839708",
+      "bytes": 135055,
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12808957.1/PMC12808957.1.xml"
+    },
+    "Homo_sapiens.GRCh38.87.gtf.gz": {
+      "bytes": 45733950,
+      "sha256": "9e8643982742980f81277865b5a1d543a02fa2bfe889acffaf797436950d9ebe",
+      "source": "https://ftp.ensembl.org/pub/release-87/gtf/homo_sapiens/Homo_sapiens.GRCh38.87.gtf.gz",
+      "checksum_source": "https://ftp.ensembl.org/pub/release-87/gtf/homo_sapiens/CHECKSUMS",
+      "provider_bsd_sum": "01148 44663"
+    }
+  },
+  "read_controls": {
+    "P": "Two public SIRI test BAMs",
+    "S": "Synthetic single-end SAM converted to BAM by samtools",
+    "length": 100,
+    "anchor": 8,
+    "update": false
+  },
+  "comparison": {
+    "P-first": {
+      "classes": {
+        "E": 8,
+        "EI": 36,
+        "I": 20,
+        "U": 21
+      },
+      "events": 85,
+      "max_absolute_difference": 4.973244038808389e-13,
+      "missing_pi": 54,
+      "numeric_pi": 286,
+      "raw_counts": 1020,
+      "reads": [
+        11269,
+        10348
+      ]
+    },
+    "P-second": {
+      "classes": {
+        "E": 8,
+        "EI": 36,
+        "I": 20,
+        "U": 21
+      },
+      "events": 85,
+      "max_absolute_difference": 0.0,
+      "missing_pi": 302,
+      "numeric_pi": 38,
+      "raw_counts": 1020,
+      "reads": [
+        11269,
+        10348
+      ]
+    },
+    "P-unstrand": {
+      "classes": {
+        "E": 7,
+        "EI": 40,
+        "I": 17,
+        "U": 21
+      },
+      "events": 85,
+      "max_absolute_difference": 4.973244038808389e-13,
+      "missing_pi": 44,
+      "numeric_pi": 296,
+      "raw_counts": 1020,
+      "reads": [
+        11269,
+        10348
+      ]
+    },
+    "S-first": {
+      "classes": {
+        "EI": 4,
+        "U": 2
+      },
+      "events": 6,
+      "max_absolute_difference": 3.802513859341161e-13,
+      "missing_pi": 2,
+      "numeric_pi": 10,
+      "raw_counts": 36,
+      "reads": [
+        16
+      ]
+    },
+    "S-second": {
+      "classes": {
+        "EI": 4,
+        "U": 2
+      },
+      "events": 6,
+      "max_absolute_difference": 4.546363285840016e-13,
+      "missing_pi": 2,
+      "numeric_pi": 10,
+      "raw_counts": 36,
+      "reads": [
+        16
+      ]
+    },
+    "S-unstrand": {
+      "classes": {
+        "EI": 5,
+        "U": 1
+      },
+      "events": 6,
+      "max_absolute_difference": 4.898303984646191e-13,
+      "missing_pi": 2,
+      "numeric_pi": 10,
+      "raw_counts": 36,
+      "reads": [
+        16
+      ]
+    }
+  },
+  "totals": {
+    "raw_counts": 3168,
+    "missing_pi": 406,
+    "numeric_pi": 650,
+    "max_absolute_difference": 4.973244038808389e-13
+  },
+  "annotation": {
+    "source": "Homo_sapiens.GRCh38.87.gtf.gz",
+    "mode": "unstrand",
+    "comparison": "Exact per-contig signature agreement on sorted intron IDs, annotated retention and overlap classes. The Java runs used one synthetic SAM for annotation only.",
+    "contigs": 36,
+    "introns": 350697,
+    "classes": {
+      "U": 110072,
+      "EI": 138623,
+      "I": 83635,
+      "E": 18367
+    },
+    "U_by_location": {
+      "autosomes": 104359,
+      "X": 4495,
+      "Y": 1139,
+      "other": 79
+    },
+    "caveat": "Autosomes plus X give the reported U total of 108854. The study contig selection is unconfirmed.",
+    "signatures_sha256": "39ca05d0c0cd1432fa621997b055e527be8cd67d9d020f4260fe19bd432aaf0d"
+  }
+}

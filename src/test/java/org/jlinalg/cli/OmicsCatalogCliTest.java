@@ -1422,7 +1422,7 @@ class OmicsCatalogCliTest {
         if (sinceDecember23) {
             boolean december24 = stamp.equals("20261224");
             if (december24) {
-                assertEquals(Map.of("papers",250,"labels",1044,"paper_tool_pairs",3941,"observations",4353,
+                assertEquals(Map.of("papers",250,"labels",1045,"paper_tool_pairs",3942,"observations",4354,
                         "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
             } else {
                 assertEquals(Map.of("papers",250,"labels",1043,"paper_tool_pairs",3940,"observations",4352,
@@ -1437,7 +1437,10 @@ class OmicsCatalogCliTest {
             assertTrue(retained.add("stringr"));
             assertTrue(retained.add("snftool"));
             assertTrue(retained.add("zen"));
-            if (december24) assertTrue(retained.add("aouprs"));
+            if (december24) {
+                assertTrue(retained.add("aouprs"));
+                assertTrue(retained.add("siri"));
+            }
             var current = new HashSet<String>();
             read("tools.tsv").lines().skip(1).forEach(s -> current.add(s.split("\t",2)[0]));
             assertEquals(retained,current);
@@ -1883,14 +1886,16 @@ class OmicsCatalogCliTest {
         }
     }
 
-    @Test void december24AppendsOneObservationWithoutRewritingHailOrEarlierRows() throws IOException {
+    @Test void december24AppendsTwoObservationsWithoutRewritingEarlierRows() throws IOException {
         Path base=Path.of("docs","literature");
         Path prior=base.resolve("catalog-20261223"), current=base.resolve("catalog-20261224");
         var before=Files.readAllLines(prior.resolve("tool-uses.tsv"));
         var after=Files.readAllLines(current.resolve("tool-uses.tsv"));
-        assertEquals(before.size()+1,after.size());
+        assertEquals(before.size()+2,after.size());
         assertEquals(before,after.subList(0,before.size()));
         assertTrue(after.get(before.size()).startsWith("P191\taouprs\tAoUPRS\t\t"));
+        assertTrue(after.get(before.size()+1).startsWith("P193\tsiri\tSIRI\t\t"));
+        assertTrue(before.stream().anyMatch(s -> s.startsWith("P193\tstar\tSTAR\t2.7.0d\t")));
         var papers=Files.readAllLines(prior.resolve("papers.tsv")).stream().skip(1)
                 .map(line -> line.split("\t",2)[0]).toList();
         assertEquals(papers,Files.readAllLines(current.resolve("papers.tsv")).stream().skip(1)
@@ -1922,6 +1927,30 @@ class OmicsCatalogCliTest {
         assertTrue(action.contains("prs-validation aouprs"),action);
         assertTrue(action.contains("prs-validation calibrate"),action);
         assertTrue(action.contains("docs/literature/aouprs.md"),action);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"default","20261224","20261223","20261221","20261220","20261215"})
+    void p193SiriDistinguishesIntronMeasurementFromStarAlignment(String edition) throws IOException {
+        if (edition.equals("default")) run(0,"--paper","P193","--id","siri");
+        else run(0,"--snapshot",edition,"--paper","P193","--id","siri");
+        int count=edition.equals("default") || edition.equals("20261224") ? 1 : 0;
+        assertEquals(Map.of("papers",count,"labels",count,"paper_tool_pairs",count,"observations",count,
+                "supplementary_citations",0,"different_versions",0,"skip_labels",0),totals());
+        assertEquals(1,read("skipped.tsv").lines().count());
+        if (count==0) {
+            assertTrue(read("WARNINGS.md").contains("No matches"));
+            return;
+        }
+        String row=read("observations.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(row.startsWith("4354\tP193\tsiri\tSIRI\t\t"),row);
+        assertTrue(row.contains("U introns") && row.contains("Ensembl 87"),row);
+        String tool=read("tools.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(tool.startsWith("siri\tSIRI\tnative-subset-validated\t1\t1\tpublished\t"
+                +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/SiriCli.java\t"),tool);
+        String action=tool.split("\t",-1)[7];
+        for (String term : List.of("study-stats siri","--lib","--anchor","intron.PI.txt","U-only","docs/literature/siri.md"))
+            assertTrue(action.contains(term),action);
     }
 
     @ParameterizedTest

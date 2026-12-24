@@ -147,6 +147,7 @@ final class StudyStatsCli {
         if (args.length == 0 || "help".equals(args[0]) || Arrays.asList(args).contains("--help")) {
             out.print(HELP);
             out.print(StudyStatsEnFusion.HELP);
+            out.print(SiriCli.HELP);
             return 0;
         }
         try {
@@ -195,6 +196,7 @@ final class StudyStatsCli {
                 case "genetic-parallel" -> "method sampling covariance replicates percentile seed audit rscript timeout";
                 case "binomial" -> "source";
                 case "mr-replication" -> "source map signals";
+                case "siri" -> "gtf length anchor read lib";
                 case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
                 case "fisher-table" -> "max-work";
                 case "fisher" -> "counts";
@@ -209,6 +211,7 @@ final class StudyStatsCli {
                 else if (op.equals("joint-leads")) StudyJointLeads.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genetic-parallel")) StudyGeneticParallel.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("binomial")) StudyBinomial.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("siri")) SiriCli.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
