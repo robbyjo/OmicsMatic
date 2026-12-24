@@ -13,6 +13,7 @@ import org.jlinalg.genetics.PlinkBedLdClumper;
 final class PlinkClumpReport {
     private static final String[] BINS = {"NSIG", "S05", "S01", "S001", "S0001"};
     private final PlinkBedDataset bed;
+    private final PlinkLdPanels panels;
     private final PlinkClumpCli.Options options;
     private final int[] founders;
     private final Map<Integer,byte[]> rows = new LinkedHashMap<>(256, 0.75f, true);
@@ -20,12 +21,13 @@ final class PlinkClumpReport {
     private long compared, undefined, emitted;
     private int written;
 
-    PlinkClumpReport(PlinkBedDataset bed, int[] founders, PlinkClumpCli.Options options) {
+    PlinkClumpReport(PlinkBedDataset bed, int[] founders, PlinkLdPanels panels, PlinkClumpCli.Options options) {
+        this.panels = panels;
         this.bed = bed;
         this.founders = founders;
         this.options = options;
         long bytes = Math.min(32L << 20, Runtime.getRuntime().maxMemory() / 16);
-        cacheSize = (int) Math.max(1, Math.min(65536, bytes / (96 + (bed.samples().size() + 3) / 4)));
+        cacheSize = bed == null ? 0 : (int) Math.max(1, Math.min(65536, bytes / (96 + (bed.samples().size() + 3) / 4)));
     }
 
     private byte[] calls(int ordinal) throws IOException {
@@ -59,7 +61,7 @@ final class PlinkClumpReport {
         manifest.put("additional_tied_index_candidates", ties);
         if (ties > 0) warnings.add("WARNING. " + ties + " additional index candidates tie on P. "
                 + "Ties use BIM order. Earlier PLINK builds can choose a different lead. "
-                + "Use --compare-plink with the study version to check.");
+                + (panels == null ? "Use --compare-plink with the study version to check." : "Review the first panel order."));
         try (var report = VariantScoreAnalysis.output(dir, "clumped.tsv",
                      "CHR", "F", "SNP", "BP", "P", "TOTAL", "NSIG", "S05", "S01", "S001", "S0001", "SP2");
              var audit = VariantScoreAnalysis.output(dir, "members.tsv",
@@ -88,7 +90,7 @@ final class PlinkClumpReport {
         }
         var sp2 = new StringJoiner(",").setEmptyValue("NONE");
         long[] histogram = new long[BINS.length];
-        byte[] leadCalls = calls(lead.ordinal);
+        byte[] leadCalls = panels == null ? calls(lead.ordinal) : null;
         long total = 0;
         for (int j = first; j < panel.size(); j++) {
             Marker other = panel.get(j);
@@ -97,7 +99,9 @@ final class PlinkClumpReport {
             double r2 = 1;
             if (other != lead) {
                 compared++;
-                r2 = PlinkBedLdClumper.packedFounderRSquared(leadCalls, calls(other.ordinal), founders);
+                r2 = panels == null
+                        ? PlinkBedLdClumper.packedFounderRSquared(leadCalls, calls(other.ordinal), founders)
+                        : panels.compare(lead.id,other.id,options.r2());
                 if (!Double.isFinite(r2)) {
                     undefined++;
                     continue;

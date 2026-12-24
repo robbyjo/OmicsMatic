@@ -66,7 +66,7 @@ final class PlinkClumpTable {
                 table.markers.add(marker);
             }
         }
-        if (bed.variantCount() != ordinal) throw new IOException("Inconsistent BIM row count");
+        if (bed != null && bed.variantCount() != ordinal) throw new IOException("Inconsistent BIM row count");
         if (ids.isEmpty()) throw new IOException("No panel markers left. Check --extract against BIM IDs");
         // PLINK reads files in reverse and prepends records. SP2 lists files in ascending order.
         for (int f = files.size(); f > 0; f--)

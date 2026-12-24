@@ -11,7 +11,7 @@ final class PlinkClumpCli {
     private PlinkClumpCli() {}
 
     private static final String HELP = """
-            plink-clump --bfile PANEL --input FILE[,FILE...] --out NEW
+            plink-clump (--bfile PANEL | --ld-panels PANELS.tsv) --input FILE[,FILE...] --out NEW
               [--snp-field SNP] [--p-field P] [--extract IDS] [--keep FID_IID]
               [--p1 0.0001] [--p2 0.01] [--kb 250] [--r2 0.5]
               [--allow-overlap true|false] [--index-first true|false]
@@ -20,7 +20,9 @@ final class PlinkClumpCli {
             Supply ancestry-matched PLINK .bed/.bim/.fam and whitespace reports with headers.
             Keep exact marker IDs. Use .gz for compressed reports. Sort BED sets by position.
             --keep takes two headerless FID IID columns. --extract takes one ID per line.
-            Only founders contribute. Index P <= p1. Membership requires unphased r² > r2.
+            Only founders contribute to BED LD. Index P <= p1. Require haplotype r² > r2.
+            --ld-panels columns in order: panel, bfile, keep, pairs. Use NA for unused paths.
+            Report membership if any panel passes. See docs/literature/plink-panel-ld.md.
             The default distance is strictly under 250 kb. SP2 lists only members with P < p2.
             P076 European analysis settings use --p1 0.01 --p2 0.01 --kb 1000 --r2 0.01.
             Check clumped.tsv, members.tsv, missing-index.tsv, manifest.yaml and WARNINGS.md.
@@ -60,7 +62,7 @@ final class PlinkClumpCli {
             return 0;
         }
         try {
-            var opts = FollowupSupport.options(args, Set.of("bfile", "input", "out", "snp-field", "p-field",
+            var opts = FollowupSupport.options(args, Set.of("bfile", "ld-panels", "input", "out", "snp-field", "p-field",
                     "p1", "p2", "r2", "kb", "allow-overlap", "index-first", "extract", "keep", "compare-plink", "timeout-seconds",
                     "gleanr-studies", "variant-qc", "hapmap3", "reference-ids"));
             boolean gleanr=opts.containsKey("gleanr-studies");
@@ -87,9 +89,12 @@ final class PlinkClumpCli {
         Options o = Options.parse(opts);
         if (opts.containsKey("timeout-seconds") && !opts.containsKey("compare-plink"))
             throw new IOException("--timeout-seconds requires --compare-plink");
-        String base = FollowupSupport.required(opts, "bfile");
         var pins = new LinkedHashMap<String,Pin>();
-        for (String ext : List.of("bed", "bim", "fam")) pins.put(ext, Pin.read(Path.of(base + "." + ext)));
+        var sources = PlinkLdPanels.sources(opts,pins);
+        Path prefix = sources.isEmpty() ? Path.of(FollowupSupport.required(opts,"bfile")) : null;
+        if (prefix != null) {
+            for (String ext : List.of("bed", "bim", "fam")) pins.put(ext, Pin.read(Path.of(prefix + "." + ext)));
+        }
         var files = new ArrayList<Path>();
         if (prepared!=null) {
             Pin pin=Pin.read(prepared);
@@ -116,12 +121,16 @@ final class PlinkClumpCli {
         manifest.put("p_field", o.pField());
         if (o.r2() < 0) warnings.add("WARNING. Negative --r2 admits every defined LD value. Confirm this is intentional.");
         Set<String> extract = selection(pins.get("extract"), false);
-        try (var bed = PlinkBedDataset.open(Path.of(base), Set.of())) {
-            int[] founders = founders(bed, selection(pins.get("keep"), true), warnings);
-            manifest.put("panel_samples", bed.samples().size());
-            manifest.put("panel_variants", bed.variantCount());
-            manifest.put("selected_founders", founders.length);
-            var tab = PlinkClumpTable.read(bed, pins.get("bim").path(), files, extract, o);
+        try (var bed = prefix == null ? null : PlinkBedDataset.open(prefix, Set.of())) {
+            int[] founders = null;
+            if (bed != null) {
+                founders = founders(bed, selection(pins.get("keep"), true), warnings);
+                manifest.put("panel_samples", bed.samples().size());
+                manifest.put("panel_variants", bed.variantCount());
+                manifest.put("selected_founders", founders.length);
+            }
+            Path bim = sources.isEmpty() ? pins.get("bim").path() : sources.get(0).bim().path();
+            var tab = PlinkClumpTable.read(bed, bim, files, extract, o);
             manifest.put("association_rows", tab.records);
             manifest.put("missing_p_rows", tab.unavailable);
             manifest.put("unmatched_rows", tab.unmatched);
@@ -147,7 +156,11 @@ final class PlinkClumpCli {
                 manifest.put("clumps", 0);
                 manifest.put("report_state", "NO_ELIGIBLE_INDEX");
             } else {
-                new PlinkClumpReport(bed, founders, o).write(tab, dir, manifest, warnings);
+                try (var panels = PlinkLdPanels.open(sources, sources.isEmpty() ? List.of() :
+                        tab.markers.stream().map(m -> new PlinkLdPanels.Locus(m.id,m.chr,m.bp)).toList(),
+                        o.radius(),dir,manifest,warnings)) {
+                    new PlinkClumpReport(bed, founders, panels, o).write(tab, dir, manifest, warnings);
+                }
                 manifest.put("report_state", "WRITTEN");
             }
         }

@@ -21,12 +21,17 @@ final class PlinkLeads {
 
     static final String HELP = """
         plink-clump leads --input ASSOCIATIONS.tsv --genome-build GRCh37|GRCh38
-          --scope trait|pooled --out NEW [--metric p|neg_log10_p] [--round N]
+          --scope trait|pooled --out NEW [--metric p|neg_log10_p|preselected] [--round N]
           [--cutoff VALUE --boundary strict|inclusive] [--lead-bp N]
-          [--bfile BED_PREFIX --r2-list 0.9,0.6 --kb 250 [--keep FID_IID]]
+          [--bfile BED_PREFIX [--keep FID_IID] | --ld-panels PANELS.tsv] [--r2-list 0.9,0.6 --kb 250]
+          [--locus-pad-bp N [--locus-min-bp 0|1]]
           [--span point|members|input] [--flank-bp N] [--merge-bp N --gap lt|le]
           [--primary-cutoff VALUE --prior-bp N --prior-basis index|members
            --prior-include all|supported]
+        For preselected indexes omit the metric column. No ranking or LD selection is applied.
+        Padding applies after merging. The default minimum locus coordinate is 1.
+        --ld-panels uses the maximum finite haplotype r² per tested pair.
+        See docs/literature/plink-panel-ld.md and inspect ld-evidence.tsv.
         For two-stage LD clumping use --scope trait and --cutoff with --boundary strict.
         Review signals.tsv and held.tsv. See docs/literature/gwas-groups.md.
         One row per trait and variant. Include trait, chr, pos, id and the chosen metric.
@@ -39,14 +44,17 @@ final class PlinkLeads {
 
     private static final Set<String> ALLOWED = Set.of("input","genome-build","scope","out","metric","round",
             "cutoff","boundary","lead-bp","bfile","r2-list","kb","keep","span","flank-bp","merge-bp","gap",
-            "primary-cutoff","prior-bp","prior-basis","prior-include");
+            "ld-panels","locus-pad-bp","locus-min-bp","primary-cutoff","prior-bp","prior-basis","prior-include");
     record Hit(String trait, int chr, int pos, String id, String value, BigDecimal order,
                        int start, int end, long line) {}
     private record Key(String trait, String id) {}
     private record Place(int chr, int pos) {}
     private record Group(String name, int chr) {}
     record Plan(String metric, BigDecimal limit, boolean strict, boolean pooled, int round,
-                        int lead, String span, int flank, int merge, boolean less, List<Double> cutoffs, int radius) {}
+                        int lead, String span, int flank, int merge, boolean less, List<Double> cutoffs, int radius,
+                int pad, int minimum) {
+        boolean preselected() { return metric.equals("preselected"); }
+    }
     record Member(Hit hit, Hit index, double ld) {}
     record Block(long start, long end, Hit lead, List<Member> members) {}
     private static final Comparator<Hit> PRIORITY = Comparator.comparing(Hit::order).thenComparingLong(Hit::line);
@@ -93,7 +101,14 @@ final class PlinkLeads {
 
     private static Plan plan(Map<String,String> opts) throws IOException {
         choice(opts, "genome-build", null, "GRCh37", "GRCh38");
-        String metric = choice(opts, "metric", "p", "p", "neg_log10_p");
+        String metric = choice(opts, "metric", "p", "p", "neg_log10_p", "preselected");
+        if (metric.equals("preselected") && !Collections.disjoint(opts.keySet(),
+                List.of("round","cutoff","boundary","lead-bp","r2-list","bfile","ld-panels","kb","keep")))
+            throw new IOException("Use preselected for geometry only. Omit ranking, selection and LD options");
+        int pad = distance(opts,"locus-pad-bp",0);
+        int minimum = Integer.parseInt(choice(opts,"locus-min-bp","1","0","1"));
+        if (opts.containsKey("locus-min-bp") && !opts.containsKey("locus-pad-bp"))
+            throw new IOException("--locus-min-bp requires --locus-pad-bp");
         boolean pooled = choice(opts, "scope", null, "trait", "pooled").equals("pooled");
         if (opts.containsKey("cutoff") != opts.containsKey("boundary"))
             throw new IOException("Specify --cutoff and --boundary together");
@@ -107,7 +122,7 @@ final class PlinkLeads {
         List<Double> cuts = new ArrayList<>();
         int radius = 0;
         if (opts.containsKey("r2-list")) {
-            required(opts, "bfile");
+            if (!opts.containsKey("ld-panels")) required(opts, "bfile");
             required(opts, "kb");
             radius = PlinkClumpCli.Options.parse(opts).radius();
             for (String s : required(opts, "r2-list").split(",", -1)) {
@@ -117,11 +132,11 @@ final class PlinkLeads {
                     throw new IOException("Use up to sixteen distinct r2 thresholds from 0 to below 1");
                 cuts.add(r2);
             }
-        } else if (opts.containsKey("bfile") || opts.containsKey("keep") || opts.containsKey("kb") || span.equals("members")) {
-            throw new IOException("Panel options and member spans require --r2-list, --kb and --bfile");
+        } else if (opts.containsKey("ld-panels") || opts.containsKey("bfile") || opts.containsKey("keep") || opts.containsKey("kb") || span.equals("members")) {
+            throw new IOException("Panel options and member spans require --r2-list, --kb and either --bfile or --ld-panels");
         }
         return new Plan(metric, limit, strict, pooled, round, distance(opts, "lead-bp", -1), span,
-                distance(opts, "flank-bp", 0), distance(opts, "merge-bp", -1), less, cuts, radius);
+                distance(opts, "flank-bp", 0), distance(opts, "merge-bp", -1), less, cuts, radius, pad, minimum);
     }
 
     private static List<Hit> read(Pin file, Plan p, Map<String,Object> manifest) throws IOException {
@@ -129,7 +144,9 @@ final class PlinkLeads {
         var unique = new HashSet<Key>();
         var coordinates = new HashMap<String,Place>();
         long scanned = 0, eligible = 0;
-        try (var in = open(file.path(), "trait","chr","pos","id",p.metric)) {
+        String[] header = p.preselected() ? new String[]{"trait","chr","pos","id"}
+                : new String[]{"trait","chr","pos","id",p.metric};
+        try (var in = open(file.path(), header)) {
             if (in.getHeaderNames().contains("round") != (p.round > 0))
                 throw new IOException("Specify --round exactly when the input contains round");
             if (p.span.equals("input") && !in.getHeaderNames().containsAll(List.of("start","end")))
@@ -138,8 +155,8 @@ final class PlinkLeads {
                 scanned++;
                 if (p.round > 0 && positive(field(row, "round"), "round") != p.round) continue;
                 eligible++;
-                String value = field(row, p.metric);
-                BigDecimal key = order(value, p.metric);
+                String value = p.preselected() ? "NA" : field(row, p.metric);
+                BigDecimal key = p.preselected() ? BigDecimal.ZERO : order(value, p.metric);
                 if (p.limit != null) {
                     int comparison = key.compareTo(p.limit);
                     if (comparison > 0 || (comparison == 0 && p.strict)) continue;
@@ -198,8 +215,12 @@ final class PlinkLeads {
         PlinkTiers.Policy policy = PlinkTiers.policy(opts,p);
         var files = new LinkedHashMap<String,Pin>();
         files.put("input", input(opts, "input"));
+        var sources = PlinkLdPanels.sources(opts,files);
+        if (p.preselected()) warnings.add("Geometry only. Supplied indexes bypass ranking and LD selection. Sentinel fields are NA.");
+        manifest.put("post_merge_padding_bp",p.pad);
+        manifest.put("minimum_locus_bp",p.minimum);
         Path prefix = null;
-        if (!p.cutoffs.isEmpty()) {
+        if (!p.cutoffs.isEmpty() && sources.isEmpty()) {
             prefix = Path.of(required(opts, "bfile"));
             for (String ext : List.of("bed","bim","fam")) files.put(ext, Pin.read(Path.of(prefix+"."+ext)));
             if (opts.containsKey("keep")) files.put("keep", input(opts,"keep"));
@@ -221,6 +242,9 @@ final class PlinkLeads {
         if (leads.isEmpty()) warnings.add("WARNING. No qualifying leads. Check the metric, cutoff and boundary.");
         var bounds = new PlinkBedDataset.Limits(1000000,50000000,500000,8L << 30,768L << 20,16384);
         try (var bed = prefix == null ? null : PlinkBedDataset.open(prefix, ids, bounds);
+             var panels = PlinkLdPanels.open(sources, sources.isEmpty() ? List.of() :
+                     leads.stream().map(h -> new PlinkLdPanels.Locus(h.id,h.chr,h.pos)).toList(),
+                     p.radius,dir,manifest,warnings);
              var loci = output(dir,"loci.tsv","r2_cutoff","scope","locus","chr","start","end","lead_trait",
                      "lead_id","lead_pos",p.metric,"blocks","variants","pairs");
              var members = output(dir,"membership.tsv","r2_cutoff","scope","locus","trait","chr","pos","id",
@@ -231,6 +255,7 @@ final class PlinkLeads {
                      p.metric,"row","reason","prior_index","prior_anchor","distance_bp")) {
             var variants = new HashMap<String,PlinkBedDataset.Variant>();
             int[] founders = null;
+            if (panels != null) manifest.put("ld_bp_radius_inclusive", p.radius);
             if (bed != null) {
                 for (var v : bed.selectedVariants()) variants.put(v.id(), v);
                 for (var h : leads) {
@@ -244,7 +269,7 @@ final class PlinkLeads {
             }
             var runs = new ArrayList<Map<String,Object>>();
             for (double cutoff : p.cutoffs.isEmpty() ? List.of(-1.0) : p.cutoffs) {
-                var pass = new Pass(p, bed, variants, founders, cutoff, loci, members);
+                var pass = new Pass(p, bed, variants, founders, panels, cutoff, loci, members);
                 var tiers = policy == null ? null : new PlinkTiers(policy,signals,held);
                 for (var group : groups.entrySet()) pass.group(group.getKey(), group.getValue(), tiers);
                 int heldCount = tiers == null ? 0 : tiers.finish(pass,manifest,warnings);
@@ -270,13 +295,15 @@ final class PlinkLeads {
         final PlinkBedDataset bed;
         final Map<String,PlinkBedDataset.Variant> variants;
         final int[] founders;
+        final PlinkLdPanels panels;
         final double cutoff;
         final VariantScoreAnalysis.TableWriter loci, members;
         int number, written, ties;
         long compared, undefined;
 
         Pass(Plan plan, PlinkBedDataset bed, Map<String,PlinkBedDataset.Variant> variants, int[] founders,
-             double cutoff, VariantScoreAnalysis.TableWriter loci, VariantScoreAnalysis.TableWriter members) {
+             PlinkLdPanels panels, double cutoff, VariantScoreAnalysis.TableWriter loci, VariantScoreAnalysis.TableWriter members) {
+            this.panels = panels;
             this.plan = plan;
             this.bed = bed;
             this.variants = variants;
@@ -286,11 +313,11 @@ final class PlinkLeads {
             this.members = members;
         }
 
-        String label() { return bed == null ? "none" : Double.toString(cutoff); }
+        String label() { return bed == null && panels == null ? "none" : Double.toString(cutoff); }
 
         void group(Group key, List<Hit> rows, PlinkTiers tiers) throws IOException {
             List<Block> blocks = new ArrayList<>();
-            if (bed == null) {
+            if (bed == null && panels == null) {
                 for (Hit h : rows) blocks.add(block(h,List.of(new Member(h,h,Double.NaN))));
             } else {
                 if (tiers == null) clump(rows, blocks);
@@ -322,11 +349,14 @@ final class PlinkLeads {
                         count++;
                         written++;
                         members.printRecord(label(),key.name,number,h.trait,h.chr,h.pos,h.id,h.value,h.line,
-                                m.index.trait,m.index.id,Double.isNaN(m.ld) ? "NA" : m.ld,h == lead);
+                                m.index.trait,m.index.id,Double.isNaN(m.ld) ? "NA" : m.ld,plan.preselected() ? "NA" : h == lead);
                     }
                 }
-                loci.printRecord(label(),key.name,number,key.chr,first.start,end,lead.trait,
-                        lead.id,lead.pos,lead.value,stop-i,distinct.size(),count);
+                // Padding is for reporting. It must never absorb another index into the locus.
+                boolean geometry = plan.preselected();
+                loci.printRecord(label(),key.name,number,key.chr,Math.max(plan.minimum,first.start-plan.pad),
+                        end+plan.pad,geometry ? "NA" : lead.trait,geometry ? "NA" : lead.id,
+                        geometry ? "NA" : lead.pos,lead.value,stop-i,distinct.size(),count);
                 i = stop;
             }
         }
@@ -348,7 +378,8 @@ final class PlinkLeads {
             var candidates = new ArrayList<Hit>();
             // All rows are already ordered by significance and then input row.
             for (var group : associations.values()) candidates.add(group.get(0));
-            candidates.sort(Comparator.comparing(Hit::order).thenComparingLong(h -> variants.get(h.id).ordinal()));
+            candidates.sort(Comparator.comparing(Hit::order).thenComparingLong(h ->
+                    panels == null ? variants.get(h.id).ordinal() : panels.ordinal(h.id)));
             var positions = new TreeMap<Long,List<Hit>>();
             BigDecimal previous = null;
             for (var h : candidates) {
@@ -361,13 +392,14 @@ final class PlinkLeads {
                 if (!assigned.add(index.id)) continue;
                 var cluster = new ArrayList<Member>();
                 for (Hit h : associations.get(index.id)) cluster.add(new Member(h,index,1));
-                byte[] anchor = bed.readPackedRow(variants.get(index.id));
+                byte[] anchor = panels == null ? bed.readPackedRow(variants.get(index.id)) : null;
                 var near = positions.subMap((long)index.pos-plan.radius,true,(long)index.pos+plan.radius,true);
                 for (var at : near.values()) for (Hit other : at) {
                     if (assigned.contains(other.id)) continue;
                     compared++;
-                    byte[] calls = bed.readPackedRow(variants.get(other.id));
-                    double ld = PlinkBedLdClumper.packedFounderRSquared(anchor, calls, founders);
+                    double ld = panels == null
+                            ? PlinkBedLdClumper.packedFounderRSquared(anchor, bed.readPackedRow(variants.get(other.id)), founders)
+                            : panels.compare(index.id,other.id,cutoff);
                     if (!Double.isFinite(ld)) {
                         undefined++;
                         continue;

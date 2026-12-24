@@ -96,6 +96,13 @@ final class PlinkTiers {
         // Scope is per trait. The reader admits a single row per trait and ID.
         int other = block.members().size()-1;
         if (other > 0) supported++;
+        if (pass.panels != null) {
+            pass.panels.signal(pass.label(),pass.number,index.id());
+            signals.printRecord(pass.label(),pass.number,first ? "PRIMARY" : "SECONDARY",index.trait(),index.chr(),
+                    index.pos(),index.id(),index.value(),other,other == 0 ? "UNSUPPORTED" : "SUPPORTED",
+                    "NA","NA","SEE_PANEL_COUNTS");
+            return;
+        }
         byte[] data = pass.bed.readPackedRow(pass.variants.get(index.id()));
         int n = 0, count = 0;
         for (int i : pass.founders) {
@@ -116,7 +123,8 @@ final class PlinkTiers {
         if (primary+secondary != pass.number) throw new IOException("Inconsistent tier signal count");
         manifest.put("tiers_r2_" + pass.label(), Map.of("primary",primary,"secondary",secondary,
                 "supported",supported,"unsupported",pass.number-supported,"held_by_prior",occupied,
-                "on_primary_boundary",boundary,"fixed_indices",fixed,"uncalled_indices",noCalls));
+                "on_primary_boundary",boundary,"fixed_indices",pass.panels == null ? fixed : "NA",
+                "uncalled_indices",pass.panels == null ? noCalls : "NA"));
         if (boundary > 0) warnings.add("WARNING. " + boundary + " exact primary threshold rows at r2 "
                 + pass.label() + " are outside both strict tiers. Review held.tsv.");
         if (pass.number > supported) warnings.add("WARNING. " + (pass.number-supported)

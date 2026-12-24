@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Clump GWAS signals across reference populations](plink-panel-ld.md) with `plink-clump --ld-panels`. Use `plink-clump leads --metric preselected` for published index positions. Check missing LD pairs and the limits of the R033 interval comparison before interpreting loci.
+
 [Estimate genetic and sampling covariance](multivariate-ldsc.md) with the native Java command `genomicsem-tools ldsc`. Inspect per-pair SNP sets and jackknife block boundaries before fitting a model. See the guide for the original R singleton-block failure and the three P131 Z score discrepancies.
 
 [Run GCTA COJO in Java](gcta-cojo.md) with `gcta-tools cojo` for stepwise, joint, conditional or reciprocal testing. Check the LD reference, allele alignment and excluded variants. Two original Windows stepwise runs failed during export at P = 0.01. The guide identifies the separate refits.
