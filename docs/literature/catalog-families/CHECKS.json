@@ -1,0 +1,338 @@
+{
+  "alias_observations": 85,
+  "alias_papers": 54,
+  "families": {
+    "demuxlet": {
+      "aliases": [
+        "popscle"
+      ],
+      "observations": 5,
+      "papers": 3
+    },
+    "featurecounts": {
+      "aliases": [
+        "subread-suite"
+      ],
+      "observations": 17,
+      "papers": 14
+    },
+    "gcta": {
+      "aliases": [
+        "cojo",
+        "fastgwa",
+        "review-fastgwa-glmm",
+        "review-gcta-greml"
+      ],
+      "observations": 35,
+      "papers": 23
+    },
+    "genesis": {
+      "aliases": [
+        "review-pc-air",
+        "review-pc-relate"
+      ],
+      "observations": 9,
+      "papers": 7
+    },
+    "harmony": {
+      "aliases": [
+        "review-harmonypy"
+      ],
+      "observations": 34,
+      "papers": 34
+    },
+    "ldpred": {
+      "aliases": [
+        "review-ldpred2-auto"
+      ],
+      "observations": 10,
+      "papers": 8
+    },
+    "ldsc": {
+      "aliases": [
+        "review-ld-score-regression-method"
+      ],
+      "observations": 63,
+      "papers": 52
+    },
+    "ldstore": {
+      "aliases": [
+        "review-ldscore"
+      ],
+      "observations": 6,
+      "papers": 5
+    },
+    "limma": {
+      "aliases": [
+        "voom"
+      ],
+      "observations": 24,
+      "papers": 19
+    },
+    "macs": {
+      "aliases": [
+        "hmmratac"
+      ],
+      "observations": 26,
+      "papers": 25
+    },
+    "metaxcan": {
+      "aliases": [
+        "multixcan",
+        "predixcan"
+      ],
+      "observations": 13,
+      "papers": 8
+    },
+    "minimac": {
+      "aliases": [
+        "review-minimac3"
+      ],
+      "observations": 19,
+      "papers": 13
+    },
+    "review-cellrank": {
+      "aliases": [
+        "review-cytotrace"
+      ],
+      "observations": 24,
+      "papers": 5
+    },
+    "review-genomestudio": {
+      "aliases": [
+        "review-genomestudio-plink-input-report"
+      ],
+      "observations": 6,
+      "papers": 4
+    },
+    "review-grnboost2": {
+      "aliases": [
+        "review-arboreto"
+      ],
+      "observations": 5,
+      "papers": 4
+    },
+    "review-qvalue": {
+      "aliases": [
+        "review-storey-method"
+      ],
+      "observations": 25,
+      "papers": 10
+    },
+    "scvi": {
+      "aliases": [
+        "review-scanvi"
+      ],
+      "observations": 23,
+      "papers": 16
+    },
+    "skat": {
+      "aliases": [
+        "skato"
+      ],
+      "observations": 15,
+      "papers": 12
+    }
+  },
+  "filter_searches": 41,
+  "routes": {
+    "cojo": {
+      "family": "gcta",
+      "guide": "docs/literature/gcta-cojo.md",
+      "observations": 10,
+      "source": "src/main/java/org/jlinalg/cli/GctaWorkflowCli.java",
+      "test": "GctaCojoCliTest"
+    },
+    "fastgwa": {
+      "family": "gcta",
+      "guide": "docs/literature/fastgwa-quantitative.md",
+      "observations": 3,
+      "source": "src/main/java/org/jlinalg/cli/GctaWorkflowCli.java",
+      "test": "GctaQuantitativeTest"
+    },
+    "hmmratac": {
+      "family": "macs",
+      "guide": "docs/literature/macs3-hmmratac/ORIGINAL.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/Macs3Cli.java",
+      "test": "Macs3HmmratacTest"
+    },
+    "multixcan": {
+      "family": "metaxcan",
+      "guide": "docs/literature/METAXCAN_WORKFLOWS.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/MetaxcanToolsCli.java",
+      "test": "MetaxcanKeyWorkflowTest"
+    },
+    "popscle": {
+      "family": "demuxlet",
+      "guide": "docs/popscle.md",
+      "observations": 3,
+      "source": "src/main/java/org/jlinalg/cli/PopscleCli.java",
+      "test": "PopscleCliTest"
+    },
+    "predixcan": {
+      "family": "metaxcan",
+      "guide": "docs/literature/METAXCAN_WORKFLOWS.md",
+      "observations": 7,
+      "source": "src/main/java/org/jlinalg/cli/MetaxcanToolsCli.java",
+      "test": "MetaxcanWorkflowTest"
+    },
+    "review-arboreto": {
+      "family": "review-grnboost2",
+      "guide": "docs/grnboost2.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/GrnBoost2Cli.java",
+      "test": "GrnBoost2CliTest"
+    },
+    "review-cytotrace": {
+      "family": "review-cellrank",
+      "guide": "docs/cytotrace.md",
+      "observations": 9,
+      "source": "src/main/java/org/jlinalg/cli/CellrankCli.java",
+      "test": "CellrankCliTest"
+    },
+    "review-fastgwa-glmm": {
+      "family": "gcta",
+      "guide": "docs/vignettes/gcta-tools.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/GctaWorkflowCli.java",
+      "test": "GctaWorkflowCliTest"
+    },
+    "review-gcta-greml": {
+      "family": "gcta",
+      "guide": "docs/vignettes/gcta-tools.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/GctaWorkflowCli.java",
+      "test": "GctaRemlSummaryAuditTest"
+    },
+    "review-genomestudio-plink-input-report": {
+      "family": "review-genomestudio",
+      "guide": "docs/literature/panel-models/GENOMESTUDIO.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/GenomeStudioCli.java",
+      "test": "GenomeStudioReportTest"
+    },
+    "review-harmonypy": {
+      "family": "harmony",
+      "guide": "docs/literature/harmony-fit.md",
+      "observations": 2,
+      "source": "src/main/java/org/jlinalg/cli/CellEmbeddingCli.java",
+      "test": "HarmonyJavaCliTest"
+    },
+    "review-ld-score-regression-method": {
+      "family": "ldsc",
+      "guide": "docs/literature/ldsc-calibration.md",
+      "observations": 7,
+      "source": "src/main/java/org/jlinalg/cli/LdscToolsCli.java",
+      "test": "LdscCalibrationTest"
+    },
+    "review-ldpred2-auto": {
+      "family": "ldpred",
+      "guide": "docs/literature/LDPRED2_AUTO_SCALE.md",
+      "observations": 2,
+      "source": "src/main/java/org/jlinalg/cli/LdPred2WorkflowCli.java",
+      "test": "LdPred2WorkflowCliTest"
+    },
+    "review-ldscore": {
+      "family": "ldstore",
+      "guide": "docs/qctool.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/LdstoreToolsCli.java",
+      "test": "QctoolCliTest"
+    },
+    "review-minimac3": {
+      "family": "minimac",
+      "guide": "docs/literature/minimac3/README.md",
+      "observations": 4,
+      "source": "src/main/java/org/jlinalg/cli/MinimacToolsCli.java",
+      "test": "MinimacWorkflowTest"
+    },
+    "review-pc-air": {
+      "family": "genesis",
+      "guide": "docs/literature/pcair-native.md",
+      "observations": 2,
+      "source": "src/main/java/org/jlinalg/cli/GenesisWorkflowToolsCli.java",
+      "test": "PcairNativeTest"
+    },
+    "review-pc-relate": {
+      "family": "genesis",
+      "guide": "docs/literature/GENESIS_INTEGRATION.md",
+      "observations": 1,
+      "source": "src/main/java/org/jlinalg/cli/GenesisWorkflowToolsCli.java",
+      "test": "GenesisRequestTest"
+    },
+    "review-scanvi": {
+      "family": "scvi",
+      "guide": "docs/literature/SCVI_DEVELOPMENT.md",
+      "observations": 4,
+      "source": "src/main/java/org/jlinalg/cli/ScviToolsCli.java",
+      "test": "ScviToolsCliTest"
+    },
+    "review-storey-method": {
+      "family": "review-qvalue",
+      "guide": "docs/literature/qvalue-grouped.md",
+      "observations": 8,
+      "source": "src/main/java/org/jlinalg/cli/QvalueCli.java",
+      "test": "QvalueNativeTest"
+    },
+    "skato": {
+      "family": "skat",
+      "guide": "docs/literature/ACAT_SKAT_CATALOG_INTEGRATION.md",
+      "observations": 8,
+      "source": "src/main/java/org/jlinalg/cli/SkatWorkflowCli.java",
+      "test": "SkatWorkflowCliTest"
+    },
+    "subread-suite": {
+      "family": "featurecounts",
+      "guide": "docs/subread-counts.md",
+      "observations": 3,
+      "source": "src/main/java/org/jlinalg/cli/FeatureCountsCli.java",
+      "test": "FeatureCountsCliTest"
+    },
+    "voom": {
+      "family": "limma",
+      "guide": "docs/literature/voom-native.md",
+      "observations": 5,
+      "source": "src/main/java/org/jlinalg/cli/LimmaWorkflowCli.java",
+      "test": "LimmaVoomTest"
+    }
+  },
+  "skipped_labels": 20,
+  "snapshots": {
+    "20261215": {
+      "linked": 83,
+      "observations": 4174
+    },
+    "20261220": {
+      "linked": 84,
+      "observations": 4284
+    },
+    "20261221": {
+      "linked": 85,
+      "observations": 4339
+    },
+    "20261223": {
+      "linked": 85,
+      "observations": 4352
+    },
+    "20261224": {
+      "linked": 85,
+      "observations": 4357
+    },
+    "20261224-r2": {
+      "linked": 85,
+      "observations": 4362
+    }
+  },
+  "status": "PASS",
+  "jars": {
+    "public": "688e86f50d6fe67797c1d04df80e84b8a1abed9e77306ba32f2a35cd302c873b",
+    "cumulative": "968fe6e953b9c942d8594dd541412bf58f26cd8d747aa5abb906716674f1d4e8"
+  },
+  "checker_sha256": "140e4f1648f51934343689d6a61ab6495137895c6d18d86d842a35dba5382eae",
+  "related_uses_sha256": "aced4b153d4bd82053bb345dab2cb519ae8e6df762114b684b3bdeefd25ab3c5",
+  "java_tests_per_build": 486,
+  "java_suites_per_build": 4,
+  "scope": "Catalog joins, source availability, search filters and bundled classes only. The 23 labels use 18 shared command entry points. No study analyses or external runtime installations."
+}

@@ -21,11 +21,14 @@ final class OmicsCatalogCli {
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
-                [--search TEXT] [--status STATUS] [--edition VERSION | --release VERSION]
+                [--family TOOL_ID] [--search TEXT] [--status STATUS] [--edition VERSION | --release VERSION]
                 [--snapshot ID | --catalog DIRECTORY]
               With no filters, export the whole bundled index. Combine filters to narrow results.
               --paper accepts a paper ID, DOI, PMID or PMCID. --tool matches a display name.
               --id selects an exact tool ID, including when display names are ambiguous.
+              --family accepts a shared implementation ID or an alias. It includes the primary
+                label and its related labels. See families.tsv for commands and scope limits.
+                Combine with --id for an exact label. See docs/literature/catalog-families.md.
               --search finds a phrase in a title, author, tool name, ID or use description.
               --status matches a project status such as missing or native-subset-validated.
               --edition matches the whole primary or supplementary software version field.
@@ -46,7 +49,7 @@ final class OmicsCatalogCli {
     private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
     private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
     private static final String VERSION = "paper_id tool_id tool observation_row version evidence_type source_url";
-    private static final Set<String> OPTIONS = Set.of("paper","tool","id","search","status","edition","release",
+    private static final Set<String> OPTIONS = Set.of("paper","tool","id","family","search","status","edition","release",
             "snapshot","catalog","out");
     private static final Pattern RELEASE = Pattern.compile("(?:[vV]\\.?)?[0-9][A-Za-z0-9]*+(?:[._+-][A-Za-z0-9]++)*+");
     private static final Pattern SEPARATOR = Pattern.compile("[,;]|(?<=\\s)and(?=\\s)", Pattern.CASE_INSENSITIVE);
@@ -770,7 +773,7 @@ final class OmicsCatalogCli {
             case "native-subset-validated" -> "Check the documented Java operation and its supported inputs.";
             case "upstream-adapter-validated" -> "Check the adapter and required runtime. Install only where permitted. "
                     + "Skip this analysis if the runtime is unavailable.";
-            case "validated-family-alias" -> "Check the shared implementation and its scope before use.";
+            case "validated-family-alias" -> OmicsCatalogFamilies.advice(t);
             case "external-annotation" -> "Check access and the reference edition before interpreting an annotation.";
             case "general-runtime" -> "Check the environment required by the analysis.";
             case "study-specific-workflow" -> "Review the study workflow and its prerequisites.";
@@ -807,6 +810,7 @@ final class OmicsCatalogCli {
                 || !opts.getOrDefault("tool",t.get("tool")).equalsIgnoreCase(t.get("tool"))
                 || !opts.getOrDefault("status",t.get("project_status")).equalsIgnoreCase(t.get("project_status")))
             return false;
+        if (opts.containsKey("family") && !OmicsCatalogFamilies.matches(opts.get("family"), t)) return false;
         String edition = opts.get("edition");
         if (edition != null && !edition.equalsIgnoreCase(u.get("version"))
                 && (v == null || !edition.equalsIgnoreCase(v.get("version")))) return false;
@@ -852,7 +856,9 @@ final class OmicsCatalogCli {
         int selected = 0, cited = 0, differences = 0;
         String columns = "observation_row " + USE + " supplementary_version supplementary_type supplementary_url"
                 + " version_evidence project_status source_publication";
-        try (var f = output(dir,"observations.tsv",columns.split(" "))) {
+        int routed = 0;
+        try (var f = output(dir,"observations.tsv",columns.split(" "));
+             var families = output(dir,"families.tsv",OmicsCatalogFamilies.COLUMNS.split(" "))) {
             for (int i = 1; i <= uses.size(); i++) {
                 var u = uses.get(i-1);
                 String tool = u.get("tool_id"), paper = u.get("paper_id");
@@ -862,6 +868,12 @@ final class OmicsCatalogCli {
                 found.add(paper);
                 counts.computeIfAbsent(tool,k -> new Counts()).add(u);
                 selected++;
+                var route = OmicsCatalogFamilies.find(t);
+                if (route != null && skipReason(t).isEmpty()) {
+                    families.printRecord(i,paper,tool,route.family(),route.command(),route.limits(),
+                            route.guide(),route.source());
+                    routed++;
+                }
                 String comparison = "no-supplement";
                 if (v != null) {
                     cited++;
@@ -936,12 +948,16 @@ final class OmicsCatalogCli {
         totals.put("supplementary_citations",cited);
         totals.put("different_versions",differences);
         totals.put("skip_labels",hold);
+        m.put("family_observations",routed);
         m.put("matched",totals);
         try (var f = output(dir,"summary.tsv","metric","value")) {
             for (var e : totals.entrySet()) f.printRecord(e.getKey(),e.getValue());
         }
         out.println(String.join(", ",count(found.size(),"paper"),count(counts.size(),"label"),
                 count(pairs,"paper-tool pair"),count(selected,"observation")) + ".");
+        if (routed > 0)
+            out.println("Check families.tsv for shared implementations, commands and limits for "
+                    + count(routed,"observation") + ". Verify the study method and required runtime first.");
         out.println("Catalog search only. Check prerequisites in tools.tsv. No study analyses ran.");
     }
 }
