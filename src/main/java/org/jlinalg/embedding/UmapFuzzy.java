@@ -260,7 +260,7 @@ public final class UmapFuzzy {
         return heap;
     }
 
-    private static void offer(long[] heap, int base, int size, long item) {
+    static void offer(long[] heap, int base, int size, long item) {
         if (item >= heap[base]) return;
         int at = 0;
         while (at < size / 2) {
@@ -273,11 +273,11 @@ public final class UmapFuzzy {
         heap[base+at] = item;
     }
 
-    private static float distance(long key) {
+    static float distance(long key) {
         return Float.intBitsToFloat((int)(key >>> 32));
     }
 
-    private static float offset(long[] edges, int first, int end, double rank) {
+    static float offset(long[] edges, int first, int end, double rank) {
         while (first < end && distance(edges[first]) == 0) first++;
         if (first == end || rank == 0) return 0;
         if (rank >= end-first) return distance(edges[end-1]);
@@ -289,6 +289,13 @@ public final class UmapFuzzy {
     }
 
     private static float smooth(long[] edges, int start, int end, float rho, double target, float globalMean) {
+        return smooth(edges, start, end, rho, target, globalMean, 0);
+    }
+
+    // The first distance is omitted from the search but contributes to the scale floor.
+    // It is zero for training, and may be nonzero in a query neighborhood.
+    static float smooth(long[] edges, int start, int end, float rho, double target,
+                        float globalMean, float firstDistance) {
         float left = 0, right = Float.POSITIVE_INFINITY, sigma = 1;
         for (int step = 0; step < 64; step++) {
             float mass = 0;
@@ -303,9 +310,9 @@ public final class UmapFuzzy {
         }
         double mean = globalMean;
         if (rho > 0) {
-            double sum = 0;
+            double sum = firstDistance;
             for (int i = start; i < end; i++) sum += distance(edges[i]);
-            mean = sum / (end - start + 1); // Include the zero self distance in the scale.
+            mean = sum / (end - start + 1);
         }
         return Math.max(sigma, (float)(0.001 * mean));
     }

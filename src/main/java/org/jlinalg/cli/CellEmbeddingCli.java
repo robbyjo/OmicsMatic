@@ -169,7 +169,11 @@ final class CellEmbeddingCli {
           [--components 2|3 --min-dist 0.1 --spread 1 --seed 1 --init spectral|random|supplied
            --initial TSV (obs_id,UMAP1,UMAP2[,UMAP3] for supplied) --epochs 500 (200 above 10000)
            --learning-rate 1 --negative-sample-rate 5 --repulsion-strength 1].
-          See docs/literature/umap-native.md for bounds, replay and validation.
+          To project new rows use --matrix REF --reference-embedding MAP --query QUERY
+          or --reference-embedding MAP --query-knn RANKS. For projection use --transform-seed 42
+          and match the reference settings. --epochs is the training count, if supplied.
+          SKIP3 restore missing inputs. FAIL2 check dimensions, IDs and options. Retry in a new directory.
+          See docs/literature/umap-native.md and docs/literature/umap-project.md.
         Leiden/Louvain: [--neighbors 15 --resolution 1 --seed 1]; weighted undirected union kNN graph.
           Or replace --matrix with --nodes nodes.tsv --graph edges.tsv (no --neighbors).
           Nodes: one obs_id column, all nodes including isolates. Edges: source,target,weight TSV;

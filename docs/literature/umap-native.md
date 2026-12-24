@@ -1,5 +1,7 @@
 # UMAP in Java
 
+To place new observations onto a fixed layout, use [UMAP query projection](umap-project.md). Save the original reference matrix, results.tsv and fit settings together.
+
 Use `cell-embed --method umap --engine java` to lay out a feature matrix, a precomputed distance matrix, [ranked neighbor distances](umap-knn.md) or an existing weighted neighborhood graph in two or three dimensions. The Java engine runs locally without Python. Omitting `--engine java` keeps the original Python adapter and its own version requirements.
 
 **Check the input representation first.** The [earlier review of 47 uses in 46 papers](umap-native-papers.tsv) includes new fits, existing layouts, overlays and subgroup selection. The [24 December catalog](catalog-20261224/README.md) includes 48 UMAP uses in 47 papers. The input column in the earlier review recommends what to check for each record. It does not assert that the authors ran this Java command. P009 and P161 report UMAP 0.5.3. Host package versions alone cannot establish which UMAP implementation ran. For P009 retain the distinction between a BBKNN graph and the separate single-batch analysis. For P159 use the projected principal components for the intended group. A new embedding cannot recover a particular published view without its original inputs and settings.
@@ -75,4 +77,4 @@ Every graph had the expected edge set. On the supplied graph with identical inpu
 
 The reference comparisons use random starts for feature matrices and supplied starts for graph tests. Separate Java tests check spectral eigenvectors, disconnected graphs and deterministic output. A sparse eigensolver uses a residual threshold of 10⁻⁷ with at most 96 projections. Small components use seeded positions. Above twice the number of dimensions in disconnected components, Java places the components on a deterministic grid. Signs, rotations and component placement can differ between implementations. Avoid interpreting absolute coordinates or separation between disconnected components as biological measurements.
 
-The tested operation covers unsupervised fitting with Euclidean output. It excludes query projection, supervised fitting, densMAP, approximate neighbor search and automatic preprocessing. The [paper review](../umap-paper-uses.md) preserves the original evidence. The [UMAP paper](https://arxiv.org/abs/1802.03426) describes the method.
+The tested operation covers unsupervised fitting with Euclidean output. It excludes supervised fitting, densMAP, approximate neighbor search and automatic preprocessing. The [paper review](../umap-paper-uses.md) preserves the original evidence. The [UMAP paper](https://arxiv.org/abs/1802.03426) describes the method.

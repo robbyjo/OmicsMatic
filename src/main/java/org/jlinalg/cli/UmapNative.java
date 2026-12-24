@@ -26,7 +26,7 @@ final class UmapNative {
             var o = options(local, Set.of("method","engine","matrix","nodes","graph","knn","knn-mode","components",
                     "neighbors","metric","init","initial","epochs","seed","out","min-dist","spread",
                     "negative-sample-rate","repulsion-strength","learning-rate","local-connectivity",
-                    "set-op-mix-ratio"));
+                    "set-op-mix-ratio","query","reference-embedding","transform-seed","query-knn"));
             return VariantScoreAnalysis.execute("cell-embed","umap",o,out,err,(dir,manifest,warnings) -> {
                 try {
                     embed(o,dir,manifest,warnings);
@@ -43,6 +43,11 @@ final class UmapNative {
 
     private static void embed(Map<String,String> o, Path dir, Map<String,Object> manifest,
                               List<String> warnings) throws IOException {
+        if (o.containsKey("query") || o.containsKey("reference-embedding") || o.containsKey("transform-seed")
+                || o.containsKey("query-knn")) {
+            UmapProject.run(o,dir,manifest,warnings);
+            return;
+        }
         boolean matrix = o.containsKey("matrix");
         boolean ranked = o.containsKey("knn");
         boolean suppliedGraph = o.containsKey("nodes") || o.containsKey("graph");
@@ -159,7 +164,7 @@ final class UmapNative {
         for (var pin : pins.values()) pin.check();
     }
 
-    private static int positions(Path dir, String file, List<String> ids, double[][] x, int d) throws IOException {
+    static int positions(Path dir, String file, List<String> ids, double[][] x, int d) throws IOException {
         String[] header = d == 2 ? new String[]{"obs_id","UMAP1","UMAP2"} : new String[]{"obs_id","UMAP1","UMAP2","UMAP3"};
         int missing = 0;
         try (var t = output(dir,file,header)) {

@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 final class UmapTables {
     private UmapTables() {}
 
-    record Matrix(List<String> ids, double[][] data) {}
+    record Matrix(List<String> ids, List<String> columns, double[][] data) {}
     record Edges(int[] offsets, int[] columns, double[] weights) {}
 
     private static final Pattern NUMBER = Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?");
@@ -51,6 +51,10 @@ final class UmapTables {
     }
 
     static Matrix matrix(Path file, boolean precomputed) throws IOException {
+        return matrix(file, precomputed, null);
+    }
+
+    static Matrix matrix(Path file, boolean precomputed, List<String> queryColumns) throws IOException {
         try (BufferedReader in = FollowupSupport.textReader(file)) {
             String header = in.readLine();
             if (header == null) throw new IOException("Empty UMAP matrix");
@@ -58,7 +62,10 @@ final class UmapTables {
             if (names.length < 2 || !(names[0].equals("obs_id") || names[0].equals("cell")))
                 throw new IOException("Expected obs_id or cell followed by numeric feature columns");
             int columns = names.length - 1;
-            if (precomputed && (long)columns * columns > 16_000_000L)
+            var columnsList = List.copyOf(List.of(names).subList(1, names.length));
+            if (queryColumns != null && !queryColumns.equals(columnsList))
+                throw new IOException("Query columns must match the reference names and order");
+            if (precomputed && queryColumns == null && (long)columns * columns > 16_000_000L)
                 throw new IOException("Precomputed distances exceed 16 million cells. Supply --nodes and --graph");
             var seen = new HashSet<String>();
             for (int j = precomputed ? 1 : 0; j < names.length; j++)
@@ -69,15 +76,18 @@ final class UmapTables {
             for (String line; (line = in.readLine()) != null;) {
                 String[] row = fields(line, names.length);
                 if (!seen.add(label(row[0]))) throw new IOException("Duplicate matrix ID " + row[0]);
-                if (precomputed && (ids.size() >= columns || !names[ids.size()+1].equals(row[0])))
+                if (precomputed && (long)(ids.size()+1)*columns > 16_000_000L)
+                    throw new IOException("Precomputed distances exceed 16 million cells");
+                if (precomputed && queryColumns == null && (ids.size() >= columns || !names[ids.size()+1].equals(row[0])))
                     throw new IOException("Distance row IDs must match column IDs in order. Check row " + (ids.size()+1));
                 ids.add(row[0]);
                 data.add(values(row));
             }
-            if (precomputed && ids.size() != columns)
+            if (precomputed && queryColumns == null && ids.size() != columns)
                 throw new IOException("Precomputed distances must be square. Supply a row for every column ID");
-            if (ids.size() < 2) throw new IOException("UMAP needs at least two observations");
-            return new Matrix(List.copyOf(ids), data.toArray(double[][]::new));
+            if (ids.isEmpty() || queryColumns == null && ids.size() < 2)
+                throw new IOException("Supply at least two reference observations or one query");
+            return new Matrix(List.copyOf(ids), columnsList, data.toArray(double[][]::new));
         }
     }
 
@@ -137,6 +147,10 @@ final class UmapTables {
     // Pass one fixes the query order and width. With all IDs known, the second
     // pass can resolve forward references without storing strings for each edge.
     static Ranked ranked(Path file) throws IOException {
+        return ranked(file, null);
+    }
+
+    static Ranked ranked(Path file, List<String> reference) throws IOException {
         String header = "cell\trank\tneighbor\tdistance";
         var ids = new ArrayList<String>();
         int width = 0, rank = 0;
@@ -159,9 +173,12 @@ final class UmapTables {
             }
         }
         int n = ids.size();
-        if (n < 3 || width < 2 || width >= n || rank != width)
-            throw new IOException("Supply the same 2 to cell count minus 1 neighbors per cell");
+        if (n == 1) width = rank;
+        int vertices = reference == null ? n : reference.size();
+        if (n < (reference == null ? 3 : 1) || width < 2 || width >= vertices || rank != width)
+            throw new IOException("Supply the same 2 to reference count minus 1 neighbors per cell");
         var positions = index(ids);
+        if (reference != null) positions = index(reference);
         int[][] indices = new int[n][width];
         double[][] distances = new double[n][width];
         try (BufferedReader in = FollowupSupport.textReader(file)) {

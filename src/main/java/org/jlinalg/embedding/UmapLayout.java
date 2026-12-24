@@ -107,7 +107,7 @@ public final class UmapLayout {
         var random = new NumpyRandomState(o.seed);
         float[][] points = start(row, col, w, o, supplied, random);
         double[][] initial = copy(points);
-        optimize(row, col, w, max, points, o, random);
+        optimize(row, col, w, max, points, points, o, o.epochs, random);
         double[][] result = copy(points);
         for (int i = 0; i < n; i++) if (row[i] == row[i+1]) Arrays.fill(result[i], Double.NaN);
         return new Result(initial, result, col.length/2);
@@ -202,44 +202,47 @@ public final class UmapLayout {
         }
     }
 
-    private static void optimize(int[] row, int[] col, double[] w, float max, float[][] x,
-                                 Options o, NumpyRandomState rng) {
+    // Shared training and projection schedule. Only training has a single mutable vertex set.
+    static void optimize(int[] row, int[] col, double[] w, float max, float[][] x,
+                         float[][] reference, Options o, int epochs, NumpyRandomState rng) {
+        boolean training = x == reference;
         var sampler = new Sampler(rng);
         double[] step = new double[w.length], positive = new double[w.length], negative = new double[w.length];
         for (int p = 0; p < w.length; p++) {
-            step[p] = o.epochs/(o.epochs*((float)w[p]/max));
+            step[p] = epochs/(epochs*((float)w[p]/max));
             positive[p] = step[p];
             negative[p] = step[p]/o.negativeSampleRate;
         }
         double a = o.curve.a, b = o.curve.b, alpha = o.learningRate;
-        for (int epoch = 0; epoch < o.epochs; epoch++) {
+        for (int epoch = 0; epoch < epochs; epoch++) {
             for (int i = 0; i < x.length; i++) for (int p = row[i]; p < row[i+1]; p++) {
                 if (positive[p] > epoch) continue;
-                float[] u = x[i], v = x[col[p]];
+                float[] u = x[i], v = reference[col[p]];
                 float d = distance(u, v);
                 if (d > 0) {
                     double c = -2*a*b*Math.pow(d, b-1)/(1+a*Math.pow(d,b));
                     for (int j = 0; j < u.length; j++) {
                         double delta = alpha*clip(c*(u[j]-v[j]));
                         u[j] = (float)(u[j] + delta);
-                        v[j] = (float)(v[j] - delta);
+                        if (training) v[j] = (float)(v[j] - delta);
                     }
                 }
                 positive[p] += step[p];
                 double dt = step[p]/o.negativeSampleRate;
                 int count = (int)((epoch-negative[p])/dt);
                 for (int s = 0; s < count; s++) {
-                    int k = sampler.next(x.length);
-                    if (k == i) continue;
-                    float[] target = x[k];
+                    int k = sampler.next(reference.length);
+                    float[] target = reference[k];
                     float squared = distance(u, target);
+                    // A query and a reference row can have the same ordinal but different positions.
+                    if (k == i && squared == 0) continue;
                     double c = squared > 0 ? 2*o.repulsion*b/((0.001+squared)*(1+a*Math.pow(squared,b))) : 0;
                     for (int j = 0; j < u.length; j++)
                         u[j] = (float)(u[j] + alpha*(c > 0 ? clip(c*(u[j]-target[j])) : 4));
                 }
                 negative[p] += count*dt;
             }
-            alpha = o.learningRate*(1-epoch/(double)o.epochs);
+            alpha = o.learningRate*(1-epoch/(double)epochs);
         }
     }
 

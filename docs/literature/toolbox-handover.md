@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Project new observations onto a fixed UMAP](umap-project.md) in Java using feature tables, rectangular distances or ranked reference neighbors. Review ties and disconnected queries before interpreting coordinates.
+
 [Fit stratified LD score regression in Java](ldsc-stratified-panels.md) with `ldsc-tools partitioned`. Combine baseline and target scores, check each trait’s SNP coverage and use the overlap table for overlapping categories.
 
 [Screen pairwise IBD in Java](plink-genome.md) with `plink-tools --task genome`. Choose the PI_HAT cutoff and boundary explicitly. Check unresolved pairs before deciding which samples to keep. Use [KING](plink-king.md) separately for kinship thresholds.
