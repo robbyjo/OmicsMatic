@@ -1,6 +1,6 @@
 # Test and rank fitted DESeq2 coefficients in Java
 
-Use `deseq2-tools wald` to test one unshrunken log2 fold change per feature. One file represents **one complete testing family** for one coefficient or contrast. The Java command needs no R installation. For raw counts, dispersion fitting, contrast estimation, likelihood ratio tests or shrinkage, follow the [original DESeq2 examples](../../examples/deseq2-inference/README.md).
+Use `deseq2-tools wald` to test one unshrunken log2 fold change per feature. One file represents **one complete testing family** for one coefficient or contrast. The Java command needs no R installation. For raw counts and matrix-based Wald or likelihood-ratio tests, use the [count fitting guide](deseq2-fit.md). For formula designs, arbitrary contrasts or shrinkage, follow the [original DESeq2 examples](../../examples/deseq2-inference/README.md).
 
 **Check the fit before using the results.** Keep the original direction of the contrast. Include nonsignificant genes, excluded rows and the original precision. A table of hits alone changes the multiple-testing correction. A missing raw P value and a missing adjusted P value have different meanings.
 

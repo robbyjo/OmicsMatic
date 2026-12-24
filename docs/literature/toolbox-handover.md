@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit count models and compare nested designs](deseq2-fit.md) with `deseq2-tools fit`. Supply dispersions or configure the original DESeq2 package for estimation and optimizer retries. Review missing values and Cook’s exclusions before interpreting results.
+
 [Transfer reference labels and numeric features in Java](seurat-transfer.md) with `seurat-groups transfer`. Find scored anchors from shared coordinates or replay an existing search. Review tied scores and missing label weight before accepting predictions.
 
 [Project new observations onto a fixed UMAP](umap-project.md) in Java using feature tables, rectangular distances or ranked reference neighbors. Review ties and disconnected queries before interpreting coordinates.
