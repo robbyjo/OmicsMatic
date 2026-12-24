@@ -1403,6 +1403,8 @@ public final class JLinAlgCli {
             return GlnexusCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("grnboost2"))
             return GrnBoost2Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gwama-native"))
+            return GwamaNative.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("gwama-sex"))
             return GwamaSex.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("r-stats"))
@@ -1928,6 +1930,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar anndata --help
               java -jar omicsmatic-<version>.jar glnexus --help
               java -jar omicsmatic-<version>.jar grnboost2 --help
+              java -jar omicsmatic-<version>.jar gwama-native --help
               java -jar omicsmatic-<version>.jar gwama-sex --help
               java -jar omicsmatic-<version>.jar r-stats --help
               java -jar omicsmatic-<version>.jar geneoverlap --help

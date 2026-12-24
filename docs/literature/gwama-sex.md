@@ -1,5 +1,7 @@
 # Sex-stratified GWAS meta-analysis in Java
 
+[Pool cohort summaries with GWAMA in Java](gwama-native.md) using `gwama-native`. Choose fixed effects, DerSimonian–Laird random effects, both models or the P074 filters and lead sensitivity analysis. Inspect marker decisions and cohort weights before using results.
+
 Use `gwama-sex` for inverse-variance fixed effects from independent cohort summaries. The native command reports the two single-sex tests, the combined test, the GWAMA two-degree-of-freedom association test and the contrast between sexes. It needs no external executable. The [original workflow](GWAMA_WORKFLOW_DEVELOPMENT.md) remains available for historical behavior, including file parsing, filters and genomic control.
 
 **Check independence and allele orientation first.** Prepare nonoverlapping estimates for the same trait, effect units, genome build and strand. Do not include a combined estimate among its contributing rows. This command cannot detect shared participants. It makes no strand, sample overlap or genomic control correction. A screen identifies rows for further review. It cannot establish independent or novel associations.
