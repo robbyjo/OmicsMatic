@@ -547,6 +547,9 @@ final class OmicsCatalogCli {
                     + "For P130 use --prefer-group NACC after confirming shared identities. "
                     + "Inspect the second-ID export separately. See docs/literature/king-cohorts.md. "
                     + "For a native kinship screen use plink-tools --task king --help.";
+            case "hail" -> "For eligible inputs, check the Hail runtime and supported operations. See docs/literature/HAIL_WORKFLOWS.md. "
+                    + "For P191 after liftover and external raw scoring, use prs-validation calibrate with separate "
+                    + "AoUPRS sums and supplied ancestry PCs. See docs/literature/prs-calibration.md.";
             case "plink2" -> ADC + "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
                     + "For P249 review the chromosome 1 panel. For P191 use --algorithm approx --components 20 "
                     + "with --pca-missing mean, a declared seed and an explicit residual limit. Check panel size "

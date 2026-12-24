@@ -4,6 +4,8 @@
 
 [Review KING matches across cohorts](../king-cohorts.md) with the native Java selector or a private KING 2.2.7 installation. For P130 compare the second-ID export with confirmed overlap before excluding records.
 
+[Calibrate six polygenic scores](../prs-calibration.md) using the supplied ancestry PCs for P191. The command reads raw score sums, fits a mean and variance for each participant and summarizes observed prevalence by decile.
+
 [Check X and Y calls in Java](../plink-sexcheck.md) on a screened genotyping panel. P203 uses Y counts. SPARK combines flagged samples with heterozygosity outliers. Check the original sample roster before applying any exclusions.
 
 [Fit PC-AiR in Java](../pcair-native.md) for cohorts with relatives. Use KING estimates or a supplied matrix, check which samples define the axes and review projection coverage.

@@ -1,5 +1,7 @@
 # Validate fixed polygenic scores in independent cohorts
 
+[Calibrate six polygenic scores](prs-calibration.md) using the supplied ancestry PCs for P191. The command reads raw score sums, fits a mean and variance for each participant and summarizes observed prevalence by decile.
+
 If you already have validation estimates for multiple traits, [compare models on matched traits](prs-comparison.md). The worked analysis uses Tables S9–S14 of R037.
 
 [The R037 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12675292/) assessed discrimination in external cohorts, including an All of Us analysis. This local Java command compares binary outcomes with fixed predictions on authorized data. It also checks published summary estimates. The command does not access the All of Us Researcher Workbench, retrieve records, assign ancestry, calculate scores from genotypes or fit a new model. The original controlled participant analysis remains unverified.

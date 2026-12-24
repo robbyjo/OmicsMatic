@@ -1,0 +1,190 @@
+{
+  "study": "P191",
+  "method": "Native Gaussian PC-dependent mean and log-variance calibration of six supplied scores and prevalence deciles.",
+  "scope": "Synthetic validation only. No All of Us participant data, liftover or raw genotype scoring were used.",
+  "paper_notes_sha256": "40c1e369c368909192e064941ae84dd30667c5fe7ceaec2a35834128c160d684",
+  "notebook": "https://raw.githubusercontent.com/asgarilab/SDoH-GeneticRisk-Biobank-MCA/1067e192b0fb6182ec2f8f58bf1eb282e0090cfb/h_analysis_of_survey_data_and_regressions.ipynb",
+  "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
+  "dplyr": "1.2.1",
+  "optimizer": {
+    "url": "https://raw.githubusercontent.com/wch/r-source/tags/R-4-6-1/src/appl/optim.c",
+    "sha256": "dfb9b0fc55dd7b66d70fa64ecf734ce2e242ed98ff244ba54322018a498f5e0e"
+  },
+  "validation": {
+    "controls": {
+      "example": {
+        "score": {
+          "rows": 492,
+          "checked": 2455,
+          "missing": 497,
+          "maximum_absolute_error": 4.8117440587525095e-11
+        },
+        "fit": {
+          "rows": 6,
+          "checked": 6,
+          "missing": 0,
+          "maximum_absolute_error": 4.831690603168681e-13
+        },
+        "parameters": {
+          "rows": 66,
+          "checked": 132,
+          "missing": 0,
+          "maximum_absolute_error": 3.703370943242135e-12
+        },
+        "deciles": {
+          "rows": 60,
+          "checked": 300,
+          "missing": 0,
+          "maximum_absolute_error": 7.976286298116975e-12
+        },
+        "optimizer_count_differences": 1,
+        "iteration_limits": [],
+        "matched_layouts": true
+      },
+      "ties": {
+        "score": {
+          "rows": 1216,
+          "checked": 6067,
+          "missing": 1229,
+          "maximum_absolute_error": 1.021405182655144e-14
+        },
+        "fit": {
+          "rows": 6,
+          "checked": 6,
+          "missing": 0,
+          "maximum_absolute_error": 4.547473508864641e-13
+        },
+        "parameters": {
+          "rows": 66,
+          "checked": 132,
+          "missing": 0,
+          "maximum_absolute_error": 3.9968028886505635e-15
+        },
+        "deciles": {
+          "rows": 60,
+          "checked": 300,
+          "missing": 0,
+          "maximum_absolute_error": 4.440892098500626e-15
+        },
+        "optimizer_count_differences": 0,
+        "iteration_limits": [],
+        "matched_layouts": true
+      },
+      "small-pcs": {
+        "score": {
+          "rows": 2012,
+          "checked": 10038,
+          "missing": 2034,
+          "maximum_absolute_error": 1.8207657603852567e-14
+        },
+        "fit": {
+          "rows": 6,
+          "checked": 6,
+          "missing": 0,
+          "maximum_absolute_error": 4.547473508864641e-13
+        },
+        "parameters": {
+          "rows": 66,
+          "checked": 132,
+          "missing": 0,
+          "maximum_absolute_error": 1.3589129821411916e-13
+        },
+        "deciles": {
+          "rows": 60,
+          "checked": 300,
+          "missing": 0,
+          "maximum_absolute_error": 8.215650382226158e-15
+        },
+        "optimizer_count_differences": 0,
+        "iteration_limits": [],
+        "matched_layouts": true
+      },
+      "uneven": {
+        "score": {
+          "rows": 492,
+          "checked": 2455,
+          "missing": 497,
+          "maximum_absolute_error": 8.202771795140507e-12
+        },
+        "fit": {
+          "rows": 6,
+          "checked": 6,
+          "missing": 0,
+          "maximum_absolute_error": 6.30961949354969e-12
+        },
+        "parameters": {
+          "rows": 66,
+          "checked": 132,
+          "missing": 0,
+          "maximum_absolute_error": 2.1324808585632127e-10
+        },
+        "deciles": {
+          "rows": 60,
+          "checked": 300,
+          "missing": 0,
+          "maximum_absolute_error": 6.121769757783113e-13
+        },
+        "optimizer_count_differences": 0,
+        "iteration_limits": [
+          "ckd",
+          "coronary_heart_disease",
+          "hypercholesterolemia",
+          "breast_cancer",
+          "prostate_cancer"
+        ],
+        "matched_layouts": true
+      }
+    },
+    "checks": {
+      "missing": "SKIP3",
+      "duplicate": "FAIL2",
+      "constant": "FAIL2",
+      "bad-case": "FAIL2",
+      "partial": "FAIL2"
+    },
+    "notebook_sha256": "93c268d9dfe41e6d6faaa8f1fd718b1708b3d4e091f451469054e9c27d91b638",
+    "cell_sha256": {
+      "59": "d6904c8291ab8078531cc641331494663c1895ebd77fa51521b4e5936e124300",
+      "62": "815b3242460048b029d8138945f1eeb0d786abfa2d61ec46e83c9e30dac1162e",
+      "97": "c639fa5e5300837461fa014827d9a1fc2d3b27aee54647b984993d98f294ad20"
+    },
+    "reference_sha256": "be200ca28e7a0f96890fb91f3ea4d12b931b8231e30b073b022beffed457922a",
+    "verifier_sha256": "14f9e0e8c86eb5a621cf6e99281576ef29f684d1eaa217f0d2bfc7d210b8cc39",
+    "historical_cohort_reproduced": false
+  },
+  "scale": {
+    "score": {
+      "rows": 171614,
+      "checked": 856184,
+      "missing": 173500,
+      "maximum_absolute_error": 1.2040146657454898e-10
+    },
+    "fit": {
+      "rows": 6,
+      "checked": 6,
+      "missing": 0,
+      "maximum_absolute_error": 1.4551915228366852e-10
+    },
+    "parameters": {
+      "rows": 66,
+      "checked": 132,
+      "missing": 0,
+      "maximum_absolute_error": 1.1200095295649248e-09
+    },
+    "deciles": {
+      "rows": 60,
+      "checked": 300,
+      "missing": 0,
+      "maximum_absolute_error": 4.1167069753100805e-13
+    },
+    "optimizer_count_differences": 0,
+    "iteration_limits": []
+  },
+  "scale_script_sha256": "a0b68d403f4d625503331782a5bbfc1b42809d5210fb76cb300a87ea38e0cd7c",
+  "scale_input_rows": 171635,
+  "scale_input_sha256": "e0a9c412d647afb8e70a4d79c9242d8093c6e75f64a932d17a59720535254fc4",
+  "differences": [
+    "Prostate cancer, example. Java used 119 function evaluations and R used 118. Both used 29 gradient evaluations.",
+    "Five of the six intentionally ill-scaled fits reached the gradient limit in both packages and R. These fits are provisional."
+  ]
+}

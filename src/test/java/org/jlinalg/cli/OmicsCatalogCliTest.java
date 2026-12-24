@@ -1873,6 +1873,17 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"P191,hail"})
+    void p191PreservesTheSeparateScoringAndCalibrationSteps(String paper,String tool)throws IOException {
+        run(0,"--paper",paper,"--id",tool);
+        assertEquals(1,totals().get("observations"));
+        var commands=read("tools.tsv");
+        assertTrue(commands.contains("prs-validation calibrate"));
+        assertTrue(commands.contains("AoUPRS sums and supplied ancestry PCs"));
+        assertTrue(commands.contains("docs/literature/prs-calibration.md"));
+    }
+
+    @ParameterizedTest
     @CsvSource({"P130","P168","R042"})
     void kingCandidateReviewIsSeparateFromAutomaticRemoval(String paper)throws IOException {
         run(0,"--paper",paper,"--id","king");
