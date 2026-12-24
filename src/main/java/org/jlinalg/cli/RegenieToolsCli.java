@@ -22,7 +22,7 @@ final class RegenieToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err){
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try{
-            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.addAll(Set.of("loco","sex-specific","skip-dosage-comp","x-profile"));allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
+            var allowed=new HashSet<>(COMMON);allowed.addAll(FIT);allowed.addAll(TEST);allowed.addAll(GENES);allowed.addAll(Set.of("pred-list","loco","sex-specific","skip-dosage-comp","x-profile"));allowed.add("approx-carriers");allowed.addAll(Set.of("vc-tests","vc-mac-thr","combine-masks",
                     "site-maf-lt","min-homs","require-minor","adjust","min-info","info-gt","panel-qc"));
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
@@ -255,6 +255,14 @@ final class RegenieToolsCli {
           --mask-rule max|sum|comphet --aaf-bins CSV [--test additive|dominant|recessive]
           Native quantitative gene masks, including singletons. Sum requires additive coding.
           Read membership.tsv and excluded.tsv alongside results.tsv. See docs/literature/regenie-burden.md.
+
+        regenie-tools --method qt-java --genotypes BED_PREFIX --phenotype-columns NAME1,NAME2,...
+          --allele-order first|last --min-mac N --out NEW [--sex-specific male|female]
+          --model FIT_DIR --genome-build b37|b38 (all fitted traits in fitted order)
+          OR --phenotypes FILE --pred-list FILE --missing complete|per-trait [--rint true|false]
+            [--covariates FILE --covariate-columns CSV [--categorical CSV]]
+          Multi-trait additive autosomal BED. List one TRAIT PATH per line, relative to the list.
+          Verify the step-1 scale and sample counts in traits.tsv. See docs/literature/regenie-multi.md.
 
         regenie-tools --method qt-java --genotypes BED_PREFIX --phenotype-columns NAME
           --allele-order first|last --min-mac COUNT --out NEW_DIR

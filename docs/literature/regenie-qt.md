@@ -1,5 +1,7 @@
 # Test quantitative traits with REGENIE predictions in Java
 
+For two or more quantitative phenotypes, [test multiple traits in one BED scan](regenie-multi.md). Keep the fitted roster and missingness policy. The single-phenotype instructions below take one LOCO file.
+
 [Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.
 
 [Test imputed BGEN probabilities](regenie-bgen.md) with matched REGENIE predictions. Check allele order, Oxford sample IDs and INFO. Review the 2.2.4 sex assignment warning before comparing historical results.

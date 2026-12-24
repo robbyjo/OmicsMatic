@@ -1,0 +1,806 @@
+{
+  "three_trait_check": {
+    "counts": [
+      {
+        "TRAIT": "Y3",
+        "N": "383",
+        "TESTED": "500",
+        "EXCLUDED": "0"
+      },
+      {
+        "TRAIT": "Y1",
+        "N": "411",
+        "TESTED": "500",
+        "EXCLUDED": "0"
+      },
+      {
+        "TRAIT": "Y2",
+        "N": "435",
+        "TESTED": "500",
+        "EXCLUDED": "0"
+      }
+    ],
+    "java_sha256": "ebc634905a28eb0cdc56be4741a977977a6b9f719ab71d3d3db1294849fcb6b2",
+    "observations": 1500,
+    "control": {
+      "Y3": "c1a93ab40167455b0af22db1c7686ec2dcede6cc12197f6ea102c4f25cae9299",
+      "Y1": "c7d09f1e66469a4c20eb5bd5f7b57e72b4e61a7e315fceeddbe596f653198902",
+      "Y2": "9beaa4e633ad39d1d878fc8e1245588aaba017e6b381a4f46f10a3f6e895a801"
+    },
+    "max_abs_errors": {
+      "Y3": {
+        "A1FREQ": 4.960835509e-07,
+        "BETA": 4.9771305896e-07,
+        "SE": 4.959638666e-07,
+        "CHISQ": 4.969013636e-06,
+        "LOG10P": 4.9182009008e-06
+      },
+      "Y1": {
+        "A1FREQ": 4.9878345498e-07,
+        "BETA": 4.7318427335e-07,
+        "SE": 4.6064269551e-07,
+        "CHISQ": 7.205137214e-06,
+        "LOG10P": 4.6437755666e-06
+      },
+      "Y2": {
+        "A1FREQ": 4.942528736e-07,
+        "BETA": 4.8754937007e-07,
+        "SE": 4.7539153895e-07,
+        "CHISQ": 3.1007540299e-05,
+        "LOG10P": 4.9611569676e-06
+      }
+    }
+  },
+  "workflow": "regenie-tools qt-java multiple quantitative phenotypes, additive autosomal BED",
+  "scope": "Original 4.1.3 example data with controlled missingness. No study cohort, legacy-version or joint multivariate test validation.",
+  "paper_methods": [
+    {
+      "paper_id": "P152",
+      "pmcid": "PMC11549045",
+      "doi": "10.1038/s41588-024-01930-4",
+      "sha256": "bc965eaa9a8c4d6ba8de635070df632a6a1ce9b16a64513884cb8f926518427a",
+      "regenie_gwas_version": "3.1.1",
+      "methods_evidence": [
+        {
+          "body_paragraph": 39,
+          "section_path": [
+            "Sec9",
+            "Sec17",
+            "Sec20"
+          ],
+          "paragraph_sha256": "e478cc526bb74577f7cf5ed8a1630780e61973656aaaf38b89ce0d63c5f8676a",
+          "paraphrase": "The UK Biobank panel included 80 quantitative and 20 binary traits. Each quantitative trait underwent a rank-based inverse normal transformation."
+        },
+        {
+          "body_paragraph": 41,
+          "section_path": [
+            "Sec9",
+            "Sec22"
+          ],
+          "paragraph_sha256": "e22e1079d3c86fb57ab2e0f04e8263c022cc6d2e19c27353205c5d7bf0ad296e",
+          "paraphrase": "The authors fit a whole-genome model per trait on array genotypes in REGENIE 3.1.1. Step 2 included the predictors, age, age squared, sex, an age-by-sex interaction and ten ancestry PCs."
+        },
+        {
+          "body_paragraph": 42,
+          "section_path": [
+            "Sec9",
+            "Sec22",
+            "Sec23"
+          ],
+          "paragraph_sha256": "b1a5a80b1990e3f9d35f774b7b17544ecb70087e9d4992c4964f0e035c32760f",
+          "paraphrase": "The authors tested variants with minor allele count at least five separately on each platform."
+        }
+      ]
+    },
+    {
+      "paper_id": "R010",
+      "pmcid": "PMC12513840",
+      "doi": "10.1038/s41588-025-02355-3",
+      "sha256": "15343d460d007d7a302fee280899556befdf63fc90548195fcf18a99ea5336a9",
+      "regenie_gwas_version": "3.2.5",
+      "methods_evidence": [
+        {
+          "body_paragraph": 45,
+          "section_path": [
+            "Sec16",
+            "Sec20"
+          ],
+          "paragraph_sha256": "ec60827e7cca2bd79b0c80472219fffc35bc06e58d80bb244c0d6e161d331b90",
+          "paraphrase": "The additive GWAS covered 249 NMR traits in three ancestry groups with complete data. REGENIE 3.2.5 produced per-trait LOCO predictions for individual variant testing with age, sex and ten genetic PCs."
+        },
+        {
+          "body_paragraph": 68,
+          "section_path": [
+            "Sec16",
+            "Sec28"
+          ],
+          "paragraph_sha256": "b569e3da186b9e1345dc5371720e12d1d4ea51fe3a88d1e2be5d13e543f9f1f7",
+          "paraphrase": "The separate exome rare-variant analyses of the same panel used REGENIE 3.1.1, including LOCO predictions with and without common-signal adjustment."
+        }
+      ]
+    },
+    {
+      "paper_id": "R042",
+      "pmcid": "PMC13391353",
+      "doi": "10.1038/s41586-026-10532-5",
+      "sha256": "ba1393fe5055ea0deb5e730a85c8e5c3431ba05e192597c9df9c46fd0b9b6b0c",
+      "regenie_gwas_version": "3.1.1",
+      "methods_evidence": [
+        {
+          "body_paragraph": 34,
+          "section_path": [
+            "Sec11",
+            "Sec14"
+          ],
+          "paragraph_sha256": "c6ef29eda0a478b3262f3174192380ad00e96040feb31151b22227d3cc757ccf",
+          "paraphrase": "The investigators excluded participants missing more than five metabolic measurements and inverse-normalized each of 249 traits in the Estonian and UK biobanks."
+        },
+        {
+          "body_paragraph": 35,
+          "section_path": [
+            "Sec11",
+            "Sec15"
+          ],
+          "paragraph_sha256": "0145cc7ccfe52fc498e82532e7b267b241ab5edb72aa55ca6b918cf39538d1e8",
+          "paraphrase": "REGENIE 3.1.1 tested seven ancestry groups separately. The models included sex, age, age squared and 10 Estonian or 20 UK PCs. Step 2 used linear regression on imputed variants with minor allele count at least 20 and INFO at least 0.6."
+        }
+      ]
+    },
+    {
+      "paper_id": "R051",
+      "pmcid": "PMC12256796",
+      "doi": "10.1016/j.ajhg.2025.04.004",
+      "sha256": "5968498f6482b60002fcaa7fd65a4b2ccca894eb091afde15841ad88cd0529b0",
+      "regenie_gwas_version": "2.2.4",
+      "methods_evidence": [
+        {
+          "body_paragraph": 22,
+          "section_path": [
+            "sec2",
+            "sec2.3"
+          ],
+          "paragraph_sha256": "9c8a8bb59b12b4969df2a436a6941e48c5d168201f516b82c747b3acc1b44169",
+          "paraphrase": "The main UK Biobank GWAS used BOLT-LMM."
+        },
+        {
+          "body_paragraph": 23,
+          "section_path": [
+            "sec2",
+            "sec2.4"
+          ],
+          "paragraph_sha256": "9b3b983cd6e13727e57183090ef717ad9046b108be519f27bb98054e8ed809ae",
+          "paraphrase": "FinnGen release 10 validation used REGENIE 2.2.4 for sex-specific GWAS of height, BMI and weight."
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "executable_sha256": "f5436f32547184fbfbd80e1b2bb484003ab37208442e6a0c9c8ddc848cd92b76",
+    "profile": "cygwin",
+    "sources": {
+      "url": "https://codeload.github.com/rgcgithub/regenie/tar.gz/refs/tags/v4.1.3",
+      "bytes": 10013825,
+      "sha256": "5a8ea6ce8a89693cbd272dd64290d361285e0aa858376d25c29284dc58a57b0d"
+    },
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749"
+    }
+  },
+  "reference_source_sha256": {
+    "Pheno.cpp": "3b8a80929be48e8fe94c3f88d513817bda319d06952e46c653b8db8c2f73ee99",
+    "Geno.cpp": "bb1844f5dfa82aa95a9e3e754c916945870b2924bcc1da0034dcc50a34346dca",
+    "Data.cpp": "e40b5058a862f52115e2b5173df1bc62d280cbc4329a4bcb451d1a8d22d72bc2",
+    "Regenie.hpp": "5d607da565bbc3684cadb0b79cc94cf1d15abfa3dcaada5f16a1a606201be3f6",
+    "Step2_Models.cpp": "bcba1f3f763d53412d426d3c91448f428f9ea234ced777842c8112f5232d006f"
+  },
+  "reference_generator_sha256": "5b8c2cabd65b2a4906562cc33dd6b0d41fce6a431c2271db41bf080c6d255452",
+  "cases": [
+    {
+      "name": "full",
+      "missing": "per-trait",
+      "rint": false,
+      "allele_order": "last",
+      "min_mac": 1,
+      "rows": {
+        "Y1": 500,
+        "Y2": 500
+      },
+      "commands": [
+        [
+          "--step",
+          "1",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--cv",
+          "5",
+          "--lowmem",
+          "--lowmem-prefix",
+          "lowmem",
+          "--use-relative-path",
+          "--out",
+          "fit"
+        ],
+        [
+          "--step",
+          "2",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--minMAC",
+          "1",
+          "--pred",
+          "predictions.list",
+          "--out",
+          "assoc"
+        ]
+      ],
+      "sha256": {
+        "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+        "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+        "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+        "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+        "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749",
+        "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+        "Y1.loco": "a5554d5646a6fab1e857979cf1aa81e0ee8233ec2a0974ecc84934dbb1323045",
+        "Y1.regenie": "45b78c22cca8067f4e3fe38c65d2d1be8ab3b5220c53ab71e3523dfd1056e32c",
+        "Y2.loco": "14d9945c4c2ea709355886a1e9495c5c2227329f7012be091fd707b8cc9ba1fb",
+        "Y2.regenie": "1302dd003a075e96cce804170a553ca6f4e4907f5baf0c4b8db2d9164aabfeb5"
+      }
+    },
+    {
+      "name": "strict",
+      "missing": "complete",
+      "rint": false,
+      "allele_order": "last",
+      "min_mac": 1,
+      "rows": {
+        "Y1": 500,
+        "Y2": 500
+      },
+      "commands": [
+        [
+          "--step",
+          "1",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--strict",
+          "--cv",
+          "5",
+          "--lowmem",
+          "--lowmem-prefix",
+          "lowmem",
+          "--use-relative-path",
+          "--out",
+          "fit"
+        ],
+        [
+          "--step",
+          "2",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--strict",
+          "--minMAC",
+          "1",
+          "--pred",
+          "predictions.list",
+          "--out",
+          "assoc"
+        ]
+      ],
+      "sha256": {
+        "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+        "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+        "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+        "phenotype.txt": "ab07f120257be46ac1a0ed7168f41144c7120ce1150f732b94b558f89e184ef5",
+        "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+        "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+        "Y1.loco": "d504ee79ba1edbfbd34df563cba2fddb5c857c47804d67b421612a45337e442f",
+        "Y1.regenie": "86dd24823a868ee834f2be79bf3acd0ad8c61f86ea8a66573f73f016008e1313",
+        "Y2.loco": "fb5ad590100204dad348eb3c0344dd059b28cf4806bfac9c8b1a98c405ee7f56",
+        "Y2.regenie": "9a18579949bf03fd70c9f5dbb74256b5ed9ffbbf3b3411204d1f8743672381d3"
+      }
+    },
+    {
+      "name": "per_trait",
+      "missing": "per-trait",
+      "rint": false,
+      "allele_order": "last",
+      "min_mac": 1,
+      "rows": {
+        "Y1": 500,
+        "Y2": 500
+      },
+      "commands": [
+        [
+          "--step",
+          "1",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--cv",
+          "5",
+          "--lowmem",
+          "--lowmem-prefix",
+          "lowmem",
+          "--use-relative-path",
+          "--out",
+          "fit"
+        ],
+        [
+          "--step",
+          "2",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--minMAC",
+          "1",
+          "--pred",
+          "predictions.list",
+          "--out",
+          "assoc"
+        ]
+      ],
+      "sha256": {
+        "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+        "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+        "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+        "phenotype.txt": "ab07f120257be46ac1a0ed7168f41144c7120ce1150f732b94b558f89e184ef5",
+        "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+        "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+        "Y1.loco": "7925301ec13b055c348bb245db96b706ba6837d94331f1ce721b1720791f1246",
+        "Y1.regenie": "a29e5fb366a6796ca1db5424b39965f437e3dbc9944958a64eb7a6acfbfc98ad",
+        "Y2.loco": "f954907d937b73deb06a07a5b8a26909d95a688be6b858cf0c6715cc978fd755",
+        "Y2.regenie": "71e6c5871f65fbe6ca320628c5b24388346d63e42791a16b9c4d487273a9da7a"
+      }
+    },
+    {
+      "name": "rint",
+      "missing": "per-trait",
+      "rint": true,
+      "allele_order": "last",
+      "min_mac": 1,
+      "rows": {
+        "Y1": 500,
+        "Y2": 500
+      },
+      "commands": [
+        [
+          "--step",
+          "1",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--apply-rint",
+          "--cv",
+          "5",
+          "--lowmem",
+          "--lowmem-prefix",
+          "lowmem",
+          "--use-relative-path",
+          "--out",
+          "fit"
+        ],
+        [
+          "--step",
+          "2",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--apply-rint",
+          "--minMAC",
+          "1",
+          "--pred",
+          "predictions.list",
+          "--out",
+          "assoc"
+        ]
+      ],
+      "sha256": {
+        "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+        "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+        "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+        "phenotype.txt": "ab07f120257be46ac1a0ed7168f41144c7120ce1150f732b94b558f89e184ef5",
+        "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+        "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+        "Y1.loco": "3fa470ad7058f19839d89ccc767951f5615308da660e0da31bc5219b9b2db03a",
+        "Y1.regenie": "9762401e61133e716779d94a583306b994fa2dccabbb692fbfdfbc9f4fd769e3",
+        "Y2.loco": "29e3433557439d5c0fdb677c62ff6b6b2eb6116204ba3bd3fe812f232f329f7a",
+        "Y2.regenie": "bc450639446d2366f89283bdcbc981f760ee659fae6f0ff731e8c477579667c1"
+      }
+    },
+    {
+      "name": "masked",
+      "missing": "per-trait",
+      "rint": false,
+      "allele_order": "first",
+      "min_mac": 50,
+      "rows": {
+        "Y1": 487,
+        "Y2": 489
+      },
+      "commands": [
+        [
+          "--step",
+          "1",
+          "--bed",
+          "train",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--ref-first",
+          "--cv",
+          "5",
+          "--lowmem",
+          "--lowmem-prefix",
+          "lowmem",
+          "--use-relative-path",
+          "--out",
+          "fit"
+        ],
+        [
+          "--step",
+          "2",
+          "--bed",
+          "example_3chr",
+          "--phenoFile",
+          "phenotype.txt",
+          "--phenoColList",
+          "Y1,Y2",
+          "--covarFile",
+          "covariates.txt",
+          "--covarColList",
+          "V1,V2,V3",
+          "--bsize",
+          "100",
+          "--threads",
+          "1",
+          "--seed",
+          "17",
+          "--ref-first",
+          "--minMAC",
+          "50",
+          "--pred",
+          "predictions.list",
+          "--out",
+          "assoc"
+        ]
+      ],
+      "sha256": {
+        "example_3chr.bed": "3c2f74d55d2680fb5e99db64eef7c8d651d3ed9a59aae1ecc34724579ea013b4",
+        "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+        "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+        "phenotype.txt": "ab07f120257be46ac1a0ed7168f41144c7120ce1150f732b94b558f89e184ef5",
+        "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+        "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+        "Y1.loco": "7925301ec13b055c348bb245db96b706ba6837d94331f1ce721b1720791f1246",
+        "Y1.regenie": "59d0c93707f4208bc1b2a56e1f00405be5ef05f90397a6fb4a15037f4f94ec28",
+        "Y2.loco": "f954907d937b73deb06a07a5b8a26909d95a688be6b858cf0c6715cc978fd755",
+        "Y2.regenie": "1d9bb04c2df2f47ea4f7322cf0be001be5fa90b8169054d2933a065f2fcfcb78"
+      }
+    }
+  ],
+  "jar_sha256": {
+    "public": "f6f65987a109a18c96ae522d1a104f402e3bb0d7e176a044985626de6d2f65bf",
+    "integrated": "c7dff7f8d5d53d9dfb89cc18d14d4e94fa04903d29279e59bf868f226a05773f"
+  },
+  "tested_input_modes": [
+    "external predictions.list",
+    "sealed fit from original REGENIE 4.1.3"
+  ],
+  "identical_output_tables": true,
+  "comparison": {
+    "total_rows": 4976,
+    "total_excluded": 24,
+    "traits": {
+      "Y1": {
+        "rows": 2487,
+        "excluded": 13
+      },
+      "Y2": {
+        "rows": 2489,
+        "excluded": 11
+      }
+    },
+    "max_abs_errors": {
+      "A1FREQ": 4.9878345498e-07,
+      "BETA": 4.9960124137e-07,
+      "SE": 4.958034829e-07,
+      "CHISQ": 4.900340104e-05,
+      "LOG10P": 4.9977671826e-06
+    },
+    "results": [
+      {
+        "case": "full",
+        "trait": "Y1",
+        "samples": 500,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 0.0,
+          "BETA": 4.8269548638e-07,
+          "SE": 4.958034829e-07,
+          "CHISQ": 4.988369241e-06,
+          "LOG10P": 4.9847924903e-06
+        }
+      },
+      {
+        "case": "full",
+        "trait": "Y2",
+        "samples": 500,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 0.0,
+          "BETA": 4.9617720554e-07,
+          "SE": 4.9027153812e-07,
+          "CHISQ": 4.9841728617e-06,
+          "LOG10P": 4.9922310571e-06
+        }
+      },
+      {
+        "case": "strict",
+        "trait": "Y1",
+        "samples": 373,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 4.9597855227e-07,
+          "BETA": 4.9960124137e-07,
+          "SE": 4.2239821246e-07,
+          "CHISQ": 4.900340104e-05,
+          "LOG10P": 4.9913596652e-06
+        }
+      },
+      {
+        "case": "strict",
+        "trait": "Y2",
+        "samples": 373,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 4.9597855227e-07,
+          "BETA": 4.9932565168e-07,
+          "SE": 4.4074016117e-07,
+          "CHISQ": 4.9616037716e-06,
+          "LOG10P": 4.9817624908e-06
+        }
+      },
+      {
+        "case": "per_trait",
+        "trait": "Y1",
+        "samples": 411,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 4.9878345498e-07,
+          "BETA": 4.9926738567e-07,
+          "SE": 2.709459546e-07,
+          "CHISQ": 4.9698772174e-06,
+          "LOG10P": 4.6538137754e-06
+        }
+      },
+      {
+        "case": "per_trait",
+        "trait": "Y2",
+        "samples": 435,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 4.942528736e-07,
+          "BETA": 4.9678205966e-07,
+          "SE": 3.5784400837e-07,
+          "CHISQ": 4.9778419724e-06,
+          "LOG10P": 4.9278736726e-06
+        }
+      },
+      {
+        "case": "rint",
+        "trait": "Y1",
+        "samples": 411,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 4.9878345498e-07,
+          "BETA": 4.981089628e-07,
+          "SE": 4.5772363487e-07,
+          "CHISQ": 4.9347625549e-06,
+          "LOG10P": 4.9549347641e-06
+        }
+      },
+      {
+        "case": "rint",
+        "trait": "Y2",
+        "samples": 435,
+        "rows": 500,
+        "excluded": 0,
+        "max_abs_errors": {
+          "A1FREQ": 4.942528736e-07,
+          "BETA": 4.7691780729e-07,
+          "SE": 4.7693180495e-07,
+          "CHISQ": 4.981827891e-06,
+          "LOG10P": 4.9380152161e-06
+        }
+      },
+      {
+        "case": "masked",
+        "trait": "Y1",
+        "samples": 411,
+        "rows": 487,
+        "excluded": 13,
+        "max_abs_errors": {
+          "A1FREQ": 4.973544973e-07,
+          "BETA": 4.9628260102e-07,
+          "SE": 4.98916325e-08,
+          "CHISQ": 4.9580605487e-06,
+          "LOG10P": 4.912959327e-06
+        }
+      },
+      {
+        "case": "masked",
+        "trait": "Y2",
+        "samples": 435,
+        "rows": 489,
+        "excluded": 11,
+        "max_abs_errors": {
+          "A1FREQ": 4.975124378e-07,
+          "BETA": 4.9650930743e-07,
+          "SE": 4.9986596407e-08,
+          "CHISQ": 4.9405042982e-06,
+          "LOG10P": 4.9977671826e-06
+        }
+      }
+    ],
+    "sha256": {
+      "cases.json": "e5eb47e94bbe1e51058addda16e6d5d434175410eb7151483532f51fa26cb0ac",
+      "multi_verify.py": "3ddec95b9d8c076d600697741a9464a683a5ae40932e80d5265f81d27b261ed5",
+      "verify.py": "8fe4ef998a965c5a7bcace061bc4219ac58cbdc955f7ea3969c14c37c05082f1",
+      "full/Y1.regenie": "45b78c22cca8067f4e3fe38c65d2d1be8ab3b5220c53ab71e3523dfd1056e32c",
+      "full/Y2.regenie": "1302dd003a075e96cce804170a553ca6f4e4907f5baf0c4b8db2d9164aabfeb5",
+      "full/results.tsv": "8b45062623e7196f6b4db24b0de9f021206c107d5aa7300b9f84dc1eefc0d948",
+      "full/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+      "full/traits.tsv": "2f8b4cd8a1fcc790c490ecf3d973e0ee594868b74ed8ca1b887ae390bcf3fdce",
+      "strict/Y1.regenie": "86dd24823a868ee834f2be79bf3acd0ad8c61f86ea8a66573f73f016008e1313",
+      "strict/Y2.regenie": "9a18579949bf03fd70c9f5dbb74256b5ed9ffbbf3b3411204d1f8743672381d3",
+      "strict/results.tsv": "3d87bdccc3975e391e928f55f8674c0e977f6d6483d64253a58e3a6d8acfb9a5",
+      "strict/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+      "strict/traits.tsv": "acbc7f8b2491f724b128f1b177a5a69e61b4a02d8f069b037c8c2ecd43a17bed",
+      "per_trait/Y1.regenie": "a29e5fb366a6796ca1db5424b39965f437e3dbc9944958a64eb7a6acfbfc98ad",
+      "per_trait/Y2.regenie": "71e6c5871f65fbe6ca320628c5b24388346d63e42791a16b9c4d487273a9da7a",
+      "per_trait/results.tsv": "fa77515f0ab9531d3da05cce3beed54e1e2a7f18c4d4804efba9988d3bda79d1",
+      "per_trait/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+      "per_trait/traits.tsv": "4405cd71faded332b292a7a1020e6985e873cd9ca4c93ba12e9e9b8d0e3c388c",
+      "rint/Y1.regenie": "9762401e61133e716779d94a583306b994fa2dccabbb692fbfdfbc9f4fd769e3",
+      "rint/Y2.regenie": "bc450639446d2366f89283bdcbc981f760ee659fae6f0ff731e8c477579667c1",
+      "rint/results.tsv": "f96908745a44541af61d146332c55dc44a83a47620c4cfeb6ba566ac07163668",
+      "rint/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+      "rint/traits.tsv": "4405cd71faded332b292a7a1020e6985e873cd9ca4c93ba12e9e9b8d0e3c388c",
+      "masked/Y1.regenie": "59d0c93707f4208bc1b2a56e1f00405be5ef05f90397a6fb4a15037f4f94ec28",
+      "masked/Y2.regenie": "1d9bb04c2df2f47ea4f7322cf0be001be5fa90b8169054d2933a065f2fcfcb78",
+      "masked/results.tsv": "20232b245fb3c0df1904a454c15beb513b5917fbc8bd516d62b16a3669198e28",
+      "masked/excluded.tsv": "eac50e7cd198d31e107d458d35237de3f91b881bf5cc5660844369271117ef4b",
+      "masked/traits.tsv": "b5c78995f0d35cbec351fb8719e32e39edcb328906b9a167fef51698e4e8f23e"
+    }
+  }
+}

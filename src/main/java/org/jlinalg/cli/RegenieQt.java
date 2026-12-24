@@ -13,7 +13,7 @@ import org.jlinalg.genetics.RegenieInputs;
 import org.jlinalg.genetics.RegenieX;
 import static org.jlinalg.cli.FollowupSupport.*;
 
-/** Single-trait REGENIE step-2 score test for PLINK hard calls or BGEN probabilities on autosomes and X. */
+/** REGENIE step-2 score test for PLINK hard calls or BGEN probabilities on autosomes and X. */
 final class RegenieQt {
     private RegenieQt() {}
 
@@ -55,29 +55,33 @@ final class RegenieQt {
             manifest.put("genotype_format", format);
             manifest.put("reference_allele", order);
             manifest.put("min_mac", mac);
-            var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o)
-                    : burden && binary ? RegenieBtBurden.traitOptions(o)
-                    : burden ? RegenieMasks.traitOptions(o) : o;
-            var panel = RegenieImputation.read(o, bed, hashes, manifest, warnings);
-            var data = RegenieQtData.read(trait, bed, dir, hashes, warnings, panel);
-            manifest.put("engine", joint ? "Java REGENIE quantitative RGC gene tests"
-                    : vc ? "Java REGENIE quantitative variance-component tests"
-                    : binary && burden ? "Java REGENIE binary burden step 2"
-                    : burden ? "Java REGENIE quantitative burden step 2"
-                    : "Java REGENIE " + (binary ? "binary" : "quantitative") + " "
-                    + o.getOrDefault("test", "additive") + " single-variant step 2");
-            manifest.put("rint", data.rint());
-            manifest.put("genotype_samples", bed.sampleKeys().size());
-            manifest.put("complete_samples", data.indices().length);
-            manifest.put("variants", bed.variants());
-            if (joint) {
-                RegenieGene.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
-            } else if (vc) {
-                RegenieVc.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
-            } else if (burden) {
-                var masks = RegenieMasks.read(o, bed, hashes, warnings);
-                RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings, null, binary ? o : null);
-            } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, o, panel);
+            if ("qt-java".equals(o.get("method")) && required(o, "phenotype-columns").contains(",")) {
+                RegenieMulti.run(o, bed, order.equals("first"), mac, dir, hashes, manifest, warnings);
+            } else {
+                var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o)
+                        : burden && binary ? RegenieBtBurden.traitOptions(o)
+                        : burden ? RegenieMasks.traitOptions(o) : o;
+                var panel = RegenieImputation.read(o, bed, hashes, manifest, warnings);
+                var data = RegenieQtData.read(trait, bed, dir, hashes, warnings, panel);
+                manifest.put("engine", joint ? "Java REGENIE quantitative RGC gene tests"
+                        : vc ? "Java REGENIE quantitative variance-component tests"
+                        : binary && burden ? "Java REGENIE binary burden step 2"
+                        : burden ? "Java REGENIE quantitative burden step 2"
+                        : "Java REGENIE " + (binary ? "binary" : "quantitative") + " "
+                        + o.getOrDefault("test", "additive") + " single-variant step 2");
+                manifest.put("rint", data.rint());
+                manifest.put("genotype_samples", bed.sampleKeys().size());
+                manifest.put("complete_samples", data.indices().length);
+                manifest.put("variants", bed.variants());
+                if (joint) {
+                    RegenieGene.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
+                } else if (vc) {
+                    RegenieVc.run(o, bed, data, order.equals("first"), mac, dir, hashes, manifest, warnings);
+                } else if (burden) {
+                    var masks = RegenieMasks.read(o, bed, hashes, warnings);
+                    RegenieBurden.run(masks, bed, data, order.equals("first"), mac, dir, manifest, warnings, null, binary ? o : null);
+                } else test(bed, data, order.equals("first"), mac, dir, manifest, warnings, o, panel);
+            }
             var sources = new LinkedHashMap<String,String>();
             for (var input : hashes.entrySet()) {
                 if (!hash(input.getKey()).equals(input.getValue()))
@@ -372,7 +376,11 @@ final class RegenieQt {
         project(g, basis);
         double length = norm(g);
         if (length <= 1e-10 * Math.sqrt(g.length)) return null;
-        double z = dot(g, residual) / (length * sr);
+        return statistic(dot(g, residual), length, sy, sr, id);
+    }
+
+    static Score statistic(double numerator, double length, double sy, double sr, String id) throws IOException {
+        double z = numerator / (length * sr);
         double se = sy * sr / length;
         double beta = z * se;
         double logP = -(Math.log(2) + Normal.cumulative(-Math.abs(z), 0, 1, true, true)) / Math.log(10);
@@ -427,7 +435,7 @@ final class RegenieQt {
         }
     }
 
-    private static void rankNormal(double[] y) {
+    static void rankNormal(double[] y) {
         Integer[] order = new Integer[y.length];
         for (int i = 0; i < y.length; i++) order[i] = i;
         Arrays.sort(order, Comparator.comparingDouble(i -> y[i]));

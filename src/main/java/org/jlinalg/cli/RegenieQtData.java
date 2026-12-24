@@ -116,13 +116,13 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         };
     }
 
-    private static Path pin(Map<String,String> o, String name, Map<Path,String> hashes) throws IOException {
+    static Path pin(Map<String,String> o, String name, Map<Path,String> hashes) throws IOException {
         var file = AnalysisFileSupport.input(o, name);
         hashes.put(file.path(), file.sha256());
         return file.path();
     }
 
-    private static Map<String,Row> index(Table table) {
+    static Map<String,Row> index(Table table) {
         var rows = new HashMap<String,Row>();
         for (Row row : table.rows()) rows.put(row.sample().upstreamKey(), row);
         return rows;
@@ -206,6 +206,13 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                     + missingX + ", phenotype rows outside " + source + "=" + y.size() + ". Verify the retained cohort.");
         int n = keys.size();
         if (n < 3) throw new IOException("Require at least three complete samples");
+        var design = design(selected, columns, categorical, n);
+        return new RegenieQtData(Arrays.copyOf(indices, n), Arrays.copyOf(values, n), design,
+                RegenieLoco.read(loco, keys), rint, Arrays.copyOf(sex, n));
+    }
+
+    static List<double[]> design(List<Row> selected, List<String> columns, List<String> categorical, int n)
+            throws IOException {
         var design = new ArrayList<double[]>();
         for (int j = 0; j < columns.size(); j++) {
             if (categorical.contains(columns.get(j))) {
@@ -226,7 +233,6 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                 design.add(column);
             }
         }
-        return new RegenieQtData(Arrays.copyOf(indices, n), Arrays.copyOf(values, n), design,
-                RegenieLoco.read(loco, keys), rint, Arrays.copyOf(sex, n));
+        return design;
     }
 }
