@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.DuplicateHeaderMode;
 import org.apache.commons.math3.linear.*;
 import static org.jlinalg.cli.FollowupSupport.*;
 import static org.jlinalg.cli.VariantScoreAnalysis.*;
@@ -17,7 +19,8 @@ final class RStatsFactor {
             r-stats factor --input MATRIX.tsv --factors 1,2,3 --rotation none|varimax|promax --out NEW
               [--observations N] [--lower 0.005]
               Native maximum-likelihood EFA on a symmetric positive-definite covariance or correlation
-              table. Header: trait followed by unique trait names. Rows must match in that order.
+              table. Start the header with trait or id (LDSC S.tsv or S_Stand.tsv), then at least
+              three unique, unpadded trait names. Rows must match them exactly in order.
               Supply N only for a justified common sample size. Otherwise fit statistics are NA.
               Review WARNINGS.md, models.tsv, kmo.tsv and each factor-k directory. A bound may
               indicate a poorly identified fit. Exit 3 skips missing input. Correct data or options
@@ -34,17 +37,23 @@ final class RStatsFactor {
         var pin = PhmTables.input(opts, "input");
         List<String> traits;
         double[][] matrix;
-        try (var table = PhmTables.open(pin.path(), "trait")) {
+        // The default TDF reader silently strips whitespace from unquoted axis labels.
+        var format = CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true)
+                .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW)
+                .setIgnoreSurroundingSpaces(false).setIgnoreEmptyLines(false).get();
+        try (var reader = textReader(pin.path()); var table = format.parse(reader)) {
             var header = table.getHeaderNames();
-            if (!header.get(0).equals("trait") || header.size() < 4)
-                throw new IOException("Begin header with trait and supply at least three variables");
+            if (header.size() < 4 || !Set.of("trait", "id").contains(header.get(0)))
+                throw new IOException("Begin header with trait or id and supply at least three variables");
+            String axis = header.get(0);
             traits = header.subList(1, header.size());
-            if (traits.contains("overall") || traits.stream().anyMatch(t -> t.isBlank() || !t.equals(t.strip())))
-                throw new IOException("Use nonblank, unpadded trait names. Reserve overall for the KMO result");
+            if (traits.contains("overall") || traits.stream().anyMatch(t -> t.isBlank() || !t.equals(t.strip())
+                    || t.chars().anyMatch(Character::isISOControl)))
+                throw new IOException("Use unpadded trait names without control characters. Reserve overall for KMO");
             int p = traits.size(), i = 0;
             matrix = new double[p][];
             for (var row : table) {
-                if (i >= p || !PhmTables.field(row, "trait").equals(traits.get(i)))
+                if (i >= p || !PhmTables.field(row, axis).equals(traits.get(i)))
                     throw new IOException("Matrix row names must match the header in order");
                 matrix[i] = new double[p];
                 for (int j = 0; j < p; j++) matrix[i][j] = PhmTables.number(row, traits.get(j));

@@ -43,8 +43,8 @@ public final class GeneticConditional {
         return List.copyOf(result);
     }
 
-    private static void validate(double[][] x, int n, String label) {
-        if (x.length != n) throw new IllegalArgumentException("Check dimensions of " + label);
+    static void validate(double[][] x, int n, String label) {
+        if (x == null || x.length != n) throw new IllegalArgumentException("Check dimensions of " + label);
         double[] flat = new double[n*n];
         for (int i = 0; i < n; i++) {
             if (x[i] == null || x[i].length != n)
@@ -58,7 +58,7 @@ public final class GeneticConditional {
         }
     }
 
-    private static int index(int n, int i, int j) {
+    static int index(int n, int i, int j) {
         int lo = Math.min(i,j);
         return lo*n - lo*(lo-1)/2 + Math.abs(i-j);
     }

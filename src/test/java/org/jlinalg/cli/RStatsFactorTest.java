@@ -92,6 +92,33 @@ final class RStatsFactorTest {
         assertEquals(.36, value(variance, "cumulative"), 1e-4);
     }
 
+    @Test void ldscIdAndTraitHeadersProduceIdenticalFitsWithoutSampleSize() throws IOException {
+        for (boolean covariance : List.of(false, true)) {
+            String data = matrix(true, covariance);
+            Path legacy = run(0, data, "2", "promax");
+            Path ldsc = run(0, data.replaceFirst("^trait", "id"), "2", "promax");
+            for (String file : List.of("kmo.tsv", "models.tsv", "factor-2/loadings.tsv", "factor-2/phi.tsv",
+                    "factor-2/variance.tsv", "factor-2/residuals.tsv", "WARNINGS.md"))
+                assertEquals(-1L, Files.mismatch(legacy.resolve(file), ldsc.resolve(file)), file);
+            var model = read(ldsc, "models.tsv").get(0);
+            assertEquals("NA", model.get("statistic"));
+            assertEquals("NA", model.get("p"));
+        }
+    }
+
+    @Test void rejectsPaddedMismatchedAndReservedLabelsOnBothAxes() throws IOException {
+        String valid = matrix(false, false);
+        for (String axis : List.of("trait", "id")) {
+            String data = valid.replaceFirst("^trait", axis);
+            for (String invalid : List.of(" " + data, data.replaceFirst("^" + axis, axis + " "),
+                    data.replace("\tA\t", "\t A\t"), data.replace("\nB\t", "\nB \t"),
+                    data.replace("C\t", " C\t"), data.replace("D\t", "overall\t"),
+                    data.replace("E\t", axis + "\t"), data.replace("\nF\t", "\nA\t")))
+                run(2, invalid, "1", "none");
+        }
+        run(2, valid.replaceFirst("^trait", "pair"), "1", "none");
+    }
+
     @Test void obliqueAndOrthogonalRotationsRecoverTheSameStandardizedCovariance() throws IOException {
         for (String rotation : List.of("promax", "varimax")) {
             Path out = run(0, matrix(true, rotation.equals("promax")), "1,2", rotation,

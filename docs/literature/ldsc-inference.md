@@ -6,6 +6,10 @@
 
 Use tab-separated UTF-8 files, optionally gzipped. Keep the required column names, assign each row a unique `ID`, and avoid whitespace in identifiers. Use `NA`, `.` or `-` for missing numeric values. Provide positive standard errors. Do not convert an unavailable value to zero. The `manifest.yaml` file records the input hashes and options.
 
+## Start with multivariate LDSC matrices
+
+The [matrix workflow](ldsc-matrices.md) accepts raw S and V files with a mapping TSV for the P131 screen and the P140 delta approximation. Review the exported `prepared.tsv` and the contrast directions. To check published values use the study tables with `--input` as shown below.
+
 ## P131 · Select traits before estimating latent factors
 
 Save as `traits.tsv`. These values and all command examples below are synthetic.

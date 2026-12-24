@@ -108,7 +108,7 @@ final class MultivariateLdscCli {
         }
     }
 
-    private static void matrix(Path dir, String name, List<String> labels, double[][] values) throws IOException {
+    static void matrix(Path dir, String name, List<String> labels, double[][] values) throws IOException {
         var header = new ArrayList<>(labels);
         header.add(0, "id");
         try (var w = output(dir, name + ".tsv", header.toArray(String[]::new))) {

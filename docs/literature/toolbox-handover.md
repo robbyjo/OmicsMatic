@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Analyze multivariate LDSC matrices](ldsc-matrices.md) directly in Java. Use `ldsc-tools correlations` for joint uncertainty and paired differences, `ldsc-tools inference` for P131 and P140-style comparisons and `r-stats factor` for exploratory factors. Supply raw matched S and V for inference.
+
 [Run parallel analysis of genetic traits](genomicsem-parallel.md) with `genomicsem-tools parallel`. Use matched S and V from multivariate LDSC. For the P150 factor calculation add `--fa true --rscript PATH`. Check the source counts, the two retention rules and the limits of the rounded study data.
 
 [Clump GWAS signals across reference populations](plink-panel-ld.md) with `plink-clump --ld-panels`. Use `plink-clump leads --metric preselected` for published index positions. Check missing LD pairs and the limits of the R033 interval comparison before interpreting loci.

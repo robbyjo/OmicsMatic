@@ -29,7 +29,19 @@ java -jar omicsmatic.jar r-stats factor --input P150.tsv --factors 2,3 --rotatio
 java -jar omicsmatic.jar r-stats factor --input P150.tsv --factors 3 --rotation none --lower 0.005 --out unrotated
 ```
 
-Use at least three unique labels after `trait`. Do not use `overall`. Rows must match those labels exactly in order. The matrix must be finite, symmetric and positive definite. Covariances require positive variances. The command standardizes to a correlation matrix and checks the requested factor counts for nonnegative residual degrees of freedom. This check alone cannot establish identifiability.
+Start the table with `trait` or `id` followed by at least three unique trait names. Reserve `overall` for KMO. Use no surrounding whitespace or control characters. Row labels must match the column labels exactly in order. The matrix must be finite, symmetric and positive definite. Covariances require positive variances. The command standardizes to a correlation matrix and checks the requested factor counts for nonnegative residual degrees of freedom. This check alone cannot establish identifiability.
+
+## Use LDSC estimates directly
+
+From a [GenomicSEM LDSC run](GENOMICSEM_CATALOG_WORKFLOWS.md), supply `products/S.tsv` or, when available, `products/S_Stand.tsv`. Keep the original `id` header. The following example fits two factors to a standardized matrix with at least five traits.
+
+```sh
+java -jar omicsmatic.jar r-stats factor --input ldsc/products/S_Stand.tsv --factors 2 --rotation promax --out ldsc-efa
+```
+
+**Check the matrix before fitting.** The `id` header alone cannot identify its contents. Use only the trait covariance or correlation matrix. The sampling covariance (`V`) and intercepts (`I`) serve other purposes. This fit uses the point estimates in S alone. Omit `--observations` when the traits have different sample sizes.
+
+## Check the run
 
 * **Exit 3 (SKIP3)** means the input is unavailable. Restore the indicated file or skip the analysis.
 * **Exit 2 (FAIL2)** means an option, matrix or model failed. Check the reported cause, including singularity, impossible counts or nonconvergence. Correct the problem and retry in a fresh directory.

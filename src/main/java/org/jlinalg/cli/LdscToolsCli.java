@@ -49,6 +49,7 @@ public final class LdscToolsCli {
                     case "h2-leads" -> LdscLeads.OPTIONS;
                     case "h2-contrast" -> LdscStudyStatistics.CONTRAST;
                     case "calibrate" -> LdscCalibration.OPTIONS;
+                    case "correlations" -> LdscCorrelations.OPTIONS;
                     case "inference" -> LdscInference.OPTIONS;
                     case "concordance" -> LdscConcordance.OPTIONS;
                     case "intercept-adjust" -> LdscStudyStatistics.INTERCEPT;
@@ -60,6 +61,7 @@ public final class LdscToolsCli {
                         output.print(LdscLeads.HELP);
                         output.print(LdscStudyStatistics.HELP);
                         output.print(LdscConcordance.HELP);
+                        output.print(LdscCorrelations.HELP);
                         output.print(LdscInference.HELP);
                         output.print(LdscCalibration.HELP);
                         output.print(LdscEffectiveTraits.HELP);
@@ -81,6 +83,7 @@ public final class LdscToolsCli {
                             case "h2-leads" -> LdscLeads.run(values, dir, manifest, warnings);
                             case "h2-contrast" -> LdscStudyStatistics.contrast(values, dir, manifest, warnings);
                             case "calibrate" -> LdscCalibration.run(values, dir, manifest, warnings);
+                            case "correlations" -> LdscCorrelations.run(values, dir, manifest, warnings);
                             case "inference" -> LdscInference.run(values, dir, manifest, warnings);
                             case "concordance" -> LdscConcordance.run(values, dir, manifest, warnings);
                             case "intercept-adjust" -> LdscStudyStatistics.intercept(values, dir, manifest, warnings);
@@ -95,6 +98,7 @@ public final class LdscToolsCli {
                 output.print(LdscLeads.HELP);
                 output.print(LdscStudyStatistics.HELP);
                 output.print(LdscConcordance.HELP);
+                output.print(LdscCorrelations.HELP);
                 output.print(LdscInference.HELP);
                 output.print(LdscCalibration.HELP);
                 output.print(LdscEffectiveTraits.HELP);

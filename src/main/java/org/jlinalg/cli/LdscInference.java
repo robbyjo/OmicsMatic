@@ -12,7 +12,8 @@ import static org.jlinalg.cli.LdscCalibration.*;
 final class LdscInference {
     private LdscInference() {}
 
-    static final Set<String> OPTIONS = Set.of("profile","input","replicates","adjustment","complete","out");
+    static final Set<String> OPTIONS = Set.of("profile","input","replicates","adjustment","complete","out",
+            "covariance","sampling","mapping");
     static final String HELP = """
             ldsc-tools inference --profile NAME --input TSV --out NEW
               p131  ID H2_Z COV_P  (requires --complete true)
@@ -23,6 +24,12 @@ final class LdscInference {
                 Delta-method comparison requires the sampling covariance of the two estimates.
               r040  ID FAMILY TEST ESTIMATE SE REPORTED_P REPORTED_FDR
                 TEST h2 or ratio uses the upper tail. TEST rg uses both tails. Null is zero.
+              For p131 or p140-delta, optionally replace --input with all three options
+                --covariance S.tsv --sampling V.tsv --mapping map.tsv
+                Use raw genomicsem-tools ldsc matrices with 2 to 30 traits and matching labels.
+                p131 map columns are ID TRAIT TARGET. Use one target and --complete true.
+                p140-delta map columns are ID FAMILY ADJUSTED BASE.
+                Inspect prepared.tsv for matrix-derived estimates. For published values use --input.
               Default --adjustment is scalar for p140 and p140-delta, reported for r040.
               For complete families only, use --adjustment bh-computed --complete true
               or (r040 only) --adjustment bh-reported --complete true.
@@ -118,7 +125,7 @@ final class LdscInference {
                 + " Do not use a genetic correlation as a probability. Z > 4 is a sensitivity screen.");
     }
 
-    private static double logTail(double z,boolean two) throws IOException {
+    static double logTail(double z,boolean two) throws IOException {
         double p = Normal.cumulative(two ? -Math.abs(z) : -z,0,1,true,true);
         if (two) p += Math.log(2);
         if (!Double.isFinite(p)) throw new IOException("Normal tail outside numerical range");
@@ -296,6 +303,7 @@ final class LdscInference {
             throws IOException {
         String profile = FollowupSupport.required(opts,"profile");
         manifest.put("profile",profile);
+        boolean matrices = LdscInferenceMatrices.requested(opts,profile);
         if (profile.equals("p203")) {
             if (opts.containsKey("adjustment") || opts.containsKey("complete"))
                 throw new IOException("P203 uses only --input and optional --replicates");
@@ -320,14 +328,24 @@ final class LdscInference {
         if ((header.equals(SCREEN) || method.startsWith("bh-")) && !complete)
             throw new VariantScoreAnalysis.Unavailable("Supply every tested trait or family member."
                     + " Confirm with --complete true only for complete inputs.");
-        var input = PhmTables.input(opts,"input");
-        var data = read(input.path(),header);
+        var hashes = new LinkedHashMap<String,String>();
+        var input = matrices ? null : PhmTables.input(opts,"input");
+        var data = matrices ? LdscInferenceMatrices.prepare(opts,header.equals(SCREEN),dir,hashes,warnings)
+                : read(input.path(),header);
         if (header.equals(SCREEN)) screen(data,dir,manifest,warnings);
         else comparisons(data,header,method,dir,manifest,warnings);
-        input.check();
+        if (matrices) {
+            for (var entry : hashes.entrySet())
+                if (!entry.getValue().equals(FollowupSupport.hash(Path.of(entry.getKey()))))
+                    throw new IOException("Input changed during analysis. Restore " + entry.getKey());
+            manifest.put("matrix_inputs_sha256",hashes);
+            manifest.put("estimate_source","raw_ldsc_matrices");
+        } else {
+            input.check();
+            manifest.put("input_sha256",input.sha256());
+        }
         manifest.put("rows",data.size());
         manifest.put("complete_declared",complete);
         manifest.put("alpha",ALPHA);
-        manifest.put("input_sha256",input.sha256());
     }
 }
