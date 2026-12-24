@@ -629,6 +629,10 @@ final class OmicsCatalogCli {
                     + "gene keys and inspect ambiguous suggestions. See docs/literature/wilcox.md.";
             case "linemodels" -> "Use linemodels r051 for XCI scenario probabilities. Check trait membership and "
                     + "the difference between fitted weights and reporting priors in docs/literature/linemodels.md.";
+            case "genesis","review-pc-air" -> "For exact PC-AiR use genesis-tools pcair --bfile PREFIX --source king, matrix or kin-file. "
+                    + "Fit on unrelated samples and project relatives. Check P130 matrix IDs and the P191 ancestry group. "
+                    + "See docs/literature/pcair-native.md. For PC-Relate, null models and association use the separate original "
+                    + "GENESIS workflow with a verified runtime. See docs/literature/GENESIS_INTEGRATION.md.";
             case "genesis-zhang" -> "Run genesis-m2 fit for the two-component effect-size mixture. For R051 "
                     + "use genesis-m2 r051 with regional sample counts. See docs/literature/genesism2.md for sensitivity runs.";
             case "shaprs" -> "Use shaprs blend for two GWAS tables or shaprs ibd for R048 panel selection and refitting. "

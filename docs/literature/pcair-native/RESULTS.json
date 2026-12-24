@@ -1,0 +1,221 @@
+{
+  "method": "Exact PC-AiR, single-thread GENESIS comparison",
+  "reference": "R 4.6.1 with GENESIS 2.42.0, SNPRelate 1.46.0 and gdsfmt 1.48.2",
+  "source_archives": {
+    "GENESIS_2.42.0.tar.gz": {
+      "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/GENESIS_2.42.0.tar.gz",
+      "sha256": "c0c9189cba853f1a7483f6847ace3b8f5efd806b40c0a4cdf88fba3de640a3eb",
+      "bytes": 3998946
+    },
+    "SNPRelate_1.46.0.tar.gz": {
+      "url": "https://bioconductor.org/packages/3.23/bioc/src/contrib/SNPRelate_1.46.0.tar.gz",
+      "sha256": "ca4498428bdea23b04cc731eb7f0fc94b8803a23c30ab062c56fee0f401f589f",
+      "bytes": 3484304
+    }
+  },
+  "king": {
+    "version": "2.2.7",
+    "source": "https://www.kingrelatedness.com/executables/Windows-king227.zip",
+    "archive_sha256": "2ba3302504d222edf336309304620c94a7d24a114d380dda676a7e6ef3abd1f3",
+    "binary_sha256": "bb536db9d357af51d92c626c981f235f9a6b03f5bbf325ad070122b3d1b0b483"
+  },
+  "paper_notes_sha256": "064cfd6dbda2cc631e605c42b56ceb76c0ee4da4817b45e3f0c5a5f33912de6e",
+  "validation": {
+    "controls": {
+      "computed": {
+        "source": "king",
+        "maf": 0.005,
+        "missing_rate": 0.01,
+        "kinship_threshold": 0.02209708691207961,
+        "divergence_threshold": -0.02209708691207961,
+        "people": 64,
+        "unrelated": 36,
+        "projected": 28,
+        "components": 10,
+        "markers": 512,
+        "retained": 432,
+        "no_observations": 0,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 2.930988785010413e-14,
+          "proportion": 8.465450562766819e-16,
+          "fitted": 1.5049073098793997e-13,
+          "projected": 4.476280457410553e-14,
+          "direct_product": 6.328271240363392e-15
+        }
+      },
+      "supplied": {
+        "source": "matrix",
+        "maf": 0.005,
+        "missing_rate": 0.01,
+        "kinship_threshold": 0.02209708691207961,
+        "divergence_threshold": -0.02209708691207961,
+        "people": 64,
+        "unrelated": 36,
+        "projected": 28,
+        "components": 10,
+        "markers": 512,
+        "retained": 432,
+        "no_observations": 0,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 2.930988785010413e-14,
+          "proportion": 8.465450562766819e-16,
+          "fitted": 1.5049073098793997e-13,
+          "projected": 4.476280457410553e-14,
+          "direct_product": 6.328271240363392e-15
+        }
+      },
+      "thresholds": {
+        "source": "matrix",
+        "maf": 0.05,
+        "missing_rate": 0.05,
+        "kinship_threshold": 0.044,
+        "divergence_threshold": -0.044,
+        "people": 64,
+        "unrelated": 44,
+        "projected": 20,
+        "components": 20,
+        "markers": 512,
+        "retained": 508,
+        "no_observations": 0,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 3.197442310920451e-14,
+          "proportion": 7.494005416219807e-16,
+          "fitted": 6.279490816218924e-13,
+          "projected": 2.8301319621171217e-13,
+          "direct_product": 9.520162436160717e-15
+        }
+      },
+      "no-coverage": {
+        "source": "matrix",
+        "maf": 0.005,
+        "missing_rate": 0.01,
+        "kinship_threshold": 0.02209708691207961,
+        "divergence_threshold": -0.02209708691207961,
+        "people": 64,
+        "unrelated": 36,
+        "projected": 28,
+        "components": 10,
+        "markers": 512,
+        "retained": 432,
+        "no_observations": 1,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 2.930988785010413e-14,
+          "proportion": 8.465450562766819e-16,
+          "fitted": 1.5049073098793997e-13,
+          "projected": 4.476280457410553e-14,
+          "direct_product": 6.328271240363392e-15
+        }
+      },
+      "no-relatives": {
+        "source": "matrix",
+        "maf": 0.005,
+        "missing_rate": 0.01,
+        "kinship_threshold": 0.02209708691207961,
+        "divergence_threshold": -0.02209708691207961,
+        "people": 64,
+        "unrelated": 64,
+        "projected": 0,
+        "components": 10,
+        "markers": 512,
+        "retained": 402,
+        "no_observations": 0,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 3.375077994860476e-14,
+          "proportion": 5.273559366969494e-16,
+          "fitted": 6.127043317150083e-14,
+          "projected": 0.0,
+          "direct_product": 7.771561172376096e-15
+        }
+      },
+      "blocks": {
+        "source": "kin-file",
+        "maf": 0.005,
+        "missing_rate": 0.01,
+        "kinship_threshold": 0.02209708691207961,
+        "divergence_threshold": -0.02209708691207961,
+        "people": 64,
+        "unrelated": 62,
+        "projected": 2,
+        "components": 10,
+        "markers": 512,
+        "retained": 405,
+        "no_observations": 0,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 5.417888360170764e-14,
+          "proportion": 8.743006318923108e-16,
+          "fitted": 1.0202949596305189e-13,
+          "projected": 1.6802531588311354e-14,
+          "direct_product": 6.328271240363392e-15
+        }
+      },
+      "king227": {
+        "source": "kin-file",
+        "maf": 0.005,
+        "missing_rate": 0.01,
+        "kinship_threshold": 0.02209708691207961,
+        "divergence_threshold": -0.02209708691207961,
+        "people": 64,
+        "unrelated": 31,
+        "projected": 33,
+        "components": 10,
+        "markers": 512,
+        "retained": 449,
+        "no_observations": 0,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 1.4876988529977098e-14,
+          "proportion": 4.926614671774132e-16,
+          "fitted": 2.36727304425699e-13,
+          "projected": 6.345098058080367e-14,
+          "direct_product": 4.551914400963142e-15
+        }
+      },
+      "chromosome1": {
+        "source": "king",
+        "maf": 0.005,
+        "missing_rate": 0.01,
+        "kinship_threshold": 0.02209708691207961,
+        "divergence_threshold": -0.02209708691207961,
+        "people": 489,
+        "unrelated": 261,
+        "projected": 228,
+        "components": 20,
+        "markers": 2839,
+        "retained": 2839,
+        "no_observations": 0,
+        "maximum_absolute_error": {
+          "kinship": 0.0,
+          "eigenvalue": 2.0250467969162855e-13,
+          "proportion": 7.719519468096792e-16,
+          "fitted": 1.934815155313352e-13,
+          "projected": 6.264433416447446e-14,
+          "direct_product": 1.454392162258955e-14
+        }
+      }
+    },
+    "checks": {
+      "one-axis": "FAIL2",
+      "absent-input": "SKIP3",
+      "incomplete-report": "FAIL2"
+    },
+    "tolerance": 1e-09,
+    "reference_sha256": "8e96ae60a124e56951a8e4998708fb92ecdb76fa25865118ff70a5126a9cd09c",
+    "fixture_sha256": "678cf242562bfd570ae908c042b15195514b2dd8d3e893529268dd3dd318bdeb",
+    "verifier_sha256": "cba4f3a3ae99d5ade0c67a288120a25ead33c0ef23bb8f240b0ad7e625717803",
+    "panel_script_sha256": "71ee58dd599f511c06c3f5850a7e345e8ecf5f27099b92a21e519f77de0ac1f4",
+    "panel_inputs": {
+      "1000G.EUR.QC.1.bed": "13daae3e06a3e6fd77cc9f5792fc53c8f2ab9ba0c95fef818f78d4d2b7c94287",
+      "1000G.EUR.QC.1.bim": "871f2a9416994d1b4f630f7b6d2afd9b818762c16a3d854ac5cc1b4bb2c2c4a0",
+      "1000G.EUR.QC.1.fam": "a9d7b791e70aec4903a62d11c44d2a9c7fc9104351523c090c6c7f32dbd0c1ce",
+      "expression.gz": "6516de0924d2e2a13a46cbd0b35510acf6e90c3c7d53d22c4243730ede59353a"
+    },
+    "king_binary_sha256": "bb536db9d357af51d92c626c981f235f9a6b03f5bbf325ad070122b3d1b0b483",
+    "historical_cohort_reproduced": false
+  }
+}

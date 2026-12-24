@@ -1,5 +1,7 @@
 # GENESIS workflows
 
+[Run PC-AiR natively in Java](pcair-native.md) on autosomal hard calls, with a supplied matrix or a KING-robust calculation. The original R adapter below remains available for independent comparison and other models.
+
 The `genesis-tools` development command runs original **GENESIS 2.42.0** for PC-AiR, PC-Relate, null-model fitting and single-variant association. Java checks complete inputs, identities, sample order and stated scientific invariants. It also implements matrix partitioning and finite rank normalisation natively. Original PCA/projection, kinship and model estimators remain upstream calculations.
 
 **Require exit 0, `COMPLETED.json` with `result_admitted=true`, and successful complete `--verify` before using a result.** Read `WARNINGS.md`, `scientific-audit.json`, original logs and variant dispositions. Missing or forbidden dependencies return **SKIP3** and skip dependent original analysis. Input, process, integrity or scientific failures return **FAIL2** and admit no result, including partial original output. Preserve each attempt and use NEW paths for a corrected attempt.

@@ -1,0 +1,29 @@
+# PC-AiR in human genetic studies
+
+See the [PC-AiR guide](../pcair-native.md) for input and verification instructions. Keep the samples eligible for analysis, the unrelated subset used to fit the axes and the relatives projected onto them distinct. The sources below do not supply the participant-level genotypes, exact partitions and fitted coordinates needed to reproduce these studies. A reported number of covariates does not establish how many PCs the authors computed.
+
+## P130 · Separate cohort fits
+
+[Shade et al.](https://doi.org/10.1038/s41588-024-01939-9) used GENESIS 2.26.0 and included the first ten genetic PCs as fixed effects. The [v0.11 archive](https://doi.org/10.5281/zenodo.11090130) contains separate scripts for each cohort.
+
+| Cohort | Ancestry screen | Marker selection | PC-AiR | Covariates |
+| --- | --- | --- | --- | --- |
+| NACC (ADC) | [05](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/adc/05_remove_ethnic_outliers.R#L42-L108) | [06](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/adc/06_prep_for_pcair.sh#L8-L38) | [08](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/adc/08_pcair.R#L13-L28) | [09](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/adc/09_create_covar.R#L5-L20) |
+| ACT | [05](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/act/05_remove_ethnic_outliers.R#L50-L117) | [06](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/act/06_prep_for_pcair.sh#L8-L42) | [08](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/act/08_pcair.R#L11-L32) | [09](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/act/09_make_covar.R#L24-L51) |
+| ROSMAP | [04](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/rosmap/04_remove_ethnic_outliers.R#L36-L95) | [06](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/rosmap/06_prep_for_pcair.sh#L9-L32) | [07](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/rosmap/07_pcair.R#L13-L27) | [08](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/rosmap/08_create_covar.R#L12-L29) |
+
+The earlier screen compares **squared distance** on two normalized PCs from the 1000 Genomes EUR centroid with a cutoff of 0.38 for ADC and ROSMAP. ACT takes a run argument. [ROSMAP step 05](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/rosmap/05_remove_adc_dups.sh#L5-L9) applies the sample list before step 06.
+
+All three scripts use `--maf 0.005 --geno 0.05 --hwe 1e-6 midp include-nonctrl`. KING `--kinship` uses this panel before LD pruning. PC-AiR uses the markers retained by `--indep-pairwise 15000 1500 0.2`. The window is in variants. The paper’s 15-kb description concerns the relationship matrix. The [shared R script](https://github.com/lincoln-shade/np_phewas/blob/511a3848ce6fa58d4794496216703341fdde3236/code/prep/pcair.R#L28-L42) and cohort scripts supply BIM column 2 as `snp.include` and the same KING `Kinship` matrix as `kinobj` and `divobj`. They set no explicit partition thresholds.
+
+## Other reported fits
+
+- [P191](https://doi.org/10.1016/j.ajhg.2026.05.014) used SNPRelate KING-robust estimates with PC-AiR outside EUR. [PCA notebook](https://github.com/asgarilab/SDoH-GeneticRisk-Biobank-MCA/blob/1067e192b0fb6182ec2f8f58bf1eb282e0090cfb/e_PCA_for_GWAS.ipynb) cells 4, 20, 26 and 28 (zero-based) send ancestry-specific QC files to an external R script. Its thresholds and marker mask are unavailable. GWAS included AFR, AMR, EAS, SAS and [EUR using PLINK 2](../plink-approx-pca/P191.md). Neither the study kinship filter of 0.1 nor SAIGE’s sparse-matrix cutoff of 0.125 establishes a PC-AiR threshold.
+- [R039, SPARK](https://pmc.ncbi.nlm.nih.gov/articles/PMC12571882/#Sec22) restricted discovery and replication to inferred European ancestry. After quality control, 47,170 and 48,750 people remained. Variants required MAF >1%, call rate >95% and Hardy–Weinberg P >10⁻⁶. The authors excluded HLA and pruned at maximum r² 0.1. They report KING 2.3.2 and GENESIS 2.22.2, fitting on unrelated participants and projecting relatives.
+- [R044](https://pmc.ncbi.nlm.nih.gov/articles/PMC13489957/#Sec21) used GENESIS 2.36.0 jointly for 173,303 Pakistan Genome Resource participants and selected 1000 Genomes groups. MAF had to exceed 1% in every batch and the reference panel. PLINK 2.00a3.7 used 200 kb and r² 0.5. A second fit restricted the reference to South Asians and participants to <2.5% predicted African admixture. [Burden tests](https://pmc.ncbi.nlm.nih.gov/articles/PMC13489957/#Sec28) used ten PCs calculated within each platform.
+
+## Limits on attribution
+
+- [P128, Supplementary Note 7](https://pmc-oa-opendata.s3.amazonaws.com/PMC13553296.1/41588_2026_2722_MOESM1_ESM.pdf#page=33) specifies autosomal SNPs, MAF ≥1%, missingness ≤1%, PLINK 1.9 `--indep-pairwise 500 50 0.1`, KING 2.3.1 IBD and GENESIS 2.16.1 `pcairPartition` with kinship cutoff 0.044. The divergence cutoff and subsequent PCA function are unspecified.
+- [P219](https://doi.org/10.1016/j.ajhg.2024.07.010) reports GENESIS without naming PC-AiR. The authors used HapMap3 SNPs with MAF >0.2 outside long-range LD regions. None of 394 participants exceeded seven standard deviations on any of 20 genetic PCs.
+- [R037](https://pmc.ncbi.nlm.nih.gov/articles/PMC12675292/#Sec15) names PC-AiR and PC-Relate without a GENESIS release. Its third-degree threshold belongs to subsequent PRIMUS selection.

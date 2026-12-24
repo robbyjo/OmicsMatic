@@ -1828,6 +1828,18 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"P130,genesis","P191,genesis","R039,review-pc-air","R037,review-pc-air"})
+    void pcairKeepsProjectionSeparateFromAssociation(String paper,String tool)throws IOException {
+        run(0,"--paper",paper,"--id",tool);
+        assertEquals(1,totals().get("observations"));
+        var text=read("tools.tsv");
+        assertTrue(text.contains("genesis-tools pcair"));
+        assertTrue(text.contains("project relatives"));
+        assertTrue(text.contains("docs/literature/pcair-native.md"));
+        assertTrue(text.contains("separate original"));
+    }
+
+    @ParameterizedTest
     @CsvSource({"P249,plink2,plink2","P073,plink,plink1","P191,plink2,plink2"})
     void exactGeneticPcaKeepsTheStudyWeightConvention(String paper,String tool,String profile)throws IOException {
         run(0,"--paper",paper,"--id",tool);

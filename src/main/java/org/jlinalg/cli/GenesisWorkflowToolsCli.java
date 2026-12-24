@@ -35,11 +35,13 @@ public final class GenesisWorkflowToolsCli {
     }
     public static void main(String[] args){System.exit(run(args,System.out,System.err));}
     public static int run(String[] args,PrintStream output,PrintStream error) {
+        if (args.length>0 && args[0].equals("pcair"))
+            return PcairNative.run(java.util.Arrays.copyOfRange(args,1,args.length),output,error);
         Path out=null;int code=2;Runtime runtime=null;GenesisRequest.Request request=null;boolean runtimeValidated=false;boolean[] processLive={false};
         var protectedInputs=new LinkedHashMap<Path,Pin>();var warnings=new ArrayList<String>();warnings.add(SCOPE);
         var state=map("status","FAIL2_NO_GENESIS_RESULT_ADMITTED","result_admitted",false,"original_analysis_executed",false);
         try {
-            if(args.length==1&&args[0].equals("--help")) {output.println("genesis-tools --request JSON | --verify BUNDLE | --export-runtime-helper NEW_DIRECTORY\n"+SCOPE+"\n"+ACTION);return 0;}
+            if(args.length==1&&args[0].equals("--help")) {output.print(PcairNative.HELP);output.println("genesis-tools --request JSON | --verify BUNDLE | --export-runtime-helper NEW_DIRECTORY\n"+SCOPE+"\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--export-runtime-helper")) {
                 Path target=Path.of(args[1]).toAbsolutePath().normalize();need(!Files.exists(target,LinkOption.NOFOLLOW_LINKS),"Runtime helper target exists; choose NEW paths");
                 Files.createDirectories(target.getParent());Files.createDirectory(target);Files.write(target.resolve("prepare_genesis_runtime.py"),resource("prepare_genesis_runtime.py"),StandardOpenOption.CREATE_NEW);
