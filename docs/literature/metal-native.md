@@ -1,5 +1,7 @@
 # METAL summary-statistic meta-analysis in Java
 
+[Pool binary SAIGE results across ancestries](metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.
+
 `metal-native` combines independent or overlapping cohort summaries for one trait and hypothesis at a time. It accepts the same nine-column study files used in the [original METAL workflow](../vignettes/metal-captured-workflow.md). It needs only the OmicsMatic JAR. No original executable, Linux host or installation is required.
 
 [Add pooled METAL frequencies to APEX signals](apex/FREQUENCIES.md) for P212. Choose gene-specific or shared markers and check the reported allele before using a frequency.

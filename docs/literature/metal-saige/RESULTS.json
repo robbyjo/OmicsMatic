@@ -1,0 +1,71 @@
+{
+  "scope": "P191 software checks. Same SAIGE example cohort with reversed allele coding plus separate synthetic threshold controls. No biological estimates or All of Us summary data.",
+  "study_doi": "10.1016/j.ajhg.2026.05.014",
+  "notebook": {
+    "source": "https://raw.githubusercontent.com/asgarilab/SDoH-GeneticRisk-Biobank-MCA/1067e192b0fb6182ec2f8f58bf1eb282e0090cfb/i_GWAS.ipynb",
+    "sha256": "602f5b7ccfb3705820b1564253ebb72afacb76e65dfc0fe0a3b89bc173792e67",
+    "cells_zero_based": {
+      "7": "d91ec5f4b1fb76f8d9bc945f2343a479618eca1ab7c0d5d06e662f77237b8520",
+      "28": "d239fdf991b9010b8b1f0243eb14cad0b1d6a8c0dc868de0919184e166ae4df0",
+      "37": "e6f2e406effce50f9187c0d66b04bdf06301262c58518034d285bc25d969ed4d",
+      "43": "4c072cb74add50b72e30d84477499191207cb957fcacfb45dbaa570b01726710",
+      "46": "d00f9a54dd2b1fef0853954ffce707292ea798881139fd1282201c193f2aafe7"
+    }
+  },
+  "original": "https://github.com/statgen/METAL/tree/e2253cc3901df8403a331bd725d4d9fe1edfb19f",
+  "setup_sha256": "c529ddc70db8254c56c8121105e0dbea5f658d4ff06f272f49f754a71bd8a122",
+  "executable_sha256": "4a3ca2561fa11581da277dc8dbbb3f909e303540d7854e95b8bc382941ee7901",
+  "examples": {
+    "genotype_100markers_marker_bgen_Firth.txt": {
+      "source": "https://raw.githubusercontent.com/saigegit/SAIGE/b77885915195951308f96128ec858dbb975645cf/extdata/output/genotype_100markers_marker_bgen_Firth.txt",
+      "sha256": "b79dd4738a689efb384679fc907a915b4a03fd1717000e1cd249955f0f01de22"
+    },
+    "genotype_100markers_marker_bgen.txt": {
+      "source": "https://raw.githubusercontent.com/saigegit/SAIGE/b77885915195951308f96128ec858dbb975645cf/extdata/output/genotype_100markers_marker_bgen.txt",
+      "sha256": "33e52fa937859243e47a197ba3782260fcc032492673e8782733763d292f2a6f"
+    }
+  },
+  "jars": {
+    "public": "99081c267e3534860b6efa2ddee4bc9ee00aa20aded7fadf6be8d86af23fd57f",
+    "integrated": "12c2571f59dee111ded9c0d762675f250d8f1200e5e5814eb8140f2ffcabab88"
+  },
+  "verifier_sha256": "8fb38b8c278a702e52069601847a2a3bb13c61a11dbb55854fc570f096c089ef",
+  "comparison": {
+    "coding": {
+      "markers": 32,
+      "input_rows": 64,
+      "retained_rows": 64,
+      "maximum_difference_from_printed_METAL": {
+        "Effect": 4.998059658396781e-05,
+        "StdErr": 4.723171568996043e-05,
+        "Freq1": 1.1102230246251565e-16,
+        "FreqSE": 5.551104721131395e-17,
+        "MinFreq": 1.1102230246251565e-16,
+        "MaxFreq": 1.1102230246251565e-16,
+        "HetISq": 0,
+        "HetChiSq": 0.00038141343734151125,
+        "P-value": 4.926586140679978e-05,
+        "HetPVal": 4.8444883091303126e-05
+      },
+      "original_table_sha256": "f2cb30f93179bb1a5ffa63e2ed69dbded86e349e84ed19940d53195897571db7"
+    },
+    "threshold": {
+      "markers": 3,
+      "input_rows": 7,
+      "retained_rows": 5,
+      "maximum_difference_from_printed_METAL": {
+        "Effect": 1.3877787807814457e-17,
+        "StdErr": 4.271909999160883e-05,
+        "Freq1": 2.7755575615628914e-17,
+        "FreqSE": 6.938893903907228e-18,
+        "MinFreq": 0,
+        "MaxFreq": 0,
+        "HetISq": 0.022222222222211485,
+        "HetChiSq": 8.881784197001252e-16,
+        "P-value": 1.0507862914066468e-05,
+        "HetPVal": 2.084617355080365e-05
+      },
+      "original_table_sha256": "52fe1d7c09a098cce584107f701be55d1b2393a536ae9f60a63ec7d7d858931a"
+    }
+  }
+}

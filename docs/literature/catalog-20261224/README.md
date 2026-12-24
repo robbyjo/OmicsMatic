@@ -2,6 +2,8 @@
 
 **24 December 2026 (UTC)** · [Papers](papers.tsv) · [How each tool was used](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Version evidence](version-evidence.tsv) · [Skipped analyses and next steps](../toolbox-handover.md#skipped-analyses-for-24-december-2026)
 
+[Pool binary SAIGE results across ancestries](../metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.
+
 [Run single-causal colocalization batches in Java](../coloc-signals.md#run-abf-batches-with-java-alone) with `coloc-signals --method abf --engine native`. Review incomplete groups before using maximum H4. SuSiE still requires R and signed LD.
 
 This three-year window starts on 24 December 2023. It includes 102 Nature Genetics papers, 85 American Journal of Human Genetics papers and 63 Nature papers. The 4,357 recorded uses represent 3,945 distinct paper and tool pairs and 1,046 labels. Versions in the source tables are the reported versions. An empty version means the review did not establish one.

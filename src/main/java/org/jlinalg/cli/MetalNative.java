@@ -13,6 +13,10 @@ import static org.jlinalg.cli.MetalPooling.*;
 public final class MetalNative {
     private MetalNative() {}
     private static final String HELP = """
+            metal-native --saige p191 --studies TSV --out NEW
+              One binary phenotype and model per run. Header ancestry cases file (tabs).
+              Supply independent forward-strand SAIGE Step 2 tables. Check studies.tsv,
+              excluded.tsv, positions.tsv and WARNINGS.md. See docs/literature/metal-saige.md.
             metal-native --contrast p107 --estimates TSV --out NEW
             metal-native --contrast difference --strata FIRST,SECOND --tests N --estimates TSV --out NEW
               Estimate header COHORT MARKER ALLELE1 ALLELE2 STRAND STRATUM EFFECT STDERR (tabs).
@@ -44,7 +48,7 @@ public final class MetalNative {
             SKIP3 restore missing files. FAIL2 fix the named issue and use a new directory.
             See docs/literature/metal-native.md for examples and limits.
             """;
-    private static final String INPUT = "MARKER\tALLELE1\tALLELE2\tEFFECT\tPVALUE\tN\tSTDERR\tFREQ\tSTRAND";
+    static final String INPUT = "MARKER\tALLELE1\tALLELE2\tEFFECT\tPVALUE\tN\tSTDERR\tFREQ\tSTRAND";
     private static final Pattern NUMBER = Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[Ee][+-]?[0-9]+)?");
     private static final Set<String> FLAGS = Set.of("scheme","gc","post-gc","out",
             "overlap","z-cutoff","frequency-map","frequency-study","exclude-singletons-from",
@@ -56,6 +60,14 @@ public final class MetalNative {
             if (flags.isEmpty() || flags.contains("-h") || flags.contains("--help")) {
                 out.print(HELP);
                 return 0;
+            }
+            if (flags.contains("--saige")) {
+                var opts = FollowupSupport.options(flags.toArray(String[]::new),Set.of("saige","studies","out"));
+                return VariantScoreAnalysis.execute("metal-native","saige",opts,out,err,
+                        (dir,meta,warnings) -> {
+                            var pool = MetalSaige.prepare(opts,dir,meta,warnings);
+                            new Job(pool,pool.size()-1).run(dir,meta,warnings);
+                        });
             }
             if (flags.contains("--contrast")) {
                 var opts = FollowupSupport.options(flags.toArray(String[]::new),

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Pool binary SAIGE results across ancestries](metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.
+
 [Run single-causal colocalization batches in Java](coloc-signals.md#run-abf-batches-with-java-alone) with `coloc-signals --method abf --engine native`. Review incomplete groups before using maximum H4. SuSiE still requires R and signed LD.
 
 [Compare human splice-site scores with MaxEntScan](maxentscan.md) for P175, P193 and P206. Supply the model files and verify each allele and strand. P175 and P206 used VEP. P206 also required agreement with SpliceAI.
