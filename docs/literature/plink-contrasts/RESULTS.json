@@ -1,0 +1,957 @@
+{
+  "scope": "Separate binary association models on synthetic data. Effect and sample comparisons use PLINK 2. No individual iPSYCH data or study effect sizes were used.",
+  "jar_sha256": {
+    "integrated": "dbd497e1d5ddeed49368c2e9384df734e9b4d63e02b97092bfca7b6c3a44a76b",
+    "public": "d921a64fb429776e33b3dbb862fad244718576596a846e006b2749555cd765b1"
+  },
+  "study": {
+    "paper_id": "R039",
+    "pmcid": "PMC12571882",
+    "doi": "10.1038/s41586-025-09542-6",
+    "pmid": "41034588",
+    "retracted": false,
+    "license": "CC BY",
+    "version": 1,
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12571882.1/PMC12571882.1.xml",
+    "bytes": 418041,
+    "md5": "3d4396c90165784563c796399df895a1",
+    "sha256": "b9c7143a1e3d25770b6d49bafb714a78f793a11a94c8beb166f7a674828de364",
+    "paragraphs": 116,
+    "verified": true,
+    "methods_evidence": [
+      {
+        "body_paragraph": 96,
+        "section": "Sec28",
+        "paragraph_sha256": "34d30d41fefac1191ca56092ab82a6570cbecce8495120cc04360f110b1b4bbf",
+        "paraphrase": "The three iPSYCH comparisons had 9,500 cases diagnosed before 11, 9,231 after 10 and 5,451 before 9. All reported 36,667 controls."
+      },
+      {
+        "body_paragraph": 97,
+        "section": "Sec28",
+        "paragraph_sha256": "0b1393d13903187719ba86b78c2d8184b2b76dffdbe5e9273e1a28284c4d0ed7",
+        "paraphrase": "PLINK logistic regression used ten genetic PCs in unrelated European ancestry samples."
+      }
+    ],
+    "availability_paragraphs_sha256": [
+      "6b7261d4fa5d3153ce643c10ece7a3f1be6a9ba913cd0f74817a0c0a9979d236"
+    ],
+    "scope": "R039 iPSYCH logistic GWAS, separate from SPARK mixed models and meta-analysis. The supplied cohort columns determine case and control overlap. Neither individual records nor overlap counts were available.",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12571882/#Sec28"
+  },
+  "verifiers_sha256": {
+    "tools/literature/plink_strata/verify_contrast_firth.py": "5b8957299017a5e61c7ca109c7b0cf9761b1fe953950b215dd0df05c8b508cc9",
+    "tools/literature/plink_strata/sparse_firth.R": "286d720305d5d7dc9af9367a10691b55b726efadb6a4359361921e1ebc37be69",
+    "tools/literature/plink_strata/verify_contrasts.py": "7656e0eaf7e406e39bbec57fc55b6b81c27beb52c3fa01b7e8e6a198c388c134",
+    "tools/literature/plink_strata/verify_contrast_dosage.py": "7340b6d9e6a21e8125eabe3b4cdcb515290a799619cbf3713e5422401379892d",
+    "tools/literature/plink_strata/verify_margins.py": "675f0db5607557c85586f1262dac1cc3724695ff3e1074cba3361fba03f9d615",
+    "tools/literature/plink_strata/verify.py": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331",
+    "tools/literature/plink_dosage/check_glm.py": "fc81deec76f61dfb7af8070c0bd3cbdc064a5ee679e307df70cb7aa5190f4d96"
+  },
+  "reported": 627,
+  "withheld": 15,
+  "native": {
+    "plink2": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)",
+    "sha256": {
+      "plink2": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+      "verifier": "7656e0eaf7e406e39bbec57fc55b6b81c27beb52c3fa01b7e8e6a198c388c134",
+      "helpers": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331",
+      "lock": "58b05d2d20d9c277436db1dc5a5beddfb43acbe452c175fb51aa396f71c1d421"
+    },
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "phenotype_bin.txt": "1f5878159e0d83290c01ed6d1da7f32dd244585111f1794e75d36ec41cdc3415"
+    },
+    "profiles": [
+      {
+        "profile": "shared",
+        "arguments": [
+          "plink-tools",
+          "--task",
+          "glm",
+          "--engine",
+          "native",
+          "--bfile",
+          "test",
+          "--cohort",
+          "cohort.tsv",
+          "--model",
+          "logistic",
+          "--binary-coding",
+          "0/1",
+          "--covariates",
+          "pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10",
+          "--contrasts",
+          "before11,after10,before9",
+          "--missing",
+          "error",
+          "--genome-build",
+          "GRCh38",
+          "--out",
+          "native"
+        ],
+        "membership": [
+          {
+            "stratum": "before11",
+            "panel": "base",
+            "outside": 60,
+            "missing": 0,
+            "cases": 70,
+            "controls": 370
+          },
+          {
+            "stratum": "after10",
+            "panel": "base",
+            "outside": 79,
+            "missing": 0,
+            "cases": 51,
+            "controls": 370
+          },
+          {
+            "stratum": "before9",
+            "panel": "base",
+            "outside": 77,
+            "missing": 0,
+            "cases": 53,
+            "controls": 370
+          }
+        ],
+        "overlap": [
+          {
+            "panel": "base",
+            "left": "before11",
+            "right": "after10",
+            "shared_cases": 0,
+            "shared_controls": 370
+          },
+          {
+            "panel": "base",
+            "left": "before11",
+            "right": "before9",
+            "shared_cases": 53,
+            "shared_controls": 370
+          },
+          {
+            "panel": "base",
+            "left": "after10",
+            "right": "before9",
+            "shared_cases": 0,
+            "shared_controls": 370
+          }
+        ],
+        "comparisons": [
+          {
+            "model": "logistic",
+            "group": "before11",
+            "panel": "base",
+            "reported": 100,
+            "withheld": {
+              "sparse": "SEPARATION,ALT1",
+              "fixed": "CONST_OMITTED_ALLELE"
+            },
+            "fallback": 0,
+            "max_absolute_difference": {
+              "beta": 4.622507732233994e-06,
+              "se": 4.973132927410528e-07,
+              "stat": 4.934804507028545e-06,
+              "p": 5.432922731696266e-07
+            },
+            "reference_sha256": "77bf67223f1f3e66803a22b67af8aea21fadde11178455283db87c917355d06c"
+          },
+          {
+            "model": "logistic",
+            "group": "after10",
+            "panel": "base",
+            "reported": 100,
+            "withheld": {
+              "sparse": "SEPARATION,ALT1",
+              "fixed": "CONST_OMITTED_ALLELE"
+            },
+            "fallback": 0,
+            "max_absolute_difference": {
+              "beta": 4.313125468107838e-06,
+              "se": 4.274614017640843e-06,
+              "stat": 4.712266003625842e-06,
+              "p": 5.233781797397974e-07
+            },
+            "reference_sha256": "50818d64c928f1eb8e9b4786a57ae1d0fed890ea9d7b665401385e8265052ef6"
+          },
+          {
+            "model": "logistic",
+            "group": "before9",
+            "panel": "base",
+            "reported": 100,
+            "withheld": {
+              "sparse": "SEPARATION,ALT1",
+              "fixed": "CONST_OMITTED_ALLELE"
+            },
+            "fallback": 0,
+            "max_absolute_difference": {
+              "beta": 4.02927526838015e-06,
+              "se": 4.93641190923988e-07,
+              "stat": 4.850036417147763e-06,
+              "p": 4.963280236802703e-07
+            },
+            "reference_sha256": "812ae5a91430d55c3739b3fbe0e0743e06cc499ca991aa86a4709af53e3d6035"
+          }
+        ],
+        "inputs": {
+          "test.bed": "b627e5bc2c1ea19520e25feca8de8efa1203174169bad77e0bd96b2080ca59d6",
+          "test.bim": "16e8a56d7d04f98711e32c4cc6c734075a7b72f224b9180c15f3b992c74b3710",
+          "test.fam": "c4921a5b47e54fd87b5847447d414491b911195963e800663ddb56ab27aa0ee3",
+          "cohort.tsv": "800438508ff29534e9f52c8691a3c2d748b838763c0d60ffdf2efa968dd0eede"
+        },
+        "outputs": {
+          "panels.tsv": "90a8fb42868d46efab7fa1b6f7923781359445bcd06a6d3264c0d963a1b977d8",
+          "membership.tsv": "0548ccc74ccbeb6fcb435193cb4f3c6e068543688a41c5354f6122e469a05602",
+          "overlap.tsv": "d4caed33283cacc21c176ade0cd62ab062723349d1017f873e2895bf014bf5a1",
+          "results.tsv": "08a73bfa648c6535f3f6ae4ad5988e588854ac063ac72114ed4e8446bce8ec7f",
+          "issues.tsv": "de369b60e2ef879721b1108cb572f1c09b2a6d886f0927ff84fd819e0ea76889"
+        }
+      },
+      {
+        "profile": "partial",
+        "arguments": [
+          "plink-tools",
+          "--task",
+          "glm",
+          "--engine",
+          "native",
+          "--bfile",
+          "test",
+          "--cohort",
+          "cohort.tsv",
+          "--model",
+          "logistic",
+          "--binary-coding",
+          "1/2",
+          "--covariates",
+          "pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10",
+          "--contrasts",
+          "before11,after10,before9",
+          "--missing",
+          "exclude",
+          "--genome-build",
+          "GRCh38",
+          "--out",
+          "native"
+        ],
+        "membership": [
+          {
+            "stratum": "before11",
+            "panel": "base",
+            "outside": 176,
+            "missing": 17,
+            "cases": 65,
+            "controls": 242
+          },
+          {
+            "stratum": "after10",
+            "panel": "base",
+            "outside": 197,
+            "missing": 9,
+            "cases": 48,
+            "controls": 246
+          },
+          {
+            "stratum": "before9",
+            "panel": "base",
+            "outside": 195,
+            "missing": 9,
+            "cases": 50,
+            "controls": 246
+          }
+        ],
+        "overlap": [
+          {
+            "panel": "base",
+            "left": "before11",
+            "right": "after10",
+            "shared_cases": 0,
+            "shared_controls": 181
+          },
+          {
+            "panel": "base",
+            "left": "before11",
+            "right": "before9",
+            "shared_cases": 50,
+            "shared_controls": 181
+          },
+          {
+            "panel": "base",
+            "left": "after10",
+            "right": "before9",
+            "shared_cases": 0,
+            "shared_controls": 184
+          }
+        ],
+        "comparisons": [
+          {
+            "model": "logistic",
+            "group": "before11",
+            "panel": "base",
+            "reported": 100,
+            "withheld": {
+              "sparse": "SEPARATION,ALT1",
+              "fixed": "CONST_OMITTED_ALLELE"
+            },
+            "fallback": 0,
+            "max_absolute_difference": {
+              "beta": 4.299589438427898e-06,
+              "se": 4.216348481467236e-06,
+              "stat": 4.306419956412455e-06,
+              "p": 5.141079413295557e-07
+            },
+            "reference_sha256": "1a99b8b50bae9b3d48e0ba89c02de4adc5e91aa3425e82d9686c470ef3ff99c2"
+          },
+          {
+            "model": "logistic",
+            "group": "after10",
+            "panel": "base",
+            "reported": 100,
+            "withheld": {
+              "sparse": "SEPARATION,ALT1",
+              "fixed": "CONST_OMITTED_ALLELE"
+            },
+            "fallback": 0,
+            "max_absolute_difference": {
+              "beta": 3.888579683669624e-06,
+              "se": 2.5543097292857198e-06,
+              "stat": 4.883055366500244e-06,
+              "p": 5.048597400136856e-07
+            },
+            "reference_sha256": "d7f040204072fac87296052b9aadc13d4bc7b5336c1b2fb0df6a6ab30456d8d7"
+          },
+          {
+            "model": "logistic",
+            "group": "before9",
+            "panel": "base",
+            "reported": 100,
+            "withheld": {
+              "sparse": "SEPARATION,ALT1",
+              "fixed": "CONST_OMITTED_ALLELE"
+            },
+            "fallback": 0,
+            "max_absolute_difference": {
+              "beta": 4.693068666441406e-06,
+              "se": 4.978705190061827e-07,
+              "stat": 4.837961319781314e-06,
+              "p": 5.060639443610349e-07
+            },
+            "reference_sha256": "d39e59aa98bb8546b9d26dcdb7f003afb8f39592ade4d1255a8b6bebfb40f697"
+          }
+        ],
+        "inputs": {
+          "test.bed": "b627e5bc2c1ea19520e25feca8de8efa1203174169bad77e0bd96b2080ca59d6",
+          "test.bim": "16e8a56d7d04f98711e32c4cc6c734075a7b72f224b9180c15f3b992c74b3710",
+          "test.fam": "c4921a5b47e54fd87b5847447d414491b911195963e800663ddb56ab27aa0ee3",
+          "cohort.tsv": "b20261e45f9a1271de91c04b43f1c37ca37517c0050e317194a52f39b2b55796"
+        },
+        "outputs": {
+          "panels.tsv": "47e65471f4f040fa2794038841544b6afc71453c667420348479a0b559bc770c",
+          "membership.tsv": "730b062b7f8fe5feb27fab6d77ddcc95f9489a0dc8753ff56aa2ac4df43c24a8",
+          "overlap.tsv": "38b7636cf51ca2c12b0ba7dffc75e7ddefb4352d42c58348c9d4096558149981",
+          "results.tsv": "946d12c02dbfef4b44cdc545eff82ce3f48061b2f81d618d0b2f02603caed94d",
+          "issues.tsv": "bc21f941d973e8d0da9a5788500c7fc9ac0187dd3d66c14eef2166bd022af825"
+        }
+      }
+    ],
+    "reported": 600,
+    "withheld": 12
+  },
+  "dosage": {
+    "cohort_sha256": "e9f13ba073115811073bdcfa99dd13593a8b585fb6e651dcf3ef49e4e885717d",
+    "fits": {
+      "after10": {
+        "eligible": 207,
+        "errors": {
+          "constant": "CONST_OMITTED_ALLELE"
+        },
+        "ids_identical": true,
+        "max_abs_beta_error": 0.0,
+        "passed": 5,
+        "raw_identical": true,
+        "raw_sha256": "348afb7143fe89368b22e1d6e1ca6c04e1701e34854e6c7b3e56485ed37f87c1"
+      },
+      "before11": {
+        "eligible": 237,
+        "errors": {
+          "constant": "CONST_OMITTED_ALLELE"
+        },
+        "ids_identical": true,
+        "max_abs_beta_error": 0.0,
+        "passed": 5,
+        "raw_identical": true,
+        "raw_sha256": "edd39bc6f1dcffb62c58f1921637c0bc5db08d0058a13bd35c39edcf0a5f195b"
+      },
+      "before9": {
+        "eligible": 177,
+        "errors": {
+          "constant": "CONST_OMITTED_ALLELE"
+        },
+        "ids_identical": true,
+        "max_abs_beta_error": 0.0,
+        "passed": 5,
+        "raw_identical": true,
+        "raw_sha256": "b65302257e13c33240f96e60285982072d4f48413c483c79f8e235f8daf5f977"
+      }
+    },
+    "fixture": "synthetic",
+    "markers": 6,
+    "membership": [
+      {
+        "cases": 120,
+        "controls": 117,
+        "missing": 3,
+        "outside": 120,
+        "panel": "base",
+        "stratum": "before11"
+      },
+      {
+        "cases": 59,
+        "controls": 148,
+        "missing": 3,
+        "outside": 150,
+        "panel": "base",
+        "stratum": "after10"
+      },
+      {
+        "cases": 59,
+        "controls": 118,
+        "missing": 3,
+        "outside": 180,
+        "panel": "base",
+        "stratum": "before9"
+      }
+    ],
+    "overlap": [
+      {
+        "left": "before11",
+        "panel": "base",
+        "right": "after10",
+        "shared_cases": 0,
+        "shared_controls": 87
+      },
+      {
+        "left": "before11",
+        "panel": "base",
+        "right": "before9",
+        "shared_cases": 59,
+        "shared_controls": 88
+      },
+      {
+        "left": "after10",
+        "panel": "base",
+        "right": "before9",
+        "shared_cases": 0,
+        "shared_controls": 88
+      }
+    ],
+    "plink_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "rows": 18,
+    "samples": 360,
+    "status": "PASS",
+    "vcf_sha256": "6d9684f1c38bc1ba99d9cf2ec618c4c41bf05a57f3821aa5e98e0011fe2524c3"
+  },
+  "margins": {
+    "assumption": "Synthetic common control roster, disjoint primary case groups and nested before9 cases.",
+    "scope": "R039 reported sample counts only. No study genotypes, phenotypes or effect estimates.",
+    "participants": 55398,
+    "markers": [
+      "low",
+      "common",
+      "major",
+      "gaps"
+    ],
+    "membership": [
+      {
+        "stratum": "before11",
+        "panel": "base",
+        "outside": "9231",
+        "missing": "0",
+        "cases": "9500",
+        "controls": "36667"
+      },
+      {
+        "stratum": "after10",
+        "panel": "base",
+        "outside": "9500",
+        "missing": "0",
+        "cases": "9231",
+        "controls": "36667"
+      },
+      {
+        "stratum": "before9",
+        "panel": "base",
+        "outside": "13280",
+        "missing": "0",
+        "cases": "5451",
+        "controls": "36667"
+      }
+    ],
+    "overlap": [
+      {
+        "panel": "base",
+        "left": "before11",
+        "right": "after10",
+        "shared_cases": "0",
+        "shared_controls": "36667"
+      },
+      {
+        "panel": "base",
+        "left": "before11",
+        "right": "before9",
+        "shared_cases": "5451",
+        "shared_controls": "36667"
+      },
+      {
+        "panel": "base",
+        "left": "after10",
+        "right": "before9",
+        "shared_cases": "0",
+        "shared_controls": "36667"
+      }
+    ],
+    "fits": [
+      {
+        "model": "logistic",
+        "group": "before11",
+        "panel": "base",
+        "reported": 4,
+        "withheld": {},
+        "fallback": 0,
+        "max_absolute_difference": {
+          "beta": 1.4253831888237645e-06,
+          "se": 2.9310150979899863e-08,
+          "stat": 2.896736414070844e-06,
+          "p": 4.802658392644155e-07
+        },
+        "raw_sha256": "52c48da0c74e5a64ce6438eba32a0a285f2385cb1a1bc7951f4a7f3b7f0232fe"
+      },
+      {
+        "model": "logistic",
+        "group": "after10",
+        "panel": "base",
+        "reported": 4,
+        "withheld": {},
+        "fallback": 0,
+        "max_absolute_difference": {
+          "beta": 2.4458085064200247e-06,
+          "se": 2.3827080627980557e-08,
+          "stat": 3.458317120008658e-06,
+          "p": 4.053333807485515e-07
+        },
+        "raw_sha256": "f996e25c4094ba9d239df38474701a97a67d4532723e5679d1b8ea3c63f9b0b7"
+      },
+      {
+        "model": "logistic",
+        "group": "before9",
+        "panel": "base",
+        "reported": 4,
+        "withheld": {},
+        "fallback": 0,
+        "max_absolute_difference": {
+          "beta": 3.4340687305694888e-06,
+          "se": 2.176596374317552e-08,
+          "stat": 2.2393037499846002e-06,
+          "p": 4.6153571997553655e-07
+        },
+        "raw_sha256": "2c667f7875924dab693500f4529053a8f58b2bb0c13ebee924a4b72d2550a4a9"
+      }
+    ],
+    "input_sha256": {
+      "test.bed": "60439556076d0380ea556279b247a298ffc8f0f90523945a3427194b2ab708e5",
+      "test.bim": "8bd5afac1b2168d372bdd1ce4b5df84ab6f09c66ac502ee6a1bac0a4b56e9ba1",
+      "test.fam": "c6688cae58ecb2f91ea02422ef79bf2d5c84a51d065b8b93bc80cc82744351e1",
+      "cohort.tsv": "4507f23a087fa88385887a90f8c3331e4ce8124b0aa2af982b494e624eb20443"
+    },
+    "plink_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "plink_version": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)"
+  },
+  "additional_firth_audit": {
+    "plink": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)",
+    "plink_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "r_sha256": "286d720305d5d7dc9af9367a10691b55b726efadb6a4359361921e1ebc37be69",
+    "verifier_sha256": "5b8957299017a5e61c7ca109c7b0cf9761b1fe953950b215dd0df05c8b508cc9",
+    "runs": [
+      {
+        "group": "before11",
+        "model": "firth-fallback",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 1,
+        "maxima": {
+          "beta": 4.622507732233994e-06,
+          "se": 1.1342668262415145e-06,
+          "stat": 1.3342305288599476e-05,
+          "p": 5.432922731696266e-07
+        },
+        "discrepancies": [],
+        "profile": "shared",
+        "input_cohort": "800438508ff29534e9f52c8691a3c2d748b838763c0d60ffdf2efa968dd0eede",
+        "reference_sha256": "88e9cac7c946f3cfc9516f62430349173caec2e8b1b1ea984c73b1108e2b9408"
+      },
+      {
+        "group": "after10",
+        "model": "firth-fallback",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 1,
+        "maxima": {
+          "beta": 4.313125468107838e-06,
+          "se": 4.274614017640843e-06,
+          "stat": 1.7778409338031764e-05,
+          "p": 5.233781797397974e-07
+        },
+        "discrepancies": [],
+        "profile": "shared",
+        "input_cohort": "800438508ff29534e9f52c8691a3c2d748b838763c0d60ffdf2efa968dd0eede",
+        "reference_sha256": "12a098f4dc22ff904848f1ce10c1f8b6cb41ff568bfd863ab3b7dad6bb520010"
+      },
+      {
+        "group": "before9",
+        "model": "firth-fallback",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 1,
+        "maxima": {
+          "beta": 4.02927526838015e-06,
+          "se": 6.605472085974284e-06,
+          "stat": 1.3495915106354062e-05,
+          "p": 4.963280236802703e-07
+        },
+        "discrepancies": [
+          {
+            "marker": "sparse",
+            "field": "se",
+            "native": 1.400826605472086,
+            "plink2": 1.40082,
+            "absolute_error": 6.605472085974284e-06,
+            "tolerance": 6e-06
+          }
+        ],
+        "profile": "shared",
+        "input_cohort": "800438508ff29534e9f52c8691a3c2d748b838763c0d60ffdf2efa968dd0eede",
+        "reference_sha256": "5317a81ca32686652ea9ff0f8d0bc796b2b58e5e89e05867c7f87d447637a8ab"
+      },
+      {
+        "group": "before11",
+        "model": "firth",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 0,
+        "maxima": {
+          "beta": 4.878622701556812e-06,
+          "se": 1.6411912787117622e-06,
+          "stat": 1.3342305288599476e-05,
+          "p": 1.1602976474622828e-06
+        },
+        "discrepancies": [],
+        "profile": "shared",
+        "input_cohort": "800438508ff29534e9f52c8691a3c2d748b838763c0d60ffdf2efa968dd0eede",
+        "reference_sha256": "b90e3be1f72014c8a1368d8a14c23803c24e9a45460bffa95bf4246f9637ec1d"
+      },
+      {
+        "group": "after10",
+        "model": "firth",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 0,
+        "maxima": {
+          "beta": 4.620057300087736e-06,
+          "se": 3.2431786154418774e-06,
+          "stat": 1.7778409338031764e-05,
+          "p": 1.305011033125858e-06
+        },
+        "discrepancies": [],
+        "profile": "shared",
+        "input_cohort": "800438508ff29534e9f52c8691a3c2d748b838763c0d60ffdf2efa968dd0eede",
+        "reference_sha256": "512d11c44dea12fe24e862a167dcaddaf664326cf5d584d9b4e43bc9789b43ff"
+      },
+      {
+        "group": "before9",
+        "model": "firth",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 0,
+        "maxima": {
+          "beta": 4.335618451048462e-06,
+          "se": 6.605472085974284e-06,
+          "stat": 1.3495915106354062e-05,
+          "p": 7.315287123832448e-07
+        },
+        "discrepancies": [
+          {
+            "marker": "sparse",
+            "field": "se",
+            "native": 1.400826605472086,
+            "plink2": 1.40082,
+            "absolute_error": 6.605472085974284e-06,
+            "tolerance": 6e-06
+          }
+        ],
+        "profile": "shared",
+        "input_cohort": "800438508ff29534e9f52c8691a3c2d748b838763c0d60ffdf2efa968dd0eede",
+        "reference_sha256": "ffc854223612ceb00e46de5ecd19501b7fa859c24dc78306decf053ea42f5609"
+      },
+      {
+        "group": "before11",
+        "model": "firth-fallback",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 1,
+        "maxima": {
+          "beta": 4.299589438427898e-06,
+          "se": 9.200696812428077e-06,
+          "stat": 1.5172496147908276e-05,
+          "p": 5.141079413295557e-07
+        },
+        "discrepancies": [
+          {
+            "marker": "sparse",
+            "field": "se",
+            "native": 1.3962492006968124,
+            "plink2": 1.39624,
+            "absolute_error": 9.200696812428077e-06,
+            "tolerance": 6e-06
+          }
+        ],
+        "profile": "partial",
+        "input_cohort": "b20261e45f9a1271de91c04b43f1c37ca37517c0050e317194a52f39b2b55796",
+        "reference_sha256": "e262da352eab63653535ea5e0f9b389be15014beeaa9639369538e3e894497e6"
+      },
+      {
+        "group": "after10",
+        "model": "firth-fallback",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 1,
+        "maxima": {
+          "beta": 3.888579683669624e-06,
+          "se": 2.5543097292857198e-06,
+          "stat": 4.883055366500244e-06,
+          "p": 5.048597400136856e-07
+        },
+        "discrepancies": [],
+        "profile": "partial",
+        "input_cohort": "b20261e45f9a1271de91c04b43f1c37ca37517c0050e317194a52f39b2b55796",
+        "reference_sha256": "6dc8e5792c86753547c471fe48ca5fea326a7d5c732b0e0fbd2a271f545168d7"
+      },
+      {
+        "group": "before9",
+        "model": "firth-fallback",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 1,
+        "maxima": {
+          "beta": 4.693068666441406e-06,
+          "se": 4.978705190061827e-07,
+          "stat": 4.837961319781314e-06,
+          "p": 5.060639443610349e-07
+        },
+        "discrepancies": [],
+        "profile": "partial",
+        "input_cohort": "b20261e45f9a1271de91c04b43f1c37ca37517c0050e317194a52f39b2b55796",
+        "reference_sha256": "b06acbe51460b1f64c2fa91bca72a673100af027b1d9b44f09932c02b9c986ac"
+      },
+      {
+        "group": "before11",
+        "model": "firth",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 0,
+        "maxima": {
+          "beta": 3.7656836993638088e-06,
+          "se": 9.200696812428077e-06,
+          "stat": 1.5172496147908276e-05,
+          "p": 8.273703041017377e-07
+        },
+        "discrepancies": [
+          {
+            "marker": "sparse",
+            "field": "se",
+            "native": 1.3962492006968124,
+            "plink2": 1.39624,
+            "absolute_error": 9.200696812428077e-06,
+            "tolerance": 6e-06
+          }
+        ],
+        "profile": "partial",
+        "input_cohort": "b20261e45f9a1271de91c04b43f1c37ca37517c0050e317194a52f39b2b55796",
+        "reference_sha256": "2bc959f9eaa5d452584961f88ddd52caa18580189241378ffa8ed7d74e5957a2"
+      },
+      {
+        "group": "after10",
+        "model": "firth",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 0,
+        "maxima": {
+          "beta": 4.612028390756084e-06,
+          "se": 2.9282727530555164e-06,
+          "stat": 5.099209865466747e-06,
+          "p": 1.1859941284608766e-06
+        },
+        "discrepancies": [],
+        "profile": "partial",
+        "input_cohort": "b20261e45f9a1271de91c04b43f1c37ca37517c0050e317194a52f39b2b55796",
+        "reference_sha256": "c7afb51a6ab80b923f0a2fae5f835e8f15b84ae13c04d08d9642ec9cec8a53e1"
+      },
+      {
+        "group": "before9",
+        "model": "firth",
+        "reported": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "fallback": 0,
+        "maxima": {
+          "beta": 4.462222253262885e-06,
+          "se": 2.4360668928746776e-06,
+          "stat": 7.83406151949606e-06,
+          "p": 1.5130070997182443e-06
+        },
+        "discrepancies": [],
+        "profile": "partial",
+        "input_cohort": "b20261e45f9a1271de91c04b43f1c37ca37517c0050e317194a52f39b2b55796",
+        "reference_sha256": "c93754a348cb741d61c801fd775c6d5bba83a9b1582ac8b5c4cfd03b032ececb"
+      }
+    ],
+    "reported": 1212,
+    "fallback": 6,
+    "withheld": 12,
+    "differences": 4,
+    "sparse_checks": [
+      {
+        "profile": "shared",
+        "group": "before11",
+        "stopping_step": 8,
+        "converged_step": 13,
+        "stopping_se": 1.40301707557354,
+        "plink_se": 1.40302,
+        "converged_se": 1.40302113428133,
+        "java_se": 1.40302113426683,
+        "stopping_beta": 4.94447989759633,
+        "plink_log_or": 4.944481246476,
+        "converged_beta": 4.94448030144344,
+        "java_beta": 4.94448030142416
+      },
+      {
+        "profile": "shared",
+        "group": "after10",
+        "stopping_step": 8,
+        "converged_step": 14,
+        "stopping_se": 1.40220718145776,
+        "plink_se": 1.40221,
+        "converged_se": 1.40221324318069,
+        "java_se": 1.40221324317862,
+        "stopping_beta": 5.29230553183311,
+        "plink_log_or": 5.29230432439091,
+        "converged_beta": 5.29230644823962,
+        "java_beta": 5.29230644821074
+      },
+      {
+        "profile": "shared",
+        "group": "before9",
+        "stopping_step": 8,
+        "converged_step": 14,
+        "stopping_se": 1.40082070902658,
+        "plink_se": 1.40082,
+        "converged_se": 1.40082660552035,
+        "java_se": 1.40082660547209,
+        "stopping_beta": 4.95184618652505,
+        "plink_log_or": 4.95184731794645,
+        "converged_beta": 4.95184711193726,
+        "java_beta": 4.95184711184266
+      },
+      {
+        "profile": "partial",
+        "group": "before11",
+        "stopping_step": 8,
+        "converged_step": 14,
+        "stopping_se": 1.39624296130959,
+        "plink_se": 1.39624,
+        "converged_se": 1.39624920054851,
+        "java_se": 1.39624920069681,
+        "stopping_beta": 4.62994045950151,
+        "plink_log_or": 4.6299408443133,
+        "converged_beta": 4.6299411649733,
+        "java_beta": 4.62994116492501
+      },
+      {
+        "profile": "partial",
+        "group": "after10",
+        "stopping_step": 9,
+        "converged_step": 15,
+        "stopping_se": 1.39300888966911,
+        "plink_se": 1.39301,
+        "converged_se": 1.39300990193762,
+        "java_se": 1.3930099019287,
+        "stopping_beta": 4.92232062020221,
+        "plink_log_or": 4.92232125082339,
+        "converged_beta": 4.92232078066609,
+        "java_beta": 4.9223207806014
+      },
+      {
+        "profile": "partial",
+        "group": "before9",
+        "stopping_step": 9,
+        "converged_step": 15,
+        "stopping_se": 1.38866910001703,
+        "plink_se": 1.38867,
+        "converged_se": 1.38866993338837,
+        "java_se": 1.38866993322662,
+        "stopping_beta": 4.58783940371267,
+        "plink_log_or": 4.58783987998544,
+        "converged_beta": 4.58783953731732,
+        "java_beta": 4.58783953703805
+      }
+    ]
+  },
+  "failures": {
+    "absent": {
+      "exit": 3,
+      "withheld": true,
+      "first_diagnostics_kept": false
+    },
+    "single-class": {
+      "exit": 2,
+      "withheld": true,
+      "first_diagnostics_kept": true
+    },
+    "rounded": {
+      "exit": 2,
+      "withheld": true,
+      "first_diagnostics_kept": false
+    }
+  },
+  "regression_checks": {
+    "native_reported": 805,
+    "native_withheld": 11,
+    "dosage_rows": 37
+  }
+}

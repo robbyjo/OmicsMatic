@@ -20,7 +20,7 @@ final class PlinkStrata {
     private PlinkStrata() {}
 
     static final Set<String> ALLOWED = Set.of("task", "engine", "model", "bfile", "cohort",
-            "binary-coding", "genome-build", "missing", "covariates", "stratify",
+            "binary-coding", "contrasts", "genome-build", "missing", "covariates", "stratify",
             "adjust-quadratic", "out", "options-file", "maximum-cells");
     static final String HELP = """
         plink-tools --task glm --engine native --bfile PREFIX --cohort TABLE.tsv
@@ -30,7 +30,11 @@ final class PlinkStrata {
           [--maximum-cells 100000000] [--options-file RECIPE.json]
         Java additive regression on BED autosomes 1..22. No installation required.
         Use the exact TSV header fid iid phenotype [group] [base covariates] [bmi].
-        Supply every FAM pair once. NA is missing. Use a single phenotype per run.
+        Supply every FAM pair once. NA is missing.
+        For overlapping binary groups use --contrasts before11,after10,before9
+        instead of --stratify. Replace phenotype in the header with those columns.
+        A dot means outside the contrast. Check membership.tsv and overlap.tsv.
+        See docs/literature/plink-contrasts.md before combining estimates.
         Each stratum has a base fit and optionally another adding bmi and bmi squared.
         The effect counts BIM A1. Linear tests use Student t. Binary tests use Wald z
         for log odds, including Firth. Check issues.tsv and WARNINGS.md before use.
@@ -68,6 +72,13 @@ final class PlinkStrata {
                     throw new IOException("Supply distinct simple column names for all roles");
             }
 
+            List<String> contrasts = List.of();
+            if (o.containsKey("contrasts")) {
+                if (grouped || !binary)
+                    throw new IOException("Use --contrasts for binary outcomes without --stratify");
+                contrasts = PlinkContrasts.names(required(o, "contrasts"), columns.subList(3, columns.size()));
+            }
+
             Path prefix = Path.of(required(o, "bfile")), cohort = Path.of(required(o, "cohort"));
             var files = new LinkedHashMap<String,Path>();
             for (String ext : List.of("bed", "bim", "fam")) files.put(ext, Path.of(prefix + "." + ext));
@@ -100,10 +111,13 @@ final class PlinkStrata {
             try (var bed = PlinkBedDataset.open(prefix, ids, bounds)) {
                 if (bed.variantCount() * bed.samples().size() > limit)
                     throw new IOException("BED exceeds --maximum-cells. Split the variants");
-                var groups = read(bed.samples(), cohort, columns, grouped, coding, missing);
+                var groups = contrasts.isEmpty() ? read(bed.samples(), cohort, columns, grouped, coding, missing)
+                        : PlinkContrasts.read(cohort, bed.samples().stream()
+                                .map(s -> new PlinkGlmInputs.Id(s.familyId(), s.individualId())).toList(),
+                                contrasts, columns.subList(3, columns.size()), coding, missing);
                 if (bed.variantCount() * groups.size() * (adjusted ? 2 : 1) > 2000000)
                     throw new IOException("Split variants or strata to fit the two million test limit");
-                scan(dir, bed, groups, cov.size(), adjusted, model, warnings, manifest);
+                scan(dir, bed, groups, cov.size(), adjusted, model, !contrasts.isEmpty(), warnings, manifest);
             }
             PlinkGlmInputs.verify(files, hashes);
         });
@@ -159,7 +173,7 @@ final class PlinkStrata {
     }
 
     private static void scan(Path dir, PlinkBedDataset bed, Map<String,List<Row>> groups, int base,
-            boolean adjusted, String model, List<String> warnings, Map<String,Object> manifest) throws Exception {
+            boolean adjusted, String model, boolean contrasts, List<String> warnings, Map<String,Object> manifest) throws Exception {
         int passed = 0, failed = 0, fallback = 0, excluded = 0;
         var panels = new ArrayList<Panel>();
         try (var counts = output(dir, "panels.tsv", "stratum", "panel", "covariate_terms", "total", "eligible", "excluded");
@@ -168,13 +182,8 @@ final class PlinkStrata {
              var issues = output(dir, "issues.tsv", "stratum", "panel", "id", "n", "reason")) {
             for (var entry : groups.entrySet()) {
                 for (int add = 0; add <= (adjusted ? 1 : 0); add++) {
-                    var complete = new ArrayList<Row>();
-                    for (Row r : entry.getValue()) {
-                        boolean ok = Double.isFinite(r.y);
-                        for (int j = 0; j < base + add; j++) ok &= Double.isFinite(r.covariates[j]);
-                        if (ok) complete.add(r);
-                    }
-                    var p = new Panel(entry.getKey(), add == 0 ? "base" : "quadratic", base + 2*add, complete);
+                    var p = PlinkContrasts.panel(entry.getKey(), entry.getValue(), base, add == 1);
+                    var complete = p.complete();
                     panels.add(p);
                     int total = entry.getValue().size();
                     excluded += total - complete.size();
@@ -182,6 +191,7 @@ final class PlinkStrata {
                 }
             }
             boolean binary = !model.equals("linear");
+            if (contrasts) PlinkContrasts.audit(dir, bed.samples().size(), groups, panels, manifest, warnings);
             for (var v : bed.selectedVariants()) {
                 if (!v.chromosome().matches("[1-9]|1[0-9]|2[0-2]") || !v.allele1().matches("[ACGT]{1,1000}")
                         || !v.allele2().matches("[ACGT]{1,1000}"))

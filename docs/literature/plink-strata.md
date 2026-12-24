@@ -7,7 +7,7 @@ Run one quantitative or binary trait against an autosomal PLINK BED set. Use `--
 ## Study designs
 
 * [P224, Appendix A](https://pmc.ncbi.nlm.nih.gov/articles/PMC12416758/) describes separate MVP sleep GWASs by sex, adjusted for age and ten genetic PCs. For each trait, compare the base model with another adding BMI and BMI². Supply a verified group field. Run each phenotype separately and select the appropriate outcome type. The first example tests the quantitative version of that design.
-* [R039, iPSYCH](https://pmc.ncbi.nlm.nih.gov/articles/PMC12571882/) used logistic regression with ten PCs. The second example uses disjoint, predefined groups. When a control sample also belongs to another contrast, prepare a separate eligible fileset for each comparison. A single stratum column cannot represent overlapping controls.
+* [R039, iPSYCH](https://pmc.ncbi.nlm.nih.gov/articles/PMC12571882/) used logistic regression with ten PCs. Use [explicit case and control columns](plink-contrasts.md) for overlapping groups. The second example below uses disjoint groups.
 * [P150, KoGES](https://pmc.ncbi.nlm.nih.gov/articles/PMC11549047/) used logistic regression with Firth fallback, sex, age and ten PCs. The third example uses that design. The fourth forces Firth with one covariate as a numerical check.
 
 These examples use synthetic hard calls. They do not reproduce cohort sampling, individual phenotypes, imputation, historical software versions or study results.

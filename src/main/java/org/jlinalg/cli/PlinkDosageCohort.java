@@ -56,11 +56,38 @@ final class PlinkDosageCohort {
         if (!(max > min))
             throw new IOException(binary ? "Require both cases and controls among complete samples"
                                          : "Require variation in the linear trait among complete samples");
-        write(dir, samples, aliases, binary);
+        write(dir, samples, aliases, binary, "NOT_IN_COHORT");
         if (absent + incomplete > 0)
             warnings.add("WARNING. Excluded " + absent + " PSAM samples absent from the cohort and " + incomplete
                     + " samples missing a trait or selected covariate. Review sample-ledger.tsv and confirm eligibility.");
         return new Info(samples.size(), used, cases, List.copyOf(aliases));
+    }
+
+    static List<PlinkGlmInputs.Id> axis(Path psam) throws IOException {
+        return samples(psam).keySet().stream().map(id -> new PlinkGlmInputs.Id(id.fid, id.iid)).toList();
+    }
+
+    /** Write one declared binary comparison in PSAM order with PLINK coding 1/2. */
+    static Info writePanel(Path target, List<PlinkGlmInputs.Id> ids, PlinkStrata.Panel panel,
+                           List<PlinkStrata.Row> assigned) throws IOException {
+        var samples = new LinkedHashMap<Id,Values>();
+        for (var sample : ids) samples.put(new Id(sample.fid(), sample.iid()), null);
+        int cases = 0;
+        for (var row : assigned) {
+            var sample = ids.get(row.index());
+            var missing = new java.util.StringJoiner(",");
+            for (int j = 0; j < panel.terms(); j++)
+                if (Double.isNaN(row.covariates()[j])) missing.add("C" + (j + 1));
+            samples.put(new Id(sample.fid(), sample.iid()), new Values(1 + row.y(), row.covariates(), missing.toString()));
+            if (row.y() == 1 && missing.length() == 0) cases++;
+        }
+        int used = panel.complete().size();
+        if (used <= panel.terms() + 2 || cases == 0 || cases == used)
+            throw new IOException("Check both outcome classes and residual degrees of freedom for " + panel.group());
+        var aliases = new ArrayList<String>();
+        for (int j = 1; j <= panel.terms(); j++) aliases.add("C" + j);
+        write(target, samples, aliases, true, "OUTSIDE_CONTRAST");
+        return new Info(ids.size(), used, cases, List.copyOf(aliases));
     }
 
     private static Id id(String fid, String iid, int line) throws IOException {
@@ -165,7 +192,7 @@ final class PlinkDosageCohort {
         }
     }
 
-    private static void write(Path dir, Map<Id,Values> samples, List<String> aliases, boolean binary)
+    private static void write(Path dir, Map<Id,Values> samples, List<String> aliases, boolean binary, String absent)
             throws IOException {
         var create = StandardOpenOption.CREATE_NEW;
         try (var keep = Files.newBufferedWriter(dir.resolve("keep.tsv"), create);
@@ -181,7 +208,7 @@ final class PlinkDosageCohort {
                 String ids = entry.getKey().fid + "\t" + entry.getKey().iid;
                 Values v = entry.getValue();
                 String status;
-                if (v == null) status = "NOT_IN_COHORT";
+                if (v == null) status = absent;
                 else if (Double.isNaN(v.trait))
                     status = v.missing.isEmpty() ? "MISSING_TRAIT" : "MISSING_TRAIT_AND_COVARIATE";
                 else if (!v.missing.isEmpty()) status = "MISSING_COVARIATE";

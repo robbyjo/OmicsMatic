@@ -39,6 +39,8 @@ Restrict large panels to the intended loci before export. The Java reader retain
 
 ## Run an additive model
 
+For binary models with shared cases or controls, [define separate comparisons](plink-contrasts.md) with `--contrasts` and check the reported overlap before using the estimates.
+
 ```text
 java -jar omicsmatic.jar plink-tools --task dosage --operation glm --home PRIVATE_HOME --pfile panel --cohort cohort.tsv --model firth-fallback --binary-coding 0/1 --covariates age,sex --profile p107 --out fit --no-log --no-config
 ```

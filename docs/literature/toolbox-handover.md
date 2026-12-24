@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Run binary PLINK comparisons with shared cases and controls](plink-contrasts.md) using `plink-tools` with `--contrasts`. Check the overlap report before combining results. Keep dosage reports containing participant IDs private.
+
 [Test multiple quantitative traits in one BED scan](regenie-multi.md) with `regenie-tools --method qt-java`. Supply the fitted trait list or a prediction list and explicit missingness policy. Check the per-trait sample counts and exclusions before using the results.
 
 [Fine-map a locus with SuSiE RSS in Java](susie-rss-fit.md) using `susie-tools rss-fit`. Match signed LD with the summary variants in allele and file order. Review convergence and the retained member mass before interpreting credible sets. The susieR 0.14.2 comparison covers independent examples with simulated phenotypes.

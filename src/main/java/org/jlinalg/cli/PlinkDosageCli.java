@@ -29,6 +29,9 @@ final class PlinkDosageCli {
           glm: --cohort TSV --model linear|logistic|firth|firth-fallback
                --binary-coding none|0/1|1/2 --covariates none|NAME,... [--profile p107]
                Cohort columns FID IID TRAIT plus requested numeric covariates.
+               For overlapping binary comparisons use --contrasts NAME,NAME,... --missing error|exclude
+               with fid iid NAME NAME ... plus numeric covariates. A dot means outside a comparison.
+               Standard profile only. Effects count ALT. See docs/literature/plink-contrasts.md.
           clump: --association TSV --ld-mode unphased|haplotype
                [--profile p107 | --clump-p1 0.0001 --clump-p2 0.01 --clump-r2 0.5 --clump-kb 250]
                ID A1 P plus INFO for P107. Use separate stratum and locus inputs.
@@ -46,7 +49,7 @@ final class PlinkDosageCli {
     private static final Map<String,Set<String>> EXTRA = Map.of(
             "score",Set.of("weights","chromosome","model-id","missing","absent","ambiguous","mhc"),
             "score-combine",Set.of("parts","scope","standardize","pcs"),
-            "glm",Set.of("cohort","model","binary-coding","covariates","profile"),
+            "glm",Set.of("cohort","model","binary-coding","covariates","profile","contrasts","missing"),
             "ld",Set.of("stat","allele-order"),
             "clump",Set.of("profile","association","ld-mode","clump-p1","clump-p2","clump-r2","clump-kb"),
             "cohort-qc",Set.of("summary","cases","controls"));
@@ -103,6 +106,10 @@ final class PlinkDosageCli {
                         String name = f.getFileName().toString();
                         if (code[0] == 0 || name.endsWith(".log") || name.endsWith(".stderr") || name.endsWith(".stdout"))
                             Files.move(f,root.resolve(name));
+                        else if (name.matches("contrast-[1-9][0-9]*") && Files.isRegularFile(f.resolve("result.log"))) {
+                            Path diagnostics = Files.createDirectory(root.resolve(name));
+                            Files.move(f.resolve("result.log"), diagnostics.resolve("result.log"));
+                        }
                     }
                 }
                 removeTree(work);
@@ -157,6 +164,12 @@ final class PlinkDosageCli {
                     o.containsKey("vcf") != o.containsKey("dosage") || o.containsKey("bgen") != o.containsKey("ref-mode")
                     || o.containsKey("sample") && !o.containsKey("bgen"))
                 throw new IOException("Choose --pfile, --vcf with --dosage, or --bgen with --ref-mode and optional --sample");
+            if (op.equals("glm")) {
+                if (o.containsKey("contrasts") != o.containsKey("missing"))
+                    throw new IOException("Supply --missing error|exclude and --contrasts together for dosage GLM");
+                if (o.containsKey("contrasts") && (p107 || required(o, "model").equals("linear")))
+                    throw new IOException("Multiple dosage contrasts require a binary model and the standard profile");
+            }
             String home = o.getOrDefault("home",System.getenv("JLINALG_PLINK_HOME"));
             if (home == null || home.isBlank()) throw new PlinkRuntime.Unavailable("No PLINK runtime home supplied",null);
             runtime = new PlinkRuntime(Path.of(home),"plink2",dir,manifest);
@@ -248,6 +261,10 @@ final class PlinkDosageCli {
         String model = required(o,"model");
         if (!Set.of("linear","logistic","firth","firth-fallback").contains(model))
             throw new IOException("Choose linear, logistic, firth or firth-fallback");
+        if (o.containsKey("contrasts")) {
+            contrasts(psam, markers, model);
+            return;
+        }
         var info = PlinkDosageCohort.prepare(psam,file("cohort"),dir,model,required(o,"binary-coding"),
                 required(o,"covariates"),warnings);
         if (p107 && (!model.equals("firth-fallback") || info.covariates().isEmpty()))
@@ -256,19 +273,71 @@ final class PlinkDosageCli {
         manifest.put("included",info.used());
         manifest.put("covariate_aliases",info.covariates());
         if (!model.equals("linear")) manifest.put("cases",info.cases());
+        fit(model, info, markers, "", "glm", manifest);
+    }
+
+    private void fit(String model, PlinkDosageCohort.Info info, Map<String,PlinkDosageReports.Marker> markers,
+                     String folder, String stage, Map<String,Object> report) throws Exception {
         var args = panel();
-        args.addAll(List.of("--keep","keep.tsv","--pheno","phenotype.tsv","--pheno-name","TRAIT",
+        args.addAll(List.of("--keep",folder+"keep.tsv","--pheno",folder+"phenotype.tsv","--pheno-name","TRAIT",
                 "--no-psam-pheno","--no-categorical","--no-input-missing-phenotype"));
         if (!info.covariates().isEmpty())
-            args.addAll(List.of("--covar","covariates.tsv","--covar-name",String.join(",",info.covariates())));
+            args.addAll(List.of("--covar",folder+"covariates.tsv","--covar-name",String.join(",",info.covariates())));
         if (p107) args.addAll(List.of("--exclude-if-info","R2 < 0.3","--mac","1"));
         args.addAll(List.of("--glm","hide-covar","pheno-ids"));
+        if (!folder.isEmpty()) args.add("omit-ref");
         if (info.covariates().isEmpty()) args.add("allow-no-covars");
         if (!model.equals("linear")) args.add(model.equals("logistic") ? "no-firth" : model);
         args.add(p107 ? "cols=+a1freq,+a1freqcc,+a1count,+totallele,+a1countcc,+totallelecc"
                 : "cols=chrom,pos,ref,alt,a1freq,"+(model.equals("firth-fallback") ? "firth," : "")+"test,nobs,orbeta,se,tz,p,err");
-        original(args,"result","glm");
-        PlinkDosageReports.glm(dir,model,info,markers,manifest,warnings,p107);
+        original(args,folder+"result",stage);
+        PlinkDosageReports.glm(dir.resolve(folder),model,info,markers,report,warnings,p107);
+    }
+
+    private void contrasts(Path psam, Map<String,PlinkDosageReports.Marker> markers, String model) throws Exception {
+        var ids = PlinkDosageCohort.axis(psam);
+        var cov = PlinkGlmInputs.covariates(required(o, "covariates"));
+        var names = PlinkContrasts.names(required(o, "contrasts"), cov);
+        var groups = PlinkContrasts.read(file("cohort"), ids, names, cov,
+                required(o, "binary-coding"), required(o, "missing"));
+        var panels = new ArrayList<PlinkStrata.Panel>();
+        for (String name : names) panels.add(PlinkContrasts.panel(name, groups.get(name), cov.size(), false));
+        PlinkContrasts.audit(dir, ids.size(), groups, panels, manifest, warnings);
+        manifest.put("samples", ids.size());
+        manifest.put("effect_allele", "ALT (omit-ref)");
+        manifest.put("covariate_columns", cov);
+        var reports = new LinkedHashMap<String,Object>();
+        manifest.put("contrast_results", reports);
+        try (var combined = Files.newBufferedWriter(dir.resolve("results.tsv"))) {
+            int j = 0;
+            for (var panel : panels) {
+                String folder = "contrast-" + (++j);
+                Path target = Files.createDirectory(dir.resolve(folder));
+                var info = PlinkDosageCohort.writePanel(target, ids, panel, groups.get(panel.group()));
+                var report = new LinkedHashMap<String,Object>();
+                reports.put(panel.group(), report);
+                report.put("directory", folder);
+                report.put("included", info.used());
+                report.put("cases", info.cases());
+                report.put("covariate_aliases", info.covariates());
+                try {
+                    fit(model, info, markers, folder + "/", "glm-" + j, report);
+                    try (var results = Files.newBufferedReader(target.resolve("results.tsv"))) {
+                        String header = results.readLine();
+                        if (j == 1) combined.write("stratum\t" + header + "\n");
+                        for (String row; (row = results.readLine()) != null;) {
+                            String[] fields = row.split("\t", 5);
+                            if (!fields[2].equals(fields[3]))
+                                throw new IOException("Expected ALT effect allele at " + fields[0]);
+                            combined.write(panel.group() + "\t" + row + "\n");
+                        }
+                    }
+                } catch (IOException ex) {
+                    throw new IOException("Check contrast " + panel.group() + " and glm-" + j
+                            + " diagnostics. " + ex.getMessage(), ex);
+                }
+            }
+        }
     }
 
     private void ld(Map<String,PlinkDosageReports.Marker> markers) throws Exception {
