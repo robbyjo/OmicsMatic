@@ -1423,7 +1423,7 @@ class OmicsCatalogCliTest {
             boolean december24 = stamp.equals("20261224");
             if (december24) {
                 assertEquals(Map.of("papers",250,"labels",1046,"paper_tool_pairs",3945,"observations",4357,
-                        "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
+                        "supplementary_citations",158,"different_versions",8,"skip_labels",21),totals);
             } else {
                 assertEquals(Map.of("papers",250,"labels",1043,"paper_tool_pairs",3940,"observations",4352,
                         "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
@@ -1954,6 +1954,34 @@ class OmicsCatalogCliTest {
                 +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/SiriCli.java\t"),tool);
         String action=tool.split("\t",-1)[7];
         for (String term : List.of("study-stats siri","--lib","--anchor","intron.PI.txt","U-only","docs/literature/siri.md"))
+            assertTrue(action.contains(term),action);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"default","20261224","20261223","20261221","20261220","20261215"})
+    void p006VinaPreservesReportedVersionAndSeparatesTheSoftwareCheck(String edition) throws IOException {
+        if (edition.equals("default")) run(0,"--paper","P006","--id","autodock","--release","1.1.2");
+        else run(0,"--snapshot",edition,"--paper","P006","--id","autodock","--release","1.1.2");
+        boolean current=edition.equals("default") || edition.equals("20261224");
+        int row=Set.of("20261215","20261220").contains(edition) ? 61 : 53;
+        assertEquals(Map.of("papers",1,"labels",1,"paper_tool_pairs",1,"observations",1,
+                "supplementary_citations",0,"different_versions",0,"skip_labels",current ? 0 : 1),totals());
+        String observation=read("observations.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(observation.startsWith(row+"\tP006\tautodock\tAutoDock Vina\t1.1.2\t"),observation);
+        assertTrue(observation.contains("TULP3") && observation.contains("lithocholic acid"),observation);
+        String tool=read("tools.tsv").lines().skip(1).findFirst().orElseThrow();
+        if (!current) {
+            assertTrue(tool.startsWith("autodock\tAutoDock Vina\tmissing\t1\t1\t\t-\t"),tool);
+            assertFalse(tool.contains("vina p006"),tool);
+            assertTrue(read("skipped.tsv").contains("P006"));
+            return;
+        }
+        assertEquals(1,read("skipped.tsv").lines().count());
+        assertTrue(tool.startsWith("autodock\tAutoDock Vina\tupstream-adapter-validated\t1\t1\tpublished\t"
+                +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/VinaCli.java\t"),tool);
+        String action=tool.split("\t",-1)[7];
+        for (String term : List.of("vina p006 --inputs DIR --executable PATH --out NEW","independent Vina 1.1.2",
+                "O75386, v6","CID 9903","poses were unavailable","Skip","docs/literature/vina.md"))
             assertTrue(action.contains(term),action);
     }
 

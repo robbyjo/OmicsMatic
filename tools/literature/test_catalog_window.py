@@ -339,7 +339,18 @@ class December24WindowTest(unittest.TestCase):
         added = f"aouprs\tAoUPRS\tnative-subset-validated\t1\t1\tpublished\t{source}\n".encode()
         added += f"siri\tSIRI\tnative-subset-validated\t1\t1\tpublished\t{siri_source}\n".encode()
         added += f"maxentscan\tMaxEntScan\tnative-subset-validated\t3\t3\tpublished\t{mes_source}\n".encode()
-        self.assertEqual(status + added, current["implementation-status.tsv"])
+        qualification, = self.review["qualified_tools"]
+        path = "src/main/java/org/jlinalg/cli/VinaCli.java"
+        self.assertEqual("autodock", qualification["tool_id"])
+        self.assertEqual("upstream-adapter-validated", qualification["project_status"])
+        self.assertEqual(path, qualification["implementation_source"])
+        for term in ("P006", "Vina 1.1.2", "O75386, v6", "CID 9903", "poses were unavailable"):
+            self.assertIn(term, qualification["scope"])
+        pending = b"autodock\tAutoDock Vina\tmissing\t1\t1\t\t-\n"
+        tested = (b"autodock\tAutoDock Vina\tupstream-adapter-validated\t1\t1\tpublished\t"
+                  b"https://github.com/robbyjo/OmicsMatic/blob/main/" + path.encode() + b"\n")
+        self.assertEqual(1, status.count(pending))
+        self.assertEqual(status.replace(pending, tested) + added, current["implementation-status.tsv"])
         rows = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
         self.assertEqual(4357, len(rows))
         self.assertEqual(3945, len({(row["paper_id"], row["tool_id"]) for row in rows}))

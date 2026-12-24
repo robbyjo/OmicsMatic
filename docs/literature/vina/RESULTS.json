@@ -1,0 +1,147 @@
+{
+  "paper_id": "P006",
+  "doi": "10.1038/s41586-024-08348-2",
+  "scope": "Fixed human TULP3 and lithocholic acid software comparison only. Model v6 postdates the paper. Original settings and pose files unavailable. No affinity claim.",
+  "source_files": {
+    "P006.xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12222023.1/PMC12222023.1.xml",
+      "sha256": "eb69de67091ce0dc7374faf0b0d392ff805e4872c6b48a5983120ddee07d9591"
+    },
+    "extended-data-8.xlsx": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12222023.1/41586_2024_8348_MOESM20_ESM.xlsx",
+      "sha256": "6ef6ae4699d27d924bef1104bae75b096416060efdc5377cd4afcb6569c598bd"
+    },
+    "AF-O75386-F1-model_v6.pdb": {
+      "url": "https://alphafold.ebi.ac.uk/files/AF-O75386-F1-model_v6.pdb",
+      "sha256": "ace08ed3a9fa576d2e994d570b376c756e11008247b90707ed94dfd504b2a16b"
+    },
+    "9903.sdf": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/9903/SDF?record_type=3d",
+      "sha256": "179964313ef623b86efc07667226e0b8d1dba7bdb6d5987138eccbf9fe4c78f9"
+    }
+  },
+  "runtime": {
+    "url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.1.2-boost-new/vina_1.1.2-boost-new_linux_x86_64",
+    "version": "AutoDock Vina 1.1.2 (May 11, 2011)",
+    "sha256": "776a0f2553040bfd07c3f6a2bde0ff13edada27b79dacacffa9065e1c92bfa8b"
+  },
+  "preparation": {
+    "software": "Meeko 0.7.1",
+    "repeated_input_hashes_match": true,
+    "prepared_sha256": {
+      "O75386.pdbqt": "2991d59ad0560090e5dc383846920fa5431e22e0a138a67d67303275f9d97a63",
+      "9903.pdbqt": "3229d053f71634cbf292d780e6f4a790992cb5012b23af4368759598418250c0"
+    },
+    "script_sha256": "fc8c55eab646e0477382d7bc62929e79722d322e8af3daa1e9d66553c9666675",
+    "discarded": "Open Babel emitted a warning about aromatic bonds. Neither of those files was used for the comparison."
+  },
+  "execution": "One direct upstream control and two Linux runs using unmodified adapter classes extracted from the indicated JARs. Packaged CLI checks on Windows.",
+  "control_arguments": [
+    "--receptor",
+    "O75386.pdbqt",
+    "--ligand",
+    "9903.pdbqt",
+    "--center_x",
+    "-7.762",
+    "--center_y",
+    "7.738",
+    "--center_z",
+    "-16.0915",
+    "--size_x",
+    "24",
+    "--size_y",
+    "24",
+    "--size_z",
+    "24",
+    "--cpu",
+    "1",
+    "--seed",
+    "39695235",
+    "--exhaustiveness",
+    "8",
+    "--num_modes",
+    "9",
+    "--energy_range",
+    "3",
+    "--out",
+    "poses.pdbqt",
+    "--log",
+    "vina.log"
+  ],
+  "verifier_sha256": "8e918caafc740054481b81018f1f3c55ed31577237189ec23f2eef7e0a49267c",
+  "comparison": {
+    "modes": 9,
+    "atom_records": 261,
+    "identical_files": {
+      "vina.log": "76173f54468d4d9b16358ad115f3ebd3b85fba1129229cd6e3edfbbdead7ccbe",
+      "poses.pdbqt": "d36af2161c5789d5daa4df6511904cd6f02c55f5f475a3b80a6a80593b861638"
+    },
+    "summary_sha256": "7ce6488a6fc0e6b2d66c7fd6b849380d6704f25899589db2057eebed4507e544"
+  },
+  "packages": {
+    "public": {
+      "jar_sha256": "160caeb859ed18f1f182241f289eceb997428c45b04781f6e53a38fb86bc6ec5",
+      "extracted_classes_sha256": {
+        "org/jlinalg/cli/VinaCli$Config.class": "711719705944233500c055094c87acb557b9c54f8b382253888e5a65a8f033bf",
+        "org/jlinalg/cli/VinaCli$Missing.class": "cc1bf3dc7487af478b463e0f887be396687cf4f9199eaabd4a57f620b5b0e26f",
+        "org/jlinalg/cli/VinaCli.class": "35eed7f1af86aa109d7d2e692f12e4c7276d3b6ee7c65478e86ec134dd243d53",
+        "org/jlinalg/cli/VinaResults.class": "763668215c15e9a2270fef5e1ff0078be4e09f7e7e538d0ee98630b2a5b8c042"
+      },
+      "linux_java": "openjdk version \"21.0.13.1\" 2026-11-17",
+      "missing": {
+        "status": "skipped",
+        "exit_code": 3
+      },
+      "invalid": {
+        "status": "failed",
+        "exit_code": 2
+      },
+      "packaged_windows": {
+        "windows": {
+          "status": "skipped",
+          "exit_code": 3
+        },
+        "missing": {
+          "status": "skipped",
+          "exit_code": 3
+        },
+        "wrong": {
+          "status": "failed",
+          "exit_code": 2
+        }
+      }
+    },
+    "integrated": {
+      "jar_sha256": "b077e30f5767ad413ea30d1afefd4033be78b173464447622408ba36f5c0c8d1",
+      "extracted_classes_sha256": {
+        "org/jlinalg/cli/VinaCli$Config.class": "711719705944233500c055094c87acb557b9c54f8b382253888e5a65a8f033bf",
+        "org/jlinalg/cli/VinaCli$Missing.class": "cc1bf3dc7487af478b463e0f887be396687cf4f9199eaabd4a57f620b5b0e26f",
+        "org/jlinalg/cli/VinaCli.class": "35eed7f1af86aa109d7d2e692f12e4c7276d3b6ee7c65478e86ec134dd243d53",
+        "org/jlinalg/cli/VinaResults.class": "763668215c15e9a2270fef5e1ff0078be4e09f7e7e538d0ee98630b2a5b8c042"
+      },
+      "linux_java": "openjdk version \"21.0.13.1\" 2026-11-17",
+      "missing": {
+        "status": "skipped",
+        "exit_code": 3
+      },
+      "invalid": {
+        "status": "failed",
+        "exit_code": 2
+      },
+      "packaged_windows": {
+        "windows": {
+          "status": "skipped",
+          "exit_code": 3
+        },
+        "missing": {
+          "status": "skipped",
+          "exit_code": 3
+        },
+        "wrong": {
+          "status": "failed",
+          "exit_code": 2
+        }
+      }
+    }
+  }
+}

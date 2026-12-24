@@ -713,6 +713,12 @@ final class OmicsCatalogCli {
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
                     + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
                     + "authorized records and matching definitions. See deepphewas.md.";
+            case "autodock" -> "upstream-adapter-validated".equals(t.get("project_status"))
+                    ? "Use vina p006 --inputs DIR --executable PATH --out NEW for the independent Vina 1.1.2 "
+                    + "software check with human TULP3 (O75386, v6) and lithocholic acid (CID 9903) only. "
+                    + "The original preparation files and poses were unavailable. Skip if the runtime or inputs "
+                    + "are missing. See docs/literature/vina.md."
+                    : "";
             case "maxentscan" -> "Use study-stats maxentscan with the original model files for donor and acceptor "
                     + "scores. Check strand and allele orientation. P175 and P206 used VEP. The scores alone cannot "
                     + "classify a variant. See docs/literature/maxentscan.md.";
