@@ -372,7 +372,8 @@ final class OmicsCatalogCli {
                     + "Use raw P values and check ties in decisions.tsv. R047 meta-analysis uses a separate rule. "
                     + "Use ukb-loci meta and ukb-loci novelty for multi-ancestry signals. See ukb-novelty.md.";
             case "sift","polyphen","alphamissense" -> "native-subset-validated".equals(t.get("project_status"))
-                    ? ("alphamissense".equals(t.get("tool_id")) ? "" : "Use missense-votes coast for the P204 consensus. ")
+                    ? ("alphamissense".equals(t.get("tool_id")) ? "" : "Use missense-votes coast for the P204 consensus. "
+                    + "Use missense-votes five for P127 and P152 with a reviewed profile. See missense-five.md. ")
                     + "Use missense-votes tally for P222 with supplied calls and explicit score cutoffs. "
                     + "No predictor runs. Check unknown votes and assay scope in missense-votes.md."
                     : "Use existing precomputed annotation lookups. Check build and transcript.";

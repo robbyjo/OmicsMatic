@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Build seven gene-test masks](missense-five.md) from five precomputed predictions for P127 and P152. Choose the frequency profile and resolve missing calls before testing.
+
 [Pick one VEP annotation](vep-pick.md) using the ranking rules of nine Ensembl releases. Use `vep-tools --select pick --release 87` for the P136 per-variant rule. This separate selector includes noncoding transcripts by default.
 
 [Prune autosomes and chromosome X for R051](plink-x-pruning.md) with `--chromosome-scope r051` and an explicit assembly. Verify upstream QC and FAM sex codes first. Compare separate and joined PAR windows when needed.

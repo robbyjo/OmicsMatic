@@ -34,13 +34,15 @@ final class MissenseVotes {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")) {
             out.print(HELP);
+            out.print(FiveVotes.HELP);
             return 0;
         }
         try {
             String mode = args[0];
             var allowed = new HashSet<>(List.of("input", "build", "out"));
-            if (mode.equals("tally")) allowed.addAll(List.of("sift-max", "polyphen-min"));
-            else if (!mode.equals("coast")) throw new IOException("Select coast or tally");
+            if (mode.equals("five")) allowed.addAll(FiveVotes.FLAGS);
+            else if (mode.equals("tally")) allowed.addAll(List.of("sift-max", "polyphen-min"));
+            else if (!mode.equals("coast")) throw new IOException("Select coast, tally or five");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("missense-votes", mode, opts, out, err, (dir, manifest, warnings) -> {
                 String build = FollowupSupport.required(opts, "build");
@@ -50,7 +52,8 @@ final class MissenseVotes {
                 var data = new GwasCatalogTables(opts, manifest);
                 warnings.add("Research use only. Verify build, alleles and source annotations. "
                         + "These summaries use supplied predictions and cannot establish clinical significance.");
-                int n = mode.equals("coast") ? coast(data, dir, warnings)
+                int n = mode.equals("five") ? FiveVotes.run(data, dir, build, opts, manifest, warnings)
+                        : mode.equals("coast") ? coast(data, dir, warnings)
                         : tally(data, dir, build, opts, manifest, warnings);
                 if (n == 0) throw new VariantScoreAnalysis.Unavailable("No annotation rows in --input");
                 manifest.put("annotation_rows", n);

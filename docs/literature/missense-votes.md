@@ -1,5 +1,7 @@
 # Build human rare-variant masks from supplied annotations
 
+Use [missense-votes five](missense-five.md) for P127 and P152. Supply five predictions per selected coding transcript and choose an explicit frequency profile.
+
 Use `missense-votes coast` for agreement across two categorical calls and a high-confidence truncation rule. Use `missense-votes tally` when two scores and a supplied AlphaMissense class are available. The commands read precomputed annotations. They do not run any predictor or estimate clinical risk.
 
 **Review WARNINGS.md and analysis-status.json before testing.** Exit 3 skips absent files and header-only tables. Restore the input first. Exit 2 means the options or data need correction. Use a new output directory on each attempt. Failed analyses discard staged tables. On success check the assembly and input hash in manifest.yaml and use source_line to return to the original tab-separated row.
