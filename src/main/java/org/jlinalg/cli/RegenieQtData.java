@@ -128,6 +128,12 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         return rows;
     }
 
+    static RegenieQtData forFit(RegenieInputs.Genotypes bed, String trait, Path directory,
+            List<String> columns, List<String> categorical, boolean rint, List<String> warnings) throws IOException {
+        return align(bed, trait, directory.resolve("phenotypes.tsv"), directory.resolve("covariates.tsv"),
+                columns, categorical, null, rint, Kind.QUANTITATIVE, (byte) 0, false, warnings, null);
+    }
+
     private static RegenieQtData align(RegenieInputs.Genotypes bed, String trait, Path phenotype,
             Path covariates, List<String> columns, List<String> categorical, Path loco, boolean rint, Kind kind,
             byte stratum, boolean legacyFemale, List<String> warnings, RegenieImputation panel) throws IOException {
@@ -208,7 +214,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
         if (n < 3) throw new IOException("Require at least three complete samples");
         var design = design(selected, columns, categorical, n);
         return new RegenieQtData(Arrays.copyOf(indices, n), Arrays.copyOf(values, n), design,
-                RegenieLoco.read(loco, keys), rint, Arrays.copyOf(sex, n));
+                loco == null ? Map.of() : RegenieLoco.read(loco, keys), rint, Arrays.copyOf(sex, n));
     }
 
     static List<double[]> design(List<Row> selected, List<String> columns, List<String> categorical, int n)

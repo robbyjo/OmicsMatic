@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit quantitative REGENIE predictions in Java](regenie-qt-fit.md) with `regenie-tools --method qt-fit-java`. Check the cohort in `folds.tsv` and the prediction error in `cv.tsv`. Pass the fitted directory to `regenie-tools --method qt-java --model FIT` with the matching build and trait.
+
 [Run autosomal genotype QC in Java](plink-native-qc.md) with `plink-tools --task qc --engine native`. Choose the order explicitly. For a per-chromosome sample check, add `--maximum-chromosome-sample-missing` and review `chromosome-missingness.tsv` alongside `final-threshold-violations.tsv`.
 
 [Build the STAR second-pass junction list in Java](star-junctions.md) with `star-tools --method junctions`. INTERVAL and MHC Hammer apply different unique-read cutoffs per sample before pooling. Inspect `results.tsv` and use the nonempty four-column `junctions.tab` with the matching reference.

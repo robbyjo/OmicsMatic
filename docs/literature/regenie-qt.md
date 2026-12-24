@@ -8,7 +8,7 @@ For two or more quantitative phenotypes, [test multiple traits in one BED scan](
 
 [Run single-variant tests on chromosome X](regenie-x.md) with REGENIE predictions for quantitative or binary traits. Check FAM sex, genome build, dosage compensation and chromosome 23 predictions before interpreting the results.
 
-Use `regenie-tools --method qt-java` for an additive, single-variant test of one quantitative phenotype on autosomes 1–22. It reads a PLINK SNP-major BED/BIM/FAM trio and matched leave-one-chromosome-out (LOCO) predictions. Java runs step 2 locally without downloading or launching REGENIE. **You still need step-1 predictions.** Use the [existing fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) to produce them. For a case-control trait use the [native binary test](regenie-bt.md). The original adapter also covers other data formats, binary tests and gene masks.
+Use `regenie-tools --method qt-java` for an additive, single-variant test of one quantitative phenotype on autosomes 1–22. It reads a PLINK SNP-major BED/BIM/FAM trio and matched leave-one-chromosome-out (LOCO) predictions. Java runs step 2 locally without downloading or launching REGENIE. For step 1, [fit a single quantitative trait in Java](regenie-qt-fit.md) or use the [original fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md). For a case-control trait use the [native binary test](regenie-bt.md). The original adapter also covers other data formats, binary tests and gene masks.
 
 For multiple variants grouped by gene, [test quantitative burden masks](regenie-burden.md) with the same predictions and trait inputs.
 

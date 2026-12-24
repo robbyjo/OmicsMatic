@@ -27,6 +27,7 @@ final class RegenieToolsCli {
             String[] flags = Arrays.stream(args).filter(a -> !a.equals("--no-config") && !a.equals("--no-log"))
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
+            if (method.equals("qt-fit-java")) return RegenieQtFit.run(o, out, err);
             if (method.equals("qt-java") || method.equals("bt-java") || method.equals("bt-burden-java") || method.equals("burden-java") || method.equals("vc-java") || method.equals("rgc-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
             var applicable=new HashSet<>(COMMON);applicable.addAll(method.equals("fit")?FIT:TEST);if(method.equals("genes"))applicable.addAll(GENES);
@@ -114,7 +115,7 @@ final class RegenieToolsCli {
             }
         }
     }
-    private static Map<String,Object> prepareFit(Map<String,String> o,Path dir,Map<Path,String> inputs,Set<String> warnings)throws Exception {
+    static Map<String,Object> prepareFit(Map<String,String> o,Path dir,Map<Path,String> inputs,Set<String> warnings)throws Exception {
         Path source=file(o.get("phenotypes"));inputs.put(source,hash(source));String coding=o.getOrDefault("binary-coding","none");
         var phenotypes=RegenieTables.read(source,names(o.get("phenotype-columns")),Set.of(),kind(o.get("trait"),coding));phenotypes.write(dir.resolve("phenotypes.tsv"));
         List<String> covariates=o.containsKey("covariates")?names(o.get("covariate-columns")):List.of();Set<String> categorical=o.containsKey("categorical")?new LinkedHashSet<>(names(o.get("categorical"))):Set.of();
@@ -125,9 +126,16 @@ final class RegenieToolsCli {
         }
         var model=new LinkedHashMap<String,Object>();model.put("schema_version",1);model.put("engine","REGENIE");model.put("version",VERSION);model.put("trait",o.get("trait"));model.put("binary_coding",coding);model.put("rint",bool(o,"rint",false));model.put("missing",o.get("missing"));model.put("phenotype_columns",phenotypes.columns());model.put("covariate_columns",covariates);model.put("categorical",new ArrayList<>(categorical));model.put("genome_build",o.get("genome-build"));model.put("fit_allele_order",o.get("allele-order"));return model;
     }
+    private static boolean knownEngine(Map<?,?> model) {
+        if ("REGENIE".equals(model.get("engine"))) return true;
+        return "OmicsMatic-Java".equals(model.get("engine"))
+                && "qt-fit-java".equals(model.get("method"))
+                && "quantitative".equals(model.get("trait")) && "complete".equals(model.get("missing"))
+                && model.get("phenotype_columns") instanceof List<?> traits && traits.size() == 1;
+    }
     static Map<String,Object> loadModel(Map<String,String> o,Path dir,Map<Path,String> inputs)throws Exception {
         Path root=Path.of(o.get("model")).toAbsolutePath().normalize(),metadata=file(root.resolve("regenie-model.json").toString());Map<?,?> raw=object(metadata);inputs.put(metadata,hash(metadata));
-        if(!(raw.get("schema_version") instanceof Number schema)||schema.intValue()!=1||!Objects.equals(raw.get("engine"),"REGENIE")||!Objects.equals(raw.get("version"),VERSION)||!Objects.equals(raw.get("genome_build"),o.get("genome-build")))throw new IOException("Model schema/engine/version/declared genome build differs from this analysis");
+        if(!(raw.get("schema_version") instanceof Number schema)||schema.intValue()!=1||!knownEngine(raw)||!Objects.equals(raw.get("version"),VERSION)||!Objects.equals(raw.get("genome_build"),o.get("genome-build")))throw new IOException("Model schema/engine/version/declared genome build differs from this analysis");
         choiceValue(raw,"trait",Set.of("quantitative","binary"));choiceValue(raw,"missing",Set.of("complete","per-trait"));if(!(raw.get("rint") instanceof Boolean))throw new IOException("Model lacks a declared RINT choice");
         if(raw.get("trait").equals("binary")){choiceValue(raw,"binary_coding",Set.of("0/1","1/2"));if(Boolean.TRUE.equals(raw.get("rint")))throw new IOException("Binary model cannot apply RINT");}else choiceValue(raw,"binary_coding",Set.of("none"));
         var columns=strings(raw.get("phenotype_columns"));if(columns.isEmpty())throw new IOException("Model lacks phenotype columns");names(String.join(",",columns));
@@ -157,15 +165,19 @@ final class RegenieToolsCli {
         return result;
     }
     private static void sealModel(Path dir,Map<String,Object> model,Map<String,Set<String>> eligible,Map<String,Object> session)throws Exception {
-        Path prediction=file(dir.resolve("upstream/fit_pred.list").toString());var columns=strings(model.get("phenotype_columns"));var seen=new HashSet<String>();var lines=new ArrayList<String>();Path predictions=Files.createDirectory(dir.resolve("predictions"));
+        Path prediction=file(dir.resolve("upstream/fit_pred.list").toString());var columns=strings(model.get("phenotype_columns"));var seen=new HashSet<String>();var lines=new ArrayList<String>();Files.createDirectory(dir.resolve("predictions"));
         for(String line:Files.readAllLines(prediction)){
             String[] f=line.strip().split("\\s+");if(f.length!=2||!columns.contains(f[0])||!seen.add(f[0]))throw new IOException("Upstream omitted/duplicated/added requested phenotype predictions");
             Path source=contained(dir.resolve("upstream"),f[1]);String name="predictions/p"+columns.indexOf(f[0])+".loco";Files.copy(file(source.toString()),dir.resolve(name));lines.add(f[0]+" "+name);
         }
         if(!seen.equals(new HashSet<>(columns)))throw new IOException("Some requested phenotypes did not produce converged predictions; inspect analysis.log");
-        Files.writeString(dir.resolve("predictions.list"),String.join("\n",lines)+"\n");verifyPredictions(dir,columns,eligible);
+        Files.writeString(dir.resolve("predictions.list"),String.join("\n",lines)+"\n");finishModel(dir, model, columns, eligible, session);
+    }
+    static void finishModel(Path dir, Map<String,Object> model, List<String> columns,
+            Map<String,Set<String>> eligible, Map<String,Object> session) throws Exception {
+        verifyPredictions(dir,columns,eligible);
         var hashes=new LinkedHashMap<String,String>();hashes.put("phenotypes.tsv",hash(dir.resolve("phenotypes.tsv")));if(Files.exists(dir.resolve("covariates.tsv")))hashes.put("covariates.tsv",hash(dir.resolve("covariates.tsv")));hashes.put("predictions.list",hash(dir.resolve("predictions.list")));
-        try(var paths=Files.list(predictions)){for(Path p:paths.sorted().toList())hashes.put("predictions/"+p.getFileName(),hash(p));}
+        try(var paths=Files.list(dir.resolve("predictions"))){for(Path p:paths.sorted().toList())hashes.put("predictions/"+p.getFileName(),hash(p));}
         model.put("files_sha256",hashes);Files.writeString(dir.resolve("regenie-model.json"),json(model)+"\n");session.put("model_sha256",hash(dir.resolve("regenie-model.json")));
     }
     private static void verifyPredictions(Path dir,List<String> columns,Map<String,Set<String>> eligible)throws IOException {
@@ -217,6 +229,15 @@ final class RegenieToolsCli {
     private static Map<String,String> pathHashes(Map<Path,String> values){var result=new LinkedHashMap<String,String>();for(var e:values.entrySet())result.put(e.getKey().toString(),e.getValue());return result;}
     private static void validateIds(Path file)throws IOException {var seen=new HashSet<String>();try(var reader=Files.newBufferedReader(file)){String line;while((line=reader.readLine())!=null)if(line.isBlank()||!line.matches("\\S+")||!seen.add(line))throw new IOException("Extract list requires unique one-per-line variant IDs without a header");}if(seen.isEmpty())throw new IOException("Extract list is empty");}
     static String help(){return"""
+        regenie-tools --method qt-fit-java --genotypes BED_PREFIX --allele-order first|last
+          --phenotypes FILE --phenotype-columns NAME --genome-build b37|b38
+          [--covariates FILE --covariate-columns LIST [--categorical LIST]]
+          [--block-size 100] [--folds 5] [--rint true|false] --out NEW_DIR
+          Native quantitative step 1 uses complete samples in FAM order, sorted autosomal blocks
+          and two levels of held-out ridge prediction. No external runtime is needed.
+          Inspect WARNINGS.md when present, folds.tsv, blocks.tsv and cv.tsv before using
+          --model NEW_DIR in qt-java. See docs/literature/regenie-qt-fit.md.
+
         regenie-tools --method bt-burden-java --genotypes BED_PREFIX --phenotype-columns NAME
           Supply the bt-java inputs and correction settings below with --annotations FILE --set-list FILE
           --masks FILE --mask-rule max|sum|comphet --aaf-bins CSV [--test additive|dominant|recessive]
