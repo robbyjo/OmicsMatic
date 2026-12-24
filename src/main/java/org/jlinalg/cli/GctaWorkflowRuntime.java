@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.jlinalg.cli.SeuratDifferentialContracts.*;
 import static org.jlinalg.cli.GctaWorkflowFiles.number;
 
-/** Explicit source-binary execution or native GRM. Never selects a fallback engine. */
+/** Explicit source-binary execution or native matrix analysis. Never selects a fallback engine. */
 final class GctaWorkflowRuntime {
     static final String SOURCE="6da64e9d8be838d01c34efb974e69c72e861f4c2";
     static final String WINDOWS="2529bccb2f685332f115726c3cb2bf8cab91f12ae3344a991e3a52d751bdb07e";
@@ -154,6 +154,7 @@ final class GctaWorkflowRuntime {
     }
 
     private static void nativeRun(Path root,Map<String,Object> r,GctaWorkflowFiles.Prepared prepared,Map<String,Object> manifest) throws Exception {
+        if(text(r,"model").equals("PCA")){GctaNativePca.run(root,r,prepared,manifest);return;}
         if(text(r,"model").equals("SPARSE_GRM")){nativeSparse(root,r,prepared,manifest);return;}
         long pairs=GctaWorkflowFiles.pairs(prepared.samples().size());
         if(pairs>number(r,"maximum_result_rows")||prepared.variants().size()>number(r,"maximum_result_rows"))throw new IOException("maximum_result_rows exceeded before native GRM fitting");

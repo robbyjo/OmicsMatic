@@ -23,7 +23,10 @@ final class GctaWorkflowAudit {
         if(!nativeEngine)sourceSteps(root,r);
         switch(model) {
             case "GRM" -> grm(root,r,input,report,nativeEngine);
-            case "PCA" -> pca(root,r,input,report);
+            case "PCA" -> {
+                if (nativeEngine && verify) GctaNativePca.calculate(root,r,input,true);
+                pca(root,r,input,report);
+            }
             case "COJO_SELECT","COJO_JOINT","COJO_CONDITION" -> cojo(root,r,input,report);
             case "REML" -> reml(root,r,input,report);
             case "LD_SCORE","LD_SCORE_REGION" -> ld(root,r,input,report);
@@ -105,7 +108,7 @@ final class GctaWorkflowAudit {
         report.put("cutoff_rule","Original float value > float32 cutoff; this rule also applies to diagonal entries. Implicit entries are zero.");
     }
     private static void pca(Path root,Map<String,Object> r,Prepared input,Map<String,Object> report) throws Exception {
-        Path prefix=result(root,r);int n=input.samples().size(),k=(int)number(r,"pca_components");
+        Path prefix=result(root,r);int n=input.samples().size(),k=GctaNativePca.components(r,n);
         if((long)n*k>number(r,"maximum_audit_entries")||(long)n*n>number(r,"maximum_work")/k)throw new IOException("PCA audit entry/work capacity exceeded");
         var values=new ArrayList<Double>();rows(Path.of(prefix+".eigenval"),r,n,f->{width(f,1,"eigenvalue");double x=finite(f[0],"eigenvalue");if(!values.isEmpty()&&x>values.get(values.size()-1))throw new IOException("Eigenvalues are not descending");values.add(x);});
         if(values.size()!=n)throw new IOException("Full eigenvalue spectrum missing");
@@ -128,6 +131,12 @@ final class GctaWorkflowAudit {
         if(maximumResidual>1e-4||orthogonality>1e-4)throw new IOException("PCA export fails the declared 1e-4 matrix-relative residual/orthonormality checks; no vector repair");
         report.put("sample_count",n);report.put("components",k);report.put("eigenvalues",values);report.put("maximum_matrix_relative_residual",maximumResidual);report.put("orthonormality_maximum_error",orthogonality);report.put("diagnostic_tolerance",1e-4);
         report.put("diagnostic_scope","Streaming eigenpair backward residual using (Frobenius norm(A)+abs(lambda))*norm(v); not a refit or proof of exact top-K subspace recovery.");
+        if ("native".equals(r.get("engine")) || number(r,"pca_components")>n)
+            report.put("requested_components",number(r,"pca_components"));
+        if ("native".equals(r.get("engine"))) {
+            if (!order.equals(input.samples())) throw new IOException("Native PCA sample order differs");
+            GctaNativePca.describe(report,values,k);
+        }
     }
     private static void cojo(Path root,Map<String,Object> r,Prepared input,Map<String,Object> report) throws Exception {
         Path prefix=result(root,r);String model=text(r,"model");var tables=new LinkedHashMap<String,Object>();
@@ -319,6 +328,11 @@ final class GctaWorkflowAudit {
             if(!same(steps,manifest.get("original_steps")))throw new IOException("Manifest process records differ from retained step records");
         }else if(text(r,"model").equals("GRM")) {
             if(!GctaHardcallGrm.SOURCE_PROFILE.equals(manifest.get("native_source_profile"))||!same(objects.get("source_output_weight"),manifest.get("native_source_output_weight"))||!same(objects.get("native_included_markers"),manifest.get("native_included_markers")))throw new IOException("Manifest native model/source records differ");
+        }else if("PCA".equals(r.get("model"))) {
+            if (!GctaNativePca.PROFILE.equals(manifest.get("native_source_profile"))
+                    || !GctaNativePca.SOLVER.equals(manifest.get("native_solver"))
+                    || !GctaNativePca.SOLVER.equals(objects.get("native_solver")))
+                throw new IOException("Manifest native PCA solver or profile differs");
         }else if(!"GCTA1.94.1-float-threshold-sparse-GRM".equals(manifest.get("native_source_profile"))||!same(objects.get("source_float32_cutoff"),manifest.get("source_effective_float32_cutoff"))||!same(objects.get("sparse_entries"),manifest.get("sparse_entries")))throw new IOException("Manifest native sparse model/source records differ");
     }
 }

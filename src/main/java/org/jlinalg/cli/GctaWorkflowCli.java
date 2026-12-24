@@ -23,7 +23,7 @@ public final class GctaWorkflowCli {
             return GctaCojoCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         try {
             if(args.length==1&&args[0].equals("--help")) {
-                out.println(GctaCojoCli.HELP + "GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. FASTGWA_MLM and FASTGWA_LINEAR require an explicit maf and quantitative phenotype. See docs/literature/fastgwa-quantitative.md. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
+                out.println(GctaCojoCli.HELP + "GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion/PCA or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. Native PCA uses one prepared GRM and returns all signed eigenvalues. See docs/literature/gcta-pca.md. FASTGWA_MLM and FASTGWA_LINEAR require an explicit maf and quantitative phenotype. See docs/literature/fastgwa-quantitative.md. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
             }
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));out.println("Verified saved GCTA capture. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");
@@ -174,7 +174,7 @@ public final class GctaWorkflowCli {
         var state=new LinkedHashMap<String,Object>();state.put("schema_version",1);state.put("status",status);state.put("results_admitted",admitted);state.put("result_kind",kind);state.put("required_action",ACTION);if(error!=null)state.put("error",error);return state;
     }
     private static String warnings(Path root,String status,String error) {
-        String precision="",mtcojo="",quantitative="";
+        String precision="",mtcojo="",quantitative="",pca="";
         try {
             if(Files.isRegularFile(root.resolve("model-objects.json"),LinkOption.NOFOLLOW_LINKS)
                     &&Boolean.TRUE.equals(read(root.resolve("model-objects.json")).get("rounded_zero_variance_total")))
@@ -188,9 +188,23 @@ public final class GctaWorkflowCli {
                     &&read(root.resolve("model-objects.json")).get("quantitative_fit") instanceof Map<?,?> fit
                     &&Boolean.TRUE.equals(fit.get("review_variance")))
                 quantitative="**WARNING. Variance or heritability outside the usual range. Review the fit and sparse GRM before interpretation.**\n\n"+quantitative;
+            if (Files.isRegularFile(root.resolve("model-objects.json"),LinkOption.NOFOLLOW_LINKS)) {
+                var fit=read(root.resolve("model-objects.json"));
+                if ("PCA".equals(fit.get("model")) && fit.containsKey("requested_components")) {
+                    if (!Objects.equals(fit.get("requested_components"),fit.get("components")))
+                        pca+="**PCA component count reduced to the sample count.** See requested_components and components in model-objects.json.\n\n";
+                    if ("native".equals(fit.get("engine"))) {
+                        if (Boolean.TRUE.equals(fit.get("split_eigenspace")))
+                            pca+="**WARNING. The cutoff splits tied or numerically indistinguishable eigenvalues.** Request the full tied block before comparing subspaces.\n\n";
+                        if (((Number)fit.get("negative_eigenvalues")).longValue()>0)
+                            pca+="**Signed spectrum retained.** Review negative eigenvalues, rounding and pairwise missingness before interpreting variance.\n\n";
+                        pca+="**Check PCA orientation.** Compare signs and tied subspaces before reusing coordinates. Values use full Java precision. VERIFY refits the complete native eigensystem from the captured GRM.\n\n";
+                    }
+                }
+            }
         }catch(IOException unavailable){precision="The optional precision note could not be read; retain diagnostics and inspect model-objects.json directly.\n\n";}
         return "# GCTA warnings and required actions\n\nStatus: "+status+"\n\n"+(error==null?"":error+"\n\n")+ACTION+"\n\n"
-            +precision+mtcojo+quantitative
+            +pca+precision+mtcojo+quantitative
             +"Original Windows/Linux runtime flavors can yield different stochastic calibration at the same seed. Cross-flavor replay requires explicit approval in the request, and all differences remain retained.\n\n"
             +"Source and native GRM zero/N=0 placeholders are not complete estimates. Valid converged unconstrained variance/heritability estimates are not clamped to 0..1.\n\n"
             +"COJO effective n is an original positive real, not a bounded integer; adjusted LD scores may be negative. Model internal state that the original program does not export is not invented.\n\n"

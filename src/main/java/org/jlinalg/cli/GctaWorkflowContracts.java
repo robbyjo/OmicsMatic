@@ -31,10 +31,10 @@ final class GctaWorkflowContracts {
         if(!profile.matches("GCTA-[A-Za-z0-9][A-Za-z0-9.-]{0,63}"))
             throw new IOException("Require an explicit GCTA edition profile");
         text(raw,"out");identity(text(raw,"preparation_note"));
-        if(engine.equals("native")&&!Set.of("GRM","SPARSE_GRM").contains(model))
-            throw new IOException("The native engine implements GRM and SPARSE_GRM; choose original explicitly for this model");
+        if(engine.equals("native")&&!Set.of("GRM","SPARSE_GRM","PCA").contains(model))
+            throw new IOException("The native engine implements GRM, SPARSE_GRM and PCA; choose original explicitly for this model");
         if(engine.equals("original"))text(raw,"runtime");
-        else if(raw.containsKey("runtime"))throw new IOException("Native GRM has no runtime/fallback setting");
+        else if(raw.containsKey("runtime"))throw new IOException("Native models have no runtime/fallback setting");
 
         var allowed=new LinkedHashSet<>(COMMON);
         boolean quantitative=GctaQuantitative.supports(model);

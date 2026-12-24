@@ -88,7 +88,6 @@ final class GctaWorkflowFiles {
         Set<String> extract=r.containsKey("extract")?markers(root.resolve("inputs/extract"),r,names):Set.of();
         Set<String> condition=r.containsKey("condition")?markers(root.resolve("inputs/condition"),r,names):Set.of();
         var selected=variants.stream().filter(v->extract.isEmpty()||extract.contains(v.id())).toList();
-        if(model.equals("PCA")&&number(r,"pca_components")>samples.size())throw new IOException("pca_components exceeds prepared sample count; source clamping is not admitted");
         int fixedColumns=model.equals("MTCOJO")?0:1;
         if(r.containsKey("phenotype")) {
             var values=aligned(root.resolve("inputs/phenotype"),r,samples,1,false,retained);
