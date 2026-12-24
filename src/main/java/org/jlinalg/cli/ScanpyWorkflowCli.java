@@ -15,8 +15,10 @@ public final class ScanpyWorkflowCli {
     static final String ACTION="Read WARNINGS.md, analysis-status.json, worker/report.json, worker/status.json and logs. SKIP3 means dependent analysis was skipped: restore the named exact permitted Python/package dependency, or leave it skipped. FAIL2 admits no complete result: preserve inputs, diagnostics and partials, correct the named input/source/numerical/process/capacity cause and retry NEW output. No silent ID, layer, dtype, nonfinite, inequality, population or algorithm repair. "+SCOPE;
     public static void main(String[] args){int code=run(args,System.out,System.err);if(code!=0)System.exit(code);}
     static int run(String[] args,PrintStream out,PrintStream err) {
+        if (args.length > 0 && args[0].equals("wilcoxon"))
+            return ScanpyMarkerCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
         try {
-            if(args.length==1&&args[0].equals("--help")){emit(out,"ScanpyWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit ordered original CPU operations from MatrixMarket/typed metadata or supplied H5AD.\nVERIFY: Python-free source, capture and exported structure checks. REPLAY: verify and run original models into NEW output.\n"+ACTION);return 0;}
+            if(args.length==1&&args[0].equals("--help")){emit(out,ScanpyMarkerCli.HELP+"ScanpyWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit ordered original CPU operations from MatrixMarket/typed metadata or supplied H5AD.\nVERIFY: Python-free source, capture and exported structure checks. REPLAY: verify and run original models into NEW output.\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));emit(out,"Verified saved Scanpy capture and exported structure offline. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");
             Path source=Path.of(args[1]).toAbsolutePath().normalize();byte[] original=bytes(source,2000000);var raw=parse(original);

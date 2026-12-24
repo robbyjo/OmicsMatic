@@ -1,0 +1,470 @@
+{
+  "method": "Java cell-level Wilcoxon gene rankings against Scanpy rank_genes_groups",
+  "software_wheel_sha256": {
+    "scanpy-1.10.4-py3-none-any.whl": "d93256d0e8e6e34639ff9bf20bdde0162b5162c6f18f151d90b3eb9ea54ff03a",
+    "scanpy-1.13.0-py3-none-any.whl": "1a93f9d2136f1441ae5dfd3fcdbc3d809f6f15cc6581ab7863cd17c5c4cdd22d",
+    "scanpy-1.9.1-py3-none-any.whl": "9fca3597aef176034ebc3438be3bf859db5c47441e36481d7f9272bd4cd51d2a"
+  },
+  "archived_inputs_sha256": {
+    "docs/literature/scanpy-workflow-checks/evidence.zip": "328d98893c94a6e079887159d47c222058e1accafac0c026c1c7340a999795d3",
+    "examples/scanpy-workflow/synthetic-inputs.zip": "d1e953b3dcfd2912d52b1b91b3aea23994b89a64f06580054c16cad40c3909de",
+    "examples/scanpy-workflow/protocol.json": "c2a8c1d52552d71d4a5f80914cb59005319bf59b288079ab14adb393f7007e7f"
+  },
+  "jar_sha256": {
+    "public": "c361f2ed8bb64ddd373a3eb96571c455342132ea90ebeb1b9c06b5c3d9f13b56",
+    "cumulative": "36197a72303027770153fdc6bf4b008a5a6914c7d59875f1ee3ed6155cc05c58"
+  },
+  "verifier_sha256": "df8a460792d9450d50b8204b21c84e0e6e24bcf92b615855655208442b144ff2",
+  "reference_script_sha256": "7b70bb39e55af64c9e783dee0ec266a5fb84daa86c43f5ac6be1b7a0ae548404",
+  "comparison_sha256": {
+    "191": "03dc30ab66ec1327b8a7b9ccbf83ed002a15082ac78c14c79273e152bb4ce765",
+    "110": "61b316c379dc4ad5cd3e7e843980a13661ca8dff10df4b6169769dafcd0240ff",
+    "113": "41859a0790b13f56b73016b3620f3e74b59eb4757e6a9e927cea5ea115e8dd89"
+  },
+  "tests_passed_per_package": 4410,
+  "versions": {
+    "1.9.1": {
+      "cases": {
+        "archived": {
+          "adjusted_below_005": {
+            "group-0": 30,
+            "group-1": 31,
+            "group-2": 29
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--tie-correct",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rows": 240,
+          "stored_control": {
+            "adjusted_below_005": {
+              "group-0": 30,
+              "group-1": 31,
+              "group-2": 29
+            },
+            "max_abs_difference": {
+              "logfoldchanges": 0,
+              "pct_nz_group": 0,
+              "pct_nz_reference": 0,
+              "pvals": 2.220446049250313e-16,
+              "pvals_adj": 3.3306690738754696e-16,
+              "scores": 0
+            },
+            "rows": 240
+          }
+        },
+        "base2": {
+          "adjusted_below_005": {
+            "A": 0,
+            "B": 2,
+            "C": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--log-base",
+            "2"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rows": 24
+        },
+        "named": {
+          "adjusted_below_005": {
+            "A": 1
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--reference",
+            "B",
+            "--correction",
+            "bonferroni",
+            "--rankby-abs",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-17,
+            "pvals_adj": 1.1102230246251565e-16,
+            "scores": 0
+          },
+          "rows": 8
+        },
+        "subset": {
+          "adjusted_below_005": {
+            "B": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "B",
+            "--tie-correct",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 6.406852922099897e-16,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.0816681711721685e-17,
+            "pvals_adj": 5.551115123125783e-17,
+            "scores": 0
+          },
+          "rows": 8
+        }
+      },
+      "python": "3.11.14",
+      "reference_manifest_sha256": "e4bf38ac4529dc96c956619370a9ce80ba2123eb8294bc74e6cdd1940d8e7c2f",
+      "rows": 280,
+      "sources_sha256": {
+        "evidence.zip": "328d98893c94a6e079887159d47c222058e1accafac0c026c1c7340a999795d3"
+      },
+      "versions": {
+        "anndata": "0.8.0",
+        "h5py": "3.16.0",
+        "numba": "0.60.0",
+        "numpy": "1.26.4",
+        "pandas": "1.5.3",
+        "scanpy": "1.9.1",
+        "scipy": "1.11.4",
+        "statsmodels": "0.14.4"
+      }
+    },
+    "1.10.4": {
+      "cases": {
+        "archived": {
+          "adjusted_below_005": {
+            "group-0": 30,
+            "group-1": 31,
+            "group-2": 29
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--tie-correct",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rows": 240,
+          "stored_control": {
+            "adjusted_below_005": {
+              "group-0": 30,
+              "group-1": 31,
+              "group-2": 29
+            },
+            "max_abs_difference": {
+              "logfoldchanges": 0,
+              "pct_nz_group": 0,
+              "pct_nz_reference": 0,
+              "pvals": 2.220446049250313e-16,
+              "pvals_adj": 3.3306690738754696e-16,
+              "scores": 0
+            },
+            "rows": 240
+          }
+        },
+        "base2": {
+          "adjusted_below_005": {
+            "A": 0,
+            "B": 2,
+            "C": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--log-base",
+            "2"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rows": 24
+        },
+        "named": {
+          "adjusted_below_005": {
+            "A": 1
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--reference",
+            "B",
+            "--correction",
+            "bonferroni",
+            "--rankby-abs",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-17,
+            "pvals_adj": 1.1102230246251565e-16,
+            "scores": 0
+          },
+          "rows": 8
+        },
+        "subset": {
+          "adjusted_below_005": {
+            "B": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "B",
+            "--tie-correct",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 6.406852922099897e-16,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.0816681711721685e-17,
+            "pvals_adj": 5.551115123125783e-17,
+            "scores": 0
+          },
+          "rows": 8
+        }
+      },
+      "python": "3.11.14",
+      "reference_manifest_sha256": "39e149b1ac937752c8d8e8dbec33f15b17e052fd09d75ddc09a8b5df3e70319e",
+      "rows": 280,
+      "sources_sha256": {
+        "evidence.zip": "328d98893c94a6e079887159d47c222058e1accafac0c026c1c7340a999795d3"
+      },
+      "versions": {
+        "anndata": "0.10.9",
+        "h5py": "3.16.0",
+        "numba": "0.60.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scanpy": "1.10.4",
+        "scipy": "1.13.1",
+        "statsmodels": "0.14.4"
+      }
+    },
+    "1.13.0": {
+      "cases": {
+        "archived": {
+          "adjusted_below_005": {
+            "group-0": 30,
+            "group-1": 31,
+            "group-2": 29
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--tie-correct",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rows": 240,
+          "stored_control": {
+            "adjusted_below_005": {
+              "group-0": 30,
+              "group-1": 31,
+              "group-2": 29
+            },
+            "max_abs_difference": {
+              "logfoldchanges": 0,
+              "pct_nz_group": 0,
+              "pct_nz_reference": 0,
+              "pvals": 2.220446049250313e-16,
+              "pvals_adj": 3.3306690738754696e-16,
+              "scores": 0
+            },
+            "rows": 240
+          }
+        },
+        "arithmetic": {
+          "adjusted_below_005": {
+            "A": 0
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--mean-in-log-space",
+            "false"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.1102230246251565e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rows": 8
+        },
+        "base2": {
+          "adjusted_below_005": {
+            "A": 0,
+            "B": 2,
+            "C": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--log-base",
+            "2"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rows": 24
+        },
+        "named": {
+          "adjusted_below_005": {
+            "A": 1
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--reference",
+            "B",
+            "--correction",
+            "bonferroni",
+            "--rankby-abs",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-17,
+            "pvals_adj": 1.1102230246251565e-16,
+            "scores": 0
+          },
+          "rows": 8
+        },
+        "pbmc": {
+          "adjusted_below_005": {
+            "CD19+ B": 336
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "CD19+ B",
+            "--reference",
+            "CD14+ Monocyte",
+            "--tie-correct",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rows": 765
+        },
+        "subset": {
+          "adjusted_below_005": {
+            "B": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "B",
+            "--tie-correct",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 1.1211992481325922e-15,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.0816681711721685e-17,
+            "pvals_adj": 5.551115123125783e-17,
+            "scores": 0
+          },
+          "rows": 8
+        }
+      },
+      "python": "3.14.10",
+      "reference_manifest_sha256": "6b19cf79a6d6cd1c4bebb1e6f1e29fdf2a322740afcd80e799f75130325d7770",
+      "rows": 1053,
+      "sources_sha256": {
+        "10x_pbmc68k_reduced.zarr.zip": "1afd91a3e8edca5f7a5ecb9c6caed1a471b4046f51e6ad033677e42ffac11358",
+        "evidence.zip": "328d98893c94a6e079887159d47c222058e1accafac0c026c1c7340a999795d3"
+      },
+      "versions": {
+        "anndata": "0.14.0",
+        "h5py": "3.16.0",
+        "numba": "0.68.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scanpy": "1.13.0",
+        "scipy": "1.18.1",
+        "statsmodels": "0.15.0"
+      }
+    }
+  },
+  "marker_comparisons_per_format": 1613,
+  "version_case_pairs": 14,
+  "maximum_absolute_difference": {
+    "logfoldchanges": 1.1211992481325922e-15,
+    "pct_nz_group": 0,
+    "pct_nz_reference": 0,
+    "pvals": 2.220446049250313e-16,
+    "pvals_adj": 3.3306690738754696e-16,
+    "scores": 0
+  },
+  "smoke_checks": [
+    "Documented example",
+    "SKIP3 missing input",
+    "FAIL2 invalid group",
+    "Top limit splits absolute tie"
+  ],
+  "criteria": [
+    "Complete group and gene keys, nonincreasing rank statistic, byte-identical dense and sparse outputs. Exact float32 scores and fractions.",
+    "P-values use relative tolerance 1e-11 and absolute tolerance 1e-300. Log2 fold changes use relative tolerance 1e-7 and absolute tolerance 1e-12.",
+    "All adjusted p-value decisions below 0.05 agree. Compare tied genes by key."
+  ],
+  "limits": [
+    "The same archived and synthetic controls recur across releases. Comparison counts include these repeats.",
+    "Named PBMC comparison uses the reduced dataset bundled with Scanpy 1.13.0, widening the raw layer to float64. No study-specific analyses were replicated.",
+    "A cell-level comparison does not account for biological replication."
+  ]
+}
