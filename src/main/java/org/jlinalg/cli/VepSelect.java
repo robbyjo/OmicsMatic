@@ -25,7 +25,7 @@ final class VepSelect {
         """;
     private static final Set<String> FLAGS = Set.of("select","input","out","transcripts","original","group","mask");
     private static final Set<String> POLICIES = Set.of("canonical","mane","mane-canonical","brava","worst");
-    private static final VepVcf.Limits LIMITS = new VepVcf.Limits(34359738368L, 10000000L, 100000000L, 8388608);
+    static final VepVcf.Limits LIMITS = new VepVcf.Limits(34359738368L, 10000000L, 100000000L, 8388608);
     private static final String[] HEADER = {"input_row","CHROM","POS","ID","REF","allele_number","ALT",
             "annotation_index","Gene","Feature","Consequence","priority","minimum_rank","minimum_terms",
             "group_gene","decision","mask","category","evidence","raw_CSQ"};
@@ -46,10 +46,11 @@ final class VepSelect {
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         try {
-            var o = options(args, FLAGS);
+            boolean pick = args.length > 1 && args[1].equals("pick");
+            var o = options(args, pick ? VepPick.FLAGS : FLAGS);
             return VariantScoreAnalysis.execute("vep-tools", "select", o, out, err, (dir, manifest, warnings) -> {
                 var hashes = new LinkedHashMap<Path,String>();
-                for (String key : List.of("input","original","transcripts")) {
+                for (String key : List.of("input","original","transcripts","lengths")) {
                     if (!key.equals("input") && !o.containsKey(key)) continue;
                     Path p = Path.of(required(o,key));
                     if (Files.notExists(p)) throw new Unavailable("Missing --" + key + " file " + p);
@@ -58,7 +59,8 @@ final class VepSelect {
                     hashes.put(p, hash(p));
                     manifest.put(key + "_file_sha256", hashes.get(p));
                 }
-                try (var keep = output(dir,"selected.tsv",HEADER);
+                if (pick) VepPick.process(dir,o,manifest,warnings);
+                else try (var keep = output(dir,"selected.tsv",HEADER);
                      var audit = output(dir,"audit.tsv",HEADER)) {
                     new VepSelect(o, keep, audit).process(o,manifest,warnings);
                 }

@@ -1,5 +1,7 @@
 # Select VEP transcripts and classify coding variants in Java
 
+[Pick one VEP annotation](vep-pick.md) using the ranking rules of nine Ensembl releases. Use `vep-tools --select pick --release 87` for the P136 per-variant rule. This separate selector includes noncoding transcripts by default.
+
 Use `vep-tools --select` on complete VEP annotations. The command processes one variant row at a time, retains the original CSQ text and separates alternate alleles using `ALLELE_NUM`. It needs Java and the annotated input. Use the [original VEP workflow](../vep-tools.md) to produce new annotations.
 
 **Check the transcript policy before using the results.** A MANE assignment for a gene may have no overlap at a particular position. A gene-wide map and a choice made only among overlapping annotations can therefore give different results.
