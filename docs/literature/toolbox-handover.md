@@ -4,6 +4,8 @@
 
 [Measure intron retention with SIRI](siri.md) for P193 using local STAR BAM files and a matched GTF. Check read length, library orientation, splice support and exclusions before using the U-only table for irQTL analysis.
 
+[Map intron retention QTLs](retention-qtl.md) with `study-stats retention-qtl` for P193. Supply one tissue and matching donors. The optional sensitivity analysis uses existing covariates. For public tissue archives, check rejected rows and partial leads before comparing results.
+
 [Lift the six eMERGE models](emerge-weights.md) from GRCh37 to GRCh38 for P191. Review excluded sites and indels before using the weights. The verified hypercholesterolemia model uses column 2 for the effect allele.
 
 [Calculate raw scores in Java](aouprs.md) for P191 using one prepared table or all six. Confirm whether missing genotypes were sparse reference calls and review locus coverage before [calibration](prs-calibration.md).

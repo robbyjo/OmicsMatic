@@ -6,6 +6,8 @@ Use `study-stats siri` to calculate two intron retention fractions (PI) per samp
 
 **Before using PI in a tissue analysis, review `WARNINGS.md` and `samples.tsv`.** Check library orientation and sample order. Keep missing PI values as `NA`. An intron in `intron.U.txt` can have no supporting reads. Keep sample data, paths, manifests and outputs private.
 
+For the P193 tissue filters, cis associations and comparison with released results, see [intron retention QTLs](retention-qtl.md). Choose a PI measure and supply a matched donor roster and indel mask.
+
 ## Run the public example
 
 Build with `./gradlew executableJar` on Linux or `gradlew.bat executableJar` on Windows. Run from the project root. Place the three files from the [upstream test directory](https://github.com/Xinglab/siri/tree/20d10d0cdc9cca369222734698b2485970dac8bb/test) in `example/`. Check the [input hashes and comparison results](siri/RESULTS.json). Save this tab-separated table as `example/samples.tsv`. Each BAM is a separate sample in this test, even though the filenames contain R1 and R2.

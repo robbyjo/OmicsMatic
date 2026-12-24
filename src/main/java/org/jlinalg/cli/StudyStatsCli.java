@@ -148,6 +148,7 @@ final class StudyStatsCli {
             out.print(HELP);
             out.print(StudyStatsEnFusion.HELP);
             out.print(SiriCli.HELP);
+            out.print(RetentionQtlCli.HELP);
             out.print(MaxEntScanCli.HELP);
             return 0;
         }
@@ -198,6 +199,7 @@ final class StudyStatsCli {
                 case "binomial" -> "source";
                 case "mr-replication" -> "source map signals";
                 case "siri" -> "gtf length anchor read lib";
+                case "retention-qtl" -> "source samples measure indels genotypes covariates";
                 case "maxentscan" -> "fasta models format";
                 case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
                 case "fisher-table" -> "max-work";
@@ -214,6 +216,7 @@ final class StudyStatsCli {
                 else if (op.equals("genetic-parallel")) StudyGeneticParallel.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("binomial")) StudyBinomial.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("siri")) SiriCli.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("retention-qtl")) RetentionQtlCli.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("maxentscan")) MaxEntScanCli.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);

@@ -26,6 +26,8 @@ The [published methods](https://doi.org/10.1016/j.ajhg.2026.05.014) of Biji et a
 
 [Measure retention in Java](../siri.md) from local STAR BAM files. Confirm library orientation, read length and anchor settings. Check the raw counts and audit before using the U-only table. Apply the study's coverage, variability and exclusion rules separately.
 
+[Fit the P193 intron retention model](../retention-qtl.md) on one tissue, check published PI and genotype pairs or review Zenodo summary archives. The native operation uses supplied covariates for sensitivity analyses. Review rejected records before interpreting leads.
+
 ## Splice-site scores in three studies
 
 - [P175](https://doi.org/10.1016/j.ajhg.2026.07.002) included MaxEntScan in Ensembl VEP annotations of GRCh38 candidate variants.
