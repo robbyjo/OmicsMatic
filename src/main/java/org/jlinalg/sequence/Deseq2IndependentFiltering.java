@@ -48,6 +48,17 @@ public final class Deseq2IndependentFiltering {
      * No result is returned after capacity refusal or cancellation.
      */
     public static Result filter(double[] baseMeans, double[] pValues, double alpha, Limits limits, BooleanSupplier cancelled) {
+        return filter(baseMeans, pValues, alpha, limits, cancelled, false);
+    }
+
+    /** DESeq2 1.52.0 adds two fallback comparisons when no count strictly
+     * exceeds the LOWESS threshold. Keep 1.26.0 selection unchanged. */
+    public static Result filter152(double[] baseMeans, double[] pValues, double alpha) {
+        return filter(baseMeans, pValues, alpha, Limits.defaults(), () -> false, true);
+    }
+
+    private static Result filter(double[] baseMeans, double[] pValues, double alpha,
+                                 Limits limits, BooleanSupplier cancelled, boolean modern) {
         Objects.requireNonNull(limits); Objects.requireNonNull(cancelled); check(cancelled); validate(baseMeans, pValues);
         int n = baseMeans.length;
         if (!Double.isFinite(alpha) || alpha <= 0 || alpha >= 1) throw new IllegalArgumentException("Independent filtering requires an explicit alpha in (0,1)");
@@ -79,7 +90,16 @@ public final class Deseq2IndependentFiltering {
                 }
             }
             double threshold = maximumSmooth - Math.sqrt((sum + correction) / positive); selectionThreshold = OptionalDouble.of(threshold);
-            for (int i = 0; i < rejections.length; i++) if (rejections[i] > threshold) { selected = i; break; }
+            double[] candidates = modern ? new double[]{threshold, .9*maximumSmooth, .8*maximumSmooth}
+                                         : new double[]{threshold};
+            select: for (double cutoff : candidates) {
+                for (int i = 0; i < rejections.length; i++) {
+                    if (rejections[i] > cutoff) {
+                        selected = i;
+                        break select;
+                    }
+                }
+            }
         }
         double[] adjusted = adjustAtCutoffUnchecked(baseMeans, pValues, cutoffs[selected], cancelled);
         check(cancelled); return new Result(alpha, theta, cutoffs, rejections, smoothed, selected, selectionThreshold, adjusted);

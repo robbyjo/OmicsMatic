@@ -183,7 +183,8 @@ final class OmicsCatalogCli {
             case "rtracklayer" -> "Use rtracklayer --method gtf --gtf annotations.gtf.gz --results results.tsv "
                     + "--out NEW for P032 gene names. For genomic intervals use --method gtf-ranges. "
                     + "See docs/literature/gtf-import.md and docs/rtracklayer.md for the separate BigWig and liftOver workflows.";
-            case "deseq2" -> "Use deseq2-normalize rlog --counts counts.tsv --dispersions dispersions.tsv --out NEW "
+            case "deseq2" -> "Use deseq2-tools wald --input fitted.tsv --out NEW for unshrunken Wald coefficients. "
+                    + "See docs/literature/deseq2-wald.md. Use deseq2-normalize rlog --counts counts.tsv --dispersions dispersions.tsv --out NEW "
                     + "for exploratory regularized log expression. See docs/literature/deseq2-rlog.md. "
                     + "Use deseq2-normalize pca --matrix transformed.tsv --metadata samples.tsv --out NEW "
                     + "for sample PCA. See docs/literature/deseq2-pca.md and "

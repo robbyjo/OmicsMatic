@@ -15,8 +15,10 @@ public final class Deseq2InferenceCli {
     private static final String SCOPE="DEVELOPMENT_SCOPE: original DESeq2 1.52.0 on the declared R4.6.1 environment. Historical paper editions, wrapper pipelines, quantifier import/length offsets, biological design adequacy and native-DLL source authentication are not certified. Raw/estimated count units and the modeled biological replication are caller declarations. Factor labels use explicitly recorded ASCII transport codes inside R; published gene/sample identities are restored exactly.";
     public static void main(String[] args){System.exit(run(args,System.out,System.err));}
     static int run(String[] args,PrintStream output,PrintStream error) {
+        if (args.length > 0 && args[0].equals("wald"))
+            return Deseq2WaldCli.run(Arrays.copyOfRange(args,1,args.length),output,error);
         try {
-            if(args.length==1&&args[0].equals("--help")){emit(output,"Deseq2InferenceCli --request UTF8_JSON\nANALYZE: typed designs, original Wald/LRT results, VST/rlog and explicit optional shrinkage.\nVERIFY: Java-only structural/normalization checks of a completed capture.\nRelative paths resolve against the request directory; output must be NEW.\n"+SCOPE+"\n"+ACTION);return 0;}
+            if(args.length==1&&args[0].equals("--help")){emit(output,"deseq2-tools wald --help for native tests on fitted Wald coefficients.\nDeseq2InferenceCli --request UTF8_JSON\nANALYZE: typed designs, original Wald/LRT results, VST/rlog and explicit optional shrinkage.\nVERIFY: Java-only structural/normalization checks of a completed capture.\nRelative paths resolve against the request directory; output must be NEW.\n"+SCOPE+"\n"+ACTION);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request UTF8_JSON or --help");
             Path path=Path.of(args[1]).toAbsolutePath().normalize();Map<String,Object> raw=read(path);
             if("VERIFY".equals(raw.get("mode"))) {

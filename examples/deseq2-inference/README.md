@@ -2,6 +2,8 @@
 
 These are synthetic count datasets, not results from a paper. `paired.json` fits six paired donors, tests the treatment contrast and a log-fold-change threshold, and produces full VST/rlog matrices. `shrinkage.json` demonstrates normal, apeglm and ashr shrinkage. `lrt.json` tests an overall three-condition effect while showing two different fold-change contrasts.
 
+Already have full, unshrunken Wald estimates? [Run the Java Wald workflow](../../docs/literature/deseq2-wald.md) to change the test, adjust P values or export signed ranks. Keep all seven input columns to retain exclusions. Use the R workflow below to fit counts, run a likelihood ratio test or shrink estimates.
+
 From the repository root in PowerShell, build the development executable and install a **new private runtime** where downloads/installations are permitted:
 
 ```powershell
