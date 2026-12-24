@@ -304,7 +304,10 @@ final class OmicsCatalogCli {
                     + "For separate study QC use seven-bridges-qc --input metrics.tsv --out NEW.";
             case "bcftools" -> "For R047 use bcftools-study --method stats --version 1.9 --inputs pairs.tsv "
                     + "--reference ref.fa --out NEW. Match HTSlib 1.9 and inspect shared counts and warnings. "
-                    + "Skip if unavailable. See docs/literature/bcftools-concordance.md and docs/bcftools-studies.md.";
+                    + "Skip if unavailable. See docs/literature/bcftools-concordance.md and docs/bcftools-studies.md. "
+                    + "For sorted cohort VCFs use bcftools-study --method merge --engine native --version 1.9 "
+                    + "--build GRCh38 --inputs paths.txt --out NEW. Check the assembly and GT projection. "
+                    + "See docs/literature/bcftools-native-merge.md.";
             case "seven-bridges" ->
                     "Skip hosted execution. Platform and RHEO deployments remain unverified. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "

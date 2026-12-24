@@ -1,0 +1,133 @@
+{
+  "source_release": [
+    "bcftools 1.9",
+    "Using htslib 1.9"
+  ],
+  "reference_binary_sha256": "ddfc2796c6f64b116e3288a95ec30f19c385e801ac424636fe675a4882d5f1c0",
+  "original_control_rows_sha256": {
+    "union": "9473122b54475bdafb0376bce781ae7683164d459bbc2eac12a625360612ddbb",
+    "exact-shared": "60bef1b9fddb7bce4bc990e97e62c26f1216c8fb9f2f69bfe20f16a5bedeb3f6"
+  },
+  "comparison": "CHROM POS ID REF ALT QUAL FILTER, sample names and all GT values against synthetic BCFtools controls. AC, AN, heterozygosity, observed variant classes and synthetic rs IDs checked independently. Public chromosome 22 calls checked against source VCF, not the study cohorts.",
+  "control_inputs": "Three synthetic four-sample cohorts. One public four-sample chromosome 22 panel split in two.",
+  "scope": "Native GT projection. Single-cohort counts use the same genotype policies. Full INFO and FORMAT retained only with the upstream engine.",
+  "papers": {
+    "P024": {
+      "pmcid": "PMC13600946",
+      "xml_sha256": "f4fb2f157abaaa39e264fa6ed4656290e01fb70cfc3a8bca55949af8b603ad31",
+      "doi": "10.1038/s41586-025-09573-z"
+    },
+    "P045": {
+      "pmcid": "PMC12872451",
+      "xml_sha256": "1cbbe0794107997efd33db616c1eb79aa1cce5a26f9a8e2d129c971d7a074f5f",
+      "doi": "10.1038/s41586-025-09811-4"
+    },
+    "P073": {
+      "pmcid": "PMC11631754",
+      "xml_sha256": "abd3a302c6c80071f0e40c7fa9c7ae4aa34f9b6ddd22f78356295aa6c96bdc1a",
+      "doi": "10.1038/s41588-024-02019-8"
+    },
+    "P180": {
+      "pmcid": "PMC11739871",
+      "xml_sha256": "517abb05cd313c638a913e03ba43da0909856cac2018fbbe6a9c40c928a5ce86",
+      "doi": "10.1016/j.ajhg.2024.10.022"
+    },
+    "P229": {
+      "pmcid": "PMC13078719",
+      "xml_sha256": "79f37e2282eb696c390900855937a42dc6248bce79836e1131fab0f89d1d77df",
+      "doi": "10.1016/j.ajhg.2026.02.023"
+    }
+  },
+  "public_panel_sha256": "3e4e339e0f683740649c0b29e35b8994a2e9ae16541ce9e9de909f18c53d54a6",
+  "checker_sha256": "1b682a689002f8893d45519fddb4d3bd2d8f9b5a2bf5139f999d834ee47f27cf",
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/cli/BcfNativeMergeTest.java": "5afdee8dc4c4f9e53a93a9c38c63cf8e6dd7d0f268cb4dca8f6d5ee40d2777c3",
+    "src/test/java/org/jlinalg/cli/BcfMergeMetricsTest.java": "60ced416ca6a94e7d2a01d8135b0371042cbb8750513feb78ab1c28112ec4d5f",
+    "src/test/java/org/jlinalg/cli/BcfStudyCliTest.java": "fe9e01f47b6c17d1020393f46f1d2868022e6a3b0da00b94f56db645cf27644e",
+    "src/test/java/org/jlinalg/cli/BcfConcordanceTest.java": "f985ba4381683b98abca6cb06c9dc3a420c78895e33355e4be6b6f37f8c0f3b0",
+    "src/test/java/org/jlinalg/cli/PopulationFrequencyTest.java": "88146973555ca0deccaec0bf57ced1c9a211fd4122f2a20f838c96c2ba156c53",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 527,
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/BcfStudyCli.java": "bca8dda983c87f5f682f6c63a952883553bd257505086602afb9c0ba1866a390",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "27df5a57d9293a55e5637fefccf3f669268a84652d04b8b50d378b21cfffd0b5",
+    "src/main/java/org/jlinalg/cli/BcfNativeMerge.java": "705210a091c749c3b4d8514061deecb71e7bec108f071eae3cc7f986ca2f1310",
+    "src/main/java/org/jlinalg/cli/BcfMergeVcf.java": "d7db36a98a75d03ca0935370c14990b7cecf0adeaed2d65ae0623e5119ff714f",
+    "src/main/java/org/jlinalg/cli/BcfMergeMetrics.java": "b6c55b5194c1541c00875e689306f83f671d49bef9e0267f1fb68311fe5f0535"
+  },
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "772b30eadd1079dbdb444807dafe33153ab6f539c8c32ae76d19825fc612db3b",
+    "cumulative": "a1d84d79038777a3450b95ca3f06dfbc5b59fe8e884cb9d3f63bb505aa6fd1fa"
+  },
+  "comparison_equal_between_builds": true,
+  "independent_checks": {
+    "union": {
+      "sites": 768,
+      "observed_nonref": 724,
+      "samples": 12,
+      "calls": 9216,
+      "rs_hits": 704,
+      "rs_unmatched": 512,
+      "projection_sha256": "2f8ee6e07a60c712cfe0afade2a2bc9b88b6cc41bd79f6e96098171d0020ca3c"
+    },
+    "single-union": {
+      "sites": 768,
+      "observed_nonref": 724,
+      "samples": 12,
+      "calls": 9216,
+      "rs_hits": 0,
+      "rs_unmatched": 0,
+      "projection_sha256": "c3c4413f6404b435d8f58f3706639838fa64e22e40ae3f9b091c948ec17e696c"
+    },
+    "exact-shared": {
+      "sites": 384,
+      "observed_nonref": 364,
+      "samples": 12,
+      "calls": 4608,
+      "rs_hits": 384,
+      "rs_unmatched": 128,
+      "projection_sha256": "5731c4319fe7a828037540fc1920aab807b03199398fecdcbbee82c56f8ce406"
+    },
+    "single-exact-shared": {
+      "sites": 384,
+      "observed_nonref": 364,
+      "samples": 12,
+      "calls": 4608,
+      "rs_hits": 0,
+      "rs_unmatched": 0,
+      "projection_sha256": "e94a6b6753674da320f0693df70391e7208bd7d647a79ea42eea4ee0acf9539b"
+    },
+    "public-union": {
+      "sites": 400,
+      "observed_nonref": 38,
+      "samples": 4,
+      "calls": 1600,
+      "rs_hits": 0,
+      "rs_unmatched": 0,
+      "projection_sha256": "39735af8cbadde7c8050e79b540c2667172c7b3536a4544fae5afe8c0122d4e7"
+    },
+    "public-exact-shared": {
+      "sites": 133,
+      "observed_nonref": 17,
+      "samples": 4,
+      "calls": 532,
+      "rs_hits": 0,
+      "rs_unmatched": 0,
+      "projection_sha256": "928f0ddd342a4dee27aa397edbc278114ca39a2504b0ca8bdccff555256cc3f2"
+    }
+  },
+  "examples_matched": {
+    "variants.vcf.gz": "99f8228fd92c97b622852a7933acb51f6cb9707369e098ce900bf7ab4fd6a4c2",
+    "heterozygosity.tsv": "fda0ccf56656c063ed38115b89d7888b24e546e65f8c88ac27f9233730f41fd8",
+    "variant-counts.tsv": "dde4d2999683cada0bfb9647c5a7cd32a46691035a9245604e22cc3b2c4c02da"
+  },
+  "catalog_observations": 32,
+  "catalog_papers": 30,
+  "real_dbsnp_142_tested": false,
+  "original_cohorts_reanalysed": false
+}

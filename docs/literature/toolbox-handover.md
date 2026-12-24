@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Merge human cohort genotypes and summarize calls in Java](bcftools-native-merge.md) with `bcftools-study --method merge --engine native --version 1.9` or `--method summarize --version 1.9`. Confirm the build and use the original engine when non-GT fields are required.
+
 [Look up population allele frequencies in Java](population-frequency.md) with `study-stats population-frequency`. Use `--profile annotate` for local reference VCFs, `--profile r048` for pre-imputation QC and `--profile r037` to audit the original Table.S5 workbook. Keep unresolved and filtered alleles separate from observed zeros.
 
 [Find related commands and their scope](catalog-families.md) with `omics-catalog search --family gcta --out NEW`. Inspect `families.tsv` for 23 related labels used across 54 papers. The catalog preserves the reported tool, evidence and version.

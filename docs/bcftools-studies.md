@@ -1,8 +1,10 @@
 # BCFtools study workflows
 
-`bcftools-study` runs historical BCFtools releases for cohort merging, genotype QC, allele normalization, phased consensus, runs of homozygosity (ROH) and VEP transcript selection. The original review covers 27 papers. The [current edition](literature/catalog-20261223/README.md) records 32 uses in 30 papers. [Paper-level review](literature/bcftools-studies/SOURCE-ROLES.json) · [BCFtools documentation](https://samtools.github.io/bcftools/bcftools.html)
+`bcftools-study` runs historical BCFtools releases for cohort merging, genotype QC, allele normalization, phased consensus, runs of homozygosity (ROH) and VEP transcript selection. The original review covers 27 papers. The [24 December revision](literature/catalog-20261224-r2/README.md) records 32 uses in 30 papers. [Paper-level review](literature/bcftools-studies/SOURCE-ROLES.json) · [BCFtools documentation](https://samtools.github.io/bcftools/bcftools.html)
 
 Use [paired genotype comparisons](literature/bcftools-concordance.md) for R047. The stats method requires explicit `--version 1.9` with HTSlib 1.9. Read shared counts and warnings before interpreting discordance.
+
+[Native Java merge and single-cohort summaries](literature/bcftools-native-merge.md) support ordered GT projection, indexed VCF output, exact dbSNP allele annotations, complete diploid heterozygosity and counts of observed nonreference sites. Choose `--method merge --engine native --version 1.9` or `--method summarize --version 1.9` and declare the assembly with `--build`. **Original INFO and non-GT FORMAT fields are dropped.** Use the upstream engine below if those fields are needed.
 
 ## Runtime
 

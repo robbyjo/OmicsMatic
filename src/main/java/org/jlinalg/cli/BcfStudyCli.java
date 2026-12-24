@@ -11,7 +11,8 @@ final class BcfStudyCli {
     private static final Set<String> COMMON=Set.of("method","version","executable","timeout","out");
     private static final Map<String,Set<String>> METHODS=Map.of(
         "stats",Set.of("inputs","reference","targets","metrics"),
-        "merge",Set.of("inputs","sites"),
+        "merge",Set.of("inputs","sites","engine","build","dbsnp","dbsnp-release"),
+        "summarize",Set.of("input","build","dbsnp","dbsnp-release"),
         "filter",Set.of("input","biallelic","snps-only","min-r2","r2-tag","regions","id-format"),
         "normalize",Set.of("input","reference"),
         "consensus",Set.of("input","reference","sample","haplotype","snps-only","region","strand"),
@@ -25,7 +26,12 @@ final class BcfStudyCli {
             Use indexed VCF.gz or BCF and an uncompressed FASTA with .fai. Use one matched ID
             or - for identical sample sets. Optional plain BED selects record positions.
             See docs/literature/bcftools-concordance.md. Keep verbose reports private.
-          merge --inputs paths.txt [--sites union|exact-shared]
+          merge --inputs paths.txt [--sites union|exact-shared] [--engine upstream|native]
+            Native GT projection requires --version 1.9 --build GRCh37|GRCh38. Use sorted, normalized VCFs.
+            Optional --dbsnp sites.vcf.gz --dbsnp-release 142 appends exact allele rs IDs.
+            Review WARNINGS.md before using the sample and variant counts. See docs/literature/bcftools-native-merge.md.
+          summarize --version 1.9 --input VCF --build GRCh37|GRCh38 [--dbsnp sites.vcf --dbsnp-release 142]
+            Native single-cohort GT summaries, same projection and controls as native merge.
           filter --input VCF [--biallelic true] [--snps-only true] [--r2-tag R2 --min-r2 0.8]
                             [--regions BED] [--id-format FORMAT]
           normalize --input VCF --reference INDEXED_FASTA
@@ -55,6 +61,13 @@ final class BcfStudyCli {
             if (!METHODS.containsKey(method) || !EDITIONS.contains(version)) throw new IOException("Unknown method or edition. See bcftools-study --help");
             var valid=new HashSet<>(COMMON);valid.addAll(METHODS.get(method));
             if (!valid.containsAll(o.keySet())) throw new IOException("An option does not apply to "+method);
+            if ("summarize".equals(method)) return BcfNativeMerge.run(o,out,err);
+            if ("merge".equals(method)) {
+                String engine = o.getOrDefault("engine","upstream");
+                if (engine.equals("native")) return BcfNativeMerge.run(o,out,err);
+                if (!engine.equals("upstream") || o.containsKey("build") || o.containsKey("dbsnp") || o.containsKey("dbsnp-release"))
+                    throw new IOException("Choose --engine native for --build and dbSNP options, or upstream without them.");
+            }
             if ("stats".equals(method)) return BcfConcordance.run(o,out,err);
             int[] code={0};
             externalTransaction(o,"bcftools-"+method,(dir,manifest)->{
