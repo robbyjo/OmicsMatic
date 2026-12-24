@@ -1,0 +1,768 @@
+{
+  "studies": [
+    {
+      "paper_id": "P077",
+      "pmcid": "PMC12807864",
+      "doi": "10.1038/s41588-025-02397-7",
+      "version": 1,
+      "sha256": "68ca7d0b77d5a1c671107d21528f81ce2fa1d49019ad2df6ff6cf287767d34b7",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807864.1/PMC12807864.1.xml",
+      "method": "Aortic stenosis. METAL used effective sample sizes and overlap correction.",
+      "design": "The Mendelian randomization outcome omitted UK Biobank and used the pre-MTAG analysis.",
+      "limitation": "An earlier contributing GWAS included UK Biobank. Dropping the explicit UK Biobank file alone cannot establish independence.",
+      "checks": [
+        {
+          "position": 59,
+          "role": "metal",
+          "sha256": "5e9eba85a84ac77453dc76c2fe64c7b7f9f6ddeeb31784ebb8cd230109866221"
+        },
+        {
+          "position": 32,
+          "role": "outcome_exclusion",
+          "sha256": "a0c6870801618003654976ae7aee70e9eca4cb52945fabacaa8101ab4a8e7c03"
+        }
+      ],
+      "verified": true,
+      "study_reproduced": false,
+      "pmid": 41419685,
+      "retracted": false
+    },
+    {
+      "paper_id": "P090",
+      "pmcid": "PMC11631752",
+      "doi": "10.1038/s41588-024-01952-y",
+      "version": 1,
+      "sha256": "02d7324ce0ef727ade8cf4906f5b89ef8910eb22a01d48fa5c9ef03830858590",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631752.1/PMC11631752.1.xml",
+      "method": "Dilated cardiomyopathy. METAL combined cohort estimates by fixed-effect inverse variance weighting.",
+      "design": "The scoring analysis used a DCM GWAS without UK Biobank and subsequent MTAG.",
+      "limitation": "The restricted GWAS and subsequent MTAG are distinct steps. A cohort exclusion alone does not reproduce the scores.",
+      "checks": [
+        {
+          "position": 28,
+          "role": "metal",
+          "sha256": "e020bf1944ac3b4fd33e02197bbffe82c4cc34cef8d38e41cb26ccd0f874054b"
+        },
+        {
+          "position": 46,
+          "role": "scoring_exclusion",
+          "sha256": "bcdc0db06ac40e35cb8aa29991574eb07548e414661c051f352181d25e546448"
+        }
+      ],
+      "verified": true,
+      "study_reproduced": false,
+      "pmid": 39572783,
+      "retracted": false
+    },
+    {
+      "paper_id": "P125",
+      "pmcid": "PMC12695632",
+      "doi": "10.1038/s41588-025-02396-8",
+      "version": 1,
+      "sha256": "de3e59462cf22b3d65cc08b2a1a99bc6d4df47a9da9a5849ca84e732ef935aa3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695632.1/PMC12695632.1.xml",
+      "method": "METAL SCHEME STDERR pooled the broad, early-onset and late-onset depression GWAS separately.",
+      "design": "The subtype polygenic scores used leave-one-out GWAS statistics for each target cohort.",
+      "limitation": "The article does not specify every leave-one-out METAL run. The score associations used metafor. The MR analyses retained possible overlap.",
+      "checks": [
+        {
+          "position": 24,
+          "role": "metal",
+          "sha256": "d7a84afff9a832973191bdbe95acd65b3edc4e463d06ac405626e9ad994ba933"
+        },
+        {
+          "position": 15,
+          "role": "leave_one_out",
+          "sha256": "80b0e8a5ef096d5c0241b3c1d8894f980ff242732874856c004f928957dd42ec"
+        },
+        {
+          "position": 34,
+          "role": "score_associations",
+          "sha256": "ad525374cbb3f6886c59fdaca9e7eb9f6801570684ef5e3a9b62f15c2e06ef41"
+        },
+        {
+          "position": 31,
+          "role": "mr_exception",
+          "sha256": "84070831bcc8dbdb45a470a24e299378a7dd868364e601cae3e4bb25f9b4aaa8"
+        }
+      ],
+      "verified": true,
+      "study_reproduced": false,
+      "pmid": 41233554,
+      "retracted": false
+    },
+    {
+      "paper_id": "P136",
+      "pmcid": "PMC11525193",
+      "doi": "10.1038/s41588-024-01913-5",
+      "version": 1,
+      "sha256": "7daf4391c4f89b38930128e04a2198eb1a3d2558b7b470cf7fb27423da254c3f",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525193.1/PMC11525193.1.xml",
+      "method": "METAL used fixed-effect inverse variance weighting by quantitative phenotype. X chromosome analyses pooled sex-specific results.",
+      "design": "The strata reflect phenotype availability and sex on chromosome X.",
+      "limitation": "The additional Japanese dataset covered 26 traits. Do not require the same contributing cohorts for all 63 traits or infer leave-one-out analysis.",
+      "checks": [
+        {
+          "position": 3,
+          "role": "phenotype_availability",
+          "sha256": "2ebc5e28aadfb743eae008ea061ec34e4b2a419beaf656a3bc339c029b84f33d"
+        },
+        {
+          "position": 38,
+          "role": "metal",
+          "sha256": "cbdc12541bc138ce4ea4812469c662e1c3189e12fc3ead2abb024664284b0e42"
+        },
+        {
+          "position": 38,
+          "role": "sex_strata",
+          "sha256": "cbdc12541bc138ce4ea4812469c662e1c3189e12fc3ead2abb024664284b0e42"
+        }
+      ],
+      "verified": true,
+      "study_reproduced": false,
+      "pmid": 39363016,
+      "retracted": false
+    },
+    {
+      "paper_id": "P150",
+      "pmcid": "PMC11549047",
+      "doi": "10.1038/s41588-024-01933-1",
+      "version": 1,
+      "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+      "method": "METAL combined hypertension (FinnGen and UK Biobank) and type 2 diabetes (FinnGen, MVP and Vujkovic et al.) in separate fixed-effect analyses.",
+      "design": "The UK Biobank-excluded T2D analysis used FinnGen and MVP. The restricted summary statistics supported PRS, PRS-PheWAS and two-sample MR.",
+      "limitation": "The text does not specify the METAL weighting option or an equivalent two-input restricted hypertension analysis.",
+      "checks": [
+        {
+          "position": 55,
+          "role": "metal",
+          "sha256": "d593e4887f8e99ed7a031377ffe7af3ff3f6b5a3d804d2eb9246264fe12b22bc"
+        },
+        {
+          "position": 55,
+          "role": "t2d_exclusion",
+          "sha256": "d593e4887f8e99ed7a031377ffe7af3ff3f6b5a3d804d2eb9246264fe12b22bc"
+        },
+        {
+          "position": 54,
+          "role": "downstream_use",
+          "sha256": "3cc71b9e1f1ebc1e36614556b04ce1e4e36be2af7b39462168c4fce79e391e7d"
+        }
+      ],
+      "verified": true,
+      "study_reproduced": false,
+      "pmid": 39349817,
+      "retracted": false
+    },
+    {
+      "paper_id": "P162",
+      "pmcid": "PMC13447099",
+      "doi": "10.1038/s41588-026-02704-w",
+      "version": 1,
+      "sha256": "1f1d4b8eb03a53709a11d3296915ed22763c2cc953b307cbdb5bdc31a925adb5",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447099.1/PMC13447099.1.xml",
+      "method": "Hashimoto’s thyroiditis. METAL used fixed-effect inverse variance weighting across ancestries, by sex and for European ancestry.",
+      "design": "Each analysis applied its own sample size denominator for the 75% coverage requirement.",
+      "limitation": "The ten-cohort overall design does not establish membership for each stratum or a leave-one-out schedule.",
+      "checks": [
+        {
+          "position": 3,
+          "role": "phenotype",
+          "sha256": "84708fb5ceab792a38f4955d2789afa066b875f271189a1dcc0fc3b3c651b4e6"
+        },
+        {
+          "position": 44,
+          "role": "metal",
+          "sha256": "fe1625e5e2966dc47b3eb4184e702cdd5decca39bc733bf0bd780d52005a1206"
+        },
+        {
+          "position": 44,
+          "role": "coverage",
+          "sha256": "fe1625e5e2966dc47b3eb4184e702cdd5decca39bc733bf0bd780d52005a1206"
+        }
+      ],
+      "verified": true,
+      "study_reproduced": false,
+      "pmid": 42527560,
+      "retracted": false
+    },
+    {
+      "paper_id": "R035",
+      "pmcid": "PMC12119359",
+      "doi": "10.1038/s41586-025-08771-z",
+      "version": 1,
+      "sha256": "291633c64026113423643d10c2c471846c0c0dc3a6105f8e47f063485476dce3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12119359.1/PMC12119359.1.xml",
+      "method": "Osteoarthritis. METAL used fixed-effect inverse variance weighting for 11 distinct phenotypes and separately by ancestry.",
+      "design": "The plasma pQTL colocalization comparison used osteoarthritis summary statistics without the UK Biobank datasets.",
+      "limitation": "The paper attributes the random-effects sensitivity analysis to METASOFT. Colocalization used coloc. These steps require separate tools.",
+      "checks": [
+        {
+          "position": 49,
+          "role": "metal",
+          "sha256": "3285706b1f7cde88ee2d0aeeb32b43952a9055f3321ce082fd858e81fe0c578f"
+        },
+        {
+          "position": 56,
+          "role": "ancestry_strata",
+          "sha256": "e66b6e98b933607bcdcd3d2492c3302219b79ef803bf0a95862b68be9b4fbf06"
+        },
+        {
+          "position": 64,
+          "role": "colocalization_exclusion",
+          "sha256": "e486e6d16fbdd460938db9210178f094ddfa8a6573bcbb612d80e544c941800f"
+        }
+      ],
+      "verified": true,
+      "study_reproduced": false,
+      "pmid": 40205036,
+      "retracted": false
+    }
+  ],
+  "jar_sha256": {
+    "public": "50212ed0f4339d2dc455b4fb49bf427233392194a176074452862c0fa94a5580",
+    "integrated": "800b23a8abc5bb6b63adef9e782903f142d15991f1e487ffe23d3fecf3449131"
+  },
+  "example": {
+    "M1": {
+      "MarkerName": "M1",
+      "status": "RETAINED",
+      "Allele1": "a",
+      "Allele2": "c",
+      "full_cohorts": "3",
+      "retained_cohorts": "2",
+      "full_effect": "0.128",
+      "retained_effect": "0.22",
+      "delta_effect": "0.092",
+      "full_z": "1.9199999999999997",
+      "retained_z": "2.4596747752497685",
+      "delta_z": "0.5396747752497688",
+      "full_log10P": "-1.2607608262087413",
+      "retained_log10P": "-1.8567885027920483",
+      "delta_log10P": "-0.596027676583307",
+      "full_Q": "2.5804999999999993",
+      "retained_Q": "0.19999999999999987",
+      "full_I2": "22.49564037977134",
+      "retained_I2": "0.0",
+      "sign_change": "false"
+    },
+    "roster": "archived stderr-basic example plus a synthetic middle cohort",
+    "guide_commands_checked_in_both_packages": [
+      "metal-native --scheme stderr --cohorts cohorts.tsv --exclusions exclude.tsv --out restricted",
+      "metal-native --scheme stderr --cohorts cohorts.tsv --leave-one-out true --out sensitivity",
+      "metal-native --scheme stderr --cohorts cohorts.tsv --out pooled"
+    ],
+    "number_of_fits": [
+      2,
+      4,
+      1
+    ]
+  },
+  "comparison": {
+    "original_binary": "dc07f5b3718845c0e177a5bcd7c0f46f94b9a39b3f082e9f458fb2a8b7695a98",
+    "archive": "88e149b2db83732bf2ae65a34c08840b295eaf5bbf627440fac748dc81123c23",
+    "archived_refits": {
+      "automatic-gc-samplesize": {
+        "scheme": "samplesize",
+        "overlap": false,
+        "gc": [
+          "auto",
+          "auto"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 2000,
+          "max_absolute_errors": {
+            "Weight": 0.0,
+            "Zscore": 0.0004998285167634176,
+            "log(P)": 0.004998373732941208,
+            "HetISq": 0.0499928865928041,
+            "HetChiSq": 0.0004990851045407751,
+            "logHetP": 0.0004962683035054649,
+            "DeclaredN": 0.0
+          },
+          "differences": [
+            {
+              "marker": "G845",
+              "column": "logHetP",
+              "original": "-0.5471",
+              "java": -0.5471500034965425,
+              "java_printed": "-0.5472",
+              "absolute_error": 5.0003496542494474e-05,
+              "historical_log10_het_p": -0.5471499993306149,
+              "historical_printed": "-0.5471",
+              "allowed_error": 5.0000000000111025e-05,
+              "independent_q": 1.1493087498053152,
+              "independent_log10_het_p": -0.5471500034965425
+            }
+          ]
+        }
+      },
+      "automatic-gc-stderr": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "auto",
+          "auto"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 2000,
+          "max_absolute_errors": {
+            "Effect": 4.993486093368693e-13,
+            "StdErr": 1.6706080963047043e-13,
+            "log(P)": 0.00499947193049155,
+            "HetISq": 0.04996327304084858,
+            "HetChiSq": 0.0004995287866701517,
+            "logHetP": 0.0004943711312650478,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        }
+      },
+      "gene-samplesize": {
+        "scheme": "samplesize",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Weight": 0.0,
+            "Zscore": 0.0004484344553992159,
+            "log(P)": 0.004895230829412345,
+            "HetISq": 0.0,
+            "HetChiSq": 0.0003417890445756022,
+            "DeclaredN": 0.0,
+            "logHetP": 3.843907017830883e-05
+          },
+          "differences": []
+        }
+      },
+      "gene-stderr": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Effect": 0.0,
+            "StdErr": 8.396061623727746e-15,
+            "log(P)": 0.0032114972079517745,
+            "HetISq": 0.0,
+            "HetChiSq": 1.3877787807814457e-16,
+            "DeclaredN": 0.0,
+            "logHetP": 4.383111602157541e-05
+          },
+          "differences": []
+        }
+      },
+      "large-fractional-n": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "1.1",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Effect": 0.0,
+            "StdErr": 8.396061623727746e-15,
+            "P-value": 2.4922548026107272e-05,
+            "HetISq": 0.0,
+            "HetChiSq": 1.3877787807814457e-16,
+            "HetPVal": 2.084601857721413e-05,
+            "DeclaredN": 2.9900000002235174
+          },
+          "differences": []
+        },
+        "post": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Effect": 0.0,
+            "StdErr": 4.774097783766251e-13,
+            "log(P)": 0.0017832775950402946,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        }
+      },
+      "public-dna": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "1.2",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Freq1": 2.7755575615628914e-17,
+            "FreqSE": 0.0,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Effect": 0.0,
+            "StdErr": 8.396061623727746e-15,
+            "P-value": 2.4922548026107272e-05,
+            "HetISq": 0.0,
+            "HetChiSq": 1.3877787807814457e-16,
+            "HetPVal": 2.084601857721413e-05,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        },
+        "post": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Freq1": 0.0,
+            "FreqSE": 0.0,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Effect": 0.0,
+            "StdErr": 3.3634206531019117e-13,
+            "log(P)": 0.0034817022620592386,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        }
+      },
+      "public-gene": {
+        "scheme": "samplesize",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Weight": 0.0,
+            "Zscore": 0.0004484344553992159,
+            "log(P)": 0.004895230829412345,
+            "HetISq": 0.0,
+            "HetChiSq": 0.0003417890445756022,
+            "DeclaredN": 0.0,
+            "logHetP": 3.843907017830883e-05
+          },
+          "differences": []
+        }
+      },
+      "samplesize-basic": {
+        "scheme": "samplesize",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Weight": 0.0,
+            "Zscore": 0.0004484344553992159,
+            "log(P)": 0.004895230829412345,
+            "HetISq": 0.0,
+            "HetChiSq": 0.0003417890445756022,
+            "DeclaredN": 0.0,
+            "logHetP": 3.843907017830883e-05
+          },
+          "differences": []
+        }
+      },
+      "samplesize-post-gc": {
+        "scheme": "samplesize",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "1.1",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Freq1": 3.333333333338517e-05,
+            "FreqSE": 1.9095841793659307e-05,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Weight": 0.0,
+            "Zscore": 0.0004484344553992159,
+            "P-value": 1.5683041279714732e-06,
+            "HetISq": 0.0,
+            "HetChiSq": 0.0003417890445756022,
+            "HetPVal": 2.575090946710379e-05,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        },
+        "post": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Freq1": 0.0,
+            "FreqSE": 0.0,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Weight": 0.0,
+            "Zscore": 0.0004014346282934511,
+            "log(P)": 0.004153790695603732,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        }
+      },
+      "stderr-basic": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Effect": 0.0,
+            "StdErr": 8.396061623727746e-15,
+            "log(P)": 0.0032114972079517745,
+            "HetISq": 0.0,
+            "HetChiSq": 1.3877787807814457e-16,
+            "DeclaredN": 0.0,
+            "logHetP": 4.383111602157541e-05
+          },
+          "differences": []
+        }
+      },
+      "stderr-frequency": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Freq1": 2.7755575615628914e-17,
+            "FreqSE": 0.0,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Effect": 0.0,
+            "StdErr": 8.396061623727746e-15,
+            "log(P)": 0.0032114972079517745,
+            "HetISq": 0.0,
+            "HetChiSq": 1.3877787807814457e-16,
+            "DeclaredN": 0.0,
+            "logHetP": 4.383111602157541e-05
+          },
+          "differences": []
+        }
+      },
+      "stderr-numeric-gc": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "1.2",
+          "1.1"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Effect": 4.2857384308092605e-13,
+            "StdErr": 4.775346784668955e-13,
+            "log(P)": 0.003802322636460076,
+            "HetISq": 0.0,
+            "HetChiSq": 0.0004285714285715003,
+            "DeclaredN": 0.0,
+            "logHetP": 4.0672125336704834e-05
+          },
+          "differences": []
+        }
+      },
+      "stderr-post-gc": {
+        "scheme": "stderr",
+        "overlap": false,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "1.2",
+        "primary": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Freq1": 2.7755575615628914e-17,
+            "FreqSE": 0.0,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Effect": 0.0,
+            "StdErr": 8.396061623727746e-15,
+            "P-value": 2.4922548026107272e-05,
+            "HetISq": 0.0,
+            "HetChiSq": 1.3877787807814457e-16,
+            "HetPVal": 2.084601857721413e-05,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        },
+        "post": {
+          "rows": 3,
+          "max_absolute_errors": {
+            "Freq1": 0.0,
+            "FreqSE": 0.0,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Effect": 0.0,
+            "StdErr": 3.3634206531019117e-13,
+            "log(P)": 0.0034817022620592386,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        }
+      },
+      "overlap": {
+        "scheme": "samplesize",
+        "overlap": true,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "off",
+        "primary": {
+          "rows": 2000,
+          "max_absolute_errors": {
+            "Freq1": 2.2987303224364375e-05,
+            "FreqSE": 6.028816959408045e-06,
+            "MinFreq": 0.0,
+            "MaxFreq": 0.0,
+            "Weight": 0.0003689887307700701,
+            "Zscore": 0.0004999110825072428,
+            "N": 0.00018449436538503505,
+            "log(P)": 0.004999506196110357,
+            "HetISq": 0.0499614306504057,
+            "HetChiSq": 0.0004999636085954995,
+            "logHetP": 0.0004951004417717009,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        },
+        "rho": {
+          "original": "0.1658499849",
+          "java": 0.16584998155056346,
+          "delta": -3.349436533683914e-09,
+          "absolute_error": 3.349436533683914e-09,
+          "matches_printed_precision": false,
+          "print_tolerance": 5.000002775557562e-11,
+          "optimizer_tolerance": 1e-06
+        },
+        "frequency_below_minimum": 2000
+      },
+      "overlap-post-gc": {
+        "scheme": "samplesize",
+        "overlap": true,
+        "gc": [
+          "off",
+          "off"
+        ],
+        "post_gc": "1.1",
+        "primary": {
+          "rows": 2000,
+          "max_absolute_errors": {
+            "Weight": 0.0003689887307700701,
+            "Zscore": 0.0004999110825072428,
+            "N": 0.00018449436538503505,
+            "P-value": 4.997498093070596e-05,
+            "HetISq": 0.0499614306504057,
+            "HetChiSq": 0.0004999636085954995,
+            "HetPVal": 4.9999057694177784e-05,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        },
+        "post": {
+          "rows": 2000,
+          "max_absolute_errors": {
+            "Weight": 0.0,
+            "Zscore": 0.0004999527616279947,
+            "log(P)": 0.004997756631838268,
+            "DeclaredN": 0.0
+          },
+          "differences": []
+        },
+        "rho": {
+          "original": "0.1658499849",
+          "java": 0.16584998155056346,
+          "delta": -3.349436533683914e-09,
+          "absolute_error": 3.349436533683914e-09,
+          "matches_printed_precision": false,
+          "print_tolerance": 5.000002775557562e-11,
+          "optimizer_tolerance": 1e-06
+        },
+        "frequency_below_minimum": 0
+      }
+    },
+    "base_R": {
+      "stderr": {
+        "fits": 12,
+        "primary_rows": 1130,
+        "numeric_fields": 12990,
+        "omitted_only": 10,
+        "sign_changes": 136,
+        "max_abs": {
+          "Effect": 5.273559366969494e-16,
+          "StdErr": 3.7470027081099033e-16,
+          "Freq1": 5.551115123125783e-16,
+          "Zscore": 6.217248937900877e-15,
+          "log10P": 6.661338147750939e-15,
+          "HetChiSq": 5.684341886080802e-14,
+          "HetDf": 0,
+          "HetISq": 7.460698725481052e-14,
+          "DeclaredN": 0,
+          "delta_z": 9.769962616701378e-15,
+          "delta_effect": 9.71445146547012e-16,
+          "delta_log10P": 1.0658141036401503e-14
+        }
+      },
+      "samplesize": {
+        "fits": 12,
+        "primary_rows": 1130,
+        "numeric_fields": 9790,
+        "omitted_only": 10,
+        "sign_changes": 138,
+        "max_abs": {
+          "Freq1": 5.551115123125783e-16,
+          "Zscore": 6.217248937900877e-15,
+          "log10P": 6.661338147750939e-15,
+          "HetChiSq": 6.039613253960852e-14,
+          "HetDf": 0,
+          "HetISq": 1.1013412404281553e-13,
+          "DeclaredN": 0,
+          "delta_z": 1.0658141036401503e-14,
+          "delta_log10P": 9.769962616701378e-15
+        }
+      }
+    },
+    "negative": {
+      "missing-later": 3,
+      "unknown": 2,
+      "empty": 2,
+      "missing-map": 3
+    },
+    "study_reproduction": false
+  },
+  "script_sha256": "11b0a11fd90768d514ef578e40f21e325ed0c321079caafa1ed869e04a0bfed1",
+  "study_script_sha256": "fa2b0bc1a591e9a199b8317d3eb0bae8d93a7648e1e25b32fbc3eb10294179b1",
+  "oracle_sha256": "b1eb3df8062a2db162474a678ea0b44fd7dc735d1a5181b2d722a3f06f9a5731",
+  "tsv_comparisons_with_membership_paths_relative": 293
+}

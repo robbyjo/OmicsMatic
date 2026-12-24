@@ -58,8 +58,14 @@ public final class MetalNative {
         try {
             var flags = Arrays.stream(args).filter(x -> !x.equals("--no-config") && !x.equals("--no-log")).toList();
             if (flags.isEmpty() || flags.contains("-h") || flags.contains("--help")) {
+                out.print(MetalSensitivity.HELP);
                 out.print(HELP);
                 return 0;
+            }
+            if (flags.contains("--cohorts")) {
+                var opts = FollowupSupport.options(flags.toArray(String[]::new),MetalSensitivity.OPTIONS);
+                return VariantScoreAnalysis.execute("metal-native","cohorts",opts,out,err,
+                        (dir,meta,warnings) -> MetalSensitivity.run(opts,dir,meta,warnings));
             }
             if (flags.contains("--saige")) {
                 var opts = FollowupSupport.options(flags.toArray(String[]::new),Set.of("saige","studies","out"));
@@ -135,7 +141,7 @@ public final class MetalNative {
         return 4*a*b/(a+b);
     }
 
-    private static final class Job {
+    static final class Job {
         final boolean stderr;
         final String[] gc;
         final String post;

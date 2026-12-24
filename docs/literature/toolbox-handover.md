@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Run batch METAL analyses and compare cohort exclusions](metal-sensitivity.md) with `metal-native --cohorts`. Use `--exclusions` to omit named cohorts or `--leave-one-out true` to assess each cohort in turn. Check the input roster for shared participants before interpreting changes.
+
 [Analyze multivariate LDSC matrices](ldsc-matrices.md) directly in Java. Use `ldsc-tools correlations` for joint uncertainty and paired differences, `ldsc-tools inference` for P131 and P140-style comparisons and `r-stats factor` for exploratory factors. Supply raw matched S and V for inference.
 
 [Run parallel analysis of genetic traits](genomicsem-parallel.md) with `genomicsem-tools parallel`. Use matched S and V from multivariate LDSC. For the P150 factor calculation add `--fa true --rscript PATH`. Check the source counts, the two retention rules and the limits of the rounded study data.
