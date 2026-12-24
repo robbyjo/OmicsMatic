@@ -12,6 +12,7 @@ final class BcfStudyCli {
     private static final Map<String,Set<String>> METHODS=Map.of(
         "stats",Set.of("inputs","reference","targets","metrics"),
         "merge",Set.of("inputs","sites","engine","build","dbsnp","dbsnp-release"),
+        "exome-qc",Set.of("input","inputs","policy","balance","build","withdrawals"),
         "summarize",Set.of("input","build","dbsnp","dbsnp-release"),
         "filter",Set.of("input","biallelic","snps-only","min-r2","r2-tag","regions","id-format"),
         "normalize",Set.of("input","reference"),
@@ -30,6 +31,11 @@ final class BcfStudyCli {
             Native GT projection requires --version 1.9 --build GRCh37|GRCh38. Use sorted, normalized VCFs.
             Optional --dbsnp sites.vcf.gz --dbsnp-release 142 appends exact allele rs IDs.
             Review WARNINGS.md before using the sample and variant counts. See docs/literature/bcftools-native-merge.md.
+          exome-qc --version 1.10.2 --policy p154-paper|deeprvat-1.0.0 --build GRCh37|GRCh38
+            --withdrawals FILE|none (--input VCF or --inputs shards.txt)
+            Use --balance alt-total|alt-ref for p154-paper only. Provide normalized autosomal GT, DP and AD.
+            The policies disagree on masking, allelic balance, sample exclusions and coverage.
+            Inspect WARNINGS.md and docs/literature/bcftools-exome-qc.md before using the projection.
           summarize --version 1.9 --input VCF --build GRCh37|GRCh38 [--dbsnp sites.vcf --dbsnp-release 142]
             Native single-cohort GT summaries, same projection and controls as native merge.
           filter --input VCF [--biallelic true] [--snps-only true] [--r2-tag R2 --min-r2 0.8]
@@ -58,9 +64,11 @@ final class BcfStudyCli {
             }
             var allowed=new HashSet<>(COMMON);METHODS.values().forEach(allowed::addAll);
             var o=options(args,allowed);String method=required(o,"method"),version=o.getOrDefault("version","1.21");
-            if (!METHODS.containsKey(method) || !EDITIONS.contains(version)) throw new IOException("Unknown method or edition. See bcftools-study --help");
+            boolean exome = "exome-qc".equals(method);
+            if (!METHODS.containsKey(method) || (!exome && !EDITIONS.contains(version))) throw new IOException("Unknown method or edition. See bcftools-study --help");
             var valid=new HashSet<>(COMMON);valid.addAll(METHODS.get(method));
             if (!valid.containsAll(o.keySet())) throw new IOException("An option does not apply to "+method);
+            if (exome) return BcfExomeQc.run(o,out,err);
             if ("summarize".equals(method)) return BcfNativeMerge.run(o,out,err);
             if ("merge".equals(method)) {
                 String engine = o.getOrDefault("engine","upstream");

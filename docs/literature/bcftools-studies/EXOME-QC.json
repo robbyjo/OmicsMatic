@@ -1,0 +1,106 @@
+{
+  "source_release": [
+    "bcftools 1.10.2",
+    "Using htslib 1.10.2"
+  ],
+  "reference_binary_sha256": {
+    "bcftools": "c704eee40222c7b31c68884c7219ef189e5027f749841baf681b4934d8f73393",
+    "plugins/fill-tags.so": "0f708b67fcbeae554dc395b8562fafe1b4a1f5e5c6b6620350e9733feb7c6bbf",
+    "plugins/smpl-stats.so": "de1434fd6241ff514e88b713354b2d2f1010d495c8251f022d0c8b5e3ddaec41"
+  },
+  "bcftools_source": {
+    "url": "https://github.com/samtools/bcftools/releases/download/1.10.2/bcftools-1.10.2.tar.bz2",
+    "sha256": "f57301869d0055ce3b8e26d8ad880c0c1989bf25eaec8ea5db99b60e31354e2c",
+    "bytes": 3702679,
+    "verified_vs_tagged_sources": 3
+  },
+  "author_source": {
+    "url": "https://raw.githubusercontent.com/PMBio/deeprvat/f0a2e2535e32128b67c97b48b48082e6f344a173/pipelines/preprocessing/qc.snakefile",
+    "bytes": 2647,
+    "sha256": "bf500676706abd74e4d68844c3976da43fd7add77e8bc87a57782ee02d38a2ed"
+  },
+  "comparison": "The original 1.10.2 programs supplied release-policy site, depth and sample checks. HWE values matched within 5.1e-6 relative tolerance for six significant digits. Independent combinatorial HWE and integer thresholds were used for paper decisions. Public WES expectations came from the pinned single-sample VCF.",
+  "scope": "Normalized autosomal biallelic GT DP AD projection. Study participants and downstream association testing were not evaluated.",
+  "paper": {
+    "paper_id": "P154",
+    "pmcid": "PMC11525182",
+    "doi": "10.1038/s41588-024-01919-z",
+    "sha256": "db2dca5dafe1882d8e1412a2059f43656fed1a408ad1585366c59e64bd724aad",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525182.1/PMC11525182.1.xml"
+  },
+  "controls_sha256": "6c64722d04791b7b3ce2d9ebd3c8a411a606100612339bccd651c5d8324ba9fd",
+  "wes_sha256": "182307375f922a846e0732b2bde9959d5e45f9bf08a2c29caaab7dd2b854d106",
+  "checker_sha256": "0f2566118f73800a7dc567027bd5176fe3dd8db19c35a81915858e559ff07247",
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/cli/BcfExomeQcTest.java": "9c7b86b0528a2dd02b74ef3b9335de5ebd402586d207413cb4a173d903324370",
+    "src/test/java/org/jlinalg/cli/BcfExomeHweTest.java": "d0d2ed2941b60957a2a95119fa3f292b57175f696a00ae5acf33d2e94a80076e",
+    "src/test/java/org/jlinalg/cli/BcfExomeVcfTest.java": "00b75ce818b36ebaf71fff36fbd30105a1a28631176abc995fa7ec6c48119816",
+    "src/test/java/org/jlinalg/cli/BcfNativeMergeTest.java": "5afdee8dc4c4f9e53a93a9c38c63cf8e6dd7d0f268cb4dca8f6d5ee40d2777c3",
+    "src/test/java/org/jlinalg/cli/BcfStudyCliTest.java": "fe9e01f47b6c17d1020393f46f1d2868022e6a3b0da00b94f56db645cf27644e",
+    "src/test/java/org/jlinalg/cli/BcfConcordanceTest.java": "f985ba4381683b98abca6cb06c9dc3a420c78895e33355e4be6b6f37f8c0f3b0",
+    "src/test/java/org/jlinalg/cli/PopulationFrequencyTest.java": "88146973555ca0deccaec0bf57ced1c9a211fd4122f2a20f838c96c2ba156c53",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 550,
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/BcfStudyCli.java": "7b785470f7036e7decf6baf5042ff243c76836d7b390c350ef3c38e95e5539fb",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "1ab23335a7f8bf323f0ffd944d6972d1c2c25f7f83e33a7199c8c08f064dc1a5",
+    "src/main/java/org/jlinalg/cli/BcfExomeQc.java": "fc564af1d84ff5197aa7d6fc2037a3941b1e1a34e0fe897a67c35719d3994464",
+    "src/main/java/org/jlinalg/cli/BcfExomeVcf.java": "86f7ba256733d54c43085197e7c4083c8d423dd6915eda30941943844807a107",
+    "src/main/java/org/jlinalg/cli/BcfExomeHwe.java": "caa66110117521e686e1c968ea94838e30a79170ef39fd11dd664bb0c46b84cc",
+    "src/main/java/org/jlinalg/cli/BcfExomeOutput.java": "d4adfc2835e836ce490726eca194582ed0c2369585aa93d3279c5b3039f449db"
+  },
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "f120a65cc77b0aea1869fea25f1da88f6e5383cc76cd201d88fd3ca6cfd63c73",
+    "cumulative": "5a81dba43672e4a9488d727e8f443ac3dfd3f980331e5e98ee8b9ff7501bd87d"
+  },
+  "comparison_equal_between_builds": true,
+  "independent_checks": {
+    "release": {
+      "sites": 100,
+      "retained": 90,
+      "samples": 98,
+      "hwe_matches": 100,
+      "masks": 2,
+      "excluded": {
+        "allelic_imbalance": 7,
+        "hwe": 1,
+        "varmiss": 2
+      },
+      "projected_genotypes": 8820
+    },
+    "alt-total": {
+      "sites": 100,
+      "retained": 85,
+      "samples": 97,
+      "initial_sites": 86,
+      "projected_genotypes": 8245
+    },
+    "alt-ref": {
+      "sites": 100,
+      "retained": 87,
+      "samples": 97,
+      "initial_sites": 88,
+      "projected_genotypes": 8439
+    },
+    "wes": {
+      "p154-paper": {
+        "eligible": 28948,
+        "retained": 28780,
+        "depth_masks": 97
+      },
+      "deeprvat-1.0.0": {
+        "eligible": 28948,
+        "retained": 28925,
+        "depth_masks": 96
+      }
+    }
+  },
+  "bcftools_catalog_observations": 32,
+  "bcftools_catalog_papers": 30,
+  "original_cohorts_reanalysed": false
+}

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Filter human exome genotypes across shards](bcftools-exome-qc.md) with `bcftools-study --method exome-qc --version 1.10.2`. Choose the paper or release policy explicitly. Verify the withdrawal list and use VCFs containing GT, DP and AD before any GT-only projection.
+
 [Merge human cohort genotypes and summarize calls in Java](bcftools-native-merge.md) with `bcftools-study --method merge --engine native --version 1.9` or `--method summarize --version 1.9`. Confirm the build and use the original engine when non-GT fields are required.
 
 [Look up population allele frequencies in Java](population-frequency.md) with `study-stats population-frequency`. Use `--profile annotate` for local reference VCFs, `--profile r048` for pre-imputation QC and `--profile r037` to audit the original Table.S5 workbook. Keep unresolved and filtered alleles separate from observed zeros.

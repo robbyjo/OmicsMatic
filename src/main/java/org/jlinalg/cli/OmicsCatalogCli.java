@@ -307,7 +307,8 @@ final class OmicsCatalogCli {
                     + "Skip if unavailable. See docs/literature/bcftools-concordance.md and docs/bcftools-studies.md. "
                     + "For sorted cohort VCFs use bcftools-study --method merge --engine native --version 1.9 "
                     + "--build GRCh38 --inputs paths.txt --out NEW. Check the assembly and GT projection. "
-                    + "See docs/literature/bcftools-native-merge.md.";
+                    + "See docs/literature/bcftools-native-merge.md. For P154 use bcftools-study --method exome-qc "
+                    + "--version 1.10.2 with explicit paper or released-code policy. See docs/literature/bcftools-exome-qc.md.";
             case "seven-bridges" ->
                     "Skip hosted execution. Platform and RHEO deployments remain unverified. "
                     + "Use seven-bridges-qc --input metrics.tsv --out NEW for the local R047 main-phase QC rules only. "

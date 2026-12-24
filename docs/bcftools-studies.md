@@ -6,6 +6,8 @@ Use [paired genotype comparisons](literature/bcftools-concordance.md) for R047. 
 
 [Native Java merge and single-cohort summaries](literature/bcftools-native-merge.md) support ordered GT projection, indexed VCF output, exact dbSNP allele annotations, complete diploid heterozygosity and counts of observed nonreference sites. Choose `--method merge --engine native --version 1.9` or `--method summarize --version 1.9` and declare the assembly with `--build`. **Original INFO and non-GT FORMAT fields are dropped.** Use the upstream engine below if those fields are needed.
 
+[Native human exome QC](literature/bcftools-exome-qc.md) adds `--method exome-qc --version 1.10.2`. Choose `--policy p154-paper` or `--policy deeprvat-1.0.0` explicitly. Balance, sample missingness, masking order and coverage differ between these policies. Start from normalized autosomal GT, DP and AD records.
+
 ## Runtime
 
 The authorized Linux host has private builds of 1.9, 1.10, 1.11, 1.12, 1.14, 1.15.1, 1.16, 1.20 and 1.21. Provide the version used in the paper when known. Omitting `--version` selects 1.21. The default binary is `$HOME/.local/opt/omicsmatic/bcftools-studies/VERSION/bin/bcftools`. Use `--executable FILE` to select another installation of the same release. The matching 1.21 split-vep shared library is in the prefix's `plugins` directory.
