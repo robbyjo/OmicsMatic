@@ -1,5 +1,7 @@
 # VEP consequence workflows
 
+[Select transcripts and apply study masks in Java](literature/vep-select.md) with `vep-tools --select` on a fully annotated VCF. Choose a transcript policy and review the audit table before grouping alleles. The request and bundle verification paths below retain their original contracts.
+
 `vep-tools` provides portable native Java extraction of complete VEP VCF annotations and an original Ensembl VEP105.0/API105 Linux execution adapter. The Java component retains every variant, sample/genotype token, CSQ field and transcript record. It groups annotations by variant row, explicit alternate-allele number and gene, retaining all features and consequence terms. It also exposes the 40 original API105 consequence ranks/impact facts through `VepConsequences105`. Consequence prediction and transcript selection use the original VEP runtime.
 
 This qualification covers `vep-tools`. The existing `variant-consequence --engine vep` integration retains its separate behavior and scope.

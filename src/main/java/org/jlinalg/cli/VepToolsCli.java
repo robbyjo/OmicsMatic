@@ -17,9 +17,10 @@ public final class VepToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err) {
         Path root=null;boolean owned=false;var execution=new LinkedHashMap<String,Object>();
         try {
-            if(args.length==1&&args[0].equals("--help")){out.println("vep-tools --request UTF8_JSON | --verify BUNDLE\nRUN: NATIVE complete literal CSQ ledgers or ORIGINAL VEP105 with explicit reference and analysis options. See docs/vep-tools.md.\n"+ACTION);return 0;}
+            if (args.length > 0 && args[0].equals("--select")) return VepSelect.run(args,out,err);
+            if(args.length==1&&args[0].equals("--help")){out.println(VepSelect.HELP+"\nvep-tools --request UTF8_JSON | --verify BUNDLE\nRUN: NATIVE complete literal CSQ ledgers or ORIGINAL VEP105 with explicit reference and analysis options. See docs/vep-tools.md.\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));out.println("Verified saved VEP capture and recomputed every native ledger. "+ACTION);return 0;}
-            if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");
+            if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --select POLICY, --request JSON, --verify BUNDLE or --help");
             Path source=Path.of(args[1]).toAbsolutePath().normalize();byte[] original=NextflowFiles.bytes(source,2000000);var raw=object(SimpleJson.parse(StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(original)).toString()),"request");var r=VepToolsRequest.validate(raw);root=resolve(source.getParent(),text(r,"out"));Files.createDirectories(root.getParent());Files.createDirectory(root);owned=true;
             json(root.resolve("analysis-status.json"),Map.of("status","RUNNING","results_admitted",false));Files.write(root.resolve("source-request.json"),original,StandardOpenOption.CREATE_NEW);for(String name:List.of("inputs","source","worker","results"))Files.createDirectory(root.resolve(name));VepToolsRuntime.sources(root,r,false);execution.put("backend",r.get("backend"));execution.put("whole_paper_reproduced",false);
             VepToolsRuntime.Prepared runtime=text(r,"backend").equals("ORIGINAL")?VepToolsRuntime.prepare(root,source.getParent(),r,execution):null;

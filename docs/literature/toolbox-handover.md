@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Select protein-coding VEP annotations in Java](vep-select.md) with `vep-tools --select`. Choose gene-wide or per-allele transcript fallback explicitly. Review ties, unassigned alleles and unresolved scores before grouping variants.
+
 [Run binary PLINK comparisons with shared cases and controls](plink-contrasts.md) using `plink-tools` with `--contrasts`. Check the overlap report before combining results. Keep dosage reports containing participant IDs private.
 
 [Test multiple quantitative traits in one BED scan](regenie-multi.md) with `regenie-tools --method qt-java`. Supply the fitted trait list or a prediction list and explicit missingness policy. Check the per-trait sample counts and exclusions before using the results.
