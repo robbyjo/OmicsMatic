@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Look up population allele frequencies in Java](population-frequency.md) with `study-stats population-frequency`. Use `--profile annotate` for local reference VCFs, `--profile r048` for pre-imputation QC and `--profile r037` to audit the original Table.S5 workbook. Keep unresolved and filtered alleles separate from observed zeros.
+
 [Find related commands and their scope](catalog-families.md) with `omics-catalog search --family gcta --out NEW`. Inspect `families.tsv` for 23 related labels used across 54 papers. The catalog preserves the reported tool, evidence and version.
 
 [Compute unphased dosage LD and clump associations in Java](plink-dosage-ld.md) with `plink-tools --task dosage --engine native`. Use `--operation ld` or `--operation clump --ld-mode unphased` on founder panels. Review undefined correlations and the member ledger before interpreting P107 or adapting P088.

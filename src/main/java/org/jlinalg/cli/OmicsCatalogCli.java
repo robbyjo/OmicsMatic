@@ -183,6 +183,11 @@ final class OmicsCatalogCli {
         if ("pending publication".equals(t.get("source_publication")))
             return "Skip in the public build. The implementation is pending publication.";
         String special = switch (t.get("tool_id")) {
+            case "review-gnomad", "review-1000-genomes-project", "review-topmed-reference-panel" ->
+                    "For local population frequency lookup use study-stats population-frequency --profile annotate. "
+                    + "Use --profile r048 for pre-imputation QC or --profile r037 for the Table.S5 workbook. "
+                    + "Check the build, population and release. Skip missing panels. Ancestry projection, LD and imputation "
+                    + "require separate workflows. See docs/literature/population-frequency.md.";
             case "rtracklayer" -> "Use rtracklayer --method gtf --gtf annotations.gtf.gz --results results.tsv "
                     + "--out NEW for P032 gene names. For genomic intervals use --method gtf-ranges. "
                     + "See docs/literature/gtf-import.md and docs/rtracklayer.md for the separate BigWig and liftOver workflows.";

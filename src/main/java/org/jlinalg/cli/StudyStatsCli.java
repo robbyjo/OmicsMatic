@@ -126,6 +126,12 @@ final class StudyStatsCli {
                 Fit Wald or IVW estimates, adjust by stage, outcome and cell, and trace replication
                 to the maximum supplied PPH4. Review exclusions and WARNINGS.md before interpreting
                 results. See docs/literature/mr-replication.md for the required alignment and units.
+              population-frequency --profile annotate|r048 --panels TSV --build GRCh37|GRCh38
+                Supply variant_id keys CHROM:POS:REF:ALT and local population VCFs.
+                For annotate use optional --max-af P --relation lt|le on all supplied populations.
+                For r048 add study_af call_rate diff_p hwe_control_p hwe_case_p. See screening.tsv.
+              population-frequency --profile r037 --input SUPPLEMENT.xlsx
+                Audit Table.S5 reported population frequencies. See docs/literature/population-frequency.md.
               genotype-compare --source counts|p042|signatures
                 Compare diploid genotype counts with a two-by-three Pearson test.
                 counts uses cohort,wt,hetero,homo and --index COHORT. Optional --top-wt N --top-carriers N.
@@ -201,6 +207,7 @@ final class StudyStatsCli {
                 case "siri" -> "gtf length anchor read lib";
                 case "retention-qtl" -> "source samples measure indels genotypes covariates";
                 case "maxentscan" -> "fasta models format";
+                case "population-frequency" -> "profile panels build max-af relation";
                 case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
                 case "fisher-table" -> "max-work";
                 case "fisher" -> "counts";
@@ -219,6 +226,7 @@ final class StudyStatsCli {
                 else if (op.equals("retention-qtl")) RetentionQtlCli.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("maxentscan")) MaxEntScanCli.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("population-frequency")) PopulationFrequency.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
                 else if (op.equals("eigenmt-adjust")) StudyEigenMt.adjust(pin.path(),dir,manifest,warnings);
