@@ -16,6 +16,14 @@ final class ScanpyNeighbors {
         int n = x.length, width = k - 1;
         if (k < 2 || k >= n)
             throw new IllegalArgumentException("Set --n-neighbors to at least 2 and below the number of cells");
+        return searchNonSelf(x,width,metric,warnings);
+    }
+
+    // cell-embed counts nonself neighbors and permits all n-1 other rows.
+    static Nearest searchNonSelf(double[][] x, int width, String metric, List<String> warnings) {
+        int n = x.length;
+        if (width < 1 || width >= n)
+            throw new IllegalArgumentException("Require 1 to n-1 nonself neighbors");
         long size = (long)n * width;
         if (size > (Integer.MAX_VALUE - 8) / 2 || size * 72 > Runtime.getRuntime().maxMemory() / 2)
             throw new IllegalArgumentException("Graph too large for this heap. Reduce --n-neighbors or use a smaller input");

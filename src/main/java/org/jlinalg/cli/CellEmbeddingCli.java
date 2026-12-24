@@ -20,6 +20,7 @@ final class CellEmbeddingCli {
     static int run(String[] arguments, PrintStream output, PrintStream error) {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         if (SnfCli.requested(arguments)) return SnfCli.run(arguments, output, error);
+        if (LeidenNativeCli.requested(arguments)) return LeidenNativeCli.run(arguments, output, error);
         if (UmapNative.requested(arguments)) return UmapNative.run(arguments, output, error);
         try {
             Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop", "objective", "resolution-sweep", "split-ratio", "metric", "top-mad", "gene-list", "exclude-genes", "gene-annotations"));
@@ -37,7 +38,7 @@ final class CellEmbeddingCli {
                         || !o.containsKey("resolution-sweep") || !o.containsKey("split-ratio"))
                     throw new IllegalArgumentException("Use --objective cpm, --nodes, --graph, --resolution-sweep and --split-ratio together, without --resolution");
             }
-            if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("Use --engine java with UMAP or Harmony");
+            if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("Use --engine java with UMAP, Leiden or Harmony");
             if (method.equals("harmony") && "java".equals(o.get("engine"))) return HarmonyJavaCli.run(o, output, error);
             if (method.equals("harmony") && o.getOrDefault("engine", "python").equals("r")) return HarmonyRCli.run(o, output, error);
             if (o.containsKey("engine") && !o.get("engine").equals("python")) throw new IllegalArgumentException("Harmony engine must be python, r or java");
@@ -152,6 +153,12 @@ final class CellEmbeddingCli {
           (N*N*features for Euclidean, distinct pairs times features for Spearman).
           Perplexity must be >1 and <=N-1, and attainable given tied nearest distances.
           Default early updates: min(250, iterations/4). diagnostics.tsv and session.yaml record KL and stopping.
+        Native Leiden: --method leiden --engine java --nodes NODES --graph GRAPH
+          Or supply --matrix PCS.tsv [--neighbors 15] to build a Gaussian-weighted union graph.
+          [--objective rb|cpm --resolution 1 --iterations 2 --seed 1 --beta 0.01]
+          Use --iterations -1 for stability. For a warm CPM sweep on a supplied graph,
+          replace --resolution with --resolution-sweep 0.001,0.01,0.1 --split-ratio 20.
+          Read results.tsv, quality.tsv and graph.tsv. See docs/literature/scanpy-leiden.md.
         Upstream methods below require --python PYTHON:
         UMAP (default Python adapter): [--neighbors 15 --components 2 --min-dist 0.1 --seed 1]
         Native UMAP requires no Python. Use cell-embed --method umap --engine java --out NEW

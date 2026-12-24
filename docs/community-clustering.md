@@ -1,5 +1,7 @@
 # Leiden and Louvain in the 250-paper catalog
 
+[Native Java Leiden](literature/scanpy-leiden.md) accepts either a weighted graph or PCA coordinates. It also supports a warm CPM sweep. To reproduce the upstream optimizer, use the Python commands below. The two solvers can stop at different resolutions even with the same seed.
+
 The literature review found 24 studies using Leiden graph clustering and 16 reporting Louvain. In one chick development study the Results say Louvain and the Methods specify Leiden at resolution 3.5. Both statements are retained in the catalog. Two institutional mentions and a variant database name had been counted as Leiden clustering. The database, LOVD, has separate APC and JAG1 curation records. Its historical workflows remain pending. [Paper-by-paper source records](literature/community-clustering/SOURCE-ROLES.json) · [Chick study](https://doi.org/10.1038/s41586-024-08332-w)
 
 ## Cluster a weighted graph

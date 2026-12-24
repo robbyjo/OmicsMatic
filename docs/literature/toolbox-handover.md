@@ -1,5 +1,9 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) adds explicit Leiden evidence for R043 and R045 beyond the frozen catalog.
+
+**R038 source update.** The full-text record changed after the 24 December snapshot. The article identifiers and 87 body paragraphs remain consistent in count. Use the [corrected Extended Data Fig. 2b](https://doi.org/10.1038/s41586-026-11508-1) before comparing figure values. The original hash remains in the frozen audit. No Leiden settings come from R038.
+
 [Build exact Scanpy neighborhood graphs in Java](scanpy-neighbors.md) with `scanpy-tools neighbors`. Select the intended representation and review cutoff ties. Use `--export-umap true` to pass the graph directly to `cell-embed`. See the [ten study notes](scanpy-neighbors/paper-uses.tsv).
 
 [Fit masked PCA on single-cell expression in Java](scanpy-pca.md) with `scanpy-tools pca`. Keep the full fit separate from the downstream PC selection. See the [11 study settings](scanpy-pca/paper-uses.tsv).
