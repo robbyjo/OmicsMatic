@@ -1,0 +1,737 @@
+{
+  "jar_sha256": {
+    "public": "c5cfd11f50a05383b1e5be729ce57d18eb273c8b227b875c1b0eba076520f8dc",
+    "integrated": "ed87fb7f659cb68d678e27ceadc4d48626dfc71f1d3051efdd1204071af873e9"
+  },
+  "scope": "P150 observed results use rounded correlations only. Both original analysis functions were run separately on the independent four-trait GWAS example.",
+  "studies": [
+    {
+      "paper_id": "P150",
+      "pmcid": "PMC11549047",
+      "doi": "10.1038/s41588-024-01933-1",
+      "pmid": "39349817",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+      "bytes": 236988,
+      "md5": "58c28bebda072cbf4e77e1cd0b4d69c2",
+      "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91",
+      "paragraphs": 91,
+      "verified": true,
+      "checks": [
+        {
+          "position": 8,
+          "sha256": "a774bb377db3a4f15fe866fd0317de83e91b599f4d98b52b8e6ba3a8f6c593a5"
+        },
+        {
+          "position": 58,
+          "sha256": "b2f8d693b2e0ecd629b7fe09be3545105cb0ecc3ab44feb83305cb9c4ce1328e"
+        },
+        {
+          "position": 59,
+          "sha256": "b096f64d4fab19d7d50ce74721b80ba718d5d3b321bda06f6825a96080064a56"
+        }
+      ],
+      "role": "Used Genomic SEM LDSC genetic/sampling covariance matrices for parallel analysis, compared single/correlated/hierarchical factor models for seven MetS components, and ran hierarchical multivariate GWAS with Q_SNP heterogeneity testing.",
+      "section": "Methods / Parallel analysis",
+      "pmc_metadata": {
+        "pmcid": "PMC11549047",
+        "doi": "10.1038/s41588-024-01933-1",
+        "version": 1,
+        "is_retracted": false,
+        "license_code": "CC BY-NC-ND",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549047/",
+        "is_pmc_openaccess": true,
+        "xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml?md5=58c28bebda072cbf4e77e1cd0b4d69c2"
+      }
+    }
+  ],
+  "study": {
+    "paper_id": "P150",
+    "doi": "10.1038/s41588-024-01933-1",
+    "pmcid": "PMC11549047",
+    "pmid": "39349817",
+    "script_sha256": "7a185d6d333c7bff85be3ddfb577ab0eb6f719a42a539bc7364e3a2ea5ea1f5f",
+    "sources": {
+      "P150.xml": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+        "bytes": 236988,
+        "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91"
+      },
+      "P150.jpg": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_Fig1_HTML.jpg",
+        "bytes": 146054,
+        "sha256": "b8f85f861df37306dcc3190fd3bde84450ac6196657af250a2c9496ccb4706a9"
+      },
+      "P150.pdf": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM1_ESM.pdf",
+        "bytes": 3038747,
+        "sha256": "a9506af7ca27935179131173af10942f1b2fee88d56bc2138571f4941a38289c"
+      },
+      "P150.xlsx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM4_ESM.xlsx",
+        "bytes": 4480900,
+        "sha256": "da262037585d3247156b02c3fe2205b00a121c4002bf8f53669b670d0a46b506"
+      },
+      "Park.zip": {
+        "url": "https://zenodo.org/api/records/13137680/files/sanghyeonp/Park-Nature-Genetics-2024-v1.0.0.zip/content",
+        "bytes": 215453,
+        "sha256": "9c81062257056ee03d9f4af22e5e87288d9b725c890b39b8394cfbbab97c4e66"
+      }
+    },
+    "article": {
+      "body_paragraph_sha256": {
+        "8": "a774bb377db3a4f15fe866fd0317de83e91b599f4d98b52b8e6ba3a8f6c593a5",
+        "58": "b2f8d693b2e0ecd629b7fe09be3545105cb0ecc3ab44feb83305cb9c4ce1328e",
+        "59": "b096f64d4fab19d7d50ce74721b80ba718d5d3b321bda06f6825a96080064a56"
+      },
+      "reported_kmo": "0.73",
+      "retained_factors": 3,
+      "genomic_sem": "0.0.5",
+      "subsequent_efa": "R stats 4.0.5 factanal with promax rotation",
+      "three_factor_variance_percent": "70.2"
+    },
+    "park": {
+      "doi": "10.5281/zenodo.13137680",
+      "version": "v1.0.0",
+      "archive_prefix": "sanghyeonp-Park-Nature-Genetics-2024-95df362/multivariate_GWAS/3_prior_EFA/parallel_analysis/",
+      "script": "exc.parallel_analysis.R",
+      "script_sha256": "85172282ce552ac8f5ab5868c7e4be4377d7df7cddef9458ddaaa5a7f75a2c87",
+      "wrapper": "parallel_analysis.sh",
+      "wrapper_sha256": "1977aab33ea7db464ba874c7497591a4a8656f6d349036b49bf8458055f27121",
+      "cohorts": [
+        "MetS",
+        "MetS_noUKB"
+      ],
+      "inputs": [
+        "S_Stand",
+        "V_Stand"
+      ],
+      "lines": [
+        403,
+        411
+      ],
+      "r": 1000,
+      "p": 0.95,
+      "diag": true,
+      "fa": true,
+      "fm": "minres",
+      "nfactors": 1,
+      "save_pdf": true,
+      "seed_specified": false,
+      "archived_rdata": false,
+      "method": "PCA and FA each use full and diagonalized noise. FA applies nearPD and one-factor minres. The later promax EFA is separate.",
+      "selection": "The article describes the last exceedance. The script stops before the first strictly smaller observed value, with a fallback of 1 for FA when no crossing occurs."
+    },
+    "kmo": {
+      "sheet": "ST.5",
+      "cells": [
+        "B5:I5",
+        "B9:I9"
+      ],
+      "msa": {
+        "MetS": {
+          "Overall": "0.72343593319994803",
+          "BMI": "0.68497589635485701",
+          "WC": "0.68532198528190003",
+          "HDL": "0.81353309303518095",
+          "TG": "0.73708215662855003",
+          "FG": "0.61423717109202502",
+          "T2D": "0.74517305826263702",
+          "HTN": "0.88888012176861697"
+        },
+        "MetS_noUKB": {
+          "Overall": "0.775594680196247",
+          "BMI": "0.69104915805946299",
+          "WC": "0.70496593066819102",
+          "HDL": "0.82625138752722405",
+          "TG": "0.77764921403627796",
+          "FG": "0.834067078773575",
+          "T2D": "0.798756941563593",
+          "HTN": "0.83859134785948497"
+        }
+      },
+      "main_text_kmo": "0.73",
+      "table_kmo_rounded_to_hundredths": "0.72",
+      "calculated_on_printed_correlations": 0.7226843281084021,
+      "warning": "The table rounds to 0.72. Preserve the article's 0.73 separately. Rounded Fig. 1a correlations yield a third estimate. ST.5 contains KMO only."
+    },
+    "matrix_sha256": "15217b44510165e3de5baed77e1f796d6dd93d73609cc5156c3bfe3c13195587",
+    "labels": [
+      "BMI",
+      "WC",
+      "FG",
+      "T2D",
+      "HTN",
+      "HDL_reversed",
+      "TG"
+    ],
+    "fig1a": {
+      "manual_reading": true,
+      "cohort": "MetS",
+      "correlations": 21,
+      "decimal_places": 3,
+      "note": "Upper triangle mirrored with unit diagonal. The figure shows heritabilities on the diagonal and SE below. HDL is already reverse-coded."
+    },
+    "scree_plots": {
+      "manual_reading": true,
+      "percentile": 95,
+      "branch": "FA with full sampling covariance",
+      "basis": "The axis title matches Park line 280. Only the dashed factor count was read from the raster images. Exact thresholds are unavailable.",
+      "figures": [
+        {
+          "figure": 2,
+          "pdf_page": 24,
+          "printed_page": 23,
+          "cohort": "MetS",
+          "retained": 3
+        },
+        {
+          "figure": 15,
+          "pdf_page": 53,
+          "printed_page": 52,
+          "cohort": "MetS_noUKB",
+          "retained": 3
+        }
+      ]
+    },
+    "study_null_replicated": false,
+    "warning": "Observed-only rounded matrix. Missing original S_Stand, V_Stand and random draws. Skip study simulation until the paired matrices are available. Never reconstruct V from standard errors or claim the published three-factor decision from PCA alone."
+  },
+  "source_code": {
+    "commit": "da95d431a4709693d07eae55e172ade55526948b",
+    "url": "https://codeload.github.com/GenomicSEM/GenomicSEM/tar.gz/da95d431a4709693d07eae55e172ade55526948b",
+    "archive": {
+      "bytes": 3261351,
+      "sha256": "cf5f1a7f2ba2fd74a586734fe2138c9f3d88d5a4a73319bb20b736501dbdcaaa"
+    },
+    "function_sha256": "5e89ae6924263477e0e33ae02d76335b57ce3a8ecdcf880d7f7bb57ec58ce4c5"
+  },
+  "independent_inputs": {
+    "Parallel_Anallysis_paLDSC_JF.R": {
+      "url": "https://raw.githubusercontent.com/AnnaFurtjes/genomicPCA/87b3d2e3948d0fca43bd98116b7bbf6e43bf3253/data/Parallel_Anallysis_paLDSC_JF.R",
+      "bytes": 18108,
+      "sha256": "0335b5d78ca05c68af4126bcc3960b236b3ab4264cf5694c79f9db88e49d9005"
+    },
+    "risk_taking_stand.RData": {
+      "url": "https://raw.githubusercontent.com/AnnaFurtjes/genomicPCA/87b3d2e3948d0fca43bd98116b7bbf6e43bf3253/data/risk_taking_stand.RData",
+      "bytes": 1658,
+      "sha256": "21fff945c2ccfa20a52403d679da552c517eb5d379f27ee1d663085894e60f25"
+    }
+  },
+  "r_version": "4.6.1",
+  "r_packages": {
+    "ggplot2": "4.0.5",
+    "matrixStats": "1.6.0",
+    "gdata": "3.0.1",
+    "psych": "2.6.9",
+    "egg": "0.4.5",
+    "ggpubr": "1.0.0",
+    "cli": "3.6.6",
+    "gtable": "0.3.6",
+    "isoband": "0.3.0",
+    "lifecycle": "1.0.5",
+    "rlang": "1.3.0",
+    "S7": "1.0.1",
+    "scales": "1.4.0",
+    "vctrs": "0.7.4",
+    "withr": "3.0.3",
+    "glue": "1.8.1",
+    "cpp11": "0.5.5",
+    "farver": "2.1.2",
+    "labeling": "0.4.3",
+    "R6": "2.6.1",
+    "RColorBrewer": "1.1-3",
+    "viridisLite": "0.4.3",
+    "gtools": "3.9.5",
+    "mnormt": "2.1.2",
+    "GPArotation": "2026.8-2",
+    "gridExtra": "2.3.1",
+    "ggrepel": "0.9.8",
+    "ggsci": "5.2.0",
+    "tidyr": "1.3.2",
+    "purrr": "1.3.0",
+    "dplyr": "1.2.1",
+    "cowplot": "1.2.0",
+    "ggsignif": "0.6.4",
+    "polynom": "1.4-1",
+    "rstatix": "1.1.0",
+    "tibble": "3.3.1",
+    "magrittr": "2.0.5",
+    "generics": "0.1.4",
+    "pillar": "1.11.1",
+    "tidyselect": "1.2.1",
+    "Rcpp": "1.1.2",
+    "carrier": "0.4.0",
+    "mirai": "2.7.4",
+    "broom": "1.0.13",
+    "corrplot": "0.95",
+    "car": "3.1-5",
+    "pkgconfig": "2.0.3",
+    "stringr": "1.6.0",
+    "backports": "1.5.1",
+    "carData": "3.0-6",
+    "abind": "1.4-8",
+    "Formula": "1.2-6",
+    "pbkrtest": "0.5.5",
+    "quantreg": "6.1",
+    "lme4": "2.1-0",
+    "lobstr": "1.2.2",
+    "nanonext": "1.10.4",
+    "utf8": "1.2.6",
+    "stringi": "1.8.9",
+    "Rdpack": "2.6.6",
+    "minqa": "1.2.8",
+    "nloptr": "2.2.1",
+    "reformulas": "0.4.4",
+    "RcppEigen": "0.5.0.1-1",
+    "crayon": "1.5.3",
+    "prettyunits": "1.2.0",
+    "numDeriv": "2016.8-1.1",
+    "doBy": "4.7.2",
+    "SparseM": "1.84-2",
+    "MatrixModels": "0.5-4",
+    "rbibutils": "2.4.1",
+    "Deriv": "4.3.6",
+    "forecast": "9.1.0",
+    "modelr": "0.1.11",
+    "colorspace": "2.1-4",
+    "fracdiff": "1.5-4",
+    "lmtest": "0.9-40",
+    "timeDate": "4052.112",
+    "urca": "1.3-4",
+    "zoo": "1.9-1",
+    "RcppArmadillo": "15.8.1-1"
+  },
+  "comparison": {
+    "script_sha256": "353b0ae6a6042e4c3b7790ef4a0db265a1b63172802b7d585173f8e4b296a31f",
+    "oracle_sha256": "5e20ef6f8145c9896f2740bbc7d06e1d9c70e247de36a6ef8304458f93f4de29",
+    "source_sha256": {
+      "example": "21fff945c2ccfa20a52403d679da552c517eb5d379f27ee1d663085894e60f25",
+      "park": "85172282ce552ac8f5ab5868c7e4be4377d7df7cddef9458ddaaa5a7f75a2c87",
+      "current": "5e89ae6924263477e0e33ae02d76335b57ce3a8ecdcf880d7f7bb57ec58ce4c5",
+      "matrix": "15217b44510165e3de5baed77e1f796d6dd93d73609cc5156c3bfe3c13195587"
+    },
+    "basis": {
+      "V": {
+        "reversed_ranks": [
+          6,
+          7
+        ],
+        "smallest_absolute_dot": 0.9999999999999997,
+        "max_spectrum_error": 2.0328790734103208e-20,
+        "max_covariance_error": 4.743384504624082e-20
+      },
+      "V_Stand": {
+        "reversed_ranks": [],
+        "smallest_absolute_dot": 0.9999999999999997,
+        "max_spectrum_error": 1.734723475976807e-18,
+        "max_covariance_error": 2.168404344971009e-18
+      }
+    },
+    "p150_rounded_only": {
+      "observed": [
+        {
+          "rank": "1",
+          "pca": "3.62204681242086",
+          "fa": "3.1404875510311974"
+        },
+        {
+          "rank": "2",
+          "pca": "1.0019802590024738",
+          "fa": "0.4656687526001942"
+        },
+        {
+          "rank": "3",
+          "pca": "0.9328639799671629",
+          "fa": "0.353457522645284"
+        },
+        {
+          "rank": "4",
+          "pca": "0.76860821081328",
+          "fa": "-7.763043978246675E-4"
+        },
+        {
+          "rank": "5",
+          "pca": "0.36315032378618045",
+          "fa": "-0.22302325897529512"
+        },
+        {
+          "rank": "6",
+          "pca": "0.21934217070396178",
+          "fa": "-0.2789238852700234"
+        },
+        {
+          "rank": "7",
+          "pca": "0.09200824330607008",
+          "fa": "-0.31640268208724853"
+        }
+      ],
+      "kmo": [
+        {
+          "trait": "BMI",
+          "msa": "0.6842578836048477",
+          "overall": "0.722684328108402"
+        },
+        {
+          "trait": "WC",
+          "msa": "0.6842108673822866",
+          "overall": "0.722684328108402"
+        },
+        {
+          "trait": "FG",
+          "msa": "0.6132086422774919",
+          "overall": "0.722684328108402"
+        },
+        {
+          "trait": "T2D",
+          "msa": "0.7441351617830021",
+          "overall": "0.722684328108402"
+        },
+        {
+          "trait": "HTN",
+          "msa": "0.8878816201156171",
+          "overall": "0.722684328108402"
+        },
+        {
+          "trait": "HDL_reversed",
+          "msa": "0.8136189742719591",
+          "overall": "0.722684328108402"
+        },
+        {
+          "trait": "TG",
+          "msa": "0.7371881021182173",
+          "overall": "0.722684328108402"
+        }
+      ],
+      "max_abs_reference_error": 8.881784197001252e-16,
+      "checked_fields": 22,
+      "study_sampling_matrix_supplied": false,
+      "retention_computed": false
+    },
+    "independent_example": {
+      "park": {
+        "source": "park",
+        "seed": 42,
+        "percentile": 0.95,
+        "replicates": 1000,
+        "input_sha256": {
+          "S_Stand.tsv": "9aa1dbff0b8195e4f0c5ccd33a3418e9906431c6eb597e7adadca3995f4e396f",
+          "V_Stand.tsv": "2d9a85a97e62dafd010e12020b72bd7c304ee6498f078bad15f5a7b98ae3c5a9"
+        },
+        "native": {
+          "FULL": {
+            "checked_eigenvalues": 4000,
+            "max_abs_draw_error": 2.220446049250313e-15,
+            "max_abs_threshold_error": 6.661338147750939e-16,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "DIAGONAL": {
+            "checked_eigenvalues": 4000,
+            "max_abs_draw_error": 1.7763568394002505e-15,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          }
+        },
+        "r_sampling": {
+          "FULL": {
+            "checked_eigenvalues": 4000,
+            "max_abs_draw_error": 1.9984014443252818e-15,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "DIAGONAL": {
+            "checked_eigenvalues": 4000,
+            "max_abs_draw_error": 1.7763568394002505e-15,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "FA_FULL": {
+            "checked_eigenvalues": 4000,
+            "max_abs_draw_error": 0.0,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 0.0,
+            "draws_match_within_1e_10": true,
+            "reference_count": "3",
+            "reported_count": "3",
+            "last_above": "3"
+          },
+          "FA_DIAGONAL": {
+            "checked_eigenvalues": 4000,
+            "max_abs_draw_error": 0.0,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 0.0,
+            "draws_match_within_1e_10": true,
+            "reference_count": "3",
+            "reported_count": "3",
+            "last_above": "3"
+          }
+        }
+      },
+      "raw": {
+        "source": "current",
+        "seed": 197,
+        "percentile": 0.95,
+        "replicates": 500,
+        "input_sha256": {
+          "S.tsv": "488c8d82fbb402fde5c98fd3490f00dd0441abac971cd144ce5cfd95e1853546",
+          "V.tsv": "271b485b2b96be92f216249c8177d5df96e5820529e3c444b7b80a6c297bd219"
+        },
+        "native": {
+          "FULL": {
+            "checked_eigenvalues": 2000,
+            "max_abs_draw_error": 0.005820164572894013,
+            "max_abs_threshold_error": 0.00028855662752599875,
+            "max_abs_observed_error": 2.7755575615628914e-16,
+            "draws_match_within_1e_10": false,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "DIAGONAL": {
+            "checked_eigenvalues": 2000,
+            "max_abs_draw_error": 1.6653345369377348e-16,
+            "max_abs_threshold_error": 1.3877787807814457e-16,
+            "max_abs_observed_error": 2.7755575615628914e-16,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          }
+        },
+        "r_sampling": {
+          "FULL": {
+            "checked_eigenvalues": 2000,
+            "max_abs_draw_error": 1.3877787807814457e-16,
+            "max_abs_threshold_error": 5.551115123125783e-17,
+            "max_abs_observed_error": 2.7755575615628914e-16,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "DIAGONAL": {
+            "checked_eigenvalues": 2000,
+            "max_abs_draw_error": 1.6653345369377348e-16,
+            "max_abs_threshold_error": 1.3877787807814457e-16,
+            "max_abs_observed_error": 2.7755575615628914e-16,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          }
+        }
+      },
+      "stand": {
+        "source": "current",
+        "seed": 192,
+        "percentile": 0.9,
+        "replicates": 100,
+        "input_sha256": {
+          "S_Stand.tsv": "9aa1dbff0b8195e4f0c5ccd33a3418e9906431c6eb597e7adadca3995f4e396f",
+          "V_Stand.tsv": "2d9a85a97e62dafd010e12020b72bd7c304ee6498f078bad15f5a7b98ae3c5a9"
+        },
+        "native": {
+          "FULL": {
+            "checked_eigenvalues": 400,
+            "max_abs_draw_error": 1.3322676295501878e-15,
+            "max_abs_threshold_error": 4.440892098500626e-16,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "DIAGONAL": {
+            "checked_eigenvalues": 400,
+            "max_abs_draw_error": 1.5543122344752192e-15,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          }
+        },
+        "r_sampling": {
+          "FULL": {
+            "checked_eigenvalues": 400,
+            "max_abs_draw_error": 1.1102230246251565e-15,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "DIAGONAL": {
+            "checked_eigenvalues": 400,
+            "max_abs_draw_error": 1.5543122344752192e-15,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 1.7763568394002505e-15,
+            "draws_match_within_1e_10": true,
+            "reference_count": "1",
+            "reported_count": "1",
+            "last_above": "1"
+          },
+          "FA_FULL": {
+            "checked_eigenvalues": 400,
+            "max_abs_draw_error": 0.0,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 0.0,
+            "draws_match_within_1e_10": true,
+            "reference_count": "3",
+            "reported_count": "3",
+            "last_above": "3"
+          },
+          "FA_DIAGONAL": {
+            "checked_eigenvalues": 400,
+            "max_abs_draw_error": 0.0,
+            "max_abs_threshold_error": 0.0,
+            "max_abs_observed_error": 0.0,
+            "draws_match_within_1e_10": true,
+            "reference_count": "3",
+            "reported_count": "3",
+            "last_above": "3"
+          }
+        }
+      }
+    },
+    "negative_checks": {
+      "missing": 3,
+      "missing_fa_runtime": 3,
+      "incompatible_matrix": 2
+    }
+  },
+  "example": {
+    "source": "src/test/java/org/jlinalg/cli/MultivariateLdscCliTest.java",
+    "excerpt": "Deterministic three-trait fixture with reversed effect alleles and unequal LD weights",
+    "rows": 41,
+    "ldsc": [
+      "ldsc",
+      "--traits",
+      "traits.tsv",
+      "--ld",
+      "ld",
+      "--wld",
+      "wld",
+      "--chr",
+      "1",
+      "--stand",
+      "true",
+      "--blocks",
+      "5",
+      "--out",
+      "joint"
+    ],
+    "results": {
+      "raw": {
+        "flags": [
+          "parallel",
+          "--covariance",
+          "joint/S.tsv",
+          "--sampling",
+          "joint/V.tsv",
+          "--diagonal",
+          "true",
+          "--out",
+          "analysis"
+        ],
+        "observed": [
+          {
+            "rank": "1",
+            "pca": "0.24876219639011227",
+            "fa": "NA"
+          },
+          {
+            "rank": "2",
+            "pca": "0.24484228493956908",
+            "fa": "NA"
+          },
+          {
+            "rank": "3",
+            "pca": "0.019451074225874054",
+            "fa": "NA"
+          }
+        ],
+        "retention": [
+          {
+            "mode": "FULL",
+            "before_first_below": "0",
+            "last_above": "2"
+          },
+          {
+            "mode": "DIAGONAL",
+            "before_first_below": "0",
+            "last_above": "2"
+          }
+        ],
+        "draws_sha256": "5c3fcee3ca7c26764a0c3a807f3360b94ab0ebe044cceadc039aad324acb374b",
+        "plot_sha256": "0954f73bb4c45581841e23e2e13beb17459d51e24701dbe3709303a07b7e236a"
+      },
+      "standardized": {
+        "flags": [
+          "parallel",
+          "--covariance",
+          "joint/S_Stand.tsv",
+          "--sampling",
+          "joint/V_Stand.tsv",
+          "--diagonal",
+          "true",
+          "--out",
+          "analysis_Stand",
+          "--profile",
+          "p150"
+        ],
+        "observed": [
+          {
+            "rank": "1",
+            "pca": "1.62873801824906",
+            "fa": "NA"
+          },
+          {
+            "rank": "2",
+            "pca": "1.0419800522388907",
+            "fa": "NA"
+          },
+          {
+            "rank": "3",
+            "pca": "0.3292819295120504",
+            "fa": "NA"
+          }
+        ],
+        "retention": [
+          {
+            "mode": "FULL",
+            "before_first_below": "0",
+            "last_above": "NA"
+          },
+          {
+            "mode": "DIAGONAL",
+            "before_first_below": "1",
+            "last_above": "1"
+          }
+        ],
+        "draws_sha256": "d7dd21013ce306cfd51bc1ce00f6c68246bd50fc009988cb59f1accea1fba020",
+        "plot_sha256": "e723311f5afc1196e01786af891e44e4485f8287a5ae10067e0c5638e9f0c7ed"
+      }
+    }
+  }
+}

@@ -134,12 +134,14 @@ final class GeneticConditionalCli {
         return panels;
     }
 
-    private record Matrix(List<String> labels, double[][] values) {}
+    record Matrix(List<String> labels, double[][] values) {}
 
-    private static Matrix read(Path path, List<String> expected, Map<String,String> hashes) throws IOException {
+    static Matrix read(Path path, List<String> expected, Map<String,String> hashes) throws IOException {
         Pin file = Pin.read(path);
         try (var in = GenomicsemData.reader(path)) {
-            String[] h = GenomicsemData.line(in,1048576).split("\t",-1);
+            String header = GenomicsemData.line(in,1048576);
+            if (header == null) throw new IOException("Missing matrix header in " + path);
+            String[] h = header.split("\t",-1);
             int n = h.length - 1;
             if (!h[0].equals("id") || (expected == null ? n < 2 || n > 24 : n != expected.size()))
                 throw new IOException("Check id header and matrix dimensions in " + path);
