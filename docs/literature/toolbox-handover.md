@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Estimate genetic and sampling covariance](multivariate-ldsc.md) with the native Java command `genomicsem-tools ldsc`. Inspect per-pair SNP sets and jackknife block boundaries before fitting a model. See the guide for the original R singleton-block failure and the three P131 Z score discrepancies.
+
 [Run GCTA COJO in Java](gcta-cojo.md) with `gcta-tools cojo` for stepwise, joint, conditional or reciprocal testing. Check the LD reference, allele alignment and excluded variants. Two original Windows stepwise runs failed during export at P = 0.01. The guide identifies the separate refits.
 
 [Compare two genetic predictors](genetic-conditional.md) with `genomicsem-tools conditional`. Supply full sampling covariance for inference. The R022 residual correlations remain unresolved.

@@ -1,0 +1,1353 @@
+{
+  "scope": "Original GenomicSEM ldsc.R on synthetic summaries with eight parameter sets. Independent weighted QR for the singleton case. Published supplementary tables checked separately. No full study replication.",
+  "runtime": {
+    "upstream_commit": "da95d431a4709693d07eae55e172ade55526948b",
+    "source_archive": "https://codeload.github.com/GenomicSEM/GenomicSEM/tar.gz/da95d431a4709693d07eae55e172ade55526948b",
+    "source_pin": {
+      "bytes": 3261351,
+      "sha256": "cf5f1a7f2ba2fd74a586734fe2138c9f3d88d5a4a73319bb20b736501dbdcaaa"
+    },
+    "profile_path": "tools/literature/genomicsem/PROFILE.json",
+    "profile_sha256": "85f01c311b765f229968f38bad4f680149718880f91e4c12ad6ea8608cad7db9",
+    "source_files": {
+      "utils.R": {
+        "bytes": 10131,
+        "sha256": "83e0da2b5a799489e19181328c86588769bb22fd47a27c40da71a416f854a6a2"
+      },
+      "ldsc.R": {
+        "bytes": 21953,
+        "sha256": "9fddaee7d46d1faa06061ab023bbab4e3aa97d4365a902a40523221e09eac8e5"
+      }
+    },
+    "comparison_scope": "Unmodified functions sourced directly, Windows x86_64 R 4.6.1 with readr 2.2.0 and stringr 1.6.0. The complete historical private package installation was skipped. Only nine of 54 original archives matched the required pins or were available. No scientific use of a mismatching archive under an old pin.",
+    "rscript_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+    "dependencies": {
+      "gdata": {
+        "url": "https://cloud.r-project.org/bin/windows/contrib/4.6/gdata_3.0.1.zip",
+        "version": "3.0.1",
+        "sha256": "9f8919f182d7edfcf34717e5e2ca4f52e19e107f1cc46bf7f09100eb7f18e8fe",
+        "md5": "f022ebd6946bfe80b205fb2bf58f59c5",
+        "profile_sha256": "e37586437bed1184da748f70ffa39ba0a850c9d62b17171f639c5e8cc62eb781",
+        "bytes": 505067
+      },
+      "gtools": {
+        "url": "https://cloud.r-project.org/bin/windows/contrib/4.6/gtools_3.9.5.zip",
+        "version": "3.9.5",
+        "sha256": "b2c1ca207c7908ada0a9d1807aab528dfeb28d1d35348e0d0e3e041c211776a4",
+        "md5": "a424554d511f78c6b95ce271c7d91994",
+        "profile_sha256": "62b248706f3580eab61f44543c3fe76f168a4bfaef8e5b72b5009dec0c09040e",
+        "bytes": 369924
+      }
+    },
+    "package_note": "gdata and gtools binaries built for R 4.6.2. Same package versions as in the profile. The archive bytes matched two CRAN mirrors and were separately pinned for the standalone comparison.",
+    "original_failure": {
+      "case": "19 synthetic traits, 403 markers, automatic 211 blocks",
+      "message": "non-conformable arguments",
+      "observed": "Original R source stopped in the first heritability regression while multiplying a singleton block. Native arithmetic accepts singleton blocks. No original fit admitted for this case.",
+      "action": "Use at least two SNPs per block in each comparison. The separate 1061-marker case uses the same 211 blocks.",
+      "verified_against_original": false
+    }
+  },
+  "studies": [
+    {
+      "paper_id": "P035",
+      "pmcid": "PMC12779569",
+      "doi": "10.1038/s41586-025-09820-3",
+      "section": "Methods / Genomic SEM / Genome-wide models",
+      "role": "Used Genomic SEM to model shared genetic liability across 14 psychiatric traits, compare common and five-factor structures, perform stratified factor/residual-variance enrichment and run multivariate GWAS with factor-specific heterogeneity tests.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/PMC12779569.1.xml",
+      "sha256": "10aa594789c55d0c3a1a2700463dbacaccf945c49458aa0d7d78dca230b257e1",
+      "checks": [
+        {
+          "position": 5,
+          "terms": [
+            "GenomicSEM",
+            "genomic SEM"
+          ],
+          "sha256": "6c79534bb7506faa11a556d452c5ba0ac053dd272e9e044d55436eb06be612a0"
+        },
+        {
+          "position": 6,
+          "terms": [
+            "GenomicSEM",
+            "genomic SEM"
+          ],
+          "sha256": "934df73661855993dd3b850792a446533b1c72529b630c4ffc9a62a4b57ddd01"
+        },
+        {
+          "position": 9,
+          "terms": [
+            "genomic SEM",
+            "genomic structural equation"
+          ],
+          "sha256": "555a32e4ff1ad099fd22fa93073e6eccb03b19badb73ff0c8391de44dfaa1df1"
+        },
+        {
+          "position": 10,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "f7fcaa7ba6068ec39410e0e9c1564cae9724306f5cfe1073293bb42f80e71feb"
+        },
+        {
+          "position": 17,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ea6961497995ecd0a8b2df69fac885cbff709ef9e4df8639c1b497f641916a73"
+        },
+        {
+          "position": 18,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "6d2cc75abeedb8c56bd0b10fdff57edde82cd3030d7ed8eac80ff60ad6035124"
+        },
+        {
+          "position": 20,
+          "terms": [
+            "Genomic SEM",
+            "genomic SEM"
+          ],
+          "sha256": "a7e7b4c791beafda86aaf6e7f8aead08621a8db5b607aced2917dbef0ff6c2d3"
+        },
+        {
+          "position": 21,
+          "terms": [
+            "Genomic SEM",
+            "genomic SEM"
+          ],
+          "sha256": "eae435bd53954aa836f88d256e4a2d34d0bf2e14ed6d1189b9d8ee624d342f56"
+        },
+        {
+          "position": 38,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ee907a181889daa53ee2f16c56fb0cdc19fcf5592c7af9919c9d8f02a7d4e584"
+        },
+        {
+          "position": 39,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "16413db811a9e9b2641438711c43121ec869eb3bfec2cad3370bc8ed7fc3941c"
+        },
+        {
+          "position": 41,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ecaac65b26ccfaf03e3a82cd0c3aef03ce814f4d69bf72ea355c2dcfe8117863"
+        },
+        {
+          "position": 48,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "26a32e9e4e14a263a68cc24e3bd7facf1e3e656529a01c1eddbb7e847216ae7a"
+        }
+      ]
+    },
+    {
+      "paper_id": "P125",
+      "pmcid": "PMC12695632",
+      "doi": "10.1038/s41588-025-02396-8",
+      "section": "Methods / Genomic SEM",
+      "role": "Used Genomic SEM to compare eoMDD and loMDD genetic correlations with other phenotypes and estimate each subtype-specific association while controlling for the other subtype.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695632.1/PMC12695632.1.xml",
+      "sha256": "de3e59462cf22b3d65cc08b2a1a99bc6d4df47a9da9a5849ca84e732ef935aa3",
+      "checks": [
+        {
+          "position": 1,
+          "terms": [
+            "subtype-specific genetic"
+          ],
+          "sha256": "f721ecb904229073afca5320899851fb55ce246cceebdaa292b4c55f78f1451a"
+        },
+        {
+          "position": 11,
+          "terms": [
+            "genomic SEM",
+            "genomic structural equation"
+          ],
+          "sha256": "bff474a5a7abe626e4fdb7dfaf7d2a6a60188e7581812c10f9207daf4ecc4752"
+        },
+        {
+          "position": 12,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "e06e34736e8e8673b6f50251005210ea8fcdcc7fa56296d24b3410b607ab56bb"
+        },
+        {
+          "position": 30,
+          "terms": [
+            "Genomic SEM",
+            "genomic SEM"
+          ],
+          "sha256": "b16e9a58cccd0af6d69ab742b1eae2413729fe2baa28295d85343f6ad0e38155"
+        }
+      ]
+    },
+    {
+      "paper_id": "P131",
+      "pmcid": "PMC13553304",
+      "doi": "10.1038/s41588-026-02735-3",
+      "section": "Methods / Data selection and processing",
+      "role": "Modeled genetic factors and trait relationships and performed multivariate genome-wide and transcriptome-wide analyses.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553304.1/PMC13553304.1.xml",
+      "sha256": "90e44c85365c5b2fcb01d0ddaeb787fd6080bfe57d7010643fbc8fc6d85199f7",
+      "checks": [
+        {
+          "position": 4,
+          "terms": [
+            "genomic structural equation"
+          ],
+          "sha256": "07ca2fc0ad70c07a1a5dfa10491e7d2cde32a6b6ca966d3c1418d454d87be2c7"
+        },
+        {
+          "position": 13,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "dc2c0c7ddfec4c663957aa36e658e8db54b3b75a72d09d3b69224ec5f13b5123"
+        },
+        {
+          "position": 16,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "4d71082a9e353996826258bd28ceb7e6f8486d8fc8bfd9fa4085c99b403c81b8"
+        },
+        {
+          "position": 25,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "d959b66ae172370659ff769e25092c0503deff34a2f1f52461e2a96b92f923e9"
+        },
+        {
+          "position": 34,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "4982c156dd0a39f80f6a658c70275b6940ecafdef972bb2abb0bc5bf18159da2"
+        },
+        {
+          "position": 35,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "d7b0a506664b3630240318d11fb0cba1d1d5e1497bd132240ddd8bffb3ba3ed2"
+        },
+        {
+          "position": 38,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "c5aa160d7f79ebf2d8e156867e487b4d0c6c9bcb1199140d039520c0fd623c88"
+        },
+        {
+          "position": 39,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "dfe7c90bb412d6d4fb137c291ba89908be20302acc8145ee68eec35480d8e351"
+        },
+        {
+          "position": 43,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "1877f46ccbc54031e983a6f70b317fbe741a875c041076b0245d7a31bfcc36d1"
+        },
+        {
+          "position": 45,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ea5bb08c8a1d5b51fdd213d02692678a00bb31e1cd64ad5d3bfb8ba18dcc911e"
+        },
+        {
+          "position": 46,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "454682c4690ff2ea9b1ae67c41f1826ed33ec2f6cfb87b9bb8d1342045b2d6b7"
+        },
+        {
+          "position": 47,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ff6c1fd718f0e5c0cf1a0c51864b03720425486da1fb4f4a9988137f0c2ee587"
+        },
+        {
+          "position": 51,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "5b2d19e08f67ed0a5151bd41822950fc327d6c95e751c3cae090ebccb971c631"
+        },
+        {
+          "position": 52,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "ed42a82ec7bcea17c55a8318b044f5b43a87b2f3fa5bd2108c11e00798735cae"
+        },
+        {
+          "position": 56,
+          "terms": [
+            "genomic SEM"
+          ],
+          "sha256": "61cb6e7809722c4eaee20f2d04507fb088d4d320e0709875db3a6e6709946177"
+        }
+      ]
+    },
+    {
+      "paper_id": "P140",
+      "pmcid": "PMC12695639",
+      "doi": "10.1038/s41588-025-02391-z",
+      "section": "Methods / Analyses / GWAS-by-subtraction analyses controlling for educational attainment",
+      "role": "Used Genomic SEM for educational-attainment-adjusted GWAS by subtraction using SNP-level Cholesky models, SNP heritabilities/genetic correlations and dependent heritability comparisons across adjustment models.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695639.1/PMC12695639.1.xml",
+      "sha256": "8c13ed981b47641215038fa34dab2cc3e2aadeccba1e81769249159fe8dfef00",
+      "checks": [
+        {
+          "position": 14,
+          "terms": [
+            "GWAS-by-subtraction",
+            "Genomic Structural Equation"
+          ],
+          "sha256": "092836edb9063358d8b16b5444186d71273542e4a8f8925035155fa92099a38d"
+        },
+        {
+          "position": 20,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "d79e574513e84071e9e85ccd9b7d39e844a82cb97b2da24e0cf3dc275b9ca451"
+        },
+        {
+          "position": 23,
+          "terms": [
+            "GWAS-by-subtraction"
+          ],
+          "sha256": "8ecfaa05891450126df0b3b2fae1365ce34d873cfaa9a4e57199a8030879072e"
+        },
+        {
+          "position": 67,
+          "terms": [
+            "Cholesky"
+          ],
+          "sha256": "cdbfe30cb262fc82958e58e41fcf755e494bfb99dc3c60075f5c599c66bd7cba"
+        },
+        {
+          "position": 68,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "6a0d52dd23292debd8ae47c4bc6e8c2467ad9eda35cb69f5d3a47f8fcbfb6cc6"
+        },
+        {
+          "position": 70,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "15a1b1afc75420ee844961421a301a9fb041d91ffd41e23e487312669a01107a"
+        },
+        {
+          "position": 72,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "e676342c2d79af8d7aa1dd62e667a4ca8b40b812cf382625f38d4b19d5fc835d"
+        },
+        {
+          "position": 73,
+          "terms": [
+            "GWAS by subtraction"
+          ],
+          "sha256": "b9b810c7c236bef46cc012d60917e9193c9fd06d7cf8e92cdc4b26dbc529c4c8"
+        }
+      ]
+    },
+    {
+      "paper_id": "P150",
+      "pmcid": "PMC11549047",
+      "doi": "10.1038/s41588-024-01933-1",
+      "section": "Methods / Parallel analysis",
+      "role": "Used Genomic SEM LDSC genetic/sampling covariance matrices for parallel analysis, compared single/correlated/hierarchical factor models for seven MetS components, and ran hierarchical multivariate GWAS with Q_SNP heterogeneity testing.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+      "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91",
+      "checks": [
+        {
+          "position": 4,
+          "terms": [
+            "Genomic SEM",
+            "genomic structural equation"
+          ],
+          "sha256": "dda904095ecfc13eae2e3c61f7990b9101b1cfc8f94db4f97641af725c9a9a07"
+        },
+        {
+          "position": 5,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "79d9e7cca362666dc015fc932b05068387c3197f6210ad61ed94279c5dceb83a"
+        },
+        {
+          "position": 8,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "a774bb377db3a4f15fe866fd0317de83e91b599f4d98b52b8e6ba3a8f6c593a5"
+        },
+        {
+          "position": 9,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "57c7f7bfd921f46aa8e09eebf7980c975913e127e389e196d27b2fcc9ba2beab"
+        },
+        {
+          "position": 13,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "62c4a3bdc877296cc093af0c36420cb0c03da576eef9ab5b00c93711466ddc9d"
+        },
+        {
+          "position": 16,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "0f0bbcde7fc87a1687a62a460a418f4432461bd64a99a39a5f0153ecb97dad8f"
+        },
+        {
+          "position": 44,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "ecd5f10463770d1a52ea3138647a3f2836b5345b36b5ae6c064ad95c519456da"
+        },
+        {
+          "position": 45,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "ded7f30e88f6a664fe0f0e1f5867b248f87ee3021a3f128051f45c3fa6cb91a3"
+        },
+        {
+          "position": 51,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "b8a1ab00ea375e547b74da68521fa538575e8b4b9b00e3021c377e04eacc0a6a"
+        },
+        {
+          "position": 62,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "bb23cfd017e151ac6847b59034a2f02700ecdb72c6aea4b61dd52c487b099041"
+        },
+        {
+          "position": 66,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "acc7241c3b25609b4ba6a03107d301d388490a4ee12542f4a9948e1394c92107"
+        },
+        {
+          "position": 74,
+          "terms": [
+            "Genomic SEM"
+          ],
+          "sha256": "2f87476465169f1a2689944763c6f6bc8b7abc13bf563fb5b28d16e595f4d04c"
+        }
+      ]
+    },
+    {
+      "paper_id": "R022",
+      "pmcid": "PMC11634775",
+      "doi": "10.1038/s41586-024-08217-y",
+      "section": "Methods / Genetic correlations",
+      "role": "Separated cognitive and educational components of genetic correlations with brain-related traits.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11634775.1/PMC11634775.1.xml",
+      "sha256": "2f83b7b76a58bf883a8b8343b78c47e8eefc0204dd6f7686339ad4c081f4f118",
+      "checks": [
+        {
+          "position": 9,
+          "terms": [
+            "GWAS-by-subtraction",
+            "GenomicSEM"
+          ],
+          "sha256": "c9fe858c52b9229363153e485c713a97086808b784c1550caaf2c308a32db44d"
+        },
+        {
+          "position": 10,
+          "terms": [
+            "GenomicSEM"
+          ],
+          "sha256": "655195b3883bed8e94fc162b9c5f6a5726deb8a19af4addc1ebd70e7bfec085a"
+        },
+        {
+          "position": 66,
+          "terms": [
+            "GenomicSEM",
+            "genomic structural equation"
+          ],
+          "sha256": "39712949e54e3be2f4591988c4f750094e09f70f926b0336e729c55bb3a46e98"
+        }
+      ]
+    },
+    {
+      "paper_id": "R039",
+      "pmcid": "PMC12571882",
+      "doi": "10.1038/s41586-025-09542-6",
+      "section": "Methods / Heritability, genetic correlation, and genomicSEM",
+      "role": "Compared age-based, geography-based and alternative genetic factor models across six autism GWAS.",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12571882.1/PMC12571882.1.xml",
+      "sha256": "b9c7143a1e3d25770b6d49bafb714a78f793a11a94c8beb166f7a674828de364",
+      "checks": [
+        {
+          "position": 57,
+          "terms": [
+            "genomicSEM"
+          ],
+          "sha256": "0e5b06390f5245cdb08cb5679ebd5bae02b965621a8e1e0d3081630ef4af5432"
+        },
+        {
+          "position": 95,
+          "terms": [
+            "genomicSEM"
+          ],
+          "sha256": "6bdafb97c8ab0292ffc58ce445091c326a9e003dd935d95542f3e3fe81a8bc32"
+        },
+        {
+          "position": 101,
+          "terms": [
+            "genomicSEM"
+          ],
+          "sha256": "99dffe0867d1fca096237b4a0ab7f980281057fd03310d4613c5ed5aff2e2c4c"
+        }
+      ]
+    }
+  ],
+  "jar_sha256": {
+    "public": "3b4855a596d1623f7a9dd532973d991277589648b78b27c8eca26c0a5dd3df9a",
+    "integrated": "3042e08e156d0721721800b4d4ba3eef54e5e10a3621b596f0da3adc0fda4989"
+  },
+  "reference": {
+    "cases": {
+      "baseline": {
+        "fields": {
+          "S": {
+            "fields": 16,
+            "max_abs": 2.6645352591003757e-15
+          },
+          "I": {
+            "fields": 16,
+            "max_abs": 1.554312234475219e-14
+          },
+          "V": {
+            "fields": 100,
+            "max_abs": 1.5612511283791264e-16
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 10,
+            "max_abs": 7.275957614183426e-11
+          },
+          "S_Stand": {
+            "fields": 16,
+            "max_abs": 2.220446049250313e-15
+          },
+          "V_Stand": {
+            "fields": 100,
+            "max_abs": 2.3765711620882257e-16
+          }
+        },
+        "pairs": 10,
+        "blocks": 40,
+        "deletions": 400,
+        "counts": [
+          5000,
+          5000,
+          4999,
+          5000,
+          5000,
+          4999,
+          5000,
+          4999,
+          4999,
+          5000
+        ],
+        "flips": 51,
+        "tables": {
+          "blocks.tsv": "16fbf3ba18948aa3a9bf66d74a9aa0085e05173a4dd197bd450dc3780a3eafa0",
+          "I.tsv": "46361730f6b727b28f375ea1859662c112d6f875a93dcf0c1e5081ca5a600372",
+          "pairs.tsv": "7132dd97f1d2238228e15c43eb0283c15b46b67945cbeb5ce8547b5ec1fdc80a",
+          "S.tsv": "d484096a7b75d452f03b03f57542b32925f8604be747423940faf6d009c67a94",
+          "S_Stand.tsv": "5fb13ccfaaa1514b02ed44f79c330da871c04e89cc32ef913f53426ce85a81aa",
+          "trait-qc.tsv": "4bb94e6da73c25f9904522088a1bf0cc993a2fd0ef933599c1fcabb5307546fe",
+          "V.tsv": "52a8977d263411d33381e41316925fbd25aa01990be87280cce6650750810137",
+          "V_Stand.tsv": "698e4f42ef5073cc41dc35bbc0da417f72e63b997a5594e99710c78328610774"
+        }
+      },
+      "unequal": {
+        "fields": {
+          "S": {
+            "fields": 16,
+            "max_abs": 1.8318679906315083e-15
+          },
+          "I": {
+            "fields": 16,
+            "max_abs": 7.549516567451064e-15
+          },
+          "V": {
+            "fields": 100,
+            "max_abs": 9.93129189996722e-17
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 10,
+            "max_abs": 1.3096723705530167e-10
+          },
+          "S_Stand": {
+            "fields": 16,
+            "max_abs": 2.220446049250313e-15
+          },
+          "V_Stand": {
+            "fields": 100,
+            "max_abs": 1.5785983631388945e-16
+          }
+        },
+        "pairs": 10,
+        "blocks": 37,
+        "deletions": 370,
+        "counts": [
+          4918,
+          4835,
+          4835,
+          4836,
+          4917,
+          4834,
+          4835,
+          4917,
+          4835,
+          4918
+        ],
+        "flips": 45,
+        "tables": {
+          "blocks.tsv": "630ef3a53586a3ed7557039aa196de77c9ac59feb8c8c48d516a21b6ba0baaa9",
+          "I.tsv": "df4fdb506221d863e6a5221ad47aff040ac4d0f7d1e282d61867210be2cd1261",
+          "pairs.tsv": "3574d00af9e309fb1155b4a97bfcef4ce7bfff6a40db165d4335e734858cbb6b",
+          "S.tsv": "6ee640204319948715a2e3e3839da4988a14573ddfffff1c9b5221bb545fe359",
+          "S_Stand.tsv": "a4b634a7b2769a57f43c49299684c6f78ccedd80a0d94baf9b8af244980d99f2",
+          "trait-qc.tsv": "c388e560b33ce0e05f139430249b557f825d9af1202bf9be26a9ab492073d3b1",
+          "V.tsv": "4184cd314bb4b42285dc652231457aac880fde363a4184ce9112b95c5aefe548",
+          "V_Stand.tsv": "58ab7fb162f9607151460b69491bfb7820cceaa266d95f289101f3354e4dea8e"
+        }
+      },
+      "common": {
+        "fields": {
+          "S": {
+            "fields": 16,
+            "max_abs": 3.219646771412954e-15
+          },
+          "I": {
+            "fields": 16,
+            "max_abs": 1.5765166949677223e-14
+          },
+          "V": {
+            "fields": 100,
+            "max_abs": 1.5569143196891844e-16
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 10,
+            "max_abs": 1.3096723705530167e-10
+          },
+          "S_Stand": {
+            "fields": 16,
+            "max_abs": 3.4416913763379853e-15
+          },
+          "V_Stand": {
+            "fields": 100,
+            "max_abs": 2.2898349882893854e-16
+          }
+        },
+        "pairs": 10,
+        "blocks": 43,
+        "deletions": 430,
+        "counts": [
+          4671,
+          4671,
+          4671,
+          4671,
+          4671,
+          4671,
+          4671,
+          4671,
+          4671,
+          4671
+        ],
+        "flips": 39,
+        "tables": {
+          "blocks.tsv": "376f26372b55be538381d8e1acbf76c053269553e86fb52a3bc3874844a38e14",
+          "I.tsv": "d5e7d87502722f7cfd03416774ec86dc5bb86c0f46bc10e5611336f96d9374b3",
+          "pairs.tsv": "abb8b1bd2ae4bfb3e594a476e62fe8c53d253ff7c4ad872fb646d16a11a535dc",
+          "S.tsv": "76f0df487b2345e8e31edab79c1ce63eca422f08e7d67f0ae33403cd175af096",
+          "S_Stand.tsv": "2e3f0fa0195404e65a80859fdc147776c406dc3d014d4c04078656bc817addfd",
+          "trait-qc.tsv": "ffd1db2cdce62bdf62dd7289316ef0c93fa300206d5a695b87b1faf1a56faacc",
+          "V.tsv": "d6a8d25715901e79820395acc044baf32278da55caa360bb9e05f229ada39dca",
+          "V_Stand.tsv": "16ce23fbd0d3cc896d16c50a49423897449079a26ec7d57cfe5b71776cf3b8e2"
+        }
+      },
+      "odd": {
+        "fields": {
+          "S": {
+            "fields": 16,
+            "max_abs": 7.216449660063518e-16
+          },
+          "I": {
+            "fields": 16,
+            "max_abs": 5.10702591327572e-15
+          },
+          "V": {
+            "fields": 100,
+            "max_abs": 2.883977778811442e-17
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 10,
+            "max_abs": 7.275957614183426e-11
+          }
+        },
+        "pairs": 10,
+        "blocks": 34,
+        "deletions": 340,
+        "counts": [
+          2500,
+          2498,
+          2499,
+          2499,
+          2498,
+          2497,
+          2497,
+          2499,
+          2498,
+          2499
+        ],
+        "flips": 51,
+        "tables": {
+          "blocks.tsv": "374a92a0e9e18de4e9b312c122ff187e388970ca3165320407192d8223305eb3",
+          "I.tsv": "338b4bdda1ca71d5fe9b5cffcacf6899d4a11ae8b86604547fc416ef65668b6e",
+          "pairs.tsv": "9969c4ddad7d4995b259ab9d9386e3d9676968ba17e89881590468a374a210ee",
+          "S.tsv": "5ae670a2bed5f16d2da74c22d01e5889a07d7d5e25130934f4adbe9ebbb0951a",
+          "trait-qc.tsv": "04a3ef2d7c54190c5d02a8eed4cd37caca1e8f0a1a3331b845f9b5be7661c2b5",
+          "V.tsv": "58b1eec007f75daf326dfa6555189eb9bdf1459eee7244820142fb3f8de09013"
+        }
+      },
+      "even": {
+        "fields": {
+          "S": {
+            "fields": 16,
+            "max_abs": 1.1102230246251565e-15
+          },
+          "I": {
+            "fields": 16,
+            "max_abs": 8.215650382226158e-15
+          },
+          "V": {
+            "fields": 100,
+            "max_abs": 7.24247051220317e-17
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 10,
+            "max_abs": 1.1641532182693481e-10
+          },
+          "S_Stand": {
+            "fields": 16,
+            "max_abs": 2.3314683517128287e-15
+          },
+          "V_Stand": {
+            "fields": 100,
+            "max_abs": 7.28583859910259e-16
+          }
+        },
+        "pairs": 10,
+        "blocks": 27,
+        "deletions": 270,
+        "counts": [
+          2500,
+          2499,
+          2500,
+          2496,
+          2499,
+          2499,
+          2495,
+          2500,
+          2496,
+          2496
+        ],
+        "flips": 0,
+        "tables": {
+          "blocks.tsv": "59c7cf061690991f9b5bb9130c4e1c55408ac801926c02d71cf71437ce8602aa",
+          "I.tsv": "dc833b2670e2132075d0d472f8ba3c6aee2f7197814a9c886b6eb5de206596f1",
+          "pairs.tsv": "5a5a63b036e0bc8e0df2ec2d66dbcc69a02cff3ea7042e5f101a5856fbd4a4cc",
+          "S.tsv": "9f909bc151457bcdea64726c6e5ee18d01fa5c35b5de202157c4f87344cd68c3",
+          "S_Stand.tsv": "5d8735c2ba795bdc96a58c0ab722dca424b9f0a03366824435048ef58a37eabb",
+          "trait-qc.tsv": "69df315210d3f4bbaf43219499d42ddd773412fc12080c53db517ac4007ec656",
+          "V.tsv": "98d8be0a7aa954e2ed44a4f83fd90448bee86ba778d9b0337eee37d73be1605e",
+          "V_Stand.tsv": "b47edd8d021bdff8cce7f14de892c023a9e1c8491cd6882f76632aed124a0c69"
+        }
+      },
+      "subset": {
+        "fields": {
+          "S": {
+            "fields": 16,
+            "max_abs": 1.4432899320127035e-15
+          },
+          "I": {
+            "fields": 16,
+            "max_abs": 6.772360450213455e-15
+          },
+          "V": {
+            "fields": 100,
+            "max_abs": 4.683753385137379e-17
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 10,
+            "max_abs": 1.6007106751203537e-10
+          },
+          "S_Stand": {
+            "fields": 16,
+            "max_abs": 1.3322676295501878e-15
+          },
+          "V_Stand": {
+            "fields": 100,
+            "max_abs": 3.0184188481996443e-16
+          }
+        },
+        "pairs": 10,
+        "blocks": 31,
+        "deletions": 310,
+        "counts": [
+          2500,
+          2500,
+          2500,
+          2500,
+          2500,
+          2500,
+          2500,
+          2500,
+          2500,
+          2500
+        ],
+        "flips": 51,
+        "tables": {
+          "blocks.tsv": "38851fc5710dcd1947bfecd0606a031901e1edffe8606f91b4e69221460e2ee3",
+          "I.tsv": "5d98892c9fc5c050281c05e699ff436193a215b5c2fa2a2f33ab5761805da82e",
+          "pairs.tsv": "09363effacbc7f7994197eab020b21006b21215ac7f17a738a5ed0971ec4b978",
+          "S.tsv": "46fc020f30b72f2673087c3c1ac05d40d5069f0f549821674fa3384f5c16eaae",
+          "S_Stand.tsv": "47879de7cecac32fe4e06fefbed6b0ed1700c53aa8634300c223c66fa373059d",
+          "trait-qc.tsv": "dcbb46d873686fe4160746dc07b2a99fe4ce806d7b7d759e1201e034beeaebe9",
+          "V.tsv": "eabe743921619d460a73357f624f184cdb70a4086d464d8dd99e9c4940b0da13",
+          "V_Stand.tsv": "dcd298532350ed39cf9542574afbf434f445fe38282fde3126bf215549b734c8"
+        }
+      },
+      "many": {
+        "fields": {
+          "S": {
+            "fields": 361,
+            "max_abs": 8.881784197001252e-15
+          },
+          "I": {
+            "fields": 361,
+            "max_abs": 3.708144902248023e-14
+          },
+          "V": {
+            "fields": 36100,
+            "max_abs": 5.377642775528102e-16
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 190,
+            "max_abs": 1.0186340659856796e-10
+          }
+        },
+        "pairs": 190,
+        "blocks": 211,
+        "deletions": 40090,
+        "counts": [
+          1061,
+          1061,
+          1061,
+          1061,
+          1061,
+          1061,
+          1061,
+          1061,
+          1061,
+          1061
+        ],
+        "flips": 1190,
+        "tables": {
+          "blocks.tsv": "c35475ebc50d6e9c89cc7e630e16f2e816ca3f7f4599ebc613269b0d78fa2dd9",
+          "I.tsv": "a716a2a018e22bcc5fdf39b48153203125f3637ac4e74916704421af98c603b0",
+          "pairs.tsv": "29d2709fdc7f6dbad9abfc144b38b1dd418d42707166b431523522d1e6906d7e",
+          "S.tsv": "c067057b5979e2742e0467e79f441298849c00d0afdfc12a5c478b1f5f3feb1d",
+          "trait-qc.tsv": "dd77cd1385a85603a3530eff18294fce2300a9a9b5876bc68dac3fdacace255b",
+          "V.tsv": "c533f53ab59cb4d160a0e122de96364cc31c58afebac34105f0299cf889b5317"
+        }
+      },
+      "prevalence": {
+        "fields": {
+          "S": {
+            "fields": 289,
+            "max_abs": 3.497202527569243e-15
+          },
+          "I": {
+            "fields": 289,
+            "max_abs": 1.9761969838327786e-14
+          },
+          "V": {
+            "fields": 23409,
+            "max_abs": 9.540979117872439e-17
+          },
+          "m": {
+            "fields": 1,
+            "max_abs": 0.0
+          },
+          "N": {
+            "fields": 153,
+            "max_abs": 7.275957614183426e-11
+          }
+        },
+        "pairs": 153,
+        "blocks": 200,
+        "deletions": 30600,
+        "counts": [
+          5000,
+          5000,
+          5000,
+          5000,
+          5000,
+          5000,
+          5000,
+          5000,
+          5000,
+          5000
+        ],
+        "flips": 884,
+        "tables": {
+          "blocks.tsv": "8d0a133104fcbf4ad625688f51728d3a88a096fbbf29c1c7f40e5e3e774f9b79",
+          "I.tsv": "a9001e340d85ba669e9b121eda1311dbbcebeae669d34d7e99b8b0b4a58281af",
+          "pairs.tsv": "35358c2be7d6a2e40b95eb2d1eb5bf4e54a2ced89466ceef029a1511a696c6e6",
+          "S.tsv": "fdf90c01dd3e93e18eebe810c2331d53c7b4c6900ebf16c65b687acc403ca7a0",
+          "trait-qc.tsv": "e827933e58896748874192039a5d79d834c63a487ff535e530315fe01220f018",
+          "V.tsv": "e830b680b23d3a10b678be6f9ecf0054aa96c3a12727d97110a3e36262b5dee4"
+        }
+      }
+    },
+    "negative": {
+      "missing-traits": 3,
+      "missing-weights": 3,
+      "repeated-chr": 2,
+      "bad-cutoff": 2,
+      "few-snps": 2,
+      "bad-intersection": 2
+    },
+    "conditional_rows": 60,
+    "conditional_files": {
+      "estimates.tsv": "135afecc86ba4a65a779435531796ab92011cbbcfe8e9266bf8f9842d4e7ca3f"
+    },
+    "generator_sha256": "1e8dbdbb27672ab1e4a10043c51daffe6c419a1d33786f6e7bb434a82651d178",
+    "verifier_sha256": "5790a19f06c359841eacb66ad8e254d3af6753515d82d65cbfabe7b4a73ba41a",
+    "original_commit": "da95d431a4709693d07eae55e172ade55526948b"
+  },
+  "workbooks": {
+    "studies": {
+      "P035": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779569.1/41586_2025_9820_MOESM3_ESM.xlsx",
+        "bytes": 3271298,
+        "sha256": "fd849f24da3744d8a57c40b16fb5afb6e1968d33a68544aa1c548c1509a6d765",
+        "sheet": "Suppl. Table 1",
+        "trait_order": [
+          "AN",
+          "OCD",
+          "TS",
+          "SCZ",
+          "BIP",
+          "ASD",
+          "ADHD",
+          "PTSD",
+          "MD",
+          "ANX",
+          "CUD",
+          "AUD",
+          "NIC",
+          "OUD"
+        ],
+        "symmetric_panels": [
+          "B4:O17",
+          "B20:O33",
+          "B36:O49"
+        ],
+        "numeric_correlations_checked": 90,
+        "half_unit": 0.0005,
+        "max_abs_rg_difference_from_rounded_S": 0.0053899084518294615,
+        "censored": [
+          {
+            "pair": [
+              "ASD",
+              "AUD"
+            ],
+            "field": "< .001 (0.006)"
+          }
+        ],
+        "scope": "Liability S, genetic correlation and intercept summaries. Table 8 mixes samples across triangles and is excluded. Reported marginal SEs cannot provide off-diagonal sampling covariances."
+      },
+      "P131": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553304.1/41588_2026_2735_MOESM4_ESM.xlsx",
+        "bytes": 736795,
+        "sha256": "b2aae2080cfc9cdbde50f786d41b94e98c6f2bb09b531d75efb10af83a7152f0",
+        "sheet": "ST1",
+        "screen": "ST1 H > 7 then K < 0.05 / count(H > 7)",
+        "traits": 29,
+        "denominator": 19,
+        "cutoff": 0.002631578947368421,
+        "retained": [
+          "AF",
+          "CAD",
+          "HF",
+          "STK",
+          "HDL",
+          "MSYN",
+          "T2D",
+          "TG",
+          "GORD",
+          "GSD",
+          "IBS",
+          "PUD",
+          "AD",
+          "ASTH",
+          "IBD",
+          "MS"
+        ],
+        "low_z": [
+          "CD",
+          "CP",
+          "HD",
+          "IDA",
+          "NE",
+          "PAD",
+          "PBC",
+          "PSC",
+          "PSV",
+          "SLE"
+        ],
+        "nonsignificant": [
+          "LDL",
+          "RA",
+          "T1D"
+        ],
+        "abs_z_difference_over_one": [
+          {
+            "trait": "PSC",
+            "row": 27,
+            "reported_z": 4.74,
+            "h2_over_se": 5.888888888888889
+          },
+          {
+            "trait": "PSV",
+            "row": 28,
+            "reported_z": 5.31,
+            "h2_over_se": 3.229323308270677
+          },
+          {
+            "trait": "T1D",
+            "row": 31,
+            "reported_z": 11.3,
+            "h2_over_se": 23.104
+          }
+        ],
+        "changed_decisions_from_rounded_inputs": [],
+        "scope": "Use the supplied Z and P values. Rounded h2, covariance and SE columns do not exactly recover them. An absolute Z difference above one is a diagnostic flag only. The stricter 0.05/29 denominator gives the same decisions in this table."
+      },
+      "P150": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM4_ESM.xlsx",
+        "bytes": 4480900,
+        "sha256": "da262037585d3247156b02c3fe2205b00a121c4002bf8f53669b670d0a46b506",
+        "sheet": "ST.4",
+        "traits_per_panel": [
+          "BMI",
+          "FG",
+          "HDL",
+          "HTN",
+          "TG",
+          "T2D",
+          "WC"
+        ],
+        "distinct_rows": 13,
+        "snp_range": [
+          1038619,
+          1166146
+        ],
+        "repeated_row": "C14 refers to row 6",
+        "numeric_ratio_and_se_checks": 7,
+        "ratio_sign_only": [
+          "H8",
+          "H9",
+          "H13",
+          "H16",
+          "H18",
+          "H19"
+        ],
+        "half_unit": 5e-05,
+        "max_abs_ratio_difference": 8.541033434586454e-05,
+        "max_abs_se_difference": 4.022872519340512e-05,
+        "scope": "Two UKB inclusion panels. Check (intercept - 1)/(mean chi-square - 1) and SE using the same denominator. No covariance matrix or KMO test inferred."
+      }
+    },
+    "script_sha256": "9878e5ad4a099b6258d5053095eeb3a0e862da584c64e8b0b2f3189a39f350b8",
+    "limit": "Published table consistency only. The original GWAS, LD panels and joint sampling covariance are required for study replication."
+  },
+  "prevalence": {
+    "url": "https://raw.githubusercontent.com/damian-wo/MDD-pleio/a288c76fa24fb17bedbdf4ff148d735bc5e2a9c8/LDSC/LDSC.all.traits.R",
+    "sha256": "05c3ec4ef7dace801f1b70bef2b33fee1fbe55094d254c9922ba762b98726a60",
+    "bytes": 1364,
+    "position_count": 17,
+    "sample": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      null,
+      0.5,
+      0.5,
+      null,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "population": [
+      0.075,
+      0.015,
+      0.035,
+      0.015,
+      0.015,
+      null,
+      0.24,
+      0.07,
+      null,
+      0.15,
+      0.125,
+      0.125,
+      0.075,
+      0.1,
+      0.08,
+      0.00813,
+      0.001
+    ],
+    "trait_order": "Authors enumerate summary files at runtime. No mapping of the positional values to specific study traits was inferred.",
+    "test": "The prevalence scenario applies these settings to 17 synthetic summaries. Shared weights and 200 blocks follow the pinned function defaults. This does not reproduce the study."
+  },
+  "independent_qr": {
+    "markers": "403",
+    "blocks": "211",
+    "singletons": "20",
+    "pairs": "190",
+    "delete_fits": "40090",
+    "max_fit_error": "4.2854608750531e-14",
+    "sampling_fields": "36100",
+    "max_v_error": "9.36750677027476e-16"
+  },
+  "qr_script_sha256": "5ca5fbfe6641dea9a9c14580c673bfd7d8f75fb57ac1d016adc3ae4edf4d27c3",
+  "example": [
+    {
+      "id": "T1:T1",
+      "snps": "5000",
+      "flips": "0",
+      "N": "92004.14026653515",
+      "M": "400000",
+      "mean_product": "5.22395035161956",
+      "intercept": "0.9877842188617996",
+      "intercept_se": "0.19968114543264312",
+      "observed": "0.6313175044397283",
+      "estimate": "0.6313175044397283",
+      "se": "0.03884249011457925",
+      "standardized": "1.0000000000000002",
+      "standardized_se": "0.06152607814834878"
+    },
+    {
+      "id": "T1:T2",
+      "snps": "5000",
+      "flips": "17",
+      "N": "92998.76400639603",
+      "M": "400000",
+      "mean_product": "2.402820401424171",
+      "intercept": "-0.28367348578358437",
+      "intercept_se": "0.15636051511649976",
+      "observed": "0.40735641868924766",
+      "estimate": "0.40735641868924766",
+      "se": "0.03177555157196091",
+      "standardized": "0.6342533263544737",
+      "standardized_se": "0.04947448562640336"
+    },
+    {
+      "id": "T1:T3",
+      "snps": "4999",
+      "flips": "0",
+      "N": "93982.84579372192",
+      "M": "400000",
+      "mean_product": "2.577112701556696",
+      "intercept": "-0.07898033201899723",
+      "intercept_se": "0.14918918157644318",
+      "observed": "0.3985551329270896",
+      "estimate": "0.3985551329270896",
+      "se": "0.028751835022133222",
+      "standardized": "0.6044109983134478",
+      "standardized_se": "0.043602312135445895"
+    },
+    {
+      "id": "T1:T4",
+      "snps": "5000",
+      "flips": "0",
+      "N": "94956.76209614292",
+      "M": "400000",
+      "mean_product": "2.8813928029938762",
+      "intercept": "-0.009139310408879763",
+      "intercept_se": "0.21272514385865998",
+      "observed": "0.4242753376833651",
+      "estimate": "0.4242753376833651",
+      "se": "0.03465390688383343",
+      "standardized": "0.6077987192054252",
+      "standardized_se": "0.049643706217911136"
+    },
+    {
+      "id": "T2:T2",
+      "snps": "5000",
+      "flips": "0",
+      "N": "94004.14026653513",
+      "M": "400000",
+      "mean_product": "5.475235049790373",
+      "intercept": "0.9769262981495083",
+      "intercept_se": "0.26592180287181755",
+      "observed": "0.6533949739401614",
+      "estimate": "0.6533949739401614",
+      "se": "0.04551145442178347",
+      "standardized": "1.0000000000000002",
+      "standardized_se": "0.06965381773192436"
+    },
+    {
+      "id": "T2:T3",
+      "snps": "4999",
+      "flips": "17",
+      "N": "94998.86078903802",
+      "M": "400000",
+      "mean_product": "2.7131350770612075",
+      "intercept": "-0.05717349721837794",
+      "intercept_se": "0.20083478639296415",
+      "observed": "0.4166794422069644",
+      "estimate": "0.4166794422069644",
+      "se": "0.03627139318184763",
+      "standardized": "0.621129343455319",
+      "standardized_se": "0.0540684861099063"
+    },
+    {
+      "id": "T2:T4",
+      "snps": "5000",
+      "flips": "17",
+      "N": "95983.30557089891",
+      "M": "400000",
+      "mean_product": "3.035531032614625",
+      "intercept": "-0.06878088367641141",
+      "intercept_se": "0.18417557949927324",
+      "observed": "0.4465986643083191",
+      "estimate": "0.4465986643083191",
+      "se": "0.033489233813671034",
+      "standardized": "0.6288765973540126",
+      "standardized_se": "0.04715776622698258"
+    },
+    {
+      "id": "T3:T3",
+      "snps": "4999",
+      "flips": "0",
+      "N": "96004.12386425668",
+      "M": "400000",
+      "mean_product": "5.893876467171154",
+      "intercept": "1.1951272905476056",
+      "intercept_se": "0.23686093262833902",
+      "observed": "0.6887542081848084",
+      "estimate": "0.6887542081848084",
+      "se": "0.04138393287054002",
+      "standardized": "1.0",
+      "standardized_se": "0.06008519785252009"
+    },
+    {
+      "id": "T3:T4",
+      "snps": "4999",
+      "flips": "0",
+      "N": "96998.96930726661",
+      "M": "400000",
+      "mean_product": "3.1772466161098136",
+      "intercept": "0.08431311098418327",
+      "intercept_se": "0.24216242583834524",
+      "observed": "0.4513575439403369",
+      "estimate": "0.4513575439403369",
+      "se": "0.039088653149273234",
+      "standardized": "0.6190482229897897",
+      "standardized_se": "0.053611070859425895"
+    },
+    {
+      "id": "T4:T4",
+      "snps": "5000",
+      "flips": "0",
+      "N": "98004.14026653513",
+      "M": "400000",
+      "mean_product": "6.751464517499774",
+      "intercept": "1.2949801634347287",
+      "intercept_se": "0.3077619804263679",
+      "observed": "0.7718416022490706",
+      "estimate": "0.7718416022490706",
+      "se": "0.05586790213870775",
+      "standardized": "1.0000000000000002",
+      "standardized_se": "0.07238260023289"
+    }
+  ]
+}
