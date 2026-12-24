@@ -30,8 +30,9 @@ final class StarToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err) {
         if(Arrays.asList(args).contains("--help")){out.println(help());return 0;}
         try {
-            var allowed=new HashSet<>(COMMON);allowed.addAll(RUNTIME);allowed.addAll(INDEX);allowed.addAll(ALIGN);
+            var allowed=new HashSet<>(COMMON);allowed.addAll(RUNTIME);allowed.addAll(INDEX);allowed.addAll(ALIGN);allowed.addAll(StarJunctions.OPTIONS);
             Map<String,String> o=options(args,allowed);String method=required(o,"method");
+            if(method.equals("junctions"))return StarJunctions.run(o,out,err);
             if(!Set.of("index","align","inspect-gtf").contains(method))throw new IllegalArgumentException("Unknown star-tools method");
             var applicable=new HashSet<>(COMMON);
             if(!method.equals("inspect-gtf"))applicable.addAll(RUNTIME);
@@ -151,7 +152,7 @@ final class StarToolsCli {
         if(insert)command.addAll(List.of("--sjdbOverhang",overhang>0?Integer.toString(overhang):o.get("sjdb-overhang")));
         if(counts)command.addAll(List.of("--quantMode","GeneCounts"));if(bool(o,"unmapped-fastq",false))command.addAll(List.of("--outReadsUnmapped","Fastx"));
         Path junctions=o.containsKey("sj-junctions")?file(o.get("sj-junctions")):null;String junctionHash=junctions==null?null:hash(junctions);
-        if(junctions!=null){stageJunctions(junctions,dir.resolve("junctions.tab"),index,session);command.addAll(List.of("--sjdbFileChrStartEnd","junctions.tab"));manifest.put("junctions_sha256",junctionHash);warnings.add("EXPLICIT SECOND PASS: supplied splice junctions are inserted into this alignment; generation and filtering of the first-pass junction list remain the user's responsibility. Basic is a separate workflow.");}
+        if(junctions!=null){stageJunctions(junctions,dir.resolve("junctions.tab"),index,session);command.addAll(List.of("--sjdbFileChrStartEnd","junctions.tab"));manifest.put("junctions_sha256",junctionHash);warnings.add("EXPLICIT SECOND PASS: supplied splice junctions are inserted into this alignment; check the supplied list and its support rule. Use star-tools --method junctions to prepare cohort lists. Basic is a separate workflow.");}
         execute(command,dir,"alignment",integer(o,"timeout",3600,1,86400),session);
         validateSam(dir.resolve("rna.Aligned.out.sam"),dir.resolve("reads1.fastq"),reads2==null?null:dir.resolve("reads2.fastq"),index,o,session);
         if(counts)validateCounts(dir.resolve("rna.ReadsPerGene.out.tab"),indexDir.resolve("gene-ids.txt"),fragments);
@@ -254,8 +255,16 @@ final class StarToolsCli {
         var b=new StringBuilder("\"");for(char c:value.toString().toCharArray())switch(c){case'"'->b.append("\\\"");case'\\'->b.append("\\\\");default->{if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}}return b.append('"').toString();
     }
     static String help(){return"""
-        star-tools --method index|align|inspect-gtf --out NEW_DIR
-        Runtime: --star EXE (STAR 2.7.11b), --threads 1 --timeout 3600.
+        star-tools --method index|align|inspect-gtf|junctions --out NEW_DIR
+        junctions: Java preparation of first-pass SJ.out.tab files. No STAR runtime required.
+          --samples TSV (sample_id, path) --dictionary chrNameLength.txt --profile interval|mhc-hammer|custom
+          interval: canonical novel junctions with >=3 unique reads in at least one sample.
+          mhc-hammer: >=2 unique reads with the same criteria. Optional --target-contigs chrName.txt.
+          custom: --support unique|total --scope pooled|per-sample --min-reads N [--min-samples 1]
+            [--annotation any|novel|annotated --motif any|canonical|noncanonical --min-overhang 0].
+          --max-records-in-ram 250000 controls external sorting. Review results.tsv and WARNINGS.md.
+          Use the nonempty four-column junctions.tab for align --sj-junctions with the matching reference.
+        Runtime for index and align: --star EXE (STAR 2.7.11b), --threads 1 --timeout 3600.
         index: --reference UNCOMPRESSED.fa --memory-mb MB [--gtf GTF9 --sjdb-overhang INTEGER].
           Overhang is required with annotation; normally intended read length minus one. No inferred assembly.
           Optional --sa-index-bases 1..14 --chr-bin-bits 1..18; defaults adapt to reference size.
@@ -265,7 +274,7 @@ final class StarToolsCli {
         align: --index INDEX_BUNDLE --reads R1.fastq[.gz] [--reads2 R2.fastq[.gz]] --sample ID
           [--read-group JL1 --library ID --gene-counts false --two-pass none|basic --seed 777].
           --sj-junctions FILE accepts STAR 4-column intron input or 9-column SJ.out.tab for an explicit
-          second pass; requires --two-pass none. First-pass generation/filtering is a separate decision.
+          second pass with --two-pass none. For a cohort use junctions.tab from --method junctions.
           Basic or supplied-junction insertion with an unannotated index requires --sjdb-overhang;
           annotated indices retain their sealed overhang, and a conflicting override is rejected.
           --ends local|end-to-end --filter-type normal|by-sj-out --intron-motifs all|canonical-only
