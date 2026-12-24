@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Score S and G2M expression in Java](seurat-module/cell-cycle.md) with `seurat-module cycle`. Review missing markers and ties. The KP4 comparison uses P134's deposited RNA and independently chosen preprocessing. It does not reproduce the published phase labels or apply P046 regression.
+
 [Check AutoDock Vina 1.1.2 for P006](vina.md) with `vina p006 --inputs DIR --executable PATH --out NEW`. This independent software check uses one fixed pair, human TULP3 (O75386, v6) and lithocholic acid (CID 9903). The original preparation files and poses were unavailable. Skip this check if the runtime or inputs are missing.
 
 [Pool binary SAIGE results across ancestries](metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.

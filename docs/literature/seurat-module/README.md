@@ -1,5 +1,7 @@
 # Seurat module scores in Java
 
+For S and G2M scores, predicted phase and the continuous score difference, use [cell-cycle scoring](cell-cycle.md). The cycle command reports missing markers and chooses its default control count from the supplied list lengths.
+
 Use `seurat-module` to calculate a per-cell expression signature on **one supplied normalized layer**. Each score is the mean across the signature genes minus the mean across a unique set of controls matched by average expression. A score depends on the other cells and features in the analysis. Keep the assay, normalization, feature pool, input order, bin count, control count and seed with every comparison.
 
 [Seurat's AddModuleScore reference](https://satijalab.org/seurat/reference/addmodulescore) describes this statistic. This implementation follows the [Seurat 5.6.0 source](https://github.com/satijalab/seurat/blob/75dfa8603befe31505e6287d32dc86c607732bd6/R/utilities.R#L299-L439) with the full supplied feature pool, no clustering and no synonym lookup. The command uses Java alone. The [previous Seurat integration](../SEURAT_CATALOG_INTEGRATION.md) covers other preprocessing and analysis tasks. UCell rank scores require a separate method.

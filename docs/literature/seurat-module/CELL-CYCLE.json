@@ -1,0 +1,192 @@
+{
+  "command": "seurat-module cycle",
+  "reference": "Seurat::CellCycleScoring 5.6.0, SeuratObject 5.4.0, R 4.6.1",
+  "scope": "One supplied normalized RNA layer. Independent software comparison using all KP4 RNA rows, not replication of a published figure or covariate regression.",
+  "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9343186",
+  "input": {
+    "genes": 36601,
+    "cells": 9511,
+    "rna_entries": 38723227,
+    "peak_entries": 71406335,
+    "sha256": {
+      "GSM9343186_matrix.mtx.gz": "19cd3f4f2f4496cc582d1bcb1a477864e772af68129b8d00ac4dad717651ebcd",
+      "GSM9343186_features.tsv.gz": "21204117b5d6ea844b274db03bac7ddb9f07c8a0360108292099dfebea2b0e71",
+      "GSM9343186_barcodes.tsv.gz": "61d70b13cf0151b821088735d733cf6899fb61953851b4e485d980c2d694a9c1"
+    }
+  },
+  "pbmc_sha256": "6ce9a1348e8e8e2a578388a1b506c862cd96e7da67f26b3a308b3e762e13217e",
+  "feature_names_disambiguated": 10,
+  "score_tolerance": 1e-12,
+  "required_phase_mismatches": 0,
+  "bins_and_ordered_controls_verified": true,
+  "wrappers_reviewed": {
+    "5.6.0": {
+      "source": "https://raw.githubusercontent.com/satijalab/seurat/75dfa8603befe31505e6287d32dc86c607732bd6/R/utilities.R",
+      "sha256": "b074b0d723a62caa0a7316dd0cf5f23b2c4a56a723c5e3feb9b4b3325dbcb802"
+    },
+    "5.4.0": {
+      "source": "https://raw.githubusercontent.com/satijalab/seurat/v5.4.0/R/utilities.R",
+      "sha256": "b074b0d723a62caa0a7316dd0cf5f23b2c4a56a723c5e3feb9b4b3325dbcb802"
+    },
+    "3.2.3": {
+      "source": "https://raw.githubusercontent.com/satijalab/seurat/v3.2.3/R/utilities.R",
+      "sha256": "b074b0d723a62caa0a7316dd0cf5f23b2c4a56a723c5e3feb9b4b3325dbcb802"
+    },
+    "3.0.0": {
+      "source": "https://raw.githubusercontent.com/satijalab/seurat/v3.0.0/R/utilities.R",
+      "sha256": "db5dc47af31016c66a411a461c6a75e3ba708624d78a554a8ac7efbeb144a8c6"
+    }
+  },
+  "boundary_assignments": {
+    "highS": "S",
+    "highG": "G2M",
+    "bothNegative": "G1",
+    "bothPositive": "Undecided",
+    "bothZero": "Undecided",
+    "trend": "S"
+  },
+  "scripts": {
+    "tools/literature/seurat-module/kp4.py": "6772dcebb7ffd8cf6a96a5de41bfa9f82506f7d31f5277e5fe31b2feb9fbd1b7",
+    "tools/literature/seurat-module/cell-cycle.R": "51547d1b6763e630be9b5d5dfc2a0a37ef1ff6a8162b18a36197770b50095cd2",
+    "tools/literature/seurat-module/cell-cycle-boundaries.R": "905a8321c022e9096ac5d7734b78570ddcf823d35bbfc6dc36423f8ece705699"
+  },
+  "jar_sha256": {
+    "public": "eec065fd5027e84e7a224918201b447f880f398827e2ccd3991aeb6197c6855a",
+    "integrated": "e695b1fb12566e91844265cdddf508b2856e16692e4a03d124c5668c320fd71a"
+  },
+  "cases": [
+    {
+      "dataset": "Partial",
+      "genes": 230,
+      "cells": 80,
+      "nbin": 5,
+      "ctrl": 5,
+      "seed": 73,
+      "missing": 2,
+      "automatic_ctrl": true,
+      "phase_counts": {
+        "S": 15,
+        "G1": 51,
+        "G2M": 14
+      },
+      "phase_disagreements": 0,
+      "ordered_controls": 44,
+      "control_overlaps": 0,
+      "maximum_absolute_error": {
+        "S.Score": 0.0,
+        "G2M.Score": 0.0,
+        "CC.Difference": 0.0
+      },
+      "missing_features": [
+        "absentS",
+        "absentG2M"
+      ],
+      "reference_sha256": "61892ae1e3f8901397f2dd05caf2cd61782c358d5f096ccb0e86b3ebf68639d0",
+      "output_sha256": {
+        "scores.tsv": "f142280cedaf086d1fb2a182a11d961ac736f06545a5f54bbe67554909b86d82",
+        "bins.tsv": "69b604a93d6bf8c158f802804b8fdf8d66e190d7c76ed02288dde78b63d2195d",
+        "features.tsv": "054256320955df6f9d25842c77b056868314f4d110d7af26b90f0675659053eb",
+        "controls.tsv": "18e7bcbadf307e86122f554433b41b2d87b11c90dc44237c958dc7b682458872"
+      }
+    },
+    {
+      "dataset": "Explicit",
+      "genes": 230,
+      "cells": 80,
+      "nbin": 5,
+      "ctrl": 12,
+      "seed": 42,
+      "missing": 2,
+      "automatic_ctrl": false,
+      "phase_counts": {
+        "S": 20,
+        "G1": 50,
+        "G2M": 10
+      },
+      "phase_disagreements": 0,
+      "ordered_controls": 106,
+      "control_overlaps": 1,
+      "maximum_absolute_error": {
+        "S.Score": 0.0,
+        "G2M.Score": 0.0,
+        "CC.Difference": 0.0
+      },
+      "missing_features": [
+        "absentS",
+        "absentG2M"
+      ],
+      "reference_sha256": "26b9711006045437ea1947600a63a01f08b964a4d345dc0427543bd404a5baf4",
+      "output_sha256": {
+        "scores.tsv": "15ce4f3f90215290420e2bb3b674a498afea59e92cdccfd3da934dbb45cdfb49",
+        "bins.tsv": "69b604a93d6bf8c158f802804b8fdf8d66e190d7c76ed02288dde78b63d2195d",
+        "features.tsv": "054256320955df6f9d25842c77b056868314f4d110d7af26b90f0675659053eb",
+        "controls.tsv": "b7e5aa324f667bd359ffd42eebe731b3538d9f59389696137d9d050af3b00e26"
+      }
+    },
+    {
+      "dataset": "PBMC",
+      "genes": 33694,
+      "cells": 2170,
+      "nbin": 24,
+      "ctrl": 43,
+      "seed": 1,
+      "missing": 2,
+      "automatic_ctrl": true,
+      "phase_counts": {
+        "G2M": 634,
+        "S": 721,
+        "G1": 815
+      },
+      "phase_disagreements": 0,
+      "ordered_controls": 3866,
+      "control_overlaps": 11,
+      "maximum_absolute_error": {
+        "S.Score": 0.0,
+        "G2M.Score": 0.0,
+        "CC.Difference": 0.0
+      },
+      "missing_features": [
+        "PIMREG",
+        "JPT1"
+      ],
+      "reference_sha256": "ba6f6137b956dbb8d0995ade07fc6d7d394c0ed023989cf9aea6ea54a6169229",
+      "output_sha256": {
+        "scores.tsv": "b858dcbbf24b3b4078471806d73b2914b3285b13e07b0bed025bbbdb693a7d39",
+        "bins.tsv": "6d0942d5949df84fc82127ade8d81e9db421bb6f86bf47e379746b637733d11e",
+        "features.tsv": "9ed4973a096a1267e2d533c753a8db41d49a95cf21c2474e736c67749c0fcd53",
+        "controls.tsv": "7bce3aeb5647882262f5d952e0040fe84c8cc8de5e2fe27d69cc8015c35eabe5"
+      }
+    },
+    {
+      "dataset": "KP4",
+      "genes": 36601,
+      "cells": 9511,
+      "nbin": 24,
+      "ctrl": 43,
+      "seed": 1,
+      "missing": 0,
+      "automatic_ctrl": true,
+      "phase_counts": {
+        "G1": 3715,
+        "G2M": 2881,
+        "S": 2915
+      },
+      "phase_disagreements": 0,
+      "ordered_controls": 3665,
+      "control_overlaps": 27,
+      "maximum_absolute_error": {
+        "S.Score": 0.0,
+        "G2M.Score": 0.0,
+        "CC.Difference": 0.0
+      },
+      "missing_features": [],
+      "reference_sha256": "ded914680d0ca0c0e76c7125e92f558c660ff685e6320c90f921c181c790fc15",
+      "output_sha256": {
+        "scores.tsv": "7769c04003ea46c4bb1674178acec75a33dd1f9061e68bea715782c64c58a5ef",
+        "bins.tsv": "284dd79bbfe56698efdc384c77251a37d68b5345d8ec377f0a167e8666a97f5d",
+        "features.tsv": "2775268764a66ccd92ee48f3a5f80a999a7718ad7cfbb73d7c1ac2e9a645842c",
+        "controls.tsv": "327fb2798b859b5c546edd0e65d2e5e8697aba51e7703d949c996cedab51bf89"
+      }
+    }
+  ]
+}
