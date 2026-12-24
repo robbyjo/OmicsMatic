@@ -23,9 +23,10 @@ final class MsstatsCli {
                         [--normalization equalizeMedians|none|quantile] [--rscript EXE] [--r-library DIR]
                         [--condition-class character|factor] [--timeout-seconds 86400]
             Native input is log2 protein-level intensity with Protein, RUN, GROUP, SUBJECT, LogIntensities
-            columns. Fixed-effects designs supported are one subject overall, or one run per independent
-            biological subject. Optional source counts are TotalGroupMeasurements, NumMeasuredFeature
-            and NumImputedFeature. Use dda for paired or technically replicated multi-subject designs.
+            columns. Use the same SUBJECT ID across paired conditions, a unique RUN per injection,
+            and different SUBJECT IDs for independent subjects. Native fits include paired measurements
+            and technical replicates. Inspect the per-protein model and test DF in results/models.tsv.
+            Optional counts are TotalGroupMeasurements, NumMeasuredFeature and NumImputedFeature.
             DDA requires MSstats 4.8.7 + MSstatsConvert 1.10.5 in R, and standard MSstats DDA feature columns.
             The first contrast column is Label, followed by one column per condition and signed zero-sum weights.
             DDA reads conditions as character by default. Choose factor to recreate a factor-valued R input;

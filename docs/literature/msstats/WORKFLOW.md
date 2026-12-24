@@ -2,7 +2,7 @@
 
 [Summarize peptide intensities in Java](native-summary.md) and pass the protein table directly to `msstats compare-native`. Confirm a single fraction and light label before running. Review imputation counts and missing runs. The MSstats spike-in check covers three normalization methods and 270 comparisons. The original P032 pulldown measurements remain unavailable.
 
-OmicsMatic runs the original MSstats 4.8.7 feature-processing and comparison functions through `msstats dda`. The Java `msstats compare-native` command fits fixed-effects contrasts from log₂ protein-run summaries. Both commands take a named contrast table and write `results/comparisons.tsv`. [Original MSstats package](https://bioconductor.org/packages/3.17/bioc/html/MSstats.html)
+OmicsMatic runs the original MSstats 4.8.7 feature-processing and comparison functions through `msstats dda`. The Java `msstats compare-native` command fits fixed or mixed effects from log₂ protein-run summaries. Both commands take a named contrast table and write `results/comparisons.tsv`. [Original MSstats package](https://bioconductor.org/packages/3.17/bioc/html/MSstats.html)
 
 ## From measured features
 
@@ -20,10 +20,10 @@ The available normalizations are `equalizeMedians` (default), `none` and `quanti
 
 ```sh
 java -jar "$JAR" msstats compare-native --runs dda-results/results/protein-runs.tsv \
-  --contrasts contrasts.tsv --out fixed-results
+  --contrasts contrasts.tsv --out comparison-results
 ```
 
-Each input row identifies a `Protein`, `RUN`, `GROUP` and `SUBJECT` and supplies a `LogIntensities` value. Include the original `TotalGroupMeasurements`, `NumMeasuredFeature` and `NumImputedFeature` columns to reproduce feature missingness and imputation percentages. Keep one table per normalization. The native design supports one biological subject across runs, or independent biological subjects with one run each. For paired participants or multiple technical runs per subject in a multi-subject study, use `msstats dda` with the original feature intensities and design.
+Each input row identifies a `Protein`, `RUN`, `GROUP` and `SUBJECT` and supplies a `LogIntensities` value. Include the original `TotalGroupMeasurements`, `NumMeasuredFeature` and `NumImputedFeature` columns to reproduce feature missingness and imputation percentages. Keep one table per normalization. For [paired samples and technical replicates](repeated.md), use stable biological subject IDs across conditions. Inspect `results/models.tsv` for each fit and any competing zero-variance solution.
 
 The first contrast column is `Label`. Provide one coefficient column per observed condition. Each row needs both positive and negative weights that sum to zero. In this example a positive estimate means the protein was more abundant in the treated samples.
 
@@ -36,9 +36,10 @@ Results include the log₂ fold change, SE, t statistic, residual degrees of fre
 
 ## Warnings and recovery
 
-- **SKIP3, a required file or runtime is missing.** Read `WARNINGS.md`, restore the named file, or run the pinned runtime check before retrying with a new output directory. Installing the original R runtime is optional for the Java fixed-effects command. [Runtime setup](SETUP.md)
+- **SKIP3, a required file or runtime is missing.** Read `WARNINGS.md`, restore the named file, or run the pinned runtime check before retrying with a new output directory. Installing the original R runtime is optional for the Java comparison command. [Runtime setup](SETUP.md)
 - **FAIL2, invalid or unreportable analysis.** Check the condition names, contrast weights, run identifiers, replication pattern and residual variance. For the original workflow, inspect `original.log`. Inspect diagnostic results retained for an unreportable fit.
 - **A contrast side has no observed data.** MSstats can report `oneConditionMissing`, a signed infinity and an adjusted P value of zero. Exclude these rows from significance claims. A `completeMissing` result has no estimated contrast. Loss of all measurements can also remove the protein identifier from the original result.
+- **Competing variance estimates.** Review `competingZero` fits against the original R output. The [paired benchmark](repeated.md) shows three changed adjusted decisions.
 - **Singular mixed model.** Inspect `results/models.tsv`, the fitted R object and the replicate design before interpreting uncertainty. Review finite, issue-free estimates separately from failed fits.
 
 ## Study and original comparisons

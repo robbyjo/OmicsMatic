@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Compare paired protein abundances in Java](msstats/repeated.md) with `msstats compare-native`. Check subject IDs across conditions. Inspect `competingZero` in `results/models.tsv` before interpreting adjusted P values.
+
 [Compare groups with a numeric DESeq2 Wald contrast](deseq-contrast.md) using `deseq2-tools fit --contrast weights.tsv`. Keep the design order and review any effects reset to zero in `contrast-zeros.tsv`.
 
 [Compare standardized S-LDSC effects](ldsc-taustar.md). Use tau-star.tsv for full-fit effects. P092 Figure 6 and its public scripts differ in test direction and the scope of multiple testing. Use ldsc-tools tau-star to see both decisions.

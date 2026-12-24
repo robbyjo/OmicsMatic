@@ -92,11 +92,14 @@ class MsstatsCliTest {
         assertTrue(terminal.toString().contains("Exclude these rows"));
     }
 
-    @Test void rejectsMultiSubjectRepeatedMeasures() throws Exception {
+    @Test void preservesZeroTestDegreesOfFreedomInSaturatedPairedDesign() throws Exception {
         var r = file("runs.tsv",H+"p\t1\tA\tP1\t1\np\t2\tB\tP2\t3\np\t3\tB\tP1\t4\n");
         assertEquals(2,fit(r,file("contrast.tsv",AB),"invalid"));
-        assertTrue(Files.readString(tmp.resolve("invalid/WARNINGS.md")).contains("Use msstats dda"));
-        assertFalse(Files.exists(tmp.resolve("invalid/results")));
+        assertTrue(Files.readString(tmp.resolve("invalid/WARNINGS.md")).contains("noTestDF"));
+        var fields=Files.readAllLines(tmp.resolve("invalid/results/comparisons.tsv")).get(1).split("\\t");
+        assertEquals(0, Double.parseDouble(fields[5]));
+        assertEquals("NA",fields[6]);
+        assertEquals("NA",fields[7]);
     }
 
     @Test void independentBiologicalSubjectsUseOriginalFixedEffectsModel() throws Exception {
