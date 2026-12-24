@@ -1,0 +1,153 @@
+{
+  "scope": "P191 public eMERGE models. All six weight tables. No participant genotypes or clinical validation.",
+  "article": "https://doi.org/10.1016/j.ajhg.2026.05.014",
+  "inputs": {
+    "asthma_PRS_weights.txt": {
+      "sha256": "7446db875deb97b07fc32e4abf6cb36c96dd1073d792971d648823614d43e8f9",
+      "bytes": 47115805,
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/asthma_PRS_weights.txt"
+    },
+    "ckd_PRS_weights.txt": {
+      "sha256": "a05fb8ed8332ae6bfdc8776327fdd2a66d7d071dcb94dc85926b9723e00660e4",
+      "bytes": 16858517,
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/ckd_PRS_weights.txt"
+    },
+    "coronary_heart_disease_PRS_weights.txt": {
+      "sha256": "fe7b8c82f44157b6f0503fa9a3e64669a43bc8c78db0c257e36c3d67d7d8617b",
+      "bytes": 18733762,
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/coronary_heart_disease_PRS_weights.txt"
+    },
+    "hypercholesterolemia_PRS_weights.txt": {
+      "sha256": "805fa76c7d7e6b2f79a865bf04bc13f59c3a70831a6c679ed1482926b2197a3b",
+      "bytes": 366725,
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/hypercholesterolemia_PRS_weights.txt"
+    },
+    "breast_cancer_PRS_weights.txt": {
+      "sha256": "f6f382ec008dde2beb623be3d3929f0fd3f055c6d03f0f8abc4c99fea5f2fc5c",
+      "bytes": 12954,
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/breast_cancer_PRS_weights.txt"
+    },
+    "prostate_cancer_PRS_weights.txt": {
+      "sha256": "82d2dcd57a7efefd08e124af5d0bdca84d2dd5411d2006c0f4611e38b2cd19a5",
+      "bytes": 12445,
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/prostate_cancer_PRS_weights.txt"
+    },
+    "grch37_to_grch38.over.chain.gz": {
+      "sha256": "bde476e07796562c4f4568d1fa7d292900241ef571e48030f2ac1aa7ede4c206",
+      "bytes": 224754,
+      "source": "https://storage.googleapis.com/hail-common/references/grch37_to_grch38.over.chain.gz"
+    },
+    "PGS000889.txt.gz": {
+      "sha256": "2377539a8c5f6ad72fb9ae87c0ecc9fff2112ddfb8bf841675c36d1a6ad0f41e",
+      "bytes": 77434,
+      "source": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000889/ScoringFiles/PGS000889.txt.gz"
+    },
+    "hg38.fa.gz": {
+      "source": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz",
+      "bytes": 983659424,
+      "sha256": "c1dd87068c254eb53d944f71e51d1311964fce8de24d6fc0effc9c61c01527d4",
+      "uncompressed_sha256": "5be01555d98347fdb3714dc84c6f77c9d8bc774adcf32c6f7a8fa06f5baf5e51"
+    }
+  },
+  "controls": {
+    "hail": "0.2.130",
+    "packages": {
+      "pyspark": "3.3.4",
+      "pandas": "2.2.3",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4",
+      "hail": "0.2.130"
+    },
+    "java": "openjdk version \"11.0.33.1\" 2026-11-17",
+    "comparison": "Ordered SHA-256 over data row, source chromosome and position, target contig, position and strand. NA for missing. Allele decisions evaluated independently.",
+    "verifier_sha256": "23933f654398b150c69bf919caa3ec6523d6af8a9f28cdf2ab1158c50b551b93",
+    "reference_sha256": "eb51cc8db37b8f88be2cc2b28d965d2b30fbb73224aaf00a2aac81563c537f7f",
+    "original_study_reproduced": false
+  },
+  "policies": {
+    "negative": "complement",
+    "indels": "anchor",
+    "min_match": 0.95
+  },
+  "results": {
+    "models": {
+      "asthma": {
+        "input": 985837,
+        "exported": 985465,
+        "excluded": 372,
+        "events": {
+          "MATCH": 984992,
+          "UNMAPPED": 343,
+          "COMPLEMENTED": 473,
+          "NONPRIMARY": 28,
+          "REFERENCE_MISMATCH": 1
+        },
+        "column_disagreements": 0,
+        "hail_projection_sha256": "a9f001dc09165f1559dc31ccefc7801ebc3f352f678917e02eba1a084e7324b3"
+      },
+      "ckd": {
+        "input": 471316,
+        "exported": 471063,
+        "excluded": 253,
+        "events": {
+          "MATCH": 470118,
+          "UNMAPPED": 197,
+          "COMPLEMENTED": 945,
+          "NONPRIMARY": 56
+        },
+        "column_disagreements": 0,
+        "hail_projection_sha256": "53242e50c82dfa915500d435d5e987703ef2ec37c88837dc24a8ec948735042e"
+      },
+      "coronary_heart_disease": {
+        "input": 460482,
+        "exported": 460482,
+        "excluded": 0,
+        "events": {
+          "MATCH": 460482
+        },
+        "column_disagreements": 0,
+        "hail_projection_sha256": "915f4d5f6f39ee316f3aa9c4bf864517d7962a232a767e1b1a7998d1e8daa489"
+      },
+      "hypercholesterolemia": {
+        "input": 9009,
+        "exported": 9008,
+        "excluded": 1,
+        "events": {
+          "MATCH": 9005,
+          "COMPLEMENTED": 3,
+          "UNMAPPED": 1
+        },
+        "column_disagreements": 5376,
+        "hail_projection_sha256": "313578ab922af088b749923a240ca86870ec8cc3b365fa2bf06f9cf8258e93be"
+      },
+      "breast_cancer": {
+        "input": 309,
+        "exported": 308,
+        "excluded": 1,
+        "events": {
+          "MATCH": 261,
+          "REVIEW_ANCHOR": 47,
+          "REVERSE_INDEL": 1
+        },
+        "column_disagreements": 0,
+        "hail_projection_sha256": "9dcd210167f935d2ebf8cba90beb7ff296d8b5497ab17b065a3a84a96858aebd"
+      },
+      "prostate_cancer": {
+        "input": 269,
+        "exported": 269,
+        "excluded": 0,
+        "events": {
+          "MATCH": 246,
+          "REVIEW_ANCHOR": 22,
+          "COMPLEMENTED": 1
+        },
+        "column_disagreements": 0,
+        "hail_projection_sha256": "5d2612814a8895880a8bfee77647d89168228a875bec804fb29db076e1e54501"
+      }
+    },
+    "synthetic_loci": 12,
+    "synthetic_scores": 18,
+    "target_sha256": "5be01555d98347fdb3714dc84c6f77c9d8bc774adcf32c6f7a8fa06f5baf5e51",
+    "pgs000889_exact_matches": 9009
+  }
+}

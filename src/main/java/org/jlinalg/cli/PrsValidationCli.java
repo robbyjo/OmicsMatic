@@ -28,16 +28,17 @@ final class PrsValidationCli {
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")) {
-            out.print(HELP + PrsDcm.HELP + PrsComparison.HELP + AouPrsCli.HELP + PrsCalibration.HELP);
+            out.print(HELP + PrsDcm.HELP + PrsComparison.HELP + EmergeWeights.HELP + AouPrsCli.HELP + PrsCalibration.HELP);
             return 0;
         }
         try {
+            if (args[0].equals("emerge")) return EmergeWeights.run(args,out,err);
             if (args[0].equals("aouprs")) return AouPrsCli.run(args,out,err);
             if (args[0].equals("calibrate")) return PrsCalibration.run(args,out,err);
             if (args[0].equals("compare")) return PrsComparison.run(args,out,err);
             if (args[0].equals("dcm")) return PrsDcm.run(args,out,err);
             boolean reported = args[0].equals("reported");
-            if (!reported && !args[0].equals("evaluate")) throw new IllegalArgumentException("Use evaluate, reported, compare, dcm, aouprs or calibrate");
+            if (!reported && !args[0].equals("evaluate")) throw new IllegalArgumentException("Use evaluate, reported, compare, dcm, emerge, aouprs or calibrate");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), reported
                     ? Set.of("input","out","case-rule") : Set.of("input","out","case-rule","scores"));
             return VariantScoreAnalysis.execute("prs-validation",args[0],opts,out,err,

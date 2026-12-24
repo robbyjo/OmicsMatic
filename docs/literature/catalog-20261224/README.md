@@ -16,6 +16,8 @@ The [published methods](https://doi.org/10.1016/j.ajhg.2026.05.014) of Biji et a
 2. [AoUPRS](https://github.com/AhmedMKhattab/AoUPRS) used whole-genome sequencing data to calculate six raw polygenic scores after removing relatives. The earlier summary mentioned the library inside the Hail description. This edition adds one observation for scoring. The paper does not identify an AoUPRS release.
 3. [Calibration in Java](../prs-calibration.md) starts with those raw sums and the supplied ancestry PCs. The [authors’ notebook](https://github.com/asgarilab/SDoH-GeneticRisk-Biobank-MCA/blob/1067e192b0fb6182ec2f8f58bf1eb282e0090cfb/h_analysis_of_survey_data_and_regressions.ipynb) reads previously calculated results.
 
+[Lift the six eMERGE models](../emerge-weights.md) from GRCh37 to GRCh38 for P191. Review excluded sites and indels before using the weights. The verified hypercholesterolemia model uses column 2 for the effect allele.
+
 **[Calculate raw scores in Java](../aouprs.md)** with prepared GRCh38 weights and matching genotype rows. Choose the mode according to the original call representation. Review missing calls, multiallelic sites, repeated positions and coverage before calibration. Keep individual results private.
 
 ## Search locally

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Lift the six eMERGE models](emerge-weights.md) from GRCh37 to GRCh38 for P191. Review excluded sites and indels before using the weights. The verified hypercholesterolemia model uses column 2 for the effect allele.
+
 [Calculate raw scores in Java](aouprs.md) for P191 using one prepared table or all six. Confirm whether missing genotypes were sparse reference calls and review locus coverage before [calibration](prs-calibration.md).
 
 [Check duplicate samples within ADC](adc-duplicates.md) using P130’s visit and missingness rules. Review the two ID transformations before renaming samples. **Never use the 01b output as a PLINK removal list.**
