@@ -9,9 +9,9 @@ import org.jlinalg.genetics.RegenieInputs;
 import static org.jlinalg.cli.FollowupSupport.required;
 import static org.jlinalg.cli.VariantScoreAnalysis.output;
 
-/** Bind previously determined allele memberships to the BED actually used in a burden test. */
+/** Bind previously determined allele memberships to the BED actually used in a set test. */
 final class RegenieFive {
-    static final Set<String> FLAGS = Set.of("five-votes", "five-masks", "five-bins");
+    static final Set<String> FLAGS = Set.of("five-votes", "five-masks", "five-bins", "five-vc-bin");
     private record Allele(int chr, int pos, String ref, String alt) {}
     private record Link(String id, long index) {}
     private record Selection(Allele allele, String transcript, int line, String category, long bits) {}
@@ -27,6 +27,7 @@ final class RegenieFive {
         for (String key : List.of("annotations", "set-list", "masks", "aaf-bins", "site-maf-lt"))
             if (o.containsKey(key))
                 throw new IOException("Remove --" + key + " when using fixed --five-votes memberships");
+        RegenieFiveCutoff.prepare(o);
         trait.keySet().removeAll(FLAGS);
         if (!o.containsKey("model")) trait.remove("genome-build");
     }
@@ -48,7 +49,7 @@ final class RegenieFive {
         Path root = Path.of(required(o, "five-votes")).toAbsolutePath().normalize();
         var audit = new RegenieFiveAudit(root, build, hashes, manifest, warnings);
         var masks = select(o, "five-masks", RegenieFiveAudit.MASKS);
-        var bins = select(o, "five-bins", audit.bins);
+        var bins = RegenieFiveCutoff.select(o, select(o, "five-bins", audit.bins));
         var matched = new RegenieFive();
         audit.replay(masks, bins, matched::accept);
         if (matched.genes.isEmpty()) throw new IOException("No positive memberships. Review source counts.tsv and mask selection");
@@ -61,7 +62,10 @@ final class RegenieFive {
         warnings.add("ALLELE CHECK. Verify BIM reference order and genome build independently. "
                 + "Review five-join.tsv. Set position is the first selected genomic position. "
                 + matched.unused + " input rows belong to no requested group. "
-                + "Check sites.tsv and excluded.tsv for analysis-sample exclusions.");
+                + (o.containsKey("five-vc-bin")
+                   ? "Check membership.tsv and excluded.tsv in each analysis directory. "
+                     + "Observed counts determine collapse and weights within the fixed variance bin."
+                   : "Check sites.tsv and excluded.tsv for analysis-sample exclusions."));
         // Only the fixed bitset is used for membership. Preserve the existing mask iteration order.
         var definitions = new LinkedHashMap<String,Set<String>>();
         for (String mask : masks) definitions.put(mask, Set.of());
@@ -76,7 +80,7 @@ final class RegenieFive {
         }
         String chr = GwasCatalogTables.chrom(row.field("chrom"));
         if (chr == null || !Character.isDigit(chr.charAt(0)))
-            throw row.invalid("Native burdens require autosomes 1-22. Prepare an autosomal vote run");
+            throw row.invalid("Native set tests require autosomes 1-22. Prepare an autosomal vote run");
         var allele = new Allele(Integer.parseInt(chr), Integer.parseInt(row.field("pos")),
                 row.field("ref"), row.field("alt"));
         requiredSites.put(allele, null);

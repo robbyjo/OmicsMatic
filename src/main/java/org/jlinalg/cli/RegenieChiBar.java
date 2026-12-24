@@ -15,6 +15,8 @@ import org.apache.commons.math3.random.SobolSequenceGenerator;
 final class RegenieChiBar {
     private RegenieChiBar() {}
 
+    static final int MAX_RANK = 35;
+
     // Positive diagonal scaling leaves the signs and conditional orthant probabilities unchanged.
     private static double[][] correlation(double[][] a) throws IOException {
         int n = a.length;
@@ -81,35 +83,36 @@ final class RegenieChiBar {
     /** Ascending degrees of freedom, including the atom at zero. */
     static double[] weights(double[][] gram, int draws, Subsets rng) throws IOException {
         int n = gram.length;
-        if (n < 1 || n > 20 || draws < 1 || draws > 1024)
-            throw new IOException("SBAT requires rank 1 to 20 and --sbat-draws 1 to 1024");
+        if (n < 1 || n > MAX_RANK || draws < 1 || draws > 1024)
+            throw new IOException("SBAT requires rank 1 to " + MAX_RANK + " and --sbat-draws 1 to 1024");
         double[][] g = correlation(gram);
         double[][] v = correlation(factor(g).getSolver().getInverse().getData());
-        int all = (1 << n) - 1;
+        long all = (1L << n) - 1;
         double[] w = new double[n+1];
         boolean[] sampled = new boolean[n+1];
         w[0] = orthant(g);
         w[n] = orthant(v);
         double fixed = w[0] + w[n], estimated = 0;
-        int total = 1;
+        // C(35,17) = 4,537,567,650. The recurrence also needs the product before division.
+        long total = 1;
         for (int k = 1; k < n; k++) {
             total = total * (n-k+1) / k;
             sampled[k] = total > draws;
-            int count = Math.min(total, draws);
-            int bits = (1 << k) - 1;
-            for (int i = 0; i < count; i++) {
+            long count = Math.min(total, draws);
+            long bits = (1L << k) - 1;
+            for (long i = 0; i < count; i++) {
                 if (sampled[k]) {
                     // Floyd sampling, without replacement within a draw.
                     bits = 0;
                     for (int j = n-k; j < n; j++) {
-                        int bit = 1 << rng.nextInt(j+1);
-                        bits |= (bits & bit) == 0 ? bit : 1 << j;
+                        long bit = 1L << rng.nextInt(j+1);
+                        bits |= (bits & bit) == 0 ? bit : 1L << j;
                     }
                 }
                 // V_SS conditional on T equals the inverse principal block G_SS^{-1}.
                 w[k] += inverseOrthant(g, bits) * inverseOrthant(v, all ^ bits);
                 if (!sampled[k]) {
-                    int low = bits & -bits, next = bits + low;
+                    long low = bits & -bits, next = bits + low;
                     bits = next | (((bits ^ next) >>> 2) / low);
                 }
             }
@@ -128,15 +131,16 @@ final class RegenieChiBar {
         return w;
     }
 
-    private static double inverseOrthant(double[][] src, int bits) throws IOException {
-        int n = Integer.bitCount(bits);
+    private static double inverseOrthant(double[][] src, long bits) throws IOException {
+        int n = Long.bitCount(bits);
         if (n == 1) return .5;
         double[][] block = new double[n][n];
         int i = 0;
-        for (int a = bits; a != 0; a &= a-1) {
+        for (long a = bits; a != 0; a &= a-1) {
             int j = 0;
-            for (int b = bits; b != 0; b &= b-1)
-                block[i][j++] = src[Integer.numberOfTrailingZeros(a)][Integer.numberOfTrailingZeros(b)];
+            int row = Long.numberOfTrailingZeros(a);
+            for (long b = bits; b != 0; b &= b-1)
+                block[i][j++] = src[row][Long.numberOfTrailingZeros(b)];
             i++;
         }
         return orthant(correlation(factor(block).getSolver().getInverse().getData()));
@@ -180,7 +184,7 @@ final class RegenieChiBar {
     private static final class Points {
         static final double[][] SOBOL = new double[2048][];
         static {
-            var generator = new SobolSequenceGenerator(19);
+            var generator = new SobolSequenceGenerator(MAX_RANK - 1);
             generator.nextVector(); // skip the corner
             for (int i = 0; i < SOBOL.length; i++) SOBOL[i] = generator.nextVector();
         }

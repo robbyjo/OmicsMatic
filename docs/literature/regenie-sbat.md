@@ -1,5 +1,7 @@
 # Quantitative joint gene tests with REGENIE predictions
 
+For [fixed five-predictor masks](regenie-five-joint.md), select a source bin for variance tests. **Check dependent masks.** Tied pivots can change SBAT and GENE_P. Compare the retained columns with upstream --sbat-verbose before interpreting sensitive results.
+
 Use `regenie-tools --method rgc-java` to test a gene across functional masks and allele-frequency bins for one quantitative trait. Start with a matched leave-one-chromosome-out (LOCO) fit and autosomal PLINK BED hard calls. The Java step runs offline. Use the [original fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) for step 1.
 
 **Check the fit before interpreting a score.** Confirm the trait, transformation, assembly, participant IDs, covariates, counted allele and LOCO scale. A sealed model provides file hashes. Direct LOCO inputs require your own provenance checks. `--allele-order last` uses the last BIM allele as reference and counts the first. Reversing them can change both singleton membership and the genes analyzed.
@@ -44,7 +46,7 @@ java -jar omicsmatic.jar regenie-tools --method rgc-java --genotypes example_3ch
 
 **NUMERICAL SBAT WEIGHTS** flags numerical integration or subset sampling. The implementation uses analytic orthant probabilities up to dimension three, quadrature in dimensions four and five, and a deterministic antithetic Sobol rule above five. For each subset size, all subsets are enumerated if their count fits `--sbat-draws` (default 10, range 1–1024). Otherwise the analysis samples subsets using a shared seeded stream (default 17). Keep set order fixed for replay. Increase the draw count and vary the seed to check sampling sensitivity. The upstream integrator differs. Confirm sensitive results there, especially for high rank or nearly dependent masks.
 
-**SKIP3** means a prerequisite is missing. Restore the named input or obtain the runtime where permitted. **FAIL2** means the analysis failed. Check model integrity, inputs, rank, options and memory, then retry in a fresh directory. The Java path requires rank 1–20 and positive residual degrees of freedom. Use the upstream method for unsupported settings, including custom groups and binary traits. Failed runs with a writable output directory retain the warning and status files and withhold result tables.
+**SKIP3** means a prerequisite is missing. Restore the named input or obtain the runtime where permitted. **FAIL2** means the analysis failed. Check model integrity, inputs, rank, options and memory, then retry in a fresh directory. The Java path requires rank 1–35 and positive residual degrees of freedom. Use the upstream method for unsupported settings, including custom groups and binary traits. Failed runs with a writable output directory retain the warning and status files and withhold result tables.
 
 ## Reproduce the comparison
 

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-joint.md), select one exact source bin. Check retained masks when rank decreases. Tied pivots can change SBAT and GENE_P.
+
 [Use fixed five-predictor masks in REGENIE](regenie-five.md) for quantitative and binary burdens. Verify BIM allele order and the intended frequency stratum before testing.
 
 [Build seven gene-test masks](missense-five.md) from five precomputed predictions for P127 and P152. Choose the frequency profile and resolve missing calls before testing.

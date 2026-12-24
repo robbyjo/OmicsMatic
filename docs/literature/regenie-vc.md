@@ -1,5 +1,7 @@
 # Quantitative SKAT, SKAT-O and ACAT-V with REGENIE predictions
 
+To use [fixed five-predictor memberships](regenie-five-joint.md), choose an exact source label with --five-vc-bin in place of the numeric cutoff. Keep the complete voting directory.
+
 Use `regenie-tools --method vc-java` for gene tests of one quantitative phenotype. Java reads existing leave-one-chromosome-out (LOCO) predictions and annotated PLINK BED hard calls on autosomes 1–22. Use [the fit adapter](omics-2023-2026/REGENIE_WORKFLOWS.md) if you need step 1. No REGENIE installation is required for the Java analysis itself.
 
 **Check the reference allele, phenotype transformation and sample alignment before testing.** `--allele-order last` designates the last BIM allele as reference and counts the first. External predictions must use matching participants, genome build, covariates and trait preprocessing. Use a sealed single-trait model for automatic file-integrity checks. See [quantitative inputs](regenie-qt.md) and [set, annotation and mask formats](regenie-burden.md).

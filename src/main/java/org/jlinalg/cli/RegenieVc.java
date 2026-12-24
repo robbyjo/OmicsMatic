@@ -107,11 +107,15 @@ final class RegenieVc {
             throw new IOException("Use --combine-masks acat or omit the option for individual masks only");
         int threshold = FollowupSupport.integer(o, "vc-mac-thr", 10, 0, Integer.MAX_VALUE);
         var inputs = new HashMap<>(o);
-        inputs.put("aaf-bins", required(o, "vc-max-aaf"));
+        boolean fixed = o.containsKey("five-votes");
+        if (!fixed) inputs.put("aaf-bins", required(o, "vc-max-aaf"));
         inputs.put("mask-rule", "max");
-        var masks = joint == null ? RegenieMasks.read(inputs, bed, hashes, warnings) : joint.varianceMasks();
-        if (masks.bins().size() != 2) throw new IOException("Provide a single --vc-max-aaf cutoff");
-        var bin = masks.bins().get(1);
+        var masks = joint != null ? joint.varianceMasks(fixed)
+                : fixed ? RegenieFive.read(inputs, bed, hashes, dir, manifest, warnings)
+                : RegenieMasks.read(inputs, bed, hashes, warnings);
+        if (!fixed && masks.bins().size() != 2) throw new IOException("Provide a single --vc-max-aaf cutoff");
+        var source = fixed ? RegenieFiveCutoff.of(masks, o) : null;
+        var bin = fixed ? source.bin() : masks.bins().get(1);
         int n = data.indices().length;
         var basis = RegenieQt.basis(data.covariates(), n);
         RegenieQt.quantitative(data, basis, manifest, warnings);
@@ -142,7 +146,9 @@ final class RegenieVc {
                     RegenieQt.project(residual, basis);
                 }
                 var byTest = new TreeMap<String,Map<String,Double>>();
+                int maskIndex = 0;
                 for (var mask : masks.definitions().entrySet()) {
+                    int index = maskIndex++;
                     String allele = mask.getKey() + "." + bin.label();
                     String id = gene.name() + "." + allele;
                     Arrays.fill(max, (byte)-1);
@@ -150,7 +156,7 @@ final class RegenieVc {
                     boolean hasRare = false;
                     var cols = new ArrayList<Column>();
                     for (var site : gene.sites()) {
-                        if (!mask.getValue().contains(site.category())) continue;
+                        if (fixed ? !source.includes(site, index) : !mask.getValue().contains(site.category())) continue;
                         bytes.seek(3L + site.index()*packed.length);
                         bytes.readFully(packed);
                         int observed = 0;
@@ -167,7 +173,7 @@ final class RegenieVc {
                             continue;
                         }
                         double aaf = ac/(2.0*observed);
-                        boolean literal = aaf <= bin.cutoff();
+                        boolean literal = fixed || aaf <= bin.cutoff();
                         boolean collapse = ac <= threshold;
                         boolean flip = aaf > .5;
                         // The eligibility mask accumulates singleton carriers, but a separate
@@ -252,7 +258,8 @@ final class RegenieVc {
                     + "than defined. These rows alone cannot establish GENE_P.");
         }
         manifest.put("vc_tests", String.join(",", requested));
-        manifest.put("vc_max_aaf", bin.cutoff());
+        if (fixed) manifest.put("five_vc_bin", bin.label());
+        else manifest.put("vc_max_aaf", bin.cutoff());
         manifest.put("vc_mac_threshold", threshold);
         manifest.put("loco_scales", scales);
         manifest.put("tested", tested);

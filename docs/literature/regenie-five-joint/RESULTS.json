@@ -1,0 +1,650 @@
+{
+  "scope": "Fixed P127 and P152 memberships on synthetic genotypes, with independently prepared REGENIE sets. No UK Biobank data or study estimates.",
+  "jar_sha256": {
+    "public": "fbfa46c1a13ffe321678d8715c42638a60ad2301399c394d7d1c23df986e2d44",
+    "cumulative": "f900cf55f1bfc120a8c552b4421aef6c61ed79b33e4eec2bb9030ee0dd458e1d"
+  },
+  "selected_tests_per_build": 599,
+  "offline_tests": true,
+  "comparison": {
+    "absolute_tolerance": 1e-10,
+    "burden_scores": 280,
+    "cases": {
+      "joint-first": {
+        "burden_scores": 70,
+        "collapsed": 20,
+        "empty_masks": [],
+        "five_vc_bin": "LE_0.01",
+        "g1_basis": {
+          "final_pivot_norm_squared": "614448/1913159",
+          "final_ties": [
+            "G1.all.LE_0.001",
+            "G1.five.LE_0.005",
+            "G1.five.LE_0.01",
+            "G1.plof.LE_0.0001",
+            "G1.plof.LE_0.001",
+            "G1.plof.LE_0.005",
+            "G1.plof.LE_0.01",
+            "G1.plof_any.LE_0.0001"
+          ],
+          "java_only": [
+            "G1.plof_any.LE_0.0001"
+          ],
+          "rank": 10,
+          "upstream_only": [
+            "G1.five.LE_0.01"
+          ]
+        },
+        "gene_p": 2,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {
+            "CHISQ": 0.05872037954902026,
+            "LOG10P": 0.023000969567953666
+          },
+          "scores": {
+            "A1FREQ": 0.0,
+            "BETA": 5.994212477844485e-05,
+            "CHISQ": 4.861419139468026e-06,
+            "LOG10P": 4.468913920474549e-06,
+            "SE": 4.9995928158352854e-05
+          }
+        },
+        "outside_tolerance": [
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.34230928313151304,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.299155
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.2529773798808461,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.233281
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.20456766985631647,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.177488
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.18637969074175337,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.171636
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.5578923795490203,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.499172
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.34188296956795367,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.318882
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.1622294303223505,
+            "test": "GENE_P",
+            "upstream": 0.157156
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.16297235652321,
+            "test": "GENE_P",
+            "upstream": 0.160027
+          }
+        ],
+        "same_basis_replay": {
+          "columns": 10,
+          "max_absolute_error": {
+            "CHISQ": 0.0008590489283801239,
+            "LOG10P": 0.0003480787913309469
+          },
+          "recombined_gene_log10p_error": 5.3287617533814835e-05,
+          "sbat_rows": 3
+        },
+        "scores": 126,
+        "threshold": 17,
+        "variance_memberships": 46,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "joint-last": {
+        "burden_scores": 70,
+        "collapsed": 0,
+        "empty_masks": [],
+        "five_vc_bin": "LE_0.005",
+        "g1_basis": {
+          "final_pivot_norm_squared": "614448/1913159",
+          "final_ties": [
+            "G1.all.LE_0.001",
+            "G1.five.LE_0.005",
+            "G1.five.LE_0.01",
+            "G1.plof.LE_0.0001",
+            "G1.plof.LE_0.001",
+            "G1.plof.LE_0.005",
+            "G1.plof.LE_0.01",
+            "G1.plof_any.LE_0.0001"
+          ],
+          "java_only": [
+            "G1.plof_any.LE_0.0001"
+          ],
+          "rank": 10,
+          "upstream_only": [
+            "G1.five.LE_0.01"
+          ]
+        },
+        "gene_p": 2,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {
+            "CHISQ": 0.05872037954902026,
+            "LOG10P": 0.023000969567953666
+          },
+          "scores": {
+            "A1FREQ": 0.0,
+            "BETA": 5.994212477844485e-05,
+            "CHISQ": 4.861419139468026e-06,
+            "LOG10P": 4.468913920474549e-06,
+            "SE": 4.9995928158352854e-05
+          }
+        },
+        "outside_tolerance": [
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.34230928313151304,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.299155
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.2529773798808461,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.233281
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.20456766985631647,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.177488
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.18637969074175337,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.171636
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.5578923795490203,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.499172
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.34188296956795367,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.318882
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.25307302367121876,
+            "test": "GENE_P",
+            "upstream": 0.24468
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.21118171278549677,
+            "test": "GENE_P",
+            "upstream": 0.207016
+          }
+        ],
+        "same_basis_replay": {
+          "columns": 10,
+          "max_absolute_error": {
+            "CHISQ": 0.0008590489283801239,
+            "LOG10P": 0.0003480787913309469
+          },
+          "recombined_gene_log10p_error": 7.587225381233687e-05,
+          "sbat_rows": 3
+        },
+        "scores": 126,
+        "threshold": 0,
+        "variance_memberships": 40,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "overlap-first": {
+        "burden_scores": 70,
+        "collapsed": 10,
+        "empty_masks": [],
+        "five_vc_bin": "LE_0.01",
+        "g1_basis": {
+          "final_pivot_norm_squared": "136/331",
+          "final_ties": [
+            "G1.five.LE_0.005",
+            "G1.five.LE_0.01",
+            "G1.plof.LE_0.0001",
+            "G1.plof.LE_0.001",
+            "G1.plof.LE_0.005",
+            "G1.plof.LE_0.01",
+            "G1.plof_five.LE_0.0001",
+            "G1.plof_five.LE_0.001"
+          ],
+          "java_only": [
+            "G1.plof_any.LE_0.0001"
+          ],
+          "rank": 11,
+          "upstream_only": [
+            "G1.all.LE_0.001"
+          ]
+        },
+        "gene_p": 2,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {
+            "CHISQ": 0.04115800548685111,
+            "LOG10P": 0.014688741850092224
+          },
+          "scores": {
+            "A1FREQ": 0.0,
+            "BETA": 5.994212477844485e-05,
+            "CHISQ": 4.91511226963226e-06,
+            "LOG10P": 4.468913920474549e-06,
+            "SE": 4.9995928158352854e-05
+          }
+        },
+        "outside_tolerance": [
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.4025722211442604,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.426126
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.27920928976867265,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.289125
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.2084982828399096,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.217789
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.18846052384384587,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.193325
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.7207209945131489,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.761879
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.40240625814990777,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.417095
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.21885943025944707,
+            "test": "GENE_P",
+            "upstream": 0.220789
+          }
+        ],
+        "same_basis_replay": {
+          "columns": 11,
+          "max_absolute_error": {
+            "CHISQ": 0.0008784929797202023,
+            "LOG10P": 0.00036274400681651775
+          },
+          "recombined_gene_log10p_error": 7.039557390992046e-05,
+          "sbat_rows": 3
+        },
+        "scores": 126,
+        "threshold": 17,
+        "variance_memberships": 46,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "overlap-last": {
+        "burden_scores": 70,
+        "collapsed": 0,
+        "empty_masks": [],
+        "five_vc_bin": "LE_0.005",
+        "g1_basis": {
+          "final_pivot_norm_squared": "136/331",
+          "final_ties": [
+            "G1.five.LE_0.005",
+            "G1.five.LE_0.01",
+            "G1.plof.LE_0.0001",
+            "G1.plof.LE_0.001",
+            "G1.plof.LE_0.005",
+            "G1.plof.LE_0.01",
+            "G1.plof_five.LE_0.0001",
+            "G1.plof_five.LE_0.001"
+          ],
+          "java_only": [
+            "G1.plof_any.LE_0.0001"
+          ],
+          "rank": 11,
+          "upstream_only": [
+            "G1.all.LE_0.001"
+          ]
+        },
+        "gene_p": 2,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {
+            "CHISQ": 0.04115800548685111,
+            "LOG10P": 0.014688741850092224
+          },
+          "scores": {
+            "A1FREQ": 0.0,
+            "BETA": 5.994212477844485e-05,
+            "CHISQ": 4.91511226963226e-06,
+            "LOG10P": 4.468913920474549e-06,
+            "SE": 4.9995928158352854e-05
+          }
+        },
+        "outside_tolerance": [
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.4025722211442604,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.426126
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.27920928976867265,
+            "test": "ADD-BURDEN-SBAT",
+            "upstream": 0.289125
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.2084982828399096,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.217789
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.18846052384384587,
+            "test": "ADD-BURDEN-SBAT_POS",
+            "upstream": 0.193325
+          },
+          {
+            "field": "CHISQ",
+            "gene": "G1",
+            "java": 0.7207209945131489,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.761879
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.40240625814990777,
+            "test": "ADD-BURDEN-SBAT_NEG",
+            "upstream": 0.417095
+          },
+          {
+            "field": "LOG10P",
+            "gene": "G1",
+            "java": 0.1987122269183122,
+            "test": "GENE_P",
+            "upstream": 0.20043
+          }
+        ],
+        "same_basis_replay": {
+          "columns": 11,
+          "max_absolute_error": {
+            "CHISQ": 0.0008784929797202023,
+            "LOG10P": 0.00036274400681651775
+          },
+          "recombined_gene_log10p_error": 6.238699330060604e-05,
+          "sbat_rows": 3
+        },
+        "scores": 126,
+        "threshold": 0,
+        "variance_memberships": 40,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "p127-meta-first": {
+        "burden_scores": 0,
+        "collapsed": 6,
+        "empty_masks": [
+          "G2.all.LT_0.005"
+        ],
+        "five_vc_bin": "LT_0.005",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 4.994559576587676e-06,
+            "LOG10P": 4.487725039803436e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 39,
+        "threshold": 17,
+        "variance_memberships": 26,
+        "variance_scores": 39,
+        "zero_only": true
+      },
+      "p127-meta-last": {
+        "burden_scores": 0,
+        "collapsed": 0,
+        "empty_masks": [],
+        "five_vc_bin": "LT_0.01",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 3.821599629638683e-06,
+            "LOG10P": 4.468913920474549e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 42,
+        "threshold": 0,
+        "variance_memberships": 44,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "p127-regenie-first": {
+        "burden_scores": 0,
+        "collapsed": 4,
+        "empty_masks": [
+          "G2.all.LT_0.001"
+        ],
+        "five_vc_bin": "LT_0.001",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 4.994559576587676e-06,
+            "LOG10P": 4.487725039803436e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 39,
+        "threshold": 17,
+        "variance_memberships": 24,
+        "variance_scores": 39,
+        "zero_only": true
+      },
+      "p127-regenie-last": {
+        "burden_scores": 0,
+        "collapsed": 0,
+        "empty_masks": [],
+        "five_vc_bin": "LT_0.01",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 3.821599629638683e-06,
+            "LOG10P": 4.468913920474549e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 42,
+        "threshold": 0,
+        "variance_memberships": 44,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "p152-methods-first": {
+        "burden_scores": 0,
+        "collapsed": 14,
+        "empty_masks": [],
+        "five_vc_bin": "LE_0.005",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 4.836594385659865e-06,
+            "LOG10P": 4.468913920474549e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 42,
+        "threshold": 17,
+        "variance_memberships": 40,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "p152-methods-last": {
+        "burden_scores": 0,
+        "collapsed": 0,
+        "empty_masks": [],
+        "five_vc_bin": "LE_0.01",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 4.25869899123299e-06,
+            "LOG10P": 4.468913920474549e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 42,
+        "threshold": 0,
+        "variance_memberships": 46,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "p152-results-first": {
+        "burden_scores": 0,
+        "collapsed": 4,
+        "empty_masks": [],
+        "five_vc_bin": "LT_0.001",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 4.972487192222985e-06,
+            "LOG10P": 4.668206978974965e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 42,
+        "threshold": 17,
+        "variance_memberships": 30,
+        "variance_scores": 42,
+        "zero_only": false
+      },
+      "p152-results-last": {
+        "burden_scores": 0,
+        "collapsed": 0,
+        "empty_masks": [],
+        "five_vc_bin": "LT_0.01",
+        "g1_basis": {},
+        "gene_p": 0,
+        "max_absolute_error": {
+          "sbat_and_gene_p": {},
+          "scores": {
+            "CHISQ": 3.821599629638683e-06,
+            "LOG10P": 4.468913920474549e-06
+          }
+        },
+        "outside_tolerance": [],
+        "scores": 42,
+        "threshold": 0,
+        "variance_memberships": 44,
+        "variance_scores": 42,
+        "zero_only": false
+      }
+    },
+    "collapsed": 58,
+    "executable_sha256": "f5436f32547184fbfbd80e1b2bb484003ab37208442e6a0c9c8ddc848cd92b76",
+    "gene_p": 8,
+    "outside_tolerance_rows": 16,
+    "rejected_changed_file": 2,
+    "rejected_conflict": 2,
+    "rejected_inconsistent_bins": 2,
+    "relative_tolerance": 5.1e-06,
+    "sbat_and_gene_p_absolute_tolerance": {
+      "CHISQ": 0.005,
+      "LOG10P": 0.001
+    },
+    "scope": "Synthetic autosomal quantitative tests on BED with zero offsets.",
+    "scores": 834,
+    "skipped_missing": 3,
+    "source": "https://github.com/rgcgithub/regenie/tree/v4.1.3",
+    "subjects": 500,
+    "variance_memberships": 470,
+    "variance_scores": 498,
+    "version": "4.1.3",
+    "within_tolerance_rows": 818
+  },
+  "verifier_sha256": "e91f6535d9bcbc23846fc6fe26c7ea58aa24508d369758dc78dd05d5eebd1f18",
+  "comparison_sha256": "7d31c1f661120d09d034781319ab49977ad3b4f99a2721ff1ab4c0460d054caf",
+  "matched_public_and_cumulative": true,
+  "compared_outputs": 281,
+  "reference_method": "Standalone variance tests use literal sets. Joint tests use matched AAF bins and singleton flags. Exact Gram matrix checks and independent SBAT refits on retained columns test sensitivity to tied QR pivots.",
+  "warning": "16 of 834 original scores differ beyond tolerance. Check SBAT and GENE_P when retained masks differ. The separate same-basis replay preserves the original comparisons.",
+  "original_versions_verified": false,
+  "original_associations_reproduced": false
+}

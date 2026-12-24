@@ -61,7 +61,7 @@ final class RegenieQt {
                 var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o)
                         : burden && binary ? RegenieBtBurden.traitOptions(o)
                         : burden ? RegenieMasks.traitOptions(o) : o;
-                if (burden) RegenieFive.prepare(o, trait);
+                if (burden || vc || joint) RegenieFive.prepare(o, trait);
                 var panel = RegenieImputation.read(o, bed, hashes, manifest, warnings);
                 var data = RegenieQtData.read(trait, bed, dir, hashes, warnings, panel);
                 manifest.put("engine", joint ? "Java REGENIE quantitative RGC gene tests"

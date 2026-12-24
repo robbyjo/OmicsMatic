@@ -48,15 +48,22 @@ final class RegenieGene {
                     List<String> warnings) throws IOException {
         int draws = integer(o, "sbat-draws", 10, 1, 1024);
         int seed = integer(o, "seed", 17, 0, Integer.MAX_VALUE);
-        var bins = RegenieMasks.cutoffs(required(o, "vc-max-aaf"));
-        if (bins.size() != 2) throw new IOException("Provide a single --vc-max-aaf cutoff");
-        var cutoff = bins.get(1);
         var inputs = new HashMap<>(o);
-        String csv = required(o, "aaf-bins");
-        if (!RegenieMasks.cutoffs(csv).contains(cutoff))
-            inputs.put("aaf-bins", csv + "," + o.get("vc-max-aaf"));
         inputs.put("mask-rule", "max");
-        var masks = RegenieMasks.read(inputs, bed, hashes, warnings);
+        RegenieMasks masks;
+        RegenieMasks.Bin cutoff;
+        if (o.containsKey("five-votes")) {
+            masks = RegenieFive.read(inputs, bed, hashes, dir, manifest, warnings);
+            cutoff = RegenieFiveCutoff.of(masks, o).bin();
+        } else {
+            var bins = RegenieMasks.cutoffs(required(o, "vc-max-aaf"));
+            if (bins.size() != 2) throw new IOException("Provide a single --vc-max-aaf cutoff");
+            cutoff = bins.get(1);
+            String csv = required(o, "aaf-bins");
+            if (!RegenieMasks.cutoffs(csv).contains(cutoff))
+                inputs.put("aaf-bins", csv + "," + o.get("vc-max-aaf"));
+            masks = RegenieMasks.read(inputs, bed, hashes, warnings);
+        }
         long count = (long)masks.bins().size()*masks.definitions().size();
         if (count * data.y().length > Runtime.getRuntime().maxMemory()/96)
             throw new IOException("Insufficient heap for joint masks. Increase -Xmx or use the upstream genes method.");
@@ -91,7 +98,9 @@ final class RegenieGene {
                     + " groups used fewer than four components and " + joint.skipped + " groups were skipped. "
                     + "Review components.tsv, burden/excluded.tsv and variance/excluded.tsv before use.");
             if (joint.reduced > 0) warnings.add("RANK REDUCTION. Inspect sbat.tsv for " + joint.reduced
-                    + " groups with dependent masks. All valid burden scores still enter ACAT.");
+                    + " groups with dependent masks. Tied pivots can change the retained masks, SBAT and GENE_P. "
+                    + "Compare retained masks with upstream --sbat-verbose before interpreting sensitive results. "
+                    + "All valid burden scores still enter ACAT.");
             if (joint.integrated > 0) warnings.add("NUMERICAL SBAT WEIGHTS. " + joint.integrated
                     + " groups used numerical orthant probabilities, including " + joint.sampled
                     + " groups with sampled subsets. Check weights.tsv and confirm sensitive results with the "
@@ -107,7 +116,8 @@ final class RegenieGene {
                 data.covariates().stream().map(v -> v.clone()).toList(), predictions, data.rint());
     }
 
-    RegenieMasks varianceMasks() {
+    RegenieMasks varianceMasks(boolean fixed) {
+        if (fixed) return masks; // Bit offsets depend on the full bin list.
         return new RegenieMasks("max", "ADD", List.of(masks.bins().get(0), cutoff),
                 masks.genes(), masks.definitions());
     }

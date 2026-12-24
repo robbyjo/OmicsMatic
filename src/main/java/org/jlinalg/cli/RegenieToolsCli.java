@@ -29,8 +29,8 @@ final class RegenieToolsCli {
                     .toArray(String[]::new);
             Map<String,String> o=options(flags,allowed);String method=required(o,"method");
             if (!Collections.disjoint(o.keySet(), RegenieFive.FLAGS)
-                    && !Set.of("burden-java", "bt-burden-java").contains(method))
-                throw new IllegalArgumentException("--five-votes applies only to burden-java or bt-burden-java");
+                    && !Set.of("burden-java", "bt-burden-java", "vc-java", "rgc-java").contains(method))
+                throw new IllegalArgumentException("--five-votes requires burden-java, bt-burden-java, vc-java or rgc-java");
             if (method.equals("qt-fit-java") || method.equals("bt-fit-java")) return RegenieQtFit.run(o, out, err);
             if (method.equals("qt-java") || method.equals("bt-java") || method.equals("bt-burden-java") || method.equals("burden-java") || method.equals("vc-java") || method.equals("rgc-java")) return RegenieQt.run(o, out, err);
             choice(o,"method",null,Set.of("fit","test","genes"));
@@ -277,6 +277,12 @@ final class RegenieToolsCli {
           For either Firth mode supply a threshold. Review failed corrections in excluded.tsv.
           SKIP3 restore missing files. FAIL2 correct inputs and use a fresh directory.
           See docs/literature/regenie-bt.md for assumptions, version differences and replay.
+
+        For vc-java and rgc-java use --five-votes DIR --genome-build b37|b38
+          --five-vc-bin LE_0.005 instead of --annotations, --set-list, --masks, --aaf-bins
+          and --vc-max-aaf. Choose the exact numeric LT_ or LE_ bin from counts.tsv.
+          Optional --five-masks CSV. Only rgc-java also accepts --five-bins CSV including
+          the chosen variance bin. See docs/literature/regenie-five-joint.md.
 
         regenie-tools --method rgc-java --genotypes BED_PREFIX --phenotype-columns NAME
           Use the qt-java inputs below with --annotations FILE --set-list FILE --masks FILE

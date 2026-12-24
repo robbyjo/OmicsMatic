@@ -50,7 +50,8 @@ final class RegenieSbat {
             for (int j = i+1; j < p; j++) if (current[j] > current[pivot]) pivot = j;
             if (i == 0) threshold = 1e-7 * current[pivot];
             if (i >= a[i].length || current[pivot] <= threshold) return List.copyOf(cols.subList(0, i));
-            if (i >= 20) throw new IOException("SBAT rank exceeds 20. Use the upstream genes method.");
+            if (i >= RegenieChiBar.MAX_RANK)
+                throw new IOException("SBAT rank exceeds " + RegenieChiBar.MAX_RANK + ". Use the upstream genes method.");
             Collections.swap(cols, i, pivot);
             double[] q = a[pivot];
             a[pivot] = a[i];
@@ -100,7 +101,7 @@ final class RegenieSbat {
         var weights = RegenieChiBar.weights(gram, draws, rng);
         var pos = direction(x, trait, sigma2, weights, 1);
         var neg = direction(x, trait, sigma2, weights, -1);
-        int largest = 1;
+        long largest = 1;
         for (int i = 1; i <= rank/2; i++) largest = largest * (rank-i+1) / i;
         return new Fit(retained, ols.toArray(), sigma2, weights, pos, neg,
                 RemetaAcat.combine(List.of(pos.logP, neg.logP)), largest > draws);

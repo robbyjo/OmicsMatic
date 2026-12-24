@@ -1,5 +1,7 @@
 # Use fixed five-predictor masks in REGENIE burden tests
 
+Use the same reviewed directory for [quantitative variance and joint tests](regenie-five-joint.md). Specify the variance bin separately from the burden bins.
+
 **Check the stratum, assembly and BIM allele order first.** A mistake here changes the alleles under test. The native quantitative and binary burden methods can read a completed [five-vote analysis](missense-five.md) directly. This preserves the original strict or inclusive frequency thresholds and the original singleton decisions when the samples with complete phenotypes differ from the annotation stratum.
 
 ## Prepare and test

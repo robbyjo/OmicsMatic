@@ -69,6 +69,48 @@ class RegenieSbatTest {
         }
     }
 
+    @Test void fullSevenByFiveDesignHasBinomialWeightsAndPreservesTheStream() throws IOException {
+        var basis = identity(36);
+        var columns = new ArrayList<RegenieSbat.Column>();
+        for (int i = 0; i < 35; i++) columns.add(column("x" + i, basis[i]));
+        double[] y = new double[36];
+        y[33] = 3;
+        y[34] = -4;
+        y[35] = 1;
+        var gen = rng();
+        var fit = RegenieSbat.fit(columns, y, 36, 1, gen);
+        assertEquals(35, fit.retained().size());
+        assertTrue(fit.sampled());
+        assertEquals(9, fit.pos().statistic(), 1e-12);
+        assertEquals(16, fit.neg().statistic(), 1e-12);
+        // Build the independent signs distribution by convolution, without binomial counts.
+        double[] expected = new double[36];
+        expected[0] = 1;
+        for (int n = 1; n <= 35; n++) {
+            for (int i = n; i > 0; i--) expected[i] = (expected[i] + expected[i-1]) / 2;
+            expected[0] /= 2;
+        }
+        assertArrayEquals(expected, fit.weights(), 1e-15);
+        var ref = rng();
+        for (int i = 0; i < 34 * 35 / 2; i++) ref.next();
+        assertEquals(ref.next(), gen.next());
+        columns.add(column("x35", basis[35]));
+        assertThrows(IOException.class, () -> RegenieSbat.independent(columns));
+    }
+
+    @Test void correlatedLastPairUsesTheHighSubsetBitsAndFinalSobolCoordinate() throws IOException {
+        double[][] gram = identity(35);
+        gram[33][34] = gram[34][33] = .5;
+        double[] w = RegenieChiBar.weights(gram, 1, rng());
+        // 33 independent signs times a bivariate orthant at rho = +/-1/2.
+        assertEquals(1./3, Math.scalb(w[0], 33), 5e-4);
+        assertEquals(1./6, Math.scalb(w[35], 33), 5e-4);
+        // Seed 17 selects neither, one, then both of indices 33 and 34 at k = 16, 17, 19.
+        // The pair contributes 1/3, 1/4 and 1/6. Ratios cancel the common rescaling.
+        assertEquals(2, w[16] / w[19], .005);
+        assertEquals((17./19) * (4./3), w[16] / w[17], .002);
+    }
+
     @Test void twoCorrelatedColumnsGiveAnalyticMassesAndIgnoreScale() throws IOException {
         double[][] gram = {{4,3},{3,9}};
         assertArrayEquals(new double[]{1./3, .5, 1./6}, RegenieChiBar.weights(gram, 10, rng()), 1e-12);
@@ -84,7 +126,7 @@ class RegenieSbatTest {
 
     @Test void rejectInvalidModelsInsteadOfAddingRidge() {
         for (double[][] gram : List.of(new double[][]{{1,1},{1,1}}, new double[][]{{1,0},{.1,1}},
-                new double[][]{{1,.8,-.8},{.8,1,.8},{-.8,.8,1}}, identity(21)))
+                new double[][]{{1,.8,-.8},{.8,1,.8},{-.8,.8,1}}, identity(36)))
             assertThrows(IOException.class, () -> RegenieChiBar.weights(gram, 10, rng()));
     }
 
