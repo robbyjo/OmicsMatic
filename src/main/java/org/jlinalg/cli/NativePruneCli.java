@@ -12,7 +12,7 @@ import static org.jlinalg.cli.FollowupSupport.required;
 final class NativePruneCli {
     private NativePruneCli() {}
 
-    static final String HELP = """
+    static final String HELP = PlinkXPruning.HELP + """
         plink-tools --task prune --engine native --bfile PREFIX --out NEW
           --window-unit kb|variants --window-size N --r2 FRACTION
           [--step-size 1] [--pair-order backward|legacy] [--keep FID_IID] [--extract IDS]
@@ -34,6 +34,10 @@ final class NativePruneCli {
     static int run(PlinkToolsCli.Parsed parsed, PrintStream out, PrintStream err) {
         var opts = parsed.options();
         return VariantScoreAnalysis.execute("plink-tools","prune",opts,out,err,(dir,manifest,warnings) -> {
+            if (opts.containsKey("chromosome-scope")) {
+                PlinkXPruning.run(parsed,dir,manifest,warnings);
+                return;
+            }
             PlinkToolsCli.validateOptions(opts,OPTIONS);
             var config = settings(opts);
             var filter = PruneMaf.parse(opts);

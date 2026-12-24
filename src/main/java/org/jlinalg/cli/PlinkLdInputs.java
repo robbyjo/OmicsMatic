@@ -24,18 +24,24 @@ final class PlinkLdInputs implements AutoCloseable {
     private final PlinkBedDataset bed;
     private final List<AnalysisFileSupport.Pin> pins;
     private final List<Marker> markers;
-    private final HardcallLd.Frame frame;
+    private final HardcallLd.Frame frame, femaleFrame;
 
     private PlinkLdInputs(PlinkBedDataset bed, List<AnalysisFileSupport.Pin> pins,
-                          List<Marker> markers, HardcallLd.Frame frame) {
+                          List<Marker> markers, HardcallLd.Frame frame, HardcallLd.Frame femaleFrame) {
         this.bed = bed;
         this.pins = List.copyOf(pins);
         this.markers = List.copyOf(markers);
         this.frame = frame;
+        this.femaleFrame = femaleFrame;
     }
 
     static PlinkLdInputs open(Map<String,String> options, Map<String,Object> manifest,
                               List<String> warnings) throws IOException {
+        return open(options,manifest,warnings,false);
+    }
+
+    static PlinkLdInputs open(Map<String,String> options, Map<String,Object> manifest,
+                              List<String> warnings, boolean includeX) throws IOException {
         Path prefix = Path.of(FollowupSupport.required(options,"bfile")).toAbsolutePath().normalize();
         var pins = new ArrayList<AnalysisFileSupport.Pin>();
         for (String ext : List.of("fam","bim","bed")) {
@@ -49,8 +55,20 @@ final class PlinkLdInputs implements AutoCloseable {
         try {
             Set<String> keep = selection(options, "keep", 2, pins, manifest);
             int[] selected = founders(bed.samples(), keep, warnings);
+            int[] females = null;
+            if (includeX) {
+                int before = selected.length;
+                selected = Arrays.stream(selected).filter(i -> bed.samples().get(i).sex() != 0).toArray();
+                int unknown = before-selected.length;
+                if (unknown != 0) warnings.add("Excluded " + unknown + " founders with unknown FAM sex in all regions.");
+                if (selected.length < 2) throw new IOException("Select at least two founders with FAM sex 1 or 2");
+                females = Arrays.stream(selected).filter(i -> bed.samples().get(i).sex() == 2).toArray();
+                manifest.put("excluded_unknown_sex_founders",unknown);
+                manifest.put("female_founders",females.length);
+                manifest.put("male_founders",selected.length-females.length);
+            }
             Set<String> extract = selection(options, "extract", 1, pins, manifest);
-            List<Marker> markers = readMarkers(Path.of(prefix + ".bim"), bed.variantCount(), extract, warnings);
+            List<Marker> markers = readMarkers(Path.of(prefix + ".bim"), bed.variantCount(), extract, warnings, includeX);
             var limits = new HardcallLd.Limits(LIMITS.maximumSamples(), LIMITS.maximumSamples(),
                     LIMITS.maximumEstimatedRetainedBytes(), HardcallLd.Limits.defaults().pairWordWork());
             var frame = HardcallLd.frame("plink-ld-founders", bed.samples().size(), selected, limits,
@@ -59,7 +77,10 @@ final class PlinkLdInputs implements AutoCloseable {
             manifest.put("founders", selected.length);
             manifest.put("bim_markers", bed.variantCount());
             manifest.put("selected_markers", markers.size());
-            return new PlinkLdInputs(bed, pins, markers, frame);
+            var femaleFrame = females == null || females.length == 0 ? null :
+                    HardcallLd.frame("plink-ld-female-founders",bed.samples().size(),females,limits,
+                            PlinkLdInputs::checkInterrupt);
+            return new PlinkLdInputs(bed, pins, markers, frame, femaleFrame);
         } catch (IOException | RuntimeException | Error ex) {
             try { bed.close(); } catch (IOException close) { ex.addSuppressed(close); }
             throw ex;
@@ -112,10 +133,12 @@ final class PlinkLdInputs implements AutoCloseable {
     }
 
     private static List<Marker> readMarkers(Path path, long expectedRows, Set<String> extract,
-                                            List<String> warnings) throws IOException {
+                                            List<String> warnings, boolean includeX) throws IOException {
         var markers = new ArrayList<Marker>();
         var ids = new HashSet<String>();
-        boolean[] seen = new boolean[23];
+        boolean[] seen = new boolean[includeX ? 26 : 23];
+        long memory = includeX ? Math.max(LIMITS.maximumEstimatedRetainedBytes(),
+                Runtime.getRuntime().maxMemory()/3) : LIMITS.maximumEstimatedRetainedBytes();
         int previousChr = 0, previousBp = 0, placeholders = 0;
         long ordinal = 0, excluded = 0, bytes = 0;
         try (var bim = Files.newBufferedReader(path)) {
@@ -127,15 +150,17 @@ final class PlinkLdInputs implements AutoCloseable {
                 if (f.length != 6) throw new IOException("Expected six BIM fields at marker " + ordinal);
                 String id = f[1];
                 if (extract != null && !extract.contains(id)) continue;
-                if (NON_AUTOSOMES.contains(f[0])) {
+                boolean x = includeX && (f[0].equals("23") || f[0].equals("X"));
+                boolean xy = includeX && (f[0].equals("25") || f[0].equals("XY"));
+                if (!x && !xy && NON_AUTOSOMES.contains(f[0])) {
                     if (extract != null && !ids.add(id)) throw new IOException("Duplicate extracted BIM marker ID " + id);
                     excluded++;
                     continue;
                 }
                 int chr;
-                try { chr = Integer.parseInt(f[0]); }
+                try { chr = x ? 23 : xy ? 25 : Integer.parseInt(f[0]); }
                 catch (NumberFormatException ex) { throw new IOException("Invalid BIM chromosome at " + id, ex); }
-                if (chr < 1 || chr > 22 || !f[0].equals(Integer.toString(chr)))
+                if (!x && !xy && (chr < 1 || chr > 22 || !f[0].equals(Integer.toString(chr))))
                     throw new IOException("Require canonical autosomes 1 through 22 at BIM marker " + id);
                 if (id.equals(".") || !ids.add(id)) throw new IOException("Missing or duplicate BIM marker ID " + id);
                 long bp = Long.parseLong(f[3]);
@@ -147,7 +172,7 @@ final class PlinkLdInputs implements AutoCloseable {
                     throw new IOException("Check biallelic BIM allele labels at " + id);
                 if (placeholder(f[4]) || placeholder(f[5])) placeholders++;
                 bytes += 384L + 2L * line.length();
-                if (markers.size() >= LIMITS.maximumSelectedVariants() || bytes > LIMITS.maximumEstimatedRetainedBytes())
+                if ((!includeX && markers.size() >= LIMITS.maximumSelectedVariants()) || bytes > memory)
                     throw new IOException("Selected BIM metadata exceeds capacity. Select fewer markers with --extract");
                 seen[chr] = true;
                 previousChr = chr;
@@ -159,8 +184,9 @@ final class PlinkLdInputs implements AutoCloseable {
         if (extract != null && ids.size() != extract.size())
             throw new IOException((extract.size() - ids.size()) + " --extract IDs absent from BIM rows. Check IDs and chromosomes");
         if (excluded > 0)
-            warnings.add("WARNING. Skipped " + excluded + " nonautosomal or unplaced BIM rows. Review chromosome selection.");
-        if (markers.isEmpty()) throw new IOException("Select at least one autosomal marker for LD");
+            warnings.add("WARNING. Skipped " + excluded + (includeX ? " BIM rows outside autosomes and X." : " nonautosomal or unplaced BIM rows. Review chromosome selection."));
+        if (markers.isEmpty()) throw new IOException(includeX
+                ? "Select autosomal or X markers for pruning" : "Select at least one autosomal marker for LD");
         if (placeholders > 0)
             warnings.add("WARNING. Preserved " + placeholders + " markers with 0 or . allele labels. Check their BIM coding before interpreting signed LD.");
         return markers;
@@ -176,13 +202,20 @@ final class PlinkLdInputs implements AutoCloseable {
 
     List<Marker> markers() { return markers; }
     int founders() { return frame.selectedSamples(); }
+    int females() { return femaleFrame == null ? 0 : femaleFrame.selectedSamples(); }
 
     HardcallLd.Calls encoded(int index) throws IOException {
         return encoded(markers.get(index));
     }
 
     HardcallLd.Calls encoded(Marker marker) throws IOException {
-        return HardcallLd.encode(frame, bed.readPackedRow(marker.ordinal()), PlinkLdInputs::checkInterrupt);
+        return encoded(marker,false);
+    }
+
+    HardcallLd.Calls encoded(Marker marker, boolean femaleOnly) throws IOException {
+        if (femaleOnly && femaleFrame == null) throw new IOException("No selected female founders");
+        return HardcallLd.encode(femaleOnly ? femaleFrame : frame, bed.readPackedRow(marker.ordinal()),
+                PlinkLdInputs::checkInterrupt);
     }
 
     void check() throws IOException {

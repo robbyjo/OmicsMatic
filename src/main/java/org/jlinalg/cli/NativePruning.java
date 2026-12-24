@@ -20,6 +20,7 @@ final class NativePruning {
     private final PlinkLdInputs input;
     private final List<PlinkLdInputs.Marker> markers;
     private final Config config;
+    private final PlinkXPruning.Layout layout;
     private final long span, maxRows;
     private final double threshold;
     private final ArrayList<Row> active = new ArrayList<>();
@@ -40,6 +41,12 @@ final class NativePruning {
     }
 
     NativePruning(PlinkLdInputs input, Config config, List<PlinkLdInputs.Marker> selected) {
+        this(input,config,selected,null);
+    }
+
+    NativePruning(PlinkLdInputs input, Config config, List<PlinkLdInputs.Marker> selected,
+                  PlinkXPruning.Layout layout) {
+        this.layout = layout;
         this.input = input;
         this.config = config;
         markers = selected;
@@ -60,12 +67,25 @@ final class NativePruning {
             throw new CancellationException("Interrupted during LD pruning");
     }
 
+    private boolean femaleOnly(int i) {
+        return layout != null && layout.regions()[i] == PlinkXPruning.Region.X_NONPAR;
+    }
+
+    private int founders(int i) {
+        return femaleOnly(i) ? input.females() : input.founders();
+    }
+
     private void load(int i, boolean isolated) throws IOException {
         interrupt();
-        var calls = input.encoded(markers.get(i));
+        var calls = input.encoded(markers.get(i),femaleOnly(i));
         var f = calls.frequencies();
         called[i] = f.called();
-        maf[i] = f.minorAlleleFrequency();
+        if (layout == null || f.called() == 0) {
+            maf[i] = f.minorAlleleFrequency();
+        } else {
+            double a2 = f.allele2Count()/(2.0*f.called());
+            maf[i] = Math.min(a2,1.0-a2);
+        }
         if (isolated) {
             reason[i] = ISOLATED;
             singletons++;
@@ -95,13 +115,25 @@ final class NativePruning {
         // Preserve multiplication order at the threshold. MAF uses each marker's
         // own called founders, whereas r² uses their intersection.
         double cov = p.covarianceNumerator();
-        if (cov*cov <= threshold*p.varianceNumeratorFirst()*p.varianceNumeratorSecond())
-            return false;
-        int loser = 1.0-maf[a] > (1.0-maf[b])*STRETCH ? a : b;
+        double v1 = p.varianceNumeratorFirst(), v2 = p.varianceNumeratorSecond();
+        double measured;
+        int loser;
+        if (layout == null) {
+            if (cov*cov <= threshold*v1*v2) return false;
+            measured = p.rSquared();
+            loser = 1.0-maf[a] > (1.0-maf[b])*STRETCH ? a : b;
+        } else {
+            // PLINK 1.9 ld_prune uses cached inverse variances for complete calls
+            // and compares minor frequencies directly (earlier marker wins ties).
+            boolean complete = p.pairedCalls() == founders(a);
+            measured = cov*cov*(complete ? (1.0/v1)*(1.0/v2) : 1.0/(v1*v2));
+            if (measured <= threshold) return false;
+            loser = maf[a] < (1.0-0x1.0p-44)*maf[b] ? a : b;
+        }
         if (reason[loser]==KEEP) {
             reason[loser] = loser==a ? b : a;
             paired[loser] = p.pairedCalls();
-            conflict[loser] = p.rSquared();
+            conflict[loser] = measured;
         }
         return true;
     }
@@ -187,7 +219,10 @@ final class NativePruning {
                 throw new IOException("Check BIM position for "+current.id()+". Require positive coordinates");
             if (i==0) continue;
             var prev = markers.get(i-1);
-            if (current.chr()!=prev.chr() || (config.kb() && current.bp()-prev.bp()>span)) {
+            boolean boundary = layout == null
+                    ? current.chr()!=prev.chr() || (config.kb() && current.bp()-prev.bp()>span)
+                    : !layout.sameBlock(i-1,i);
+            if (boundary) {
                 group(start,i);
                 start = i;
             }
@@ -195,12 +230,18 @@ final class NativePruning {
         group(start,markers.size());
         active.clear();
         int retained = 0;
+        String[] columns = {"SNP","CHR","BP","called","maf","decision","conflict_with","paired_calls","r2"};
+        if (layout != null) {
+            columns = java.util.Arrays.copyOf(columns,11);
+            columns[9] = "region";
+            columns[10] = "founders";
+        }
         try (var in = Files.newBufferedWriter(dir.resolve("prune.in"));
              var out = Files.newBufferedWriter(dir.resolve("prune.out"));
-             var audit = VariantScoreAnalysis.output(dir,"decisions.tsv","SNP","CHR","BP","called",
-                     "maf","decision","conflict_with","paired_calls","r2")) {
-            for (int i=0; i<markers.size(); i++) {
+             var audit = VariantScoreAnalysis.output(dir,"decisions.tsv",columns)) {
+            for (int position=0; position<markers.size(); position++) {
                 interrupt();
+                int i = layout == null ? position : layout.bimOrder()[position];
                 var m = markers.get(i);
                 int other = reason[i];
                 boolean keep = other==KEEP || other==ISOLATED;
@@ -214,9 +255,15 @@ final class NativePruning {
                     case CONSTANT -> called[i]==0 ? "DROP_UNOBSERVED" : "DROP_CONSTANT";
                     default -> "DROP_LD";
                 };
-                audit.printRecord(m.id(),m.chr(),m.bp(),called[i],called[i]==0 ? "NA" : maf[i],
+                Object[] row = {m.id(),m.chr(),m.bp(),called[i],called[i]==0 ? "NA" : maf[i],
                         decision,other<0 ? "NA" : markers.get(other).id(),
-                        other<0 ? "NA" : paired[i],other<0 ? "NA" : conflict[i]);
+                        other<0 ? "NA" : paired[i],other<0 ? "NA" : conflict[i]};
+                if (layout != null) {
+                    row = java.util.Arrays.copyOf(row,columns.length);
+                    row[9] = layout.regions()[i];
+                    row[10] = founders(i);
+                }
+                audit.printRecord(row);
             }
         }
         manifest.put("retained",retained);

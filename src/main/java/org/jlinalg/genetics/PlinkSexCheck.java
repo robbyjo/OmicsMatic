@@ -22,8 +22,13 @@ public final class PlinkSexCheck {
         Regions(long left, long right) { this.left=left; this.right=right; }
         /** Applies only to markers labelled X (not XY). */
         public boolean nonPar(long position) {
+            return pseudoautosomalRegion(position) == 0;
+        }
+        /** PLINK split-X interval (1 or 2), or zero outside PAR and for pre-split X. */
+        public int pseudoautosomalRegion(long position) {
             if (position < 0) throw new IllegalArgumentException("Invalid X position");
-            return this == SPLIT || (position > left && position < right);
+            if (this == SPLIT) return 0;
+            return position <= left ? 1 : position >= right ? 2 : 0;
         }
     }
 

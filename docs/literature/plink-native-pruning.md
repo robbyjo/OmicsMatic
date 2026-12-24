@@ -1,5 +1,7 @@
 # Native Java LD pruning for PLINK 2 hard calls
 
+[Prune autosomes and chromosome X for R051](plink-x-pruning.md) with `--chromosome-scope r051` and an explicit assembly. Verify upstream QC and FAM sex codes first. Compare separate and joined PAR windows when needed.
+
 [Filter by founder frequency before pruning](plink-maf-prune.md) for R047, R009 and P116.
 
 Use `plink-tools --task prune --engine native` to select markers from an autosomal BED/BIM/FAM panel. Java produces two ID lists and an audit of the first removal decision for each variant. It does not launch PLINK or change the genotype files. The existing `--engine plink1` and `--engine plink2` adapters have separate requirements. Use `plink-tools --task prune --help` to see both interfaces.

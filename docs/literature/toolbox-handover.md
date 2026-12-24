@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Prune autosomes and chromosome X for R051](plink-x-pruning.md) with `--chromosome-scope r051` and an explicit assembly. Verify upstream QC and FAM sex codes first. Compare separate and joined PAR windows when needed.
+
 [Fit separate q-values and replication estimates](qvalue-grouped.md) with `qvalue grouped`. Keep complete testing families intact. Inspect failed fits and study-specific fallbacks before using any estimates.
 
 [Pool cohort summaries with GWAMA in Java](gwama-native.md) using `gwama-native`. Choose fixed effects, DerSimonian–Laird random effects, both models or the P074 filters and lead sensitivity analysis. Inspect marker decisions and cohort weights before using results.
