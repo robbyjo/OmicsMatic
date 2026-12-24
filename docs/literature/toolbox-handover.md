@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Embed ranked weighted neighbors in Java](umap-knn.md) with `cell-embed --method umap --engine java --knn joint/neighbors.tsv --knn-mode uwot`. Select the convention explicitly. Review the bandwidths and graph before interpreting the layout.
+
 [Select protein-coding VEP annotations in Java](vep-select.md) with `vep-tools --select`. Choose gene-wide or per-allele transcript fallback explicitly. Review ties, unassigned alleles and unresolved scores before grouping variants.
 
 [Run binary PLINK comparisons with shared cases and controls](plink-contrasts.md) using `plink-tools` with `--contrasts`. Check the overlap report before combining results. Keep dosage reports containing participant IDs private.

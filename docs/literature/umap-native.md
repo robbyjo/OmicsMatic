@@ -1,8 +1,8 @@
 # UMAP in Java
 
-Use `cell-embed --method umap --engine java` to lay out a feature matrix, a precomputed distance matrix or an existing weighted neighborhood graph in two or three dimensions. The Java engine runs locally without Python. Omitting `--engine java` keeps the original Python adapter and its own version requirements.
+Use `cell-embed --method umap --engine java` to lay out a feature matrix, a precomputed distance matrix, [ranked neighbor distances](umap-knn.md) or an existing weighted neighborhood graph in two or three dimensions. The Java engine runs locally without Python. Omitting `--engine java` keeps the original Python adapter and its own version requirements.
 
-**Check the input representation first.** The [earlier review of 47 uses in 46 papers](umap-native-papers.tsv) includes new fits, existing layouts, overlays and subgroup selection. The [23 December catalog](catalog-20261223/README.md) includes 48 UMAP uses in 47 papers. The input column in the earlier review recommends what to check for each record. It does not assert that the authors ran this Java command. P009 and P161 report UMAP 0.5.3. Host package versions alone cannot establish which UMAP implementation ran. For P009 retain the distinction between a BBKNN graph and the separate single-batch analysis. For P159 use the projected principal components for the intended group. A new embedding cannot recover a particular published view without its original inputs and settings.
+**Check the input representation first.** The [earlier review of 47 uses in 46 papers](umap-native-papers.tsv) includes new fits, existing layouts, overlays and subgroup selection. The [24 December catalog](catalog-20261224/README.md) includes 48 UMAP uses in 47 papers. The input column in the earlier review recommends what to check for each record. It does not assert that the authors ran this Java command. P009 and P161 report UMAP 0.5.3. Host package versions alone cannot establish which UMAP implementation ran. For P009 retain the distinction between a BBKNN graph and the separate single-batch analysis. For P159 use the projected principal components for the intended group. A new embedding cannot recover a particular published view without its original inputs and settings.
 
 ## Fit and replay a layout
 
@@ -36,7 +36,7 @@ java -jar omicsmatic.jar bbknn exact --edition 1.5.1 --embedding points.tsv --me
 java -jar omicsmatic.jar cell-embed --method umap --engine java --nodes balanced/cells.tsv --graph balanced/connectivities.mtx --epochs 200 --seed 42 --out balanced-map --no-config --no-log
 ```
 
-Use `--nodes` with a one-column `obs_id` table or BBKNN's two-column `cell`, `batch` table. Matrix Market indices are one-based in that row order. An edge table uses `source`, `target`, `weight` and lists each undirected pair once. A real coordinate Matrix Market file uses either `symmetric` with one triangle or `general` with both directions and exactly equal weights. Graph mode expects positive connectivity weights no greater than one. Omit self-edges. Raw distances and unweighted neighbor indices require a separate graph construction step.
+Use `--nodes` with a one-column `obs_id` table or BBKNN's two-column `cell`, `batch` table. Matrix Market indices are one-based in that row order. An edge table uses `source`, `target`, `weight` and lists each undirected pair once. A real coordinate Matrix Market file uses either `symmetric` with one triangle or `general` with both directions and exactly equal weights. Graph mode expects positive connectivity weights no greater than one. Omit self-edges. For ranked distances use [`--knn` with `--knn-mode`](umap-knn.md). Neighbor indices alone do not determine the required distances.
 
 ## Controls and output
 

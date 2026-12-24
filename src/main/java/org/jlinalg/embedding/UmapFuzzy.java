@@ -37,10 +37,7 @@ public final class UmapFuzzy {
         int n = data.length;
         if (neighbors < 2 || neighbors > n)
             throw new IllegalArgumentException("The neighbour count includes self and must be in [2, rows]");
-        if (!Double.isFinite(localConnectivity) || localConnectivity < 0)
-            throw new IllegalArgumentException("Local connectivity must be nonnegative and finite");
-        if (!Double.isFinite(mix) || mix < 0 || mix > 1)
-            throw new IllegalArgumentException("Fuzzy union fraction must be in [0, 1]");
+        checkParameters(localConnectivity, mix);
         boolean cosine = "cosine".equals(metric);
         boolean precomputed = "precomputed".equals(metric);
         if (!precomputed && !cosine && !"euclidean".equals(metric))
@@ -50,6 +47,18 @@ public final class UmapFuzzy {
             throw new IllegalArgumentException("Too many neighbours to index. Reduce --neighbors or supply a sparse graph");
 
         long[] edges = precomputed ? fromDistances(data, width) : fromFeatures(data, cosine, width);
+        return calibrate(edges, n, width, localConnectivity, mix);
+    }
+
+    private static void checkParameters(double localConnectivity, double mix) {
+        if (!Double.isFinite(localConnectivity) || localConnectivity < 0)
+            throw new IllegalArgumentException("Local connectivity must be nonnegative and finite");
+        if (!Double.isFinite(mix) || mix < 0 || mix > 1)
+            throw new IllegalArgumentException("Fuzzy union fraction must be in [0, 1]");
+    }
+
+    private static Graph calibrate(long[] edges, int n, int width, double localConnectivity, double mix) {
+        int neighbors = width + 1;
         double sum = 0;
         for (long edge : edges) sum += distance(edge);
         float globalMean = (float)(sum / ((double)n * neighbors));
@@ -71,6 +80,103 @@ public final class UmapFuzzy {
             Arrays.sort(edges, start, end);
         }
         return symmetric(edges, width, sigmas, rhos, mix);
+    }
+
+    /** Graph and count of uwot rows which used the best bandwidth after 64 iterations. */
+    public record RankedGraph(Graph graph, int bandwidthFallbacks) {}
+
+    /**
+     * Build a fuzzy graph from directed, ranked distances between distinct observations.
+     * Each row supplies the same k nonself neighbors, nearest first, with zero-based indices.
+     * "umap-learn" adds an implicit self slot. "uwot" follows the list(idx, dist)
+     * convention of uwot 0.2.5 on the unmodified k columns supplied by Seurat.
+     */
+    public static RankedGraph fromNeighbors(int[][] indices, double[][] distances, String mode,
+                                             double localConnectivity, double mix) {
+        checkParameters(localConnectivity, mix);
+        boolean uwot = "uwot".equals(mode);
+        if (!uwot && !"umap-learn".equals(mode))
+            throw new IllegalArgumentException("Choose --knn-mode uwot or umap-learn");
+        if (indices == null || distances == null || indices.length != distances.length
+                || indices.length < 3 || indices[0] == null)
+            throw new IllegalArgumentException("Supply matching neighbor indices and distances for at least three rows");
+        int n = indices.length, k = indices[0].length;
+        if (k < 2 || k >= n || (long)n * k > MAX_ARRAY || n >= MAX_ARRAY)
+            throw new IllegalArgumentException("Require 2 <= nonself neighbor count < rows and an indexable table");
+        int[] seen = new int[n];
+        long[] edges = new long[n*k];
+        double sum = 0;
+        for (int i = 0; i < n; i++) {
+            if (indices[i] == null || indices[i].length != k || distances[i] == null || distances[i].length != k)
+                throw new IllegalArgumentException("Ragged neighbor table at row " + (i+1));
+            for (int j = 0; j < k; j++) {
+                int to = indices[i][j];
+                if (to < 0 || to >= n || to == i || seen[to] == i+1)
+                    throw new IllegalArgumentException("Expected distinct nonself neighbors at row " + (i+1));
+                seen[to] = i+1;
+                double d = distances[i][j];
+                if (d < 0 || !Float.isFinite((float)d) || (j > 0 && d < distances[i][j-1]))
+                    throw new IllegalArgumentException("Use nonnegative finite float32 distances in rank order at row " + (i+1));
+                if (uwot) sum += d;
+                else edges[i*k+j] = ((long)Float.floatToRawIntBits(d == 0 ? 0 : (float)d) << 32) | to;
+            }
+        }
+        if (!uwot) return new RankedGraph(calibrate(edges,n,k,localConnectivity,mix),0);
+
+        // uwot list input keeps rank one for rho and membership, omitting it only
+        // from the bandwidth search. Distances and the search use doubles.
+        double globalMean = sum / edges.length;
+        double target = Math.log(k) / Math.log(2);
+        double[] sigmas = new double[n], rhos = new double[n];
+        int fallbacks = 0;
+        for (int i = 0; i < n; i++) {
+            double[] row = distances[i];
+            double rho = uwotOffset(row,localConnectivity);
+            double lower = 0, upper = Double.POSITIVE_INFINITY, sigma = 1;
+            double best = sigma, error = Double.POSITIVE_INFINITY;
+            boolean converged = false;
+            for (int step = 0; step < 64; step++) {
+                double mass = 0;
+                for (int j = 1; j < k; j++)
+                    mass += row[j] <= rho ? 1 : Math.exp((rho-row[j])/sigma);
+                double residual = Math.abs(mass-target);
+                if (residual < TOLERANCE) {
+                    converged = true;
+                    break;
+                }
+                if (residual < error) {
+                    error = residual;
+                    best = sigma;
+                }
+                if (mass > target) upper = sigma;
+                else lower = sigma;
+                sigma = Double.isInfinite(upper) ? 2*sigma : (upper+lower)/2;
+            }
+            if (!converged) {
+                sigma = best;
+                fallbacks++;
+            }
+            double mean = rho > 0 ? Arrays.stream(row).sum()/k : globalMean;
+            sigmas[i] = sigma = Math.max(sigma, 0.001*mean);
+            rhos[i] = rho;
+            for (int j = 0; j < k; j++) {
+                float weight = row[j] <= rho ? 1 : (float)Math.exp((rho-row[j])/sigma);
+                edges[i*k+j] = ((long)indices[i][j] << 32) | Float.floatToRawIntBits(weight);
+            }
+            Arrays.sort(edges, i*k, (i+1)*k);
+        }
+        return new RankedGraph(symmetric(edges,k,sigmas,rhos,mix),fallbacks);
+    }
+
+    private static double uwotOffset(double[] row, double rank) {
+        int first = 0;
+        while (first < row.length && row[first] == 0) first++;
+        if (first == row.length || rank == 0) return 0;
+        if (rank >= row.length-first) return row[row.length-1];
+        int whole = (int)rank;
+        if (whole == 0) return rank*row[first];
+        double base = row[first+whole-1];
+        return rank-whole < TOLERANCE ? base : base+(rank-whole)*(row[first+whole]-base);
     }
 
     private static long[] fromDistances(double[][] data, int width) {

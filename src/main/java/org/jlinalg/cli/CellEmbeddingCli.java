@@ -156,6 +156,9 @@ final class CellEmbeddingCli {
         Native UMAP requires no Python. Use cell-embed --method umap --engine java --out NEW
           --matrix TSV [--metric euclidean|cosine|precomputed --neighbors 15
           --local-connectivity 1 --set-op-mix-ratio 1] or --nodes TSV --graph TSV_OR_MTX.
+          Or --knn neighbors.tsv --knn-mode uwot|umap-learn [--local-connectivity 1
+          --set-op-mix-ratio 1]. Group cell,rank,neighbor,distance by cell with ranks 1..k
+          excluding self. Use uwot for Seurat WNN list input or umap-learn to add a self slot.
           For euclidean (default) or cosine, supply obs_id or cell and finite feature columns.
           For --metric precomputed, use obs_id or cell followed by observation IDs in row order.
           Give square, symmetric, nonnegative finite distances with a zero diagonal, up to

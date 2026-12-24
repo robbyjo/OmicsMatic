@@ -50,6 +50,16 @@ Expect seven weight rows and 21 directed neighbors in each run. For cell `01`, `
 
 Both sparse graphs list nonzero entries as `cell`, `neighbor` and `weight`. They include both directions and a diagonal of ones.
 
+## Visualize weighted neighbors
+
+Pass `joint/neighbors.tsv` directly to [Java UMAP](../umap-knn.md). Choose `uwot` for the input convention used by Seurat’s weighted neighbor workflow. The two adjacency tables have a different meaning and cannot be used as ranked distances.
+
+```sh
+java -jar omicsmatic.jar cell-embed --method umap --engine java --knn joint/neighbors.tsv --knn-mode uwot --min-dist 0.3 --seed 42 --out joint-map
+```
+
+For the seven cells above, check for seven coordinate rows and 14 undirected edges. Check `WARNINGS.md` when present.
+
 ## Prepare the two reductions
 
 Use separate TSV files for `--first` and `--second`. Each header starts with `cell` followed by uniquely named components in their original order. Use finite decimal coordinates. IDs must be unique, nonempty and case-sensitive, with no surrounding whitespace or reserved `NA` values. Both files must contain the same IDs. Java aligns the second reduction by ID and reports any reordering. The first file sets the output order.

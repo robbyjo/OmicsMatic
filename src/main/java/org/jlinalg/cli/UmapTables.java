@@ -132,6 +132,56 @@ final class UmapTables {
         return result;
     }
 
+    record Ranked(List<String> ids, int[][] indices, double[][] distances) {}
+
+    // Pass one fixes the query order and width. With all IDs known, the second
+    // pass can resolve forward references without storing strings for each edge.
+    static Ranked ranked(Path file) throws IOException {
+        String header = "cell\trank\tneighbor\tdistance";
+        var ids = new ArrayList<String>();
+        int width = 0, rank = 0;
+        try (BufferedReader in = FollowupSupport.textReader(file)) {
+            if (!header.equals(in.readLine()))
+                throw new IOException("Use the cell, rank, neighbor, distance columns from neighbors.tsv");
+            for (String line; (line = in.readLine()) != null;) {
+                String[] row = fields(line,4);
+                if (ids.isEmpty() || !row[0].equals(ids.get(ids.size()-1))) {
+                    if (ids.size() == 1) width = rank;
+                    if (!ids.isEmpty() && rank != width)
+                        throw new IOException("Supply equally many ranked neighbors for each cell");
+                    ids.add(label(row[0]));
+                    rank = 0;
+                }
+                if (!Integer.toString(++rank).equals(row[1]))
+                    throw new IOException("Group by cell and number consecutive ranks from 1 for " + row[0]);
+                if (ids.size() > 100_000 || rank >= 100_000 || (long)ids.size()*width > 10_000_000L)
+                    throw new IOException("Reduce --knn to 100000 cells and 10 million nonself neighbors total");
+            }
+        }
+        int n = ids.size();
+        if (n < 3 || width < 2 || width >= n || rank != width)
+            throw new IOException("Supply the same 2 to cell count minus 1 neighbors per cell");
+        var positions = index(ids);
+        int[][] indices = new int[n][width];
+        double[][] distances = new double[n][width];
+        try (BufferedReader in = FollowupSupport.textReader(file)) {
+            if (!header.equals(in.readLine())) throw new IOException("Neighbor table changed while reading");
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < width; j++) {
+                    String line = in.readLine();
+                    if (line == null) throw new IOException("Missing ranked neighbor row");
+                    String[] row = fields(line,4);
+                    if (!ids.get(i).equals(row[0]) || !Integer.toString(j+1).equals(row[1]))
+                        throw new IOException("Neighbor order changed while reading");
+                    indices[i][j] = lookup(positions,row[2]);
+                    distances[i][j] = number(row[3]);
+                }
+            }
+            if (in.readLine() != null) throw new IOException("Unexpected extra ranked neighbors");
+        }
+        return new Ranked(List.copyOf(ids),indices,distances);
+    }
+
     static Edges graph(Path file, List<String> ids) throws IOException {
         int n = ids.size();
         var positions = index(ids);

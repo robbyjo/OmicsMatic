@@ -23,7 +23,7 @@ final class UmapNative {
         try {
             String[] local = Arrays.stream(args).filter(s -> !s.equals("--no-log") && !s.equals("--no-config"))
                     .toArray(String[]::new);
-            var o = options(local, Set.of("method","engine","matrix","nodes","graph","components",
+            var o = options(local, Set.of("method","engine","matrix","nodes","graph","knn","knn-mode","components",
                     "neighbors","metric","init","initial","epochs","seed","out","min-dist","spread",
                     "negative-sample-rate","repulsion-strength","learning-rate","local-connectivity",
                     "set-op-mix-ratio"));
@@ -44,11 +44,18 @@ final class UmapNative {
     private static void embed(Map<String,String> o, Path dir, Map<String,Object> manifest,
                               List<String> warnings) throws IOException {
         boolean matrix = o.containsKey("matrix");
-        if (matrix && (o.containsKey("nodes") || o.containsKey("graph")) ||
-                !matrix && (!o.containsKey("nodes") || !o.containsKey("graph")))
-            throw new IllegalArgumentException("Supply --matrix or both --nodes and --graph");
-        if (!matrix && !Collections.disjoint(o.keySet(),Set.of("neighbors","metric","local-connectivity","set-op-mix-ratio")))
+        boolean ranked = o.containsKey("knn");
+        boolean suppliedGraph = o.containsKey("nodes") || o.containsKey("graph");
+        if ((matrix ? 1 : 0) + (ranked ? 1 : 0) + (suppliedGraph ? 1 : 0) != 1
+                || o.containsKey("nodes") != o.containsKey("graph"))
+            throw new IllegalArgumentException("Supply --matrix, --knn, or both --nodes and --graph");
+        if (ranked != o.containsKey("knn-mode") ||
+                ranked && !Set.of("umap-learn","uwot").contains(o.get("knn-mode")))
+            throw new IllegalArgumentException("Use --knn with --knn-mode uwot or umap-learn");
+        if (!matrix && (o.containsKey("neighbors") || o.containsKey("metric")))
             throw new IllegalArgumentException("Neighbor search parameters apply only to --matrix");
+        if (suppliedGraph && (o.containsKey("local-connectivity") || o.containsKey("set-op-mix-ratio")))
+            throw new IllegalArgumentException("Smoothing requires --matrix or --knn");
         String init = o.getOrDefault("init","spectral");
         if (init.equals("supplied") != o.containsKey("initial"))
             throw new IllegalArgumentException("Use --init supplied and --initial together");
@@ -56,14 +63,32 @@ final class UmapNative {
         long seed = Long.parseLong(o.getOrDefault("seed","1"));
         var curve = UmapLayout.curve(number(o,"min-dist",0.1),number(o,"spread",1));
         var pins = new TreeMap<String,Impute5Original.Pin>();
-        for (String key : List.of("matrix","nodes","graph","initial")) if (o.containsKey(key)) {
+        for (String key : List.of("matrix","nodes","graph","knn","initial")) if (o.containsKey(key)) {
             var input = PhmTables.input(o,key);
             pins.put(key,input);
             manifest.put(key + "_sha256",input.sha256());
         }
         List<String> ids;
         UmapTables.Edges graph;
-        if (matrix) {
+        UmapFuzzy.Graph fitted = null;
+        if (ranked) {
+            var x = UmapTables.ranked(pins.get("knn").path());
+            ids = x.ids();
+            String mode = o.get("knn-mode");
+            int k = x.indices()[0].length;
+            var g = UmapFuzzy.fromNeighbors(x.indices(),x.distances(),mode,
+                    number(o,"local-connectivity",1), number(o,"set-op-mix-ratio",1));
+            fitted = g.graph();
+            manifest.put("knn_mode",mode);
+            manifest.put("nonself_neighbors",k);
+            manifest.put("effective_neighbors",mode.equals("uwot") ? k : k+1);
+            if (mode.equals("uwot")) {
+                manifest.put("bandwidth_fallbacks",g.bandwidthFallbacks());
+                if (g.bandwidthFallbacks() > 0)
+                    warnings.add("WARNING. Bandwidth search did not converge for " + g.bandwidthFallbacks()
+                            + " cells. Used the best tested bandwidth as in uwot. Check ties, distance scale and local connectivity.");
+            }
+        } else if (matrix) {
             String metric = o.getOrDefault("metric","euclidean");
             boolean precomputed = metric.equals("precomputed");
             var x = UmapTables.matrix(pins.get("matrix").path(), precomputed);
@@ -79,17 +104,22 @@ final class UmapNative {
             }
             if ((long)n*k > 10_000_000L)
                 throw new IllegalArgumentException("Reduce --neighbors to fit 10 million neighbor slots or supply a graph");
-            var g = UmapFuzzy.build(x.data(), k, metric, number(o,"local-connectivity",1), number(o,"set-op-mix-ratio",1));
-            graph = new UmapTables.Edges(g.offsets(),g.columns(),g.weights());
+            fitted = UmapFuzzy.build(x.data(), k, metric, number(o,"local-connectivity",1), number(o,"set-op-mix-ratio",1));
             manifest.put("effective_neighbors",k);
             manifest.put("metric",metric);
             if (precomputed) manifest.put("distance_cells",(long)n*n);
-            try (var t = output(dir,"bandwidths.tsv","obs_id","sigma","rho")) {
-                for (int i = 0; i < n; i++) t.printRecord(ids.get(i),g.sigmas()[i],g.rhos()[i]);
-            }
         } else {
             ids = UmapTables.nodes(pins.get("nodes").path());
             if (ids.size() > 100_000) throw new IllegalArgumentException("Graph mode accepts at most 100000 nodes");
+        }
+        if (fitted != null) {
+            manifest.put("local_connectivity",number(o,"local-connectivity",1));
+            manifest.put("set_op_mix_ratio",number(o,"set-op-mix-ratio",1));
+            graph = new UmapTables.Edges(fitted.offsets(),fitted.columns(),fitted.weights());
+            try (var t = output(dir,"bandwidths.tsv","obs_id","sigma","rho")) {
+                for (int i = 0; i < ids.size(); i++) t.printRecord(ids.get(i),fitted.sigmas()[i],fitted.rhos()[i]);
+            }
+        } else {
             graph = UmapTables.graph(pins.get("graph").path(),ids);
         }
         int epochs = integer(o,"epochs",UmapLayout.defaultEpochs(ids.size()),2,1_000_000);

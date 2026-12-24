@@ -223,4 +223,90 @@ class UmapNativeTest {
         assertTrue(warning.contains("SKIPPED"));
         assertTrue(warning.contains("Required action"));
     }
+
+    private static final String KNN = "cell\trank\tneighbor\tdistance\n"
+            + "01\t1\t1\t0.2\n01\t2\tb\t0.5\n01\t3\tz\t0.7\n"
+            + "1\t1\tb\t0.2\n1\t2\tz\t0.5\n1\t3\tq\t0.7\n"
+            + "b\t1\tz\t0.2\nb\t2\tq\t0.5\nb\t3\t01\t0.7\n"
+            + "z\t1\tq\t0.2\nz\t2\t01\t0.5\nz\t3\t1\t0.7\n"
+            + "q\t1\t01\t0.2\nq\t2\t1\t0.5\nq\t3\tb\t0.7\n";
+
+    @Test void uwotRetainsRankOneButSkipsItWhenFindingTheBandwidth() throws IOException {
+        String table = file("ranks.tsv",KNN);
+        Path out = run(0,"uwot","--knn",table,"--knn-mode","uwot");
+        assertEquals(List.of("obs_id","01","1","b","z","q"),Files.readAllLines(out.resolve("nodes.tsv")));
+        List<String> edges = Files.readAllLines(out.resolve("graph.tsv"));
+        assertEquals(11, edges.size());
+        assertTrue(edges.contains("01\t1\t1.0"));
+        assertEquals(0.9590862,Double.parseDouble(edges.get(2).split("\t")[2]),2e-7);
+        List<String> bands = Files.readAllLines(out.resolve("bandwidths.tsv"));
+        for (String line : bands.subList(1,bands.size())) {
+            String[] fields = line.split("\t");
+            assertEquals(0.2,Double.parseDouble(fields[2]));
+            assertEquals(1.70721435546875,Double.parseDouble(fields[1]));
+        }
+        Path replay = run(0,"replay","--nodes",out.resolve("nodes.tsv").toString(),
+                "--graph",out.resolve("graph.tsv").toString());
+        assertEquals(-1,Files.mismatch(out.resolve("results.tsv"),replay.resolve("results.tsv")));
+        Path learn = run(0,"learn","--knn",table,"--knn-mode","umap-learn");
+        assertNotEquals(-1,Files.mismatch(out.resolve("graph.tsv"),learn.resolve("graph.tsv")));
+        assertEquals("source\ttarget\tweight",edges.get(0));
+    }
+
+    @Test void implicitSelfMatchesExactSearchIncludingZeroDistanceAndTies() throws IOException {
+        int[] x = {1,1,4,7,12,15,19,27};
+        StringBuilder matrix = new StringBuilder("obs_id\tx\n");
+        StringBuilder knn = new StringBuilder("cell\trank\tneighbor\tdistance\n");
+        for (int i = 0; i < x.length; i++) {
+            char id = (char)('a'+i);
+            matrix.append(id).append('\t').append(x[i]).append('\n');
+            List<Integer> others = new ArrayList<>();
+            for (int j = 0; j < x.length; j++) if (i != j) others.add(j);
+            int query = x[i];
+            others.sort(java.util.Comparator.comparingInt(j -> Math.abs(query-x[j])));
+            for (int rank = 1; rank <= 3; rank++) {
+                int j = others.get(rank-1);
+                knn.append(id).append('\t').append(rank).append('\t').append((char)('a'+j))
+                        .append('\t').append(Math.abs(query-x[j])).append('\n');
+            }
+        }
+        Path a = run(0,"exact","--matrix",file("points.tsv",matrix.toString()),"--neighbors","4",
+                "--local-connectivity","0.6","--set-op-mix-ratio","0.35","--components","3");
+        Path b = run(0,"import","--knn",file("near.tsv",knn.toString()),"--knn-mode","umap-learn",
+                "--local-connectivity","0.6","--set-op-mix-ratio","0.35","--components","3");
+        checkResults(b,3,false);
+        for (String name : List.of("bandwidths.tsv","graph.tsv","nodes.tsv","initial.tsv","results.tsv"))
+            assertEquals(-1,Files.mismatch(a.resolve(name),b.resolve(name)),name);
+    }
+
+    @Test void degenerateBandwidthIsReported() throws IOException {
+        String zero = KNN.replace("0.2","0").replace("0.5","0").replace("0.7","0");
+        Path out = run(0,"ties","--knn",file("zero.tsv",zero),"--knn-mode","uwot","--init","random");
+        assertTrue(Files.readString(out.resolve("WARNINGS.md")).contains("did not converge for 5 cells"));
+        assertTrue(Files.readAllLines(out.resolve("bandwidths.tsv")).contains("01\t1.0\t0.0"));
+    }
+
+    @Test void rejectInvalidRanksDistancesAndIdentifiersBeforeLayout() throws IOException {
+        int i = 0;
+        for (String bad : List.of(KNN.replace("distance","weight"), KNN.replace("01\t2","01\t3"),
+                KNN.replace("1\t1\t0.2","1\t01\t0.2"), KNN.replace("2\tb\t0.5","2\t1\t0.5"),
+                KNN.replace("01\t2\tb","01\t2\tmissing"), KNN.replace("0.2","-1e-80"),
+                KNN.replace("0.5","NaN"), KNN.replace("0.7","1e90"), KNN.replace("0.5","0.1"),
+                KNN.replace("q\t3\tb\t0.7\n",""), KNN.replace("1\t3\tq\t0.7\n",""),
+                KNN + KNN.substring(KNN.indexOf('\n')+1))) {
+            String name = "reject" + i++;
+            run(2,name,"--knn",file(name+".tsv",bad),"--knn-mode","uwot");
+        }
+    }
+
+    @Test void requireExplicitConventionAndNoConflictingInput() throws IOException {
+        String table = file("ranked.tsv",KNN);
+        run(2,"absent","--knn",table);
+        run(2,"unknown","--knn",table,"--knn-mode","default");
+        run(2,"matrix","--matrix",file("features.tsv",MATRIX),"--knn-mode","uwot");
+        for (String key : List.of("matrix","nodes","graph","neighbors","metric"))
+            run(2,key+"-extra","--knn",table,"--knn-mode","uwot","--"+key,"4");
+        Path skip = run(3,"missing","--knn",directory.resolve("absent.tsv").toString(),"--knn-mode","uwot");
+        assertTrue(Files.readString(skip.resolve("WARNINGS.md")).contains("Required action"));
+    }
 }
