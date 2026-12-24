@@ -177,8 +177,10 @@ final class ColocSignalResults {
                     +"Restore missing inputs (SKIP3) or resolve errors (FAIL2) and rerun in a fresh directory. "
                     +"NO_RESULT means the model yielded no eligible comparison.\n\n";
         }
-        if(Files.exists(tmp.resolve("warnings.txt")))
-            notes.append("\n## R warnings\n\n").append(Files.readString(tmp.resolve("warnings.txt")));
+        Path messages=tmp.resolve("warnings.txt");
+        if (Files.isRegularFile(messages) && Files.size(messages)>0)
+            notes.append(cfg.engine().equals("native")?"\n## Native ABF warnings\n\n":"\n## R warnings\n\n")
+                 .append(Files.readString(messages));
         Files.writeString(dir.resolve("WARNINGS.md"),warning+notes);
         if(!notes.isEmpty() || exit!=0)
             err.println((exit==2?"FAIL2":exit==3?"SKIP3":"WARNING")+" Check comparisons.tsv and WARNINGS.md in "+dir);

@@ -8,13 +8,27 @@
 
 For P234 study summaries, [group credible sets in Java](colocgroups/README.md). The groups command takes deposited pairwise results, computes connected components and reports direct GWAS links separately. Check the Figure 2D discrepancy before interpreting single-type QTL groups.
 
-Use `coloc-signals` to ask whether the same variant could explain two regional association signals. Supply a list of comparison regions and identify which ones belong to the same gene, protein or other reporting group. Java runs the original R models, checks posterior distributions, ranks variants and reports the highest H4 in each complete group. Each distinct trait entry is fitted once in SuSiE mode.
+Use `coloc-signals` to ask whether the same variant could explain two regional association signals. Supply a list of comparison regions and identify which ones belong to the same gene, protein or other reporting group. Choose the original R models (default) or Java for single-causal approximate Bayes factors (ABF). Both paths check posterior distributions, rank variants and report the highest H4 in each complete group. Each distinct trait entry is fitted once in SuSiE mode.
 
 **Read `analysis-status.json`, `WARNINGS.md` and `comparisons.tsv` first.** Only comparisons marked `OK` yield reportable signal rows. A group can have a maximum even if no comparison passes the evidence threshold. Neither a maximum nor a threshold provides control of the false discovery rate.
 
-## Install and check the runtime
+## Run ABF batches with Java alone
 
-Use Java 17 or later and R with **coloc 5.2.3 or 6.0.3 and susieR 0.14.2**. Both dependencies are required. The command uses the R library visible to `Rscript --vanilla`. Set `R_LIBS_USER` before starting Java if it is outside the usual library paths. In an environment where installation is permitted, use a dedicated library. For example, with [remotes](https://cran.r-project.org/package=remotes) installed, run in R:
+Use Java 17 or later. Prepare the two manifests below and set every `ld` field to `NA`. For example, this command uses a strict H4 cutoff and a minimum H4/H3 ratio. Choose priors and thresholds for your study before running it.
+
+```sh
+java -jar omicsmatic.jar coloc-signals --engine native --method abf \
+  --traits abf-traits.tsv --pairs pairs.tsv --out java-results \
+  --p1 1e-5 --p2 1e-5 --p12 1e-6 --h4 0.8 --odds 5
+```
+
+The Java engine uses the [single-pair ABF implementation](../vignettes/coloc-abf-workflow.md) with uniform priors across variants. It accepts coefficients and variances, P values with minor allele frequencies, or a different format per trait. It computes evidence on the intersection of at least two exact SNP IDs. The prior check uses each full input before intersection. Reused trait snapshots are cached up to one million total variants. Larger batches may reread snapshots.
+
+**Check model assumptions.** ABF allows at most one causal variant per trait in a region. For multiple signals use the R SuSiE model and signed LD. Omit `--rscript` and `--timeout` in native mode. The default R engine never switches models automatically. Check `runtime.tsv` for the selected engine. When subtracting nearly equal evidence terms for H3, Java uses the [6.0.3 cancellation rule](https://github.com/chr1swallace/coloc/blob/27776b1bb14e19d1542798ac7477fa378fc2fc0d/R/claudia.R). An H3 of zero can leave a requested odds test unresolved. Older [5.2.3](https://github.com/cran/coloc/blob/5.2.3/R/claudia.R) can give an undefined result in this case. Inspect warnings before comparing versions.
+
+## Install and check the R runtime
+
+For the default `--engine r`, use Java 17 or later and R with **coloc 5.2.3 or 6.0.3 and susieR 0.14.2**. Both dependencies are required. The command uses the R library visible to `Rscript --vanilla`. Set `R_LIBS_USER` before starting Java if it is outside the usual library paths. In an environment where installation is permitted, use a dedicated library. For example, with [remotes](https://cran.r-project.org/package=remotes) installed, run in R:
 
 ```r
 remotes::install_version("susieR", version="0.14.2", upgrade="never")
@@ -102,7 +116,7 @@ These mappings cover selected statistical steps. Prepare study-specific regions 
 * **Exit 3, SKIP3.** Restore the named files or install the required runtime where permitted. If installation is unavailable, leave the affected work skipped. R and package errors can affect every comparison.
 * **Exit 2, FAIL2.** Check the named inputs, LD ordering, signed allele coding, sample sizes, model convergence and probability diagnostics. Correct the cause and choose a fresh output directory. A failure takes precedence over a skip.
 * **Exit 0.** Inspect each comparison. `NO_RESULT` means no credible set was available in at least one trait or the posterior overlap rule left no eligible pairs. Do not replace absent H4 values with zero.
-* For any global failure, discard incomplete output. For a partial batch, use only `OK` comparisons. Check `R.log` and `WARNINGS.md` even on success. Preserve these files privately if the paths or identifiers are sensitive.
+* For any global failure, discard incomplete output. For a partial batch, use only `OK` comparisons. Check `WARNINGS.md` even on success. The R engine also writes `R.log` when it runs. Preserve these files privately if the paths or identifiers are sensitive.
 
 | File | Contents |
 | --- | --- |
@@ -124,4 +138,20 @@ python docs/literature/coloc-signals/verify.py --java /path/to/java \
   --jar /path/to/omicsmatic.jar --rscript /path/to/Rscript --out check.json
 ```
 
-[The independent R script](coloc-signals/reference.R) generates three traits with 120 SNPs each and fits the original models directly. [The verifier](coloc-signals/verify.py) compares the JAR against these results by comparison, component IDs and SNP, including maxima, thresholds and credible-set membership. With susieR 0.14.2 we tested both [coloc 5.2.3](https://github.com/cran/coloc/tree/5.2.3) and [6.0.3](https://github.com/chr1swallace/coloc/tree/27776b1bb14e19d1542798ac7477fa378fc2fc0d). Each version provided 12 SuSiE signal pairs, three coefficient-based ABF comparisons and three P-value comparisons. In each run 90 regional probabilities and 2,160 conditional SNP probabilities agreed at the precision written. Cumulative sums agreed within 10⁻¹⁰. All validation inputs were synthetic.
+[The independent R script](coloc-signals/reference.R) generates three traits with 120 SNPs each and fits the original models directly. [The verifier](coloc-signals/verify.py) compares the JAR against these results by comparison, component IDs and SNP, including maxima, thresholds and credible-set membership. With susieR 0.14.2 we tested both [coloc 5.2.3](https://github.com/cran/coloc/tree/5.2.3) and [6.0.3](https://github.com/chr1swallace/coloc/tree/27776b1bb14e19d1542798ac7477fa378fc2fc0d). Each version provided 12 SuSiE signal pairs, three coefficient-based ABF comparisons and three P-value comparisons. In each run 90 regional probabilities and 2,160 conditional SNP probabilities agreed at the precision written. Cumulative sums agreed within 10⁻¹⁰. These inputs were synthetic. Each Java ABF run also checked 30 regional probabilities and 720 conditional probabilities against the direct R fits across both input formats.
+
+### Public regional statistics
+
+[Karjalainen et al.](https://www.nature.com/articles/s41586-024-07148-y) (R034) studied circulating metabolites and intrahepatic cholestasis of pregnancy with HyPrColoc. We used seven of their regional data pairs for a separate **software comparison** of ABF implementations. Different populations, trait scales, region definitions and prior choices limit biological interpretation. Do not use these ABF calls as a replication of the study.
+
+The [fetcher](../../tools/literature/hyprcoloc_study_fetch.py) retrieves indexed GWAS Catalog and FinnGen R7 records for the full intervals. The [preparation script](../../tools/literature/hyprcoloc_study_prepare.py) matches unique GRCh38 positions and allele pairs, aligns effects to FinnGen ALT and drops invalid or ambiguous records. The [comparison](coloc-signals/native.py) squares the reported standard errors. It assumes standardized metabolite effects (`sdY=1`). Study-wide sample sizes (up to 136,016 for metabolites and 1,460 cases plus 172,286 controls for ICP) describe the inputs. Variant-specific sample sizes are unavailable and these coefficient fits use the supplied variance. Pooling all regions in one reporting group tests maximum selection only.
+
+To repeat, use a fresh directory or point `--regions` at a previously downloaded directory containing `ranges.json` and the region files. Run once per permitted R installation. Set `LC_ALL=C` for R so tied SNPs sort by ASCII ID as in Java. Other collations can change tied ranks.
+
+```sh
+python tools/literature/hyprcoloc_study_fetch.py regions
+python docs/literature/coloc-signals/native.py --java /path/to/java \
+  --jar /path/to/omicsmatic.jar --rscript /path/to/Rscript --regions regions --out regional.json
+```
+
+The [recorded checks](coloc-signals/NATIVE.json) cover 35 hypothesis probabilities and 58,483 conditional SNP probabilities per version. All regional decisions, ranks, credible-set memberships and the group maximum agreed with both original R releases. The largest posterior difference was below 3.2 × 10⁻¹⁵ and cumulative differences stayed below 2.9 × 10⁻¹⁴. Compare the aligned input hashes before interpreting discrepancies.

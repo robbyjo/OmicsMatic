@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Run single-causal colocalization batches in Java](coloc-signals.md#run-abf-batches-with-java-alone) with `coloc-signals --method abf --engine native`. Review incomplete groups before using maximum H4. SuSiE still requires R and signed LD.
+
 [Compare human splice-site scores with MaxEntScan](maxentscan.md) for P175, P193 and P206. Supply the model files and verify each allele and strand. P175 and P206 used VEP. P206 also required agreement with SpliceAI.
 
 [Measure intron retention with SIRI](siri.md) for P193 using local STAR BAM files and a matched GTF. Check read length, library orientation, splice support and exclusions before using the U-only table for irQTL analysis.

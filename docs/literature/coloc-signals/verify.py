@@ -182,6 +182,15 @@ def main():
                   f"Unexpected {tag} runtime {runtime}")
             check(report.setdefault("runtime", runtime) == runtime, f"{tag}: different R runtime")
             report["reports"][tag] = compare(tag, original, analysis, groups)
+            if tag != "susie":
+                native = root / ("native-" + tag)
+                subprocess.run([java, "-jar", jar, "coloc-signals", "--traits", original / f"{tag}.tsv",
+                                "--pairs", plan, "--method", "abf", "--engine", "native",
+                                "--p12", "1e-5", "--out", native], cwd=root, check=True)
+                engine, = table(native / "runtime.tsv", ("engine", "method"))
+                check(engine["engine"] == "native" and engine["method"] == "abf"
+                      and not (native / "R.log").exists(), "Expected a Java ABF fit")
+                report["reports"]["native_" + tag] = compare(tag, original, native, groups)
         check(sha256(jar) == report["jar_sha256"] and sha256(reference) == report["reference_sha256"],
               "An input changed during comparison")
     with args.out.open("x", encoding="utf-8") as handle:

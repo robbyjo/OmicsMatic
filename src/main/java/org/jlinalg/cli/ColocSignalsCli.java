@@ -11,7 +11,7 @@ import java.util.zip.GZIPInputStream;
 import static org.jlinalg.cli.ColocSignalPlan.*;
 import static org.jlinalg.cli.ColocSignalResults.*;
 
-/** Batch original coloc inference followed by native grouped posterior decisions. */
+/** Batch original or native coloc inference followed by shared posterior decisions. */
 public final class ColocSignalsCli {
     private ColocSignalsCli() {}
 
@@ -21,7 +21,8 @@ public final class ColocSignalsCli {
         + "If unavailable, skip this analysis.";
     private static final String HELP = """
         coloc-signals --method susie|abf --traits traits.tsv --pairs pairs.tsv --out NEW_DIRECTORY
-          --rscript Rscript    Use the installed coloc and susieR packages.
+          --engine r|native    R is the default. Native Java supports --method abf only.
+          --rscript Rscript    Use the installed coloc and susieR packages for the R engine.
           --p1 1e-4 --p2 1e-4 --p12 P   Shared prior defaults to 5e-6 for susie and 1e-5 for abf.
           --h4 0.8 --odds 0    Require H4 > cutoff. Positive odds also require H4/H3 > odds.
           --coverage 0.95      Conditional SNP set and SuSiE coverage.
@@ -37,13 +38,17 @@ public final class ColocSignalsCli {
 
     record Options(String method, String rscript, Path traits, Path pairs, double p1, double p2,
                    double p12, double h4, double odds, double coverage, double purity, double overlap,
-                   int effects, int iterations, int timeout) {
+                   int effects, int iterations, int timeout, String engine) {
         static Options parse(Map<String,String> values) {
             String method = required(values, "--method");
             if (!Set.of("susie","abf").contains(method)) throw new IllegalArgumentException("Choose susie or abf");
             boolean multi = method.equals("susie");
+            String engine=values.getOrDefault("--engine","r");
+            if (!Set.of("native","r").contains(engine)) throw new IllegalArgumentException("Choose --engine r or native");
+            if (engine.equals("native") && (multi || values.containsKey("--rscript") || values.containsKey("--timeout")))
+                throw new IllegalArgumentException("Use --engine native with --method abf and omit --rscript and --timeout");
             for (var flag : values.keySet()) {
-                if (Set.of("--method","--rscript","--traits","--pairs","--out","--p1","--p2","--p12",
+                if (Set.of("--method","--engine","--rscript","--traits","--pairs","--out","--p1","--p2","--p12",
                         "--h4","--odds","--coverage","--timeout").contains(flag)) continue;
                 if (!multi || !Set.of("--effects","--purity","--overlap","--iterations").contains(flag))
                     throw new IllegalArgumentException("Unknown or inapplicable option " + flag);
@@ -59,7 +64,7 @@ public final class ColocSignalsCli {
             return new Options(method,r,Path.of(required(values,"--traits")),Path.of(required(values,"--pairs")),
                 a,b,both,fraction(values,"--h4",0.8),number(values,"--odds",0),cover,
                 fraction(values,"--purity",0.5),fraction(values,"--overlap",0.5),
-                integer(values,"--effects",5),integer(values,"--iterations",100),integer(values,"--timeout",3600));
+                integer(values,"--effects",5),integer(values,"--iterations",100),integer(values,"--timeout",3600),engine);
         }
 
         private static int integer(Map<String,String> m, String k, int fallback) {
@@ -78,6 +83,11 @@ public final class ColocSignalsCli {
             return n;
         }
         void write(Path to) throws IOException {
+            if (engine.equals("native")) {
+                Files.writeString(to,"method\tengine\tcoverage\tp1\tp2\tp12\th4\todds\n"+
+                        row(method,engine,coverage,p1,p2,p12,h4,odds));
+                return;
+            }
             Files.writeString(to, "method\teffects\tcoverage\tpurity\titerations\toverlap\tp1\tp2\tp12\th4\todds\ttimeout\n"
                 + row(method,effects,coverage,purity,iterations,overlap,p1,p2,p12,h4,odds,timeout));
         }
@@ -219,7 +229,9 @@ public final class ColocSignalsCli {
         Files.copy(tmp.resolve("options.tsv"),dir.resolve("options.tsv"));
         Files.writeString(dir.resolve("inputs.tsv"),manifest);
         Files.writeString(dir.resolve("traits.tsv"),inputs);
-        if (skipped.size()<jobs.size()) {
+        if (cfg.engine().equals("native")) {
+            ColocSignalNative.run(cfg,jobs,skipped.keySet(),copied,tmp,dir);
+        } else if (skipped.size()<jobs.size()) {
             Files.writeString(tmp.resolve("traits.tsv"),inputs);
             Files.writeString(tmp.resolve("jobs.tsv"),plan);
             Files.writeString(tmp.resolve("engine.R"),ColocSignalEngine.SCRIPT);

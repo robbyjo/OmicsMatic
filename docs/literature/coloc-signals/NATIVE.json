@@ -1,0 +1,531 @@
+{
+  "scope": "Software checks of single-causal unweighted coloc ABF. R034 used HyPrColoc. These fits test numerical agreement only.",
+  "article": "https://doi.org/10.1038/s41586-024-07148-y",
+  "tolerance": 1e-10,
+  "scripts": {
+    "docs/literature/coloc-signals/verify.py": "39b7345e83e62805e000d7dbe9122adf97c40c3d2445cc35b7ad7ec8e4882092",
+    "docs/literature/coloc-signals/reference.R": "c0c6c477b8f826c3c56ec7e777700f5836808ed6eacb864799be4a02463d26bf",
+    "docs/literature/coloc-signals/native.py": "1d40bcfa4ba5baf2fc4fccb5d179816f4109d39fc534b093193e8bf1fdec15b4",
+    "tools/literature/hyprcoloc_study_fetch.py": "994b6fbd2dea67095326d0424d16555c395c447f365b909b46dba2da74f72f21",
+    "tools/literature/hyprcoloc_study_prepare.py": "72b8c26a8bf2618e9fc7e456fc81b0f42980b9d61eb07dc0353c99f3e499259b"
+  },
+  "jars": {
+    "integrated": "f01d45edadfdb5bb2dd0e7ee8ed9815d0cb5afd808c00872b392fd0c68c664cf",
+    "public": "ea9f9627f30eead9c5b6040bf5f889b40f756209f31d4e4ec82158193d5ed790"
+  },
+  "comparisons": {
+    "5.2.3": {
+      "runtime": {
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "coloc": "5.2.3",
+        "susieR": "0.14.2"
+      },
+      "synthetic": {
+        "susie": {
+          "signals": 12,
+          "snps": 1440,
+          "hypothesis_checks": 60,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 0.0,
+          "maximum_cumulative_error": 2.9976021664879227e-15,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 1,
+              "signal2": 1,
+              "h4": 0.9991925332060192
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 2,
+              "signal2": 2,
+              "h4": 4.3661947572955635e-08
+            }
+          ]
+        },
+        "abf": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 0.0,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.4732040513086643e-11
+            }
+          ]
+        },
+        "native_abf": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 8.271806125530277e-24,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.473204051308685e-11
+            }
+          ]
+        },
+        "pvalue": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 0.0,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.473204051308685e-11
+            }
+          ]
+        },
+        "native_pvalue": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 1.9721522630525295e-31,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.473204051308685e-11
+            }
+          ]
+        }
+      },
+      "regional": {
+        "decisions": {
+          "ABCB1": "PASS",
+          "ABCB11": "FAIL",
+          "ABCG8": "FAIL",
+          "CYP7A1": "PASS",
+          "GCKR": "PASS",
+          "HNF4A": "FAIL",
+          "SERPINA1": "PASS"
+        },
+        "signals.tsv": {
+          "rows": 7,
+          "maximum_absolute_error": {
+            "h0": 0.0,
+            "h1": 0.0,
+            "h2": 7.182839392716467e-19,
+            "h3": 7.806255641895632e-18,
+            "h4": 2.1163626406917047e-16
+          }
+        },
+        "maxima": [
+          "GCKR"
+        ],
+        "maxima.tsv": {
+          "rows": 1,
+          "maximum_absolute_error": {
+            "h0": 0.0,
+            "h1": 0.0,
+            "h2": 0.0,
+            "h3": 0.0,
+            "h4": 0.0
+          }
+        },
+        "in_set": 28,
+        "snps.tsv": {
+          "rows": 58483,
+          "maximum_absolute_error": {
+            "posterior": 3.1502578323738817e-15,
+            "cumulative": 2.853273173286652e-14
+          }
+        }
+      }
+    },
+    "6.0.3": {
+      "runtime": {
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "coloc": "6.0.3",
+        "susieR": "0.14.2"
+      },
+      "synthetic": {
+        "susie": {
+          "signals": 12,
+          "snps": 1440,
+          "hypothesis_checks": 60,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 0.0,
+          "maximum_cumulative_error": 2.9976021664879227e-15,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 1,
+              "signal2": 1,
+              "h4": 0.9991925332060192
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 2,
+              "signal2": 2,
+              "h4": 4.3661947572955635e-08
+            }
+          ]
+        },
+        "abf": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 0.0,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.4732040513086643e-11
+            }
+          ]
+        },
+        "native_abf": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 8.271806125530277e-24,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.473204051308685e-11
+            }
+          ]
+        },
+        "pvalue": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 0.0,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.473204051308685e-11
+            }
+          ]
+        },
+        "native_pvalue": {
+          "signals": 3,
+          "snps": 360,
+          "hypothesis_checks": 15,
+          "passes": 1,
+          "credible_set_snps": 2,
+          "maximum_absolute_error": 1.9721522630525295e-31,
+          "maximum_cumulative_error": 5.551115123125783e-16,
+          "maxima": [
+            {
+              "group": "Gene1",
+              "comparison": "AB",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 0.9992109004774093
+            },
+            {
+              "group": "Gene2",
+              "comparison": "BC",
+              "signal1": 0,
+              "signal2": 0,
+              "h4": 1.473204051308685e-11
+            }
+          ]
+        }
+      },
+      "regional": {
+        "decisions": {
+          "ABCB1": "PASS",
+          "ABCB11": "FAIL",
+          "ABCG8": "FAIL",
+          "CYP7A1": "PASS",
+          "GCKR": "PASS",
+          "HNF4A": "FAIL",
+          "SERPINA1": "PASS"
+        },
+        "signals.tsv": {
+          "rows": 7,
+          "maximum_absolute_error": {
+            "h0": 0.0,
+            "h1": 0.0,
+            "h2": 7.182839392716467e-19,
+            "h3": 7.806255641895632e-18,
+            "h4": 2.1163626406917047e-16
+          }
+        },
+        "maxima": [
+          "GCKR"
+        ],
+        "maxima.tsv": {
+          "rows": 1,
+          "maximum_absolute_error": {
+            "h0": 0.0,
+            "h1": 0.0,
+            "h2": 0.0,
+            "h3": 0.0,
+            "h4": 0.0
+          }
+        },
+        "in_set": 28,
+        "snps.tsv": {
+          "rows": 58483,
+          "maximum_absolute_error": {
+            "posterior": 3.1502578323738817e-15,
+            "cumulative": 2.853273173286652e-14
+          }
+        }
+      }
+    }
+  },
+  "settings": [
+    "--p1",
+    "1e-5",
+    "--p2",
+    "1e-5",
+    "--p12",
+    "1e-6",
+    "--h4",
+    "0.8",
+    "--odds",
+    "5"
+  ],
+  "inputs": {
+    "ABCB1": {
+      "accession": "GCST90302088",
+      "metabolite": "S-HDL-PL_percent",
+      "grch38": [
+        7,
+        86957615,
+        88004051
+      ],
+      "hg19_bounds": [
+        86586931,
+        87633366
+      ],
+      "nmr": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90302001-GCST90303000/GCST90302088/harmonised/GCST90302088.h.tsv.gz",
+      "icp": "https://storage.googleapis.com/finngen-public-data-r7/summary_stats/finngen_R7_O15_ICP.gz",
+      "matched": 3428,
+      "flipped": 0,
+      "stats_sha256": {
+        "nmr": "69abe746797658b24026081d13e42762cccc058d1550fb252a89095b02c80f24",
+        "icp": "d531943559e291cbdf38148131b99eaa72242afccc2350b1c03d9df099330f5b"
+      }
+    },
+    "ABCB11": {
+      "accession": "GCST90301963",
+      "metabolite": "FreeC",
+      "grch38": [
+        2,
+        167919518,
+        169477046
+      ],
+      "hg19_bounds": [
+        168776028,
+        170333556
+      ],
+      "nmr": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90301001-GCST90302000/GCST90301963/harmonised/GCST90301963.h.tsv.gz",
+      "icp": "https://storage.googleapis.com/finngen-public-data-r7/summary_stats/finngen_R7_O15_ICP.gz",
+      "matched": 6880,
+      "flipped": 0,
+      "stats_sha256": {
+        "nmr": "7f10a29976d1bbc559b05a995fd91d623b1fc792d5e494f66998c9b6bf076ace",
+        "icp": "b231137c5c62c49e9186f695d7f3cffb64e1a1ca00fd76861796a54f2d0e02d8"
+      }
+    },
+    "ABCG8": {
+      "accession": "GCST90301977",
+      "metabolite": "IDL-CE",
+      "grch38": [
+        2,
+        42694204,
+        44372443
+      ],
+      "hg19_bounds": [
+        42921344,
+        44599582
+      ],
+      "nmr": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90301001-GCST90302000/GCST90301977/harmonised/GCST90301977.h.tsv.gz",
+      "icp": "https://storage.googleapis.com/finngen-public-data-r7/summary_stats/finngen_R7_O15_ICP.gz",
+      "matched": 7934,
+      "flipped": 0,
+      "stats_sha256": {
+        "nmr": "20e96cefd3ef57ef3e2165c265698e23e1d4bc0a45489dcf33a3a45016564689",
+        "icp": "4fb4120d543dad6d4be67fe37a21627a35d05888dd23fd2a24ecd828bcdd2601"
+      }
+    },
+    "CYP7A1": {
+      "accession": "GCST90302136",
+      "metabolite": "XL-HDL-TG",
+      "grch38": [
+        8,
+        57899138,
+        58990011
+      ],
+      "hg19_bounds": [
+        58811697,
+        59902570
+      ],
+      "nmr": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90302001-GCST90303000/GCST90302136/harmonised/GCST90302136.h.tsv.gz",
+      "icp": "https://storage.googleapis.com/finngen-public-data-r7/summary_stats/finngen_R7_O15_ICP.gz",
+      "matched": 4676,
+      "flipped": 0,
+      "stats_sha256": {
+        "nmr": "032698550711ca7cb73420e439ddb3cf0fc77eb70569b6e2b5cf880f7c2a3b69",
+        "icp": "74b5026c2710098c5c754c4ea4bba9fedab7ba4eda8e6642c489722b2ffb79f0"
+      }
+    },
+    "GCKR": {
+      "accession": "GCST90302125",
+      "metabolite": "VLDL-TG",
+      "grch38": [
+        2,
+        26215625,
+        28939362
+      ],
+      "hg19_bounds": [
+        26438494,
+        29162228
+      ],
+      "nmr": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90302001-GCST90303000/GCST90302125/harmonised/GCST90302125.h.tsv.gz",
+      "icp": "https://storage.googleapis.com/finngen-public-data-r7/summary_stats/finngen_R7_O15_ICP.gz",
+      "matched": 8906,
+      "flipped": 0,
+      "stats_sha256": {
+        "nmr": "60b2f750fccfea90a0d931c2a2e3257f38c0b6e7d54653334a59944011166a1e",
+        "icp": "220860887e992c1d5106db70098a7d03a83f72a9c944caa93eeacb7196d1a4da"
+      }
+    },
+    "HNF4A": {
+      "accession": "GCST90302086",
+      "metabolite": "S-HDL-P",
+      "grch38": [
+        20,
+        43643007,
+        48213454
+      ],
+      "hg19_bounds": [
+        42271647,
+        46842197
+      ],
+      "nmr": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90302001-GCST90303000/GCST90302086/harmonised/GCST90302086.h.tsv.gz",
+      "icp": "https://storage.googleapis.com/finngen-public-data-r7/summary_stats/finngen_R7_O15_ICP.gz",
+      "matched": 19010,
+      "flipped": 0,
+      "stats_sha256": {
+        "nmr": "b01e4e5f9fc91cf3047e666c052ad8783ac3d637c3dda04a29cd74f0f9bf4fd3",
+        "icp": "2411ab0b893861be5332a2067b14a1780fcc8db8ac4afae8b01d4bbf10724a53"
+      }
+    },
+    "SERPINA1": {
+      "accession": "GCST90301968",
+      "metabolite": "GlycA",
+      "grch38": [
+        14,
+        93481620,
+        94971691
+      ],
+      "hg19_bounds": [
+        93947966,
+        95438028
+      ],
+      "nmr": "https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90301001-GCST90302000/GCST90301968/harmonised/GCST90301968.h.tsv.gz",
+      "icp": "https://storage.googleapis.com/finngen-public-data-r7/summary_stats/finngen_R7_O15_ICP.gz",
+      "matched": 7649,
+      "flipped": 0,
+      "stats_sha256": {
+        "nmr": "3d8e44211ef70d0fdeba111eab27b5a08e8f0604fc91333c961d7c487035f2bb",
+        "icp": "a220398ee2ff93eb0b28e09ad5d1c0693b5702a8a58076c386b7027a988a6685"
+      }
+    }
+  }
+}
