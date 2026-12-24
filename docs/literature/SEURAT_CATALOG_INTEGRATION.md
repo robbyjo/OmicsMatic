@@ -1,5 +1,7 @@
 # Seurat: scoped workflows and 50 source-specific roles
 
+[Transfer reference labels and numeric features in Java](seurat-transfer.md) with `seurat-groups transfer`. Find scored anchors from shared coordinates or replay an existing search. Review tied scores and missing label weight before accepting predictions.
+
 [Java grouping workflows](seurat-groups/README.md) now support AggregateExpression, AverageExpression and DotPlot on a supplied matrix. The guide distinguishes the P187 donor-profile comparison and the P200 stage-only comparison from full study replication.
 
 **Later native operation.** [AddModuleScore in Java](seurat-module/README.md) now supports complete signatures and a single normalized layer, checked against Seurat 5.6.0. The historical checkpoint below preserves the initial scope.
