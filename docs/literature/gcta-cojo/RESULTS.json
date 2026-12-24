@@ -1,0 +1,818 @@
+{
+  "scope": "External hard-call LD only. Original 1.94.1 software comparisons on teaching panels and summary checks using published workbooks. The original study GWAS and LD panels were not rerun.",
+  "source": {
+    "verifier_sha256": "9afa7e76eeacee704a4c6c0b85dbfd0b10e5b0811e27a4f028ea389c2d606bf8",
+    "runtime": {
+      "archive": "https://yanglab.westlake.edu.cn/software/gcta/bin/gcta-1.94.1-Win-x86_64.zip",
+      "sha256": "a0a9db460e5476a3f1e2c036ae16508eca248177f071c34493eadc9afe0673ef",
+      "bytes": 10663620,
+      "commit": "6da64e9d8be838d01c34efb974e69c72e861f4c2",
+      "code": "https://raw.githubusercontent.com/JianYang-Lab/GCTA/6da64e9d8be838d01c34efb974e69c72e861f4c2/main/joint_meta.cpp",
+      "source_sha256": "74cae041cbb7c26742acf5d3f7ccb714812fd9ae2ea553eb72d8ae456d487b6a",
+      "gcta64.exe": "2529bccb2f685332f115726c3cb2bf8cab91f12ae3344a991e3a52d751bdb07e",
+      "libomp140.x86_64.dll": "ee9ce7570217bbccf87d569eb06e71fe9ec246899d2b2fe4fd918215e29e1c79"
+    },
+    "examples": {
+      "url": "https://raw.githubusercontent.com/uqrmaie1/smtpred/563ba907aaf2bf13f817bf290a4c6ac86d62fa4f/data/snp_effects/OLS/traitC.txt",
+      "sha256": "81be37c82b386daede4b9ce32d31e1e1447d8149db4b97fade554a067120fe96",
+      "bytes": 15879221,
+      "original_rows": 299729,
+      "common": 253,
+      "teaching_files": {
+        "test.bed": "f334b5efccb41922991026c2306e140ea126e363a57a68c7507f4f6e4fd4852c",
+        "test.bim": "a60668ae8405b075dea69f07cf7cbe600eefd6fafe2354383ae308bb695b5c1d",
+        "test.fam": "9a9b33efc4b21fd82bb86a7c04a5997e39976768a71ac43388aa6f4f3f0d5cf1",
+        "test.phen": "5065f884e1788beb1bf973d828499cb65b20a6fa681d5244d560cfcca6052a4d"
+      }
+    },
+    "workbooks": {
+      "P126": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549050.1/41588_2024_1947_MOESM4_ESM.xlsx",
+        "sha256": "cb0c4c04d7934e24da0ef244af6e4027282af69aa904fdbcbd4b0dd038784fbc",
+        "bytes": 992480
+      },
+      "R003": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11387196.1/41588_2024_1884_MOESM4_ESM.xlsx",
+        "sha256": "06a184d1ce1ad1d913afe58160086e8c2ae295c4ab4d84d51778cc34875545ee",
+        "bytes": 2339059
+      },
+      "R035": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12119359.1/41586_2025_8771_MOESM3_ESM.xlsx",
+        "sha256": "57a57ed7dad78efd60f002868f2b97a035bc10c546effe91ab4554c350761713",
+        "bytes": 15556982
+      },
+      "P150": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM4_ESM.xlsx",
+        "sha256": "da262037585d3247156b02c3fe2205b00a121c4002bf8f53669b670d0a46b506",
+        "bytes": 4480900
+      }
+    }
+  },
+  "studies": [
+    {
+      "paper_id": "P090",
+      "pmcid": "PMC11631752",
+      "doi": "10.1038/s41588-024-01952-y",
+      "section": "Methods / Locus identification",
+      "role": "Identified independent cardiomyopathy associations by conditional and joint analyses and conducted additional conditional comparisons.",
+      "labels": [
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631752.1/PMC11631752.1.xml",
+      "sha256": "02d7324ce0ef727ade8cf4906f5b89ef8910eb22a01d48fa5c9ef03830858590",
+      "checks": [
+        {
+          "position": 4,
+          "terms": [
+            "conditionally independent"
+          ],
+          "sha256": "b3cf000ffecf2e1f7930981d2cd1055d40ab5c2aa467afa297a5fdbaccd18411"
+        },
+        {
+          "position": 5,
+          "terms": [
+            "conditionally independent"
+          ],
+          "sha256": "126cf87391d3539752df6c4b9255c559509fa5459ee4f88e8c95335bda566bb5"
+        },
+        {
+          "position": 10,
+          "terms": [
+            "conditional and joint"
+          ],
+          "sha256": "29f7fce35d8946e57754d9699c71fb15b926163a15749a597a8bfd19a89781ee"
+        },
+        {
+          "position": 30,
+          "terms": [
+            "conditionally independent",
+            "stepwise conditional"
+          ],
+          "sha256": "e4d203e15bae366d25e082e0550bb3f83c461dc632a98f2559b54d4b1bb2cd08"
+        },
+        {
+          "position": 37,
+          "terms": [
+            "conditionally independent"
+          ],
+          "sha256": "e83dc078272266875a9c3d13cbcc752656a848558afead54dccb2b1c197d2c63"
+        },
+        {
+          "position": 39,
+          "terms": [
+            "GCTA",
+            "conditional and joint"
+          ],
+          "sha256": "d46f4f5c0a711c89677691a849be278eae776b68346bb4ef512c5a6b27c35243"
+        }
+      ]
+    },
+    {
+      "paper_id": "P126",
+      "pmcid": "PMC11549050",
+      "doi": "10.1038/s41588-024-01947-9",
+      "section": "Methods / Post-association analysis / Identification of the independent set of T2D-associated markers",
+      "role": "Perform approximate conditional analysis of meta-GWAS using 45,918 ancestry-matched UKB/MGBB LD samples and stated imputation/dosage filters, treating variants more than 500kb apart as uncorrelated.",
+      "labels": [
+        "cojo",
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549050.1/PMC11549050.1.xml",
+      "sha256": "a214eb2d9260880b2bd89942bf9acb05b599d60956acbbeaeafa8853c7d994d7",
+      "checks": [
+        {
+          "position": 7,
+          "terms": [
+            "conditionally independent"
+          ],
+          "sha256": "5911f3eb919bb0904c95aa250f4e7962cc2da08bf0f3b35b0f88d89723716f8d"
+        },
+        {
+          "position": 8,
+          "terms": [
+            "conditionally independent"
+          ],
+          "sha256": "11d09d3173efa8e81445230626dee78c1166488d4f945122b95c8780981fc635"
+        },
+        {
+          "position": 9,
+          "terms": [
+            "COJO",
+            "conditional and joint"
+          ],
+          "sha256": "0a91791cc695acb4d434da0a6c12d1a09400c8c121700456eb3ef9754814ef7f"
+        },
+        {
+          "position": 46,
+          "terms": [
+            "GCTA",
+            "cojo",
+            "conditional analyses"
+          ],
+          "sha256": "74be8bbdf3064f37af0e0b2b7c2a41cb3d4f039b2a0c6189cb7ba9f4ee2047c0"
+        }
+      ]
+    },
+    {
+      "paper_id": "P150",
+      "pmcid": "PMC11549047",
+      "doi": "10.1038/s41588-024-01933-1",
+      "section": "Methods / MetS multivariate GWAS with Genomic SEM",
+      "role": "Identify conditionally independent lead SNPs.",
+      "labels": [
+        "cojo",
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+      "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91",
+      "checks": [
+        {
+          "position": 12,
+          "terms": [
+            "COJO",
+            "conditional and joint"
+          ],
+          "sha256": "2d50ca0f3e8899b34417adef71f7599513835e880e9bc9debdea99055bb87c7d"
+        },
+        {
+          "position": 13,
+          "terms": [
+            "COJO"
+          ],
+          "sha256": "62c4a3bdc877296cc093af0c36420cb0c03da576eef9ab5b00c93711466ddc9d"
+        },
+        {
+          "position": 16,
+          "terms": [
+            "COJO"
+          ],
+          "sha256": "0f0bbcde7fc87a1687a62a460a418f4432461bd64a99a39a5f0153ecb97dad8f"
+        },
+        {
+          "position": 33,
+          "terms": [
+            "COJO"
+          ],
+          "sha256": "52924e99eebee5c7de366abec6c66af7984282e5e751a05d8571fb62e4ab4cfd"
+        },
+        {
+          "position": 34,
+          "terms": [
+            "COJO"
+          ],
+          "sha256": "d0eb7e2c9d7ee19e87b425cc342ea11ea5525dce97235de03b8fbfd655b6c64a"
+        },
+        {
+          "position": 45,
+          "terms": [
+            "COJO"
+          ],
+          "sha256": "ded7f30e88f6a664fe0f0e1f5867b248f87ee3021a3f128051f45c3fa6cb91a3"
+        },
+        {
+          "position": 63,
+          "terms": [
+            "COJO",
+            "GCTA"
+          ],
+          "sha256": "227f76a40e953049138733f1b10af7332a4546aaccd9e5fc74460a8a77ea2ece"
+        }
+      ]
+    },
+    {
+      "paper_id": "P169",
+      "pmcid": "PMC11525171",
+      "doi": "10.1038/s41588-024-01900-w",
+      "section": "Methods / GWAS statistics and definition of risk loci",
+      "role": "Used conditional and joint association analysis to identify secondary colorectal cancer signals separately in East Asian and European GWAS, then combined the ancestry-specific results by meta-analysis.",
+      "labels": [
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525171.1/PMC11525171.1.xml",
+      "sha256": "9721ac14aac202b398949497fec6f28902dbbfc06060c8926d4cf56ca9bbb97d",
+      "checks": [
+        {
+          "position": 31,
+          "terms": [
+            "conditional and joint"
+          ],
+          "sha256": "c3501a67c97fd5239b5e6fc969b20ad908c37cfa5e9f6f64c73e83c758da5140"
+        },
+        {
+          "position": 33,
+          "terms": [
+            "conditional association"
+          ],
+          "sha256": "dc94289b92ab1444a83e5b3590036080f538cd0294e09c78480b7e96dc040bce"
+        }
+      ]
+    },
+    {
+      "paper_id": "P207",
+      "pmcid": "PMC11480795",
+      "doi": "10.1016/j.ajhg.2024.08.021",
+      "section": "Methods / Analysis of UK Biobank data",
+      "role": "The authors used GCTA-COJO with UK Biobank LD to select independent common-variant signals for subsequent conditional rare-variant burden tests.",
+      "labels": [
+        "cojo",
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11480795.1/PMC11480795.1.xml",
+      "sha256": "1b6279053b9a4821088b906ccc02e0b7441f29dc390ae89e2477577070cb9bd9",
+      "checks": [
+        {
+          "position": 21,
+          "terms": [
+            "GCTA"
+          ],
+          "sha256": "db5ffaa0029e7d3106ad3fc1114eb7f7b309df83d20c45deb68b6888c9a254ec"
+        },
+        {
+          "position": 33,
+          "terms": [
+            "COJO",
+            "GCTA"
+          ],
+          "sha256": "d82403206443ae0be58cced729c71986fe297ecdaf4ebf9b059fdd99c4665034"
+        }
+      ]
+    },
+    {
+      "paper_id": "P212",
+      "pmcid": "PMC12614742",
+      "doi": "10.1016/j.ajhg.2025.09.003",
+      "section": "Methods / GWAS data for colocalization",
+      "role": "The authors used GCTA-COJO to select independent associations and run conditional analyses across 26 traits, with LD estimated from unrelated European UK Biobank participants.",
+      "labels": [
+        "cojo",
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12614742.1/PMC12614742.1.xml",
+      "sha256": "8cc39245aa1424ee75ae680c319d80c8a48e7dc5481eb22bb7c486cc379978dd",
+      "checks": [
+        {
+          "position": 2,
+          "terms": [
+            "GCTA"
+          ],
+          "sha256": "7244de68ffe135d5038a07a785780af63f0f4aa240c33501758edc97c88995d2"
+        },
+        {
+          "position": 12,
+          "terms": [
+            "conditional analyses",
+            "stepwise conditional"
+          ],
+          "sha256": "1ef04c91da4e55fe4f79dbae256900aae409c1d011cf5e3cb405ba602ba104dd"
+        },
+        {
+          "position": 16,
+          "terms": [
+            "GCTA",
+            "cojo"
+          ],
+          "sha256": "4d9cf367d5b4c2f174470d21f2a7a0d6d09a41963814f988f20d74772eaec478"
+        },
+        {
+          "position": 27,
+          "terms": [
+            "stepwise conditional"
+          ],
+          "sha256": "d8a73412941d7410f47049e4ab3c95c087c15f2397bad1648bba83f2326703ac"
+        }
+      ]
+    },
+    {
+      "paper_id": "P216",
+      "pmcid": "PMC12696490",
+      "doi": "10.1016/j.ajhg.2025.08.016",
+      "section": "Subjects and methods / Genetic validation: GWAS",
+      "role": "GCTA-COJO identified independent genome-wide signals associated with mosaic loss of chromosome Y under the authors’ significance, distance and collinearity criteria.",
+      "labels": [
+        "cojo",
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12696490.1/PMC12696490.1.xml",
+      "sha256": "fc89a9120bdc97bd281ece0cbfab3e335fb6f0098bbc386fbb4b8ce7ce982b6f",
+      "checks": [
+        {
+          "position": 36,
+          "terms": [
+            "COJO",
+            "GCTA",
+            "conditional and joint",
+            "gcta"
+          ],
+          "sha256": "4a63b7263c4848b7d5ca376d25581f9573043754c526bf516bda259f7f00d659"
+        }
+      ]
+    },
+    {
+      "paper_id": "P219",
+      "pmcid": "PMC11393713",
+      "doi": "10.1016/j.ajhg.2024.07.010",
+      "section": "Material and methods / Identification of skin meQTLs",
+      "role": "Apply cojo-slct separately to skin methylation QTL and expression QTL conditional analyses.",
+      "labels": [
+        "cojo",
+        "gcta"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11393713.1/PMC11393713.1.xml",
+      "sha256": "72c46ce66655fd6d0cf6e76c3184e8ee3520033682d761e0a9557e497461f0d3",
+      "checks": [
+        {
+          "position": 21,
+          "terms": [
+            "GCTA",
+            "cojo",
+            "conditional analyses"
+          ],
+          "sha256": "ed6f2837c2fced3954f9fb62b3b29a9a915e2b3d5e800e9dbe14fceea39d7664"
+        },
+        {
+          "position": 32,
+          "terms": [
+            "cojo"
+          ],
+          "sha256": "390a8a7584fe2b11f03b18dbdd9ca2f047823eb80827dea84a893c5e545c37e5"
+        },
+        {
+          "position": 56,
+          "terms": [
+            "conditional analyses"
+          ],
+          "sha256": "0a8ae82262f98892ba3d87ec4d163b9833677603264fefd1a93e0dc7be01018c"
+        }
+      ]
+    },
+    {
+      "paper_id": "R003",
+      "pmcid": "PMC11387196",
+      "doi": "10.1038/s41588-024-01884-7",
+      "section": "Methods / Defining GWAS loci",
+      "role": "Selected conditionally independent telomere signals.",
+      "labels": [
+        "cojo"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11387196.1/PMC11387196.1.xml",
+      "sha256": "281833d70e9c7877966363638a994356e6cc37581d265ab9d1a63f592ec83e5f",
+      "checks": [
+        {
+          "position": 19,
+          "terms": [
+            "conditional analyses"
+          ],
+          "sha256": "e883f35fd15e71d1b9a57976fd8e4661da78d1c5d284d3cd95c624890cbc1711"
+        },
+        {
+          "position": 56,
+          "terms": [
+            "COJO",
+            "GCTA",
+            "cojo",
+            "conditionally independent",
+            "gcta"
+          ],
+          "sha256": "8da1d5898198896c7cd742a03461d50de09df970fb1e7975d3ffd02ec900a9d9"
+        }
+      ]
+    },
+    {
+      "paper_id": "R009",
+      "pmcid": "PMC12513836",
+      "doi": "10.1038/s41588-025-02364-2",
+      "section": "Methods / Genome-wide gene-burden testing in the UKBB",
+      "role": "Selected independent common-variant signals for polygenic score adjustment of burden tests.",
+      "labels": [
+        "cojo"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12513836.1/PMC12513836.1.xml",
+      "sha256": "a05c309f0c21aad9cf80031acef2e908243599f77f923df4da9a3b26e75c79e5",
+      "checks": [
+        {
+          "position": 44,
+          "terms": [
+            "GCTA"
+          ],
+          "sha256": "e4fea2dc6392bf51516aff9d4bcd211582595afe29ab229f499ed8fb9508a936"
+        }
+      ]
+    },
+    {
+      "paper_id": "R016",
+      "pmcid": "PMC13364720",
+      "doi": "10.1038/s41588-026-02640-9",
+      "section": "Methods / Genome-wide association analysis of eBMD",
+      "role": "Selected independent lead variants associated with bone mineral density using UK Biobank LD.",
+      "labels": [
+        "cojo"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13364720.1/PMC13364720.1.xml",
+      "sha256": "414e967fc7b32451b343385aa8ffa1e1c5b606ab76a388fc3bc39f8e02be48de",
+      "checks": [
+        {
+          "position": 72,
+          "terms": [
+            "GCTA"
+          ],
+          "sha256": "5f1e2ad70f4b458f8b63cad8d1235258bca9e1749fdcca367085b43e5a846207"
+        },
+        {
+          "position": 76,
+          "terms": [
+            "GCTA"
+          ],
+          "sha256": "f5c403200b532b98fd67971eba4bcf5cbaff6bce0ca49c0cf3d04c0f9c3dccfb"
+        }
+      ]
+    },
+    {
+      "paper_id": "R035",
+      "pmcid": "PMC12119359",
+      "doi": "10.1038/s41586-025-08771-z",
+      "section": "Methods / Defining independent signals and loci",
+      "role": "Used stepwise model selection and reciprocal conditional association tests to identify independent signals within and across phenotypes.",
+      "labels": [
+        "cojo"
+      ],
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12119359.1/PMC12119359.1.xml",
+      "sha256": "291633c64026113423643d10c2c471846c0c0dc3a6105f8e47f063485476dce3",
+      "checks": [
+        {
+          "position": 4,
+          "terms": [
+            "conditionally independent"
+          ],
+          "sha256": "ee5db611e054704dab26953fa2bf15c79c7341a16861619d7f3b579c87a4fdab"
+        },
+        {
+          "position": 51,
+          "terms": [
+            "COJO",
+            "conditional analyses"
+          ],
+          "sha256": "2a11d35f1c7118146a144b636490e5cb953a5aad3b3b6e385b3791898faa0253"
+        },
+        {
+          "position": 52,
+          "terms": [
+            "COJO",
+            "conditional analyses"
+          ],
+          "sha256": "7997e17a5f7b5b6d3c829ff3cf382149b90391e2e0a4aae9e1cdb8619b7626bc"
+        },
+        {
+          "position": 55,
+          "terms": [
+            "COJO"
+          ],
+          "sha256": "a3131658e64ac6673f5c2d66b8e2b979cbc984ebb0602cc8fcbc3b51e01d5607"
+        }
+      ]
+    }
+  ],
+  "jar_sha256": {
+    "public": "627730f0f569341149e11158b8e1c955f3947246ac751f2b3a35f8219d873a04",
+    "integrated": "3fa7ea7eeff1f03d8690577755a044b0df5eae27295a19feed006179ee207543"
+  },
+  "reference": {
+    "comparisons": {
+      "backward": {
+        "conditional": {
+          "max_relative_above_1e_12": 3.4026747738870666e-06,
+          "na_fields": 3,
+          "numeric_fields": 15,
+          "rows": 2
+        },
+        "joint": {
+          "max_relative_above_1e_12": 3.689221926628092e-06,
+          "na_fields": 0,
+          "numeric_fields": 20,
+          "rows": 2
+        },
+        "ld": {
+          "max_relative_above_1e_12": 0.0,
+          "na_fields": 0,
+          "numeric_fields": 4,
+          "rows": 2
+        }
+      },
+      "first": {
+        "conditional": {
+          "max_relative_above_1e_12": 4.4648418768289444e-06,
+          "na_fields": 0,
+          "numeric_fields": 1422,
+          "rows": 158
+        },
+        "given": {
+          "max_relative_above_1e_12": 1.0349090519116238e-06,
+          "na_fields": 0,
+          "numeric_fields": 4,
+          "rows": 1
+        }
+      },
+      "relaxed_cond": {
+        "conditional": {
+          "max_relative_above_1e_12": 4.946724977654345e-06,
+          "na_fields": 0,
+          "numeric_fields": 8928,
+          "rows": 992
+        }
+      },
+      "relaxed_joint": {
+        "joint": {
+          "max_relative_above_1e_12": 3.872119965090005e-06,
+          "na_fields": 0,
+          "numeric_fields": 80,
+          "rows": 8
+        },
+        "ld": {
+          "max_relative_above_1e_12": 2.8945214263947965e-06,
+          "na_fields": 0,
+          "numeric_fields": 64,
+          "rows": 8
+        }
+      },
+      "relaxed_smt_cond": {
+        "conditional": {
+          "max_relative_above_1e_12": 4.4648418768289444e-06,
+          "na_fields": 0,
+          "numeric_fields": 1377,
+          "rows": 153
+        }
+      },
+      "relaxed_smt_joint": {
+        "joint": {
+          "max_relative_above_1e_12": 3.8142778422401905e-06,
+          "na_fields": 0,
+          "numeric_fields": 60,
+          "rows": 6
+        },
+        "ld": {
+          "max_relative_above_1e_12": 3.0366032998398324e-06,
+          "na_fields": 0,
+          "numeric_fields": 36,
+          "rows": 6
+        }
+      },
+      "second": {
+        "conditional": {
+          "max_relative_above_1e_12": 4.946724977654345e-06,
+          "na_fields": 3,
+          "numeric_fields": 8988,
+          "rows": 999
+        },
+        "given": {
+          "max_relative_above_1e_12": 5.771768147620736e-07,
+          "na_fields": 0,
+          "numeric_fields": 4,
+          "rows": 1
+        }
+      },
+      "smt": {
+        "conditional": {
+          "max_relative_above_1e_12": 4.4648418768289444e-06,
+          "na_fields": 0,
+          "numeric_fields": 1413,
+          "rows": 157
+        },
+        "joint": {
+          "max_relative_above_1e_12": 3.7535217816608503e-06,
+          "na_fields": 0,
+          "numeric_fields": 20,
+          "rows": 2
+        },
+        "ld": {
+          "max_relative_above_1e_12": 6.676690719684197e-07,
+          "na_fields": 0,
+          "numeric_fields": 4,
+          "rows": 2
+        }
+      },
+      "teaching": {
+        "conditional": {
+          "max_relative_above_1e_12": 4.946724977654345e-06,
+          "na_fields": 0,
+          "numeric_fields": 8991,
+          "rows": 999
+        },
+        "joint": {
+          "max_relative_above_1e_12": 2.4870396201655448e-06,
+          "na_fields": 0,
+          "numeric_fields": 10,
+          "rows": 1
+        },
+        "ld": {
+          "max_relative_above_1e_12": 0.0,
+          "na_fields": 0,
+          "numeric_fields": 1,
+          "rows": 1
+        }
+      },
+      "window": {
+        "joint": {
+          "max_relative_above_1e_12": 2.659309349822604e-06,
+          "na_fields": 0,
+          "numeric_fields": 20,
+          "rows": 2
+        },
+        "ld": {
+          "max_relative_above_1e_12": 0.0,
+          "na_fields": 0,
+          "numeric_fields": 4,
+          "rows": 2
+        }
+      }
+    },
+    "precision": "Exact IDs, order and NA status. Relative error below 6e-6 for the six-significant-figure exports with a 1e-13 absolute tolerance on non-P fields. Relaxed fits compare estimates conditional on Java selection only.",
+    "backward": [
+      {
+        "SNP": "s0",
+        "action": "LEAD",
+        "p": "1.244192114854357E-15",
+        "step": "1"
+      },
+      {
+        "SNP": "s1",
+        "action": "ENTER",
+        "p": "2.2325003544522128E-4",
+        "step": "2"
+      },
+      {
+        "SNP": "s2",
+        "action": "ENTER",
+        "p": "1.4224715861738971E-6",
+        "step": "3"
+      },
+      {
+        "SNP": "s0",
+        "action": "REMOVE",
+        "p": "0.6218097547246976",
+        "step": "4"
+      }
+    ],
+    "reciprocal": {
+      "either_passes": "NO",
+      "first": "rs277672",
+      "first_A1": "T",
+      "first_bC": "0.04180721862028179",
+      "first_pC": "6.849910333359176E-5",
+      "first_se": "0.010500527924077827",
+      "second": "rs12132135",
+      "second_A1": "G",
+      "second_bC": "-0.023519013430705997",
+      "second_pC": "0.40290440624236584",
+      "second_se": "0.028117812227462572"
+    },
+    "teaching_default_no_signal": true,
+    "smt_exclusions": {
+      "ABSENT_FROM_REFERENCE": 299476,
+      "ALLELE_MISMATCH": 67,
+      "FREQUENCY_DIFFERENCE": 27
+    }
+  },
+  "workbook_checks": {
+    "P126": {
+      "decision_differences_at_5e_8": 0,
+      "max_abs_log10_difference_positive_pairs": 0.0017359906379095236,
+      "numeric_joint_rows": 70,
+      "published_below_5e_8": 70,
+      "reported_or_computed_zero": 0,
+      "scope": "Check joint P using rounded published joint effect and SE. No LD refit.",
+      "sheet": "T2",
+      "worst_sheet_row": 155
+    },
+    "P150": {
+      "decision_differences_at_5e_8": 0,
+      "max_abs_log10_difference_positive_pairs": 0.0009616574066200201,
+      "numeric_joint_rows": 1307,
+      "published_below_5e_8": 1307,
+      "reported_or_computed_zero": 1,
+      "scope": "Check joint P using rounded published joint effect and SE. No LD refit.",
+      "sheet": "ST.12",
+      "worst_sheet_row": 295
+    },
+    "R003": {
+      "decision_differences_at_5e_8": 0,
+      "max_abs_log10_difference_positive_pairs": 0.00041827321473419943,
+      "numeric_joint_rows": 424,
+      "published_below_5e_8": 424,
+      "reported_or_computed_zero": 0,
+      "scope": "Check joint P using rounded published joint effect and SE. No LD refit.",
+      "sheet": "ST6 COJO PC1 PC2",
+      "worst_sheet_row": 92
+    },
+    "R035": {
+      "index_rows": 339,
+      "scope": "Signal roster only. Reciprocal conditional inputs were unavailable.",
+      "sheet": "ST3",
+      "signal_rows": 962
+    }
+  },
+  "original_failures": [
+    {
+      "command": "--freq",
+      "input": "teaching panel",
+      "windows_exit": 3221225725,
+      "admitted": false,
+      "action": "Frequency derived independently from A1 hard calls and checked against COJO frequency output."
+    },
+    {
+      "command": "--cojo-slct --cojo-p 0.01",
+      "input": "SMTpred trait C",
+      "windows_exit": 3221226505,
+      "admitted": false,
+      "action": "Conditional export failed an Eigen indexing assertion. Ignore partial files. The Java-selected set was checked with successful original joint and condition commands separately."
+    },
+    {
+      "command": "--cojo-slct --cojo-p 0.01",
+      "input": "GCTA teaching phenotype",
+      "windows_exit": 3221226505,
+      "admitted": false,
+      "action": "Conditional export failed an Eigen indexing assertion. Ignore partial files. The Java-selected set was checked with successful original joint and condition commands separately."
+    }
+  ],
+  "negative": {
+    "invalid": 2,
+    "lost_id": 2,
+    "missing": 3,
+    "missing_list": 3,
+    "singular": 2,
+    "threshold": 2,
+    "wrong_mode": 2
+  },
+  "example": [
+    {
+      "Chr": "1",
+      "LD_r": "-0.03721807515062571",
+      "SNP": "rs277672",
+      "b": "0.0432032",
+      "bJ": "0.041848727538245575",
+      "bJ_se": "0.010505739433373781",
+      "bp": "6694194",
+      "freq": "0.4959",
+      "freq_geno": "0.5597909229984701",
+      "n": "158412.23910340335",
+      "p": "3.878674046942816E-5",
+      "pJ": "6.793177177972384E-5",
+      "refA": "T",
+      "se": "0.0105"
+    },
+    {
+      "Chr": "1",
+      "LD_r": "0.0",
+      "SNP": "rs12132135",
+      "b": "-0.0553022",
+      "bJ": "-0.053657812391133757",
+      "bJ_se": "0.013107473420705671",
+      "bp": "8305194",
+      "freq": "0.3396",
+      "freq_geno": "0.20562435500515996",
+      "n": "113433.17049304806",
+      "p": "2.4263674889277237E-5",
+      "pJ": "4.24578702924785E-5",
+      "refA": "G",
+      "se": "0.0131"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Run GCTA COJO in Java](gcta-cojo.md) with `gcta-tools cojo` for stepwise, joint, conditional or reciprocal testing. Check the LD reference, allele alignment and excluded variants. Two original Windows stepwise runs failed during export at P = 0.01. The guide identifies the separate refits.
+
 [Compare two genetic predictors](genetic-conditional.md) with `genomicsem-tools conditional`. Supply full sampling covariance for inference. The R022 residual correlations remain unresolved.
 
 [Fit moderated expression models in Java](limma-fit.md) with `limma-tools fit`. Supply paired terms explicitly and keep the full family. Use `limma-tools decide` to check signed decisions from complete P and effect matrices.
