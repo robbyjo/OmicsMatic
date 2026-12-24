@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[REMETA quantitative gene tests](remeta-score.md) now pool HTPv4 scores and signed LD across independent cohorts. Verify allele order, missing correlations and family coverage. Use the default HTP precision when comparing with the original merge.
+
 For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-joint.md), select one exact source bin. Check retained masks when rank decreases. Tied pivots can change SBAT and GENE_P.
 
 [Use fixed five-predictor masks in REGENIE](regenie-five.md) for quantitative and binary burdens. Verify BIM allele order and the intended frequency stratum before testing.

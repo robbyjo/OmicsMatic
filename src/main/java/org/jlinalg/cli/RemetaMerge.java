@@ -11,6 +11,9 @@ import org.jlinalg.cli.VariantScoreAnalysis.TableWriter;
 public final class RemetaMerge {
     private RemetaMerge() {}
     private static final String HELP = """
+            remeta score --studies TSV --trait NAME --set-list FILE --anno-file FILE --mask-def FILE --out NEW
+              Compute quantitative burden, SKAT, SKATO-ACAT, ACATV and GENE_P from cohort HTPv4 scores
+              and ld-deflate text. See remeta score --help and docs/literature/remeta-score.md.
             remeta merge --htp FILE [FILE ...] --genep-def GROUPS --out NEW
               Supply position-sorted HTPv4 tables (.gz accepted). GROUPS lines: group mask1,mask2
               Optional: --include-sbat true, --burden-model NAME, --acatv-model NAME, --skato-model NAME.
@@ -30,11 +33,13 @@ public final class RemetaMerge {
     public static int run(String[] args, PrintStream out, PrintStream err) {
         try {
             var flags = Arrays.stream(args).filter(x -> !x.equals("--no-log") && !x.equals("--no-config")).toList();
+            if (!flags.isEmpty() && flags.get(0).equals("score"))
+                return RemetaScores.run(flags.subList(1, flags.size()), out, err);
             if (flags.isEmpty() || flags.contains("--help") || flags.contains("-h")) {
                 out.print(HELP);
                 return 0;
             }
-            if (!flags.get(0).equals("merge")) throw new IllegalArgumentException("Use remeta merge");
+            if (!flags.get(0).equals("merge")) throw new IllegalArgumentException("Use remeta score or remeta merge");
             var inputs = new ArrayList<String>();
             var options = new ArrayList<String>();
             for (int i = 1; i < flags.size(); i++) {

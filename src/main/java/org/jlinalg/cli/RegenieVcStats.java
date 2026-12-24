@@ -133,7 +133,7 @@ final class RegenieVcStats {
         throw new ArithmeticException("Unresolved mixture probability");
     }
 
-    private static Rho fixed(double[][] k, double[] sums, double total, double qs, double qb, double rho) {
+    static Rho fixed(double[][] k, double[] sums, double total, double qs, double qb, double rho) {
         int n = sums.length;
         double[][] a = k;
         if (rho > 0) {

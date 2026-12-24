@@ -1,5 +1,7 @@
 # REMETA gene tests and SuSiE conditioning lists
 
+For **single-variant scores and signed LD** use [remeta score](../remeta-score.md). It pools quantitative cohorts and computes burden, SKAT, SKAT-O, ACAT-V and three-family gene P values. Check the signed correlations and output warnings first.
+
 [Paper P127](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695653/) combined mask results within each test and then combined test families for each gene. The Java commands below take computed summary statistics or fitted credible sets as input. They run without installing REMETA or R. Replace `omicsmatic.jar` with the path to the executable and choose a **new output directory** for each run.
 
 **SKIP3 means the analysis did not run.** Restore the missing inputs and rerun. **FAIL2 means the input or run failed validation.** Read the diagnostic and correct the cause before retrying. Review `analysis-status.json` and `WARNINGS.md` where produced. Never interpret a skipped or failed run as a negative result.

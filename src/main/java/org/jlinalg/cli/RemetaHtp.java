@@ -10,7 +10,7 @@ import org.jlinalg.cli.VariantScoreAnalysis.TableWriter;
 
 /** Stream position-sorted inputs and retain only one genomic position's active test families. */
 final class RemetaHtp {
-    private static final String HEADER = "Name\tChr\tPos\tRef\tAlt\tTrait\tCohort\tModel\tEffect\tLCI_Effect"
+    static final String HEADER = "Name\tChr\tPos\tRef\tAlt\tTrait\tCohort\tModel\tEffect\tLCI_Effect"
             + "\tUCI_Effect\tPval\tAAF\tNum_Cases\tCases_Ref\tCases_Het\tCases_Alt\tNum_Controls"
             + "\tControls_Ref\tControls_Het\tControls_Alt\tInfo";
     private enum Family { ACATV, BURDEN, SKATO, SBAT }

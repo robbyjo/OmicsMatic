@@ -1,0 +1,117 @@
+{
+  "scope": "P127 quantitative score meta-analysis with synthetic summary statistics and signed LD. The published family results are checked separately.",
+  "source_commit": "5ecb4396d1df4cb0004e839e851c85485df82ad9",
+  "jar_sha256": {
+    "public": "3cac5515077ef853750bd05aefd9e29a682e9fbd88f870fb41eb56c372a12051",
+    "cumulative": "26c53c007f1657546e61644f3f812ab4171e29624fbf000a66a38b75184f4b95"
+  },
+  "selected_tests_per_build": 533,
+  "offline_tests": true,
+  "comparison": {
+    "combined": 8,
+    "conditional_burdens": 16,
+    "executable_sha256": "6cb2b0155fecee89a007890d66e3eb33e251b0600e879f961fc9cc97c24d88b7",
+    "full_merge_log10_errors": {
+      "G1/ACATV-ACAT": 1.0852130305494256e-09,
+      "G1/BURDEN-ACAT": 1.6753723997009473e-07,
+      "G1/GENE_P": 8.17189733659518e-08,
+      "G1/SKATO-ACAT": 4.5596876463438463e-07,
+      "G2/ACATV-ACAT": 3.525808613402681e-07,
+      "G2/BURDEN-ACAT": 1.4928480385201226e-07,
+      "G2/GENE_P": 1.0034450022011754e-06,
+      "G2/SKATO-ACAT": 1.6180882405070207e-06
+    },
+    "ld_pairs": 128,
+    "masks": 28,
+    "max_log10_error": 4.909881625714263e-07,
+    "memberships": 98,
+    "per_test": {
+      "ACATV": {
+        "max_log10_error": 4.4378668195843574e-07,
+        "rows": 4
+      },
+      "ACATV-ACAT": {
+        "max_log10_error": 4.15298680611631e-07,
+        "rows": 2
+      },
+      "BURDEN": {
+        "max_log10_error": 4.808305031911431e-07,
+        "rows": 16
+      },
+      "BURDEN-ACAT": {
+        "max_log10_error": 3.163937521977189e-07,
+        "rows": 2
+      },
+      "GENE_P": {
+        "max_log10_error": 4.909881625714263e-07,
+        "rows": 2
+      },
+      "SKAT": {
+        "max_log10_error": 2.4750214577817786e-07,
+        "rows": 4
+      },
+      "SKATO-ACAT": {
+        "max_log10_error": 2.988623555300052e-07,
+        "rows": 6
+      }
+    },
+    "pooled_variants": 18,
+    "reference_rows": 36,
+    "rejected_duplicate_bin": 2,
+    "rejected_invalid_ld": 2,
+    "rho_rows": 32,
+    "scores": 34,
+    "skipped_missing_ld": 3,
+    "synthetic": true,
+    "version": "v0.9.0-5ecb439"
+  },
+  "verifier_sha256": "d2547a241742174213b856d859e35808ed9ea7f9304f12c24cbf5595375fc938",
+  "comparison_sha256": "d7d5aee6b04749c5475ad8bb7fcec6c4b4678665b7b52824f2099354b976d310",
+  "matched_public_and_cumulative": true,
+  "compared_outputs": 27,
+  "reference_method": "Original REMETA 0.9.0 gene and merge on two independent synthetic cohorts. Independent pooled and conditional score, covariance, mask, rho quadratic form and ACAT calculations.",
+  "fixture_sha256": "6490f1bbbd20dd356a33478bbd4504422e9df02930a6649ba81e92e6d28eca6a",
+  "launcher_sha256": "16d23864fb7ce69cb875bf5960425dacd1596c2bf25c038a3352f57d8182d118",
+  "study_table_sha256": "671ce3888cf4d620c53918b6cb23be51c0cf508cac5e8725b302bc34f7b41376",
+  "published_table_merge": {
+    "max_log10_error": 4.996730709194708e-07,
+    "original_comparisons": 294,
+    "published": {
+      "remeta": {
+        "calculated_significant": 137,
+        "differences_above_1e_4": 3,
+        "max_difference": [
+          0.477121254719691,
+          "APOB(ENSG00000084674).GENE",
+          "LDL"
+        ],
+        "pairs": 147,
+        "reported_significant": 137,
+        "threshold_changes": []
+      },
+      "standard": {
+        "calculated_significant": 116,
+        "differences_above_1e_4": 3,
+        "max_difference": [
+          0.9999988144514305,
+          "APOB(ENSG00000084674).GENE",
+          "LDL"
+        ],
+        "pairs": 147,
+        "reported_significant": 116,
+        "threshold_changes": []
+      }
+    },
+    "result_sha256": "06c7946d7dcd72142084a087a18d5b13e332c55d0242c9e53d8edc3bfb54b9bb"
+  },
+  "merge_controls": {
+    "max_log10_error": 4.992327127251173e-07,
+    "max_relative_error": 3.693906870527846e-06,
+    "merged_rows": 178,
+    "result_sha256": "f73cc255bf6953a59222e9f638800b0834a775c548f5eb6d9ba376cfc4263209",
+    "tests": 99
+  },
+  "warning": "Verify LD signs, omitted correlations, version, threshold and allele order. Conditional checks use independent calculations only. Six recalculated table values differ by more than 0.0001 in -log10(P). Keep the published values.",
+  "original_conditional_execution": false,
+  "original_study_associations_reproduced": false
+}
