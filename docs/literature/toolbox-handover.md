@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Score gene sets and assign cell-cycle phases](scanpy-score.md) with `scanpy-tools score-genes`. Review sampled control genes and sample medians with the [four-paper scoring notes](scanpy-score/paper-uses.tsv).
+
 [Rank single-cell markers in Java](scanpy-wilcoxon.md) with `scanpy-tools wilcoxon`. Use the intended expression layer and check the tie, group size and donor replication warnings.
 
 [Calculate GCTA principal components from a relationship matrix](gcta-pca.md) with `gcta-tools`. Review the sample order, negative eigenvalues and tied components before interpreting the coordinates.

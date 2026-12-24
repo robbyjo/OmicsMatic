@@ -24,10 +24,14 @@ final class ScanpyMarkerMatrix {
     private static final Pattern SPACE = Pattern.compile("\\s+");
 
     static void read(Path matrix, Path genes, Map<String,Integer> cellGroups, Sink sink) throws Exception {
+        read(matrix, genes, cellGroups, false, sink);
+    }
+
+    static void read(Path matrix, Path genes, Map<String,Integer> cellGroups, boolean allowNaN, Sink sink) throws Exception {
         if (cellGroups.isEmpty()) throw new IOException("Supply cell metadata with at least one cell");
         for (String id : cellGroups.keySet()) checkId(id, "cell");
         if (genes == null) {
-            dense(matrix, cellGroups, sink);
+            dense(matrix, cellGroups, allowNaN, sink);
         } else {
             var ids = new LinkedHashSet<String>();
             try (var rows = AnalysisFileSupport.open(genes, TSV, "gene")) {
@@ -38,7 +42,7 @@ final class ScanpyMarkerMatrix {
                 }
             }
             if (ids.isEmpty()) throw new IOException("Supply at least one gene in --genes");
-            sparse(matrix, List.copyOf(ids), cellGroups.values().stream().mapToInt(Integer::intValue).toArray(), sink);
+            sparse(matrix, List.copyOf(ids), cellGroups.values().stream().mapToInt(Integer::intValue).toArray(), allowNaN, sink);
         }
     }
 
@@ -47,7 +51,7 @@ final class ScanpyMarkerMatrix {
             throw new IOException("Check " + kind + " IDs for blanks, surrounding whitespace or control characters");
     }
 
-    private static void dense(Path matrix, Map<String,Integer> cellGroups, Sink sink) throws IOException {
+    private static void dense(Path matrix, Map<String,Integer> cellGroups, boolean allowNaN, Sink sink) throws IOException {
         try (var rows = AnalysisFileSupport.open(matrix, TSV, "gene")) {
             var header = rows.getHeaderNames();
             int n = cellGroups.size();
@@ -69,7 +73,7 @@ final class ScanpyMarkerMatrix {
                 if (!genes.add(gene)) throw new IOException("Duplicate matrix gene: " + gene);
                 int used = 0;
                 for (int i = 0; i < n; i++) {
-                    double value = AnalysisFileSupport.number(row.get(i + 1), "expression value");
+                    double value = expression(row.get(i + 1), allowNaN);
                     if (value == 0) continue;
                     values[used] = value;
                     groups[used++] = labels[i];
@@ -80,10 +84,10 @@ final class ScanpyMarkerMatrix {
         }
     }
 
-    private static void sparse(Path matrix, List<String> genes, int[] labels, Sink sink) throws IOException {
+    private static void sparse(Path matrix, List<String> genes, int[] labels, boolean allowNaN, Sink sink) throws IOException {
         // Count observed entries before trusting the file's declared size. Inputs can be unsorted.
         int[] offsets = new int[genes.size() + 1];
-        visit(matrix, genes.size(), labels.length, (g, c, v) -> {
+        visit(matrix, genes.size(), labels.length, allowNaN, (g, c, v) -> {
             if (++offsets[g + 1] > labels.length)
                 throw new IOException("Too many coordinates for gene " + genes.get(g));
         });
@@ -91,7 +95,7 @@ final class ScanpyMarkerMatrix {
         int[] next = offsets.clone();
         int[] cells = new int[offsets[genes.size()]];
         double[] values = new double[cells.length];
-        visit(matrix, genes.size(), labels.length, (g, c, v) -> {
+        visit(matrix, genes.size(), labels.length, allowNaN, (g, c, v) -> {
             if (next[g] >= offsets[g + 1]) throw new IOException("Matrix changed between passes");
             int pos = next[g]++;
             cells[pos] = c;
@@ -117,11 +121,16 @@ final class ScanpyMarkerMatrix {
         }
     }
 
+    private static double expression(String field, boolean allowNaN) throws IOException {
+        if (allowNaN && field.equals("NaN")) return Double.NaN;
+        return AnalysisFileSupport.number(field, "expression value");
+    }
+
     private interface Coordinate {
         void accept(int gene, int cell, double value) throws IOException;
     }
 
-    private static void visit(Path matrix, int nGenes, int nCells, Coordinate coordinate) throws IOException {
+    private static void visit(Path matrix, int nGenes, int nCells, boolean allowNaN, Coordinate coordinate) throws IOException {
         try (var reader = FollowupSupport.textReader(matrix)) {
             String line = reader.readLine();
             String header = line == null ? "" : SPACE.matcher(line.strip()).replaceAll(" ");
@@ -148,7 +157,7 @@ final class ScanpyMarkerMatrix {
                 if (row > nGenes || col > nCells || ++count > expected)
                     throw new IOException("Matrix coordinate or entry count exceeds header at entry " + count);
                 double value = integer ? Long.parseLong(fields[2])
-                        : AnalysisFileSupport.number(fields[2], "Matrix Market expression value");
+                        : expression(fields[2], allowNaN);
                 coordinate.accept(row - 1, col - 1, value);
             }
             if (count != expected) throw new IOException("Missing dimensions or incorrect Matrix Market entry count");

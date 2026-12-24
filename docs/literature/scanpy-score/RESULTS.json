@@ -1,0 +1,431 @@
+{
+  "method": "Native Java expression-matched signature and cell-cycle scoring against Scanpy score_genes and score_genes_cell_cycle",
+  "software_wheel_sha256": {
+    "scanpy-1.10.4-py3-none-any.whl": "d93256d0e8e6e34639ff9bf20bdde0162b5162c6f18f151d90b3eb9ea54ff03a",
+    "scanpy-1.13.0-py3-none-any.whl": "1a93f9d2136f1441ae5dfd3fcdbc3d809f6f15cc6581ab7863cd17c5c4cdd22d",
+    "scanpy-1.9.1-py3-none-any.whl": "9fca3597aef176034ebc3438be3bf859db5c47441e36481d7f9272bd4cd51d2a"
+  },
+  "archived_inputs_sha256": {
+    "docs/literature/scanpy-workflow-checks/evidence.zip": "328d98893c94a6e079887159d47c222058e1accafac0c026c1c7340a999795d3",
+    "examples/scanpy-workflow/synthetic-inputs.zip": "d1e953b3dcfd2912d52b1b91b3aea23994b89a64f06580054c16cad40c3909de",
+    "examples/scanpy-workflow/protocol.json": "c2a8c1d52552d71d4a5f80914cb59005319bf59b288079ab14adb393f7007e7f"
+  },
+  "jar_sha256": {
+    "public": "d40b1d16082b7f28f79713877b61f3dda46891b6d1557968816b581eaea295f4",
+    "cumulative": "6ec49b019bba141f3eb0353fc0e0ee32c4128b39ef323ec553c0bae3aef6bd8d"
+  },
+  "verifier_sha256": "e8a345662444b736b6e9c03e44d4e81666c54967b30e9d5721c4b67f75ba5f29",
+  "reference_script_sha256": "0348bdd78b2aecdbc0119295ef7d40d37689c2dfaf8f9ef3a5c884640f4effb1",
+  "comparison_sha256": {
+    "191": "86d4cf8e1f28d81758e0c1d3853476e05dd59f0b561a75d3292905a7a47690d2",
+    "110": "c3486fca7b72e2f93f3b649f64c10fd50c13278d210a30082039b35ae794d4eb",
+    "113": "7f16208419ef93e0253ed68c463c6fb9d6df8a1bbc2bf5cb0a9bed559136270a"
+  },
+  "scoring_notes_sha256": "e33e3bec8c76991324c5d0a1f366259ef5da401eef311dea83ca8b8b49ad010a",
+  "tests_passed_per_package": 4471,
+  "versions": {
+    "1.9.1": {
+      "cases": {
+        "cycle": {
+          "args": [
+            "--version",
+            "1.9.1",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "4",
+            "--cell-cycle",
+            "true",
+            "--seed",
+            "13",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 17,
+          "controls_sha256": "dfe1abc09c78eb0b6a6d8068d736ad48ffd22ebaf4c1cdc8bb978f0bdd133270",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 8,
+          "scores": 16
+        },
+        "default": {
+          "args": [
+            "--version",
+            "1.9.1",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "4",
+            "--ctrl-size",
+            "4"
+          ],
+          "controls": 23,
+          "controls_sha256": "0885344c1080efd007227419c2891dcc7414d98add2a1fab7bed87b8cc906079",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        },
+        "ordered": {
+          "args": [
+            "--version",
+            "1.9.1",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "9",
+            "--ctrl-size",
+            "4",
+            "--seed",
+            "23",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 17,
+          "controls_sha256": "f64744f3d35e03c38d2ac683952ed6705cd08362524be112cfb9582cbc200a93",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        }
+      },
+      "python": "3.11.14",
+      "reference_manifest_sha256": "7da1847f4ece23e5ba62f67f4de3e56a68d7f3040cc1ac6b702b104537faac32",
+      "scores": 48,
+      "sources_sha256": {},
+      "versions": {
+        "anndata": "0.8.0",
+        "h5py": "3.16.0",
+        "numba": "0.60.0",
+        "numpy": "1.26.4",
+        "pandas": "1.5.3",
+        "scanpy": "1.9.1",
+        "scipy": "1.11.4"
+      }
+    },
+    "1.10.4": {
+      "cases": {
+        "cycle": {
+          "args": [
+            "--version",
+            "1.10.4",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "4",
+            "--cell-cycle",
+            "true",
+            "--seed",
+            "13",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 17,
+          "controls_sha256": "dfe1abc09c78eb0b6a6d8068d736ad48ffd22ebaf4c1cdc8bb978f0bdd133270",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 8,
+          "scores": 16
+        },
+        "default": {
+          "args": [
+            "--version",
+            "1.10.4",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "4",
+            "--ctrl-size",
+            "4"
+          ],
+          "controls": 23,
+          "controls_sha256": "0885344c1080efd007227419c2891dcc7414d98add2a1fab7bed87b8cc906079",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        },
+        "excluded": {
+          "args": [
+            "--version",
+            "1.10.4",
+            "--ctrl-as-ref",
+            "false",
+            "--n-bins",
+            "4",
+            "--ctrl-size",
+            "4",
+            "--seed",
+            "23",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 24,
+          "controls_sha256": "7217082d1e9e34ae5ebcc11a4acf17b9f3318d7657f6c8e1e3eb6d64e652dee0",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        },
+        "ordered": {
+          "args": [
+            "--version",
+            "1.10.4",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "9",
+            "--ctrl-size",
+            "4",
+            "--seed",
+            "23",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 20,
+          "controls_sha256": "b10a012b68a621984a0d9941f60bcc16a28a537865f2ddba66e2e8c99b8fc044",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        }
+      },
+      "python": "3.11.14",
+      "reference_manifest_sha256": "d7deeeae42e8be649835183171b0af1386cd66ef82525d17cd227d3de4c068f1",
+      "scores": 64,
+      "sources_sha256": {},
+      "versions": {
+        "anndata": "0.10.9",
+        "h5py": "3.16.0",
+        "numba": "0.60.0",
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scanpy": "1.10.4",
+        "scipy": "1.13.1"
+      }
+    },
+    "1.13.0": {
+      "cases": {
+        "archived": {
+          "args": [
+            "--version",
+            "1.13.0",
+            "--ctrl-as-ref",
+            "false",
+            "--n-bins",
+            "4",
+            "--ctrl-size",
+            "4",
+            "--seed",
+            "7",
+            "--rng",
+            "generator"
+          ],
+          "controls": 4,
+          "controls_sha256": "a4c614cec2214908381cf73398c0e81b4b85c5ef0533ec6c0ed458e9ab67c025",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 3,
+          "phases": 0,
+          "scores": 60
+        },
+        "cycle": {
+          "args": [
+            "--version",
+            "1.13.0",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "4",
+            "--cell-cycle",
+            "true",
+            "--seed",
+            "13",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 17,
+          "controls_sha256": "dfe1abc09c78eb0b6a6d8068d736ad48ffd22ebaf4c1cdc8bb978f0bdd133270",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 8,
+          "scores": 16
+        },
+        "default": {
+          "args": [
+            "--version",
+            "1.13.0",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "4",
+            "--ctrl-size",
+            "4"
+          ],
+          "controls": 23,
+          "controls_sha256": "0885344c1080efd007227419c2891dcc7414d98add2a1fab7bed87b8cc906079",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        },
+        "excluded": {
+          "args": [
+            "--version",
+            "1.13.0",
+            "--ctrl-as-ref",
+            "false",
+            "--n-bins",
+            "4",
+            "--ctrl-size",
+            "4",
+            "--seed",
+            "23",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 24,
+          "controls_sha256": "7217082d1e9e34ae5ebcc11a4acf17b9f3318d7657f6c8e1e3eb6d64e652dee0",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        },
+        "generator": {
+          "args": [
+            "--version",
+            "1.13.0",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "4",
+            "--ctrl-size",
+            "4",
+            "--seed",
+            "7",
+            "--rng",
+            "generator"
+          ],
+          "controls": 22,
+          "controls_sha256": "3f4520c8e7f4c23c9b2cf8a7a864705c9ad1504e89c76cf306174bfb91504cc8",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        },
+        "ordered": {
+          "args": [
+            "--version",
+            "1.13.0",
+            "--ctrl-as-ref",
+            "true",
+            "--n-bins",
+            "9",
+            "--ctrl-size",
+            "4",
+            "--seed",
+            "23",
+            "--rng",
+            "legacy"
+          ],
+          "controls": 20,
+          "controls_sha256": "b10a012b68a621984a0d9941f60bcc16a28a537865f2ddba66e2e8c99b8fc044",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 6,
+          "phases": 0,
+          "scores": 16
+        },
+        "pbmc": {
+          "args": [
+            "--version",
+            "1.13.0",
+            "--ctrl-as-ref",
+            "false",
+            "--n-bins",
+            "12",
+            "--ctrl-size",
+            "17",
+            "--seed",
+            "31",
+            "--rng",
+            "generator"
+          ],
+          "controls": 85,
+          "controls_sha256": "f4029b86e7613bda86d6013bac3625b748f94af6467897697cb0bc0c6cb9d76b",
+          "dense_sparse_identical": true,
+          "max_median_error": 0,
+          "max_score_error": 0,
+          "medians": 3,
+          "phases": 0,
+          "scores": 700
+        }
+      },
+      "python": "3.14.10",
+      "reference_manifest_sha256": "a750ee2c401a04b52ae6aab059a1eb326b2cfb6b328a3127d634823598c6e089",
+      "scores": 840,
+      "sources_sha256": {
+        "10x_pbmc68k_reduced.zarr.zip": "1afd91a3e8edca5f7a5ecb9c6caed1a471b4046f51e6ad033677e42ffac11358",
+        "evidence.zip": "328d98893c94a6e079887159d47c222058e1accafac0c026c1c7340a999795d3",
+        "protocol.json": "c2a8c1d52552d71d4a5f80914cb59005319bf59b288079ab14adb393f7007e7f"
+      },
+      "versions": {
+        "anndata": "0.14.0",
+        "h5py": "3.16.0",
+        "numba": "0.68.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scanpy": "1.13.0",
+        "scipy": "1.18.1"
+      }
+    }
+  },
+  "totals": {
+    "scores": 952,
+    "medians": 78,
+    "phases": 24,
+    "controls": 336
+  },
+  "version_case_pairs": 14,
+  "max_score_error": 0,
+  "max_median_error": 0,
+  "smoke_checks": [
+    "Documented sample and medians",
+    "SKIP3 missing input",
+    "FAIL2 invalid aggregation"
+  ],
+  "criteria": [
+    "Exact target and control membership and phase labels. Dense and sparse results must be byte-identical.",
+    "Cell scores, mean differences and grouped medians must be within 1e-12 absolute of reference. Groups are synthetic.",
+    "The archived raw-layer comparison also requires agreement with the original 60 stored scores within 1e-12."
+  ],
+  "limits": [
+    "Counts are per input format and include repeated synthetic cases across releases.",
+    "The reduced PBMC example uses a test panel and synthetic groups. No original study-specific score or result was replicated.",
+    "The four publications do not specify scoring versions. The S/G2M covariate role does not establish historical phase labelling."
+  ]
+}
