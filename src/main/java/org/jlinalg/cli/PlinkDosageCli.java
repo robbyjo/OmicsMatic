@@ -27,7 +27,10 @@ final class PlinkDosageCli {
           No PLINK installation or runtime options. See docs/literature/plink-dosage-native.md.
         Java score: add --engine native for diploid VCF DS/GP or BGEN. Effects count A1.
           Mean imputation requires at least 50 samples treated as founders. See docs/literature/plink-score.md.
-        Original PLINK 2 operations (default, glm and score accept --engine plink2) require --home SEALED_HOME
+        Java ld: add --engine native for square unphased r or r2 with VCF DS/GP or BGEN.
+        Java clump: add --engine native --ld-mode unphased. Supply a founder-only panel.
+          See docs/literature/plink-dosage-ld.md for LD, clumping and member reports.
+        Original PLINK 2 operations (default or --engine plink2) require --home SEALED_HOME
         or JLINALG_PLINK_HOME
         and one panel: --pfile PREFIX | --vcf VCF --dosage DS|GP |
                        --bgen BGEN --ref-mode ref-first|ref-last [--sample SAMPLE]
@@ -55,8 +58,8 @@ final class PlinkDosageCli {
             "score",Set.of("engine","weights","chromosome","model-id","missing","absent","ambiguous","mhc"),
             "score-combine",Set.of("parts","scope","standardize","pcs"),
             "glm",Set.of("engine","cohort","model","binary-coding","covariates","profile","contrasts","missing"),
-            "ld",Set.of("stat","allele-order"),
-            "clump",Set.of("profile","association","ld-mode","clump-p1","clump-p2","clump-r2","clump-kb"),
+            "ld",Set.of("engine","stat","allele-order"),
+            "clump",Set.of("engine","profile","association","ld-mode","clump-p1","clump-p2","clump-r2","clump-kb"),
             "cohort-qc",Set.of("summary","cases","controls"));
     static final Set<String> ALLOWED;
     static {
@@ -182,11 +185,14 @@ final class PlinkDosageCli {
                 Path sample = o.containsKey("sample") ? file("sample") : null;
                 if (op.equals("score"))
                     PlinkNativeScore.run(o, file("weights"), panel, sample, dir, manifest, warnings);
+                else if (op.equals("ld") || op.equals("clump"))
+                    PlinkNativeLd.run(o, panel, sample, op.equals("clump") ? file("association") : null,
+                            p107, dir, manifest, warnings);
                 else
                     PlinkNativeDosage.run(o, file("cohort"), panel, sample, p107, dir, manifest, warnings);
             } else {
                 if (!"plink2".equals(o.getOrDefault("engine","plink2")))
-                    throw new IOException("Select --engine native or plink2 for dosage GLM or scoring");
+                    throw new IOException("Select --engine native or plink2 for dosage GLM, scoring, LD or clumping");
                 upstream(op);
             }
         }

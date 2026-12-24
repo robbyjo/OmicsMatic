@@ -69,13 +69,13 @@ final class PlinkNativeScore {
         PlinkScoreParts.finish(spec,count,psam,dir,manifest,warnings);
     }
 
-    private static void checkFounders(Path sample) throws IOException {
+    static void checkFounders(Path sample) throws IOException {
         try (var in = Files.newBufferedReader(sample)) {
             String[] fields = in.readLine().strip().split("\\s+");
             for (String name : fields)
                 if (name.matches("(?i)father|mother|pat|mat|paternal_id|maternal_id"))
-                    throw new IOException("Native mean imputation requires a founder-only panel without pedigree "
-                            + "columns. Use --engine plink2 to account for parents or select --missing omit");
+                    throw new IOException("Use a founder-only panel without pedigree columns "
+                            + "or --engine plink2 to account for parents");
         }
     }
 

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Compute unphased dosage LD and clump associations in Java](plink-dosage-ld.md) with `plink-tools --task dosage --engine native`. Use `--operation ld` or `--operation clump --ld-mode unphased` on founder panels. Review undefined correlations and the member ledger before interpreting P107 or adapting P088.
+
 [Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
 
 [Search the revised catalog](catalog-20261224-r2/README.md) with `omics-catalog search --out NEW`. Review `skipped.tsv` first. The five new observations cover R021 cell-cycle scores, R043 and R045 clustering, and P250 projection and cluster colors. Pass `--snapshot 20261224` for the original edition.
