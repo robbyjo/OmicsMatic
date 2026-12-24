@@ -37,9 +37,10 @@ final class CellEmbeddingCli {
                         || !o.containsKey("resolution-sweep") || !o.containsKey("split-ratio"))
                     throw new IllegalArgumentException("Use --objective cpm, --nodes, --graph, --resolution-sweep and --split-ratio together, without --resolution");
             }
-            if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("Use --engine java for UMAP or --engine python|r for Harmony");
+            if (o.containsKey("engine") && !method.equals("harmony")) throw new IllegalArgumentException("Use --engine java with UMAP or Harmony");
+            if (method.equals("harmony") && "java".equals(o.get("engine"))) return HarmonyJavaCli.run(o, output, error);
             if (method.equals("harmony") && o.getOrDefault("engine", "python").equals("r")) return HarmonyRCli.run(o, output, error);
-            if (o.containsKey("engine") && !o.get("engine").equals("python")) throw new IllegalArgumentException("Harmony engine must be python or r");
+            if (o.containsKey("engine") && !o.get("engine").equals("python")) throw new IllegalArgumentException("Harmony engine must be python, r or java");
             if (!method.equals("harmony") && o.keySet().stream().anyMatch(Set.of("theta", "clusters", "batch-columns")::contains)) throw new IllegalArgumentException("Batch correction options require Harmony");
             if (o.keySet().stream().anyMatch(Set.of("rscript", "r-library", "lambda", "sigma", "early-stop")::contains)) throw new IllegalArgumentException("R Harmony options require --method harmony --engine r");
             if (method.equals("tsne")) return TsneEmbeddingCli.run(o, output, error);
@@ -182,6 +183,11 @@ final class CellEmbeddingCli {
         Harmony: --metadata cells.tsv --batch COLUMN; >=2 batches, same obs_id universe.
           Python harmonypy 2.1.0 accepts --batch COLUMN or --batch-columns COLUMN1,COLUMN2
           [--theta WEIGHT_OR_COMMA_LIST --iterations MAX --clusters K]. Output preserves both axes.
+          Explicit --engine java fits the harmonypy 0.0.10 algorithm on supplied PCs, without Python.
+          Use --batch COLUMN or --batch-columns X,Y. Each needs at least two categories.
+          [--seed 0 --theta 1 --lambda 1 --sigma 0.1 --iterations 10 --clusters K]
+          theta and lambda accept one value or one per column. Review objective.tsv and WARNINGS.md.
+          Limits and version differences are in docs/literature/harmony-fit.md.
           Explicit --engine r uses R harmony 2.0.5:
           --rscript RSCRIPT --r-library PRIVATE_R_LIBRARY (no --python)
           [--theta 2 --lambda 1 --sigma 0.1 --clusters AUTO --iterations 10 --early-stop true --seed 1]
