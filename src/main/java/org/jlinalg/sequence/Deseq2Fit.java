@@ -45,6 +45,90 @@ public final class Deseq2Fit {
         starting.factor(true);
     }
 
+    /** A numeric log2 contrast, including DESeq2's special handling of
+     * nonempty features with zero counts in both sides of a comparison. */
+    public record ContrastResult(double effect, double se, boolean zeroed) {}
+
+    /** Bind numeric weights to the columns of this design, in order. */
+    public Contrast contrast(double[] weights) {
+        return new Contrast(weights);
+    }
+
+    public final class Contrast {
+        private final double[] c;
+        private final boolean[] included;
+
+        private Contrast(double[] weights) {
+            if (weights.length!=p) throw new IllegalArgumentException("Supply one contrast weight per design term");
+            c=weights.clone();
+            boolean positive=false, negative=false;
+            for (double w : c) {
+                if (!Double.isFinite(w)) throw new IllegalArgumentException("Supply finite contrast weights");
+                positive |= w>0;
+                negative |= w<0;
+            }
+            if (!positive && !negative)
+                throw new IllegalArgumentException("Supply at least one nonzero contrast weight");
+            // results.R contrastAllZeroNumeric uses X times a binary support
+            // vector for mixed signs only. Signed design columns can cancel.
+            included=positive && negative ? new boolean[n] : null;
+            if (included!=null) {
+                for (int i=0;i<n;i++) {
+                    double sum=0;
+                    for (int j=0;j<p;j++) if (c[j]!=0) sum+=x[i][j];
+                    if (!Double.isFinite(sum)) throw new IllegalArgumentException("Check contrast design scale");
+                    included[i]=sum!=0;
+                }
+            }
+        }
+
+        /** Use the same nonempty counts, factors and dispersion as the fitted
+         * row. Recompute working weights from beta, including for optimizer
+         * retries, as in getContrast with maxit=0 in DESeq2 1.52.0. */
+        public ContrastResult evaluate(Estimate fit, int[] y, double[] factor, double dispersion) {
+            if (fit.beta.length!=p || fit.mu.length!=n || y.length!=n || factor.length!=n ||
+                    !(dispersion>0 && Double.isFinite(dispersion)))
+                throw new IllegalArgumentException("Match contrast dimensions and fitted dispersion");
+            boolean nonempty=false, zeroed=included!=null;
+            for (int i=0;i<n;i++) {
+                if (y[i]<0 || !(factor[i]>0 && Double.isFinite(factor[i])))
+                    throw new IllegalArgumentException("Check contrast counts and normalization factors");
+                nonempty |= y[i]>0;
+                if (zeroed && included[i] && y[i]>0) zeroed=false;
+            }
+            if (!nonempty) throw new IllegalArgumentException("Exclude all-zero rows before testing contrasts");
+            double effect=0;
+            double[] b=new double[p], mu=new double[n];
+            for (int j=0;j<p;j++) {
+                b[j]=LN2*fit.beta[j];
+                effect+=c[j]*fit.beta[j];
+            }
+            means(factor,b,mu,minMu);
+            var qr=new QR(n+p,p);
+            weighted(qr,y,factor,mu,dispersion,null);
+
+            // R'R = X'WX + ridge. Solve R'R v = c, then compute the
+            // sandwich SE as ||sqrt(W) X v|| / ln(2), retaining covariance.
+            double[] u=new double[p], v=new double[p];
+            for (int j=0;j<p;j++) {
+                double z=c[j];
+                for (int k=0;k<j;k++) z-=qr.a[k][j]*u[k];
+                u[j]=z/qr.diagonal[j];
+            }
+            qr.backsolve(u,v);
+            double se=0;
+            for (int i=0;i<n;i++) {
+                double z=0;
+                for (int j=0;j<p;j++) z+=x[i][j]*v[j];
+                se=Math.hypot(se,z*Math.sqrt(mu[i]/(1+dispersion*mu[i])));
+            }
+            se/=LN2;
+            if (!(Double.isFinite(effect) && Double.isFinite(se) && se>0))
+                throw new ArithmeticException("Check contrast weight scale and variance");
+            return new ContrastResult(zeroed ? 0 : effect,se,zeroed);
+        }
+    }
+
     /** Check column spaces independently of coefficient names. */
     public int nestedDegreesFreedom(Deseq2Fit reduced) {
         if (reduced.n!=n || reduced.p>=p || reduced.minMu!=minMu)

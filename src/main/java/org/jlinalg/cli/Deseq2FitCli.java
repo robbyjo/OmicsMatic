@@ -14,7 +14,7 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 final class Deseq2FitCli {
     private Deseq2FitCli() {}
     private static final String HELP = """
-            deseq2-tools fit --counts counts.tsv --design design.tsv --coefficient NAME --out NEW
+            deseq2-tools fit --counts counts.tsv --design design.tsv (--coefficient NAME | --contrast weights.tsv) --out NEW
               (--size-factors sample.tsv | --normalization-factors offsets.tsv | --size-method ratio|poscounts)
               (--dispersions fixed.tsv | --estimate-dispersions parametric|local|mean)
               [--test wald | --test lrt --reduced reduced.tsv] [--minmu 0.5]
@@ -25,6 +25,8 @@ final class Deseq2FitCli {
             use sample followed by numeric terms. Include your own intercept if needed.
             Supply sample,sizeFactor and gene,dispersion in the same order as counts.
             All tables are tab-separated. Only an all-zero gene can have dispersion NA.
+            For a Wald contrast supply coefficient,weight in full design order. Include
+            zero weights. Inspect contrast-zeros.tsv for effects reset to zero.
             Wald options change the tested hypothesis. LRT compares both models jointly.
             Use --rscript with DESeq2 1.52.0 in R_LIBS for dispersion estimation or
             optimizer retries. If unavailable the entire family is skipped. No automatic
@@ -44,7 +46,7 @@ final class Deseq2FitCli {
                 out.print(HELP);
                 return 0;
             }
-            var options = FollowupSupport.options(local,Set.of("counts","design","coefficient","dispersions",
+            var options = FollowupSupport.options(local,Set.of("counts","design","coefficient","contrast","dispersions",
                     "estimate-dispersions","size-method","size-factors","normalization-factors","test","reduced",
                     "alternative","lfc-threshold","filtering","alpha","cooks","minmu","rscript","timeout","out"));
             return VariantScoreAnalysis.execute("deseq2-tools","fit",options,out,err,
@@ -143,7 +145,10 @@ final class Deseq2FitCli {
         String trend=o.get("estimate-dispersions");
         if (trend!=null && !Set.of("parametric","local","mean").contains(trend))
             throw new IOException("Use parametric, local or mean for --estimate-dispersions");
-        String term=FollowupSupport.required(o,"coefficient");
+        either(o,"coefficient","contrast");
+        String term=o.get("coefficient");
+        if (lrt && term==null)
+            throw new IOException("Use --contrast with Wald tests only. Choose --coefficient for LRT");
         double minmu=FollowupSupport.number(o,"minmu",0.5);
         double alpha=FollowupSupport.number(o,"alpha",0.1);
         if (!(alpha>0 && alpha<1)) throw new IOException("Use --alpha strictly between 0 and 1");
@@ -154,9 +159,17 @@ final class Deseq2FitCli {
         Matrix y=matrix(o,manifest,"counts","gene",null,null);
         int g=y.ids.size(), n=y.names.size();
         var x=matrix(o,manifest,"design","sample",y.names,null);
-        int j=x.names.indexOf(term);
-        if (j<0) throw new IOException("Choose --coefficient from the full design column names");
+        int j=term==null ? -1 : x.names.indexOf(term);
+        if (term!=null && j<0) throw new IOException("Choose --coefficient from the full design column names");
         var full=new Deseq2Fit(x.values,minmu);
+        Deseq2Fit.Contrast contrast=null;
+        if (term==null) {
+            double[] weights=column(matrix(o,manifest,"contrast","coefficient",x.names,List.of("weight")));
+            contrast=full.contrast(weights);
+            try (var file=output(dir,"contrast.tsv","coefficient","weight")) {
+                for (int k=0;k<weights.length;k++) file.printRecord(x.names.get(k),weights[k]);
+            }
+        }
         var cooks=new Deseq2Cooks(x.values);
         var z=lrt ? matrix(o,manifest,"reduced","sample",y.names,null) : null;
         var small=lrt ? new Deseq2Fit(z.values,minmu) : null;
@@ -208,14 +221,15 @@ final class Deseq2FitCli {
         var fit=model("full",x,full,counts,nf,dispersion,mean,runtime);
         var reduced=lrt ? model("reduced",z,small,counts,nf,dispersion,mean,runtime) : null;
         var states=new String[g];
-        double[] stat=new double[g], pv=new double[g];
+        double[] stat=new double[g], pv=new double[g], effect=new double[g], se=new double[g];
         String[] header=new String[n+1];
         header[0]="gene";
         for (int k=0;k<n;k++) header[k+1]=y.names.get(k);
-        int excluded=0, zeros=0, negative=0;
+        int excluded=0, zeros=0, negative=0, zeroed=0;
         try (var mu=output(dir,"mu.tsv",header);
              var hat=output(dir,"hat.tsv",header);
              var distance=output(dir,"cooks.tsv",header);
+             var resets=contrast==null ? null : output(dir,"contrast-zeros.tsv","gene");
              var disp=output(dir,"dispersions.tsv","gene","dispersion");
              var diag=output(dir,"diagnostics.tsv","gene","maxCooks","deviance","iterations")) {
             for (int i=0;i<g;i++) {
@@ -235,13 +249,25 @@ final class Deseq2FitCli {
                 hat.printRecord(row(id,n,f.hat()));
                 distance.printRecord(row(id,n,d.distances()));
                 diag.printRecord(id,show(d.maximum()),-2*f.logLikelihood(),f.iterations());
+                if (contrast==null) {
+                    effect[i]=f.beta()[j];
+                    se[i]=f.se()[j];
+                } else {
+                    var c=contrast.evaluate(f,counts[i],nf[i],dispersion[i]);
+                    effect[i]=c.effect();
+                    se[i]=c.se();
+                    if (c.zeroed()) {
+                        resets.printRecord(id);
+                        zeroed++;
+                    }
+                }
                 if (lrt) {
                     var t=Deseq2Fit.likelihoodRatio(f,reduced.estimates[i],df);
                     stat[i]=t.statistic();
                     pv[i]=t.pvalue();
                     if (stat[i]<0) negative++;
                 } else {
-                    var t=wald.evaluate(f.beta()[j],f.se()[j],df);
+                    var t=wald.evaluate(effect[i],se[i],df);
                     stat[i]=t.statistic();
                     pv[i]=t.pvalue();
                 }
@@ -266,7 +292,7 @@ final class Deseq2FitCli {
              var audit=output(dir,"audit.tsv","gene","status","full_retry","reduced_retry","filtered","selected")) {
             for (int i=0;i<g;i++) {
                 Estimate f=fit.estimates[i];
-                Object[] fields={y.ids.get(i),mean[i],f==null ? "NA" : f.beta()[j],f==null ? "NA" : f.se()[j],
+                Object[] fields={y.ids.get(i),mean[i],f==null ? "NA" : effect[i],f==null ? "NA" : se[i],
                         show(stat[i]),show(pv[i]),show(adj[i])};
                 results.printRecord(fields);
                 boolean pass=adj[i]<alpha;
@@ -289,7 +315,16 @@ final class Deseq2FitCli {
             warnings.add("Check the UPSHOT assumption of a unimodal effect distribution within the threshold interval.");
         manifest.put("engine",manifest.containsKey("worker_sha256") ? "Java + DESeq2 1.52.0" : "Java");
         manifest.put("test",test);
-        manifest.put("coefficient",term);
+        if (contrast==null) manifest.put("coefficient",term);
+        else {
+            manifest.put("contrast_zeroed",zeroed);
+            if (zeroed>0) warnings.add("WARNING. "+zeroed+" effects set to zero by the DESeq2 numeric contrast rule. "+
+                    "Inspect contrast-zeros.tsv, the design and contrast weights before interpreting these tests.");
+        }
+        if (!lrt) {
+            manifest.put("alternative",wald.alternative().name());
+            manifest.put("lfc_threshold",wald.threshold());
+        }
         manifest.put("full_retries",fit.retries.size());
         manifest.put("reduced_retries",lrt ? reduced.retries.size() : 0);
         manifest.put("minmu",minmu);

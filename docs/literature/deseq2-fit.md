@@ -1,6 +1,6 @@
 # Fit DESeq2 count models and compare nested designs
 
-Use `deseq2-tools fit` with raw integer counts, an explicit model matrix and a named coefficient. This command fits negative-binomial models in Java, runs Wald or likelihood-ratio tests (LRTs), computes Cook’s distances and adjusts P values across the family. For [already fitted coefficients](deseq2-wald.md) use `deseq2-tools wald`. For formulas, arbitrary contrasts, prior fitting, shrinkage, outlier replacement or transformations, use the [original R workflow](../../examples/deseq2-inference/README.md).
+Use `deseq2-tools fit` with raw integer counts, an explicit model matrix and either a named coefficient or a [numeric Wald contrast](deseq-contrast.md). This command fits negative-binomial models in Java, runs Wald or likelihood-ratio tests (LRTs), computes Cook’s distances and adjusts P values across the family. For [already fitted coefficients](deseq2-wald.md) use `deseq2-tools wald`. For formulas, factor-level and list contrasts, prior fitting, shrinkage, outlier replacement or transformations, use the [original R workflow](../../examples/deseq2-inference/README.md).
 
 **Check before running.** Supply the entire family to be tested. Collapse technical replicates according to the experimental design. Match sample order exactly. Use a fresh output directory. A skipped or failed run withholds all result tables.
 
