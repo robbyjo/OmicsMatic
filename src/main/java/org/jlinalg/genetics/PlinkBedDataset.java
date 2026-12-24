@@ -116,7 +116,7 @@ public final class PlinkBedDataset implements AutoCloseable {
                 String[] fields = fields(line,"FAM");
                 if (samples.size() >= limits.maximumSamples()) throw new IOException("BED sample limit exceeded");
                 SampleId id = new SampleId(fields[0],fields[1]);
-                if (!unique.add(id)) throw new IOException("Duplicate FID/IID in FAM: " + id);
+                if (!unique.add(id)) throw new IOException("Duplicate FID/IID in FAM at sample " + (samples.size() + 1));
                 if (fields[1].equals("0")) throw new IOException("FAM individual ID must not be 0");
                 int sex;
                 try { sex = Integer.parseInt(fields[4]); }

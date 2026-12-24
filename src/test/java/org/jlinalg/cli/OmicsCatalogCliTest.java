@@ -1828,6 +1828,24 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"P192,plink","P203,plink","P019,plink","R039,plink","R039,review-ricopili"})
+    void sexCheckKeepsPaperSpecificInputs(String paper,String tool)throws IOException {
+        run(0,"--paper",paper,"--id",tool);
+        assertEquals(1,totals().get("observations"));
+        var text=read("tools.tsv");
+        assertTrue(text.contains("plink-tools --task check-sex"));
+        assertTrue(text.contains("docs/literature/plink-sexcheck.md"));
+        if (tool.equals("plink")) {
+            assertTrue(text.contains("GRCh37 --mode ycount"));
+            assertTrue(text.contains("--spark-het"));
+            assertTrue(text.contains("plate intensities"));
+        } else {
+            assertTrue(text.contains("ricopili ipsych"));
+            assertTrue(text.contains("six-column"));
+        }
+    }
+
+    @ParameterizedTest
     @CsvSource({"P130,genesis","P191,genesis","R039,review-pc-air","R037,review-pc-air"})
     void pcairKeepsProjectionSeparateFromAssociation(String paper,String tool)throws IOException {
         run(0,"--paper",paper,"--id",tool);

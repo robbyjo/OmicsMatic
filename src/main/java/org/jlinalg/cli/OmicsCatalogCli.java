@@ -562,7 +562,13 @@ final class OmicsCatalogCli {
             case "crossmap" -> "For R047 lift PLINK array VCFs with gwas-liftover array-vcf using the CrossMap 0.2.7 rules. "
                     + "Review REF, strand and genotype flags before concordance. See docs/literature/array-liftover.md. "
                     + "Use crossmap-tools for the separate 0.5.2 and 0.6.3 workflows.";
-            case "plink" -> ADC + "For P073 or P175 exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink1. "
+            case "review-ricopili" -> "For iPSYCH use ricopili ipsych with matching autosomal BED files. "
+                    + "Generate a six-column report with plink-tools --task check-sex --mode x on the separate X panel. "
+                    + "Verify the roster and finite F values. See docs/literature/plink-sexcheck.md and docs/literature/ricopili.md.";
+            case "plink" -> ADC + "Use plink-tools --task check-sex for non-PAR X QC. For P203 use --genome-build GRCh37 --mode ycount. "
+                    + "Check the original panel and phenotype codes. P019 also uses plate intensities. "
+                    + "For SPARK review the union with --spark-het. See docs/literature/plink-sexcheck.md. "
+                    + "For P073 or P175 exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink1. "
                     + "Review the marker and sample masks in docs/literature/plink-genetic-pca.md. "
                     + "Use plink-tools --task roh on autosomal BED sets in Java without installing PLINK. "
                     + "See docs/literature/plink-roh.md for P045 and P180. "

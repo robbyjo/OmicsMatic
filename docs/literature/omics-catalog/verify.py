@@ -508,6 +508,11 @@ def check_searches(command, source, stamp, data, root):
                         lambda r: r["paper_id"] == "P130" and r["tool_id"] == "king"))
         queries.append(("p168_king", ["--paper", "P168", "--id", "king"],
                         lambda r: r["paper_id"] == "P168" and r["tool_id"] == "king"))
+        for key, paper, tool in (("p192_sex", "P192", "plink"), ("p203_sex", "P203", "plink"),
+                                 ("p019_sex", "P019", "plink"), ("r039_sex", "R039", "plink"),
+                                 ("r039_ricopili", "R039", "review-ricopili")):
+            queries.append((key, ["--paper", paper, "--id", tool],
+                            lambda r, p=paper, t=tool: r["paper_id"] == p and r["tool_id"] == t))
         queries.append(("pcair_family", ["--id", "review-pc-air"],
                         lambda r: r["tool_id"] == "review-pc-air"))
         queries.append(("pcair_genesis", ["--id", "genesis"],
@@ -595,7 +600,7 @@ def check_searches(command, source, stamp, data, root):
     if stamp == CURRENT:
         for key, count in (("pcair_family", 2), ("pcair_genesis", 6)):
             assert results[key]["observations"] == results[key]["paper_tool_pairs"] == count
-        for key in ("p191_pca", "p249_pca", "p073_pca", "p130_king", "p168_king", "p130_second_ids", "p130_missing", "p130_psam"):
+        for key in ("p192_sex", "p203_sex", "p019_sex", "r039_sex", "r039_ricopili", "p191_pca", "p249_pca", "p073_pca", "p130_king", "p168_king", "p130_second_ids", "p130_missing", "p130_psam"):
             assert results[key]["observations"] == results[key]["paper_tool_pairs"] == 1
         assert results["p073_bars"]["observations"] == 1
         assert results["p073_bars"]["paper_tool_pairs"] == 1

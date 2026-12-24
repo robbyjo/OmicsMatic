@@ -1,0 +1,293 @@
+{
+  "method": "PLINK 1.9 X, Y-count and Y-only sample concordance with optional R039 SPARK and P210 review",
+  "paper_notes_sha256": "597279ad6b10f5615af2666a48e17d2cebfc2f0176e5f158536113a56038862b",
+  "source": {
+    "commit": "665f8a68ffe9f7870c5b1888b2bed44304325aa7",
+    "files": {
+      "plink_misc.c": {
+        "url": "https://raw.githubusercontent.com/chrchang/plink-ng/665f8a68ffe9f7870c5b1888b2bed44304325aa7/1.9/plink_misc.c",
+        "sha256": "78a736d77d4ca7333aa11cd4a74ce53e459f62175ff2feec7538f9c090eede85",
+        "bytes": 244009
+      },
+      "plink.c": {
+        "url": "https://raw.githubusercontent.com/chrchang/plink-ng/665f8a68ffe9f7870c5b1888b2bed44304325aa7/1.9/plink.c",
+        "sha256": "09978e3f6c4147ab8ae9a98cd34c04f617f33dabde39b54ba69729e25d8a9036",
+        "bytes": 602587
+      },
+      "plink_common.c": {
+        "url": "https://raw.githubusercontent.com/chrchang/plink-ng/665f8a68ffe9f7870c5b1888b2bed44304325aa7/1.9/plink_common.c",
+        "sha256": "ff3b541447203c06bc39ee6d26545bba0ed405c9003bae35a6f95d61c5d508ba",
+        "bytes": 365209
+      },
+      "plink_common.h": {
+        "url": "https://raw.githubusercontent.com/chrchang/plink-ng/665f8a68ffe9f7870c5b1888b2bed44304325aa7/1.9/plink_common.h",
+        "sha256": "a9105fa13bb24677a717e8bcc389b058a8fff3c1b69521c725417a45d9147b08",
+        "bytes": 100153
+      },
+      "plink_filter.c": {
+        "url": "https://raw.githubusercontent.com/chrchang/plink-ng/665f8a68ffe9f7870c5b1888b2bed44304325aa7/1.9/plink_filter.c",
+        "sha256": "7f0bed65bb77098cf6bc4cab0b0ef6e083c3a91bf36441a683bc0ec49db8c4b9",
+        "bytes": 126516
+      }
+    }
+  },
+  "validation": {
+    "controls": {
+      "defaults": {
+        "samples": 96,
+        "fields": 576,
+        "markers": {
+          "PAR": 4,
+          "USED": 242,
+          "FREQUENCY_LIMIT": 1,
+          "ALL_MISSING": 1
+        },
+        "reasons": {
+          "UNRESOLVED": 69,
+          "MATCH": 24,
+          "NO_OBSERVED_X": 1,
+          "UNKNOWN_PEDSEX": 2
+        },
+        "unequal_report_fields": 0,
+        "spark": {
+          "heterozygosity": 2,
+          "overlap": 1,
+          "union": 73,
+          "max_z_error": 0.0
+        }
+      },
+      "p203": {
+        "samples": 96,
+        "fields": 672,
+        "markers": {
+          "PAR": 4,
+          "USED": 242,
+          "FREQUENCY_LIMIT": 1,
+          "ALL_MISSING": 1,
+          "Y_COUNT": 125
+        },
+        "reasons": {
+          "UNRESOLVED": 72,
+          "MATCH": 23,
+          "NO_OBSERVED_X": 1
+        },
+        "unequal_report_fields": 0,
+        "p210": {
+          "NO_FLAG": 48,
+          "FLAG_EXCLUSION": 47,
+          "UNRESOLVED": 1
+        },
+        "max_f_error": 2.7755575615628914e-16
+      },
+      "y-bounds": {
+        "samples": 96,
+        "fields": 672,
+        "markers": {
+          "PAR": 4,
+          "USED": 242,
+          "FREQUENCY_LIMIT": 1,
+          "ALL_MISSING": 1,
+          "Y_COUNT": 125
+        },
+        "reasons": {
+          "UNRESOLVED": 69,
+          "MATCH": 26,
+          "NO_OBSERVED_X": 1
+        },
+        "unequal_report_fields": 0
+      },
+      "y-only": {
+        "samples": 96,
+        "fields": 576,
+        "markers": {
+          "Y_COUNT": 125
+        },
+        "reasons": {
+          "MATCH": 48,
+          "UNKNOWN_PEDSEX": 32,
+          "DISCORDANT": 16
+        },
+        "unequal_report_fields": 0
+      },
+      "y-gap": {
+        "samples": 96,
+        "fields": 576,
+        "markers": {
+          "Y_COUNT": 125
+        },
+        "reasons": {
+          "MATCH": 48,
+          "UNRESOLVED": 48
+        },
+        "unequal_report_fields": 0
+      },
+      "all": {
+        "samples": 96,
+        "fields": 576,
+        "markers": {
+          "PAR": 4,
+          "USED": 242,
+          "FREQUENCY_LIMIT": 1,
+          "ALL_MISSING": 1
+        },
+        "reasons": {
+          "UNRESOLVED": 69,
+          "MATCH": 24,
+          "NO_OBSERVED_X": 1,
+          "UNKNOWN_PEDSEX": 2
+        },
+        "unequal_report_fields": 0
+      },
+      "original-order": {
+        "samples": 96,
+        "fields": 576,
+        "markers": {
+          "PAR": 4,
+          "USED": 242,
+          "FREQUENCY_LIMIT": 1,
+          "ALL_MISSING": 1
+        },
+        "reasons": {
+          "UNRESOLVED": 69,
+          "MATCH": 24,
+          "NO_OBSERVED_X": 1,
+          "UNKNOWN_PEDSEX": 2
+        },
+        "unequal_report_fields": 0
+      },
+      "prior": {
+        "samples": 96,
+        "fields": 576,
+        "markers": {
+          "PAR": 4,
+          "USED": 243,
+          "ALL_MISSING": 1
+        },
+        "reasons": {
+          "UNRESOLVED": 69,
+          "MATCH": 24,
+          "NO_OBSERVED_X": 1,
+          "UNKNOWN_PEDSEX": 2
+        },
+        "unequal_report_fields": 0
+      },
+      "external": {
+        "samples": 96,
+        "fields": 576,
+        "markers": {
+          "USED": 74
+        },
+        "reasons": {
+          "DISCORDANT": 8,
+          "MATCH": 53,
+          "UNKNOWN_PEDSEX": 30,
+          "NO_OBSERVED_X": 1,
+          "UNRESOLVED": 4
+        },
+        "unequal_report_fields": 0
+      },
+      "mixed-x": {
+        "samples": 100,
+        "fields": 600,
+        "markers": {
+          "USED": 939,
+          "FREQUENCY_LIMIT": 11
+        },
+        "reasons": {
+          "UNRESOLVED": 25,
+          "MATCH": 75
+        },
+        "unequal_report_fields": 0,
+        "max_f_error": 5.928590951498336e-14
+      },
+      "eur-x": {
+        "samples": 263,
+        "fields": 1578,
+        "markers": {
+          "USED": 473331,
+          "FREQUENCY_LIMIT": 59076
+        },
+        "reasons": {
+          "MATCH": 259,
+          "UNRESOLVED": 2,
+          "DISCORDANT": 2
+        },
+        "unequal_report_fields": 0
+      },
+      "matched-xy": {
+        "samples": 53,
+        "fields": 371,
+        "markers": {
+          "FREQUENCY_LIMIT": 291,
+          "USED": 659,
+          "Y_COUNT": 60505
+        },
+        "reasons": {
+          "MATCH": 53
+        },
+        "unequal_report_fields": 0,
+        "minimum_y": 60249,
+        "maximum_y": 60500,
+        "missing_y": 5129
+      },
+      "matched-y": {
+        "samples": 53,
+        "fields": 318,
+        "markers": {
+          "Y_COUNT": 60505
+        },
+        "reasons": {
+          "MATCH": 32,
+          "UNRESOLVED": 21
+        },
+        "unequal_report_fields": 0,
+        "minimum_y": 60249,
+        "maximum_y": 60500,
+        "missing_y": 5129
+      }
+    },
+    "checks": {
+      "missing": "SKIP3",
+      "too-large": "FAIL2",
+      "bad-bounds": "FAIL2",
+      "no-y": "FAIL2",
+      "roster": "FAIL2"
+    },
+    "printed_fields": 8243,
+    "compared_rows": 1333,
+    "historical_cohort_reproduced": false,
+    "plink_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+    "reference_sha256": "c81bfa0333a3fb932a47509567ab221f45764b1c7eb6028cf493800556d86c23",
+    "verifier_sha256": "153299203b43dfcc79b1baed4874a14a428e90a4b7b99d19d1a02899653f64e1",
+    "mixed": {
+      "source": "https://bioconductor.org/packages/3.23/bioc/src/contrib/GENESIS_2.42.0.tar.gz",
+      "archive_sha256": "c0c9189cba853f1a7483f6847ace3b8f5efd806b40c0a4cdf88fba3de640a3eb",
+      "member_sha256": {
+        "GENESIS/inst/extdata/1KG/1KG_phase3_subset_chrX.vcf.gz": "8298570caa3a263d58ad6f3bae90479dd7d31ad70fc479f549d62757e6a1dfd5",
+        "GENESIS/data/sample_annotation_1KG.rda": "7bf5de0cb5fed5abdb171a6dad6eec4554057c1af0c1bf71be0d55af7bcd8551"
+      },
+      "plink_version": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+      "samples": 100,
+      "male": 53,
+      "female": 47,
+      "source_markers": 1120,
+      "markers": 950,
+      "reference": "GRCh37",
+      "half_calls_as_haploid": 50350,
+      "verified_calls": 95000,
+      "output_sha256": {
+        "cohort.bed": "1f7012e64fd36484a96682f4494f27c2ff36a1fbe303b169962e9401eeab462c",
+        "cohort.bim": "3b59bb4ef74c6c4bd18e3cba2988f794e3decf3ee029325d395711e5fe4d3d52",
+        "cohort.fam": "a91e6e8a70bcec386cb3b30e2205a8d64477644f9bf2ce6d2b4b5d5a4b1f2e44"
+      }
+    },
+    "eur_sha256": {
+      "bed": "cd41d2433e4fbad44a32ecb27b194ac32b923862b2e1cb5e490d31cfc785c2e2",
+      "bim": "8b1826572c068b61613b4729e288cf581217c18b7b4b0d83e4d33f88edfb36cf",
+      "fam": "82d0ebc2f4e6f0c150a86652fab9ee078ccd0ce8e2efde956df1255db748f0dc"
+    },
+    "public_y_genotypes": true,
+    "y_sha256": "971a7411ac67b413b221842e89c09eccf59d5ddb62a0b7f386725b2c40c4e4cf"
+  },
+  "verification": "Original PLINK 1.9 reports, independent R SPARK check, explicit P210 phenotype disagreements and unavailable F, and public X/Y controls. No study cohort was reproduced."
+}

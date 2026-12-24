@@ -4,6 +4,8 @@
 
 [Review KING matches across cohorts](king-cohorts.md) with the native Java selector or a private KING 2.2.7 installation. For P130 compare the second-ID export with confirmed overlap before excluding records.
 
+[Check X and Y calls in Java](plink-sexcheck.md) on a screened genotyping panel. P203 uses Y counts. SPARK combines flagged samples with heterozygosity outliers. Check the original sample roster before applying any exclusions.
+
 [Fit PC-AiR in Java](pcair-native.md) for cohorts with relatives. Use KING estimates or a supplied matrix, check which samples define the axes and review projection coverage.
 
 [Fit genetic principal components in Java](plink-genetic-pca.md) with separate frequency and fitting samples. Check the weights and projection policy. For P191, [fit approximate PCs with an explicit seed](plink-approx-pca.md) and check the residuals.
