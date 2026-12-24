@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the December 21 and 23 editions without downloading any literature."""
+"""Check the December 21, 23 and 24 editions without downloading any literature."""
 import csv
 import io
 import json
@@ -266,6 +266,63 @@ class December23WindowTest(unittest.TestCase):
         item, = [o for o in self.review["added"][0]["observations"] if o["anchor"]["section"] == "supplement"]
         item["anchor"]["page"] = 0
         self.assertRaisesRegex(ValueError, "Invalid evidence location", build, self.previous, self.review)
+
+
+class December24WindowTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261224"
+        self.previous = ROOT / "catalog-20261223"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+
+    def test_exact_rebuild_without_study_turnover_or_release_changes(self):
+        self.assertEqual("20261223", self.review["previous"])
+        self.assertEqual(["2023-12-24", "2026-12-24"], self.review["window"])
+        self.assertEqual([], self.review["retired"])
+        self.assertEqual([], self.review["added"])
+        for name, checksum in self.review["baseline"].items():
+            self.assertEqual(checksum, digest((self.previous / name).read_bytes()), name)
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual(data, (self.folder / name).read_bytes(), name)
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name], name)
+        self.assertEqual((ROOT / "public-source-backlog-20261223.tsv").read_bytes(),
+                         current["../public-source-backlog-20261224.tsv"])
+        self.assertEqual(250, len(current["papers.tsv"].splitlines()) - 1)
+
+    def test_p191_appends_only_unversioned_aouprs_and_preserves_hail(self):
+        tool, = self.review["new_tools"]
+        item, = self.review["additional_uses"]
+        self.assertEqual(("aouprs", "AoUPRS", "missing"), (tool["tool_id"], tool["tool"], tool["project_status"]))
+        self.assertEqual(("P191", "aouprs", "", "article"),
+                         (item["paper_id"], item["tool_id"], item["version"], item["evidence_kind"]))
+        self.assertTrue(item["evidence_section"].endswith("PGS calculation / body paragraph 14"))
+        self.assertEqual("P191.xml", item["source_file"])
+        self.assertEqual("https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml", item["source_url"])
+        self.assertEqual("96a1c141fa2f7cf63772f032d05ad87481bacdd79ead0b9c3ecdbcb7236f61ad", item["source_sha256"])
+        for term in ("raw polygenic scores", "eMERGE", "GRCh38"):
+            self.assertIn(term, item["use"])
+
+        current = build(self.previous, self.review)
+        prior = (self.previous / "tool-uses.tsv").read_bytes()
+        self.assertIn(b"P191\thail\tHail\t0.2.130\t", prior)
+        use = "\t".join(("P191", "aouprs", "AoUPRS", "", item["use"], "article",
+                         item["evidence_section"], item["source_url"]))
+        self.assertEqual(prior + (use + "\n").encode(), current["tool-uses.tsv"])
+        status = (self.previous / "implementation-status.tsv").read_bytes()
+        self.assertEqual(status + b"aouprs\tAoUPRS\tmissing\t1\t1\t\t-\n", current["implementation-status.tsv"])
+        rows = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4353, len(rows))
+        self.assertEqual(3941, len({(row["paper_id"], row["tool_id"]) for row in rows}))
+        self.assertEqual(1044, len(current["implementation-status.tsv"].splitlines()) - 1)
+
+    def test_reject_wrong_p191_article_or_duplicate_scoring_use(self):
+        item, = self.review["additional_uses"]
+        wrong = item["source_url"].replace("PMC13384252", "PMC11639096")
+        self.review["additional_uses"] = [dict(item, source_url=wrong)]
+        self.assertRaisesRegex(ValueError, "Source does not match P191", build, self.previous, self.review)
+        self.review["additional_uses"] = [item, dict(item, use=item["use"].upper())]
+        self.assertRaisesRegex(ValueError, "Duplicate additional use P191/aouprs", build, self.previous, self.review)
 
 
 if __name__ == "__main__":

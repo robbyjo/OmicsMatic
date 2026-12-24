@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
-EDITION = DOCS / "catalog-20261223"
+EDITION = DOCS / "catalog-20261224"
 
 
 def records(name):
@@ -18,7 +18,7 @@ def records(name):
 class CatalogHandoverTest(unittest.TestCase):
     def test_skipped_operations_and_studies(self):
         text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
-        section = text.split("## Skipped analyses for 23 December 2026\n", 1)[1].split("\n## ", 1)[0]
+        section = text.split("## Skipped analyses for 24 December 2026\n", 1)[1].split("\n## ", 1)[0]
         groups = {
             "Missing implementations": "missing",
             "Operations awaiting review": "needs-project-review",

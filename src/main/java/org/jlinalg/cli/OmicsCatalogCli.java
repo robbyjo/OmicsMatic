@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -713,6 +713,9 @@ final class OmicsCatalogCli {
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
                     + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
                     + "authorized records and matching definitions. See deepphewas.md.";
+            case "aouprs" -> "Skip raw genotype scoring. P191 used AoUPRS after Hail coordinate conversion. "
+                    + "Supply independently verified raw sums for all six conditions and ancestry PCs before "
+                    + "running prs-validation calibrate. See docs/literature/prs-calibration.md.";
             case "zen" -> "Skip ZEN acquisition and processing. R053 used ZEISS ZEN 3.3 with an LSM 980. "
                     + "Users need compatible equipment and their own licensed software.";
             case "review-nis-elements-basic-research" ->

@@ -4,6 +4,8 @@
 
 **Keep participant-level outputs private.** Review relatedness exclusions, the source and scale of the PCs, and the build and effect alleles used for scoring. Do not interpret a standardized score as an absolute disease probability. The study fits these models on the full eligible roster before the later prediction split. Its decile summaries describe that roster.
 
+**Missing upstream calculation.** [AoUPRS](https://github.com/AhmedMKhattab/AoUPRS) generated the raw scores. The [catalog](catalog-20261224/README.md) records this as a separate, unimplemented step. Hail 0.2.130 identifies the coordinate conversion software. The paper does not specify an AoUPRS release.
+
 ## Try the command
 
 Use a JAR built with `gradlew.bat executableJar` or `./gradlew executableJar`. Only the synthetic data generator requires Python 3.11 or newer. Run the following from the repository root with fresh output directories.

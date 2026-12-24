@@ -1,0 +1,38 @@
+# Omics and GWAS tools in 250 papers
+
+**24 December 2026 (UTC)** · [Papers](papers.tsv) · [How each tool was used](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Version evidence](version-evidence.tsv) · [Skipped analyses and next steps](../toolbox-handover.md#skipped-analyses-for-24-december-2026)
+
+This three-year window starts on 24 December 2023. It includes 102 Nature Genetics papers, 85 American Journal of Human Genetics papers and 63 Nature papers. The 4,353 recorded uses represent 3,941 distinct paper and tool pairs and 1,044 labels. Versions in the source tables are the reported versions. An empty version means the review did not establish one.
+
+**928 labels have a tested operation.** There are 526 native Java subsets and 402 adapters for upstream tools. Check the operation, prerequisites and limits for your study. A tested subset does not establish that every use of the tool is available. Other records cover aliases, annotations, existing lookups, an existing adapter and general runtimes.
+
+**23 labels are skipped across 67 uses in 54 papers.** Twelve tools have no validated implementation, eight need project review and three were excluded. Check `skipped.tsv` and `WARNINGS.md` even when a search succeeds. A successful search only retrieves information. For analysis commands, exit 3 means supply the required inputs or eligible software. Exit 2 means review the error and correct the inputs or options. Retry in a new directory.
+
+## Why P191 has a new entry
+
+The [published methods](https://doi.org/10.1016/j.ajhg.2026.05.014) of Biji et al. distinguish three operations in the All of Us analysis.
+
+1. Hail 0.2.130 converted eMERGE variant coordinates from GRCh37 to GRCh38.
+2. [AoUPRS](https://github.com/AhmedMKhattab/AoUPRS) used whole-genome sequencing data to calculate six raw polygenic scores after removing relatives. The earlier summary mentioned the library inside the Hail description. This edition adds one observation for scoring. The paper does not identify an AoUPRS release.
+3. [Calibration in Java](../prs-calibration.md) starts with those raw sums and the supplied ancestry PCs. The [authors’ notebook](https://github.com/asgarilab/SDoH-GeneticRisk-Biobank-MCA/blob/1067e192b0fb6182ec2f8f58bf1eb282e0090cfb/h_analysis_of_survey_data_and_regressions.ipynb) reads previously calculated results.
+
+**Skip raw genotype scoring in OmicsMatic.** Before calibration, supply verified raw sums for all six conditions, check the roster, genome build and effect alleles, and confirm the treatment of missing calls. Keep individual results private.
+
+## Search locally
+
+Build with `gradlew.bat executableJar` on Windows or `./gradlew executableJar` on Linux. Use the resulting file under `build/cli` in place of `omicsmatic.jar`. Choose fresh output directories.
+
+```sh
+java -jar omicsmatic.jar omics-catalog search --out catalog --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --paper P191 --out p191 --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --paper P191 --id aouprs --out scoring --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --snapshot 20261223 --paper P191 --out previous --no-config --no-log
+```
+
+P191 has twelve observations here and eleven in the [previous edition](../catalog-20261223/README.md). Use `--id` for a specific label. A text search for AoUPRS can also match the Hail description. An older compatible JAR can load this edition with `--catalog docs/literature/catalog-20261224`.
+
+## Verify the tables
+
+The [review manifest](review.json) pins the previous tables and version 2 of the article XML. Its body paragraph 14 is under Methods, Genetic data analysis and genome-wide association study, PGS calculation. The paper roster, prior observations, citations and previous implementation records are unchanged.
+
+From the repository root, run `python tools/literature/roll_catalog.py --edition 20261224`. For the source check, save the [original XML](https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml) as `P191.xml` and add `--sources` followed by its directory. The verifier compares the file digest to the reviewed version. Run `python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out check.json` to test the bundled catalog.

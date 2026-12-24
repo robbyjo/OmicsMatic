@@ -1,4 +1,4 @@
-"""Compare four bundled catalog snapshots with the public tables and offline CLI results."""
+"""Compare five bundled catalog snapshots with the public tables and offline CLI results."""
 import argparse
 import collections
 import csv
@@ -13,8 +13,9 @@ from pathlib import Path
 
 FIRST = "20261215"
 SECOND = "20261220"
-PREVIOUS = "20261221"
-CURRENT = "20261223"
+THIRD = "20261221"
+PREVIOUS = "20261223"
+CURRENT = "20261224"
 RETIRED = ("P004", "P016", "P076", "P078")
 EXCLUDED = ("P022",)
 ADDED = ("R048", "R049", "R050", "R051", "R052")
@@ -40,7 +41,7 @@ def snapshot(archive, source, stamp):
     for field in ("paper_id", "doi", "pmid", "pmcid"):
         ids = {p[field].strip().casefold() for p in papers}
         assert "" not in ids and len(ids) == 250, (stamp, field)
-    counts = (63, 102, 85) if stamp >= PREVIOUS else (66, 104, 80)
+    counts = (63, 102, 85) if stamp >= THIRD else (66, 104, 80)
     journals = ("Nature", "Nature Genetics", "American Journal of Human Genetics")
     assert collections.Counter(p["journal"] for p in papers) == dict(zip(journals, counts))
     cutoff = date.fromisoformat(stamp)
@@ -273,9 +274,9 @@ def december_21_transition(old, new, review):
                 additional_citations=additional_citations)
 
 
-def latest_transition(old, new, review):
+def december_23_transition(old, new, review):
     """Check the P172 retirement, the remapped citations and the incoming AJHG article, P195 fusion and P032 enrichment."""
-    assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-23", "2026-12-23"]
+    assert review["previous"] == THIRD and review["window"] == ["2023-12-23", "2026-12-23"]
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
     assert not any(review.get(k) for k in ("scope_exclusions", "summary_correction", "supplementary_review",
                                            "release_review", "qualified_tools", "publish_sources"))
@@ -348,6 +349,44 @@ def latest_transition(old, new, review):
                 additional_citations=added_citations)
 
 
+def latest_transition(old, new, review):
+    """Verify the single P191 raw scoring attribution and preserve all December 23 records."""
+    assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-24", "2026-12-24"]
+    assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
+    assert review["added"] == review["retired"] == []
+    assert not any(review.get(k) for k in ("scope_exclusions", "summary_correction", "supplementary_review",
+                                           "release_review", "qualified_tools", "publish_sources"))
+    assert new["papers"] == old["papers"] and len(new["papers"]) == 250
+    for name in ("papers.tsv", "version-evidence.tsv"):
+        assert new["tables_sha256"][name] == old["tables_sha256"][name]
+    paper, = (p for p in new["papers"] if p["paper_id"] == "P191")
+    assert (paper["pmcid"], paper["pmid"], paper["doi"]) == (
+        "PMC13384252", "42330952", "10.1016/j.ajhg.2026.05.014")
+    tool, = review["new_tools"]
+    assert tool == dict(tool_id="aouprs", tool="AoUPRS", project_status="missing",
+                        source_publication="", public_source_url="-")
+    assert "aouprs" not in old["metadata"]
+    assert list(new["metadata"]) == [*old["metadata"], "aouprs"]
+    assert new["metadata"] == dict(old["metadata"], aouprs=dict(tool, papers="1", observations="1"))
+    preserved = old["records"]
+    assert len(preserved) == 4352 and new["records"][:-1] == preserved
+    hail, = (r for r in preserved if r["paper_id"] == "P191" and r["tool_id"] == "hail")
+    assert hail["version"] == "0.2.130" and "AoUPRS" in hail["use_summary"]
+    assert check_appended(new["records"][-1:], review, preserved, new["metadata"]) == 1
+    item, = review["additional_uses"]
+    assert (item["paper_id"], item["tool_id"], item["version"]) == ("P191", "aouprs", "")
+    assert item["evidence_kind"] == "article" and "PGS calculation" in item["evidence_section"]
+    assert item["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml"
+    assert item["source_sha256"] == "96a1c141fa2f7cf63772f032d05ad87481bacdd79ead0b9c3ecdbcb7236f61ad"
+    assert new["records"][-1]["observation_row"] == "4353"
+    citations = sum(bool(r["supplementary_url"]) for r in preserved)
+    assert citations == 158
+    return dict(retired=[], scope_exclusions=[], added=[], retained_papers=len(new["papers"]),
+                retained_observations=len(preserved), retained_citations=citations, retired_labels=[],
+                added_labels=["aouprs"], added_observations=0, additional_observations=1,
+                additional_citations=0)
+
+
 def same_export(root, stamp, left, right):
     """Compare the CLI data outputs byte for byte across catalog selection modes."""
     for name in ("papers.tsv", "observations.tsv", "tools.tsv", "skipped.tsv", "summary.tsv"):
@@ -368,6 +407,8 @@ def check_results(dest, expected, data, stderr, origin, warning):
     for t in selected:
         key = t["tool_id"]
         assert t["next_step"].strip()
+        if key == "aouprs":
+            assert t["project_status"] == "missing" and "prs-validation calibrate" in t["next_step"]
         if key in ("enrichplot", "stringr"):
             method = "gseaplot" if key == "enrichplot" else "str-extract"
             assert "enrichment-tools " + method in t["next_step"]
@@ -432,6 +473,8 @@ def check_searches(command, source, stamp, data, root):
     queries = [
         ("all", [], lambda r: True),
         ("external", ["--catalog", str(source.resolve())], lambda r: True),
+        ("p191_aouprs", ["--paper", "P191", "--id", "aouprs"],
+         lambda r: r["paper_id"] == "P191" and r["tool_id"] == "aouprs"),
         ("p010_features", ["--paper", "P010", "--id", "seurat"],
          lambda r: r["paper_id"] == "P010" and r["tool_id"] == "seurat"),
         ("p031_features", ["--paper", "P031", "--id", "seurat"],
@@ -497,7 +540,7 @@ def check_searches(command, source, stamp, data, root):
     ]
     if stamp != FIRST:
         queries.append(("explicit", ["--snapshot", stamp], lambda r: True))
-    if stamp == CURRENT:
+    if stamp >= PREVIOUS:
         queries.append(("p130_missing", ["--paper", "P130", "--id", "plink"],
                         lambda r: r["paper_id"] == "P130" and r["tool_id"] == "plink"))
         queries.append(("p130_psam", ["--paper", "P130", "--id", "plink2"],
@@ -532,7 +575,8 @@ def check_searches(command, source, stamp, data, root):
         queries.append(("p032_pca", ["--paper", "P032", "--id", "deseq2"],
                         lambda r: r["paper_id"] == "P032" and r["tool_id"] == "deseq2"))
     retired, added = {
-        PREVIOUS: (RETIRED + EXCLUDED, ADDED),
+        THIRD: (RETIRED + EXCLUDED, ADDED),
+        PREVIOUS: (("P172",), ("R053",)),
         CURRENT: (("P172",), ("R053",)),
     }.get(stamp, ((), ()))
     for paper in retired + added:
@@ -565,7 +609,7 @@ def check_searches(command, source, stamp, data, root):
                 for entry in r[field].split(", ")))
         queries.append((key, flags, select))
     warnings = {"licensed": "GRB_LICENSE_FILE", "ambiguous": "Multiple IDs", "all": "different version strings"}
-    if stamp >= PREVIOUS:
+    if stamp >= THIRD:
         warnings.update(limma_methods="different version strings", limma_figure="different version strings")
     for name, flags, select in queries:
         dest = root / f"{stamp}-{name}"
@@ -584,13 +628,13 @@ def check_searches(command, source, stamp, data, root):
                  "code_release", "binary_path", "form"):
         assert results[name]["observations"] == int(stamp != FIRST), (stamp, name)
     for name in ("dcm_prscs", "mito_mgatk"):
-        assert results[name]["observations"] == int(stamp >= PREVIOUS), (stamp, name)
-        assert results[name]["paper_tool_pairs"] == int(stamp >= PREVIOUS), (stamp, name)
+        assert results[name]["observations"] == int(stamp >= THIRD), (stamp, name)
+        assert results[name]["paper_tool_pairs"] == int(stamp >= THIRD), (stamp, name)
     assert results["limma_methods"]["observations"] == 1
-    assert results["limma_figure"]["observations"] == int(stamp >= PREVIOUS)
+    assert results["limma_figure"]["observations"] == int(stamp >= THIRD)
     for name in ("limma_methods", "limma_figure"):
-        assert results[name]["different_versions"] == results[name]["supplementary_citations"] == int(stamp >= PREVIOUS)
-    if stamp >= PREVIOUS:
+        assert results[name]["different_versions"] == results[name]["supplementary_citations"] == int(stamp >= THIRD)
+    if stamp >= THIRD:
         same_export(root, stamp, "limma_methods", "limma_figure")
     # P107 has a separate, already cited article observation in all editions.
     assert results["published_model"]["observations"] == 1 + int(stamp != FIRST)
@@ -598,8 +642,8 @@ def check_searches(command, source, stamp, data, root):
     for name in ("module", "runtime_spelling", "partial"):
         assert results[name]["observations"] == 0, (stamp, name)
     for name in ("p032_enrichplot", "p032_stringr"):
-        assert results[name]["observations"] == results[name]["paper_tool_pairs"] == int(stamp == CURRENT)
-    if stamp == CURRENT:
+        assert results[name]["observations"] == results[name]["paper_tool_pairs"] == int(stamp >= PREVIOUS)
+    if stamp >= PREVIOUS:
         for key, count in (("pcair_family", 2), ("pcair_genesis", 6)):
             assert results[key]["observations"] == results[key]["paper_tool_pairs"] == count
         for key in ("p191_calibration", "p192_sex", "p203_sex", "p019_sex", "r039_sex", "r039_ricopili", "p191_pca", "p249_pca", "p073_pca", "p130_king", "p168_king", "p130_second_ids", "p130_missing", "p130_psam"):
@@ -612,10 +656,10 @@ def check_searches(command, source, stamp, data, root):
         assert results["p032_pca"]["paper_tool_pairs"] == 1
         assert results["p032_roles"]["observations"] == 53
         assert results["p032_roles"]["paper_tool_pairs"] == 51
-    assert results["p032_pathfindr"]["observations"] == int(stamp == CURRENT)
-    assert results["p032_pathfindr"]["paper_tool_pairs"] == int(stamp == CURRENT)
-    assert results["p195_snf"]["observations"] == int(stamp == CURRENT)
-    assert results["p195_snf"]["paper_tool_pairs"] == int(stamp == CURRENT)
+    assert results["p032_pathfindr"]["observations"] == int(stamp >= PREVIOUS)
+    assert results["p032_pathfindr"]["paper_tool_pairs"] == int(stamp >= PREVIOUS)
+    assert results["p195_snf"]["observations"] == int(stamp >= PREVIOUS)
+    assert results["p195_snf"]["paper_tool_pairs"] == int(stamp >= PREVIOUS)
     assert results["all"] == results["external"]
     assert results["p247"] == results["p247_external"]
     assert results["retired_tool"]["observations"] == (1 if stamp == FIRST else 0)
@@ -626,9 +670,16 @@ def check_searches(command, source, stamp, data, root):
     for paper in retired + added:
         assert results[paper]["papers"] == int(paper in added), paper
         same_export(root, stamp, paper, paper + "_external")
+    count = int(stamp == CURRENT)
+    assert results["p191_aouprs"] == dict(papers=count, labels=count, observations=count, paper_tool_pairs=count,
+                                           supplementary_citations=0, different_versions=0, skip_labels=count)
     if stamp == CURRENT:
+        assert results["all"] == dict(papers=250, labels=1044, observations=4353, paper_tool_pairs=3941,
+                                      supplementary_citations=158, different_versions=8, skip_labels=23)
+    if stamp == PREVIOUS:
         assert results["all"] == dict(papers=250, labels=1043, observations=4352, paper_tool_pairs=3940,
                                       supplementary_citations=158, different_versions=8, skip_labels=22)
+    if stamp >= PREVIOUS:
         assert results["R053"] == dict(papers=1, labels=8, observations=10, paper_tool_pairs=8,
                                        supplementary_citations=0, different_versions=0, skip_labels=1)
     return dict(snapshot=stamp, tables_sha256=data["tables_sha256"],
@@ -644,16 +695,19 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1] / f"catalog-{CURRENT}")
     parser.add_argument("--previous-source", type=Path, help=f"Defaults to the catalog-{PREVIOUS} sibling of --source")
+    parser.add_argument("--third-source", type=Path, help=f"Defaults to the catalog-{THIRD} sibling of --source")
     parser.add_argument("--second-source", type=Path, help=f"Defaults to the catalog-{SECOND} sibling of --source")
     parser.add_argument("--first-source", type=Path, help=f"Defaults to the catalog-{FIRST} sibling of --source")
     opts = parser.parse_args()
     first_source = opts.first_source or opts.source.resolve().with_name(f"catalog-{FIRST}")
     second_source = opts.second_source or opts.source.resolve().with_name(f"catalog-{SECOND}")
+    third_source = opts.third_source or opts.source.resolve().with_name(f"catalog-{THIRD}")
     previous_source = opts.previous_source or opts.source.resolve().with_name(f"catalog-{PREVIOUS}")
     jar = opts.jar.resolve(strict=True)
     with zipfile.ZipFile(jar) as archive:
         first = snapshot(archive, first_source, FIRST)
         second = snapshot(archive, second_source, SECOND)
+        third = snapshot(archive, third_source, THIRD)
         previous = snapshot(archive, previous_source, PREVIOUS)
         new = snapshot(archive, opts.source, CURRENT)
     review = json.loads((second_source / "review.json").read_bytes())
@@ -663,7 +717,8 @@ def main():
     assert len(releases) == review["release_review"]["anchors"] == 157
     assert len({r["observation_row"] for r in releases}) == review["release_review"]["observations"] == 149
     first_change = transition(first, second, review, releases)
-    second_change = december_21_transition(second, previous, json.loads((previous_source / "review.json").read_bytes()))
+    second_change = december_21_transition(second, third, json.loads((third_source / "review.json").read_bytes()))
+    third_change = december_23_transition(third, previous, json.loads((previous_source / "review.json").read_bytes()))
     change = latest_transition(previous, new, json.loads((opts.source / "review.json").read_bytes()))
     command = [opts.java, "-jar", jar, "omics-catalog", "search"]
     with tempfile.TemporaryDirectory() as tmp:
@@ -671,7 +726,8 @@ def main():
         report = check_searches(command, first_source, FIRST, first, root)
         for source, stamp, data, delta in (
                 (second_source, SECOND, second, first_change),
-                (previous_source, PREVIOUS, previous, second_change),
+                (third_source, THIRD, third, second_change),
+                (previous_source, PREVIOUS, previous, third_change),
                 (opts.source, CURRENT, new, change)):
             report = dict(check_searches(command, source, stamp, data, root), previous=report, transition=delta)
         for name, flags in [("unknown", ["--snapshot", "20261219"]),
