@@ -713,9 +713,9 @@ final class OmicsCatalogCli {
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
                     + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
                     + "authorized records and matching definitions. See deepphewas.md.";
-            case "aouprs" -> "Skip raw genotype scoring. P191 used AoUPRS after Hail coordinate conversion. "
-                    + "Supply independently verified raw sums for all six conditions and ancestry PCs before "
-                    + "running prs-validation calibrate. See docs/literature/prs-calibration.md.";
+            case "aouprs" -> "Use prs-validation aouprs for single-shot scoring on prepared GRCh38 calls and weights. "
+                    + "Check the MT or VDS missing genotype policy, multiallelic calls and coverage before "
+                    + "prs-validation calibrate. See docs/literature/aouprs.md.";
             case "zen" -> "Skip ZEN acquisition and processing. R053 used ZEISS ZEN 3.3 with an LSM 980. "
                     + "Users need compatible equipment and their own licensed software.";
             case "review-nis-elements-basic-research" ->

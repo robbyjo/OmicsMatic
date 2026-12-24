@@ -293,7 +293,9 @@ class December24WindowTest(unittest.TestCase):
     def test_p191_appends_only_unversioned_aouprs_and_preserves_hail(self):
         tool, = self.review["new_tools"]
         item, = self.review["additional_uses"]
-        self.assertEqual(("aouprs", "AoUPRS", "missing"), (tool["tool_id"], tool["tool"], tool["project_status"]))
+        source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/AouPrsCli.java"
+        self.assertEqual(dict(tool_id="aouprs", tool="AoUPRS", project_status="native-subset-validated",
+                              source_publication="published", public_source_url=source), tool)
         self.assertEqual(("P191", "aouprs", "", "article"),
                          (item["paper_id"], item["tool_id"], item["version"], item["evidence_kind"]))
         self.assertTrue(item["evidence_section"].endswith("PGS calculation / body paragraph 14"))
@@ -310,7 +312,8 @@ class December24WindowTest(unittest.TestCase):
                          item["evidence_section"], item["source_url"]))
         self.assertEqual(prior + (use + "\n").encode(), current["tool-uses.tsv"])
         status = (self.previous / "implementation-status.tsv").read_bytes()
-        self.assertEqual(status + b"aouprs\tAoUPRS\tmissing\t1\t1\t\t-\n", current["implementation-status.tsv"])
+        added = f"aouprs\tAoUPRS\tnative-subset-validated\t1\t1\tpublished\t{source}\n".encode()
+        self.assertEqual(status + added, current["implementation-status.tsv"])
         rows = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
         self.assertEqual(4353, len(rows))
         self.assertEqual(3941, len({(row["paper_id"], row["tool_id"]) for row in rows}))

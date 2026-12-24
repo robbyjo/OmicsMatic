@@ -1,6 +1,6 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
-[Search the corrected catalog](catalog-20261224/README.md) for 250 papers and 4,353 tool uses. **Skip AoUPRS genotype scoring.** For P191, supply verified raw scores before calibration. The new entry separates scoring from Hail coordinate conversion. Use `--snapshot 20261223` for the previous edition.
+[Calculate raw scores in Java](aouprs.md) for P191 using one prepared table or all six. Confirm whether missing genotypes were sparse reference calls and review locus coverage before [calibration](prs-calibration.md).
 
 [Check duplicate samples within ADC](adc-duplicates.md) using P130’s visit and missingness rules. Review the two ID transformations before renaming samples. **Never use the 01b output as a PLINK removal list.**
 
@@ -42,9 +42,9 @@
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261224/README.md) or open the [tool uses](catalog-20261224/tool-uses.tsv) and [implementation status](catalog-20261224/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,353 uses across 3,941 paper–tool pairs and 1,044 labels. Of those labels, 928 have tested operations, including 526 native Java subsets and 402 upstream adapters.
+[Search the current 250 papers](catalog-20261224/README.md) or open the [tool uses](catalog-20261224/tool-uses.tsv) and [implementation status](catalog-20261224/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,353 uses across 3,941 paper–tool pairs and 1,044 labels. Of those labels, 929 have tested operations, including 527 native Java subsets and 402 upstream adapters.
 
-**[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 23 skipped labels affect 67 uses across 54 papers. Twelve tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
+**[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 22 skipped labels affect 66 uses across 53 papers. Eleven tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
@@ -254,7 +254,7 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 ## Skipped analyses for 24 December 2026
 
-**Skip these 23 labels when running the 24 December edition.** The [status table](catalog-20261224/implementation-status.tsv) and [study records](catalog-20261224/tool-uses.tsv) identify 67 uses in 54 papers. This leaves 20 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261224/papers.tsv). Keep private credentials and licensed software outside Git.
+**Skip these 22 labels when running the 24 December edition.** The [status table](catalog-20261224/implementation-status.tsv) and [study records](catalog-20261224/tool-uses.tsv) identify 66 uses in 53 papers. This leaves 19 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261224/papers.tsv). Keep private credentials and licensed software outside Git.
 
 Use the [catalog search](catalog-20261224/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
@@ -262,7 +262,6 @@ Use the [catalog search](catalog-20261224/README.md) to narrow the list to a par
 
 | Tool | Papers | Action |
 | --- | --- | --- |
-| AoUPRS | P191 | Skip raw scoring. Supply six independently verified raw scores and ancestry PCs for [calibration](prs-calibration.md). |
 | MaxQuant | P014, P032, P144, P230 | Leave licensed searches pending. For existing files see [protein groups](protein-group-fdr.md), [P144 reporter signals](maxquant-tmt.md) and [P230 iBAQ](reporter-quant.md). A new search requires an eligible installation and the original study settings. |
 | MaxDIA | P014 | Leave the licensed module pending. Confirm the MaxQuant module version and settings before comparing searches. Use the [P014 export audit](maxquant-workflows.md) for released results. |
 | LoupeR | P087 | Users supply their own eligible LoupeR 1.1.4 converter and 10x data. Keep conversion pending. [Prepare RNA data and labels](louper-export.md) offline. |

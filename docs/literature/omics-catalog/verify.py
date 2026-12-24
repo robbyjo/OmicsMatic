@@ -363,8 +363,9 @@ def latest_transition(old, new, review):
     assert (paper["pmcid"], paper["pmid"], paper["doi"]) == (
         "PMC13384252", "42330952", "10.1016/j.ajhg.2026.05.014")
     tool, = review["new_tools"]
-    assert tool == dict(tool_id="aouprs", tool="AoUPRS", project_status="missing",
-                        source_publication="", public_source_url="-")
+    source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/AouPrsCli.java"
+    assert tool == dict(tool_id="aouprs", tool="AoUPRS", project_status="native-subset-validated",
+                        source_publication="published", public_source_url=source)
     assert "aouprs" not in old["metadata"]
     assert list(new["metadata"]) == [*old["metadata"], "aouprs"]
     assert new["metadata"] == dict(old["metadata"], aouprs=dict(tool, papers="1", observations="1"))
@@ -408,7 +409,9 @@ def check_results(dest, expected, data, stderr, origin, warning):
         key = t["tool_id"]
         assert t["next_step"].strip()
         if key == "aouprs":
-            assert t["project_status"] == "missing" and "prs-validation calibrate" in t["next_step"]
+            assert t["project_status"] == "native-subset-validated"
+            for term in ("prs-validation aouprs", "prs-validation calibrate", "docs/literature/aouprs.md"):
+                assert term in t["next_step"]
         if key in ("enrichplot", "stringr"):
             method = "gseaplot" if key == "enrichplot" else "str-extract"
             assert "enrichment-tools " + method in t["next_step"]
@@ -672,10 +675,10 @@ def check_searches(command, source, stamp, data, root):
         same_export(root, stamp, paper, paper + "_external")
     count = int(stamp == CURRENT)
     assert results["p191_aouprs"] == dict(papers=count, labels=count, observations=count, paper_tool_pairs=count,
-                                           supplementary_citations=0, different_versions=0, skip_labels=count)
+                                           supplementary_citations=0, different_versions=0, skip_labels=0)
     if stamp == CURRENT:
         assert results["all"] == dict(papers=250, labels=1044, observations=4353, paper_tool_pairs=3941,
-                                      supplementary_citations=158, different_versions=8, skip_labels=23)
+                                      supplementary_citations=158, different_versions=8, skip_labels=22)
     if stamp == PREVIOUS:
         assert results["all"] == dict(papers=250, labels=1043, observations=4352, paper_tool_pairs=3940,
                                       supplementary_citations=158, different_versions=8, skip_labels=22)

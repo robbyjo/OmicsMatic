@@ -1,0 +1,702 @@
+{
+  "scope": "AoUPRS 0.2.6 unchunked local scoring for exported diploid variants. No All of Us data. P191 did not report its scoring library version.",
+  "upstream": {
+    "pypi_wheel": "aouprs-0.2.6-py3-none-any.whl",
+    "sha256": "4d7fc226b9a720b1d51d4ebeadbc113479e25391811bb54cfe12523f8e607b15",
+    "url": "https://files.pythonhosted.org/packages/01/de/2c35cd23194af0aa21284f80b6ce428ffe07f9c52a899a1a3fac11a59a37/aouprs-0.2.6-py3-none-any.whl",
+    "published": "2025-09-09T20:49:33.050511Z",
+    "github": "https://raw.githubusercontent.com/AhmedMKhattab/AoUPRS/734fa2c5f4687814c6d727d6e873d0aec2fe91ab/",
+    "comparison": {
+      "AoUPRS/__init__.py": {
+        "sha256": "7546862068f38cbf4c8035b538f56bfa338b4f2ad75887189435124968069153",
+        "source_sha256": "bd0df3668752cbed9d4fc0c4c9df9aee9335ff5d8d7eb95c66590ac146258fca",
+        "compared": false,
+        "lf_normalized_identical": true
+      },
+      "AoUPRS/calculate_prs.py": {
+        "sha256": "aa3f101cc651d979577069a99d91a2e28b1523e9c16b0afb25d589cb68076007",
+        "source_sha256": "0479208be8adedf812a17133120c52758dc39f78d7286bf2fa7c9bfd8a525f03",
+        "compared": false,
+        "lf_normalized_identical": true
+      },
+      "AoUPRS/calculate_prs_mt.py": {
+        "sha256": "9c617f5f0f04af086713862907e00269725a9aac124307a7d99b086f8428d8f0",
+        "source_sha256": "b2e92fb25331127f6d2094478fb6052261ff0bb9bb559430ad90fcebf6520d42",
+        "compared": false,
+        "lf_normalized_identical": true
+      },
+      "AoUPRS/calculate_prs_vds.py": {
+        "sha256": "be598b777705295eb7925d1a1f22db9d3fde63c464e3576a1dff3d20304f12d1",
+        "source_sha256": "2ae827f75392b42a9705ba4b681071ff40cf7dce2b4628029b4371e6692e5208",
+        "compared": false,
+        "lf_normalized_identical": true
+      },
+      "AoUPRS/prepare.py": {
+        "sha256": "1146d5db59557a4195d1964ebdc6c64711119769dc4180bde784208e858d6796",
+        "source_sha256": "525508eba9b186efd61b821ce7dcb28a286ffdd3b08367e2077d8e5a81cb9965",
+        "compared": false,
+        "lf_normalized_identical": true
+      },
+      "AoUPRS/utils.py": {
+        "sha256": "1962a27f3510078b0885f919717329e1835181269350aaa15100861a11959fd6",
+        "source_sha256": "b6308bcd1f119fee6e53d07dc8dc3502e530d69e459df679964a13b1ceb2ac8b",
+        "compared": false,
+        "lf_normalized_identical": true
+      }
+    },
+    "note": "GitHub source files have LF line endings and the PyPI wheel uses CRLF. Compared shows raw byte identity."
+  },
+  "reference_environment": {
+    "python": "3.12.3",
+    "java": "\"11.0.33.1\" 2026-11-17",
+    "packages": {
+      "hail": {
+        "version": "0.2.139",
+        "sha256": "77068dcda0dfa027a01c1127cc30f9d18714c09050728d5baf75d82e3c756137"
+      },
+      "pyspark": {
+        "version": "3.5.3",
+        "sha256": "68b7cc0c0c570a7d8644f49f40d2da8709b01d30c9126cc8cf93b4f84f3d9747"
+      },
+      "pandas": {
+        "version": "2.2.3",
+        "sha256": "fffb8ae78d8af97f849404f21411c95062db1496aeb3e56f146f0355c9989319"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249"
+      },
+      "gcsfs": {
+        "version": "2026.12.0",
+        "sha256": "7c5efd941bb69081b1f3fd4417713ff7c6a6ebf70ee7b2bba7ab971585a06557"
+      },
+      "aouprs": {
+        "version": "0.2.6",
+        "sha256": "4d7fc226b9a720b1d51d4ebeadbc113479e25391811bb54cfe12523f8e607b15"
+      }
+    }
+  },
+  "checks": {
+    "tools/literature/aouprs/verify.py": "8d43d77c889a53ef67bb89e85acc826bbdfc70a83251fa93a2301245b04ab081",
+    "tools/literature/aouprs/fixture.py": "cac5921607eab4cc769bee3eb1cab3a129657ef3f3d0f3cc8a2cfa37fa4c1ff0",
+    "tools/literature/aouprs/reference.py": "92aed3ef7c970aa67b3e53a9523add1dd3bf12dc8910b6f0d3a0723601b64186",
+    "tools/literature/aouprs/weight_audit.py": "31e7ba23b923147c941b530f765494f642318a88b26635e99d7c8397ab24598d"
+  },
+  "inputs": {
+    "asthma_weights.csv": "a1b7d4d940322f187a055132b699b3e5245e6b612b387fa2fcdf7e402f2a7d0f",
+    "calls.vcf": "70250011591bedfb67f7ddd664f2e0e60166ef8f8bb8f3090397abddc6115c73",
+    "hypercholesterolemia_weights.csv": "1b18666237ce6bae7e7a19db176fe48bf390d7f8774d23894a8763b5c1babf5b",
+    "roster.tsv": "b1a5d35e18de84765f27fdc3baf58c3b0213ce39dfe433fa22a144a3727c1544",
+    "ckd_weights.csv": "1e5cc57106aa273632a4df9daf75719ad03656afa1d60877031734fed3433f10",
+    "prostate_cancer_weights.csv": "c6a9c9eddf1a5fab75b8083c17e01797897093fb0bc1b43baf9a49df0ad48625",
+    "coronary_heart_disease_weights.csv": "e830f5b3e88fc1ce48a3c2f2b05369b87b683bfdb4d73f6f5bbe974a5835b165",
+    "breast_cancer_weights.csv": "c4c537f69aa2ec3adfeb3050a2068ef3746f1aac52ec800e1e38ec4e74713b91"
+  },
+  "validation": {
+    "mt": {
+      "scores": {
+        "asthma": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 2,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "3c33a7df532c2f3a8105dab9d808e16483ead7ceee86bda241e5c363a38f251d",
+          "original_csv_sha256": "f8375229a67f66cf097aca8b04647cfefad4e2a903f6a5e26f70c5b69331e0fc"
+        },
+        "ckd": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 0,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "9c60e00dbe441d6ca6cec4a466991b5cdc3661e0f67f4e10fb7a5a79dc7e6480",
+          "original_csv_sha256": "16d9239cc9d9c0c5bf9d3017cd8af11c7b1d6cf9d31232421cf72386bdcf6aa7"
+        },
+        "coronary_heart_disease": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 2,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "a8c8d8aa6b713a064358fed4efabbb106b49e20405321fa2dcd1628461c105e3",
+          "original_csv_sha256": "535dab8960cce3e952f5bc191fa772d9679a0acd70dba6238cf4db59fbe3f686"
+        },
+        "hypercholesterolemia": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 0,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "c7d7b614dff7c37e370d24c593aeca2f740ccc2d269b8e38ae95577ed712460e",
+          "original_csv_sha256": "1fbdfd5d895252bad127e6ea07250bb04b474e475c43652b5a2ebde590bed97b"
+        },
+        "breast_cancer": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 2,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "2fe48b641ae57f45dcafcabe6e480c86ae7a2ea6ac09ab653ba9068f3fde5d7c",
+          "original_csv_sha256": "69a7ba49a34548aaa51b773420bac85cf32f31b7a322290fd5e4ae32f96e7b34"
+        },
+        "prostate_cancer": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 0,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "e530f4adb91fd3c3cd08c967a7b78da018343891ab9edd66d9dafdc7118ef41b",
+          "original_csv_sha256": "e829bda8013a561ce4b316dae65c87f87d637de903cfe6b97645dab383cf1936"
+        }
+      },
+      "calibration": {
+        "calibrated.tsv": "ed9f8ce1159a635cb7ad195778ff5be2839cadb5b9b2ba1756f70b34f9475f64",
+        "coefficients.tsv": "dc621bcb7e54b99dcae03afeea27636ce7d7588c71eb9ba215852260f8d744f9",
+        "deciles.tsv": "d229c6d7d16a593ea757802ed90d4df66b7dc81dffffda71a2c17ebce4bc5480",
+        "exclusions.tsv": "4a8493b73fd177839f06d7cb3397e6c3976a74dc6c1400811d33e2ae4c84c9dd",
+        "models.tsv": "25ae69b3c581406ea8fd77fab96f448a087d313f43efc13338206420a055ae48"
+      },
+      "coverage": [
+        {
+          "trait": "asthma",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "45",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "372",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "ckd",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "47",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "192",
+          "samples_without_defined_counts": "1"
+        },
+        {
+          "trait": "coronary_heart_disease",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "45",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "372",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "hypercholesterolemia",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "48",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "192",
+          "samples_without_defined_counts": "1"
+        },
+        {
+          "trait": "breast_cancer",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "44",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "372",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "prostate_cancer",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "48",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "192",
+          "samples_without_defined_counts": "1"
+        }
+      ]
+    },
+    "vds-gt": {
+      "scores": {
+        "asthma": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "c145c0a60a7e5e6093ffaad40a48dddb796686aef9861c69bf50f23e1acee404",
+          "original_csv_sha256": "e6e94bbe7516f81b4e3382bf92587b8e5a05aac2a7602d1b7e438965933d3300"
+        },
+        "ckd": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "d198726ef4d33cb4c0bc132f1dc043b1fa4e16f5ebadaaa4ac3abe7a0d9e8204",
+          "original_csv_sha256": "7020b1790f91a2bf28b5cca175d8d9376656cb5171a6f01cf8ac29e4b97556f2"
+        },
+        "coronary_heart_disease": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "091f9b84aa81c0269be09e523a5586b2c3da134349fee810a166f710fa9bb11e",
+          "original_csv_sha256": "023e1f0d70937754179306c9676a33aac12451bd16302d0108cdebd0d3494af8"
+        },
+        "hypercholesterolemia": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "899ac51a0bac85b995ed1bec460270c1f7b3291772e91c1b2cdc50eb9c3b341f",
+          "original_csv_sha256": "8313eaedb7be9a4dd9a709a3e7736c0ab54ca2861efbd1f089cb392070f51388"
+        },
+        "breast_cancer": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "01c4913d7b32426ab2ffc75281a063319dd49dd000d0a18c532bb1e9627c0e86",
+          "original_csv_sha256": "638f80412018670ed4f9e469503f79a89e506e77b849f8512a5f035190c8cba7"
+        },
+        "prostate_cancer": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "5d76d5634edbaa029dfdcf69426f43807c0ad568bdbb1163b42addd6fe9d8653",
+          "original_csv_sha256": "d233b3dfd491c222a374a36187f30ac04cf1d75871c14a8350afd16360814c73"
+        }
+      },
+      "calibration": {
+        "calibrated.tsv": "6d74256bb5355f026838cbf45598f1c96698c31c1ca89e04539584aed21d2e67",
+        "coefficients.tsv": "8ffe0a1c1c6d6024409613905c7065a50fda62a0765764d44f2febafb11b0ed4",
+        "deciles.tsv": "366cb8b1a8805214f147d9f2b446900219c195f3b50228ed1cebf71b235b1072",
+        "exclusions.tsv": "4a8493b73fd177839f06d7cb3397e6c3976a74dc6c1400811d33e2ae4c84c9dd",
+        "models.tsv": "b2ef92b0e87af9ca85e1c37e56fb42871cc0abf7da3da3665a6e56868de01527"
+      },
+      "coverage": [
+        {
+          "trait": "asthma",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "45",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "372",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "ckd",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "47",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "192",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "coronary_heart_disease",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "45",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "372",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "hypercholesterolemia",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "48",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "192",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "breast_cancer",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "44",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "372",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "prostate_cancer",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "48",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "192",
+          "samples_without_defined_counts": "0"
+        }
+      ]
+    },
+    "vds-local": {
+      "scores": {
+        "asthma": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "6ecaf811e5b18508b30afd8b0665811a04c270f42f6ea0fc43c36f87249062e7",
+          "original_csv_sha256": "16a9aefffc490844a9603da4a798f90ddac0cba3e239bba7b877c420f98fd3ee"
+        },
+        "ckd": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "a768617d35c07ab41226b175aefec1aa9e958749ca97d82b6546a4f6e9a263f3",
+          "original_csv_sha256": "3588e2e84abf26ec8afd1b3b96077a59061ccd7403f9d48c9eb8eb9dbc29ad82"
+        },
+        "coronary_heart_disease": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "bd90410236339a09cd1fdb6655107957205388691b938c8f421ecba2ce4152c3",
+          "original_csv_sha256": "5197830faa1da5f0e490198e31dc7fdd4e2bb9a16f29092e5436d42710fc65b1"
+        },
+        "hypercholesterolemia": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "9a077a0e00bf03229b6823609dcd2fef9a43404b4ea4cac0a2a4844b6608b845",
+          "original_csv_sha256": "8f4a4917970a0736c1775e23cca94cf60d91ed6123ed3d11564a837f4c5df1cc"
+        },
+        "breast_cancer": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "56d1ce5d45b53625be37f520f71d09f5c9dd8b34bba5e1c8e560a623582ebf59",
+          "original_csv_sha256": "e67b59ae999becb81f4db3b31e11e68b8dcc0802f6feb3e152ce63f6e23c6eed"
+        },
+        "prostate_cancer": {
+          "checked": 512,
+          "maximum_error": 0.0,
+          "minimum_count": 71,
+          "maximum_count": 71,
+          "matched_rows": 71,
+          "score_csv_sha256": "37e7c50a549f8309a0a124f0b948da326652c4be1bd89eec7903bd7018605c94",
+          "original_csv_sha256": "1e083fb9c6be39a5a5b3b395d26a925f8805c47b9deac48c5c29a8904a8fa533"
+        }
+      },
+      "calibration": {
+        "calibrated.tsv": "bd3055e9c22e432f2813c42aedfe16938a84b5c09f56cee1ed38c8ed194c2fb6",
+        "coefficients.tsv": "1b31ea6aa57d6ce833466cc6cf3cb5c2fd5112834b4e2d736ee0f6cf07cc1376",
+        "deciles.tsv": "a8823a15bda2b3c1f7f3a0cf7b521862360bb1c4a48e67498ec0b6505cc113eb",
+        "exclusions.tsv": "4a8493b73fd177839f06d7cb3397e6c3976a74dc6c1400811d33e2ae4c84c9dd",
+        "models.tsv": "752fe53beb84b23caa2c235df194d85d79a3056f9f4e42615ee8799804d87232"
+      },
+      "coverage": [
+        {
+          "trait": "asthma",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "45",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "0",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "ckd",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "47",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "0",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "coronary_heart_disease",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "45",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "0",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "hypercholesterolemia",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "48",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "0",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "breast_cancer",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "2",
+          "noneffect_absent": "0",
+          "reference_effect": "44",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "0",
+          "samples_without_defined_counts": "0"
+        },
+        {
+          "trait": "prostate_cancer",
+          "weights": "71",
+          "matched_loci": "70",
+          "unmatched_loci": "1",
+          "joined_rows": "71",
+          "reused_rows": "1",
+          "effect_absent": "0",
+          "noneffect_absent": "2",
+          "reference_effect": "48",
+          "multiallelic": "2",
+          "missing_calls": "7244",
+          "category_differences": "0",
+          "samples_without_defined_counts": "0"
+        }
+      ]
+    }
+  },
+  "study_weight_audit": {
+    "asthma": {
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/asthma_PRS_weights.txt",
+      "header": [
+        "CHR:BP:A1:A2",
+        "A1",
+        "BETA",
+        "CHR",
+        "BP",
+        "A1",
+        "A2"
+      ],
+      "rows": 985837,
+      "malformed_rows": 0,
+      "repeated_positions": 0,
+      "effect_column_disagreements": 0,
+      "non_single_base_pairs": 0,
+      "non_acgt_pairs": 0,
+      "bytes": 47115805,
+      "sha256": "7446db875deb97b07fc32e4abf6cb36c96dd1073d792971d648823614d43e8f9"
+    },
+    "ckd": {
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/ckd_PRS_weights.txt",
+      "header": [
+        "chr_name:chr_position:effect_allele:reference_allele",
+        "effect_allele",
+        "effect_weight",
+        "chr_name",
+        "chr_position",
+        "effect_allele",
+        "reference_allele"
+      ],
+      "rows": 471316,
+      "malformed_rows": 0,
+      "repeated_positions": 0,
+      "effect_column_disagreements": 0,
+      "non_single_base_pairs": 0,
+      "non_acgt_pairs": 0,
+      "bytes": 16858517,
+      "sha256": "a05fb8ed8332ae6bfdc8776327fdd2a66d7d071dcb94dc85926b9723e00660e4"
+    },
+    "coronary_heart_disease": {
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/coronary_heart_disease_PRS_weights.txt",
+      "header": [
+        "chr:pos:EA:NEA",
+        "EA",
+        "Beta.TEM_metal",
+        "chr",
+        "pos",
+        "EA",
+        "NEA"
+      ],
+      "rows": 460482,
+      "malformed_rows": 0,
+      "repeated_positions": 0,
+      "effect_column_disagreements": 0,
+      "non_single_base_pairs": 0,
+      "non_acgt_pairs": 0,
+      "bytes": 18733762,
+      "sha256": "fe7b8c82f44157b6f0503fa9a3e64669a43bc8c78db0c257e36c3d67d7d8617b"
+    },
+    "hypercholesterolemia": {
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/hypercholesterolemia_PRS_weights.txt",
+      "header": [
+        "CHR:BP:A1:A2",
+        "A1",
+        "BETA",
+        "CHR",
+        "BP",
+        "A1",
+        "A2"
+      ],
+      "rows": 9009,
+      "malformed_rows": 0,
+      "repeated_positions": 0,
+      "effect_column_disagreements": 5376,
+      "non_single_base_pairs": 0,
+      "non_acgt_pairs": 0,
+      "bytes": 366725,
+      "sha256": "805fa76c7d7e6b2f79a865bf04bc13f59c3a70831a6c679ed1482926b2197a3b"
+    },
+    "breast_cancer": {
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/breast_cancer_PRS_weights.txt",
+      "header": [
+        "CHR:BP:effect_allele:reference_allele",
+        "effect_allele",
+        "beta",
+        "CHR",
+        "BP",
+        "effect_allele",
+        "reference_allele"
+      ],
+      "rows": 309,
+      "malformed_rows": 0,
+      "repeated_positions": 0,
+      "effect_column_disagreements": 0,
+      "non_single_base_pairs": 48,
+      "non_acgt_pairs": 0,
+      "bytes": 12954,
+      "sha256": "f6f382ec008dde2beb623be3d3929f0fd3f055c6d03f0f8abc4c99fea5f2fc5c"
+    },
+    "prostate_cancer": {
+      "source": "https://raw.githubusercontent.com/broadinstitute/eMERGE-implemented-PRS-models-Lennon-et-al/1bb585bee233dff0382d1ff33475937db20285a6/prs_files/prostate_cancer_PRS_weights.txt",
+      "header": [
+        "chr_name:chr_position:effect_allele:reference_allele",
+        "effect_allele",
+        "effect_weight",
+        "chr_name",
+        "chr_position",
+        "effect_allele",
+        "reference_allele"
+      ],
+      "rows": 269,
+      "malformed_rows": 0,
+      "repeated_positions": 0,
+      "effect_column_disagreements": 0,
+      "non_single_base_pairs": 22,
+      "non_acgt_pairs": 0,
+      "bytes": 12445,
+      "sha256": "82d2dcd57a7efefd08e124af5d0bdca84d2dd5411d2006c0f4611e38b2cd19a5"
+    }
+  },
+  "results": {
+    "samples": 512,
+    "traits": 6,
+    "modes": 3,
+    "raw_values": 9216,
+    "defined_counts": 9216,
+    "exact_maximum_difference": 0,
+    "calibration_tables_matched": 15,
+    "condition": "Single Hail input partition. Hail CSV and native export use LF and CRLF respectively.",
+    "original_study_reproduced": false,
+    "max_unrounded_generated_pc_difference": 1.1102230246251565e-16
+  }
+}

@@ -1423,7 +1423,7 @@ class OmicsCatalogCliTest {
             boolean december24 = stamp.equals("20261224");
             if (december24) {
                 assertEquals(Map.of("papers",250,"labels",1044,"paper_tool_pairs",3941,"observations",4353,
-                        "supplementary_citations",158,"different_versions",8,"skip_labels",23),totals);
+                        "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
             } else {
                 assertEquals(Map.of("papers",250,"labels",1043,"paper_tool_pairs",3940,"observations",4352,
                         "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
@@ -1899,7 +1899,7 @@ class OmicsCatalogCliTest {
 
     @ParameterizedTest
     @ValueSource(strings={"default","20261224","20261223","20261221","20261220","20261215"})
-    void p191AoUprsRemainsPendingSeparatelyFromCalibration(String edition) throws IOException {
+    void p191AoUprsNamesScoringAndCalibrationSeparately(String edition) throws IOException {
         boolean useDefault=edition.equals("default");
         if (useDefault) run(0,"--paper","P191","--id","aouprs");
         else run(0,"--snapshot",edition,"--paper","P191","--id","aouprs");
@@ -1907,8 +1907,8 @@ class OmicsCatalogCliTest {
         assertTrue(read("manifest.yaml").contains("bundled-"+stamp));
         int count=stamp.equals("20261224") ? 1 : 0;
         assertEquals(Map.of("papers",count,"labels",count,"paper_tool_pairs",count,"observations",count,
-                "supplementary_citations",0,"different_versions",0,"skip_labels",count),totals());
-        assertEquals(count+1,read("skipped.tsv").lines().count());
+                "supplementary_citations",0,"different_versions",0,"skip_labels",0),totals());
+        assertEquals(1,read("skipped.tsv").lines().count());
         if (count==0) {
             assertTrue(read("WARNINGS.md").contains("No matches"));
             return;
@@ -1916,12 +1916,12 @@ class OmicsCatalogCliTest {
         String observation=read("observations.tsv").lines().skip(1).findFirst().orElseThrow();
         assertTrue(observation.startsWith("4353\tP191\taouprs\tAoUPRS\t\t"),observation);
         String tool=read("tools.tsv").lines().skip(1).findFirst().orElseThrow();
-        assertTrue(tool.startsWith("aouprs\tAoUPRS\tmissing\t1\t1\t"),tool);
-        assertTrue(tool.split("\t",-1)[7].contains("prs-validation calibrate"),tool);
-        String skipped=read("skipped.tsv").lines().skip(1).findFirst().orElseThrow();
-        assertTrue(skipped.startsWith("aouprs\tAoUPRS\tmissing\tNo validated implementation\t1\t1\tP191\t"),skipped);
-        assertTrue(skipped.split("\t",-1)[7].contains("prs-validation calibrate"),skipped);
-        assertTrue(read("WARNINGS.md").contains("skipped.tsv"));
+        assertTrue(tool.startsWith("aouprs\tAoUPRS\tnative-subset-validated\t1\t1\tpublished\t"
+                +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/AouPrsCli.java\t"),tool);
+        String action=tool.split("\t",-1)[7];
+        assertTrue(action.contains("prs-validation aouprs"),action);
+        assertTrue(action.contains("prs-validation calibrate"),action);
+        assertTrue(action.contains("docs/literature/aouprs.md"),action);
     }
 
     @ParameterizedTest
