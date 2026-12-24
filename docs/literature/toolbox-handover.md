@@ -2,6 +2,8 @@
 
 [Score S and G2M expression in Java](seurat-module/cell-cycle.md) with `seurat-module cycle`. Review missing markers and ties. The KP4 comparison uses P134's deposited RNA and independently chosen preprocessing. It does not reproduce the published phase labels or apply P046 regression.
 
+[Classify prepared GraftM 0.14 placements](graftm.md) with `graftm classify`. Supply classified placement JSON and a taxonomy table for assignments and counts. Use `graftm abundance` separately to examine published P054 nitrogen-cycle counts. Neither command searches raw reads, aligns sequences, builds marker packages or runs the placement engine. Full P054 reproduction remains pending.
+
 [Check AutoDock Vina 1.1.2 for P006](vina.md) with `vina p006 --inputs DIR --executable PATH --out NEW`. This independent software check uses one fixed pair, human TULP3 (O75386, v6) and lithocholic acid (CID 9903). The original preparation files and poses were unavailable. Skip this check if the runtime or inputs are missing.
 
 [Pool binary SAIGE results across ancestries](metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.
@@ -60,9 +62,9 @@
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261224/README.md) or open the [tool uses](catalog-20261224/tool-uses.tsv) and [implementation status](catalog-20261224/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,357 uses across 3,945 paper–tool pairs and 1,046 labels. Of those labels, 932 have tested operations, including 529 native Java subsets and 403 upstream adapters.
+[Search the current 250 papers](catalog-20261224/README.md) or open the [tool uses](catalog-20261224/tool-uses.tsv) and [implementation status](catalog-20261224/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,357 uses across 3,945 paper–tool pairs and 1,046 labels. Of those labels, 933 have tested operations, including 530 native Java subsets and 403 upstream adapters.
 
-**[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 21 skipped labels affect 65 uses across 52 papers. Ten tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
+**[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 20 skipped labels affect 64 uses across 52 papers. Nine tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
@@ -268,11 +270,11 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 [Review GC-FID trace integration for R049](chemstation.md). Check reported denominators, overlapping peaks and class assignments before profiling. The paired instrument files are public validation examples. The original participant chromatograms are unavailable.
 
-**Pending work.** Filter with `--status missing` for 10 labels or `--status needs-project-review` for 8 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+**Pending work.** Filter with `--status missing` for 9 labels or `--status needs-project-review` for 8 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
 
 ## Skipped analyses for 24 December 2026
 
-**Skip these 21 labels when running the 24 December edition.** The [status table](catalog-20261224/implementation-status.tsv) and [study records](catalog-20261224/tool-uses.tsv) identify 65 uses in 52 papers. This leaves 18 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261224/papers.tsv). Keep private credentials and licensed software outside Git.
+**Skip these 20 labels when running the 24 December edition.** The [status table](catalog-20261224/implementation-status.tsv) and [study records](catalog-20261224/tool-uses.tsv) identify 64 uses in 52 papers. This leaves 17 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261224/papers.tsv). Keep private credentials and licensed software outside Git.
 
 Use the [catalog search](catalog-20261224/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
@@ -288,7 +290,6 @@ Use the [catalog search](catalog-20261224/README.md) to narrow the list to a par
 | CyTOF software | P040 | Acquisition requires the original instrument and software. Use the [MCD guide](mcd.md) only for existing image files. |
 | ZEN | R053 | Image acquisition requires compatible microscopy equipment and licensed software. Seek the authors' measurement definitions and validation images. The [MR results](mr-replication.md) cover a separate analysis. |
 | DeepSTARR | P138 | Leave the analysis skipped. A citation alone cannot establish agreement with the authors' reported results. |
-| GraftM | P054 | Keep the original analysis pending. Check the authors' software attribution and availability of a published comparison report. |
 | ICE Analysis | P011 | Leave the analysis skipped. Confirm the exact software identity and whether a published results report is available for review. |
 
 ### Operations awaiting review

@@ -713,6 +713,13 @@ final class OmicsCatalogCli {
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
                     + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
                     + "authorized records and matching definitions. See deepphewas.md.";
+            case "graftm" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "Use graftm classify for GraftM 0.14 assignments and counts from classified placement JSON "
+                    + "and a taxonomy table. Skip classification if either input is missing. Use graftm abundance "
+                    + "separately to examine published P054 nitrogen-cycle counts. Neither command searches raw reads, "
+                    + "aligns sequences, builds marker packages or runs the placement engine. P054 reproduction "
+                    + "remains pending. See docs/literature/graftm.md."
+                    : "";
             case "autodock" -> "upstream-adapter-validated".equals(t.get("project_status"))
                     ? "Use vina p006 --inputs DIR --executable PATH --out NEW for the independent Vina 1.1.2 "
                     + "software check with human TULP3 (O75386, v6) and lithocholic acid (CID 9903) only. "

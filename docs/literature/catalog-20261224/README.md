@@ -2,6 +2,8 @@
 
 **24 December 2026 (UTC)** · [Papers](papers.tsv) · [How each tool was used](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Version evidence](version-evidence.tsv) · [Skipped analyses and next steps](../toolbox-handover.md#skipped-analyses-for-24-december-2026)
 
+[Classify prepared GraftM 0.14 placements](../graftm.md) with `graftm classify`. Supply classified placement JSON and a taxonomy table for assignments and counts. Use `graftm abundance` separately to examine published P054 nitrogen-cycle counts. Neither command searches raw reads, aligns sequences, builds marker packages or runs the placement engine. Full P054 reproduction remains pending.
+
 [Check AutoDock Vina 1.1.2 for P006](../vina.md) with `vina p006 --inputs DIR --executable PATH --out NEW`. This independent software check uses one fixed pair, human TULP3 (O75386, v6) and lithocholic acid (CID 9903). The original preparation files and poses were unavailable. Skip this check if the runtime or inputs are missing.
 
 [Pool binary SAIGE results across ancestries](../metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.
@@ -10,9 +12,9 @@
 
 This three-year window starts on 24 December 2023. It includes 102 Nature Genetics papers, 85 American Journal of Human Genetics papers and 63 Nature papers. The 4,357 recorded uses represent 3,945 distinct paper and tool pairs and 1,046 labels. Versions in the source tables are the reported versions. An empty version means the review did not establish one.
 
-**932 labels have a tested operation.** There are 529 native Java subsets and 403 adapters for upstream tools. Check the operation, prerequisites and limits for your study. A tested subset does not establish that every use of the tool is available. Other records cover aliases, annotations, existing lookups, an existing adapter and general runtimes.
+**933 labels have a tested operation.** There are 530 native Java subsets and 403 adapters for upstream tools. Check the operation, prerequisites and limits for your study. A tested subset does not establish that every use of the tool is available. Other records cover aliases, annotations, existing lookups, an existing adapter and general runtimes.
 
-**21 labels are skipped across 65 uses in 52 papers.** Ten tools have no validated implementation, eight need project review and three were excluded. Check `skipped.tsv` and `WARNINGS.md` even when a search succeeds. A successful search only retrieves information. For analysis commands, exit 3 means supply the required inputs or eligible software. Exit 2 means review the error and correct the inputs or options. Retry in a new directory.
+**20 labels are skipped across 64 uses in 52 papers.** Nine tools have no validated implementation, eight need project review and three were excluded. Check `skipped.tsv` and `WARNINGS.md` even when a search succeeds. A successful search only retrieves information. For analysis commands, exit 3 means supply the required inputs or eligible software. Exit 2 means review the error and correct the inputs or options. Retry in a new directory.
 
 ## Why P191 has a new entry
 
@@ -50,6 +52,7 @@ Build with `gradlew.bat executableJar` on Windows or `./gradlew executableJar` o
 
 ```sh
 java -jar omicsmatic.jar omics-catalog search --out catalog --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --paper P054 --id graftm --out graftm-catalog --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P006 --id autodock --out vina-catalog --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P191 --out p191 --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P191 --id aouprs --out scoring --no-config --no-log
@@ -62,6 +65,6 @@ P191 has twelve observations here and eleven in the [previous edition](../catalo
 
 ## Verify the tables
 
-The [review manifest](review.json) pins the previous tables and four XML sources. The P191 scoring description appears in body paragraph 14 of version 2. P193 describes SIRI in body paragraphs 6, 7 and 13 of version 1. The MaxEntScan evidence appears in P175 paragraph 12, P193 paragraphs 10 and 23, and P206 paragraph 12. The paper roster, prior observations and citations are unchanged. Of the existing tools, only AutoDock Vina gained a validated operation in this edition. Its original P006 version and use remain at observation 53.
+The [review manifest](review.json) pins the previous tables and four XML sources. The P191 scoring description appears in body paragraph 14 of version 2. P193 describes SIRI in body paragraphs 6, 7 and 13 of version 1. The MaxEntScan evidence appears in P175 paragraph 12, P193 paragraphs 10 and 23, and P206 paragraph 12. The paper roster, prior observations and citations are unchanged. Two existing tools gained validated operations in this edition. The original uses and versions remain at observation 53 for AutoDock Vina (P006) and observation 677 for GraftM (P054).
 
 From the repository root, run `python tools/literature/roll_catalog.py --edition 20261224`. For the source check, save [P175.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC13504339.1/PMC13504339.1.xml), [P191.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml), [P193.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC12808957.1/PMC12808957.1.xml) and [P206.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC11568752.1/PMC11568752.1.xml) under those names in one folder. Add `--sources` followed by that folder to check the four digests and the cited paragraphs. Run `python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out check.json` to test the bundled catalog.

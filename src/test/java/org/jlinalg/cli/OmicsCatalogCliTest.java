@@ -890,6 +890,39 @@ class OmicsCatalogCliTest {
         assertTrue(read("tools.tsv").contains("Export validation is pending"));
     }
 
+    @ParameterizedTest
+    @ValueSource(strings={"default","20261224","20261223","20261221","20261220","20261215"})
+    void p054GraftmKeepsThePublishedUseSeparateFromThePreparedInputCommand(String edition) throws IOException {
+        if (edition.equals("default")) run(0,"--paper","P054","--id","graftm","--release","0.14");
+        else run(0,"--snapshot",edition,"--paper","P054","--id","graftm","--release","0.14");
+        boolean current=edition.equals("default") || edition.equals("20261224");
+        int row=switch (edition) {
+            case "20261215" -> 711;
+            case "20261220" -> 701;
+            default -> 677;
+        };
+        assertEquals(Map.of("papers",1,"labels",1,"paper_tool_pairs",1,"observations",1,
+                "supplementary_citations",0,"different_versions",0,"skip_labels",current ? 0 : 1),totals());
+        String observation=read("observations.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(observation.startsWith(row+"\tP054\tgraftm\tGraftM\t0.14\t"),observation);
+        assertTrue(observation.contains("nitrogen-cycle genes") && observation.contains("Danish"),observation);
+        String tool=read("tools.tsv").lines().skip(1).findFirst().orElseThrow();
+        if (!current) {
+            assertTrue(tool.startsWith("graftm\tGraftM\tmissing\t1\t1\t\t-\t"),tool);
+            assertFalse(tool.contains("graftm classify") || tool.contains("graftm abundance"),tool);
+            assertTrue(read("skipped.tsv").contains("P054"));
+            return;
+        }
+        assertEquals(1,read("skipped.tsv").lines().count());
+        assertTrue(tool.startsWith("graftm\tGraftM\tnative-subset-validated\t1\t1\tpublished\t"
+                +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/GraftMCli.java\t"),tool);
+        String action=tool.split("\t",-1)[7];
+        for (String term : List.of("graftm classify","GraftM 0.14","classified placement JSON","taxonomy table",
+                "Skip classification","graftm abundance","published P054 nitrogen-cycle counts",
+                "placement engine","P054 reproduction remains pending","docs/literature/graftm.md"))
+            assertTrue(action.contains(term),action);
+    }
+
     @Test void sylphStudy() throws IOException {
         run(0,"--id","sylph","--paper","P054","--edition","0.6.1");
         assertEquals(0,totals().get("skip_labels"));
@@ -1423,7 +1456,7 @@ class OmicsCatalogCliTest {
             boolean december24 = stamp.equals("20261224");
             if (december24) {
                 assertEquals(Map.of("papers",250,"labels",1046,"paper_tool_pairs",3945,"observations",4357,
-                        "supplementary_citations",158,"different_versions",8,"skip_labels",21),totals);
+                        "supplementary_citations",158,"different_versions",8,"skip_labels",20),totals);
             } else {
                 assertEquals(Map.of("papers",250,"labels",1043,"paper_tool_pairs",3940,"observations",4352,
                         "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);

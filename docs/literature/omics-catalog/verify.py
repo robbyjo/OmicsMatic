@@ -350,18 +350,24 @@ def december_23_transition(old, new, review):
 
 
 def latest_transition(old, new, review):
-    """Check the five added uses and one adapter qualification against December 23."""
+    """Check the five added uses and two qualified operations against December 23."""
     assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-24", "2026-12-24"]
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
     assert review["added"] == review["retired"] == []
     assert not any(review.get(k) for k in ("scope_exclusions", "summary_correction", "supplementary_review",
                                            "release_review", "publish_sources"))
-    vina, = review["qualified_tools"]
+    vina, graftm = review["qualified_tools"]
     vina_source = "src/main/java/org/jlinalg/cli/VinaCli.java"
     assert vina["tool_id"] == "autodock" and vina["implementation_source"] == vina_source
     assert vina["project_status"] == "upstream-adapter-validated"
     for term in ("Independent Vina 1.1.2", "P006", "O75386, v6", "CID 9903", "poses were unavailable"):
         assert term in vina["scope"]
+    graftm_source = "src/main/java/org/jlinalg/cli/GraftMCli.java"
+    assert graftm["tool_id"] == "graftm" and graftm["implementation_source"] == graftm_source
+    assert graftm["project_status"] == "native-subset-validated"
+    for term in ("GraftM 0.14", "classified placement JSON", "taxonomy table", "published counts separately",
+                 "P054 reproduction remains pending"):
+        assert term in graftm["scope"]
     assert new["papers"] == old["papers"] and len(new["papers"]) == 250
     for name in ("papers.tsv", "version-evidence.tsv"):
         assert new["tables_sha256"][name] == old["tables_sha256"][name]
@@ -387,7 +393,12 @@ def latest_transition(old, new, review):
                              papers="1", observations="1", source_publication="", public_source_url="-")
     qualified = dict(candidate, project_status="upstream-adapter-validated", source_publication="published",
                      public_source_url="https://github.com/robbyjo/OmicsMatic/blob/main/" + vina_source)
-    assert new["metadata"] == dict(old["metadata"], autodock=qualified,
+    previous_graftm = old["metadata"]["graftm"]
+    assert previous_graftm == dict(tool_id="graftm", tool="GraftM", project_status="missing",
+                                   papers="1", observations="1", source_publication="", public_source_url="-")
+    classified = dict(previous_graftm, project_status="native-subset-validated", source_publication="published",
+                      public_source_url="https://github.com/robbyjo/OmicsMatic/blob/main/" + graftm_source)
+    assert new["metadata"] == dict(old["metadata"], autodock=qualified, graftm=classified,
                                    aouprs=dict(tool, papers="1", observations="1"),
                                    siri=dict(siri, papers="1", observations="1"),
                                    maxentscan=dict(mes, papers="3", observations="3"))
@@ -396,6 +407,10 @@ def latest_transition(old, new, review):
     original = preserved[52]
     assert (original["paper_id"], original["tool_id"], original["version"]) == ("P006", "autodock", "1.1.2")
     preserved[52] = dict(original, project_status=qualified["project_status"], source_publication="published")
+    original = preserved[676]
+    assert (original["paper_id"], original["tool_id"], original["version"]) == ("P054", "graftm", "0.14")
+    assert "nitrogen-cycle genes" in original["use_summary"] and "Danish" in original["use_summary"]
+    preserved[676] = dict(original, project_status=classified["project_status"], source_publication="published")
     assert len(preserved) == 4352 and new["records"][:-5] == preserved
     star, = (r for r in preserved if r["paper_id"] == "P193" and r["tool_id"] == "star")
     assert star["version"] == "2.7.0d" and "SIRI" in star["use_summary"]
@@ -427,7 +442,7 @@ def latest_transition(old, new, review):
     assert citations == 158
     return dict(retired=[], scope_exclusions=[], added=[], retained_papers=len(new["papers"]),
                 retained_observations=len(preserved), retained_citations=citations, retired_labels=[],
-                added_labels=["aouprs", "maxentscan", "siri"], qualified_labels=["autodock"],
+                added_labels=["aouprs", "maxentscan", "siri"], qualified_labels=["autodock", "graftm"],
                 added_observations=0, additional_observations=5,
                 additional_citations=0)
 
@@ -452,6 +467,15 @@ def check_results(dest, expected, data, stderr, origin, warning):
     for t in selected:
         key = t["tool_id"]
         assert t["next_step"].strip()
+        if key == "graftm":
+            if t["project_status"] == "native-subset-validated":
+                for term in ("graftm classify", "GraftM 0.14", "classified placement JSON", "taxonomy table",
+                             "Skip classification", "graftm abundance", "published P054 nitrogen-cycle counts",
+                             "placement engine", "P054 reproduction remains pending", "docs/literature/graftm.md"):
+                    assert term in t["next_step"]
+            else:
+                assert t["project_status"] == "missing"
+                assert "graftm classify" not in t["next_step"] and "graftm abundance" not in t["next_step"]
         if key == "autodock":
             if t["project_status"] == "upstream-adapter-validated":
                 for term in ("vina p006 --inputs DIR --executable PATH --out NEW", "independent Vina 1.1.2",
@@ -744,7 +768,7 @@ def check_searches(command, source, stamp, data, root):
                                          supplementary_citations=0, different_versions=0, skip_labels=0)
     if stamp == CURRENT:
         assert results["all"] == dict(papers=250, labels=1046, observations=4357, paper_tool_pairs=3945,
-                                      supplementary_citations=158, different_versions=8, skip_labels=21)
+                                      supplementary_citations=158, different_versions=8, skip_labels=20)
     if stamp == PREVIOUS:
         assert results["all"] == dict(papers=250, labels=1043, observations=4352, paper_tool_pairs=3940,
                                       supplementary_citations=158, different_versions=8, skip_labels=22)

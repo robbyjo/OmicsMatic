@@ -1,0 +1,419 @@
+{
+  "paper": "P054",
+  "doi": "10.1038/s41586-025-09794-2",
+  "method": "Gene-centric investigation of short-read metagenomes",
+  "scope": "GraftM 0.14 forward assignment and lineage counts on simulated placements using published taxonomies. Real P054 count tables checked against independent base R. Original placements and later manual clade groupings unavailable or outside scope.",
+  "archive": {
+    "url": "https://zenodo.org/records/17162544/files/Nitrifiers.tar.gz",
+    "sha256": "e9a60f7206e3aee32fd0063318c25d3e56138e574b2a61c591bd1a5439cc3421",
+    "bytes": 227609509
+  },
+  "graftm_sources": {
+    "classify.py": {
+      "source": "https://raw.githubusercontent.com/geronimp/graftM/b33a9c42878ae0d5ae50abf522548aa6a6ac2155/graftm/classify.py",
+      "sha256": "2f88fa8bc7b3e2afd50bfdec43b70c8f4bbd5bad95a6b921d3d5f4025bffba9f"
+    },
+    "summarise.py": {
+      "source": "https://raw.githubusercontent.com/geronimp/graftM/b33a9c42878ae0d5ae50abf522548aa6a6ac2155/graftm/summarise.py",
+      "sha256": "a6d839d99ad9c03b28d3b89412e95989432ea754fd340218ec5e65042127722e"
+    }
+  },
+  "study_script": {
+    "url": "https://raw.githubusercontent.com/KalinkaKnudsen/mfd_nitrifiers/441af48a0dc34ae00b35ef1324f5b96ebad42e18/R_scripts/01_normalising_and_aggregating_nitrifier_genes.R",
+    "sha256": "6c0d544273d644d31e70089582fa114f22eb6497043e6e189657a79f60da7ee9",
+    "lines": "17-251"
+  },
+  "preparation": {
+    "archive_sha256": "e9a60f7206e3aee32fd0063318c25d3e56138e574b2a61c591bd1a5439cc3421",
+    "bacterial_after_pairing": 11725,
+    "bacterial_libraries": 12939,
+    "bacterial_without_depth": 1042,
+    "below_500000": 330,
+    "depth_without_bacterial": 0,
+    "derived_sha256": {
+      "depth.tsv": "4094faddb9e84323f408d707e944bfd45a11aa5fe14e9b47a747c051ebbd46de",
+      "pairs.tsv": "756cb7645818d48142467c960614aeca4574cb69dc363515eef29d994f1a52b6"
+    },
+    "doi": "10.5281/zenodo.17162544",
+    "habitat_only": 191,
+    "habitat_rows": 10874,
+    "inputs": {
+      "SR_Nitrososphaeraceae_amoA_pack_derep_taxonomy.csv": {
+        "bytes": 5170,
+        "sha256": "2903124adbfe837fb1fc62066ae2d2a5028e3fbea2e6fb2b5aed9dbea52a315e"
+      },
+      "arch_amoA_combined_count_table_e10.txt": {
+        "bytes": 739160,
+        "sha256": "dd12921dbeafec83f58823ba289f375d825ed552f0318c8c06d554157765b891"
+      },
+      "bac_amoA_combined_count_table_e10.txt": {
+        "bytes": 1069884,
+        "sha256": "82b7fa21659ca1d3f7ceab99b4ea5d60c6d6a77f35f6f000a6328fb187305023"
+      },
+      "cNXR_NAR_taxonomy.csv": {
+        "bytes": 5005,
+        "sha256": "a065aaba4465efe231307004db6e14e58dcfbaa81232b42d5d222a513242165f"
+      },
+      "cNXR_combined_count_table_e10.txt": {
+        "bytes": 1130173,
+        "sha256": "00c8dda95df33e4d51a613041eed5d113ab9fc69da72098bd3c2bcd7d58794c1"
+      },
+      "derep_combined_1_taxonomy.csv": {
+        "bytes": 3039,
+        "sha256": "a5cf3e9a1ac30412874656dc2dd1c0446e4e32c8f923440361f6a02c037bc630"
+      },
+      "habitat": {
+        "bytes": 923379,
+        "sha256": "cc62fdf6556331c468f83c4363c804853a005bdb563e177605743f9bf8c05ed5"
+      },
+      "pNXR_combined_count_table_e10.txt": {
+        "bytes": 819892,
+        "sha256": "5fa0badd750b5a89fca879351d1b7a00355cf952f004c38bd6afdede22dac3ff"
+      },
+      "peri_nxrA_nar_taxonomy.csv": {
+        "bytes": 3332,
+        "sha256": "e0e04ed45645f34c37d4da66e5342ff41925451a630dccdad59faf805892b97b"
+      },
+      "sequencing": {
+        "bytes": 2206483,
+        "sha256": "b5527f4adcec952bbe7a82f329513d17e2775efdb631dc0c916b6a8c870fb589"
+      },
+      "split_libraries": {
+        "bytes": 526062,
+        "sha256": "bf8151dca1cd94d676a0cb3703de5973339bb07165bccfe2617b6fc678fcadab"
+      }
+    },
+    "joined_samples": 10683,
+    "pair_scope": "bac_amoA",
+    "paired_samples_matched": 1200,
+    "pairs": 1214,
+    "sequencing_only": 80,
+    "sequencing_rows": 10763,
+    "suffixes_removed": 10683,
+    "zero_depth": 5
+  },
+  "reproduction_scripts_sha256": {
+    "tools/literature/graftm/verify.py": "0a1ecb6c8928c66a52cf91ca99e7f45e130661cf0d2fefee14a9e5e7a12e6e15",
+    "tools/literature/graftm/abundance.R": "b03970487b7ddb474e80037953d3e50d53d6aefca72248406349874d7a592cbd",
+    "tools/literature/graftm/danica.py": "aecfcbc5a491f8eeea7c2d3afbf87ebefa18f9b60dba71431e37d2754f33bd26"
+  },
+  "jar_sha256": {
+    "public": "e2f9bc7ae6b07f61975f1c2dcbc91ecdb8767004ca464e6bbe8d5912f1e91994",
+    "integrated": "3460a8c22ad3606acd68e4e58b58fb5aa151b768b212f2b1f929a7b98d444320"
+  },
+  "classification": {
+    "upstream_version": "0.14.0",
+    "upstream_sha256": {
+      "classify.py": "2f88fa8bc7b3e2afd50bfdec43b70c8f4bbd5bad95a6b921d3d5f4025bffba9f",
+      "summarise.py": "a6d839d99ad9c03b28d3b89412e95989432ea754fd340218ec5e65042127722e"
+    },
+    "absolute_tolerance": 1e-12,
+    "placements": "Synthetic weights on deposited P054 taxonomy labels",
+    "markers": {
+      "bac_amoA": {
+        "taxonomy": "derep_combined_1_taxonomy.csv",
+        "taxonomy_sha256": "a5cf3e9a1ac30412874656dc2dd1c0446e4e32c8f923440361f6a02c037bc630",
+        "ids": 33,
+        "placement_groups": 1733,
+        "cases": {
+          "single": 33,
+          "single_boundary": 33,
+          "repeated_id": 33,
+          "mixed": 33,
+          "tie": 528,
+          "boundary": 528,
+          "above_boundary": 528,
+          "parent_conflict": 15,
+          "null": 1,
+          "unknown": 1
+        },
+        "modes": {
+          "cutoff": {
+            "samples": 3,
+            "assignments": 1891,
+            "confidence_values": 3387,
+            "max_abs_error": 0.0,
+            "count_rows": 33,
+            "count_table_exact": true,
+            "count_table_sha256": "30c048ff4535e508beb34f557d9821c36633879d8a7c073c6c43b2405dbb1f7a"
+          },
+          "resolve": {
+            "samples": 3,
+            "assignments": 1891,
+            "confidence_values": 5442,
+            "max_abs_error": 0.0,
+            "count_rows": 33,
+            "count_table_exact": true,
+            "count_table_sha256": "aed100379eb60b6d21391080187379541bafcfd23d2f332daa92c90f51e347bd"
+          }
+        }
+      },
+      "arch_amoA": {
+        "taxonomy": "SR_Nitrososphaeraceae_amoA_pack_derep_taxonomy.csv",
+        "taxonomy_sha256": "2903124adbfe837fb1fc62066ae2d2a5028e3fbea2e6fb2b5aed9dbea52a315e",
+        "ids": 41,
+        "placement_groups": 2780,
+        "cases": {
+          "single": 41,
+          "single_boundary": 41,
+          "repeated_id": 41,
+          "mixed": 41,
+          "tie": 820,
+          "boundary": 820,
+          "above_boundary": 820,
+          "parent_conflict": 154,
+          "null": 1,
+          "unknown": 1
+        },
+        "modes": {
+          "cutoff": {
+            "samples": 3,
+            "assignments": 3033,
+            "confidence_values": 8810,
+            "max_abs_error": 0.0,
+            "count_rows": 41,
+            "count_table_exact": true,
+            "count_table_sha256": "818b6ab9d4f9e1bb0b03e9f4e03dba66599632014377c81adc48d3e66f2b471b"
+          },
+          "resolve": {
+            "samples": 3,
+            "assignments": 3033,
+            "confidence_values": 12651,
+            "max_abs_error": 0.0,
+            "count_rows": 41,
+            "count_table_exact": true,
+            "count_table_sha256": "943cd615957d0f2b6f46c347c2ccd40c65465d6ce61908e06f4fe71e9dd1bab4"
+          }
+        }
+      },
+      "pNXR": {
+        "taxonomy": "peri_nxrA_nar_taxonomy.csv",
+        "taxonomy_sha256": "e0e04ed45645f34c37d4da66e5342ff41925451a630dccdad59faf805892b97b",
+        "ids": 27,
+        "placement_groups": 1185,
+        "cases": {
+          "single": 27,
+          "single_boundary": 27,
+          "repeated_id": 27,
+          "mixed": 27,
+          "tie": 351,
+          "boundary": 351,
+          "above_boundary": 351,
+          "parent_conflict": 22,
+          "null": 1,
+          "unknown": 1
+        },
+        "modes": {
+          "cutoff": {
+            "samples": 3,
+            "assignments": 1293,
+            "confidence_values": 3573,
+            "max_abs_error": 0.0,
+            "count_rows": 27,
+            "count_table_exact": true,
+            "count_table_sha256": "714b9cb0d3d70cf9323482ba02fb53650d8eb6ac8176f4d8058be6f31385e1df"
+          },
+          "resolve": {
+            "samples": 3,
+            "assignments": 1293,
+            "confidence_values": 5127,
+            "max_abs_error": 0.0,
+            "count_rows": 27,
+            "count_table_exact": true,
+            "count_table_sha256": "8fcadf18b3c95235cf292b419f198b9ca2afb6e4524beb4b59288efebf320849"
+          }
+        }
+      },
+      "cNXR": {
+        "taxonomy": "cNXR_NAR_taxonomy.csv",
+        "taxonomy_sha256": "a065aaba4465efe231307004db6e14e58dcfbaa81232b42d5d222a513242165f",
+        "ids": 39,
+        "placement_groups": 2454,
+        "cases": {
+          "single": 39,
+          "single_boundary": 39,
+          "repeated_id": 39,
+          "mixed": 39,
+          "tie": 741,
+          "boundary": 741,
+          "above_boundary": 741,
+          "parent_conflict": 73,
+          "null": 1,
+          "unknown": 1
+        },
+        "modes": {
+          "cutoff": {
+            "samples": 3,
+            "assignments": 2678,
+            "confidence_values": 6945,
+            "max_abs_error": 0.0,
+            "count_rows": 39,
+            "count_table_exact": true,
+            "count_table_sha256": "ef4816ad8464baad675c836936b734a2c796bd5b37a3605107f03c3d2572c64b"
+          },
+          "resolve": {
+            "samples": 3,
+            "assignments": 2678,
+            "confidence_values": 11071,
+            "max_abs_error": 0.0,
+            "count_rows": 39,
+            "count_table_exact": true,
+            "count_table_sha256": "34e50f93cf0bc635f6d8169d7d2e0dbfdf82a250604f7ab2c3c88db3546b0e1f"
+          }
+        }
+      }
+    },
+    "totals": {
+      "taxonomy_ids": 140,
+      "groups_per_mode": 8152,
+      "assignments": 17790,
+      "confidence_values": 57006,
+      "max_abs_error": 0.0,
+      "exact_tables": 8
+    }
+  },
+  "abundance": {
+    "reference": "Independent base R calculation from released ecological counts. Missing counts zero-filled explicitly. Error scaled by max(1, abs(reference)).",
+    "tolerance": 1e-12,
+    "markers": [
+      {
+        "marker": "bac_amoA",
+        "raw_samples": 12939,
+        "count_samples": 11725,
+        "depth_samples": 10683,
+        "matched": 10683,
+        "unmatched_depth": 0,
+        "unmatched_counts": 1042,
+        "retained": 10353,
+        "filtered": 330,
+        "retained_matched": 10353,
+        "retained_unmatched": 0,
+        "matched_zero_rows": 246,
+        "lineages": 33,
+        "values": 341649,
+        "zero_fills": 0,
+        "selected_lineages": 8,
+        "selected_values": 82824,
+        "selected_zero_fills": 0,
+        "max_abs_error": 5.55111512312578e-17,
+        "max_scaled_error": 5.55111512312578e-17,
+        "selected_max_abs_error": 5.55111512312578e-17,
+        "selected_max_scaled_error": 5.55111512312578e-17,
+        "output_sha256": {
+          "samples.tsv": "c99295139e1e1f14615d887245119d7c4971336e08743ef78b508c46cd1ec238",
+          "unmatched.tsv": "5583b6087ba53ec5080430f58c1c825fbb250c63bc4ab2c66ea600ffd89fa6fb",
+          "rpkm.tsv": "db8db299c79d814554f06aa2422e75a68846c63aa371d149fb743fa8035e324e",
+          "selected.tsv": "408f90f63c8c3c86d98f6b952c8166eec27df2e1c975d98827b830d74c916a79",
+          "WARNINGS.md": "2b08a58accf32414f8beb43189bc9d8cfd3242f1a07c912b15dedcb528a52c60",
+          "analysis-status.json": "289e9330ee08244f9fa0c36fec78935c8305470931da002d99f01562a33264d5"
+        }
+      },
+      {
+        "marker": "arch_amoA",
+        "raw_samples": 9378,
+        "count_samples": 9378,
+        "depth_samples": 10683,
+        "matched": 9303,
+        "unmatched_depth": 1380,
+        "unmatched_counts": 75,
+        "retained": 10353,
+        "filtered": 330,
+        "retained_matched": 9005,
+        "retained_unmatched": 1348,
+        "matched_zero_rows": 1599,
+        "lineages": 30,
+        "values": 310590,
+        "zero_fills": 40440,
+        "selected_lineages": 30,
+        "selected_values": 310590,
+        "selected_zero_fills": 40440,
+        "max_abs_error": 5.55111512312578e-17,
+        "max_scaled_error": 5.55111512312578e-17,
+        "selected_max_abs_error": 5.55111512312578e-17,
+        "selected_max_scaled_error": 5.55111512312578e-17,
+        "output_sha256": {
+          "samples.tsv": "77e9758f25d0e86369ab4fc009d1788eb37a17fb1fa74dca9ca6a40ebc703dd6",
+          "unmatched.tsv": "947232ab63e04eda5308584c7f51e3d2e96d4213c3ffb8759496e2847dcf3bf1",
+          "rpkm.tsv": "24f4593299d08e58ba8fa4e9dede126bfda923627d915d1b18bb414ba56d06d0",
+          "selected.tsv": "24f4593299d08e58ba8fa4e9dede126bfda923627d915d1b18bb414ba56d06d0",
+          "WARNINGS.md": "c286c168c06cae8ea80c7dc3fc6dea2aa561a0ef573f561a71f0cb0094afffb6",
+          "analysis-status.json": "289e9330ee08244f9fa0c36fec78935c8305470931da002d99f01562a33264d5"
+        }
+      },
+      {
+        "marker": "pNXR",
+        "raw_samples": 10715,
+        "count_samples": 10715,
+        "depth_samples": 10683,
+        "matched": 10638,
+        "unmatched_depth": 45,
+        "unmatched_counts": 77,
+        "retained": 10353,
+        "filtered": 330,
+        "retained_matched": 10353,
+        "retained_unmatched": 0,
+        "matched_zero_rows": 3,
+        "lineages": 27,
+        "values": 279531,
+        "zero_fills": 0,
+        "selected_lineages": 20,
+        "selected_values": 207060,
+        "selected_zero_fills": 0,
+        "max_abs_error": 4.44089209850063e-16,
+        "max_scaled_error": 1.46175937162004e-16,
+        "selected_max_abs_error": 4.44089209850063e-16,
+        "selected_max_scaled_error": 1.46175937162004e-16,
+        "output_sha256": {
+          "samples.tsv": "7255376d5a5c3e77f240ca48131c9695b7939b1eb9a17c0ff86cecd4a117b412",
+          "unmatched.tsv": "378f36aff4f25eadd91197c40f62c8942515bd0f4eb9a2a3c8693dba1a2fe69b",
+          "rpkm.tsv": "5dd71656ea41e4c8f5f8b0c58ea931e20d71df99f7d774e58d3c7ef619eda00f",
+          "selected.tsv": "ec1af149e562d7e160566459f06c48f958dda4ec580ee658d878d81d2dcf9fd4",
+          "WARNINGS.md": "f174d5665c70f4348a85937c005a192b1a83d11c9e04c22c10e1de422fbca065",
+          "analysis-status.json": "289e9330ee08244f9fa0c36fec78935c8305470931da002d99f01562a33264d5"
+        }
+      },
+      {
+        "marker": "cNXR",
+        "raw_samples": 10697,
+        "count_samples": 10697,
+        "depth_samples": 10683,
+        "matched": 10624,
+        "unmatched_depth": 59,
+        "unmatched_counts": 73,
+        "retained": 10353,
+        "filtered": 330,
+        "retained_matched": 10315,
+        "retained_unmatched": 38,
+        "matched_zero_rows": 0,
+        "lineages": 39,
+        "values": 403767,
+        "zero_fills": 1482,
+        "selected_lineages": 16,
+        "selected_values": 165648,
+        "selected_zero_fills": 608,
+        "max_abs_error": 3.5527136788005e-15,
+        "max_scaled_error": 2.1411103115892e-16,
+        "selected_max_abs_error": 6.93889390390723e-18,
+        "selected_max_scaled_error": 6.93889390390723e-18,
+        "output_sha256": {
+          "samples.tsv": "43b62fdeb883294f0cd18b8902419df09022775c733e5cee1dd2bf2ab374b515",
+          "unmatched.tsv": "94621a885337dfa6c3d14ef31e51131f0e84c62e8a085857d6073c7c70e3c478",
+          "rpkm.tsv": "6c8e610ff8157c63e0b236829b614a36bc282ff1c413cfecf7b533dd8ac1862d",
+          "selected.tsv": "a6af727ecdab6c4bbdfae0d167d08b4ae8037c8971f1d350b00ee74ffdbd4313",
+          "WARNINGS.md": "440c9f1a4c808d78ffe06146690c9d64eeb93819fc626c4aa1bf1da397bb87e1",
+          "analysis-status.json": "289e9330ee08244f9fa0c36fec78935c8305470931da002d99f01562a33264d5"
+        }
+      }
+    ],
+    "totals": {
+      "lineages": 129,
+      "selected_lineages": 74,
+      "values": 1335537,
+      "selected_values": 766122,
+      "zero_fills": 41922,
+      "selected_zero_fills": 41048,
+      "max_abs_error": 3.5527136788005e-15,
+      "max_scaled_error": 2.1411103115892e-16
+    }
+  }
+}
