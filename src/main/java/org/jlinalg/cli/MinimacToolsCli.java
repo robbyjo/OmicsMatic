@@ -16,16 +16,20 @@ final class MinimacToolsCli {
     private MinimacToolsCli() { }
     private static final Set<String> ALLOWED=Set.of("recipe","home","out","timeout","options-file");
     static int run(String[] args,PrintStream out,PrintStream err){
+        if (args.length>0 && args[0].equals("intersect-cohorts")) return MinimacCohortIntersection.run(java.util.Arrays.copyOfRange(args,1,args.length),out,err);
+        if (args.length>0 && args[0].equals("result-qc")) return MinimacStudyQc.run(java.util.Arrays.copyOfRange(args,1,args.length),out,err);
         if(args.length==1&&args[0].equals("--help")){out.println(help());return 0;}
         try{
             Map<String,String> options=parse(args);required(options,"out");int[] code={0};
             externalTransaction(options,"original-minimac-typed-audited-operation",(directory,manifest)->{
                 var session=new LinkedHashMap<String,Object>();var warnings=new ArrayList<String>();
                 session.put("tool","Minimac");session.put("requested_options",options);
+                String profile = null;
                 try{
                     int timeout=integer(options,"timeout",3600,1,86400);verifyOptions(options);
                     var spec=MinimacRecipe.read(Path.of(required(options,"recipe")));
-                    session.put("operation",spec.operation());session.put("profile",spec.profile());
+                    profile = spec.profile();
+                    session.put("operation",spec.operation());session.put("profile",profile);
                     session.put("recipe_sha256",spec.recipeSha256());session.put("recipe",spec.source());
                     boolean needsRuntime=!spec.operation().equals("inspect-reference")||spec.reference().kind().equals("msav");
                     MinimacRuntime.Context runtime=null;
@@ -59,11 +63,11 @@ final class MinimacToolsCli {
                 Files.writeString(directory.resolve("session.json"),MinimacJson.json(session)+"\n");
                 Files.writeString(directory.resolve("analysis-status.json"),MinimacJson.json(Map.of("status",manifest.get("analysis_status")))+"\n");
                 Files.writeString(directory.resolve("WARNINGS.md"),"# Minimac "+(code[0]==0?"WARNINGS REQUIRE REVIEW":code[0]==3?"ANALYSIS SKIPPED":"ANALYSIS FAILED")
-                        +"\n\n"+String.join("\n\n",warnings)+"\n\n"+MinimacRuntime.recovery()+"\n");
+                        +"\n\n"+String.join("\n\n",warnings)+"\n\n"+MinimacRuntime.recovery(profile)+"\n");
             });
             err.println((code[0]==0?"ANALYSIS WARNINGS: ":code[0]==3?"ANALYSIS SKIPPED: ":"ANALYSIS FAILED: ")+Path.of(options.get("out"),"WARNINGS.md"));
             if(code[0]==0)out.println("Minimac operation and complete native audit completed: "+options.get("out"));return code[0];
-        }catch(Exception failure){err.println("omicsmatic: "+failure.getMessage()+"\n"+MinimacRuntime.recovery());return 2;}
+        }catch(Exception failure){err.println("omicsmatic: "+failure.getMessage()+"\n"+MinimacRuntime.recovery(null));return 2;}
     }
     private static Map<String,String> parse(String[] args)throws Exception{
         var direct=options(args,ALLOWED);if(!direct.containsKey("options-file"))return direct;
@@ -81,13 +85,13 @@ final class MinimacToolsCli {
         if(options.containsKey("options-file")&&!hash(Path.of(options.get("options-file"))).equals(options.get("options-sha256")))
             throw new IOException("Minimac options file changed during execution");
     }
-    static String help(){return """
+    static String help(){return MinimacStudyQc.HELP + MinimacCohortIntersection.HELP + """
         minimac-tools --recipe TYPED_RECIPE.json [--home ADMITTED_PRIVATE_HOME]
           --out NEW_DIRECTORY [--timeout 3600] [--options-file ASCII_UTF8_OPTIONS.json]
         Typed prepare-reference / convert-reference / inspect-reference / check /
         impute operations. Explicit original current Min4 4.1.6, historical Min4
         1.0.2 with private QEMU, Min4 1.0.0 with private GOMP, or Min3 2.0.1.
-        Original processes need Linux x86_64 Java; on Windows use Java in WSL.
+        Run original processes with Linux x86_64 Java on an authorized Linux host.
         Text reference inspection is native Java; binary MSAV inspection needs
         its admitted original exporter. Check validates inputs without fitting.
         Recipes declare exact assembly, contig/region, review, identity/copy TSVs,

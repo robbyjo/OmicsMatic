@@ -40,8 +40,7 @@ repository. Legacy execution explicitly disables phone-home.
 
 ## Install where permitted
 
-Run from the repository root in Linux, including a Linux shell inside WSL on
-Windows. Select new, separate home and report directories:
+Run from the repository root on an authorized Linux x86_64 host. Select new, separate home and report directories:
 
 ```sh
 python3 tools/literature/install_minimac.py \
@@ -95,7 +94,7 @@ Read the console diagnostic and the report's `WARNINGS.md` and
 | Exit 2 | Invalid paths, corrupt/linked/partial archives, failed integrity contract or another setup error. Preserve all files, inspect the named error and correct it before retrying to new paths. |
 
 Python older than 3.11 reports the minimum version and exit 3 on the console
-before creating paths. Windows setup reports exit 3 with Linux/WSL recovery.
+before creating paths. Windows setup reports exit 3 and directs the operator to a Linux host.
 Installation and download permissions are separate: granting downloads alone
 does not authorize installation. Denied installation creates no runtime or
 cache. Home, cache and report must be distinct, non-nested paths. Existing

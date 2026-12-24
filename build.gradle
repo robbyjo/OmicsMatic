@@ -262,6 +262,17 @@ tasks.named('processResources') {
     }
 }
 
+// Package the project launcher; the original application is supplied by its R installation.
+def idepSessionEngine = tasks.register('idepSessionEngine', Zip) {
+    archiveFileName = 'idep-session.zip'
+    destinationDirectory = layout.buildDirectory.dir('upstream/idep')
+    from('tools/literature/idep244_session') { include '*.R', '*.py', '.gitattributes' }
+    from('tools/literature/idep244') { include '*.R', '*.py', '*.json'; into 'legacy' }
+}
+tasks.named('processResources') {
+    from(idepSessionEngine.flatMap { it.archiveFile }) { into 'org/jlinalg/idep' }
+}
+
 tasks.withType(Javadoc).configureEach {
     dependsOn tasks.named('fetchJdistlib')
     options.encoding = 'UTF-8'

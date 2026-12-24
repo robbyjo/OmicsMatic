@@ -19,7 +19,7 @@ and runtimes are preserved. Exit 0 still requires scientific review.
 
 ## Runtime and setup
 
-Original processes require Linux x86_64 Java. On Windows use Linux Java in WSL.
+Run original processes with Linux x86_64 Java on an authorized Linux host.
 The profiles keep original versions separate:
 
 | Profile | Original software | Additional constraint |
@@ -156,3 +156,5 @@ version ambiguity, panel access/phasing/eligibility, server-managed pipelines,
 received-data roles and historical/full-paper reproduction remain separate.
 Read [the source-role review](MINIMAC_SOURCE_REVIEW.md) before mapping a paper's
 reported operation to this bounded adapter.
+
+The [study QC guide](../minimac3/README.md) documents per-cohort result checks and joint array/WGS eligibility.

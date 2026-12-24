@@ -8,8 +8,8 @@ real assembly, biological eligibility or imputation accuracy is established.
 
 Use a development JAR containing `minimac-tools`; see
 [the operation and warning contract](../../docs/literature/omics-2023-2026/MINIMAC_WORKFLOW.md).
-The original processes require Linux x86_64 Java. On Windows use Linux Java in
-WSL and Linux paths. Native text inspection also works with Windows Java.
+Run the original processes on an authorized Linux x86_64 host using Linux Java
+and Linux paths. Native text inspection also works with Windows Java.
 Run commands from the repository root. Set `JAR` to the built JAR and `HOME4`
 to the explicitly admitted current Minimac runtime; these are shell variables,
 not changes to the operating-system HOME. Select a new output for every run.
@@ -61,3 +61,5 @@ diagnostics never replace source R2 or reconstruct ordered HDS from legacy GP.
 Review `variant-results.tsv`, `genotype-changes.tsv`, `variant-join.tsv`, the
 reference/target audit files, immutable snapshots and original process logs.
 Cell Ranger remains excluded.
+
+For study-specific MAF and imputation-quality filters or joint array and sequencing eligibility, use the native Java commands in the [Minimac study QC guide](../../docs/literature/minimac3/README.md).

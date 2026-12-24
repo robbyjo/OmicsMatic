@@ -67,7 +67,7 @@ final class MinimacRuntime {
         try {
             String architecture = System.getProperty("os.arch").toLowerCase(Locale.ROOT);
             if (!System.getProperty("os.name").equals("Linux") || !Set.of("amd64", "x86_64").contains(architecture)) {
-                throw new IOException("Original Minimac runtimes require Linux x86_64; on Windows use Linux Java inside WSL");
+                throw new IOException("Original Minimac runtimes require Linux x86_64; run Linux Java on an authorized Linux host");
             }
             Map<?, ?> pin = object(object(LOCK.value.get("profiles")).get(profile));
             Path home = supplied.toAbsolutePath().normalize();
@@ -263,8 +263,14 @@ final class MinimacRuntime {
         });
     }
 
-    static String recovery() {
-        return "Required action: use Linux x86_64 Java and an admitted original Minimac home with an explicit family/version profile. On Windows use Linux Java inside WSL. Where permitted run python3 tools/literature/install_minimac.py --profile linux-x86_64-minimac4-4.1.6 --home NEW_PRIVATE_HOME --cache ARCHIVE_CACHE --report NEW_REPORT --allow-install; add --allow-download only where permitted, or supply verified offline archives. Historical profiles keep their own original binaries, notices and explicit QEMU/private-GOMP dependencies. Legacy fitting disables phone-home. Missing, forbidden, unsupported or changed dependencies must SKIP the affected analysis with their cause; preserve existing homes and failed outputs, correct the cause and rerun to new paths. Analysis never installs or substitutes versions. Native reference/dosage/CSI APIs need no original runtime, but they do not perform imputation. Cell Ranger remains excluded.";
+    static String recovery(String profile) {
+        String selected = profile == null ? "PROFILE_FROM_RECIPE" : profile;
+        return "Required action: run Linux x86_64 Java on an authorized Linux host and supply --home for the recipe profile. "
+                + "For setup, run python3 tools/literature/install_minimac.py --profile " + selected
+                + " --home NEW_PRIVATE_HOME --cache ARCHIVE_CACHE --report NEW_REPORT --allow-install. "
+                + "Add --allow-download where permitted or supply --archive-dir with verified offline archives. "
+                + "Preserve existing homes and failed outputs. Correct the named cause and rerun to a new output directory. "
+                + "Native text reference inspection does not require an installed Minimac runtime.";
     }
 
     private static Map<?, ?> object(Object value) throws IOException {

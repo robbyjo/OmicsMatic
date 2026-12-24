@@ -68,8 +68,12 @@ class MinimacWorkflowTest {
     }
     @Test void absentOriginalRuntimeSkipsWithRecoveryAndNoAdmittedResults()throws Exception{
         Path output=directory.resolve("skip");assertEquals(3,command(save(recipe("impute")),output));
-        assertTrue(Files.readString(output.resolve("WARNINGS.md")).contains("ANALYSIS SKIPPED"));
-        assertTrue(Files.readString(output.resolve("WARNINGS.md")).contains("Required action"));
+        String report = Files.readString(output.resolve("WARNINGS.md"));
+        assertTrue(report.contains("ANALYSIS SKIPPED"));
+        assertTrue(report.contains("Required action"));
+        assertTrue(report.contains("--profile " + MinimacRecipe.MIN3 + " --home"));
+        assertFalse(report.contains("--profile " + MinimacRecipe.CURRENT));
+        assertFalse(report.contains("WSL"));
         assertFalse(Files.exists(output.resolve("results.json")));assertFalse(Files.exists(output.resolve("genotypes.vcf")));
     }
     @Test void forbiddenOrMissingHomeIsAReportedSkip()throws Exception{

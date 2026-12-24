@@ -1513,6 +1513,8 @@ public final class JLinAlgCli {
             return IqtreeToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("repeat-tools"))
             return RepeatToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("idep"))
+            return IdepCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("minimac-tools"))
             return MinimacToolsCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("homer-scan"))
@@ -2640,6 +2642,7 @@ public final class JLinAlgCli {
                 java -jar omicsmatic-<version>.jar ldstore-tools --help
               java -jar omicsmatic-<version>.jar iqtree-tools --help
               java -jar omicsmatic-<version>.jar repeat-tools --help
+              java -jar omicsmatic-<version>.jar idep --help
               java -jar omicsmatic-<version>.jar minimac-tools --help
               java -jar omicsmatic-<version>.jar homer-scan --help
               java -jar omicsmatic-<version>.jar homer-tools --help

@@ -33,8 +33,8 @@ MARKER = '.jlinalg-minimac.json'
 HEALTH_STATUS = 'passed-original-imputation-and-reference-health'
 RECOVERY = (
     'Required action: use Linux x86_64 Python3.11 or later for setup and Linux Java for analysis; '
-    'on Windows run them inside WSL. Where permitted, run python3 tools/literature/install_minimac.py '
-    '--profile linux-x86_64-minimac4-4.1.6 --home NEW_PRIVATE_HOME --cache ARCHIVE_CACHE '
+    'run on an authorized Linux host. Where permitted, run python3 tools/literature/install_minimac.py '
+    '--profile {profile} --home NEW_PRIVATE_HOME --cache ARCHIVE_CACHE '
     '--report NEW_REPORT --allow-install. Add --allow-download only where downloads are permitted, '
     'or provide repeated --archive-dir OFFLINE_ARCHIVE_DIRECTORY arguments. Select an explicit '
     'historical profile when required; versions are never silently substituted. Debian-package '
@@ -42,7 +42,7 @@ RECOVERY = (
     'If installation or execution is forbidden, unavailable, unsupported or changed, SKIP the '
     'dependent analysis and preserve its named cause. Preserve existing homes, corrupt caches, '
     'partial downloads and failed reports; correct the cause and choose new paths. '
-    'Runtime admission is separate from the still-unfinished project imputation adapter. '
+    'Supply the admitted home to minimac-tools with the matching recipe. '
     'Cell Ranger remains excluded.'
 )
 
@@ -69,7 +69,7 @@ def private(path):
 
 def host():
     if platform.system() != 'Linux' or platform.machine().lower() not in {'x86_64', 'amd64'}:
-        raise Unavailable('Original Minimac runtimes need Linux x86_64; on Windows use Linux Python/Java inside WSL')
+        raise Unavailable('Original Minimac runtimes need Linux x86_64; run setup on an authorized Linux host')
     return dict(os='Linux', architecture='x86_64', kernel=platform.release())
 
 
@@ -490,7 +490,7 @@ def main(argv=None):
     if sys.version_info < (3, 11):
         print(json.dumps(dict(status='skipped-unavailable-dependency', exit_code=3,
                               error='Python3.11 or later is required for pinned runtime setup; no paths were created')))
-        print(RECOVERY, file=sys.stderr)
+        print(RECOVERY.format(profile='PROFILE_FROM_RECIPE'), file=sys.stderr)
         return 3
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', choices=sorted(LOCK['profiles']), required=True)
@@ -500,11 +500,12 @@ def main(argv=None):
     parser.add_argument('--allow-install', action='store_true')
     parser.add_argument('--allow-download', action='store_true')
     args = parser.parse_args(argv)
+    recovery = RECOVERY.format(profile=args.profile)
     report = None
     owns_report = False
     record = dict(status='starting', profile=args.profile, lock_sha256=LOCK_SHA,
                   permissions=dict(install=args.allow_install, download=args.allow_download),
-                  started_utc=dt.datetime.now(dt.timezone.utc).isoformat(), required_action=RECOVERY)
+                  started_utc=dt.datetime.now(dt.timezone.utc).isoformat(), required_action=recovery)
     try:
         home_path, cache, report = [private(path) for path in [args.home, args.cache, args.report]]
         references = [private(path) for path in args.archive_dir]
@@ -559,11 +560,11 @@ def main(argv=None):
         heading = 'SETUP WARNINGS REQUIRE REVIEW' if code == 0 else 'SETUP SKIPPED' if code == 3 else 'SETUP FAILED'
         message = record.get('error', 'Pinned original runtime passed actual scientific health; this does not complete the project imputation adapter.')
         (report / 'WARNINGS.md').write_text('# Minimac ' + heading + '\n\n' + message + '\n\n'
-                                          + record.get('notice_scope', '') + '\n\n' + RECOVERY + '\n', encoding='utf-8')
+                                          + record.get('notice_scope', '') + '\n\n' + recovery + '\n', encoding='utf-8')
     print(json.dumps({key: record[key] for key in ['status', 'exit_code', 'profile', 'lock_sha256']})
           + (' ' + record['error'] if 'error' in record else ''))
     if code:
-        print(RECOVERY, file=sys.stderr)
+        print(recovery, file=sys.stderr)
     return code
 
 

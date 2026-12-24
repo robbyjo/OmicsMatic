@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Filter Minimac results and intersect cohorts](minimac3/README.md) using existing VCFs or [prepare an iDEP count matrix](idep/README.md) in Java. Each guide explains when the original runtime is needed, which fields are required and how to act on warnings.
+
 [Run batch METAL analyses and compare cohort exclusions](metal-sensitivity.md) with `metal-native --cohorts`. Use `--exclusions` to omit named cohorts or `--leave-one-out true` to assess each cohort in turn. Check the input roster for shared participants before interpreting changes.
 
 [Analyze multivariate LDSC matrices](ldsc-matrices.md) directly in Java. Use `ldsc-tools correlations` for joint uncertainty and paired differences, `ldsc-tools inference` for P131 and P140-style comparisons and `r-stats factor` for exploratory factors. Supply raw matched S and V for inference.
