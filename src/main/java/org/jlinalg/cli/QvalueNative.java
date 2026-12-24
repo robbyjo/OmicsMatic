@@ -22,7 +22,7 @@ final class QvalueNative {
     record Estimates(double pi0,double[] lambda,double[] pi0Lambda,double[] pi0Smooth,double[] qvalues,double[] lfdr) {}
     private record Pi(double value,double[] grid,double[] points,double[] smooth) {}
     private record Input(double[] p,List<String> ids) {}
-    private static final Set<String> OPTIONS=Set.of("input","out","id-column","p-column","lambda","pi0-method","smooth-df",
+    static final Set<String> OPTIONS=Set.of("input","out","id-column","p-column","lambda","pi0-method","smooth-df",
             "smooth-log","pi0","pfdr","fdr-level","lfdr-out","transf","adj","eps","trunc","monotone","density-coordinates");
     private QvalueNative() {}
     static int run(String[] args,PrintStream out,PrintStream err) {
@@ -86,7 +86,7 @@ final class QvalueNative {
         }
         return new Input(Arrays.copyOf(values,count),ids);
     }
-    private static boolean bool(Map<String,String> o,String key,boolean d)throws IOException {
+    static boolean bool(Map<String,String> o,String key,boolean d)throws IOException {
         return switch(o.getOrDefault(key,String.valueOf(d)).toLowerCase(Locale.ROOT)){
             case "true"->true;case "false"->false;default->throw new IOException("Expected true or false for "+key);
         };
@@ -95,7 +95,7 @@ final class QvalueNative {
         try{double x=Double.parseDouble(s);if(Double.isFinite(x))return x;}catch(NumberFormatException ignored){}
         throw new IOException("Expected a finite number for "+name);
     }
-    private static double num(Map<String,String> o,String key,double d)throws IOException {
+    static double num(Map<String,String> o,String key,double d)throws IOException {
         return o.containsKey(key)?finite(o.get(key),key):d;
     }
     static double quantile(double[] x,double p){
@@ -139,7 +139,7 @@ final class QvalueNative {
         while(lo<hi){int mid=(lo+hi)>>>1;if(sorted[mid]<v)lo=mid+1;else hi=mid;}
         return lo;
     }
-    private static Pi estimatePi(double[] sorted,Map<String,String> opts)throws IOException {
+    static double[] lambdaGrid(Map<String,String> opts)throws IOException {
         double[] grid;
         if(opts.containsKey("lambda")){
             String[] tokens=opts.get("lambda").split(",",-1);grid=new double[tokens.length];
@@ -152,10 +152,18 @@ final class QvalueNative {
         if(!Set.of("smoother","bootstrap").contains(method))throw new IOException("Unknown pi0-method");
         if(grid.length!=1 && grid.length<4)throw new IOException("Supply one lambda or at least four");
         for(double l:grid)if(!(l>=0 && l<1))throw new IOException("lambda must be in [0,1)");
+        return grid;
+    }
+    private static Pi estimatePi(double[] sorted,Map<String,String> opts)throws IOException {
+        double[] grid=lambdaGrid(opts);
+        String method=opts.getOrDefault("pi0-method","smoother");
         if(grid.length>1 && sorted[sorted.length-1]<grid[grid.length-1])throw new IOException("No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp");
         int m=sorted.length;double[] points=new double[grid.length],smooth=new double[0];int[] counts=new int[grid.length];
         for(int i=0;i<grid.length;i++){
-            counts[i]=m-lowerBound(sorted,grid[i]);points[i]=counts[i]/(m*(1-grid[i]));
+            counts[i]=m-lowerBound(sorted,grid[i]);
+            // Scalar pi0est uses mean(p >= lambda) / (1 - lambda). Combining the
+            // denominators can move a q-value across a strict selection cutoff.
+            points[i]=grid.length==1 ? ((double)counts[i]/m)/(1-grid[i]) : counts[i]/(m*(1-grid[i]));
         }
         double pi=points[0];
         if(grid.length>1 && method.equals("bootstrap")){

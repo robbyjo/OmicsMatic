@@ -1,0 +1,1648 @@
+{
+  "command": "qvalue grouped",
+  "tests_per_package": 496,
+  "jar_sha256": {
+    "public": "368a1a23681bbeedbab259d00c198a1c93139e4e1d96d66dcb905f5172a9f06d",
+    "cumulative": "e493c66a75d62a7a6c5cc418a8ac9c3c9b3921657183bba5fe414d2e77081760"
+  },
+  "verified_tsv_pairs": 92,
+  "original": {
+    "r": "R version 4.6.1 (2026-06-24 ucrt)",
+    "source_url": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.16/bioc/src/contrib/qvalue_2.30.0.tar.gz",
+    "source_sha256": "04deeabb43f4f12815cbbe0891b8bfa36abfc82eb2d097b14a28e598585051b7",
+    "workbook_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631754.1/41588_2024_2019_MOESM6_ESM.xlsx",
+    "workbook_sha256": "49b480095873b47799da7a4b34aedb3c83008d55650a1f472dfa1d68e47b6548",
+    "cases": {
+      "default": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 2,
+        "counts": {
+          "finite": 6553,
+          "NA": 40,
+          "decisions": 3188,
+          "selected": 165
+        },
+        "max_abs_error": {
+          "pi0": 1.383337888682945e-13,
+          "pi1": 1.383337888682945e-13,
+          "qvalue": 1.383337888682945e-13,
+          "lfdr": 2.2370993946196904e-13,
+          "lambda": 0.0,
+          "pi0_lambda": 0.0,
+          "pi0_smooth": 7.229772336359019e-13
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.3300739735250232",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+            "r": "missing or infinite values in inputs are not allowed"
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+            "r": "missing or infinite values in inputs are not allowed"
+          }
+        ]
+      },
+      "pi0": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 2,
+        "counts": {
+          "finite": 177,
+          "NA": 6416
+        },
+        "max_abs_error": {
+          "pi0": 1.383337888682945e-13,
+          "pi1": 1.383337888682945e-13,
+          "lambda": 0.0,
+          "pi0_lambda": 0.0,
+          "pi0_smooth": 7.229772336359019e-13
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.3300739735250232",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+            "r": "missing or infinite values in inputs are not allowed"
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+            "r": "missing or infinite values in inputs are not allowed"
+          }
+        ]
+      },
+      "bootstrap": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 2,
+        "counts": {
+          "finite": 120,
+          "NA": 6473
+        },
+        "max_abs_error": {
+          "pi0": 0.0,
+          "pi1": 0.0,
+          "lambda": 0.0,
+          "pi0_lambda": 0.0
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.32365930599369086",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.29292929292929293",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.09774436090225558",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+            "r": "missing values and NaN's not allowed if 'na.rm' is FALSE"
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+            "r": "missing values and NaN's not allowed if 'na.rm' is FALSE"
+          }
+        ]
+      },
+      "single": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 1,
+        "counts": {
+          "finite": 3214,
+          "NA": 3220,
+          "decisions": 3198,
+          "selected": 162
+        },
+        "max_abs_error": {
+          "pi0": 0.0,
+          "pi1": 0.0,
+          "qvalue": 0.0,
+          "lambda": 0.0,
+          "pi0_lambda": 0.0
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.3165089379600422",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "Estimated pi0 is nonpositive or undefined; inspect the P family and lambda grid",
+            "r": "ERROR: The estimated pi0 <= 0. Check that you have valid p-values or use a different range of lambda."
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "0.33333333333333337",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          }
+        ]
+      },
+      "pfdr": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 0,
+        "counts": {
+          "finite": 3212,
+          "NA": 3209,
+          "NaN": 1
+        },
+        "max_abs_error": {
+          "pi0": 0.0,
+          "pi1": 0.0,
+          "qvalue": 0.0
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.09999999999999998",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.09999999999999998",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.09999999999999998",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "0.09999999999999998",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "0.09999999999999998",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          }
+        ]
+      },
+      "truncated": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 0,
+        "counts": {
+          "finite": 3498,
+          "NA": 3209
+        },
+        "max_abs_error": {
+          "pi0": 1.3355982986240633e-13,
+          "pi1": 1.3355982986240633e-13,
+          "qvalue": 1.3355982986240633e-13,
+          "lambda": 0.0,
+          "pi0_lambda": 0.0,
+          "pi0_smooth": 7.229772336359019e-13
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.329663929667221",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          }
+        ]
+      },
+      "lfdr": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 0,
+        "counts": {
+          "finite": 3213,
+          "NA": 3209
+        },
+        "max_abs_error": {
+          "pi0": 0.0,
+          "pi1": 0.0,
+          "lfdr": 1.1868284133242923e-13
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          }
+        ]
+      },
+      "grid": {
+        "rows": 3206,
+        "families": 5,
+        "failed": 1,
+        "counts": {
+          "finite": 116,
+          "NA": 6414
+        },
+        "max_abs_error": {
+          "pi0": 1.7214007996813052e-12,
+          "pi1": 1.7214007996813052e-12,
+          "lambda": 0.0,
+          "pi0_lambda": 0.0,
+          "pi0_smooth": 1.672972871347156e-11
+        },
+        "comparisons": [
+          {
+            "cell": "expression",
+            "source": "Hedenfalk",
+            "selection": "all",
+            "n": 3170,
+            "pi1": "0.3438507860157958",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X|Y",
+            "selection": "A",
+            "n": 11,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "Y|A",
+            "n": 7,
+            "pi1": "0.0",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          },
+          {
+            "cell": "test",
+            "source": "X",
+            "selection": "A",
+            "n": 5,
+            "pi1": "NA",
+            "status": "FAILED",
+            "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+            "r": "missing or infinite values in inputs are not allowed"
+          },
+          {
+            "cell": "test",
+            "source": "scalar",
+            "selection": "boundary",
+            "n": 10,
+            "pi1": "0.004687970480269921",
+            "status": "OK",
+            "java": "",
+            "r": "NA"
+          }
+        ]
+      }
+    },
+    "AIDA": {
+      "rows": 22768,
+      "families": 86,
+      "failed": 20,
+      "counts": {
+        "finite": 3894,
+        "NA": 45576
+      },
+      "max_abs_error": {
+        "pi0": 1.3200551762793111e-13,
+        "pi1": 1.3200551762793111e-13,
+        "lambda": 0.0,
+        "pi0_lambda": 0.0,
+        "pi0_smooth": 1.871836019518014e-13
+      },
+      "comparisons": [
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "BP_pval",
+          "selection": "all_conditional",
+          "n": 749,
+          "pi1": "0.7714398051576713",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "BP_pval",
+          "selection": "lead_only",
+          "n": 617,
+          "pi1": "0.7691457260392252",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 452,
+          "pi1": "0.7544812476169069",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 345,
+          "pi1": "0.793397648710817",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 376,
+          "pi1": "0.6991352016541776",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 316,
+          "pi1": "0.7576120546586265",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "DICE_pval",
+          "selection": "all_conditional",
+          "n": 454,
+          "pi1": "0.6085677303018371",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD14+ Monocyte",
+          "source": "DICE_pval",
+          "selection": "lead_only",
+          "n": 376,
+          "pi1": "0.5574073456284123",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ Monocyte",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 330,
+          "pi1": "0.7240817791943381",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ Monocyte",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 257,
+          "pi1": "0.7577219015693968",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ Monocyte",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 264,
+          "pi1": "0.806556976921423",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ Monocyte",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 236,
+          "pi1": "0.8490462672220075",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ Monocyte",
+          "source": "DICE_pval",
+          "selection": "all_conditional",
+          "n": 284,
+          "pi1": "0.5081811141757265",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ Monocyte",
+          "source": "DICE_pval",
+          "selection": "lead_only",
+          "n": 241,
+          "pi1": "0.5486985450709423",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ NK",
+          "source": "DICE_pval",
+          "selection": "all_conditional",
+          "n": 538,
+          "pi1": "0.4283314452196906",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ NK",
+          "source": "DICE_pval",
+          "selection": "lead_only",
+          "n": 457,
+          "pi1": "0.5446833095969563",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ NK",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 472,
+          "pi1": "0.8396454879520241",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ NK",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 377,
+          "pi1": "0.8697079132171878",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ NK",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 499,
+          "pi1": "0.911502769776518",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD16+ NK",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 425,
+          "pi1": "0.9332371832153314",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "cm CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 488,
+          "pi1": "0.8486691472033995",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "cm CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 378,
+          "pi1": "0.8712132194229281",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "cm CD4+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 528,
+          "pi1": "0.9259993347197126",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "cm CD4+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 436,
+          "pi1": "0.9655428961898428",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "cyt CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 76,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "cyt CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 62,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "em CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 175,
+          "pi1": "0.8018345766049538",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "em CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 150,
+          "pi1": "0.7599490251652514",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "em CD4+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 155,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "em CD4+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 149,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 483,
+          "pi1": "0.7682496793006919",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 393,
+          "pi1": "0.8092336398226992",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 515,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 431,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "BP_pval",
+          "selection": "all_conditional",
+          "n": 920,
+          "pi1": "0.8550853813968542",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "BP_pval",
+          "selection": "lead_only",
+          "n": 787,
+          "pi1": "0.8483418509040955",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "DICE_pval",
+          "selection": "all_conditional",
+          "n": 552,
+          "pi1": "0.3275412339283167",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD4+ T",
+          "source": "DICE_pval",
+          "selection": "lead_only",
+          "n": 466,
+          "pi1": "0.40536848136063963",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD56+ NK",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 23,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "CD56+ NK",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 18,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "CD56+ NK",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 21,
+          "pi1": "0.4200762171613426",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "CD56+ NK",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 21,
+          "pi1": "0.4200762171613426",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMBhi CD8+ T",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 289,
+          "pi1": "0.8119152371335662",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMBhi CD8+ T",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 243,
+          "pi1": "0.8392317182928073",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMBhi CD8+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 302,
+          "pi1": "0.9402072558809538",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMBhi CD8+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 277,
+          "pi1": "0.9336995851851022",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMKhi CD8+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 244,
+          "pi1": "0.8686668774727793",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMKhi CD8+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 225,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "GZMKhi CD8+ T",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 242,
+          "pi1": "0.8819547573791804",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMKhi CD8+ T",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 202,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "Naive CD8+ T",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 327,
+          "pi1": "0.7859123247859436",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD8+ T",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 270,
+          "pi1": "0.8534477150841145",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD8+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 325,
+          "pi1": "0.932754080378267",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD8+ T",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 285,
+          "pi1": "0.9247361167296935",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD8+ T",
+          "source": "DICE_pval",
+          "selection": "all_conditional",
+          "n": 336,
+          "pi1": "0.5407664809550159",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive CD8+ T",
+          "source": "DICE_pval",
+          "selection": "lead_only",
+          "n": 299,
+          "pi1": "0.5705984638792199",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "IGHMhi memory B",
+          "source": "GTExLCL_pval",
+          "selection": "all_conditional",
+          "n": 119,
+          "pi1": "0.6497632620258551",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "IGHMhi memory B",
+          "source": "GTExLCL_pval",
+          "selection": "lead_only",
+          "n": 102,
+          "pi1": "0.6147600663721753",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "IGHMhi memory B",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 77,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "IGHMhi memory B",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 75,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "IGHMhi memory B",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 91,
+          "pi1": "0.5889418781858665",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "IGHMhi memory B",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 77,
+          "pi1": "0.5082880369570582",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "IGHMlo memory B",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 154,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "IGHMlo memory B",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 127,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "IGHMlo memory B",
+          "source": "GTExLCL_pval",
+          "selection": "all_conditional",
+          "n": 218,
+          "pi1": "0.8095842506910688",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "IGHMlo memory B",
+          "source": "GTExLCL_pval",
+          "selection": "lead_only",
+          "n": 183,
+          "pi1": "0.7687628093668879",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "IGHMlo memory B",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 132,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "IGHMlo memory B",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 123,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "MAIT",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 107,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "MAIT",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 93,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "Treg",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 110,
+          "pi1": "0.622787498406125",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Treg",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 95,
+          "pi1": "0.5607768837036178",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "cDC2",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 177,
+          "pi1": "0.49765077789290446",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "cDC2",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 142,
+          "pi1": "0.5640106307906256",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMKhi gdT",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 82,
+          "pi1": "0.7880364658109449",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMKhi gdT",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 68,
+          "pi1": "0.7451647503507488",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "GZMBhi gdT",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 34,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "GZMBhi gdT",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 29,
+          "pi1": "NA",
+          "status": "FAILED",
+          "java": "No observed P reaches the largest lambda: the original multi-threshold pi0 estimates are undefined; lower the grid or use truncp",
+          "r": "missing or infinite values in inputs are not allowed"
+        },
+        {
+          "cell": "Naive B",
+          "source": "ImmuNexUT_pval",
+          "selection": "all_conditional",
+          "n": 138,
+          "pi1": "0.8288272216081864",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive B",
+          "source": "ImmuNexUT_pval",
+          "selection": "lead_only",
+          "n": 127,
+          "pi1": "0.8330620593423257",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive B",
+          "source": "DICE_pval",
+          "selection": "all_conditional",
+          "n": 143,
+          "pi1": "0.47674842305312604",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive B",
+          "source": "DICE_pval",
+          "selection": "lead_only",
+          "n": 127,
+          "pi1": "0.46999102944459403",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive B",
+          "source": "GTExWB_pval",
+          "selection": "all_conditional",
+          "n": 150,
+          "pi1": "0.6376290423063047",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive B",
+          "source": "GTExWB_pval",
+          "selection": "lead_only",
+          "n": 125,
+          "pi1": "0.7005002350286902",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive B",
+          "source": "GTExLCL_pval",
+          "selection": "all_conditional",
+          "n": 206,
+          "pi1": "0.666663128416277",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        },
+        {
+          "cell": "Naive B",
+          "source": "GTExLCL_pval",
+          "selection": "lead_only",
+          "n": 179,
+          "pi1": "0.6123752585136513",
+          "status": "OK",
+          "java": "",
+          "r": "NA"
+        }
+      ]
+    },
+    "scope": "Independent qvalue 2.30.0 source functions. AIDA Figure 3 replication statistics in two overlapping selections. No raw cohort fits."
+  },
+  "author_sources": [
+    {
+      "file": "0-pi1.r",
+      "url": "https://raw.githubusercontent.com/liusihan/population-compare-pipeline/7df0eb9112af0860c2ecb3bf7a5c61aed07bc876/pi1.r",
+      "sha256": "a9795c2b0e01f819421e29e2656e3c54e936524f07784730049541adc5572450",
+      "bytes": 382
+    },
+    {
+      "file": "1-FDR.r",
+      "url": "https://raw.githubusercontent.com/liusihan/population-compare-pipeline/7df0eb9112af0860c2ecb3bf7a5c61aed07bc876/robust%20eQTL/FDR.r",
+      "sha256": "0960af9ba7c1c7de3f6861e8e1e6ed18f9b06bbd96a253ddda4af8a162ce264d",
+      "bytes": 316
+    },
+    {
+      "file": "2-FDR.R",
+      "url": "https://raw.githubusercontent.com/liusihan/population-compare-pipeline/7df0eb9112af0860c2ecb3bf7a5c61aed07bc876/robust_sQTL/FDR.R",
+      "sha256": "8843d8f431525bd0f6fbf46b83593ef8fd5aeef8e868d92cac4dc734c3d1c0f8",
+      "bytes": 355
+    },
+    {
+      "file": "3-tidy_sb_cis_results.R",
+      "url": "https://raw.githubusercontent.com/ballouzlab/sex_diffs/288aed6bfe9e3e85cdd2956612e4f2db553047d3/bin/sex-interacting_cis-eQTLs/tidy_sb_cis_results.R",
+      "sha256": "e51af1f94b80b9b692ba137f4c7178199bd07810408163f9e81d999ffd943e50",
+      "bytes": 1360
+    },
+    {
+      "file": "4-NonPAR_X_eg_analysis.R",
+      "url": "https://raw.githubusercontent.com/ballouzlab/sex_diffs/288aed6bfe9e3e85cdd2956612e4f2db553047d3/bin/depletion_of_cis-eQTLs_on_the_sex_chromosomes/NonPAR_X_eg_analysis.R",
+      "sha256": "bb5ccfbbd6ac6b53c894b453cba86057f68c2b9191ed62212923d627e92db20a",
+      "bytes": 7118
+    },
+    {
+      "file": "5-round1.run_spearman_rank_test_stratified_female_step2.R",
+      "url": "https://raw.githubusercontent.com/ballouzlab/sex_diffs/288aed6bfe9e3e85cdd2956612e4f2db553047d3/bin/sex-specific_cis-eQTLs_at_the_single-cell_level/autosomes/stratified_analysis/female/round1.run_spearman_rank_test_stratified_female_step2.R",
+      "sha256": "c754bd455bf0affb0e447b1605f82adc4835682bc0b497fc1cbb75b0cd89ba49",
+      "bytes": 5908
+    },
+    {
+      "file": "6-stats2_pvalue_density_plot.R",
+      "url": "https://raw.githubusercontent.com/ballouzlab/sex_diffs/288aed6bfe9e3e85cdd2956612e4f2db553047d3/bin/sex-specific_cis-eQTLs_at_the_single-cell_level/autosomes/additional_statistical_assessment/stats2_pvalue_density_plot.R",
+      "sha256": "d3b9afa120c00226d147a0c31225cfabcc4ffd574c2b64760bdfa278e0b0d5aa",
+      "bytes": 4628
+    },
+    {
+      "file": "7-AddQvalueToQTLtoolsOutput.R",
+      "url": "https://raw.githubusercontent.com/bfairkun/ChromatinSplicingQTLs/8ccd94865dd673c15b2d4b32e335a57fc038abd9/code/scripts/AddQvalueToQTLtoolsOutput.R",
+      "sha256": "c543c557d5d4d8ad5f5d895ff22ecf9c7b325823068b19dfb358dd2233979d42",
+      "bytes": 1073
+    },
+    {
+      "file": "8-20220623_CalculatePi1_AllTraits.Rmd",
+      "url": "https://raw.githubusercontent.com/bfairkun/ChromatinSplicingQTLs/8ccd94865dd673c15b2d4b32e335a57fc038abd9/analysis/20220623_CalculatePi1_AllTraits.Rmd",
+      "sha256": "60e9ad3bb22e2d4a229cbec09fd6ab66ce1a8059eb02762a4a124b9c36682987",
+      "bytes": 7607
+    },
+    {
+      "file": "9-CalculatePi1_PlotHeatmap.R",
+      "url": "https://raw.githubusercontent.com/bfairkun/ChromatinSplicingQTLs/8ccd94865dd673c15b2d4b32e335a57fc038abd9/code/scripts/CalculatePi1_PlotHeatmap.R",
+      "sha256": "70f5715af784dfc0682c73671ae3dcdbc05071aaf051a071a57c901ebb9ecd61",
+      "bytes": 6208
+    },
+    {
+      "file": "10-tensorqtl_analyse.py",
+      "url": "https://raw.githubusercontent.com/wtsi-hgi/QTLight/4bbe1d0d2b6b2162a44ff0f3dc50a1d63bd62ac6/bin/tensorqtl_analyse.py",
+      "sha256": "3b487a6f924320b73703df2968bf74411656f01571424519a212837c7ef795e6",
+      "bytes": 10845
+    },
+    {
+      "file": "11-functions.r",
+      "url": "https://raw.githubusercontent.com/andersonlab/pi1_pairs/af1a823ce926638010e05bbf09a6572bc2b66ca0/scripts/functions.r",
+      "sha256": "7b2241a118581a0623356e3a3234a7b65419a083668368d42598a79ffe1921fe",
+      "bytes": 2350
+    }
+  ],
+  "stress": {
+    "families": 1000,
+    "heap_mib": 64,
+    "checked_rows": 1000000,
+    "selected": 1000,
+    "maximum_absolute_q_error": 5.551115123125783e-17,
+    "synthetic": true
+  },
+  "cutoff_case": {
+    "lambda_value": 0.85,
+    "comparison": "q < 0.05",
+    "original_java": {
+      "row": "1",
+      "id": "1",
+      "family": "1",
+      "p": "0.007500000000000001",
+      "qvalue": "0.049999999999999996",
+      "lfdr": "NA",
+      "significant": "TRUE"
+    },
+    "corrected_java": {
+      "row": "1",
+      "id": "1",
+      "family": "1",
+      "p": "0.007500000000000001",
+      "qvalue": "0.05",
+      "lfdr": "NA",
+      "significant": "FALSE"
+    },
+    "interpretation": "Scalar lambda uses mean before division, in the original R evaluation order."
+  },
+  "individual_families_matched": 80,
+  "corrected_families": [
+    {
+      "cell": "IGHMhi memory B",
+      "selection": "all_conditional",
+      "n": 119,
+      "invalid_pi1": 0,
+      "corrected_pi1": 0.6497632620258551,
+      "numeric_readxl_pi1": 0.6497632620259237
+    },
+    {
+      "cell": "IGHMhi memory B",
+      "selection": "lead_only",
+      "n": 102,
+      "invalid_pi1": 0,
+      "corrected_pi1": 0.6147600663721753,
+      "numeric_readxl_pi1": 0.614760066372249
+    },
+    {
+      "cell": "IGHMlo memory B",
+      "selection": "all_conditional",
+      "n": 218,
+      "invalid_pi1": 0,
+      "corrected_pi1": 0.8095842506910688,
+      "numeric_readxl_pi1": 0.8095842506911087
+    },
+    {
+      "cell": "IGHMlo memory B",
+      "selection": "lead_only",
+      "n": 183,
+      "invalid_pi1": 0,
+      "corrected_pi1": 0.7687628093668879,
+      "numeric_readxl_pi1": 0.7687628093669355
+    },
+    {
+      "cell": "Naive B",
+      "selection": "all_conditional",
+      "n": 206,
+      "invalid_pi1": 0,
+      "corrected_pi1": 0.666663128416277,
+      "numeric_readxl_pi1": 0.6666631284163421
+    },
+    {
+      "cell": "Naive B",
+      "selection": "lead_only",
+      "n": 179,
+      "invalid_pi1": 0,
+      "corrected_pi1": 0.6123752585136513,
+      "numeric_readxl_pi1": 0.6123752585137281
+    }
+  ],
+  "import_audit": [
+    {
+      "column": "BP_pval",
+      "first_data_row": "3",
+      "observed": "1669",
+      "inferred": "double",
+      "explicit": "double",
+      "changed": "0",
+      "version": "1.6.0"
+    },
+    {
+      "column": "DICE_pval",
+      "first_data_row": "9",
+      "observed": "2307",
+      "inferred": "double",
+      "explicit": "double",
+      "changed": "0",
+      "version": "1.6.0"
+    },
+    {
+      "column": "GTExWB_pval",
+      "first_data_row": "3",
+      "observed": "4262",
+      "inferred": "double",
+      "explicit": "double",
+      "changed": "0",
+      "version": "1.6.0"
+    },
+    {
+      "column": "GTExLCL_pval",
+      "first_data_row": "9422",
+      "observed": "543",
+      "inferred": "logical",
+      "explicit": "double",
+      "changed": "543",
+      "version": "1.6.0"
+    },
+    {
+      "column": "ImmuNexUT_pval",
+      "first_data_row": "3",
+      "observed": "3576",
+      "inferred": "double",
+      "explicit": "double",
+      "changed": "0",
+      "version": "1.6.0"
+    }
+  ],
+  "studies_refit": false
+}

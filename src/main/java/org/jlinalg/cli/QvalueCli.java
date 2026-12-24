@@ -17,12 +17,14 @@ final class QvalueCli {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")
                 || Arrays.asList(args).contains("-h")) {
             out.print(QvalueNative.HELP);
+            out.print(QvalueGrouped.HELP);
             out.print(QvalueEmpirical.HELP);
             out.print(QvalueGeneInteractions.HELP);
             out.print(QvalueOriginal.HELP);
             return 0;
         }
         String operation = args[0];
+        if (operation.equals("grouped")) return QvalueGrouped.run(args, out, err);
         if (NATIVE.contains(operation)) return QvalueNative.run(args, out, err);
         boolean empirical = operation.equals("empirical");
         boolean interactions = operation.equals("gene-interactions");

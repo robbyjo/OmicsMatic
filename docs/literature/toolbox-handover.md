@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit separate q-values and replication estimates](qvalue-grouped.md) with `qvalue grouped`. Keep complete testing families intact. Inspect failed fits and study-specific fallbacks before using any estimates.
+
 [Pool cohort summaries with GWAMA in Java](gwama-native.md) using `gwama-native`. Choose fixed effects, DerSimonian–Laird random effects, both models or the P074 filters and lead sensitivity analysis. Inspect marker decisions and cohort weights before using results.
 
 [Filter Minimac results and intersect cohorts](minimac3/README.md) using existing VCFs or [prepare an iDEP count matrix](idep/README.md) in Java. Each guide explains when the original runtime is needed, which fields are required and how to act on warnings.
