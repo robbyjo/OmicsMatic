@@ -65,9 +65,15 @@ final class LdscBatchTables {
     }
 
     static Trait trait(Path file, Reference ref) throws IOException {
+        return trait(file, ref, true);
+    }
+
+    // Univariate Hsq uses Z squared. Alleles are neither required nor filtered in this path.
+    static Trait trait(Path file, Reference ref, boolean signed) throws IOException {
         try (var reader = FollowupSupport.textReader(file)) {
-            var table = new Table(file, reader);
-            int snp = table.column("SNP"), a1 = table.column("A1"), a2 = table.column("A2");
+            var table = new Table(file, reader, !signed);
+            int snp = table.column("SNP"), a1 = signed ? table.column("A1") : -1;
+            int a2 = signed ? table.column("A2") : -1;
             int zColumn = table.column("Z"), nColumn = table.column("N");
             double[] z = new double[ref.snps.length], n = new double[z.length];
             byte[] alleles = new byte[z.length];
@@ -77,7 +83,7 @@ final class LdscBatchTables {
                 String id = table.required(snp);
                 double score = table.number(zColumn), sampleSize = table.number(nColumn);
                 if (sampleSize <= 0) throw table.error("N must be positive");
-                byte code = table.alleles(a1, a2);
+                byte code = signed ? table.alleles(a1, a2) : 1;
                 Integer i = ref.index.get(id);
                 if (i == null) {
                     if (!outside.add(id)) throw table.error("Duplicate off-panel SNP " + id);
@@ -95,6 +101,7 @@ final class LdscBatchTables {
 
     private static final class Table {
         final Path file;
+        final boolean whitespace;
         final BufferedReader input;
         final Map<String,Integer> columns = new HashMap<>();
         final String[] names;
@@ -102,11 +109,16 @@ final class LdscBatchTables {
         String[] row;
 
         Table(Path file, BufferedReader input) throws IOException {
+            this(file, input, false);
+        }
+
+        Table(Path file, BufferedReader input, boolean flexible) throws IOException {
             this.file = file;
             this.input = input;
             String header = input.readLine();
             if (header == null) throw error("Missing TSV header");
             if (header.startsWith("\ufeff")) header = header.substring(1);
+            whitespace = flexible && !header.contains("\t");
             names = fields(header);
             for (int i = 0; i < names.length; i++) {
                 if (names[i].isBlank()) throw error("Blank column name at column " + (i + 1));
@@ -125,7 +137,7 @@ final class LdscBatchTables {
         private String[] fields(String text) throws IOException {
             // textReader replaces malformed UTF-8. Never join IDs containing a replacement character.
             if (text.indexOf('\ufffd') >= 0) throw error("Invalid UTF-8 or replacement character");
-            return text.split("\t", -1);
+            return whitespace ? text.strip().split("\\s+") : text.split("\t", -1);
         }
 
         boolean next() throws IOException {
@@ -157,7 +169,7 @@ final class LdscBatchTables {
             String value = required(col);
             if (value.length() <= 256 && DECIMAL.matcher(value).matches()) {
                 double d = Double.parseDouble(value);
-                if (Double.isFinite(d)) return d;
+                if (Double.isFinite(d) && (d != 0 || new java.math.BigDecimal(value).signum() == 0)) return d;
             }
             throw error("Expected a finite decimal for " + names[col]);
         }

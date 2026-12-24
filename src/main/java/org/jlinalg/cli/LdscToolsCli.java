@@ -33,6 +33,8 @@ public final class LdscToolsCli {
                     return LdscMunge.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("rg-expression"))
                     return LdscExpression.run(Arrays.copyOfRange(args,1,args.length),output,error);
+                if (operation.equals("h2-batch"))
+                    return LdscH2Batch.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("rg-batch"))
                     return LdscBatch.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 Set<String> options = switch (operation) {
@@ -98,6 +100,7 @@ public final class LdscToolsCli {
                 output.print(LdscWgsScores.HELP);
                 output.print(LdscOriginal.HELP);
                 output.print(LdscMunge.HELP);
+                output.print(LdscH2Batch.HELP);
                 output.print(LdscBatch.HELP);
                 output.print(LdscExpression.HELP);
                 output.print(LdscSeg.HELP);

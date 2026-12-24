@@ -1,5 +1,7 @@
 # Batch genetic correlations with LDSC
 
+For each trait's own SNP heritability and inflation diagnostics, use [h2-batch](ldsc-h2-batch.md). The pairwise command below estimates component heritabilities on the markers shared by each pair.
+
 Use `ldsc-tools rg-batch` to estimate genetic correlations for all pairs of traits or an explicit list. Each comparison intersects two munged GWAS tables with a common reference, aligns the signed statistics and fits two observed-scale heritabilities and a genetic covariance. Java uses the same unpartitioned model as [the prepared two-trait command](../vignettes/ldsc-genetic-correlation.md). No Python installation is needed for analysis.
 
 **Read `analysis-status.json` and `WARNINGS.md` first.** The only admitted correlations are in `correlations.tsv`. The diagnostic tables may contain values from failed fits.

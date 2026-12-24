@@ -13,19 +13,19 @@ record LdscBatchPlan(Map<String,Path> traits, List<Pair> pairs, double m, int bl
     record Pair(String left, String right, Double h1, Double h2, Double covariance, Double step) {}
     static final String HEADER = "trait1\ttrait2\th2_intercept1\th2_intercept2\tgcov_intercept\ttwo_step";
     private static final int MAX_PAIRS = 100_000;
-    private static double finite(String value, String field) throws IOException {
+    static double finite(String value, String field) throws IOException {
         if (value.matches("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?")) {
             double x = Double.parseDouble(value);
             if (Double.isFinite(x) && (x!=0 || new java.math.BigDecimal(value).signum()==0)) return x;
         }
         throw new IOException("Supply a finite decimal for " + field);
     }
-    private static double positive(String text, String field) throws IOException {
+    static double positive(String text, String field) throws IOException {
         double x = finite(text, field);
         if (!(x > 0)) throw new IOException("Supply a positive value for " + field);
         return x;
     }
-    private static Double intercept(String field) throws IOException {
+    static Double intercept(String field) throws IOException {
         return field.equals("free") ? null : finite(field, "intercept (or use free)");
     }
     private static void add(List<Pair> pairs, Pair pair) throws IOException {
@@ -33,16 +33,19 @@ record LdscBatchPlan(Map<String,Path> traits, List<Pair> pairs, double m, int bl
             throw new IOException("Split the plan into batches of at most " + MAX_PAIRS + " pairs");
         pairs.add(pair);
     }
-    private static Map<String,Path> readTraits(Path list) throws IOException {
+    static Map<String,Path> readTraits(Path list, Map<String,List<String>> prevalences) throws IOException {
         var result = new LinkedHashMap<String,Path>();
         var seen = new HashSet<Path>();
         try (var reader = FollowupSupport.textReader(list)) {
-            if (!"trait\tfile".equals(reader.readLine()))
+            String header = reader.readLine();
+            boolean extended = prevalences != null
+                    && "trait\tfile\tsample_prevalence\tpopulation_prevalence".equals(header);
+            if (!extended && !"trait\tfile".equals(header))
                 throw new IOException("Use a tab-separated trait and file header");
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] f = line.split("\t",-1);
-                if (f.length != 2 || !f[0].matches("[A-Za-z0-9][A-Za-z0-9_.-]*") || f[1].isBlank()
+                if (f.length != (extended ? 4 : 2) || !f[0].matches("[A-Za-z0-9][A-Za-z0-9_.-]*") || f[1].isBlank()
                         || !f[1].equals(f[1].strip()) || f[1].contains("\uFFFD"))
                     throw new IOException("Use unique trait IDs (letters, digits, dots, hyphens or underscores) and file paths");
                 Path file = list.resolveSibling(f[1]).normalize();
@@ -51,9 +54,11 @@ record LdscBatchPlan(Map<String,Path> traits, List<Pair> pairs, double m, int bl
                 catch (NoSuchFileException | AccessDeniedException ignored) { /* Per-trait SKIP3 below */ }
                 if (result.putIfAbsent(f[0],file) != null || !seen.add(identity))
                     throw new IOException("Repeated trait or input file at " + f[0]);
+                if (extended) prevalences.put(f[0],List.of(f[2],f[3]));
             }
         }
-        if (result.size() < 2) throw new IOException("Supply at least two distinct traits");
+        if (result.isEmpty()) throw new IOException("Supply at least one trait");
+        if (prevalences == null && result.size() < 2) throw new IOException("Supply at least two distinct traits");
         return result;
     }
 
@@ -84,7 +89,7 @@ record LdscBatchPlan(Map<String,Path> traits, List<Pair> pairs, double m, int bl
         pins.add(reference);
         Pin list = AnalysisFileSupport.input(opts,"traits");
         pins.add(list);
-        var traits = readTraits(list.path());
+        var traits = readTraits(list.path(),null);
         List<Pair> pairs;
         if (required(opts,"pairs").equals("all")) {
             String mode = opts.getOrDefault("model","free");
