@@ -1422,7 +1422,7 @@ class OmicsCatalogCliTest {
         if (sinceDecember23) {
             boolean december24 = stamp.equals("20261224");
             if (december24) {
-                assertEquals(Map.of("papers",250,"labels",1045,"paper_tool_pairs",3942,"observations",4354,
+                assertEquals(Map.of("papers",250,"labels",1046,"paper_tool_pairs",3945,"observations",4357,
                         "supplementary_citations",158,"different_versions",8,"skip_labels",22),totals);
             } else {
                 assertEquals(Map.of("papers",250,"labels",1043,"paper_tool_pairs",3940,"observations",4352,
@@ -1440,6 +1440,7 @@ class OmicsCatalogCliTest {
             if (december24) {
                 assertTrue(retained.add("aouprs"));
                 assertTrue(retained.add("siri"));
+                assertTrue(retained.add("maxentscan"));
             }
             var current = new HashSet<String>();
             read("tools.tsv").lines().skip(1).forEach(s -> current.add(s.split("\t",2)[0]));
@@ -1886,16 +1887,19 @@ class OmicsCatalogCliTest {
         }
     }
 
-    @Test void december24AppendsTwoObservationsWithoutRewritingEarlierRows() throws IOException {
+    @Test void december24AppendsFiveObservationsWithoutRewritingEarlierRows() throws IOException {
         Path base=Path.of("docs","literature");
         Path prior=base.resolve("catalog-20261223"), current=base.resolve("catalog-20261224");
         var before=Files.readAllLines(prior.resolve("tool-uses.tsv"));
         var after=Files.readAllLines(current.resolve("tool-uses.tsv"));
-        assertEquals(before.size()+2,after.size());
+        assertEquals(before.size()+5,after.size());
         assertEquals(before,after.subList(0,before.size()));
         assertTrue(after.get(before.size()).startsWith("P191\taouprs\tAoUPRS\t\t"));
         assertTrue(after.get(before.size()+1).startsWith("P193\tsiri\tSIRI\t\t"));
         assertTrue(before.stream().anyMatch(s -> s.startsWith("P193\tstar\tSTAR\t2.7.0d\t")));
+        assertTrue(after.get(before.size()+2).startsWith("P175\tmaxentscan\tMaxEntScan\t\t"));
+        assertTrue(after.get(before.size()+3).startsWith("P193\tmaxentscan\tMaxEntScan\t\t"));
+        assertTrue(after.get(before.size()+4).startsWith("P206\tmaxentscan\tMaxEntScan\t\t"));
         var papers=Files.readAllLines(prior.resolve("papers.tsv")).stream().skip(1)
                 .map(line -> line.split("\t",2)[0]).toList();
         assertEquals(papers,Files.readAllLines(current.resolve("papers.tsv")).stream().skip(1)
@@ -1950,6 +1954,33 @@ class OmicsCatalogCliTest {
                 +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/SiriCli.java\t"),tool);
         String action=tool.split("\t",-1)[7];
         for (String term : List.of("study-stats siri","--lib","--anchor","intron.PI.txt","U-only","docs/literature/siri.md"))
+            assertTrue(action.contains(term),action);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"default","20261224","20261223","20261221","20261220","20261215"})
+    void maxEntScanHasThreeDirectUsesOnlyInCurrentEdition(String edition) throws IOException {
+        if (edition.equals("default")) run(0,"--id","maxentscan");
+        else run(0,"--snapshot",edition,"--id","maxentscan");
+        int labels=edition.equals("default") || edition.equals("20261224") ? 1 : 0;
+        int n=3*labels;
+        assertEquals(Map.of("papers",n,"labels",labels,"paper_tool_pairs",n,"observations",n,
+                "supplementary_citations",0,"different_versions",0,"skip_labels",0),totals());
+        assertEquals(1,read("skipped.tsv").lines().count());
+        if (labels==0) {
+            assertTrue(read("WARNINGS.md").contains("No matches"));
+            return;
+        }
+        var rows=read("observations.tsv").lines().skip(1).toList();
+        assertEquals(3,rows.size());
+        assertTrue(rows.get(0).startsWith("4355\tP175\tmaxentscan\tMaxEntScan\t\t") && rows.get(0).contains("VEP"));
+        assertTrue(rows.get(1).startsWith("4356\tP193\tmaxentscan\tMaxEntScan\t\t") && rows.get(1).contains("rs2335521"));
+        assertTrue(rows.get(2).startsWith("4357\tP206\tmaxentscan\tMaxEntScan\t\t") && rows.get(2).contains("SpliceAI"));
+        String tool=read("tools.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(tool.startsWith("maxentscan\tMaxEntScan\tnative-subset-validated\t3\t3\tpublished\t"
+                +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/MaxEntScanCli.java\t"),tool);
+        String action=tool.split("\t",-1)[7];
+        for (String term : List.of("study-stats maxentscan","model files","donor","acceptor","docs/literature/maxentscan.md"))
             assertTrue(action.contains(term),action);
     }
 

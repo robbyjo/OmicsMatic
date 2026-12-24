@@ -218,6 +218,30 @@ def verify_p032_scripts(data):
                     f"Missing P032 call or import for {key} on line {line}")
 
 
+# One-based body paragraphs in the deposited article versions. A shared XML can support
+# separate observations, each with its own evidence locations.
+ARTICLE_ANCHORS = {
+    ("P191", "aouprs"): {14: ("AoUPRS", "GRCh38")},
+    ("P193", "siri"): {6: ("SIRI", "GTEx"), 7: ("SIRI",), 13: ("SIRI",)},
+    ("P175", "maxentscan"): {12: ("VEP", "MaxEntScan", "GRCh38")},
+    ("P193", "maxentscan"): {10: ("MaxEntScan",), 23: ("rs2335521", "XAB2", "MaxEnt", "6.75", "2.99")},
+    ("P206", "maxentscan"): {12: ("VEP", "MaxEntScan", "SpliceAI")},
+}
+
+
+def verify_article_anchors(data, item):
+    key = item["paper_id"], item["tool_id"]
+    anchors = ARTICLE_ANCHORS[key]
+    paragraphs = ET.fromstring(data).findall("./body//p")
+    numbers = list(map(str, anchors))
+    label = ("paragraph " + numbers[0] if len(numbers) == 1 else
+             "paragraphs " + ", ".join(numbers[:-1]) + " and " + numbers[-1])
+    require(item["evidence_section"].endswith(" / body " + label), "Incorrect article location " + "/".join(key))
+    for number, terms in anchors.items():
+        text = " ".join("".join(paragraphs[number - 1].itertext()).split()) if number <= len(paragraphs) else ""
+        require(all(term in text for term in terms), f"Missing evidence for {key[0]}/{key[1]} in paragraph {number}")
+
+
 def additional_uses(manifest, retained, tools, uses, sources=None):
     """Append primary observations only. Shared files may cite different pages."""
     items = manifest.get("additional_uses", [])
@@ -280,6 +304,9 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
             require(digest(data) == checksum, "Changed primary source " + name)
             if name == P032_ZIP:
                 verify_p032_scripts(data)
+            for item in items:
+                if item["source_file"] == name and (item["paper_id"], item["tool_id"]) in ARTICLE_ANCHORS:
+                    verify_article_anchors(data, item)
     return rows
 
 

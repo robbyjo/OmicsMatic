@@ -350,7 +350,7 @@ def december_23_transition(old, new, review):
 
 
 def latest_transition(old, new, review):
-    """Verify P191 scoring and P193 retention while preserving the December 23 records."""
+    """Check all five additions against the unchanged December 23 records."""
     assert review["previous"] == PREVIOUS and review["window"] == ["2023-12-24", "2026-12-24"]
     assert all(old["tables_sha256"][name] == review["baseline"][name] for name in FILES)
     assert review["added"] == review["retired"] == []
@@ -365,24 +365,28 @@ def latest_transition(old, new, review):
     paper, = (p for p in new["papers"] if p["paper_id"] == "P193")
     assert (paper["pmcid"], paper["pmid"], paper["doi"]) == (
         "PMC12808957", "41192419", "10.1016/j.ajhg.2025.10.002")
-    tool, siri = review["new_tools"]
+    tool, siri, mes = review["new_tools"]
     source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/AouPrsCli.java"
     assert tool == dict(tool_id="aouprs", tool="AoUPRS", project_status="native-subset-validated",
                         source_publication="published", public_source_url=source)
     siri_source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/SiriCli.java"
     assert siri == dict(tool_id="siri", tool="SIRI", project_status="native-subset-validated",
                         source_publication="published", public_source_url=siri_source)
-    assert list(new["metadata"]) == [*old["metadata"], "aouprs", "siri"]
+    mes_source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/MaxEntScanCli.java"
+    assert mes == dict(tool_id="maxentscan", tool="MaxEntScan", project_status="native-subset-validated",
+                       source_publication="published", public_source_url=mes_source)
+    assert list(new["metadata"]) == [*old["metadata"], "aouprs", "siri", "maxentscan"]
     assert new["metadata"] == dict(old["metadata"], aouprs=dict(tool, papers="1", observations="1"),
-                                   siri=dict(siri, papers="1", observations="1"))
+                                   siri=dict(siri, papers="1", observations="1"),
+                                   maxentscan=dict(mes, papers="3", observations="3"))
     preserved = old["records"]
-    assert len(preserved) == 4352 and new["records"][:-2] == preserved
+    assert len(preserved) == 4352 and new["records"][:-5] == preserved
     star, = (r for r in preserved if r["paper_id"] == "P193" and r["tool_id"] == "star")
     assert star["version"] == "2.7.0d" and "SIRI" in star["use_summary"]
     hail, = (r for r in preserved if r["paper_id"] == "P191" and r["tool_id"] == "hail")
     assert hail["version"] == "0.2.130" and "AoUPRS" in hail["use_summary"]
-    assert check_appended(new["records"][-2:], review, preserved, new["metadata"]) == 2
-    item, retention = review["additional_uses"]
+    assert check_appended(new["records"][-5:], review, preserved, new["metadata"]) == 5
+    item, retention, *splice = review["additional_uses"]
     assert (item["paper_id"], item["tool_id"], item["version"]) == ("P191", "aouprs", "")
     assert item["evidence_kind"] == "article" and "PGS calculation" in item["evidence_section"]
     assert item["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml"
@@ -391,12 +395,23 @@ def latest_transition(old, new, review):
     assert retention["evidence_kind"] == "article" and "paragraphs 6, 7 and 13" in retention["evidence_section"]
     assert retention["source_url"] == "https://pmc-oa-opendata.s3.amazonaws.com/PMC12808957.1/PMC12808957.1.xml"
     assert retention["source_sha256"] == "c6ed664e11e3e118dd8eda5db826ca7afe87613dce0cce6817700881f7839708"
-    assert [r["observation_row"] for r in new["records"][-2:]] == ["4353", "4354"]
+    expected = [
+        ("P175", "PMC13504339", "12", "VEP", "775c8c04cb014e3c8f88d773fe7edd96586a19e16ff44a10488a704b47951528"),
+        ("P193", "PMC12808957", "10 and 23", "rs2335521", retention["source_sha256"]),
+        ("P206", "PMC11568752", "12", "SpliceAI", "61532cc75b29313ea0a7424eed1366098d0831f78438e71d070879871713a630"),
+    ]
+    for record, (paper_id, pmcid, location, term, checksum) in zip(splice, expected, strict=True):
+        assert (record["paper_id"], record["tool_id"], record["version"]) == (paper_id, "maxentscan", "")
+        assert record["evidence_kind"] == "article" and record["evidence_section"].endswith(" " + location)
+        assert record["source_file"] == paper_id + ".xml" and record["source_sha256"] == checksum
+        assert record["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmcid}.1/{pmcid}.1.xml"
+        assert term in record["use"]
+    assert [r["observation_row"] for r in new["records"][-5:]] == ["4353", "4354", "4355", "4356", "4357"]
     citations = sum(bool(r["supplementary_url"]) for r in preserved)
     assert citations == 158
     return dict(retired=[], scope_exclusions=[], added=[], retained_papers=len(new["papers"]),
                 retained_observations=len(preserved), retained_citations=citations, retired_labels=[],
-                added_labels=["aouprs", "siri"], added_observations=0, additional_observations=2,
+                added_labels=["aouprs", "maxentscan", "siri"], added_observations=0, additional_observations=5,
                 additional_citations=0)
 
 
@@ -420,6 +435,10 @@ def check_results(dest, expected, data, stderr, origin, warning):
     for t in selected:
         key = t["tool_id"]
         assert t["next_step"].strip()
+        if key == "maxentscan":
+            assert t["project_status"] == "native-subset-validated"
+            for term in ("study-stats maxentscan", "model files", "donor", "acceptor", "docs/literature/maxentscan.md"):
+                assert term in t["next_step"]
         if key == "siri":
             assert t["project_status"] == "native-subset-validated"
             for term in ("study-stats siri", "--lib", "--anchor", "intron.PI.txt", "U-only", "docs/literature/siri.md"):
@@ -492,6 +511,7 @@ def check_searches(command, source, stamp, data, root):
     queries = [
         ("all", [], lambda r: True),
         ("external", ["--catalog", str(source.resolve())], lambda r: True),
+        ("maxentscan", ["--id", "maxentscan"], lambda r: r["tool_id"] == "maxentscan"),
         ("p193_siri", ["--paper", "P193", "--id", "siri"],
          lambda r: r["paper_id"] == "P193" and r["tool_id"] == "siri"),
         ("p191_aouprs", ["--paper", "P191", "--id", "aouprs"],
@@ -696,8 +716,10 @@ def check_searches(command, source, stamp, data, root):
                                            supplementary_citations=0, different_versions=0, skip_labels=0)
     assert results["p193_siri"] == dict(papers=count, labels=count, observations=count, paper_tool_pairs=count,
                                          supplementary_citations=0, different_versions=0, skip_labels=0)
+    assert results["maxentscan"] == dict(papers=3*count, labels=count, observations=3*count, paper_tool_pairs=3*count,
+                                         supplementary_citations=0, different_versions=0, skip_labels=0)
     if stamp == CURRENT:
-        assert results["all"] == dict(papers=250, labels=1045, observations=4354, paper_tool_pairs=3942,
+        assert results["all"] == dict(papers=250, labels=1046, observations=4357, paper_tool_pairs=3945,
                                       supplementary_citations=158, different_versions=8, skip_labels=22)
     if stamp == PREVIOUS:
         assert results["all"] == dict(papers=250, labels=1043, observations=4352, paper_tool_pairs=3940,

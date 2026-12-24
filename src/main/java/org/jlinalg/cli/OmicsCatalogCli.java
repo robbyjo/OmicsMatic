@@ -713,6 +713,9 @@ final class OmicsCatalogCli {
             case "deepphewas" -> "Use phewas deep for unrestricted ICD10 counts, earliest dates and exclusions. "
                     + "Check duplicate mappings and --min-records before classification. Skip R053 replication without "
                     + "authorized records and matching definitions. See deepphewas.md.";
+            case "maxentscan" -> "Use study-stats maxentscan with the original model files for donor and acceptor "
+                    + "scores. Check strand and allele orientation. P175 and P206 used VEP. The scores alone cannot "
+                    + "classify a variant. See docs/literature/maxentscan.md.";
             case "siri" -> "Use study-stats siri --input samples.tsv --gtf annotations.gtf --length N --anchor N "
                     + "--read P|S --lib unstrand|first|second --out NEW with local STAR BAMs. Check library orientation, "
                     + "read length, raw counts, splice support and the audit. Review intron.PI.txt and the U-only table. "

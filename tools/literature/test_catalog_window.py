@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, verify_p032_scripts
+from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, verify_article_anchors, verify_p032_scripts
 
 
 class WindowTest(unittest.TestCase):
@@ -291,8 +291,8 @@ class December24WindowTest(unittest.TestCase):
         self.assertEqual(250, len(current["papers.tsv"].splitlines()) - 1)
 
     def test_unversioned_aouprs_and_siri_preserve_hail_and_star(self):
-        tool, siri = self.review["new_tools"]
-        item, retention = self.review["additional_uses"]
+        tool, siri, mes = self.review["new_tools"]
+        item, retention, *splice = self.review["additional_uses"]
         source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/AouPrsCli.java"
         self.assertEqual(dict(tool_id="aouprs", tool="AoUPRS", project_status="native-subset-validated",
                               source_publication="published", public_source_url=source), tool)
@@ -324,18 +324,54 @@ class December24WindowTest(unittest.TestCase):
         self.assertIn(b"P193\tstar\tSTAR\t2.7.0d\t", prior)
         second = "\t".join(("P193", "siri", "SIRI", "", retention["use"], "article",
                             retention["evidence_section"], retention["source_url"]))
-        self.assertEqual(prior + (use + "\n" + second + "\n").encode(), current["tool-uses.tsv"])
+        mes_source = "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/MaxEntScanCli.java"
+        self.assertEqual(dict(tool_id="maxentscan", tool="MaxEntScan", project_status="native-subset-validated",
+                              source_publication="published", public_source_url=mes_source), mes)
+        self.assertEqual(["P175", "P193", "P206"], [r["paper_id"] for r in splice])
+        tail = [use, second]
+        for r, term in zip(splice, ("VEP", "rs2335521", "SpliceAI")):
+            self.assertIn(term, r["use"])
+            self.assertEqual(r["paper_id"] + ".xml", r["source_file"])
+            tail.append("\t".join((r["paper_id"], "maxentscan", "MaxEntScan", "", r["use"], "article",
+                                   r["evidence_section"], r["source_url"])))
+        self.assertEqual(prior + ("\n".join(tail) + "\n").encode(), current["tool-uses.tsv"])
         status = (self.previous / "implementation-status.tsv").read_bytes()
         added = f"aouprs\tAoUPRS\tnative-subset-validated\t1\t1\tpublished\t{source}\n".encode()
         added += f"siri\tSIRI\tnative-subset-validated\t1\t1\tpublished\t{siri_source}\n".encode()
+        added += f"maxentscan\tMaxEntScan\tnative-subset-validated\t3\t3\tpublished\t{mes_source}\n".encode()
         self.assertEqual(status + added, current["implementation-status.tsv"])
         rows = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
-        self.assertEqual(4354, len(rows))
-        self.assertEqual(3942, len({(row["paper_id"], row["tool_id"]) for row in rows}))
-        self.assertEqual(1045, len(current["implementation-status.tsv"].splitlines()) - 1)
+        self.assertEqual(4357, len(rows))
+        self.assertEqual(3945, len({(row["paper_id"], row["tool_id"]) for row in rows}))
+        self.assertEqual(1046, len(current["implementation-status.tsv"].splitlines()) - 1)
+
+    def test_p193_splice_score_and_retention_share_a_single_source(self):
+        items = self.review["additional_uses"]
+        retention, score = items[1], items[3]
+        for key in ("source_file", "source_url", "source_sha256"):
+            self.assertEqual(retention[key], score[key])
+        items[3] = dict(score, source_sha256="0" * 64)
+        self.assertRaisesRegex(ValueError, "Conflicting primary source P193.xml", build, self.previous, self.review)
+        items[3] = score
+        items.append(dict(score, use=score["use"].upper()))
+        self.assertRaisesRegex(ValueError, "Duplicate additional use P193/maxentscan", build, self.previous, self.review)
+
+    def test_p193_splice_scoring_needs_both_method_and_reported_example(self):
+        score = self.review["additional_uses"][3]
+        rows = ["<p/>"] * 23
+        rows[9] = "<p><italic>MaxEntScan</italic></p>"
+        rows[22] = "<p>rs2335521 XAB2 MaxEnt 6.75 2.99</p>"
+        xml = ("<article><body><sec>" + "".join(rows) + "</sec></body></article>").encode()
+        verify_article_anchors(xml, score)
+        for term, number in ((b"MaxEntScan", 10), (b"rs2335521", 23), (b"2.99", 23)):
+            with self.subTest(term=term):
+                self.assertRaisesRegex(ValueError, "paragraph " + str(number), verify_article_anchors,
+                                       xml.replace(term, b""), score)
+        wrong = dict(score, evidence_section=score["evidence_section"].replace("10 and 23", "9 and 23"))
+        self.assertRaisesRegex(ValueError, "Incorrect article location", verify_article_anchors, xml, wrong)
 
     def test_reject_wrong_p193_article_or_duplicate_retention_use(self):
-        scoring, retention = self.review["additional_uses"]
+        scoring, retention = self.review["additional_uses"][:2]
         wrong = retention["source_url"].replace("PMC12808957", "PMC13384252")
         self.review["additional_uses"] = [scoring, dict(retention, source_url=wrong)]
         self.assertRaisesRegex(ValueError, "Source does not match P193", build, self.previous, self.review)
@@ -343,7 +379,7 @@ class December24WindowTest(unittest.TestCase):
         self.assertRaisesRegex(ValueError, "Duplicate additional use P193/siri", build, self.previous, self.review)
 
     def test_reject_wrong_p191_article_or_duplicate_scoring_use(self):
-        item, _ = self.review["additional_uses"]
+        item = self.review["additional_uses"][0]
         wrong = item["source_url"].replace("PMC13384252", "PMC11639096")
         self.review["additional_uses"] = [dict(item, source_url=wrong)]
         self.assertRaisesRegex(ValueError, "Source does not match P191", build, self.previous, self.review)

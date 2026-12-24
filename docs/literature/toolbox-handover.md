@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Compare human splice-site scores with MaxEntScan](maxentscan.md) for P175, P193 and P206. Supply the model files and verify each allele and strand. P175 and P206 used VEP. P206 also required agreement with SpliceAI.
+
 [Measure intron retention with SIRI](siri.md) for P193 using local STAR BAM files and a matched GTF. Check read length, library orientation, splice support and exclusions before using the U-only table for irQTL analysis.
 
 [Lift the six eMERGE models](emerge-weights.md) from GRCh37 to GRCh38 for P191. Review excluded sites and indels before using the weights. The verified hypercholesterolemia model uses column 2 for the effect allele.
@@ -46,7 +48,7 @@
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261224/README.md) or open the [tool uses](catalog-20261224/tool-uses.tsv) and [implementation status](catalog-20261224/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,354 uses across 3,942 paper–tool pairs and 1,045 labels. Of those labels, 930 have tested operations, including 528 native Java subsets and 402 upstream adapters.
+[Search the current 250 papers](catalog-20261224/README.md) or open the [tool uses](catalog-20261224/tool-uses.tsv) and [implementation status](catalog-20261224/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,357 uses across 3,945 paper–tool pairs and 1,046 labels. Of those labels, 931 have tested operations, including 529 native Java subsets and 402 upstream adapters.
 
 **[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 22 skipped labels affect 66 uses across 53 papers. Eleven tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 

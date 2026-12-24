@@ -2,9 +2,9 @@
 
 **24 December 2026 (UTC)** · [Papers](papers.tsv) · [How each tool was used](tool-uses.tsv) · [Implementation status](implementation-status.tsv) · [Version evidence](version-evidence.tsv) · [Skipped analyses and next steps](../toolbox-handover.md#skipped-analyses-for-24-december-2026)
 
-This three-year window starts on 24 December 2023. It includes 102 Nature Genetics papers, 85 American Journal of Human Genetics papers and 63 Nature papers. The 4,354 recorded uses represent 3,942 distinct paper and tool pairs and 1,045 labels. Versions in the source tables are the reported versions. An empty version means the review did not establish one.
+This three-year window starts on 24 December 2023. It includes 102 Nature Genetics papers, 85 American Journal of Human Genetics papers and 63 Nature papers. The 4,357 recorded uses represent 3,945 distinct paper and tool pairs and 1,046 labels. Versions in the source tables are the reported versions. An empty version means the review did not establish one.
 
-**930 labels have a tested operation.** There are 528 native Java subsets and 402 adapters for upstream tools. Check the operation, prerequisites and limits for your study. A tested subset does not establish that every use of the tool is available. Other records cover aliases, annotations, existing lookups, an existing adapter and general runtimes.
+**931 labels have a tested operation.** There are 529 native Java subsets and 402 adapters for upstream tools. Check the operation, prerequisites and limits for your study. A tested subset does not establish that every use of the tool is available. Other records cover aliases, annotations, existing lookups, an existing adapter and general runtimes.
 
 **22 labels are skipped across 66 uses in 53 papers.** Eleven tools have no validated implementation, eight need project review and three were excluded. Check `skipped.tsv` and `WARNINGS.md` even when a search succeeds. A successful search only retrieves information. For analysis commands, exit 3 means supply the required inputs or eligible software. Exit 2 means review the error and correct the inputs or options. Retry in a new directory.
 
@@ -26,6 +26,14 @@ The [published methods](https://doi.org/10.1016/j.ajhg.2026.05.014) of Biji et a
 
 [Measure retention in Java](../siri.md) from local STAR BAM files. Confirm library orientation, read length and anchor settings. Check the raw counts and audit before using the U-only table. Apply the study's coverage, variability and exclusion rules separately.
 
+## Splice-site scores in three studies
+
+- [P175](https://doi.org/10.1016/j.ajhg.2026.07.002) included MaxEntScan in Ensembl VEP annotations of GRCh38 candidate variants.
+- [P193](https://doi.org/10.1016/j.ajhg.2025.10.002) compared splice-site strengths across alleles, including rs2335521 in XAB2. SIRI measured intron retention separately.
+- [P206](https://doi.org/10.1016/j.ajhg.2024.09.002) used MaxEntScan and SpliceAI through VEP. Applying splice evidence to APC variants required concordance between the predictors.
+
+[Compare donor and acceptor scores in Java](../maxentscan.md) using separately supplied model files. Check strand and allele orientation. The standalone scores cover one part of the VEP workflows. They cannot establish a clinical classification.
+
 ## Search locally
 
 Build with `gradlew.bat executableJar` on Windows or `./gradlew executableJar` on Linux. Use the resulting file under `build/cli` in place of `omicsmatic.jar`. Choose fresh output directories.
@@ -35,13 +43,14 @@ java -jar omicsmatic.jar omics-catalog search --out catalog --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P191 --out p191 --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P191 --id aouprs --out scoring --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --paper P193 --id siri --out retention --no-config --no-log
+java -jar omicsmatic.jar omics-catalog search --id maxentscan --out splice-scores --no-config --no-log
 java -jar omicsmatic.jar omics-catalog search --snapshot 20261223 --paper P191 --out previous --no-config --no-log
 ```
 
-P191 has twelve observations here and eleven in the [previous edition](../catalog-20261223/README.md). P193 has nine here and eight previously. Use `--id` for a specific label. A text search for AoUPRS can also match the Hail description. An older compatible JAR can load this edition with `--catalog docs/literature/catalog-20261224`.
+P191 has twelve observations here and eleven in the [previous edition](../catalog-20261223/README.md). P193 has ten here and eight previously. Use `--id` for a specific label. A text search for MaxEntScan also returns the earlier VEP and SpliceAI descriptions. A text search for AoUPRS can also match the Hail description. An older compatible JAR can load this edition with `--catalog docs/literature/catalog-20261224`.
 
 ## Verify the tables
 
-The [review manifest](review.json) pins the previous tables and both XML sources. The P191 scoring description appears in body paragraph 14 of version 2. P193 describes SIRI in body paragraphs 6, 7 and 13 of version 1. The paper roster, prior observations, citations and previous implementation records are unchanged.
+The [review manifest](review.json) pins the previous tables and four XML sources. The P191 scoring description appears in body paragraph 14 of version 2. P193 describes SIRI in body paragraphs 6, 7 and 13 of version 1. The MaxEntScan evidence appears in P175 paragraph 12, P193 paragraphs 10 and 23, and P206 paragraph 12. The paper roster, prior observations, citations and previous implementation records are unchanged.
 
-From the repository root, run `python tools/literature/roll_catalog.py --edition 20261224`. For the source check, save [P191.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml) and [P193.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC12808957.1/PMC12808957.1.xml) under those names in one folder. Add `--sources` followed by that folder to check both digests. Run `python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out check.json` to test the bundled catalog.
+From the repository root, run `python tools/literature/roll_catalog.py --edition 20261224`. For the source check, save [P175.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC13504339.1/PMC13504339.1.xml), [P191.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC13384252.2/PMC13384252.2.xml), [P193.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC12808957.1/PMC12808957.1.xml) and [P206.xml](https://pmc-oa-opendata.s3.amazonaws.com/PMC11568752.1/PMC11568752.1.xml) under those names in one folder. Add `--sources` followed by that folder to check the four digests and the cited paragraphs. Run `python docs/literature/omics-catalog/verify.py --jar omicsmatic.jar --out check.json` to test the bundled catalog.
