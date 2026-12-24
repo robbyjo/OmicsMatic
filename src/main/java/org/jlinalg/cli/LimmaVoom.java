@@ -26,7 +26,7 @@ final class LimmaVoom {
         rank and numeric values, then retry with a new directory. See docs/literature/voom-native.md.
         """;
 
-    private record Matrix(List<String> ids, List<String> columns, double[][] values) {}
+    record Matrix(List<String> ids, List<String> columns, double[][] values) {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h")) {
@@ -96,6 +96,14 @@ final class LimmaVoom {
     }
 
     private static Matrix matrix(Pin file, String key, List<String> expected) throws IOException {
+        return readMatrix(file, key, expected, key.equals("feature"));
+    }
+
+    static Matrix numericMatrix(Pin file, String key, List<String> expected) throws IOException {
+        return readMatrix(file, key, expected, false);
+    }
+
+    private static Matrix readMatrix(Pin file, String key, List<String> expected, boolean counts) throws IOException {
         var format = CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true)
                 .setIgnoreSurroundingSpaces(false).setIgnoreEmptyLines(false).get();
         try (var reader = FollowupSupport.textReader(file.path()); var parser = format.parse(reader)) {
@@ -112,14 +120,14 @@ final class LimmaVoom {
                 checkId(id);
                 int i = rows.size();
                 if (expected != null && (i >= expected.size() || !id.equals(expected.get(i))))
-                    throw new IOException("Match sample IDs and order at " + id + " in " + file.path());
+                    throw new IOException("Match " + key + " IDs and order at " + id + " in " + file.path());
                 if (!ids.add(id)) throw new IOException("Duplicate " + key + " " + id);
                 if (ids.size() > 1_000_000 || (long)ids.size() * columns.size() > 50_000_000)
                     throw new IOException("Matrix exceeds one million rows or 50 million cells. Do not truncate");
                 double[] row = new double[columns.size()];
                 for (int j = 0; j < row.length; j++) {
                     row[j] = number(record.get(j+1),columns.get(j));
-                    if (key.equals("feature") && row[j] < 0) throw new IOException("Negative count for " + id);
+                    if (counts && row[j] < 0) throw new IOException("Negative count for " + id);
                 }
                 rows.add(row);
             }

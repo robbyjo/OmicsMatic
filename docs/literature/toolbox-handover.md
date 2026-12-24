@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit moderated expression models in Java](limma-fit.md) with `limma-tools fit`. Supply paired terms explicitly and keep the full family. Use `limma-tools decide` to check signed decisions from complete P and effect matrices.
+
 [Fit repeated measurements with missing visits](factorial-mixed.md) using `factorial mixed`. Check blocking IDs and choose between model-based and observed-group comparisons. The P020 source check preserves 12 adjusted P discrepancies.
 
 [Fit count models and compare nested designs](deseq2-fit.md) with `deseq2-tools fit`. Supply dispersions or configure the original DESeq2 package for estimation and optimizer retries. Review missing values and Cook’s exclusions before interpreting results.

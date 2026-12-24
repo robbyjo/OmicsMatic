@@ -1,5 +1,7 @@
 # Native voom for expression and eQTL analysis
 
+Use [native limma inference](limma-fit.md) with the matching design, `logcpm.tsv` and `weights.tsv` to test fitted contrasts.
+
 Pass the log CPM matrix and optional precision weights to [native batch adjustment](limma-batch.md). Check that you retain your experimental design.
 
 `limma-tools voom` takes a dense count matrix and produces log₂ counts per million (CPM), observation-level precision weights and covariate-adjusted expression. It runs in Java. Use the indicated effect columns to decide which parts of the fitted signal to restore to the weighted residuals.

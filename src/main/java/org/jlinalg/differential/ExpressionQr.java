@@ -76,6 +76,28 @@ final class ExpressionQr {
     double[] solve(double[] y, boolean residuals) {
         int count = Math.min(n - 1, rank);
         for (int k = 0; k < count; k++) reflect(reflectors[k], k, y);
+        double[] beta = backsolve(y);
+        if (residuals) {
+            Arrays.fill(y, 0, rank, 0);
+            for (int k = count - 1; k >= 0; k--) reflect(reflectors[k], k, y);
+        }
+        return beta;
+    }
+
+    // Cross-products of these rows give the coefficient covariance up to sigma^2.
+    double[][] inverseR() {
+        if (rank != width) throw new IllegalArgumentException("A full-rank design is required");
+        double[][] inverse = new double[width][width];
+        for (int j = 0; j < width; j++) {
+            double[] rhs = new double[width];
+            rhs[j] = 1;
+            double[] column = backsolve(rhs);
+            for (int i = 0; i <= j; i++) inverse[i][j] = column[i];
+        }
+        return inverse;
+    }
+
+    private double[] backsolve(double[] y) {
         double[] beta = new double[width];
         Arrays.fill(beta, Double.NaN);
         for (int j = rank - 1; j >= 0; j--) {
@@ -84,10 +106,6 @@ final class ExpressionQr {
             if (!Double.isFinite(beta[indices[j]]))
                 throw new IllegalArgumentException("Regression overflow. Check input scales");
             for (int i = 0; i < j; i++) y[i] -= scaled * reflectors[j][i];
-        }
-        if (residuals) {
-            Arrays.fill(y, 0, rank, 0);
-            for (int k = count - 1; k >= 0; k--) reflect(reflectors[k], k, y);
         }
         return beta;
     }

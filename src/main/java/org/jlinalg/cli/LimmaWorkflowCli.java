@@ -16,10 +16,12 @@ public final class LimmaWorkflowCli {
     public static void main(String[] args){int code=run(args,System.out,System.err);if(code!=0)System.exit(code);}
     static int run(String[] args,PrintStream out,PrintStream err) {
         if (args.length>0 && args[0].equals("remove-batch")) return LimmaBatch.run(args,out,err);
+        if (args.length>0 && args[0].equals("decide")) return LimmaFitCli.decide(Arrays.copyOfRange(args,1,args.length),out,err);
+        if (args.length>0 && args[0].equals("fit")) return LimmaFitCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         if (args.length>0 && args[0].equals("voom")) return LimmaVoom.run(java.util.Arrays.copyOfRange(args,1,args.length),out,err);
         if (args.length>0 && args[0].equals("gene-set")) return LimmaGeneSetCli.run(args,out,err);
         try {
-            if(args.length==1&&args[0].equals("--help")){emit(out,LimmaBatch.HELP+LimmaVoom.HELP+LimmaGeneSetCli.HELP+"LimmaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: original prepared expression/count models, batch removal, normalization or cameraPR. VERIFY: R-free integrity/intake/exported-statistic checks. REPLAY: same declared original workflow into NEW output.\n"+ACTION);return 0;}
+            if(args.length==1&&args[0].equals("--help")){emit(out,LimmaBatch.HELP+LimmaVoom.HELP+LimmaFitCli.HELP+LimmaFitCli.DECIDE_HELP+LimmaGeneSetCli.HELP+"LimmaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: original prepared expression/count models, batch removal, normalization or cameraPR. VERIFY: R-free integrity/intake/exported-statistic checks. REPLAY: same declared original workflow into NEW output.\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));emit(out,"Verified saved limma capture offline. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");
             Path source=Path.of(args[1]).toAbsolutePath().normalize();byte[] original=bytes(source,2_000_000);var raw=parse(original);String mode=text(raw,"mode");

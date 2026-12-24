@@ -1,0 +1,1568 @@
+{
+  "sensitivity": {
+    "synthetic_refit": {
+      "cases": {
+        "contrast": {
+          "rows": 1060,
+          "max_abs": {
+            "estimate": 3.552713678800501e-15,
+            "unscaled_se": 1.1102230246251565e-16,
+            "p": 1.3322676295501878e-15,
+            "p_bh": 1.9984014443252818e-15
+          },
+          "decision_changes": 0
+        },
+        "weighted": {
+          "rows": 1060,
+          "max_abs": {
+            "estimate": 3.552713678800501e-15,
+            "unscaled_se": 0.11960337372158714,
+            "p": 0.08393759717426708,
+            "p_bh": 0.10074138023740092
+          },
+          "decision_changes": 12
+        }
+      },
+      "source": "Generated controls in reference.R for 530 synthetic features. The direct design uses intercept, (group-batch)/2, group+batch and score. Reference fits use the two corresponding contrast columns. All features included. BH at 0.05."
+    },
+    "published_summaries": {
+      "separate": {
+        "changed_from_separate": {},
+        "positive": {
+          "SHH.wrt.G4": 107,
+          "G4.wrt.G3": 13,
+          "SHH.wrt.G3": 81
+        },
+        "negative": {
+          "G4.wrt.G3": 21,
+          "SHH.wrt.G4": 91,
+          "SHH.wrt.G3": 65
+        },
+        "max_difference_against_original_decimal": 4.107825191113079e-15
+      },
+      "global": {
+        "changed_from_separate": {
+          "SHH.wrt.G3": 10,
+          "G4.wrt.G3": 31,
+          "SHH.wrt.G4": 43
+        },
+        "positive": {
+          "SHH.wrt.G4": 85,
+          "G4.wrt.G3": 19,
+          "SHH.wrt.G3": 78
+        },
+        "negative": {
+          "G4.wrt.G3": 46,
+          "SHH.wrt.G4": 70,
+          "SHH.wrt.G3": 58
+        },
+        "max_difference_against_original_decimal": null
+      },
+      "hierarchical": {
+        "changed_from_separate": {
+          "G4.wrt.G3": 27,
+          "SHH.wrt.G3": 22,
+          "SHH.wrt.G4": 62
+        },
+        "positive": {
+          "SHH.wrt.G4": 77,
+          "G4.wrt.G3": 18,
+          "SHH.wrt.G3": 74
+        },
+        "negative": {
+          "G4.wrt.G3": 43,
+          "SHH.wrt.G4": 59,
+          "SHH.wrt.G3": 50
+        },
+        "max_difference_against_original_decimal": null
+      }
+    }
+  },
+  "scope": "Java common-df nonrobust limma 3.68.5 models. P195 starts at published P values and coefficients. Alternative testing families are sensitivity checks. Zero decisions are labeled unchanged and do not show equivalent expression. P228 bulk counts exercise a separate model from the reported pseudobulk workflow.",
+  "source": {
+    "verifier_sha256": "36da07ec8c801314b5fbd24b84893c615be27721c42f82d1ce7a068237473721",
+    "reference_sha256": "b2efe1ae84fedee14490fae7382a1c8731f7888503f4d5de217eb611f3421be0",
+    "R": "4.6.1",
+    "packages": {
+      "statmod": {
+        "url": "https://cloud.r-project.org/bin/windows/contrib/4.6/statmod_1.5.3.zip",
+        "version": "1.5.3",
+        "sha256": "9920a9d39e9faf558ada16774fb3cc45d62bb5e30c0b1a333910a40c6373f68b",
+        "bytes": 332624
+      },
+      "limma": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/limma_3.68.5.zip",
+        "version": "3.68.5",
+        "sha256": "8feaaf7819b8d9fc88375f8dc07bff5d7160249260644e9f283a1c22f345f4e9",
+        "bytes": 2963554
+      }
+    },
+    "p195": {
+      "GSE246125_limma.G4.wrt.G3.tsv.gz": {
+        "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246125/suppl/GSE246125_limma.G4.wrt.G3.tsv.gz",
+        "sha256": "36788ec9ec95f767f2c1bbd5cfc26e4a1ba54bad21779d53607d50fb362442e6",
+        "bytes": 1822170,
+        "rows": 31432
+      },
+      "GSE246125_limma.SHH.wrt.G3.tsv.gz": {
+        "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246125/suppl/GSE246125_limma.SHH.wrt.G3.tsv.gz",
+        "sha256": "d6134168510b2099cfd40b38e78bb4c8a4c1e963d5e4c39f66aa350e45354e5f",
+        "bytes": 1879717,
+        "rows": 31432
+      },
+      "GSE246125_limma.SHH.wrt.G4.tsv.gz": {
+        "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246125/suppl/GSE246125_limma.SHH.wrt.G4.tsv.gz",
+        "sha256": "f8921fd487cc516c30cf794b882f0d8210031cc97efc2d93059f125e44b3bc6f",
+        "bytes": 1881888,
+        "rows": 31432
+      }
+    },
+    "p228": {
+      "bytes": 101502369,
+      "source": "https://zenodo.org/records/15391244/files/bulkRNA-seq.zip?download=1",
+      "sha256": "8ce6a4ea8e1ffe29c1bb2fe3a8a360be346bec2f84961de564c1181a328c17db",
+      "provider_md5": "19da34c9615ae79c613dd3b993e622b7"
+    },
+    "study_paragraphs": "One-based XML body paragraph positions with whitespace normalized, except P088 including availability. Terms are contextual and may also refer to other methods. P032 is an analysis-code reference."
+  },
+  "studies": [
+    {
+      "paper_id": "P019",
+      "pmcid": "PMC13600940",
+      "doi": "10.1038/s41586-026-10836-6",
+      "pmid": "42778697",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13600940.1/PMC13600940.1.xml",
+      "bytes": 323759,
+      "md5": "61b972a7b3d329877819c7362c5e1999",
+      "sha256": "981f032ea79a823e9dc9f85cab5e8dc8dd0735f9e5de9715cb0a46c0f6633fb8",
+      "paragraphs": 97,
+      "verified": true,
+      "checks": [
+        {
+          "position": 67,
+          "terms": [
+            "CAMERA"
+          ],
+          "sha256": "c19c61ef0e263ac1a1cf71b8d1cb73ab0f7afd308f980ff36d4a218c74faa246"
+        },
+        {
+          "position": 68,
+          "terms": [
+            "CAMERA",
+            "CameraPR",
+            "limma"
+          ],
+          "sha256": "ec83d1d3eaa1e66174b77c7ca962ace447c097d0233f4ae8e98057d0e70b39cd"
+        }
+      ],
+      "role": "Used limma CAMERA/cameraPR on pre-ranked differential-expression and microglial snTWAS z-scores to test enrichment of coexpression modules, with reported default settings.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600940/",
+      "section": "Methods / Comparison of MG AD snTWAS with differential gene expression signatures associated with AD pathology"
+    },
+    {
+      "paper_id": "P021",
+      "pmcid": "PMC13600939",
+      "doi": "10.1038/s41586-026-10271-7",
+      "pmid": "42778698",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13600939.1/PMC13600939.1.xml",
+      "bytes": 329856,
+      "md5": "eaa4b145af6fdcc5b118d4612dc83fe3",
+      "sha256": "73aa91ceb1d3622d7ef1c749acbea43c919f300812de3f23d2cf56b28c80cbf9",
+      "paragraphs": 137,
+      "verified": true,
+      "checks": [
+        {
+          "position": 19,
+          "terms": [
+            "empirical Bayes"
+          ],
+          "sha256": "22aa9f37663ed67d0d59f7f674b58f1316ebafd2c31519485c7e869ce7428e40"
+        },
+        {
+          "position": 79,
+          "terms": [
+            "voom"
+          ],
+          "sha256": "a4b7bd02438fa403bbb6e7498c5554d207d8178eb95579345ac414ce83aa7dde"
+        },
+        {
+          "position": 83,
+          "terms": [
+            "empirical Bayes"
+          ],
+          "sha256": "d67e485d6cd050af8cb9d0f9c2da3a9f8cbd6126454043feadccdbc555a27357"
+        },
+        {
+          "position": 95,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "1b30840c643f8b267a45968ea7eb5971da8ccc3b2bc4c819974bb13116be30fd"
+        },
+        {
+          "position": 103,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "6e861865532d2f0e309a72b0f3f0b10d3f8e1c144ff26787bfe8027ec389e291"
+        },
+        {
+          "position": 109,
+          "terms": [
+            "empirical Bayes"
+          ],
+          "sha256": "f1d2f3c8c50f7f237fdd159e3e2c5ae71bd9887fcc536efa975b35b8f28122b4"
+        },
+        {
+          "position": 112,
+          "terms": [
+            "empirical Bayes"
+          ],
+          "sha256": "4349cb94707abb2795b547d3149e098fd8a7bb46e48aa8097c5694cd223c0878"
+        }
+      ],
+      "role": "Fitted precision-weighted mixed models to pseudobulk expression measurements to test associations with age.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600939/",
+      "section": "Methods / Age-associated transcriptomic changes"
+    },
+    {
+      "paper_id": "P023",
+      "pmcid": "PMC12893915",
+      "doi": "10.1038/s41586-025-09866-3",
+      "pmid": "41372418",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893915.1/PMC12893915.1.xml",
+      "bytes": 279090,
+      "md5": "70674d413d4f02fbf64c94d7e7d5bcfa",
+      "sha256": "989d0e8ee8940ea7fc2fb7f27aff84c87a65df3f0028cdbfadb0f7463ccdbd4b",
+      "paragraphs": 150,
+      "verified": true,
+      "checks": [
+        {
+          "position": 19,
+          "terms": [
+            "empirical Bayes"
+          ],
+          "sha256": "318e61c7ae49d1e8946c4a12f4e8bf4fd71b4794ff58a60dbfe645a29b7c9842"
+        },
+        {
+          "position": 71,
+          "terms": [
+            "empirical Bayes"
+          ],
+          "sha256": "f86063d866bd306e3589ab0721871c853a3e787885994740ad81494a61df2ffc"
+        },
+        {
+          "position": 87,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "121e92ec747f9ce6bad379aaa2ebdfa9ded74aa48dcf0d29fdfc2e9786371b60"
+        }
+      ],
+      "role": "Compared Perturb-seq knockdown cells with non-targeting controls using log-normalized expression and limma-trend, adjusting for GEM group, detected-gene count and mitochondrial-expression percentage; logFC estimates the perturbation effect.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893915/",
+      "section": "Methods / Estimation of gene-regulatory effects from Perturb-seq",
+      "pmc_metadata": {
+        "pmcid": "PMC12893915",
+        "doi": "10.1038/s41586-025-09866-3",
+        "version": 1,
+        "is_retracted": false,
+        "license_code": "CC BY-NC-ND",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893915/",
+        "is_pmc_openaccess": true,
+        "xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12893915.1/PMC12893915.1.xml?md5=70674d413d4f02fbf64c94d7e7d5bcfa"
+      }
+    },
+    {
+      "paper_id": "P027",
+      "pmcid": "PMC12779559",
+      "doi": "10.1038/s41586-025-09853-8",
+      "pmid": "41372403",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779559.1/PMC12779559.1.xml",
+      "bytes": 236758,
+      "md5": "7d7f112552640dfb9facbc8749b7b34c",
+      "sha256": "1dbf232f8331439acf021b2c66ecffd68ea6da8cb7530088508b98be4ac238f9",
+      "paragraphs": 79,
+      "verified": true,
+      "checks": [
+        {
+          "position": 45,
+          "terms": [
+            "empirical Bayes",
+            "limma"
+          ],
+          "sha256": "2615b9d6c2eb11207833cf1bcfbe6a89dc5df7e830351b1ccd2e967699a0ada2"
+        }
+      ],
+      "role": "Used limma 3.62.2 linear modelling with empirical Bayes on log2 normalized RIP-seq enrichment values; upstream read-depth normalization, enrichment ratios and reproducibility filters are separate preparation steps. Reported limma edition: 3.62.2.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/",
+      "section": "Methods / RIP–seq",
+      "pmc_metadata": {
+        "pmcid": "PMC12779559",
+        "doi": "10.1038/s41586-025-09853-8",
+        "version": 1,
+        "is_retracted": false,
+        "license_code": "CC BY-NC-ND",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779559/",
+        "is_pmc_openaccess": true,
+        "xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12779559.1/PMC12779559.1.xml?md5=7d7f112552640dfb9facbc8749b7b34c"
+      }
+    },
+    {
+      "paper_id": "P032",
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "pmid": "39663454",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/PMC11754113.1.xml",
+      "bytes": 262498,
+      "md5": "ee763a16b05d66cbee3fc7c9f52552c3",
+      "sha256": "44df1e91dbc025680203535757e487d29cfe251baab78512eeda7d08aa9c018a",
+      "paragraphs": 92,
+      "verified": true,
+      "checks": [],
+      "role": "Removed donor or batch effects from variance-stabilized measurements with removeBatchEffect before principal component analysis.",
+      "role_source": "https://zenodo.org/records/13924126/files/Statistical_analyses.zip",
+      "section": "Statistical_analyses/09_DESeq2_Teff_H3K4me1-3_SELA_treated.R#L476,L564",
+      "code": {
+        "archive_sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+        "bytes": 32489,
+        "member": "Statistical_analyses/09_DESeq2_Teff_H3K4me1-3_SELA_treated.R",
+        "member_sha256": "5663ea679c0c5da06fc51f435bbdc68f11535cf5dff3ae735b71b48c57126427",
+        "lines": [
+          476,
+          564
+        ]
+      }
+    },
+    {
+      "paper_id": "P034",
+      "pmcid": "PMC11779642",
+      "doi": "10.1038/s41586-024-08305-z",
+      "pmid": "39663448",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11779642.1/PMC11779642.1.xml",
+      "bytes": 195650,
+      "md5": "216e27fe0864b60b3777b65f9fb7ad84",
+      "sha256": "ce58c361321ed45059e31a4c5727f765dfbfe69005dfd88cfb131b16b19c073d",
+      "paragraphs": 85,
+      "verified": true,
+      "checks": [
+        {
+          "position": 21,
+          "terms": [
+            "limma",
+            "moderated t"
+          ],
+          "sha256": "f71d99c20051fcdda654f6ef35ad1a2088df94a3c205c7b5b27d3c7d4aef6fcf"
+        },
+        {
+          "position": 22,
+          "terms": [
+            "limma",
+            "moderated t"
+          ],
+          "sha256": "e4cf348b2ce43b44a7b7d2aab69a1cfa8917da298a603b3ef650d62697de2e5b"
+        },
+        {
+          "position": 66,
+          "terms": [
+            "camera"
+          ],
+          "sha256": "cf6755c412c876a0630e16234386f7301c5d780d3e3f4441d0f0fda3b93b8842"
+        },
+        {
+          "position": 69,
+          "terms": [
+            "NanoString",
+            "limma",
+            "moderated t"
+          ],
+          "sha256": "9b6211fe5a2b8f4e7cae096a6b6d2b97d61818447f2027cddff4d027fbfab5b0"
+        }
+      ],
+      "role": "Applied paired moderated t-tests to log2 normalized NanoString expression, comparing treatment day 14 with baseline separately in immune-influx groups. Between-group Wilcoxon testing and pathway Fisher tests are separate analyses.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779642/",
+      "section": "Methods / Gene expression analysis of GDFATHER patient biopsies",
+      "pmc_metadata": {
+        "pmcid": "PMC11779642",
+        "doi": "10.1038/s41586-024-08305-z",
+        "version": 1,
+        "is_retracted": false,
+        "license_code": "CC BY-NC-ND",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11779642/",
+        "is_pmc_openaccess": true,
+        "xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11779642.1/PMC11779642.1.xml?md5=216e27fe0864b60b3777b65f9fb7ad84"
+      }
+    },
+    {
+      "paper_id": "P046",
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "pmid": "42686907",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13668669.1/PMC13668669.1.xml",
+      "bytes": 261570,
+      "md5": "43ba81ec5307dcbb7522606e3fab0b9e",
+      "sha256": "c267ba990caabaf2cb62f8327889178bb34160d96df51b4fee3a2547b26e656b",
+      "paragraphs": 80,
+      "verified": true,
+      "checks": [
+        {
+          "position": 35,
+          "terms": [
+            "removeBatchEffect"
+          ],
+          "sha256": "322d8db8af1e24889e14b163392b5fcc25d406ab15a668fbe5b8f881a02ee52d"
+        }
+      ],
+      "role": "Used limma 3.46.0 removeBatchEffect to remove genotype/individual effects from regularized-log expression before hierarchical sample-distance clustering. Differential expression testing was performed separately with DESeq2. Reported limma edition: 3.46.0.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668669/",
+      "section": "Methods / RNA-seq library creation and analysis"
+    },
+    {
+      "paper_id": "P051",
+      "pmcid": "PMC12823425",
+      "doi": "10.1038/s41586-025-09807-0",
+      "pmid": "41339555",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823425.1/PMC12823425.1.xml",
+      "bytes": 370323,
+      "md5": "5d2aec38cdb38d45fa0c5ecae0df5854",
+      "sha256": "2a6e5c91486015ebdbe1f0f237908c33e0123242a7744a88509de35143e6a1e9",
+      "paragraphs": 175,
+      "verified": true,
+      "checks": [
+        {
+          "position": 88,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "cf43d68fadb315dbac3c2e655fe5033f94437e1c676b2c9612a1a25801efafb0"
+        }
+      ],
+      "role": "Compared gene expression between conditions using limma and edgeR.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/",
+      "section": "Methods / Bulk RNA sequencing of mice and human-derived neutrophils"
+    },
+    {
+      "paper_id": "P086",
+      "pmcid": "PMC12807868",
+      "doi": "10.1038/s41588-025-02419-4",
+      "pmid": "41381884",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807868.1/PMC12807868.1.xml",
+      "bytes": 229900,
+      "md5": "5483104f096d9f36974fef8baad74271",
+      "sha256": "e86d82649ded7514aeefc415766183634f634fcadb6bf176194b7fdaa4b400a1",
+      "paragraphs": 58,
+      "verified": true,
+      "checks": [
+        {
+          "position": 40,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "3536fc42f7fcc0f28ddea3ae8fb8659fdee18d4d24b7c82bea82a85cb2d6f776"
+        },
+        {
+          "position": 43,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "0f8d6fa7bfc81a961ca84cd5cf3f140cc84daf587a2c29380cdf1b2b5fb6fdbf"
+        }
+      ],
+      "role": "Used limma 3.58.1 for differential CpGs and limma 3.50.3 to select population-specific CpGs for a deconvolution reference. The latter retains significant sites and selects high delta-beta sites before EpiDISH deconvolution. Reported limma editions: 3.58.1, 3.50.3.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807868/",
+      "section": "Methods / Data analysis",
+      "pmc_metadata": {
+        "pmcid": "PMC12807868",
+        "doi": "10.1038/s41588-025-02419-4",
+        "version": 1,
+        "is_retracted": false,
+        "license_code": "CC BY",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807868/",
+        "is_pmc_openaccess": true,
+        "xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807868.1/PMC12807868.1.xml?md5=5483104f096d9f36974fef8baad74271"
+      }
+    },
+    {
+      "paper_id": "P088",
+      "pmcid": "PMC11631763",
+      "doi": "10.1038/s41588-024-01975-5",
+      "pmid": "39572784",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631763.1/PMC11631763.1.xml",
+      "bytes": 281204,
+      "md5": "c2542ddba9464a915fd14c4524138935",
+      "sha256": "eca555c862aaec7bb1047da71824b51aa744f6bebf8361a3f1f598c6c8db5827",
+      "paragraphs": 70,
+      "verified": true,
+      "checks": [
+        {
+          "position": 105,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "d899670986e0a999c90da1503e94e761b1f366bd826bef02c289518666aa4cac"
+        }
+      ],
+      "role": "Explicitly named limma 3.36.2 among packages used for cell-type-specific heritability analyses alongside edgeR, DESeq2 and stratified LDSC. The statement is duplicated in data availability and counts as one reported use. Reported limma edition: 3.36.2.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/",
+      "section": "Code availability",
+      "location": "all XML paragraphs including availability"
+    },
+    {
+      "paper_id": "P168",
+      "pmcid": "PMC13447103",
+      "doi": "10.1038/s41588-026-02697-6",
+      "pmid": "42498778",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447103.1/PMC13447103.1.xml",
+      "bytes": 223640,
+      "md5": "4ee41abfbb58376031b388d3c60a57f8",
+      "sha256": "58370632a5383a7b5d8e9a2598ccff1249cbcac2a40f86f2a62afe653989d5d3",
+      "paragraphs": 68,
+      "verified": true,
+      "checks": [
+        {
+          "position": 39,
+          "terms": [
+            "limma",
+            "removeBatchEffect"
+          ],
+          "sha256": "bec89fcacae16cd7ff12db603c2527e7e65325f2c98145f66add645032edff0b"
+        }
+      ],
+      "role": "Used limma removeBatchEffect to correct protein-level Proteograph plate effects after PepCal drift normalization and MaxLFQ aggregation.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447103/",
+      "section": "Methods / Proteomic profiling / Seer Proteograph"
+    },
+    {
+      "paper_id": "P182",
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "pmid": "39579762",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639091.1/PMC11639091.1.xml",
+      "bytes": 267249,
+      "md5": "ab375956bb3453f57caf8f2f1fc3d1af",
+      "sha256": "b589ed5447b0ff4c20b6247ebdecffb9cddca11626b5617e15ab6ef05a1b2f05",
+      "paragraphs": 95,
+      "verified": true,
+      "checks": [
+        {
+          "position": 20,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "7089ba25fa40d73ac4dd52085e5e0bbd9847562f55362de2fde0687e57ffb300"
+        },
+        {
+          "position": 21,
+          "terms": [
+            "limma",
+            "voom"
+          ],
+          "sha256": "121515a20f365a17fe5ea215dd2a69c9e62597e09ad75694adadfa3a05090412"
+        },
+        {
+          "position": 26,
+          "terms": [
+            "limma",
+            "removeBatchEffect"
+          ],
+          "sha256": "1f4c67c73250a9a215087f71e76600207a2a92bee70d68adaf9c854ef782d5e8"
+        }
+      ],
+      "role": "Used limma-voom in power simulations and fitted individual-blocked expression models for cartilage tissue.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639091/",
+      "section": "Methods / Power estimation of differential gene expression between osteoarthritis cartilage tissue grades"
+    },
+    {
+      "paper_id": "P183",
+      "pmcid": "PMC12824624",
+      "doi": "10.1016/j.ajhg.2025.11.012",
+      "pmid": "41406972",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12824624.1/PMC12824624.1.xml",
+      "bytes": 190302,
+      "md5": "218f26050544c83658b26c87209d6aec",
+      "sha256": "034abc1017e16e690c326f296d26127bd0c8b1e233de50581545960895ec5c90",
+      "paragraphs": 81,
+      "verified": true,
+      "checks": [
+        {
+          "position": 18,
+          "terms": [
+            "voom"
+          ],
+          "sha256": "63092796e34777f13e20d5dde45779e635a54a4924c70b3cba403746dc4108a3"
+        }
+      ],
+      "role": "Reported voom preprocessing of circular-junction counts before circRNA eQTL mapping. Linked code imports limma and obtains log2 expression and precision weights from voom before custom weighted covariate residualization.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824624/",
+      "section": "Material and methods / eQTL mapping analysis"
+    },
+    {
+      "paper_id": "P185",
+      "pmcid": "PMC11639090",
+      "doi": "10.1016/j.ajhg.2024.10.017",
+      "pmid": "39579763",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639090.1/PMC11639090.1.xml",
+      "bytes": 201178,
+      "md5": "5b283b840fb42fcfaece8c50d7a842fe",
+      "sha256": "631642740c4f798bd6d05570173393945e74bd6d6c0908c0b1a4a4034ffc43eb",
+      "paragraphs": 79,
+      "verified": true,
+      "checks": [
+        {
+          "position": 14,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "17f4c0d584dfa6a28594ca6c0f3b48391eceb3294c6b63815e289cddd4baf5e1"
+        },
+        {
+          "position": 15,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "e184a20988813b78bc3b00bd2bb4eab28d81c785bcf96918ffff3f6ad9e630d0"
+        },
+        {
+          "position": 16,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "34d5d80dc378c483d2b971292af4f0f349fb7fa4327cd3d93758a2d0022f5fec"
+        }
+      ],
+      "role": "Modeled developmental-stage and sex effects on methylation and fitted a separate spline model across development.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639090/",
+      "section": "Methods / Differential methylation and differential methylated region analyses"
+    },
+    {
+      "paper_id": "P195",
+      "pmcid": "PMC11639096",
+      "doi": "10.1016/j.ajhg.2024.10.003",
+      "pmid": "39481374",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639096.1/PMC11639096.1.xml",
+      "bytes": 135633,
+      "md5": "967a909dd23c737802947d0936b4bd5c",
+      "sha256": "f42adfaae63376a0e3e7dd8c67a92e4032fc806cb606803d4c5062dcff5715d9",
+      "paragraphs": 79,
+      "verified": true,
+      "checks": [
+        {
+          "position": 19,
+          "terms": [
+            "Voom",
+            "limma"
+          ],
+          "sha256": "8ddda8ff0a0ba20f4446cb7e64b248b42a9603c4399783fc07b9db826593b327"
+        }
+      ],
+      "role": "Used limma with voom transformation for differential expression on an HTSeq count table.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639096/",
+      "section": "Material and methods / Transcriptome analysis / Differential expression",
+      "pmc_metadata": {
+        "pmcid": "PMC11639096",
+        "doi": "10.1016/j.ajhg.2024.10.003",
+        "version": 1,
+        "is_retracted": false,
+        "license_code": "CC BY",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639096/",
+        "is_pmc_openaccess": true,
+        "xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639096.1/PMC11639096.1.xml?md5=967a909dd23c737802947d0936b4bd5c"
+      }
+    },
+    {
+      "paper_id": "P201",
+      "pmcid": "PMC11568790",
+      "doi": "10.1016/j.ajhg.2024.09.004",
+      "pmid": "39383868",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11568790.1/PMC11568790.1.xml",
+      "bytes": 267560,
+      "md5": "627f81986df534a85d744ac663782b7e",
+      "sha256": "8c2ab94fe653ed2eca3758546febd6d7dba6b83111ee56f4d7b5e6a1d4bd20dd",
+      "paragraphs": 74,
+      "verified": true,
+      "checks": [
+        {
+          "position": 12,
+          "terms": [
+            "removeBatchEffect"
+          ],
+          "sha256": "d30dfc56247a8da5cc95a3e940944049dda26897aa2f282c2ffd554e7c8cc2e3"
+        }
+      ],
+      "role": "Applied limma removeBatchEffect to the isoform abundance matrix to account for RIN, sequencing batch, age and blood-cell proportions before DEXSeq isoform-switch testing.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568790/",
+      "section": "Subjects, material, and methods / Isoform switching analyses"
+    },
+    {
+      "paper_id": "P203",
+      "pmcid": "PMC11568756",
+      "doi": "10.1016/j.ajhg.2024.09.001",
+      "pmid": "39362218",
+      "retracted": false,
+      "license": "CC BY-NC-ND",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11568756.1/PMC11568756.1.xml",
+      "bytes": 144966,
+      "md5": "2303959704ae643299a38330eb21ae97",
+      "sha256": "14d18d98780e63b9503392c9d625196138aecb62c4093d7160eb5f9075bdf22a",
+      "paragraphs": 78,
+      "verified": true,
+      "checks": [
+        {
+          "position": 19,
+          "terms": [
+            "VOOM"
+          ],
+          "sha256": "edabe647d70fc77a4bef381d2d245d43f7db351304e54a6e500cf8ecb1824da7"
+        }
+      ],
+      "role": "Reported an R VOOM log-count transformation before expression/sample filtering and quantile normalization. Linked code imports limma for voom(counts)$E and preprocessCore for the later normalize.quantiles step.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11568756/",
+      "section": "Subjects and methods / Gene expression quantification and quality control"
+    },
+    {
+      "paper_id": "P228",
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "pmid": "40882620",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12696504.1/PMC12696504.1.xml",
+      "bytes": 270134,
+      "md5": "2887936a008a491ce215f459b1bce45d",
+      "sha256": "0d099fda898e3db56bf2085b77068d4dd911d8ea2c3130c76d4282581a393574",
+      "paragraphs": 116,
+      "verified": true,
+      "checks": [
+        {
+          "position": 12,
+          "terms": [
+            "limma",
+            "lmfit"
+          ],
+          "sha256": "99f200462063a6de97989b285539ae6919194c52292e1cd573d3eebba003d5eb"
+        }
+      ],
+      "role": "The study attributed voom-based modeling of pseudobulk expression to limma and included batch effects and multiple-testing correction.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/",
+      "section": "Material and methods / snRNA-seq and data analysis",
+      "pmc_metadata": {
+        "pmcid": "PMC12696504",
+        "doi": "10.1016/j.ajhg.2025.07.020",
+        "version": 1,
+        "is_retracted": false,
+        "license_code": "CC BY",
+        "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/",
+        "is_pmc_openaccess": true,
+        "xml_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12696504.1/PMC12696504.1.xml?md5=2887936a008a491ce215f459b1bce45d"
+      }
+    },
+    {
+      "paper_id": "R015",
+      "pmcid": "PMC13364706",
+      "doi": "10.1038/s41588-026-02646-3",
+      "pmid": "42332269",
+      "retracted": false,
+      "license": "CC BY",
+      "version": 1,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13364706.1/PMC13364706.1.xml",
+      "bytes": 347286,
+      "md5": "11247f85aa10f21469b0f0d4ad23e578",
+      "sha256": "c75d8225040901c52213faa6a98c97575532bcc3c81d75fccf99be3955ef7f54",
+      "paragraphs": 114,
+      "verified": true,
+      "checks": [
+        {
+          "position": 15,
+          "terms": [
+            "rank test"
+          ],
+          "sha256": "f0f641725db4ba6c6fe3420223f389312f8a22ec71ab70faa0f584cb5b922c4b"
+        },
+        {
+          "position": 33,
+          "terms": [
+            "rank test"
+          ],
+          "sha256": "aaf5dc8c8770deafc3855f6b9109076518dc92b4c95c1cb8fd03f09a3490bee6"
+        },
+        {
+          "position": 106,
+          "terms": [
+            "limma"
+          ],
+          "sha256": "5f657f3f69e186cd0119c2b762408da59e37f02dc31917715838a5347cb20f11"
+        }
+      ],
+      "role": "Tested enrichment of neuron and glia specificity using mean-rank gene-set tests.",
+      "role_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13364706/",
+      "section": "Methods / coTWAS analysis in PGC3 cohorts / Cell-type specificity analysis"
+    }
+  ],
+  "jar_sha256": {
+    "public": "345e491edaa0d5a66d8688235e0ea50de5ec2dd87a7d4847d2ce836d76d5c08a",
+    "integrated": "264eca1422c9d21693c9662fb0b25fd5c606696717ec7f51ded9b141a3410388"
+  },
+  "reference": {
+    "cases": {
+      "all": {
+        "variance": {
+          "rows": 530,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 3.944313709344576e-15,
+            "df_residual": 0.0,
+            "variance": 1.1692858042944408e-14,
+            "df_prior": 1.779265389461349e-16,
+            "prior": 2.220446049250313e-16,
+            "posterior": 9.845767617232156e-15,
+            "df_total": 3.0151705265155757e-15
+          }
+        },
+        "results": {
+          "rows": 2120,
+          "selected": 609,
+          "max_scaled_error": {
+            "estimate": 9.43689570931383e-15,
+            "unscaled_se": 4.440892098500626e-16,
+            "moderated_se": 5.758374813141786e-15,
+            "t": 1.887379141862766e-14,
+            "p": 1.2656542480726785e-14,
+            "p_bh": 1.4432899320127035e-14,
+            "B": 5.828670879282072e-14,
+            "effect_prior": 6.6058269965196814e-15
+          }
+        },
+        "joint": {
+          "rows": 530,
+          "selected": 512,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 3.0151705265155757e-15,
+            "F": 1.0873383579873181e-14,
+            "p": 1.4155343563970746e-15,
+            "p_bh": 1.8041124150158794e-15
+          }
+        }
+      },
+      "contrast": {
+        "variance": {
+          "rows": 530,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 3.944313709344576e-15,
+            "df_residual": 0.0,
+            "variance": 1.1692858042944408e-14,
+            "df_prior": 1.779265389461349e-16,
+            "prior": 2.220446049250313e-16,
+            "posterior": 9.845767617232156e-15,
+            "df_total": 3.0151705265155757e-15
+          }
+        },
+        "results": {
+          "rows": 1060,
+          "selected": 146,
+          "max_scaled_error": {
+            "estimate": 1.4765966227514582e-14,
+            "unscaled_se": 1.1102230246251565e-16,
+            "moderated_se": 6.241790918191445e-15,
+            "t": 2.1176303762435943e-14,
+            "p": 1.1046719095020308e-14,
+            "p_bh": 1.2323475573339238e-14,
+            "B": 3.5360603334311236e-14,
+            "effect_prior": 2.4787193511828026e-15
+          }
+        },
+        "joint": {
+          "rows": 530,
+          "selected": 116,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 3.0151705265155757e-15,
+            "F": 3.0309088572266774e-14,
+            "p": 1.5210055437364645e-14,
+            "p_bh": 1.0769163338864018e-14
+          }
+        }
+      },
+      "weighted": {
+        "variance": {
+          "rows": 530,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 3.944313709344576e-15,
+            "df_residual": 0.0,
+            "variance": 1.4770875497199638e-14,
+            "df_prior": 1.0936922382079788e-15,
+            "prior": 0.0,
+            "posterior": 1.3077963576804776e-14,
+            "df_total": 2.377658564902101e-15
+          }
+        },
+        "results": {
+          "rows": 1060,
+          "selected": 155,
+          "max_scaled_error": {
+            "estimate": 1.6764367671839864e-14,
+            "unscaled_se": 8.881784197001252e-16,
+            "moderated_se": 5.18028513471681e-15,
+            "t": 2.0650148258027912e-14,
+            "p": 1.5654144647214707e-14,
+            "p_bh": 1.84297022087776e-14,
+            "B": 5.084821452783217e-14,
+            "effect_prior": 4.478346211099809e-16
+          }
+        },
+        "joint": {
+          "rows": 530,
+          "selected": 122,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 2.377658564902101e-15,
+            "F": 2.7533531010703882e-14,
+            "p": 1.3100631690576847e-14,
+            "p_bh": 1.8762769116165146e-14
+          }
+        }
+      },
+      "trend": {
+        "variance": {
+          "rows": 530,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 3.944313709344576e-15,
+            "df_residual": 0.0,
+            "variance": 1.1692858042944408e-14,
+            "df_prior": 8.878035165480496e-16,
+            "prior": 1.176836406102666e-14,
+            "posterior": 1.2100453672815139e-14,
+            "df_total": 2.3683242555756407e-15
+          }
+        },
+        "results": {
+          "rows": 2120,
+          "selected": 609,
+          "max_scaled_error": {
+            "estimate": 9.43689570931383e-15,
+            "unscaled_se": 4.440892098500626e-16,
+            "moderated_se": 4.960491521049822e-15,
+            "t": 1.765254609153999e-14,
+            "p": 1.2656542480726785e-14,
+            "p_bh": 1.2212453270876722e-14,
+            "B": 5.706546346573305e-14,
+            "effect_prior": 7.771561172376096e-15
+          }
+        },
+        "joint": {
+          "rows": 530,
+          "selected": 512,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 2.3683242555756407e-15,
+            "F": 1.1160419463395388e-14,
+            "p": 1.6930901125533637e-15,
+            "p_bh": 1.2212453270876722e-15
+          }
+        }
+      },
+      "weighted_trend": {
+        "variance": {
+          "rows": 530,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 3.944313709344576e-15,
+            "df_residual": 0.0,
+            "variance": 1.4770875497199638e-14,
+            "df_prior": 1.819787096572095e-15,
+            "prior": 9.103828801926284e-15,
+            "posterior": 1.3557919217595325e-14,
+            "df_total": 2.5931686526411502e-15
+          }
+        },
+        "results": {
+          "rows": 1060,
+          "selected": 155,
+          "max_scaled_error": {
+            "estimate": 1.6764367671839864e-14,
+            "unscaled_se": 8.881784197001252e-16,
+            "moderated_se": 6.691475463955594e-15,
+            "t": 2.1600031213397952e-14,
+            "p": 1.4988010832439613e-14,
+            "p_bh": 1.6653345369377348e-14,
+            "B": 5.4611470385260684e-14,
+            "effect_prior": 1.6127047841524799e-15
+          }
+        },
+        "joint": {
+          "rows": 530,
+          "selected": 122,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 2.5931686526411502e-15,
+            "F": 2.7644553313166398e-14,
+            "p": 1.2989609388114332e-14,
+            "p_bh": 1.887379141862766e-14
+          }
+        }
+      },
+      "treat": {
+        "variance": {
+          "rows": 530,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 3.944313709344576e-15,
+            "df_residual": 0.0,
+            "variance": 1.4770875497199638e-14,
+            "df_prior": 1.819787096572095e-15,
+            "prior": 9.103828801926284e-15,
+            "posterior": 1.3557919217595325e-14,
+            "df_total": 2.5931686526411502e-15
+          }
+        },
+        "results": {
+          "rows": 1060,
+          "selected": 80,
+          "max_scaled_error": {
+            "estimate": 1.6764367671839864e-14,
+            "unscaled_se": 8.881784197001252e-16,
+            "moderated_se": 6.691475463955594e-15,
+            "t": 1.7516841824744466e-14,
+            "p": 9.43689570931383e-15,
+            "p_bh": 1.965094753586527e-14,
+            "B": 0.0,
+            "effect_prior": 0.0
+          }
+        }
+      },
+      "zero_threshold": {
+        "variance": {
+          "rows": 530,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 3.944313709344576e-15,
+            "df_residual": 0.0,
+            "variance": 1.1692858042944408e-14,
+            "df_prior": 1.779265389461349e-16,
+            "prior": 2.220446049250313e-16,
+            "posterior": 9.845767617232156e-15,
+            "df_total": 3.0151705265155757e-15
+          }
+        },
+        "results": {
+          "rows": 1060,
+          "selected": 146,
+          "max_scaled_error": {
+            "estimate": 1.4765966227514582e-14,
+            "unscaled_se": 1.1102230246251565e-16,
+            "moderated_se": 6.241790918191445e-15,
+            "t": 2.1176303762435943e-14,
+            "p": 1.1046719095020308e-14,
+            "p_bh": 1.2323475573339238e-14,
+            "B": 0.0,
+            "effect_prior": 0.0
+          }
+        }
+      },
+      "short": {
+        "variance": {
+          "rows": 2,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 9.06373154041157e-16,
+            "df_residual": 0.0,
+            "variance": 1.887379141862766e-15,
+            "df_prior": 0.0,
+            "prior": 1.887379141862766e-15,
+            "posterior": 1.887379141862766e-15,
+            "df_total": 0.0
+          }
+        },
+        "results": {
+          "rows": 4,
+          "selected": 0,
+          "max_scaled_error": {
+            "estimate": 2.3869795029440866e-15,
+            "unscaled_se": 1.1102230246251565e-16,
+            "moderated_se": 2.717586211386527e-15,
+            "t": 7.3790913739296e-15,
+            "p": 3.774758283725532e-15,
+            "p_bh": 1.609823385706477e-15,
+            "B": 1.062851191519898e-15,
+            "effect_prior": 3.6443597533016097e-16
+          }
+        },
+        "joint": {
+          "rows": 2,
+          "selected": 0,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 0.0,
+            "F": 1.176836406102666e-14,
+            "p": 4.274358644806853e-15,
+            "p_bh": 4.274358644806853e-15
+          }
+        }
+      },
+      "paired": {
+        "variance": {
+          "rows": 64,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 2.414040626425807e-15,
+            "df_residual": 0.0,
+            "variance": 6.9826796193241515e-15,
+            "df_prior": 3.5346346361217696e-15,
+            "prior": 3.57513304193726e-15,
+            "posterior": 6.9259104566826e-15,
+            "df_total": 1.519261251936762e-15
+          }
+        },
+        "results": {
+          "rows": 64,
+          "selected": 0,
+          "max_scaled_error": {
+            "estimate": 5.10702591327572e-15,
+            "unscaled_se": 1.1102230246251565e-16,
+            "moderated_se": 4.30232480260075e-15,
+            "t": 7.882583474838611e-15,
+            "p": 5.662137425588298e-15,
+            "p_bh": 1.7763568394002505e-15,
+            "B": 1.9671770052230586e-15,
+            "effect_prior": 3.4581916927630867e-15
+          }
+        },
+        "joint": {
+          "rows": 64,
+          "selected": 0,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 1.519261251936762e-15,
+            "F": 1.4061237978023741e-14,
+            "p": 5.662137425588298e-15,
+            "p_bh": 1.7763568394002505e-15
+          }
+        }
+      },
+      "zero_variance": {
+        "variance": {
+          "rows": 64,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 2.414040626425807e-15,
+            "df_residual": 0.0,
+            "variance": 6.9826796193241515e-15,
+            "df_prior": 1.942962204594986e-15,
+            "prior": 1.2212453270876722e-15,
+            "posterior": 4.37538935843921e-15,
+            "df_total": 4.960617837373282e-16
+          }
+        },
+        "results": {
+          "rows": 64,
+          "selected": 0,
+          "max_scaled_error": {
+            "estimate": 5.10702591327572e-15,
+            "unscaled_se": 1.1102230246251565e-16,
+            "moderated_se": 5.0036665543756885e-15,
+            "t": 9.658940314238862e-15,
+            "p": 6.106226635438361e-15,
+            "p_bh": 5.662137425588298e-15,
+            "B": 4.681393577424604e-15,
+            "effect_prior": 9.757581673728028e-15
+          }
+        },
+        "joint": {
+          "rows": 64,
+          "selected": 0,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 4.960617837373282e-16,
+            "F": 1.63202784619898e-14,
+            "p": 6.106226635438361e-15,
+            "p_bh": 5.662137425588298e-15
+          }
+        }
+      },
+      "infinite": {
+        "variance": {
+          "rows": 8,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "df_residual": 0.0,
+            "variance": 1.3322676295501898e-15,
+            "df_prior": 0.0,
+            "prior": 1.3322676295501898e-15,
+            "posterior": 1.3322676295501898e-15,
+            "df_total": 0.0
+          }
+        },
+        "results": {
+          "rows": 16,
+          "selected": 8,
+          "max_scaled_error": {
+            "estimate": 1.9032394707859853e-15,
+            "unscaled_se": 1.1102230246251565e-16,
+            "moderated_se": 2.136381007399825e-15,
+            "t": 6.713997766802523e-16,
+            "p": 5.551115123125783e-17,
+            "p_bh": 5.551115123125783e-17,
+            "B": 5.126916112857994e-16,
+            "effect_prior": 1.457168621652854e-15
+          }
+        },
+        "joint": {
+          "rows": 8,
+          "selected": 8,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 0.0,
+            "F": 2.0301221021717148e-16,
+            "p": 1.2904017555827232e-22,
+            "p_bh": 1.2904017555827232e-22
+          }
+        }
+      },
+      "neuron": {
+        "variance": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 6.677852053009795e-15,
+            "df_residual": 0.0,
+            "variance": 1.7419399256368706e-13,
+            "df_prior": 1.9780180970769218e-16,
+            "prior": 0.0,
+            "posterior": 9.912042296191983e-14,
+            "df_total": 0.0
+          }
+        },
+        "results": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "estimate": 4.729550084903167e-14,
+            "unscaled_se": 5.309564258264223e-15,
+            "moderated_se": 1.587618925213974e-14,
+            "t": 1.8310353233630394e-13,
+            "p": 1.38222766565832e-13,
+            "p_bh": 5.129230373768223e-14,
+            "B": 1.1351316098080804e-14,
+            "effect_prior": 6.938893903907228e-18
+          }
+        },
+        "joint": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 0.0,
+            "F": 3.579934538543213e-13,
+            "p": 1.38222766565832e-13,
+            "p_bh": 5.129230373768223e-14
+          }
+        }
+      },
+      "neuron_java_voom": {
+        "expression": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "Ctrl-4": 4.8823923965622416e-15,
+            "Ctrl-2": 4.769576909080747e-15,
+            "Ctrl-1": 4.765342322437894e-15,
+            "SMS-4": 5.095487284404301e-15,
+            "SMS-3": 4.941620352605249e-15,
+            "SMS-2": 4.952593288841086e-15,
+            "SMS-1": 4.741143299451787e-15
+          }
+        },
+        "weights": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "Ctrl-4": 1.2669348865638144e-13,
+            "Ctrl-2": 1.1999690967872566e-13,
+            "Ctrl-1": 1.8185859739511492e-13,
+            "SMS-4": 1.8185859739511492e-13,
+            "SMS-3": 1.8185859739511492e-13,
+            "SMS-2": 1.1171535563073183e-13,
+            "SMS-1": 1.8185859739511492e-13
+          }
+        },
+        "variance": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "mean": 5.037105542207983e-15,
+            "df_residual": 0.0,
+            "variance": 1.1866314691138723e-13,
+            "df_prior": 1.9780180970769218e-16,
+            "prior": 1.1102230246251565e-16,
+            "posterior": 7.895700589974523e-14,
+            "df_total": 1.8717714850808282e-16
+          }
+        },
+        "results": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "estimate": 5.112577028398846e-14,
+            "unscaled_se": 1.2656542480726785e-14,
+            "moderated_se": 7.827072323607354e-15,
+            "t": 8.43769498715119e-14,
+            "p": 6.039613253960852e-14,
+            "p_bh": 5.750955267558311e-14,
+            "B": 8.104685842379978e-15,
+            "effect_prior": 8.673617379884035e-17
+          }
+        },
+        "joint": {
+          "rows": 36923,
+          "selected": 0,
+          "max_scaled_error": {
+            "df1": 0.0,
+            "df2": 1.8717714850808282e-16,
+            "F": 1.3711254354120683e-13,
+            "p": 6.039613253960852e-14,
+            "p_bh": 5.750955267558311e-14
+          }
+        }
+      }
+    },
+    "limits": "Absolute error divided by max(1, abs(reference)) below 1e-7 for prepared fits and 1e-6 for voom through fit. Exact row order, signs of decisions and NA/Inf status checked. Published adjusted P tolerance is 1e-12.",
+    "warning": "The artificial zero-variance case produces the expected sample variance offset warning in R and Java."
+  },
+  "decisions": {
+    "separate": {
+      "calls": 94296,
+      "by_test": {
+        "G4.wrt.G3": {
+          "up": 13,
+          "down": 21,
+          "unchanged": 31398
+        },
+        "SHH.wrt.G3": {
+          "up": 81,
+          "down": 65,
+          "unchanged": 31286
+        },
+        "SHH.wrt.G4": {
+          "up": 107,
+          "down": 91,
+          "unchanged": 31234
+        }
+      },
+      "max_published_adjusted_error": 4.107825191113079e-15
+    },
+    "global": {
+      "calls": 94296,
+      "by_test": {
+        "G4.wrt.G3": {
+          "up": 19,
+          "down": 46,
+          "unchanged": 31367
+        },
+        "SHH.wrt.G3": {
+          "up": 78,
+          "down": 58,
+          "unchanged": 31296
+        },
+        "SHH.wrt.G4": {
+          "up": 85,
+          "down": 70,
+          "unchanged": 31277
+        }
+      },
+      "max_published_adjusted_error": null
+    },
+    "hierarchical": {
+      "calls": 94296,
+      "by_test": {
+        "G4.wrt.G3": {
+          "up": 18,
+          "down": 43,
+          "unchanged": 31371
+        },
+        "SHH.wrt.G3": {
+          "up": 74,
+          "down": 50,
+          "unchanged": 31308
+        },
+        "SHH.wrt.G4": {
+          "up": 77,
+          "down": 59,
+          "unchanged": 31296
+        }
+      },
+      "max_published_adjusted_error": null
+    }
+  },
+  "negative": {
+    "missing": 3,
+    "negative_weights": 2,
+    "design_order": 2,
+    "negative_lfc": 2,
+    "implicit_threshold": 2,
+    "bad_trend": 2,
+    "bad_terms": 2,
+    "bad_P": 2
+  },
+  "example": {
+    "first_fitted": {
+      "feature": "g1",
+      "test": "change",
+      "estimate": "1.8333333333333348",
+      "unscaled_se": "0.8164965809277261",
+      "moderated_se": "0.31416935745216984",
+      "t": "5.8354937865397885",
+      "p": "0.0013646222118077445",
+      "p_bh": "0.006806535298608038",
+      "B": "-0.48219052756513214",
+      "effect_prior": "41.67119385689084"
+    },
+    "first_threshold": {
+      "feature": "g1",
+      "test": "change",
+      "estimate": "1.8333333333333348",
+      "unscaled_se": "0.8164965809277261",
+      "moderated_se": "0.31416935745216984",
+      "t": "3.9735601292759264",
+      "p": "0.004287230673825188",
+      "p_bh": "0.021506129587954906",
+      "B": "NA",
+      "effect_prior": "NA"
+    },
+    "decisions": [
+      {
+        "feature": "g1",
+        "test": "A",
+        "estimate": "-0.5",
+        "p": "0.001",
+        "screen_bh": "0.008",
+        "adjusted": "0.002",
+        "cutoff": "0.025",
+        "call": "-1"
+      },
+      {
+        "feature": "g1",
+        "test": "B",
+        "estimate": "1.0",
+        "p": "0.021",
+        "screen_bh": "0.008",
+        "adjusted": "0.021",
+        "cutoff": "0.025",
+        "call": "1"
+      },
+      {
+        "feature": "g2",
+        "test": "A",
+        "estimate": "1.0",
+        "p": "0.008",
+        "screen_bh": "0.032",
+        "adjusted": "0.016",
+        "cutoff": "0.025",
+        "call": "1"
+      },
+      {
+        "feature": "g2",
+        "test": "B",
+        "estimate": "-0.1",
+        "p": "0.2",
+        "screen_bh": "0.032",
+        "adjusted": "0.2",
+        "cutoff": "0.025",
+        "call": "0"
+      },
+      {
+        "feature": "g3",
+        "test": "A",
+        "estimate": "-0.2",
+        "p": "0.4",
+        "screen_bh": "0.6666666666666666",
+        "adjusted": "1.0",
+        "cutoff": "0.025",
+        "call": "0"
+      },
+      {
+        "feature": "g3",
+        "test": "B",
+        "estimate": "1.0",
+        "p": "0.5",
+        "screen_bh": "0.6666666666666666",
+        "adjusted": "1.0",
+        "cutoff": "0.025",
+        "call": "0"
+      },
+      {
+        "feature": "g4",
+        "test": "A",
+        "estimate": "1.0",
+        "p": "0.6",
+        "screen_bh": "0.9",
+        "adjusted": "1.0",
+        "cutoff": "0.025",
+        "call": "0"
+      },
+      {
+        "feature": "g4",
+        "test": "B",
+        "estimate": "1.0",
+        "p": "0.9",
+        "screen_bh": "0.9",
+        "adjusted": "1.0",
+        "cutoff": "0.025",
+        "call": "0"
+      }
+    ]
+  }
+}
