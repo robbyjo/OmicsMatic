@@ -1,5 +1,7 @@
 # Fit stratified LD score regression from baseline and target panels
 
+For [standardized conditional coefficients](ldsc-taustar.md), see each trait’s tau-star.tsv with overlap enabled. Check both SE definitions. The P092 script comparison requires 200 block deletes, all 22 chromosomes and a separate target-first model for each annotation.
+
 Use `ldsc-tools partitioned` to estimate SNP heritability and conditional annotation coefficients for one or more munged GWAS. The Java command reads original LDSC score prefixes. Each fit uses all supplied LD columns together and its own SNP intersection. Use [h2-batch](ldsc-h2-batch.md) for one unpartitioned score.
 
 **Check the reference and the result status before interpretation.** Choose matching ancestry, genome build, variant QC, LD-score version, frequency mask, annotations and weights. Supply already computed scores and already harmonized summary statistics. This command does no genotype processing, LD computation, ancestry matching, allele checking or automatic regional exclusions.

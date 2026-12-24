@@ -192,6 +192,34 @@ class LdscStratifiedPanelsTest {
             else checkNumber(category, "enrichment_p", overlap.enrichmentPValues()[j]);
         }
         assertFalse(rows(prefix + "deletes.tsv").isEmpty());
+        var effects = rows(prefix + "tau-star.tsv");
+        assertEquals(3, effects.size());
+        assertEquals("CONSTANT",effects.get(0).get("status"));
+        assertEquals("NA",effects.get(0).get("tau_star"));
+        for (int j = 1; j <= 2; j++) {
+            var r = effects.get(j);
+            double m = counts(all)[0], freq = counts(all)[j]/m;
+            double sd = Math.sqrt(freq * (1 - freq));
+            assertEquals(fit.totalH2() > 0 ? "OK" : "NONPOSITIVE_H2",r.get("status"));
+            assertEquals(trait,r.get("trait"));
+            assertEquals(all ? "all" : "common",r.get("frequency"));
+            checkNumber(r,"sd",sd);
+            checkNumber(r,"rows",ROWS);
+            checkNumber(r,"universe",m);
+            if (fit.totalH2() <= 0) {
+                for (String name : List.of("tau_star","se_fixed","se_ratio")) assertEquals("NA",r.get(name));
+                continue;
+            }
+            checkNumber(r,"tau_star",fit.estimates()[j]*sd*m/fit.totalH2());
+            checkNumber(r,"se_fixed",Math.sqrt(fit.covariance()[j][j])*sd*m/fit.totalH2());
+            boolean supported = true;
+            for (double[] d : fit.deleteValues()) {
+                double total = d[0]*m+d[1]*counts(all)[1]+d[2]*counts(all)[2];
+                supported &= total > 0;
+            }
+            if (supported) checkNumber(r,"se_ratio",Math.sqrt(fit.proportionCovariance()[j][j])*sd/freq);
+            else assertEquals("NA",r.get("se_ratio"));
+        }
     }
 
     @Test void joinsPanelsInGenomeOrderAndUsesTheCompleteCommonReference() throws IOException {

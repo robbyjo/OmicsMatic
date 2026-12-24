@@ -60,8 +60,10 @@ final class LdscStratifiedReport {
                         allocations[j], proportions[j], enrichments[j]);
             }
         }
-        if (model.overlap() != null)
+        if (model.overlap() != null) {
             StratifiedLdscCli.writeOverlap(dir.resolve("overlap.tsv"), ref.names(), model.overlap());
+            LdscTauStatistics.write(dir, ref, model, id, warnings);
+        }
 
         var header = new ArrayList<>(List.of("block","start","end"));
         header.addAll(names);

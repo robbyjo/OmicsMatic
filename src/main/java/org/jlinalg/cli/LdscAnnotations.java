@@ -36,7 +36,7 @@ final class LdscAnnotations {
             return new Value(z, Math.exp(lp), lp);
         }
     }
-    private record Adjusted(double p, double logP) {}
+    record Adjusted(double p, double logP) {}
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h")) {
@@ -98,7 +98,7 @@ final class LdscAnnotations {
 
     // Descending BH step-up minima give tied hypotheses the same adjustment.
     // Keep the log path for underflow and avoid exp(log(p)) at strict decimal cutoffs.
-    private static void adjust(List<Key> keys, Map<Key,Value> values, boolean bh, Map<Key,Adjusted> result) {
+    static void adjust(List<Key> keys, Map<Key,Value> values, boolean bh, Map<Key,Adjusted> result) {
         keys.sort(Comparator.comparingDouble((Key k) -> values.get(k).logP())
                 .thenComparingDouble(k -> values.get(k).p()));
         double logM = Math.log(keys.size());

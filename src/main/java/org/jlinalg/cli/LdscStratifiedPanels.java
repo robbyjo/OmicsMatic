@@ -24,7 +24,8 @@ final class LdscStratifiedPanels {
             --not-m-5-50 true uses .l2.M and all annotation rows, without frequency files.
             Read traits.tsv and WARNINGS.md. SKIP3 restore missing files. FAIL2 review input order,
             M and design rank. Retry in a new directory. Only OK traits have coefficient tables.
-            See docs/literature/ldsc-stratified-panels.md.
+            With overlap, tau-star.tsv gives standardized conditional effects and two SE definitions.
+            See docs/literature/ldsc-stratified-panels.md and docs/literature/ldsc-taustar.md.
             """;
     private static final Set<String> OPTIONS = Set.of("traits", "ref-ld", "ref-ld-chr", "w-ld", "w-ld-chr",
             "overlap-annot", "frqfile", "frqfile-chr", "not-m-5-50", "m", "n-blocks", "intercept-h2",

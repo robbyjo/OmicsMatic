@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Compare standardized S-LDSC effects](ldsc-taustar.md). Use tau-star.tsv for full-fit effects. P092 Figure 6 and its public scripts differ in test direction and the scope of multiple testing. Use ldsc-tools tau-star to see both decisions.
+
 [REMETA quantitative gene tests](remeta-score.md) now pool HTPv4 scores and signed LD across independent cohorts. Verify allele order, missing correlations and family coverage. Use the default HTP precision when comparing with the original merge.
 
 For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-joint.md), select one exact source bin. Check retained masks when rank decreases. Tied pivots can change SBAT and GENE_P.

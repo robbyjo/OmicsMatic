@@ -6,7 +6,8 @@ import java.util.*;
 import static org.jlinalg.cli.LdscStratifiedPlan.*;
 
 /** Accumulate A' A over the frequency-selected reference, independent of GWAS coverage. */
-record LdscStratifiedAnnotations(long universe, double[][] products, boolean binary) {
+record LdscStratifiedAnnotations(long universe, double[][] products, boolean binary,
+                                 LdscTauStatistics.Reference moments) {
     static LdscStratifiedAnnotations load(LdscStratifiedPlan plan, Inputs inputs,
             List<List<String>> labels, double[] m, int[] keep, long[] positions,
             Map<String,Integer> ids, Map<String,Object> meta, List<String> warnings) throws IOException {
@@ -53,6 +54,7 @@ record LdscStratifiedAnnotations(long universe, double[][] products, boolean bin
                         if (table != first) table.align(first);
                         for (int j = 0; j < table.data.length; j++) row[col++] = table.get(j);
                     }
+                    sums.chromosome((int)(first.locus >>> 32), row);
                     if (freq != null) {
                         freq.align(first);
                         double f = freq.get(0);
@@ -69,7 +71,7 @@ record LdscStratifiedAnnotations(long universe, double[][] products, boolean bin
                 + " LD markers from the full annotations. Check panel and build");
         meta.put("annotation_rows", total);
         meta.put("eligible_annotation_rows", sums.universe);
-        return sums.finish(m, warnings);
+        return sums.finish(m, warnings, !plan.all());
     }
 
     /** Only nonzero annotation pairs need multiplication. Retain compensation for dense scores. */
@@ -78,10 +80,13 @@ record LdscStratifiedAnnotations(long universe, double[][] products, boolean bin
         final double[] sums, correction, magnitude;
         final boolean[] binary;
         final double[][] products, error;
+        final LdscTauStatistics.Moments eligible;
+        final LdscTauStatistics.Moments[] chromosomes = new LdscTauStatistics.Moments[23];
         long universe;
 
         Accumulator(int width, int[] keep) {
             this.keep = keep;
+            eligible = new LdscTauStatistics.Moments(keep.length);
             active = new int[keep.length];
             sums = new double[width];
             magnitude = new double[width];
@@ -99,7 +104,13 @@ record LdscStratifiedAnnotations(long universe, double[][] products, boolean bin
             a[j] = next;
         }
 
+        void chromosome(int chr, double[] values) {
+            if (chromosomes[chr] == null) chromosomes[chr] = new LdscTauStatistics.Moments(keep.length);
+            chromosomes[chr].add(values, keep);
+        }
+
         void add(double[] values) {
+            eligible.add(values, keep);
             universe++;
             for (int j = 0; j < values.length; j++) {
                 double v = values[j];
@@ -120,7 +131,7 @@ record LdscStratifiedAnnotations(long universe, double[][] products, boolean bin
             }
         }
 
-        LdscStratifiedAnnotations finish(double[] m, List<String> warnings) throws IOException {
+        LdscStratifiedAnnotations finish(double[] m, List<String> warnings, boolean common) throws IOException {
             if (universe == 0) throw new IOException("No annotation variants survived the frequency mask");
             for (int j = 0; j < m.length; j++) {
                 double tolerance = binary[j] ? 0 : 1e-7 * Math.max(1, magnitude[j]);
@@ -144,7 +155,8 @@ record LdscStratifiedAnnotations(long universe, double[][] products, boolean bin
                         + "Check the annotation units and use the coefficient and its standard error.");
                 break;
             }
-            return new LdscStratifiedAnnotations(universe, products, discrete);
+            return new LdscStratifiedAnnotations(universe, products, discrete,
+                    LdscTauStatistics.reference(eligible, chromosomes, keep.length, common));
         }
     }
 }
