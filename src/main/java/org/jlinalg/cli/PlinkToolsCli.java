@@ -253,7 +253,7 @@ final class PlinkToolsCli {
                 error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task quantitative --help.");
                 return 2;
             }
-            if (nativeGlm && java.util.Arrays.asList(args).contains("glm")) {
+            if (!dosage && nativeGlm && java.util.Arrays.asList(args).contains("glm")) {
                 error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task glm --help.");
                 return 2;
             }

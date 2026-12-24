@@ -26,6 +26,25 @@ final class PlinkDosageCohort {
 
     static Info prepare(Path psam, Path cohort, Path dir, String model, String coding,
                         String covariates, List<String> warnings) throws IOException {
+        return prepare(samples(psam), cohort, dir, model, coding, covariates, warnings, null);
+    }
+
+    static PlinkStrata.Panel nativePanel(List<PlinkGlmInputs.Id> ids, Path cohort, Path dir, String model,
+                                         String coding, String covariates, List<String> warnings) throws IOException {
+        var samples = new LinkedHashMap<Id,Values>();
+        for (var sample : ids) {
+            var key = id(sample.fid(), sample.iid(), samples.size() + 1);
+            if (samples.containsKey(key)) throw new IOException("Duplicate genotype FID/IID");
+            samples.put(key, null);
+        }
+        var rows = new ArrayList<PlinkStrata.Row>();
+        Info info = prepare(samples, cohort, dir, model, coding, covariates, warnings, rows);
+        return new PlinkStrata.Panel("TRAIT", "TRAIT", info.covariates().size(), rows);
+    }
+
+    private static Info prepare(LinkedHashMap<Id,Values> samples, Path cohort, Path dir, String model,
+                                String coding, String covariates, List<String> warnings,
+                                List<PlinkStrata.Row> rows) throws IOException {
         if (!Set.of("linear","logistic","firth","firth-fallback").contains(model))
             throw new IOException("Choose linear, logistic, firth or firth-fallback");
         boolean binary = !model.equals("linear");
@@ -37,17 +56,20 @@ final class PlinkDosageCohort {
         var aliases = new ArrayList<String>();
         for (int j = 0; j < names.size(); j++) aliases.add("C" + (j+1));
 
-        var samples = samples(psam);
         join(cohort, samples, names, coding);
         int absent = 0, incomplete = 0, cases = 0;
         double min = Double.POSITIVE_INFINITY, max = Double.NEGATIVE_INFINITY;
+        int index = -1;
         for (Values v : samples.values()) {
+            index++;
             if (v == null) absent++;
             else if (Double.isNaN(v.trait) || !v.missing.isEmpty()) incomplete++;
             else {
                 min = Math.min(min, v.trait);
                 max = Math.max(max, v.trait);
                 if (binary && v.trait == 2) cases++;
+                if (rows != null)
+                    rows.add(new PlinkStrata.Row(index, "TRAIT", binary ? v.trait - 1 : v.trait, v.covariates));
             }
         }
         int used = samples.size() - absent - incomplete;
@@ -58,7 +80,7 @@ final class PlinkDosageCohort {
                                          : "Require variation in the linear trait among complete samples");
         write(dir, samples, aliases, binary, "NOT_IN_COHORT");
         if (absent + incomplete > 0)
-            warnings.add("WARNING. Excluded " + absent + " PSAM samples absent from the cohort and " + incomplete
+            warnings.add("WARNING. Excluded " + absent + " genotype samples absent from the cohort and " + incomplete
                     + " samples missing a trait or selected covariate. Review sample-ledger.tsv and confirm eligibility.");
         return new Info(samples.size(), used, cases, List.copyOf(aliases));
     }

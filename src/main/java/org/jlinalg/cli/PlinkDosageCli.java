@@ -23,7 +23,10 @@ final class PlinkDosageCli {
         Java score-combine: --parts TSV --scope autosomes|subset --standardize sample|population|none
           [--pcs TSV] Adjust summed scores for supplied PCs before standardization.
           Supply CHR DIRECTORY for completed score operations. See docs/literature/plink-score.md.
-        Original PLINK 2 operations require --home SEALED_HOME or JLINALG_PLINK_HOME
+        Java glm: add --engine native for VCF DS/GP or BGEN. Effects count ALT (omit-ref).
+          No PLINK installation or runtime options. See docs/literature/plink-dosage-native.md.
+        Original PLINK 2 operations (default, glm accepts --engine plink2) require --home SEALED_HOME
+        or JLINALG_PLINK_HOME
         and one panel: --pfile PREFIX | --vcf VCF --dosage DS|GP |
                        --bgen BGEN --ref-mode ref-first|ref-last [--sample SAMPLE]
           glm: --cohort TSV --model linear|logistic|firth|firth-fallback
@@ -49,7 +52,7 @@ final class PlinkDosageCli {
     private static final Map<String,Set<String>> EXTRA = Map.of(
             "score",Set.of("weights","chromosome","model-id","missing","absent","ambiguous","mhc"),
             "score-combine",Set.of("parts","scope","standardize","pcs"),
-            "glm",Set.of("cohort","model","binary-coding","covariates","profile","contrasts","missing"),
+            "glm",Set.of("engine","cohort","model","binary-coding","covariates","profile","contrasts","missing"),
             "ld",Set.of("stat","allele-order"),
             "clump",Set.of("profile","association","ld-mode","clump-p1","clump-p2","clump-r2","clump-kb"),
             "cohort-qc",Set.of("summary","cases","controls"));
@@ -170,31 +173,44 @@ final class PlinkDosageCli {
                 if (o.containsKey("contrasts") && (p107 || required(o, "model").equals("linear")))
                     throw new IOException("Multiple dosage contrasts require a binary model and the standard profile");
             }
-            String home = o.getOrDefault("home",System.getenv("JLINALG_PLINK_HOME"));
-            if (home == null || home.isBlank()) throw new PlinkRuntime.Unavailable("No PLINK runtime home supplied",null);
-            runtime = new PlinkRuntime(Path.of(home),"plink2",dir,manifest);
-            prepare();
-            Path base = Path.of(prefix);
-            if (!base.isAbsolute()) base = dir.resolve(base);
-            var markers = PlinkDosageReports.markers(Path.of(base+".pvar"),op.equals("glm") && p107);
-            manifest.put("autosomal_markers",markers.size());
-            switch (op) {
-                case "score" -> score(Path.of(base+".psam"),markers);
-                case "glm" -> glm(Path.of(base+".psam"),markers);
-                case "ld" -> ld(markers);
-                case "clump" -> clump(markers);
-                default -> throw new AssertionError();
-            }
-            runtime.verify();
-            if (!o.containsKey("pfile")) {
-                // Retain reports and logs. The imported copy is reproducible from its pinned source.
-                for (String ext : List.of(".pgen",".pgen.pgi",".pvar",".psam"))
-                    Files.deleteIfExists(dir.resolve("imported"+ext));
+            if ("native".equals(o.get("engine"))) {
+                for (var name : List.of("pfile","home","threads","timeout-seconds","memory-mib"))
+                    if (o.containsKey(name)) throw new IOException("--" + name + " requires --engine plink2");
+                PlinkNativeDosage.run(o, file("cohort"), o.containsKey("vcf") ? file("vcf") : file("bgen"),
+                        o.containsKey("sample") ? file("sample") : null, p107, dir, manifest, warnings);
+            } else {
+                if (!"plink2".equals(o.getOrDefault("engine","plink2")))
+                    throw new IOException("Select --engine native or plink2 for dosage GLM");
+                upstream(op);
             }
         }
         for (var input : pins.values()) {
             input.check();
             if (!hash(input.path()).equals(input.sha256())) throw new IOException("Input changed during analysis " + input.path());
+        }
+    }
+
+    private void upstream(String op) throws Exception {
+        String home = o.getOrDefault("home",System.getenv("JLINALG_PLINK_HOME"));
+        if (home == null || home.isBlank()) throw new PlinkRuntime.Unavailable("No PLINK runtime home supplied",null);
+        runtime = new PlinkRuntime(Path.of(home),"plink2",dir,manifest);
+        prepare();
+        Path base = Path.of(prefix);
+        if (!base.isAbsolute()) base = dir.resolve(base);
+        var markers = PlinkDosageReports.markers(Path.of(base+".pvar"),op.equals("glm") && p107);
+        manifest.put("autosomal_markers",markers.size());
+        switch (op) {
+            case "score" -> score(Path.of(base+".psam"),markers);
+            case "glm" -> glm(Path.of(base+".psam"),markers);
+            case "ld" -> ld(markers);
+            case "clump" -> clump(markers);
+            default -> throw new AssertionError();
+        }
+        runtime.verify();
+        if (!o.containsKey("pfile")) {
+            // Retain reports and logs. The imported copy is reproducible from its pinned source.
+            for (String ext : List.of(".pgen",".pgen.pgi",".pvar",".psam"))
+                Files.deleteIfExists(dir.resolve("imported"+ext));
         }
     }
 
