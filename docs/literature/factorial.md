@@ -1,5 +1,7 @@
 # Two-factor ANOVA, marginal comparisons and compact letters
 
+For incomplete visits, crossed experiments or comparisons from a random-intercept model, see [mixed models and follow-up tests](factorial-mixed.md).
+
 Use `factorial` on a complete, numeric table. The analysis runs in Java. Select the design from the study protocol before looking at significance. Record what makes an observation independent and how the rows were matched. Keep the input, command and output together.
 
 **Check the exit code and read WARNINGS.md.**

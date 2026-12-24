@@ -18,10 +18,15 @@ final class FactorialCli {
                          [--compare none|cells|A|B|A-within-B|B-within-A] [--adjust METHOD] [--alpha 0.05]
               repeated   subject, A, B, value. Fixed group A with repeated factor B per subject.
                          [--correction gg|none]  Requires complete blocks. Omnibus tests only.
+              mixed      subject, A, B, value. Random intercept REML for observed visits. NA allowed.
+                         [--design matched|block] [--df satterthwaite|kenward-roger|legacy] [--boundary fail|legacy]
+                         [--compare none|A|B|A-within-B|B-within-A|cells] [--family separate|joint]
+                         [--posthoc model|observed-welch] [--alpha 0.05] [--adjust METHOD]
+                         Also supports holm / holm-sidak. See docs/literature/factorial-mixed.md.
               contrasts  level, estimate. Supply a square named --covariance FILE plus --df NUMBER.
                          [--adjust METHOD] [--alpha 0.05]  Use estimates on a common fitted scale.
               letters    level and a symmetric matrix of adjusted p-values. Diagonal 1. [--alpha 0.05]
-            METHOD is tukey (default), sidak, bonferroni or none. Use complete tab-separated files.
+            METHOD is tukey (default), sidak, bonferroni or none. Use tab-separated files. Only mixed permits missing responses.
             See docs/literature/factorial.md. Read WARNINGS.md. SKIP3 means restore the missing file.
             FAIL2 means fix the input or options. Retry in a fresh output directory.
             """;
@@ -36,12 +41,15 @@ final class FactorialCli {
             var options=new HashSet<>(Set.of("input","out"));
             options.addAll(switch (mode) {
                 case "ordinary" -> Set.of("model","ss","compare","adjust","alpha");
+                case "mixed" -> Set.of("compare","alpha","adjust","design","df","boundary","posthoc","family");
                 case "repeated" -> Set.of("correction");
                 case "contrasts" -> Set.of("covariance","df","adjust","alpha");
                 case "letters" -> Set.of("alpha");
-                default -> throw new IllegalArgumentException("Choose ordinary, repeated, contrasts or letters");
+                default -> throw new IllegalArgumentException("Choose ordinary, repeated, mixed, contrasts or letters");
             });
-            var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),options);
+            String[] local=Arrays.stream(args).skip(1).filter(a->!a.equals("--no-config") && !a.equals("--no-log"))
+                    .toArray(String[]::new);
+            var opts=FollowupSupport.options(local,options);
             return VariantScoreAnalysis.execute("factorial",mode,opts,out,err,(dir,meta,warnings)->{
                 Pin file=input(opts,"input");
                 meta.put("input_sha256",file.sha256());
@@ -49,6 +57,7 @@ final class FactorialCli {
                 if (!(alpha>0 && alpha<1)) throw new IOException("Choose alpha strictly between zero and one");
                 String adjust=opts.getOrDefault("adjust","tukey");
                 switch (mode) {
+                    case "mixed" -> MixedFactorial.run(file.path(),dir,opts,meta,warnings,alpha);
                     case "repeated" -> repeated(file.path(),dir,opts,meta,warnings);
                     case "ordinary" -> ordinary(file.path(),dir,opts,meta,warnings,alpha,adjust);
                     case "contrasts" -> contrasts(file.path(),dir,opts,meta,warnings,alpha,adjust);
