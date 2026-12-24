@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Screen pairwise IBD in Java](plink-genome.md) with `plink-tools --task genome`. Choose the PI_HAT cutoff and boundary explicitly. Check unresolved pairs before deciding which samples to keep. Use [KING](plink-king.md) separately for kinship thresholds.
+
 [Estimate univariate LDSC heritability in Java](ldsc-h2-batch.md) with `ldsc-tools h2-batch`. Supply one trait list and a shared LD panel. Each GWAS keeps its own SNP intersection. Review `traits.tsv`, `WARNINGS.md` and the requested scale before interpreting `estimates.tsv`.
 
 [Fit case-control REGENIE predictions in Java](regenie-bt-fit.md) with `regenie-tools --method bt-fit-java`. Declare control and case codes. Verify `folds.tsv` for the 5,000-person cutoff and inspect held-out loss in `cv.tsv`. Pass the fit to `bt-java --model FIT`. Review the Firth differences before using corrected estimates.

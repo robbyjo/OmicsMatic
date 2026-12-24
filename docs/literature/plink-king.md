@@ -1,5 +1,7 @@
 # Screen human samples for relatedness with KING-robust
 
+For PLINK 1.9 genome-wide IBD and PI_HAT thresholds, use the [native genome command](plink-genome.md). Keep the two estimators and their cutoffs separate.
+
 Use `plink-tools --task king` to compute kinship from a human autosomal PLINK 1 binary fileset. It runs in Java with no installed KING or PLINK runtime. Start with harmonized, diploid, biallelic hard calls. Select a cohort and an appropriate marker panel before screening. The command uses every BIM row and rejects chromosomes outside 1–22. It does no strand alignment, imputation, ancestry inference, filtering or LD pruning. Check missingness and repeated or highly correlated markers before interpreting the estimates.
 
 **Read WARNINGS.md and analysis-status.json before using any output.** A flag indicates a comparison to a cutoff. Review genotype quality, joint coverage and the intended population before treating a flag as evidence of a relationship. The [PLINK 2 documentation](https://www.cog-genomics.org/plink/2.0/distance#king) discusses the effect of differing parental ancestries on these estimates. Protect individual-level reports.
