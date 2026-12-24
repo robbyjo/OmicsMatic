@@ -16,6 +16,14 @@ def records(name):
 
 
 class CatalogHandoverTest(unittest.TestCase):
+    def test_pending_filter_counts(self):
+        text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
+        pending = [line for line in text.splitlines() if line.startswith("**Pending work.**")]
+        self.assertEqual(len(pending), 1)
+        statuses = [r["project_status"] for r in records("implementation-status.tsv")]
+        for status in ("missing", "needs-project-review"):
+            self.assertIn(f"`--status {status}` for {statuses.count(status)} ", pending[0])
+
     def test_skipped_operations_and_studies(self):
         text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
         section = text.split("## Skipped analyses for 24 December 2026\n", 1)[1].split("\n## ", 1)[0]

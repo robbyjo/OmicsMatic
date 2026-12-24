@@ -266,7 +266,7 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 [Review GC-FID trace integration for R049](chemstation.md). Check reported denominators, overlapping peaks and class assignments before profiling. The paired instrument files are public validation examples. The original participant chromatograms are unavailable.
 
-**Pending work.** Filter with `--status missing` for 11 labels or `--status needs-project-review` for 8 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+**Pending work.** Filter with `--status missing` for 10 labels or `--status needs-project-review` for 8 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
 
 ## Skipped analyses for 24 December 2026
 
