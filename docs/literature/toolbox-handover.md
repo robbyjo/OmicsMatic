@@ -1,5 +1,6 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Scan multiple quantitative traits](plink-quantitative.md) with native PLINK models. Choose whether to rank the original trait or adjusted residuals, and specify each predictor set. Check withheld tests before pooled FDR correction.
 [Plot model coefficients](jtools.md) with the new native `jtools plot-summs` command. Check the model scale, reference categories and selected terms. The P137 profiles require mean coefficients and standard errors.
 [Test weighted group effects](group-effects.md) with `r-stats group-anova` or check published coefficients with `r-stats group-summary`. See the R033 comparison before choosing sample counts.
 [Estimate two-dimensional densities](mass-kde2d.md) with native Java. For P051 choose the display or core rule and compare nearest and bilinear assignment. The public measurement check uses different coordinates from the published maps.

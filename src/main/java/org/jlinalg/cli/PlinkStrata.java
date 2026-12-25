@@ -255,28 +255,14 @@ final class PlinkStrata {
             }
             i++;
         }
-        List<double[]> q;
-        try { q = RegenieQt.basis(Arrays.asList(cov), n); }
-        catch (IOException rank) { throw new IOException("CHECK_COVARIATE_RANK_OR_SCALE", rank); }
+        var q = basis(cov, n);
+        if (model.equals("linear")) return linear(y, g, q);
         // Partial out the nuisance span without rescaling g. The coefficient and
         // its SE stay on the original per-copy scale, also for penalized fits.
         remove(g, q);
         double gg = dot(g, g);
         if (!(gg > n * 1e-20)) throw new IOException("CONSTANT_OR_DEPENDENT_GENOTYPE");
         int k = q.size() + 1;
-        if (model.equals("linear")) {
-            double spread = 0;
-            for (double value : y) spread = Math.max(spread, Math.abs(value - y[0]));
-            remove(y, q);
-            double b = dot(g, y) / gg;
-            double total = dot(y, y);
-            if (!(Math.sqrt(total) > 1e-12 * spread)) throw new IOException("TRAIT_IN_NUISANCE_SPAN");
-            for (int j = 0; j < n; j++) y[j] -= b*g[j];
-            double rss = dot(y, y);
-            if (!(rss > total * 1e-24)) throw new IOException("NO_RESIDUAL_VARIANCE");
-            return estimate(model, b, Math.sqrt(rss / (n-k) / gg), n-k);
-        }
-
         double[][] x = q.toArray(new double[k][]);
         x[k-1] = g;
         if (!model.equals("firth")) {
@@ -332,6 +318,34 @@ final class PlinkStrata {
             orthogonal.add(v);
         }
         return 1 / length;
+    }
+
+    static List<double[]> basis(double[][] cov, int n) throws IOException {
+        List<double[]> q;
+        try { q = RegenieQt.basis(Arrays.asList(cov), n); }
+        catch (IOException rank) { throw new IOException("CHECK_COVARIATE_RANK_OR_SCALE", rank); }
+        return q;
+    }
+
+    // Both vectors are scratch space. Reusing a basis is valid only on the same rows.
+    static Estimate linear(double[] y, double[] g, List<double[]> q) throws IOException {
+        int n = y.length;
+        // Partial out the nuisance span without rescaling g. The coefficient and
+        // its SE stay on the original per-copy scale, also for penalized fits.
+        remove(g, q);
+        double gg = dot(g, g);
+        if (!(gg > n * 1e-20)) throw new IOException("CONSTANT_OR_DEPENDENT_GENOTYPE");
+        int k = q.size() + 1;
+        double spread = 0;
+        for (double value : y) spread = Math.max(spread, Math.abs(value - y[0]));
+        remove(y, q);
+        double b = dot(g, y) / gg;
+        double total = dot(y, y);
+        if (!(Math.sqrt(total) > 1e-12 * spread)) throw new IOException("TRAIT_IN_NUISANCE_SPAN");
+        for (int j = 0; j < n; j++) y[j] -= b*g[j];
+        double rss = dot(y, y);
+        if (!(rss > total * 1e-24)) throw new IOException("NO_RESIDUAL_VARIANCE");
+        return estimate("linear", b, Math.sqrt(rss / (n-k) / gg), n-k);
     }
 
     private static void remove(double[] v, List<double[]> q) {

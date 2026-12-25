@@ -23,26 +23,38 @@ final class PlinkQuantitative {
 
     static final Set<String> ALLOWED = Set.of("task", "engine", "cohort", "model", "covariates",
             "transform", "rank-method", "missing", "bfile", "genome-build", "condition-list",
-            "initial-p", "conditional-p", "max-steps", "out", "options-file");
+            "initial-p", "conditional-p", "max-steps", "out", "options-file", "trait-covariates",
+            "adjust", "associations", "total-tests");
     static final String HELP = """
-        plink-tools --task quantitative --engine native --model no-snp|prepare|scan|stepwise
+        plink-tools --task quantitative --engine native --model no-snp|prepare|scan|stepwise|scan-all|stepwise-all
           --cohort TRAITS.tsv --covariates age,sex,pc1|none --missing exclude|error
-          --transform none|log|residual-int|log-residual-int [--rank-method midpoint|blom]
+          --transform none|log|residual-int|log-residual-int|trait-int [--rank-method midpoint|blom]
           [--bfile PREFIX --genome-build GRCh37|GRCh38] [--condition-list IDS.txt]
           [--initial-p 5e-8 --conditional-p 1e-6 --max-steps 10] --out NEW
+          [--trait-covariates MAP.tsv] [--adjust global-bh]
+        plink-tools --task quantitative --engine native --model adjust
+          --associations TESTS.tsv [--total-tests N] --out NEW
         TSV order is fid, iid, declared numeric covariates, then quantitative traits.
         no-snp reports joint covariate tests. prepare writes fixed rank-normalized residuals.
         scan and stepwise take a single trait and an autosomal PLINK BED set.
+        scan-all and stepwise-all analyze each trait independently from the same BED set.
+        Optional MAP columns are trait and covariates (ordered subset or none).
+        trait-int ranks before joint regression. residual-int ranks covariate residuals.
+        Global BH pools reportable scan-all tests only. For published tables supply trait,
+        id and p to adjust. Use --total-tests only for a known leading subset.
         stepwise selects one lead per round over the entire input, using strict P thresholds.
         Use one defined search region per run. Check rounds.tsv, issues.tsv and WARNINGS.md.
         See docs/literature/plink-quantitative.md for models and validation.
         """;
 
-    private record Person(PlinkGlmInputs.Id id, int index, double[] cov, double[] traits) {}
-    private record Data(List<Person> people, List<String> cov, List<String> traits) {}
-    private record Plan(String model, String transform, String rank, String missing,
+    record Person(PlinkGlmInputs.Id id, int index, double[] cov, double[] traits) {}
+    record Data(List<Person> people, List<String> cov, List<String> traits) {}
+    record Plan(String model, String transform, String rank, String missing,
                         double initial, double conditional, int steps) {
-        boolean scan() { return model.equals("scan") || model.equals("stepwise"); }
+        boolean batch() { return model.endsWith("-all"); }
+        boolean forward() { return model.startsWith("stepwise"); }
+        boolean scan() { return model.startsWith("scan") || forward(); }
+        boolean beforeFit() { return transform.equals("trait-int"); }
         boolean rankFirst() { return transform.endsWith("-int"); }
     }
 
@@ -56,24 +68,30 @@ final class PlinkQuantitative {
         PlinkToolsCli.validateOptions(o, ALLOWED);
         if (!required(o, "engine").equals("native")) throw new IOException("Use --engine native");
         String model = required(o, "model"), transform = required(o, "transform"), missing = required(o, "missing");
-        if (!Set.of("no-snp", "prepare", "scan", "stepwise").contains(model))
-            throw new IOException("Choose --model no-snp, prepare, scan or stepwise");
-        if (!Set.of("none", "log", "residual-int", "log-residual-int").contains(transform))
+        if (!Set.of("no-snp", "prepare", "scan", "stepwise", "scan-all", "stepwise-all").contains(model))
+            throw new IOException("Choose --model no-snp, prepare, scan, stepwise, scan-all, stepwise-all or adjust");
+        if (!Set.of("none", "log", "residual-int", "log-residual-int", "trait-int").contains(transform))
             throw new IOException("Choose a supported --transform");
         if (!Set.of("error", "exclude").contains(missing)) throw new IOException("Specify --missing error or exclude");
+        if (o.containsKey("associations") || o.containsKey("total-tests"))
+            throw new IOException("Use --associations and --total-tests only with --model adjust");
+        if (!model.endsWith("-all") && (o.containsKey("trait-covariates") || transform.equals("trait-int")))
+            throw new IOException("Use --trait-covariates and trait-int only in scan-all or stepwise-all");
+        if (o.containsKey("adjust") && !(model.equals("scan-all") && "global-bh".equals(o.get("adjust"))))
+            throw new IOException("Use --adjust global-bh only in scan-all. Stepwise tests are selected adaptively");
         boolean rank = transform.endsWith("-int");
         if (rank != o.containsKey("rank-method") || rank && !Set.of("midpoint", "blom").contains(o.get("rank-method")))
-            throw new IOException("Supply --rank-method midpoint or blom only with residual normalization");
+            throw new IOException("Supply --rank-method midpoint or blom only with rank normalization");
         if (model.equals("no-snp") && rank)
             throw new IOException("For no-snp on residual ranks, run prepare first and supply transformed traits with --transform none");
         if (model.equals("prepare") && !rank) throw new IOException("Use residual-int or log-residual-int for prepare");
         if (o.containsKey("condition-list") && model.equals("prepare"))
             throw new IOException("Use conditions in a scan or an unranked no-snp fit");
-        boolean bed = model.equals("scan") || model.equals("stepwise") || o.containsKey("condition-list");
+        boolean bed = model.startsWith("scan") || model.startsWith("stepwise") || o.containsKey("condition-list");
         if (bed != o.containsKey("bfile") || bed != o.containsKey("genome-build")
                 || bed && !Set.of("GRCh37", "GRCh38").contains(o.get("genome-build")))
             throw new IOException("Provide --bfile and --genome-build GRCh37 or GRCh38 only for genotype analyses");
-        boolean forward = model.equals("stepwise");
+        boolean forward = model.startsWith("stepwise");
         for (String key : List.of("initial-p", "conditional-p", "max-steps"))
             if (forward != o.containsKey(key)) throw new IOException("Set --" + key + " only for stepwise");
         int steps = forward ? Integer.parseInt(required(o, "max-steps")) : 0;
@@ -85,11 +103,15 @@ final class PlinkQuantitative {
     static int run(PlinkToolsCli.Parsed parsed, PrintStream out, PrintStream err) {
         var o = parsed.options();
         return VariantScoreAnalysis.execute("plink-tools", "quantitative", o, out, err, (dir, manifest, warnings) -> {
+            if ("adjust".equals(o.get("model"))) {
+                PlinkGlobalBh.adjust(o, parsed.recipeSha256(), dir, manifest, warnings);
+                return;
+            }
             Plan plan = plan(o);
             var cov = PlinkGlmInputs.covariates(required(o, "covariates"));
             if (cov.size() > 64) throw new IOException("At most 64 covariates");
             var files = new LinkedHashMap<String,Path>();
-            for (String key : List.of("cohort", "condition-list", "options-file"))
+            for (String key : List.of("cohort", "condition-list", "options-file", "trait-covariates"))
                 if (o.containsKey(key)) files.put(key, Path.of(required(o, key)));
             Path prefix = o.containsKey("bfile") ? Path.of(required(o, "bfile")) : null;
             if (prefix != null) for (String ext : List.of("bed", "bim", "fam")) files.put(ext, Path.of(prefix + "." + ext));
@@ -100,6 +122,7 @@ final class PlinkQuantitative {
                 long limit = switch (entry.getKey()) {
                     case "bed" -> 8L << 30;
                     case "bim", "fam" -> 1L << 30;
+                    case "trait-covariates" -> 40L << 20;
                     case "cohort" -> 256L << 20;
                     default -> 1L << 20;
                 };
@@ -138,7 +161,8 @@ final class PlinkQuantitative {
                     manifest.put("initial_conditions", List.copyOf(ids));
                 }
                 Data data = read(files.get("cohort"), cov, bed, plan);
-                analyze(dir, plan, data, fixed, bed, files.get("bim"), manifest, warnings);
+                int[][] selected = mapping(files.get("trait-covariates"), data);
+                analyze(dir, plan, data, selected, fixed, bed, files.get("bim"), manifest, warnings, o.containsKey("adjust"));
             }
             PlinkGlmInputs.verify(files, hashes);
         });
@@ -164,8 +188,8 @@ final class PlinkQuantitative {
                 if (!name.matches("[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}") || !distinct.add(name))
                     throw new IOException("Require unique simple column names");
             var traits = names.subList(offset, names.size());
-            if (traits.size() > 4096 || plan.scan() && traits.size() != 1)
-                throw new IOException("Supply one trait for scan or stepwise, up to 4096 for prepare or no-snp");
+            if (traits.size() > 4096 || plan.scan() && !plan.batch() && traits.size() != 1)
+                throw new IOException("Supply one trait for scan or stepwise, up to 4096 for batch models");
             var seen = new HashSet<PlinkGlmInputs.Id>();
             for (String line; (line = PlinkGlmInputs.line(input, 1 << 20)) != null;) {
                 if (people.size() >= 100000 || (people.size()+1L) * names.size() > 8000000)
@@ -193,8 +217,46 @@ final class PlinkQuantitative {
         }
     }
 
-    private static void analyze(Path dir, Plan plan, Data data, LinkedHashMap<String,double[]> fixed,
-            PlinkBedDataset bed, Path bim, Map<String,Object> manifest, List<String> warnings) throws Exception {
+    private static int[][] mapping(Path path, Data data) throws IOException {
+        int[][] map = new int[data.traits.size()][];
+        if (path == null) {
+            int[] all = java.util.stream.IntStream.range(0, data.cov.size()).toArray();
+            Arrays.fill(map, all);
+            return map;
+        }
+        try (var rows = PlinkGlmInputs.limited(path, 40L << 20)) {
+            if (!"trait\tcovariates".equals(PlinkGlmInputs.line(rows, 16384)))
+                throw new IOException("Use a trait and covariates TSV header for --trait-covariates");
+            for (String line; (line = PlinkGlmInputs.line(rows, 16384)) != null;) {
+                String[] fields = line.split("\t", -1);
+                int t = data.traits.indexOf(fields[0]);
+                if (fields.length != 2 || t < 0 || map[t] != null)
+                    throw new IOException("List each cohort trait exactly once in --trait-covariates");
+                var names = PlinkGlmInputs.covariates(fields[1]);
+                int[] indices = new int[names.size()];
+                for (int i = 0; i < indices.length; i++) {
+                    indices[i] = data.cov.indexOf(names.get(i));
+                    if (indices[i] < 0 || i > 0 && indices[i] <= indices[i-1])
+                        throw new IOException("Use a subset of --covariates in header order or none for " + fields[0]);
+                }
+                map[t] = indices;
+            }
+        }
+        for (int j = 0; j < map.length; j++) if (map[j] == null)
+            throw new IOException("Missing covariate mapping for " + data.traits.get(j));
+        return map;
+    }
+
+    private static double[] normalize(double[] values, String rank) {
+        for (int i = 0; i < values.length; i++) if (values[i] == 0) values[i] = 0.0;
+        return rank.equals("blom") ? OmicsTransforms.rankInverseNormal().apply(values)
+                : GenesisRankNormalisation.normalize(values,
+                        new GenesisRankNormalisation.Limits(values.length, 65536L+512L*values.length)).scores();
+    }
+
+    private static void analyze(Path dir, Plan plan, Data data, int[][] selected, LinkedHashMap<String,double[]> fixed,
+            PlinkBedDataset bed, Path bim, Map<String,Object> manifest, List<String> warnings, boolean adjust) throws Exception {
+        var active = new ArrayList<Integer>();
         int failed = 0;
         long dropped = 0;
         try (var counts = output(dir, "traits.tsv", "trait", "total", "complete", "excluded", "status");
@@ -205,12 +267,14 @@ final class PlinkQuantitative {
                 String trait = data.traits.get(j);
                 // A scan always fixes the transformed outcome before removing missing genotypes.
                 boolean useFixed = plan.model.equals("no-snp");
-                List<String> terms = new ArrayList<>(data.cov);
+                int[] columns = selected[j];
+                List<String> terms = new ArrayList<>();
+                for (int column : columns) terms.add(data.cov.get(column));
                 if (useFixed) terms.addAll(fixed.keySet());
                 var complete = new ArrayList<Person>();
                 for (var p : data.people) {
                     boolean ok = Double.isFinite(p.traits[j]);
-                    for (double v : p.cov) ok &= Double.isFinite(v);
+                    for (int column : columns) ok &= Double.isFinite(p.cov[column]);
                     if (useFixed) for (var g : fixed.values()) ok &= Double.isFinite(g[p.index]);
                     if (ok) complete.add(p);
                     else p.traits[j] = Double.NaN;
@@ -219,24 +283,25 @@ final class PlinkQuantitative {
                 dropped += omitted;
                 try {
                     if (n <= terms.size()+1) throw new IOException("INSUFFICIENT_DF");
-                    if (plan.rankFirst() || useFixed) {
+                    if (plan.beforeFit()) {
+                        double[] values = new double[n];
+                        for (int i = 0; i < n; i++) values[i] = complete.get(i).traits[j];
+                        double[] z = normalize(values, plan.rank);
+                        for (int i = 0; i < n; i++) complete.get(i).traits[j] = z[i];
+                    } else if (plan.rankFirst() || useFixed) {
                         double[] y = new double[n];
                         double[][] x = new double[n][terms.size()+1];
                         for (int i = 0; i < n; i++) {
                             var p = complete.get(i);
                             y[i] = p.traits[j];
                             x[i][0] = 1;
-                            System.arraycopy(p.cov, 0, x[i], 1, p.cov.length);
-                            int h = 1+p.cov.length;
+                            int h = 1;
+                            for (int column : columns) x[i][h++] = p.cov[column];
                             if (useFixed) for (var g : fixed.values()) x[i][h++] = g[p.index];
                         }
                         var fit = regress(y, x);
                         if (plan.rankFirst()) {
-                            double[] values = fit.residuals();
-                            for (int i = 0; i < n; i++) if (values[i] == 0) values[i] = 0.0;
-                            double[] z = plan.rank.equals("blom") ? OmicsTransforms.rankInverseNormal().apply(values)
-                                    : GenesisRankNormalisation.normalize(values,
-                                            new GenesisRankNormalisation.Limits(n, 65536L+512L*n)).scores();
+                            double[] z = normalize(fit.residuals(), plan.rank);
                             for (int i = 0; i < n; i++) complete.get(i).traits[j] = z[i];
                         }
                         var estimates = new ArrayList<PlinkStrata.Estimate>();
@@ -251,13 +316,14 @@ final class PlinkQuantitative {
                         }
                     }
                 } catch (IllegalArgumentException | IOException invalid) {
-                    if (plan.scan()) throw invalid;
+                    if (plan.scan() && !plan.batch()) throw invalid;
                     for (var p : data.people) p.traits[j] = Double.NaN;
                     counts.printRecord(trait, data.people.size(), n, omitted, "UNREPORTABLE");
                     issues.printRecord(trait, "NA", "NA", n, invalid.getMessage());
                     failed++;
                     continue;
                 }
+                active.add(j);
                 counts.printRecord(trait, data.people.size(), n, omitted, "OK");
             }
             if (failed == data.traits.size())
@@ -279,7 +345,14 @@ final class PlinkQuantitative {
                     }
                 }
             }
-            if (plan.scan()) scan(dir, plan, data, fixed, bed, bim, issues, warnings, manifest);
+            if (plan.scan()) {
+                var designs = new LinkedHashMap<String,List<String>>();
+                for (int j = 0; j < selected.length; j++)
+                    designs.put(data.traits.get(j), Arrays.stream(selected[j]).mapToObj(data.cov::get).toList());
+                manifest.put("trait_covariates", designs);
+                PlinkQuantitativeScan.run(dir, plan, data, selected, active, fixed, bed, bim, issues, warnings, manifest);
+                if (adjust) PlinkGlobalBh.scan(dir, manifest, warnings);
+            }
         }
     }
 
@@ -293,122 +366,15 @@ final class PlinkQuantitative {
         return fit;
     }
 
-    private static Object probability(double lp) {
+    static Object probability(double lp) {
         double p = Math.exp(lp);
         return p == 0 ? "NA" : p;
     }
 
-    private static void validate(PlinkBedDataset.Variant v) throws IOException {
+    static void validate(PlinkBedDataset.Variant v) throws IOException {
         if (!v.chromosome().matches("[1-9]|1[0-9]|2[0-2]") || !v.allele1().matches("[ACGT]{1,1000}")
                 || !v.allele2().matches("[ACGT]{1,1000}") || !v.resolvedAlleles() || v.position() < 1
                 || v.id().equals(".") || v.id().length() > 1000)
             throw new IOException("Check autosome, position, variant ID and DNA alleles for " + v.id());
-    }
-
-    private static PlinkStrata.Panel panel(Data data, boolean adjusted, Map<String,double[]> fixed) {
-        var eligible = new ArrayList<PlinkStrata.Row>();
-        int base = adjusted ? 0 : data.cov.size();
-        for (var p : data.people) {
-            if (!Double.isFinite(p.traits[0])) continue;
-            var predictors = new double[base + fixed.size()];
-            System.arraycopy(p.cov, 0, predictors, 0, base);
-            boolean ok = true;
-            int j = base;
-            for (var g : fixed.values()) {
-                predictors[j++] = g[p.index];
-                ok &= Double.isFinite(g[p.index]);
-            }
-            if (ok) eligible.add(new PlinkStrata.Row(p.index, "all", p.traits[0], predictors));
-        }
-        return new PlinkStrata.Panel("all", "base", base + fixed.size(), eligible);
-    }
-
-    private static double[] dosage(PlinkBedDataset bed, long ordinal) throws IOException {
-        byte[] packed = bed.readPackedRow(ordinal);
-        double[] g = new double[bed.samples().size()];
-        for (int i = 0; i < g.length; i++) {
-            int code = (packed[i/4] >>> (2*(i%4))) & 3;
-            g[i] = switch (code) { case 0 -> 2; case 2 -> 1; case 3 -> 0; default -> Double.NaN; };
-        }
-        return g;
-    }
-
-    /** The entire BED set competes in a round. Never select separate winners by file chunk. */
-    private static void scan(Path dir, Plan plan, Data data, LinkedHashMap<String,double[]> fixed,
-            PlinkBedDataset bed, Path bim, VariantScoreAnalysis.TableWriter issues, List<String> warnings,
-            Map<String,Object> manifest) throws Exception {
-        String trait = data.traits.get(0);
-        long passed = 0, failed = 0;
-        try (var results = output(dir, "results.tsv", "trait", "round", "chr", "pos", "id", "a1", "a2",
-                     "n", "df", "beta", "se", "t", "p", "neg_log10_p");
-             var rounds = output(dir, "rounds.tsv", "trait", "round", "conditions", "eligible", "tested",
-                     "withheld", "best", "best_p", "threshold", "decision");
-             var terms = output(dir, "conditions.tsv", "round", "order", "id")) {
-            for (int round = 1; ; round++) {
-                var panel = panel(data, plan.rankFirst(), fixed);
-                int seq = 0;
-                for (String id : fixed.keySet()) terms.printRecord(round, ++seq, id);
-                double threshold = fixed.isEmpty() ? plan.initial : plan.conditional;
-                int good = 0, bad = 0;
-                PlinkBedDataset.Variant best = null;
-                double bestLog = Double.POSITIVE_INFINITY;
-                long ordinal = 0;
-                // Store only IDs for duplicate detection, and one decoded variant at a time.
-                Set<String> seen = round == 1 ? new HashSet<>() : null;
-                try (var in = PlinkGlmInputs.limited(bim, 1L << 30)) {
-                    for (String s; (s = PlinkGlmInputs.line(in, 16384)) != null;) {
-                        if (s.isBlank()) continue;
-                        String[] f = s.strip().split("[ \\t]+");
-                        if (f.length != 6 || seen != null && !seen.add(f[1]))
-                            throw new IOException("Check BIM format and unique variant IDs");
-                        var v = new PlinkBedDataset.Variant(f[0], f[1], Long.parseLong(f[3]), f[4], f[5], ordinal++);
-                        validate(v);
-                        if (fixed.containsKey(v.id())) continue;
-                        double[] g = dosage(bed, v.ordinal());
-                        int n = 0;
-                        for (var r : panel.complete()) if (Double.isFinite(g[r.index()])) n++;
-                        int df = n-panel.terms()-2;
-                        PlinkStrata.Estimate e;
-                        try {
-                            if (df <= 0) throw new IOException("INSUFFICIENT_DF");
-                            e = PlinkStrata.fit(panel, panel.terms(), g, n, "linear");
-                        } catch (IOException invalid) {
-                            issues.printRecord(trait, round, v.id(), n, invalid.getMessage());
-                            bad++;
-                            continue;
-                        }
-                        good++;
-                        results.printRecord(trait, round, v.chromosome(), v.position(), v.id(), v.allele1(),
-                                v.allele2(), n, df, e.beta(), e.se(), e.beta()/e.se(),
-                                probability(e.lp()), -e.lp()/Math.log(10));
-                        if (e.lp() < bestLog) {
-                            bestLog = e.lp();
-                            best = v;
-                        }
-                    }
-                }
-                if (ordinal != bed.variantCount()) throw new IOException("BIM changed during analysis");
-                passed += good;
-                failed += bad;
-                String decision;
-                if (good == 0) decision = bad == 0 ? "EXHAUSTED" : "NO_USABLE_TESTS";
-                else if (plan.model.equals("scan")) decision = "SCAN";
-                else if (bestLog >= Math.log(threshold)) decision = "STOP_THRESHOLD";
-                else if (round > plan.steps) decision = "STEP_LIMIT";
-                else decision = "ADD";
-                rounds.printRecord(trait, round, seq, panel.complete().size(), good, bad,
-                        best == null ? "NA" : best.id(), best == null ? "NA" : probability(bestLog),
-                        plan.model.equals("scan") ? "NA" : threshold, decision);
-                if (decision.equals("STEP_LIMIT") || decision.equals("NO_USABLE_TESTS"))
-                    warnings.add("WARNING. Conditional search incomplete (" + decision
-                            + "). Check rounds.tsv and issues.tsv. Review rank, missing calls and --max-steps.");
-                if (!decision.equals("ADD")) break;
-                fixed.put(best.id(), dosage(bed, best.ordinal()));
-            }
-        }
-        if (passed == 0) throw new IOException("No reportable marker. Check fixed IDs, sample count, variation and rank");
-        if (failed > 0) warnings.add("WARNING. " + failed + " marker tests withheld. Check issues.tsv for exclusions before interpreting leads.");
-        manifest.put("reportable_tests", passed);
-        manifest.put("withheld_tests", failed);
     }
 }

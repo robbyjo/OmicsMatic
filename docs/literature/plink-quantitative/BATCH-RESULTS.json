@@ -1,0 +1,789 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "P097",
+    "P175"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "d299e5d866789f5f701351a9afe8d9db78321c305fdadc5385bd5bd4015a52e3",
+    "cumulative": "f658ec8b1abfa7979626944874e95dc2e131361edcd91d30730d861376c95dd6"
+  },
+  "matched_between_packages": true,
+  "single_trait_regression_check": {
+    "equal_to_previous_record": true,
+    "marker_tests": 497,
+    "printed_intervals": 23760,
+    "source_sha256": "7214c9fb3b735de3962b65cafa27668ada0461ed1475c2856f3b58ab939775c8",
+    "summary": "83abde517090a0f8be7d1ca5e67b57cc4746ccb9f1d39721854933d4369e1adf"
+  },
+  "tests_per_package": 1393,
+  "catalog_python_tests_per_checkout": 109,
+  "invocations_per_package": 9,
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/plink_quantitative/reference.R": "7dfb1da6416d680612e0436131b59bcade61b14110adc0f39790cfa54f947a79",
+      "tools/literature/plink_quantitative/verify_batch.py": "08045ed6e9cd40d70fdc127066df3b7fc1aa5735ac9479fbbf87a505c2840d49",
+      "tools/literature/plink_quantitative/check_p175.py": "a8447b6a2abc3c480a5695d161b2574103a27afa015abb2225c58d3a737dadb5",
+      "tools/literature/plink_quantitative/batch_reference.R": "acd52d248660e0d089b5dbca299da1a0214cc88ef70bd6ec77f1d354e19d5b2c",
+      "tools/literature/plink_quantitative/batch_scale.R": "d566af7e9915e80378de3062ba47319bbb8e1715c591ac58062a403d5f7cfe8a",
+      "tools/literature/plink_quantitative/batch_wide.R": "cfdc7f5caaca040c864f4041c10606eafb9f7503adab5eceb3175144ca9e9682",
+      "tools/literature/plink_quantitative/scale.R": "b71a5b45c2eb3f3e17562a4a011b1a36b0eb91ebad38117c500513b68d6b7b40",
+      "tools/literature/plink_quantitative/verify.py": "4589eaf302202459694cfda75db34efa632d5ebc061a64721f830311835174ad",
+      "tools/literature/plink_strata/verify.py": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331"
+    },
+    "articles": {
+      "P097": {
+        "sha256": "12a61d748afa7a2a4f2d5e5491e64d9710f68655ea775f0240b68ff8669a8419",
+        "pmcid": "PMC12695657",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695657.1/PMC12695657.1.xml"
+      },
+      "P175": {
+        "sha256": "775c8c04cb014e3c8f88d773fe7edd96586a19e16ff44a10488a704b47951528",
+        "pmcid": "PMC13504339",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504339.1/PMC13504339.1.xml"
+      }
+    }
+  },
+  "verifier_sha256": "08045ed6e9cd40d70fdc127066df3b7fc1aa5735ac9479fbbf87a505c2840d49",
+  "comparisons": {
+    "scope": "Synthetic quantitative hard-call regressions. Separate PLINK 1.9 --linear calls per trait and round, with base R ranks and full-precision fits. No participant data.",
+    "runtime": "PLINK v1.9.0 64-bit (27 Sep 2026)",
+    "plink_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+    "rscript": "Rscript (R) version 4.6.1 (2026-06-24)",
+    "rscript_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+    "sources": {
+      "plink_quantitative/verify_batch.py": "08045ed6e9cd40d70fdc127066df3b7fc1aa5735ac9479fbbf87a505c2840d49",
+      "plink_quantitative/batch_reference.R": "acd52d248660e0d089b5dbca299da1a0214cc88ef70bd6ec77f1d354e19d5b2c",
+      "plink_quantitative/verify.py": "4589eaf302202459694cfda75db34efa632d5ebc061a64721f830311835174ad",
+      "plink_strata/verify.py": "ac17d925c432e1637fad265530745d7bd33598aa68a5a7d3c2593abae1d56331"
+    },
+    "fixture_sha256": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype.txt": "11cefda9d6dcaf5e4501a484e9943666b06f8d659853537ba1b55a6bc5e28028",
+      "phenotype_bin.txt": "1f5878159e0d83290c01ed6d1da7f32dd244585111f1794e75d36ec41cdc3415"
+    },
+    "cohort_sha256": "1763607d2f71a58f8660655e4b4e6c8f9067f4fac33a9a2769d73f6011d0108d",
+    "samples": 500,
+    "markers": 102,
+    "complete": {
+      "levelA": 495,
+      "levelB": 496,
+      "levelC": 481
+    },
+    "java_runs": 5,
+    "mapped_complete": {
+      "levelA": 495,
+      "levelB": 498,
+      "levelC": 483
+    },
+    "global_bh": {
+      "reference": "R p.adjust, BH",
+      "tests": 297,
+      "max_absolute_error_r": {
+        "p": 9.992007221626409e-15,
+        "neg_log10_p": 1.5631940186722204e-13,
+        "fdr": 1.0325074129013956e-14,
+        "neg_log10_fdr": 1.4210854715202004e-13
+      }
+    },
+    "trait_covariates": {
+      "levelA": [
+        "age",
+        "sex",
+        "pc1",
+        "pc2"
+      ],
+      "levelB": [
+        "sex",
+        "pc1",
+        "pc2"
+      ],
+      "levelC": []
+    },
+    "plink_runs": 23,
+    "tests": 2286,
+    "withheld": 23,
+    "ranked": {
+      "ranked": {
+        "scores": 1472,
+        "missing": 28,
+        "max_absolute_error": 0.0
+      },
+      "forward": {
+        "scores": 1472,
+        "missing": 28,
+        "max_absolute_error": 0.0
+      },
+      "conditional": {
+        "scores": 1472,
+        "missing": 28,
+        "max_absolute_error": 0.0
+      },
+      "mapped": {
+        "scores": 1476,
+        "missing": 24,
+        "max_absolute_error": 0.0
+      }
+    },
+    "scores": 5892,
+    "max_relative_error_plink": {
+      "beta": 0.0004968030240347532,
+      "se": 0.0004896435312422966,
+      "t": 0.0004626680486350962,
+      "p": 0.00047590340423523514
+    },
+    "max_absolute_error_r": {
+      "beta": 1.2323475573339238e-14,
+      "se": 3.3861802251067274e-15,
+      "t": 8.171241461241152e-14,
+      "p": 2.1649348980190553e-14,
+      "neg_log10_p": 3.836930773104541e-13
+    },
+    "tolerances": {
+      "plink_relative": 0.00051,
+      "r_absolute": 1e-08,
+      "rank_absolute": 1e-11
+    },
+    "forward_paths": {
+      "levelA": [
+        "inf_65",
+        "inf_100",
+        "inf_125"
+      ],
+      "levelB": [],
+      "levelC": [
+        "inf_140",
+        "inf_125"
+      ]
+    },
+    "panels": [
+      {
+        "label": "adjusted",
+        "trait": "levelA",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 481,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "SCAN"
+      },
+      {
+        "label": "adjusted",
+        "trait": "levelB",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 482,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "sparse",
+        "action": "SCAN"
+      },
+      {
+        "label": "adjusted",
+        "trait": "levelC",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 467,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_140",
+        "action": "SCAN"
+      },
+      {
+        "label": "ranked",
+        "trait": "levelA",
+        "round": 1,
+        "conditions": [],
+        "eligible": 495,
+        "tested": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_65",
+        "action": "SCAN"
+      },
+      {
+        "label": "ranked",
+        "trait": "levelB",
+        "round": 1,
+        "conditions": [],
+        "eligible": 496,
+        "tested": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "sparse",
+        "action": "SCAN"
+      },
+      {
+        "label": "ranked",
+        "trait": "levelC",
+        "round": 1,
+        "conditions": [],
+        "eligible": 481,
+        "tested": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_140",
+        "action": "SCAN"
+      },
+      {
+        "label": "forward",
+        "trait": "levelA",
+        "round": 1,
+        "conditions": [],
+        "eligible": 495,
+        "tested": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_65",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "trait": "levelA",
+        "round": 2,
+        "conditions": [
+          "inf_65"
+        ],
+        "eligible": 488,
+        "tested": 100,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_100",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "trait": "levelA",
+        "round": 3,
+        "conditions": [
+          "inf_65",
+          "inf_100"
+        ],
+        "eligible": 481,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "trait": "levelA",
+        "round": 4,
+        "conditions": [
+          "inf_65",
+          "inf_100",
+          "inf_125"
+        ],
+        "eligible": 475,
+        "tested": 98,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "null_10",
+        "action": "STOP_THRESHOLD"
+      },
+      {
+        "label": "forward",
+        "trait": "levelB",
+        "round": 1,
+        "conditions": [],
+        "eligible": 496,
+        "tested": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "sparse",
+        "action": "STOP_THRESHOLD"
+      },
+      {
+        "label": "forward",
+        "trait": "levelC",
+        "round": 1,
+        "conditions": [],
+        "eligible": 481,
+        "tested": 101,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_140",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "trait": "levelC",
+        "round": 2,
+        "conditions": [
+          "inf_140"
+        ],
+        "eligible": 475,
+        "tested": 100,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "ADD"
+      },
+      {
+        "label": "forward",
+        "trait": "levelC",
+        "round": 3,
+        "conditions": [
+          "inf_140",
+          "inf_125"
+        ],
+        "eligible": 469,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_0",
+        "action": "STOP_THRESHOLD"
+      },
+      {
+        "label": "conditional",
+        "trait": "levelA",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 481,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "ADD"
+      },
+      {
+        "label": "conditional",
+        "trait": "levelA",
+        "round": 2,
+        "conditions": [
+          "inf_100",
+          "inf_65",
+          "inf_125"
+        ],
+        "eligible": 475,
+        "tested": 98,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "null_10",
+        "action": "STOP_THRESHOLD"
+      },
+      {
+        "label": "conditional",
+        "trait": "levelB",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 482,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "sparse",
+        "action": "STOP_THRESHOLD"
+      },
+      {
+        "label": "conditional",
+        "trait": "levelC",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 467,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_140",
+        "action": "ADD"
+      },
+      {
+        "label": "conditional",
+        "trait": "levelC",
+        "round": 2,
+        "conditions": [
+          "inf_100",
+          "inf_65",
+          "inf_140"
+        ],
+        "eligible": 461,
+        "tested": 98,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "ADD"
+      },
+      {
+        "label": "conditional",
+        "trait": "levelC",
+        "round": 3,
+        "conditions": [
+          "inf_100",
+          "inf_65",
+          "inf_140",
+          "inf_125"
+        ],
+        "eligible": 455,
+        "tested": 97,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_0",
+        "action": "STOP_THRESHOLD"
+      },
+      {
+        "label": "mapped",
+        "trait": "levelA",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 481,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_125",
+        "action": "SCAN"
+      },
+      {
+        "label": "mapped",
+        "trait": "levelB",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 484,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "sparse",
+        "action": "SCAN"
+      },
+      {
+        "label": "mapped",
+        "trait": "levelC",
+        "round": 1,
+        "conditions": [
+          "inf_100",
+          "inf_65"
+        ],
+        "eligible": 469,
+        "tested": 99,
+        "withheld": [
+          "fixed"
+        ],
+        "lead": "inf_140",
+        "action": "SCAN"
+      }
+    ],
+    "commands": [
+      [
+        "plink-tools",
+        "--task",
+        "quantitative",
+        "--engine",
+        "native",
+        "--model",
+        "scan-all",
+        "--cohort",
+        "batch.tsv",
+        "--missing",
+        "exclude",
+        "--covariates",
+        "age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10",
+        "--bfile",
+        "test",
+        "--genome-build",
+        "GRCh37",
+        "--transform",
+        "log",
+        "--condition-list",
+        "fixed.txt",
+        "--out",
+        "adjusted"
+      ],
+      [
+        "plink-tools",
+        "--task",
+        "quantitative",
+        "--engine",
+        "native",
+        "--model",
+        "scan-all",
+        "--cohort",
+        "batch.tsv",
+        "--missing",
+        "exclude",
+        "--covariates",
+        "age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10",
+        "--bfile",
+        "test",
+        "--genome-build",
+        "GRCh37",
+        "--transform",
+        "log-residual-int",
+        "--rank-method",
+        "midpoint",
+        "--out",
+        "ranked"
+      ],
+      [
+        "plink-tools",
+        "--task",
+        "quantitative",
+        "--engine",
+        "native",
+        "--model",
+        "stepwise-all",
+        "--cohort",
+        "batch.tsv",
+        "--missing",
+        "exclude",
+        "--covariates",
+        "age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10",
+        "--bfile",
+        "test",
+        "--genome-build",
+        "GRCh37",
+        "--transform",
+        "log-residual-int",
+        "--rank-method",
+        "blom",
+        "--initial-p",
+        "5e-08",
+        "--conditional-p",
+        "1e-06",
+        "--max-steps",
+        "6",
+        "--out",
+        "forward"
+      ],
+      [
+        "plink-tools",
+        "--task",
+        "quantitative",
+        "--engine",
+        "native",
+        "--model",
+        "stepwise-all",
+        "--cohort",
+        "batch.tsv",
+        "--missing",
+        "exclude",
+        "--covariates",
+        "age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10",
+        "--bfile",
+        "test",
+        "--genome-build",
+        "GRCh37",
+        "--transform",
+        "log-residual-int",
+        "--rank-method",
+        "midpoint",
+        "--condition-list",
+        "fixed.txt",
+        "--initial-p",
+        "5e-08",
+        "--conditional-p",
+        "1e-06",
+        "--max-steps",
+        "6",
+        "--out",
+        "conditional"
+      ],
+      [
+        "plink-tools",
+        "--task",
+        "quantitative",
+        "--engine",
+        "native",
+        "--model",
+        "scan-all",
+        "--cohort",
+        "batch.tsv",
+        "--missing",
+        "exclude",
+        "--covariates",
+        "age,sex,pc1,pc2,pc3,pc4,pc5,pc6,pc7,pc8,pc9,pc10",
+        "--bfile",
+        "test",
+        "--genome-build",
+        "GRCh37",
+        "--transform",
+        "trait-int",
+        "--rank-method",
+        "midpoint",
+        "--trait-covariates",
+        "map.tsv",
+        "--adjust",
+        "global-bh",
+        "--condition-list",
+        "fixed.txt",
+        "--out",
+        "mapped"
+      ]
+    ]
+  },
+  "public_summary": {
+    "reported": {
+      "study": "P175",
+      "doi": "10.1016/j.ajhg.2026.07.002",
+      "sources": {
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504339.1/mmc2.xlsx": "84fe299792aa0ff58dc436d76da70f5e0a9ffb85365a26292c624ddd605d23aa",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504339.1/PMC13504339.1.xml": "775c8c04cb014e3c8f88d773fe7edd96586a19e16ff44a10488a704b47951528"
+      },
+      "reported_sample_size": 74854,
+      "trait_classes": 6,
+      "traits": 30,
+      "liver_items": [
+        "Total bilirubin",
+        "Albumin (ALB)",
+        "Glutamic Oxaloacetic Transaminase (GOT)",
+        "Glutamic Pyruvic Transaminase (GPT)",
+        "Gamma Glutamyl Transpeptidase (GammaGT)",
+        "𝛼-fetal protein (AFP)"
+      ],
+      "variants": 168,
+      "tests": 5040,
+      "reported_associations": 419,
+      "significant_variants": 160,
+      "significant_traits": 19,
+      "mcv_mchc_both": 150,
+      "mcv_positive_mchc_negative": 149,
+      "opposite_directions": [
+        "rs768318915"
+      ],
+      "rs2072114_traits": 15,
+      "global_bh": {
+        "matches": 419,
+        "max_absolute_error": 9.915028867379938e-17,
+        "largest_published_fdr": 0.0498105966587112
+      },
+      "limitations": [
+        "Global BH agrees if S4 contains the complete significant prefix. The article specifies global FDR.",
+        "The other 4621 P values are unavailable. No missing tests were imputed.",
+        "No individual records, per-test sample sizes or standard errors. Regression fits and the exact rank transformation are unverified."
+      ]
+    },
+    "java_max_abs_error": 9.90960785651751e-17,
+    "reported_FDRs": 419,
+    "total": 5040,
+    "complete_family_available": false,
+    "exported": "37f7c9cc716c24525f3e839eed24275653f15cc9f7ef99847293aae0c8fda13f",
+    "adjusted": "6769cd24da5bb82d3419c10f024a058fddc973b9b00ede7828126cc1c2157c0f"
+  },
+  "generated_panels": {
+    "P097": {
+      "samples": 1260,
+      "traits": 1980,
+      "markers": 8,
+      "reportable_tests": 15840,
+      "transform": "log-residual-int",
+      "decoded_target_rows": 8,
+      "max_absolute_errors_R": {
+        "beta": 6.66133814775094e-15,
+        "se": 1.3392065234541e-15,
+        "statistic": 7.46069872548105e-14,
+        "p": 2.20934381900406e-14
+      },
+      "sha256": {
+        "panel.bed": "8d21e519c56b8d2abbfb32c956ee8ad3336955f28aeae1a884dc10612533a162",
+        "panel.bim": "2b8b5d2a7d277e71933407073b2cd32233c25ade7f7ac5dbed6f631fd8915d3a",
+        "panel.fam": "4f6ea88d0419b885609d9d95c7b9c9bac385c36cabd4f7aa9396464062b26df9",
+        "result/traits.tsv": "c193b2cff6dfd10641e1848dde7908ef6fa60b2741a142e6e994c497aa11d388",
+        "result/results.tsv": "95db23b642d70eb8490e7a1084917aef96f62beed581d679936fab2d0de53801",
+        "result/rounds.tsv": "55493f98980d7a0a37270a50041308eb0bb87ec31b5c27c5a6879f935ea24e0d",
+        "result/transformed.tsv": "44318902685683982e1f9163e80c1394aa3a964ed86462078422c5aedba13ad3",
+        "result/issues.tsv": "60bbcbac843b662cc6e4494cb78f9d7046499ddf8121efbe67bb464c76b02756",
+        "levels.tsv": "c8108f7f090d34e93ead8a32c22f48519ac824b1b63985422e4c9f760db8a5b8",
+        "result/covariates.tsv": "3328ce41ca0bb7e05e2096821e692b7b061c3005d90fdebb1863288a81068820"
+      },
+      "preparation": {
+        "samples": "1260",
+        "traits": "1980",
+        "estimates": "23760",
+        "scores": "2320426",
+        "excluded": "174374",
+        "beta": "2.88657986402541e-15",
+        "se": "2.84494650060196e-16",
+        "t": "3.83693077310454e-13",
+        "p": "6.78346268045971e-14",
+        "rank_score": "1.11022302462516e-16"
+      },
+      "scope": "Eight simulated targets with missing calls. The study evaluated 5,461,287 variants. No participant-level results were reconstructed."
+    },
+    "P175": {
+      "samples": 74854,
+      "traits": 30,
+      "markers": 168,
+      "reportable_tests": 5040,
+      "transform": "trait-int",
+      "decoded_target_rows": 168,
+      "max_absolute_errors_R": {
+        "ranks": 1.33226762955019e-15,
+        "beta": 1.97064586870965e-15,
+        "se": 9.4542429440736e-17,
+        "statistic": 3.7070346792234e-13,
+        "p": 2.59570143157362e-13,
+        "bh": 5.60551605133242e-13
+      },
+      "sha256": {
+        "panel.bed": "19a77016552019dc1138f6157cbfdcc1a278e5fc839f82c44f12bf8fee2b4a4f",
+        "panel.bim": "9e2d41522adaad389890595159ef367a0f58b90226bf50f2ba4a98ee5a980754",
+        "panel.fam": "c62d94b663f64f4585a8f87f067bf06d14a4c7a5633d7ea7a27012fe3867d5b7",
+        "result/traits.tsv": "7862c2b675db030b490fc452dbac3c42d10a095985dc2366c749fb6a7cbfeacb",
+        "result/results.tsv": "b1856fa94c573dbc658590f1dcccb3cda79a34d9826d5ab2b33da206f0628629",
+        "result/rounds.tsv": "af712ab27dbdb05fe301da25a5ef37e08bcafba7545558a995acbe6b60d4ac60",
+        "result/transformed.tsv": "e737356c7446910a51848d4d3dbf1b5e0fc998897dcdbeef1280bdef5d598490",
+        "result/issues.tsv": "60bbcbac843b662cc6e4494cb78f9d7046499ddf8121efbe67bb464c76b02756",
+        "map.tsv": "bab5aed614828c661ea99a9d15fbbe565a8c3465bd6491b335b9966fb0ea375b",
+        "traits.tsv": "fc6303228452ba4553ab65d226bd9f8c65390cb578a4ab408509684016d7a7f8",
+        "result/adjusted.tsv": "29336dbbac6a97dd72d1c7e1e6954e8b7969c9111408ed30a225debd585a49ff"
+      },
+      "scope": "Simulated covariates, phenotypes and candidate genotypes. All 5,040 P values were used for BH adjustment."
+    }
+  },
+  "warnings": [
+    "The published P175 summary comparison assumes a complete set of leading associations and a known family of 5,040 tests. The exact FDR algorithm and inverse-normal convention were unspecified.",
+    "The simulated markers and phenotypes do not establish study replication. P097 reported PLINK 1.90b7.1. The control uses a different 1.9 build.",
+    "Some R starts warned that the Windows C.UTF-8 locale was unavailable. Numeric controls passed."
+  ]
+}
