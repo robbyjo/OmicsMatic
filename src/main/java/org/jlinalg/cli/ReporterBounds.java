@@ -108,18 +108,27 @@ final class ReporterBounds {
     }
 
     static Decision[] decisions(Range[][] data, int draws, int seed) {
+        return decisions(data,PerseusBalanced.sampled(draws,seed));
+    }
+
+    static Decision[] decisions(Range[][] data, PerseusBalanced plan) {
         int n=data.length;
-        if (draws<1 || draws>100000 || (long)n*draws>100_000_000L)
-            throw new IllegalArgumentException("Use at most 100 million permuted rows and 1 to 100000 permutations");
-        // Ignore ordering only for the interval calculation. Keep every draw's multiplicity.
+        plan.check(n);
+        int draws=plan.repetitions();
+        // Retain all orders for exhaustive bounds, including possible differences from
+        // rounding directed sums. Keep the original seeded mask compression for replay.
         var allocations=new TreeMap<Integer,Allocation>();
-        var stream=new PerseusStatistics.Draws(seed);
-        for (int i=0;i<draws;i++) {
-            int[][] g=stream.balance(GROUPS);
+        plan.forEach(GROUPS,false,g -> {
+            if (plan.exhaustive()) {
+                var path=new Allocation(g);
+                path.count=1;
+                allocations.put(allocations.size(),path);
+                return;
+            }
             int mask=0;
             for (int j:g[0]) mask|=1<<j;
             allocations.computeIfAbsent(Math.min(mask,63-mask), k->new Allocation(g)).count++;
-        }
+        });
         double[] low=new double[n], high=new double[n];
         Range[] p=new Range[n];
         for (int i=0;i<n;i++) {

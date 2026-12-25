@@ -112,7 +112,7 @@ final class MaxQuantEffects {
         return profiles;
     }
 
-    private record Settings(int permutations, int tSeed, int anovaSeed) {}
+    private record Settings(PerseusBalanced two, PerseusBalanced three) {}
     private record Result(double difference, double tp, double tq, boolean t, double ap, double aq, boolean a) {}
     private record Fit(double[] medians, Map<Integer,Result> results, int zeroT, int zeroA) {}
 
@@ -174,8 +174,8 @@ final class MaxQuantEffects {
         if (n == 0) return new Fit(new double[0], Map.of(), 0, 0);
         double[][] data = new double[n][9];
         double[] medians = center(profile, ids, design, data);
-        var two = PerseusStatistics.permutation(data, TWO, false, 0, settings.permutations, settings.tSeed);
-        var three = PerseusStatistics.permutation(data, THREE, true, 0, settings.permutations, settings.anovaSeed);
+        var two = PerseusStatistics.permutation(data, TWO, false, 0, settings.two);
+        var three = PerseusStatistics.permutation(data, THREE, true, 0, settings.three);
         var results = new LinkedHashMap<Integer,Result>();
         int zeroT = 0, zeroA = 0;
         for (int i = 0; i < n; i++) {
@@ -242,17 +242,29 @@ final class MaxQuantEffects {
     static void analyze(Map<String,String> options, Map<String,Path> files, Map<String,String> hashes,
                         Path output, Map<String,Long> totals, List<String> warnings,
                         Map<String,Object> manifest) throws IOException {
-        var settings = new Settings(integer(options,"permutations",250,1,100000),
-                integer(options,"t-seed",7,0,Integer.MAX_VALUE), integer(options,"anova-seed",0,0,Integer.MAX_VALUE-100000));
+        Settings settings;
+        if ("all".equals(options.get("permutations"))) {
+            if (options.containsKey("t-seed") || options.containsKey("anova-seed"))
+                throw new IOException("Omit --t-seed and --anova-seed with --permutations all");
+            settings = new Settings(PerseusBalanced.all(TWO), PerseusBalanced.all(THREE));
+            manifest.put("randomization","balanced_exhaustive");
+            manifest.put("t_permutations",settings.two.repetitions());
+            manifest.put("anova_permutations",settings.three.repetitions());
+        } else {
+            int count = integer(options,"permutations",250,1,100000);
+            settings = new Settings(
+                    PerseusBalanced.sampled(count, integer(options,"t-seed",7,0,Integer.MAX_VALUE)),
+                    PerseusBalanced.sampled(count, integer(options,"anova-seed",0,0,Integer.MAX_VALUE-100000)));
+            manifest.put("permutations",count);
+            manifest.put("t_seed",settings.two.seed());
+            manifest.put("anova_seed",settings.three.seed());
+        }
         Design design = Design.read(files.get("design"));
         var profiles = profiles(files, hashes);
         var policies = new LinkedHashMap<String,String>();
         for (Profile p : profiles) policies.put(p.name,p.policy);
         manifest.put("profiles",policies);
         manifest.put("groups_in_order",Arrays.asList(design.names));
-        manifest.put("permutations",settings.permutations);
-        manifest.put("t_seed",settings.tSeed);
-        manifest.put("anova_seed",settings.anovaSeed);
         manifest.put("s0",0);
         manifest.put("fdr_limit",0.05);
         manifest.put("transform","log2 column median centered within each panel and profile");
@@ -302,7 +314,7 @@ final class MaxQuantEffects {
         totals.put("common_groups",(long)common.size());
         if (common.isEmpty()) warnings.add("No groups shared by every complete panel. No common-panel comparison.");
         warnings.add("Tests use all ten channels for completeness, including the pool. See eligibility.tsv for the "
-                +"wider one-condition rule. Median centering and permutation seeds are analysis choices.");
+                +"wider one-condition rule. Median centering and the permutation method are analysis choices.");
         warnings.add("Use common rows for matched comparisons. Read added and removed separately from changed decisions.");
     }
 }

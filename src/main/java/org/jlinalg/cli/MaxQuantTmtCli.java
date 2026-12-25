@@ -21,6 +21,7 @@ public final class MaxQuantTmtCli {
             maxquant-tmt precision --groups proteinGroups.txt --out NEW
               Bound TMT10 export-rounding sensitivity for two independent triplicates.
               Optional --digits 5 --channels 3,5,7,2,4,6 --permutations 250 --t-seed 7.
+              Use --permutations all without --t-seed for all 72 balanced paths.
               Review precision.tsv, arithmetic.tsv and WARNINGS.md. See docs/literature/tmt-precision.md.
             maxquant-tmt figure --groups proteinGroups.txt --figure plot.xlsx|plot.tsv --out NEW
               Compare the P144 Figure 3r worksheet or literal Name, logp1, logFC1 columns.
@@ -29,6 +30,7 @@ public final class MaxQuantTmtCli {
             maxquant-tmt effects --groups proteinGroups.txt --profiles profiles.tsv --design design.tsv --out NEW
               Compare profiles with published corrected intensities on their own and common complete panels.
               Three groups of three channels. The t test compares the first two groups. ANOVA uses all three.
+              Use --permutations all without seeds for 72 t-test and 1296 ANOVA paths.
               Optional --permutations 250 --t-seed 7 --anova-seed 0. See docs/literature/tmt-effects.md.
             maxquant-tmt score --ranks candidates.tsv --out NEW
               Evaluate 2011 Andromeda probabilities for supplied per-rank trial and match counts.

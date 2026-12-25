@@ -1,5 +1,7 @@
 # How peptide assignment changes TMT protein selections
 
+For both t tests and ANOVA, [compare all balanced permutations with seeded shuffles](perseus/balanced.md) using `--permutations all`. Review the seed rules before running.
+
 `maxquant-tmt effects` compares corrected reporter measurements from MaxQuant's protein table with one or more [reconstructions](maxquant-tmt.md). It separates a change in which proteins can be tested from a change in the test decision for a protein that appears in both analyses. The command runs in Java.
 
 **Licensed identification is skipped.** Supply the exported tables and assignments. Raw searches, peptide identification, protein inference and execution of the licensed MaxQuant software remain outside this comparison. Read `WARNINGS.md` and `analysis-status.json` before interpreting any tables.

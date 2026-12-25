@@ -1,0 +1,425 @@
+{
+  "seeded_tables_identical_to_prior": 15,
+  "method": "Exhaustive balanced permutations for complete proteomics comparisons",
+  "studies": [
+    "P020",
+    "P144"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P020",
+      "tool_id": "perseus",
+      "tool": "Perseus",
+      "version": "1.6.15.0",
+      "use_summary": "Log2 transformed DIA-NN group measurements, required complete values in at least one group, and imputed missing data from a shifted normal distribution (width 0.3, downshift 2.4). Used Student’s t test with S0 0.1 and 5% FDR.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Proteomics",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/"
+    },
+    {
+      "paper_id": "P144",
+      "tool_id": "perseus",
+      "tool": "Perseus",
+      "version": "1.6.15.0",
+      "use_summary": "Filtered MaxQuant groups by flags, unique peptides and complete measurements in at least one condition. Used a permutation-based Student’s t test or ANOVA at 5% FDR.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Analysis of proteomic data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/"
+    }
+  ],
+  "tests_per_package": 1288,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "2d05c524fc4effbded050b01e8947157073351ee3e7063ea4d1fc58d1c5b6eb6",
+    "public": "6f7631c891bface105f795d5fd741b1b46399952cacb9650b22013e432080786"
+  },
+  "reference_checks": {
+    "controls": "P144 complete ten-channel reporter measurements and P020 group intensities. Independent .NET draws, SciPy tests, complete balanced orderings and decimal rounding check.",
+    "scripts": {
+      "docs/literature/perseus/verify.py": "9c30ec0d21b5d2572da80c9809dcced8711772bac900c9c2677ed42162d2ffa7",
+      "docs/literature/perseus/verify_exhaustive.py": "b9e7e5074527461b02ab7856cde4a9f3708204706ae9c7391ca7685c8a9c02df",
+      "docs/literature/perseus/verify_precision.py": "f02d31950069e70df89d9cf70a708eb9c5ce49f9c6503d62f09003028d0afe7c",
+      "docs/literature/perseus/draws.ps1": "d178e7ee65c63bbc82ddad7482cb4660dc299fc88f262b25d6b5936a3fa02097",
+      "tools/literature/tmt_precision/control.py": "75a873d2835cc8a45749a777cb0f45d80d5d625ad260f11bc270abdb4f092ece"
+    },
+    "articles": {
+      "P020": {
+        "article": {
+          "paper_id": "P020",
+          "pmcid": "PMC12823405",
+          "doi": "10.1038/s41586-025-09869-0",
+          "pmid": "41372410",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823405.1/PMC12823405.1.xml",
+          "bytes": 195408,
+          "md5": "cd56474fa84606dc70fc840cbc48632f",
+          "sha256": "ec1da78d69853eb2820f337702ebe4536d11260d934add189827c2475d764d92",
+          "paragraphs": 57,
+          "verified": true
+        },
+        "methods_paragraphs": [
+          45
+        ]
+      },
+      "P144": {
+        "article": {
+          "paper_id": "P144",
+          "pmcid": "PMC12597822",
+          "doi": "10.1038/s41588-025-02374-0",
+          "pmid": "41184543",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/PMC12597822.1.xml",
+          "bytes": 169031,
+          "md5": "04e7565b5d93b0c329d44523898cfe53",
+          "sha256": "084f83cf713abecdee19731c157de0d166428cd5dd7cd00efc1a41c335288fc0",
+          "paragraphs": 64,
+          "verified": true
+        },
+        "methods_paragraphs": [
+          49
+        ]
+      },
+      "algorithm": {
+        "url": "https://raw.githubusercontent.com/JurgenCox/mqtools7/3c6b850180b71611bc3bde818e4f287080fe640a/MqUtil/Num/Test/PermBasedFdrUtil.cs",
+        "sha256": "dfba7dbe90f7ad0af33753b9a6e3154cd0028cd69ed870dd5ebbb497c5caf706",
+        "method": "BalancedPermutations"
+      },
+      "public_measurements": {
+        "p020.tsv": {
+          "url": "https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/540_proteome_report_pg_matrix.tsv",
+          "bytes": 1341586,
+          "sha256": "d4bdec011b39f21612622911d0fc82b09282cc00f7a6efd59fd328e23f1bda9a"
+        },
+        "key.gif": {
+          "url": "https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/sample_info.gif",
+          "bytes": 16654,
+          "sha256": "6aaf548094ae95d3f29397727932883b9cb7372e10928e10d421eee5f83d34b8"
+        },
+        "TMT.rtf": {
+          "url": "https://ftp.ebi.ac.uk/pride/data/archive/2025/09/PXD057390/TMT-composition.rtf",
+          "bytes": 67594,
+          "sha256": "9d8d43c506bb66d0941307e2a13128893b0845918dea2302bcb23a42ac67df20"
+        },
+        "p144.tsv": {
+          "url": "https://ftp.ebi.ac.uk/pride/data/archive/2025/09/PXD057390/MQ_txt.zip",
+          "bytes": 12137912,
+          "sha256": "2c9b68dcba7a69c493a56b6192b3b15e97adb34a07a67f2899cb638b46d8af18",
+          "member": "proteinGroups.txt",
+          "byte_range": "804471545-808102962"
+        }
+      },
+      "analysis_choices": {
+        "P144": "Ten-channel complete cases and median-centered log2 triplicates, two-group and omnibus tests.",
+        "P020": "TMX versus CTR, width 0.3 and downshift 2.4, imputation seed 7, no replacement sample for absent run 33.",
+        "permutation": "250 seeded draws compared with complete ordered balanced enumeration. The original seeds and number of draws are unknown."
+      }
+    },
+    "runtime": "Python 3.14 with NumPy 2.5.5, SciPy 1.18.1, openpyxl 3.1.5 and PowerShell 7",
+    "repeat_identical_files": 44,
+    "scope": "Complete weighted paths of the balanced shuffle model. A repeated deposited reporter profile checks the own and common panel integration.",
+    "warnings": [
+      "Keep MaxQuant search pending. Published export measurements only.",
+      "The original study permutations and rounding are unknown. The complete ten-channel P144 filter is a reconstruction choice.",
+      "P020 run 33 was absent. Imputation used a single seed."
+    ]
+  },
+  "verifier_sha256": "b9e7e5074527461b02ab7856cde4a9f3708204706ae9c7391ca7685c8a9c02df",
+  "matched_between_packages": true,
+  "comparisons": {
+    "anova": {
+      "changed_calls": 6,
+      "exhaustive": {
+        "different_calls": 0,
+        "different_null_counts": 0,
+        "different_q_over_1e_10": 0,
+        "max_abs_null_count_error": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "p": 9.447997939560082e-14,
+          "p_s0": 9.459100169806334e-14,
+          "statistic": 3.339550858072471e-11,
+          "statistic_s0": 3.339550858072471e-11
+        },
+        "null_count_tail_tolerance": 1e-09,
+        "null_values": 11091168,
+        "passing": 114,
+        "paths": 1296,
+        "reference_passing": 114,
+        "thresholds": 8558,
+        "thresholds_with_near_nulls": 5,
+        "tied_observed_rows": 0
+      },
+      "group_sizes": [
+        3,
+        3,
+        3
+      ],
+      "imputation_seed": null,
+      "only_250": 6,
+      "only_all": 0,
+      "passing_both": 114,
+      "rows": 8558,
+      "s0": 0.0,
+      "sampled": {
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "p": 9.447997939560082e-14,
+          "p_s0": 9.459100169806334e-14,
+          "statistic": 3.339550858072471e-11,
+          "statistic_s0": 3.339550858072471e-11
+        },
+        "passing": 120,
+        "paths": 250,
+        "reference_passing": 120
+      },
+      "seed_250": 0,
+      "study": "P144",
+      "table_sha256": "5519bcf848a6238599b3817ecd1992e33428a304eb8a9e10accc910c232b5f8a"
+    },
+    "dia": {
+      "changed_calls": 0,
+      "exhaustive": {
+        "different_calls": 0,
+        "different_null_counts": 0,
+        "different_q_over_1e_10": 0,
+        "max_abs_null_count_error": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "p": 7.771561172376096e-16,
+          "p_s0": 6.661338147750939e-16,
+          "statistic": 1.7763568394002505e-15,
+          "statistic_s0": 8.881784197001252e-16
+        },
+        "null_count_tail_tolerance": 1e-09,
+        "null_values": 505800,
+        "passing": 0,
+        "paths": 72,
+        "reference_passing": 0,
+        "thresholds": 7025,
+        "thresholds_with_near_nulls": 2,
+        "tied_observed_rows": 0
+      },
+      "group_sizes": [
+        3,
+        3
+      ],
+      "imputation_seed": 7,
+      "imputations": 978,
+      "max_imputation_error": 8.526512829121202e-14,
+      "missing_planned_run": "33",
+      "only_250": 0,
+      "only_all": 0,
+      "passing_both": 0,
+      "rows": 7025,
+      "s0": 0.1,
+      "sampled": {
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "p": 7.771561172376096e-16,
+          "p_s0": 6.661338147750939e-16,
+          "statistic": 1.7763568394002505e-15,
+          "statistic_s0": 8.881784197001252e-16
+        },
+        "passing": 0,
+        "paths": 250,
+        "reference_passing": 0
+      },
+      "seed_250": 7,
+      "study": "P020",
+      "table_sha256": "7dacc8ee7d91bf63a66fd217089aefd29237ec0862a085c5930dcc2f31963f18"
+    },
+    "draws_sha256": "c9eba2def64fd221bedc98b7f409b27220442fece444444cc6338ff6a8bb42ce",
+    "inputs": {
+      "TMT.rtf": "9d8d43c506bb66d0941307e2a13128893b0845918dea2302bcb23a42ac67df20",
+      "key.gif": "6aaf548094ae95d3f29397727932883b9cb7372e10928e10d421eee5f83d34b8",
+      "p020.tsv": "d4bdec011b39f21612622911d0fc82b09282cc00f7a6efd59fd328e23f1bda9a",
+      "p144.tsv": "2c9b68dcba7a69c493a56b6192b3b15e97adb34a07a67f2899cb638b46d8af18"
+    },
+    "numpy": "2.5.5",
+    "p144_panel": {
+      "complete": 8558,
+      "eligible": 8815,
+      "groups": [
+        "group33",
+        "group33",
+        "group33",
+        "control",
+        "control",
+        "control",
+        "group10",
+        "group10",
+        "group10"
+      ],
+      "input_rows": 9280,
+      "selected_channels": [
+        3,
+        5,
+        7,
+        2,
+        4,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    "row_ids": "zero-based data row in deposited file",
+    "scipy": "1.18.1",
+    "ttest": {
+      "changed_calls": 0,
+      "exhaustive": {
+        "different_calls": 0,
+        "different_null_counts": 0,
+        "different_q_over_1e_10": 0,
+        "max_abs_null_count_error": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "p": 1.8129941992128806e-13,
+          "p_s0": 1.8129941992128806e-13,
+          "statistic": 3.815614491031738e-12,
+          "statistic_s0": 3.815614491031738e-12
+        },
+        "null_count_tail_tolerance": 1e-09,
+        "null_values": 616176,
+        "passing": 55,
+        "paths": 72,
+        "reference_passing": 55,
+        "thresholds": 8558,
+        "thresholds_with_near_nulls": 2,
+        "tied_observed_rows": 0
+      },
+      "group_sizes": [
+        3,
+        3
+      ],
+      "imputation_seed": null,
+      "only_250": 0,
+      "only_all": 0,
+      "passing_both": 55,
+      "rows": 8558,
+      "s0": 0.0,
+      "sampled": {
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "p": 1.8129941992128806e-13,
+          "p_s0": 1.8129941992128806e-13,
+          "statistic": 3.815614491031738e-12,
+          "statistic_s0": 3.815614491031738e-12
+        },
+        "passing": 55,
+        "paths": 250,
+        "reference_passing": 55
+      },
+      "seed_250": 7,
+      "study": "P144",
+      "table_sha256": "867ed70c0417a30cb029c7d9fc2d5c02d7078a90df6281ced803bf4727609e2d"
+    }
+  },
+  "precision": {
+    "250": {
+      "counts": {
+        "allocations": 9,
+        "complete": 8558,
+        "draws": 250,
+        "eligible": 8815,
+        "export_rows": 9280,
+        "selected": 55,
+        "stable_fail": 8488,
+        "stable_pass": 53,
+        "unresolved": 17
+      },
+      "maximum_errors": {
+        "effect": 2.4869689640993897e-13,
+        "p": 2.368466534008462e-11,
+        "q": 0.0,
+        "se": 1.3312961844036408e-13
+      }
+    },
+    "all": {
+      "counts": {
+        "allocations": 9,
+        "complete": 8558,
+        "draws": 72,
+        "eligible": 8815,
+        "export_rows": 9280,
+        "selected": 55,
+        "stable_fail": 8502,
+        "stable_pass": 53,
+        "unresolved": 3
+      },
+      "maximum_errors": {
+        "effect": 2.4869689640993897e-13,
+        "p": 2.368466534008462e-11,
+        "q": 0.0,
+        "se": 1.3312961844036408e-13
+      }
+    },
+    "changed_status": 14,
+    "identity_profile_panel_rows": 34232,
+    "unresolved_selected_all": [
+      "714",
+      "7687"
+    ]
+  },
+  "changed_anova_rows": [
+    {
+      "protein_id": "1067",
+      "p_s0": "7.345048538754455E-4",
+      "q_250": "0.045152542372881355",
+      "q_all": "0.05273069679849341",
+      "pass_250": "true",
+      "pass_all": "false"
+    },
+    {
+      "protein_id": "1273",
+      "p_s0": "7.98862404230247E-4",
+      "q_250": "0.04926666666666667",
+      "q_all": "0.05787037037037037",
+      "pass_250": "true",
+      "pass_all": "false"
+    },
+    {
+      "protein_id": "1977",
+      "p_s0": "7.24573052409295E-4",
+      "q_250": "0.045356521739130434",
+      "q_all": "0.05314009661835749",
+      "pass_250": "true",
+      "pass_all": "false"
+    },
+    {
+      "protein_id": "4055",
+      "p_s0": "7.319751348894648E-4",
+      "q_250": "0.04505982905982906",
+      "q_all": "0.05270655270655271",
+      "pass_250": "true",
+      "pass_all": "false"
+    },
+    {
+      "protein_id": "6137",
+      "p_s0": "7.272711910576601E-4",
+      "q_250": "0.04496551724137931",
+      "q_all": "0.05268199233716475",
+      "pass_250": "true",
+      "pass_all": "false"
+    },
+    {
+      "protein_id": "6489",
+      "p_s0": "7.541582224390819E-4",
+      "q_250": "0.045714285714285714",
+      "q_all": "0.0534547152194211",
+      "pass_250": "true",
+      "pass_all": "false"
+    }
+  ],
+  "scope": "Numerical comparison using exported tables. Historical Perseus sessions were unavailable."
+}

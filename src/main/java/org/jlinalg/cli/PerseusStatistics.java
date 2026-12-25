@@ -65,24 +65,15 @@ final class PerseusStatistics {
         }
         int[][] balance(int[][] groups) {
             int n=groups.length;
-            int[] order=new int[n], used=new int[n];
-            int[][] shuffled=new int[n][], result=new int[n][];
+            int[] order=new int[n];
+            int[][] shuffled=new int[n][];
             for (int i=0;i<n;i++) {
                 order[i]=i;
                 shuffled[i]=groups[i].clone();
                 shuffle(shuffled[i]);
-                result[i]=new int[groups[i].length];
             }
             shuffle(order);
-            int slot=0;
-            for (int group:order) {
-                for (int sample:shuffled[group]) {
-                    while (used[slot]==result[slot].length) slot=(slot+1)%n;
-                    result[slot][used[slot]++]=sample;
-                    slot=(slot+1)%n;
-                }
-            }
-            return result;
+            return PerseusBalanced.deal(groups,order,shuffled);
         }
     }
 
@@ -145,10 +136,14 @@ final class PerseusStatistics {
         return new Test(Double.NaN,denom,b,f,p,adj,s0==0?p:F.cumulative(adj,a,b,false,false));
     }
 
-    record Report(Test[] tests,double[] q,boolean[] selected) {}
+    record Threshold(double p, int observed, long nullCount, double q, boolean selected) {}
+    record Report(Test[] tests,double[] q,boolean[] selected,Threshold[] thresholds) {}
     static Report permutation(double[][] rows,int[][] groups,boolean anova,double s0,int draws,int seed) {
-        if (draws<1 || draws>100000 || (long)draws*rows.length>100_000_000L)
-            throw new IllegalArgumentException("Use 1 to 100000 permutations and at most 100 million permuted rows");
+        return permutation(rows,groups,anova,s0,PerseusBalanced.sampled(draws,seed));
+    }
+    static Report permutation(double[][] rows,int[][] groups,boolean anova,double s0,PerseusBalanced plan) {
+        plan.check(rows.length);
+        int draws=plan.repetitions();
         int size=rows.length;
         Test[] tests=new Test[size];
         double[] p=new double[size];
@@ -160,14 +155,12 @@ final class PerseusStatistics {
         // Count null values at their first qualifying observed threshold, then prefix-sum.
         // This avoids storing draws * size values. Equal tails enter together.
         long[] start=new long[size+1];
-        Draws stream=new Draws(seed);
-        for (int d=0;d<draws;d++) {
-            int[][] shuffled=(anova ? new Draws(seed+d) : stream).balance(groups);
+        if (size>0) plan.forEach(groups,anova,shuffled -> {
             for (double[] row:rows) {
                 Test v=anova ? anova(row,shuffled,s0) : two(row,shuffled[0],shuffled[1],false,s0);
                 start[lower(p,v.adjustedP())]++;
             }
-        }
+        });
         double threshold=-1;
         double[] estimates=new double[size], q=new double[size];
         boolean[] selected=new boolean[size];
@@ -177,6 +170,7 @@ final class PerseusStatistics {
             int end=i+1;
             while (end<size && p[end]==p[i]) end++;
             estimates[i]=Math.min(1.0,nullCount/((double)draws*end));
+            start[i]=nullCount;
             if (estimates[i]<=0.05) threshold=p[i];
             i=end;
         }
@@ -185,7 +179,16 @@ final class PerseusStatistics {
             q[i]=estimates[lower(p,value)];
             selected[i]=value<=threshold;
         }
-        return new Report(tests,q,selected);
+        var table=new java.util.ArrayList<Threshold>();
+        if (plan.exhaustive()) {
+            for (int i=0;i<size;) {
+                int end=i+1;
+                while (end<size && p[end]==p[i]) end++;
+                table.add(new Threshold(p[i],end,start[i],estimates[i],p[i]<=threshold));
+                i=end;
+            }
+        }
+        return new Report(tests,q,selected,table.toArray(Threshold[]::new));
     }
     private static int lower(double[] sorted,double value) {
         int lo=0,hi=sorted.length;

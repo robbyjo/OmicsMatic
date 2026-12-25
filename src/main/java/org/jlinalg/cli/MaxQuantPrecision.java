@@ -88,13 +88,13 @@ final class MaxQuantPrecision {
     }
 
     private static void arithmetic(Path dir, Map<Integer,double[]> panel, int[] channels,
-                                   int draws, int seed, Range[][] bounds, Map<String,Long> totals)
+                                   PerseusBalanced plan, Range[][] bounds, Map<String,Long> totals)
             throws IOException {
         int n=panel.size();
         int[] ids=panel.keySet().stream().mapToInt(Integer::intValue).toArray();
         Range[] medianRange=medians(bounds);
         for (Range[] row:bounds) for (int j=0;j<6;j++) row[j]=row[j].minus(medianRange[j]);
-        Decision[] decisions=decisions(bounds,draws,seed);
+        Decision[] decisions=decisions(bounds,plan);
         try (var values=output(dir,"precision.tsv","group_id","effect_low","effect","effect_high",
                     "se_low","se","se_high","p_low","p","p_high","q_low","q","q_high","selected","status");
              var fits=output(dir,"arithmetic.tsv","group_id","profile","effect","se","p","logp","q","selected");
@@ -110,7 +110,7 @@ final class MaxQuantPrecision {
                             nominal?medianRange[j].hi():"NA");
                     for (double[] row:data) row[j]=mode.centerValue(row[j]-m);
                 }
-                var report=PerseusStatistics.permutation(data,GROUPS,false,0,draws,seed);
+                var report=PerseusStatistics.permutation(data,GROUPS,false,0,plan);
                 long passes=0,unavailable=0;
                 for (int i=0;i<n;i++) {
                     var t=report.tests()[i];
@@ -142,23 +142,30 @@ final class MaxQuantPrecision {
     static void run(Map<String,String> options,Path groups,Path dir,Map<String,Long> totals,
                     List<String> warnings,Map<String,Object> manifest) throws IOException {
         int digits=integer(options,"digits",5,1,12);
-        int draws=integer(options,"permutations",250,1,100000);
-        int seed=integer(options,"t-seed",7,0,Integer.MAX_VALUE);
+        PerseusBalanced plan;
+        if ("all".equals(options.get("permutations"))) {
+            if (options.containsKey("t-seed")) throw new IOException("Omit --t-seed with --permutations all");
+            plan=PerseusBalanced.all(GROUPS);
+            manifest.put("randomization","balanced_exhaustive");
+        } else {
+            plan=PerseusBalanced.sampled(integer(options,"permutations",250,1,100000),
+                    integer(options,"t-seed",7,0,Integer.MAX_VALUE));
+            manifest.put("t_seed",plan.seed());
+        }
         int[] channels=channels(options.getOrDefault("channels","3,5,7,2,4,6"));
         manifest.put("channels",Arrays.stream(channels).map(j->j+1).boxed().toList());
         manifest.put("significant_digits",digits);
-        manifest.put("permutations",draws);
-        manifest.put("t_seed",seed);
+        manifest.put("permutations",plan.repetitions());
         var panel=MaxQuantEffects.completeReporters(groups,totals);
         var box=audit(groups,panel,channels,digits,totals);
         for (String k:List.of("STABLE_PASS","STABLE_FAIL","UNRESOLVED","possible_zero_se")) totals.put(k,0L);
         warnings.add("WARNING. Confirm channel assignment, export precision and filtering. All ten corrected "
                 +"channels must be positive. Zeros stay excluded. Rounding is an assumption, not measured uncertainty.");
-        warnings.add("Intervals apply to the nominal double calculation and these fixed draws only. Check UNRESOLVED "
+        warnings.add("Intervals apply to the nominal double calculation and the chosen balanced permutations only. Check UNRESOLVED "
                 +"rows before using the 5% cutoff. Per-threshold q can differ from the selection decision. "
                 +"The four binary32 profiles test separate arithmetic assumptions.");
         if (panel.isEmpty()) return;
-        arithmetic(dir,panel,channels,draws,seed,box,totals);
+        arithmetic(dir,panel,channels,plan,box,totals);
         if (totals.get("possible_zero_se")>0)
             warnings.add("Possible zero SE. Review precision.tsv for P intervals spanning 0 to 1. "
                     +"Nominal zero SE uses P=1 and unavailable log P.");

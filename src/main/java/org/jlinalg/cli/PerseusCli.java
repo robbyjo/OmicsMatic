@@ -14,6 +14,9 @@ final class PerseusCli {
             perseus ibaq --reference GROUP [--variance pooled|welch] --input matrix.tsv --design samples.tsv --out NEW
             perseus dia --seed N [--permutations 250] --input intensities.tsv --design samples.tsv --out NEW
             perseus ttest|anova --seed N [--permutations 250] [--s0 0] --input matrix.tsv --design samples.tsv --out NEW
+              For small designs, --permutations all enumerates every ordered balanced shuffle.
+              In this mode omit --seed for ttest and anova. dia still needs --seed for imputation.
+              Review thresholds.tsv for cumulative counts, q and the final 5% cutoff decision.
               Use protein_id and one column per sample. Design columns are sample and group.
               ibaq compares prepared log2 values to a reference (see protein-groups ibaq).
               dia takes unlogged nonnegative values, filters, log2 transforms and imputes by sample.
@@ -81,7 +84,10 @@ final class PerseusCli {
         boolean dia=mode.equals("dia"), ibaq=mode.equals("ibaq"), anova=mode.equals("anova");
         Design d=design(layout.path(),!anova && !ibaq && !opts.containsKey("first"));
         int seed=0;
-        if (!ibaq) {
+        boolean exhaustive="all".equals(opts.get("permutations"));
+        if (exhaustive && !dia && opts.containsKey("seed"))
+            throw new IOException("Remove --seed with --permutations all or use a numeric permutation count");
+        if (!ibaq && (!exhaustive || dia)) {
             try { seed=Integer.parseInt(FollowupSupport.required(opts,"seed")); }
             catch (NumberFormatException ex) { throw new IOException("Supply a signed 32-bit integer --seed"); }
         }
@@ -247,15 +253,31 @@ final class PerseusCli {
                                 Map<String,Object> m,List<String> warnings,int seed,boolean anova,boolean dia) throws IOException {
         double s0=dia?0.1:number(opts.getOrDefault("s0","0"),"s0");
         if (s0<0) throw new IOException("Use a nonnegative --s0");
-        int draws=positive(opts.getOrDefault("permutations","250"),"permutations");
-        m.put("seed",seed);
-        m.put("randomization",anova?"balanced_separate_seeds":"balanced_shared_stream");
+        PerseusBalanced plan;
+        if ("all".equals(opts.get("permutations"))) {
+            plan=PerseusBalanced.all(d.columns);
+            if (dia) m.put("imputation_seed",seed);
+            m.put("randomization","balanced_exhaustive");
+            warnings.add("Enumerated all "+plan.repetitions()+" ordered balanced permutations. "
+                    +"Check thresholds.tsv for cumulative counts. This distribution is conditional on the prepared matrix.");
+        } else {
+            plan=PerseusBalanced.sampled(positive(opts.getOrDefault("permutations","250"),"permutations"),seed);
+            m.put("seed",seed);
+            m.put("randomization",anova?"balanced_separate_seeds":"balanced_shared_stream");
+        }
         m.put("s0",s0);
-        m.put("permutations",draws);
+        m.put("permutations",plan.repetitions());
         m.put("fdr_limit",0.05);
         m.put("ties","inclusive_joint_threshold");
         m.put("input_scale",dia?"unlogged":"as_supplied");
-        var report=PerseusStatistics.permutation(rows,d.columns,anova,s0,draws,seed);
+        var report=PerseusStatistics.permutation(rows,d.columns,anova,s0,plan);
+        if (plan.exhaustive()) {
+            try (var writer=output(dir,"thresholds.tsv","p_s0","observed_at_or_below","null_at_or_below",
+                    "permutations","q","pass")) {
+                for (var t:report.thresholds())
+                    writer.printRecord(t.p(),t.observed(),t.nullCount(),plan.repetitions(),t.q(),t.selected());
+            }
+        }
         int zero=0,pass=0;
         try (var writer=output(dir,"results.tsv","protein_id","difference","df1","df2","statistic","p",
                                "statistic_s0","p_s0","q","pass")) {

@@ -1,5 +1,7 @@
 # TMT reporter precision and permutation decisions
 
+For export rounding checks, [compare all balanced permutations with seeded shuffles](perseus/balanced.md) using `--permutations all`. Review the seed rules before running.
+
 Use `maxquant-tmt precision` to see how rounding of exported corrected reporter intensities could affect a two-group comparison. The program reads MaxQuant protein groups and runs in Java. It needs no figure or peptide assignments.
 
 **Licensed MaxQuant execution remains skipped.** Supply a complete TMT10 `proteinGroups.txt` from your permitted data source. The command cannot establish the original pre-export precision, identify peptides or rerun the raw search. Check `WARNINGS.md`, `analysis-status.json` and `summary.tsv` before interpreting any selections.

@@ -1,5 +1,7 @@
 # Perseus statistics on measured protein groups
 
+For small designs, [compare all balanced permutations with seeded shuffles](perseus/balanced.md) using `--permutations all`. Review the seed rules before running.
+
 The native Java command compares numerical tables. It requires no Perseus or MaxQuant installation. The input should already contain measured values for the selected groups. Spectrum searches, protein identification and the original vendor programs are outside this command.
 
 **Check the scale and the comparison before running.** A missing file produces **SKIP3**. Restore it or leave that analysis skipped. For **FAIL2**, correct the named measurement, column, group or option. Check `analysis-status.json` and `WARNINGS.md` and use a fresh output directory on retry. Review warnings on success, including the number of missing or excluded observations.
