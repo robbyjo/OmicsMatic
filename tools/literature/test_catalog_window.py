@@ -11,6 +11,55 @@ import zipfile
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r2"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225"
+
+    def test_pam50_appends_one_role_without_changing_previous_rows(self):
+        self.assertEqual("20261225-r2", edition_id(self.review))
+        self.assertEqual("20261225", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r2.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        for name in ("tool-uses.tsv", "implementation-status.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4364, len(uses))
+        self.assertEqual(3951, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P042", "ic10", ""), ("P042", "genefu", "")],
+                         [(r["paper_id"], r["tool_id"], r["version"]) for r in uses[-2:]])
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1048, len(tools))
+        self.assertEqual(531, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual("genefu", tools[-1]["tool_id"])
+        self.assertEqual("native-subset-validated", tools[-1]["project_status"])
+        self.assertEqual("published", tools[-1]["source_publication"])
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/GenefuCli.java"))
+
+    def test_subtype_analyses_require_separate_paragraphs(self):
+        item, = self.review["additional_uses"]
+        prior, = json.loads((self.previous / "review.json").read_bytes())["additional_uses"]
+        for name in ("source_file", "source_url", "source_sha256"):
+            self.assertEqual(item[name], prior[name])
+        data = (b"<article><body>" + b"<p/>" * 61 +
+                b"<p>gene expression duplicates and missing values molecular.subtyping genefu PAM50 model five categories</p>"
+                b"<p>IntClust ic10 R package default parameters log2 copy number ratios</p></body></article>")
+        verify_article_anchors(data, item)
+        verify_article_anchors(data, prior)
+        for term in (b"genefu", b"PAM50 model", b"molecular.subtyping"):
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data.replace(term, b""), item)
+        self.assertRaisesRegex(ValueError, "Incorrect article location", verify_article_anchors, data,
+                               dict(item, evidence_section=prior["evidence_section"]))
+
+
 class December25Test(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225"

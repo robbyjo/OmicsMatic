@@ -221,6 +221,8 @@ def verify_p032_scripts(data):
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("P042", "genefu"): {62: ("gene expression", "duplicates and missing values", "molecular.subtyping",
+                              "genefu", "PAM50 model", "five categories")},
     ("P042", "ic10"): {63: ("IntClust", "ic10 R package", "default parameters", "log2 copy number ratios")},
     ("R021", "scanpy"): {45: ("scVI", "continuous", "S_score", "G2M_score", "scanpy")},
     ("R043", "leiden"): {48: ("sc.tl.leiden", "0.03"), 50: ("sc.tl.leiden", "0.1 to 1.5", "MCC")},
@@ -593,7 +595,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225")
+    parser.add_argument("--edition", default="20261225-r2")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")

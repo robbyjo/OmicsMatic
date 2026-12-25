@@ -12,8 +12,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = "https://github.com/robbyjo/OmicsMatic/blob/main/"
-CURRENT = "20261225"
-EDITIONS = [CURRENT, "20261224-r2", "20261224", "20261223", "20261221", "20261220", "20261215"]
+CURRENT = "20261225-r2"
+EDITIONS = [CURRENT, "20261225", "20261224-r2", "20261224", "20261223", "20261221", "20261220", "20261215"]
 # Expected primary ID, command and matching Java test source, independent of the JAR.
 ROUTES = {
     "cojo": ("gcta", "gcta-tools", "GctaCojoCliTest"),
