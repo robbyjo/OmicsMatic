@@ -131,6 +131,20 @@ final class MaxQuantEffects {
         return medians;
     }
 
+    static Map<Integer,double[]> completeReporters(Path input, Map<String,Long> totals) throws IOException {
+        var profile = Profile.read("published", "export", input, null);
+        Map<Integer,double[]> selected = new LinkedHashMap<>();
+        long eligible = 0;
+        for (var e : profile.groups.entrySet()) {
+            if (e.getValue().identity.eligible()) eligible++;
+            if (e.getValue().full()) selected.put(e.getKey(), e.getValue().values);
+        }
+        totals.put("export_rows", (long) profile.groups.size());
+        totals.put("eligible", eligible);
+        totals.put("complete", (long) selected.size());
+        return selected;
+    }
+
     /** P144 Figure 3r sensitivity panel. Keep eligibility independent of the six channels tested. */
     static Map<Integer,PerseusStatistics.Test> figure(Path groups, Map<String,Object> manifest,
                                                       Map<String,Long> totals) throws IOException {

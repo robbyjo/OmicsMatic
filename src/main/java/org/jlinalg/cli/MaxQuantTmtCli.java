@@ -18,6 +18,10 @@ public final class MaxQuantTmtCli {
               [--evidence-policy all|linked] requires --evidence. Default all retains unlinked signals.
               linked uses only rows with MS/MS IDs. Review evidence-types.tsv and group-evidence.tsv.
               With --msms and --mqpar, recompute linked features before peptide selection.
+            maxquant-tmt precision --groups proteinGroups.txt --out NEW
+              Bound TMT10 export-rounding sensitivity for two independent triplicates.
+              Optional --digits 5 --channels 3,5,7,2,4,6 --permutations 250 --t-seed 7.
+              Review precision.tsv, arithmetic.tsv and WARNINGS.md. See docs/literature/tmt-precision.md.
             maxquant-tmt figure --groups proteinGroups.txt --figure plot.xlsx|plot.tsv --out NEW
               Compare the P144 Figure 3r worksheet or literal Name, logp1, logFC1 columns.
               Optional --effect-tolerance 0.0000024 --logp-tolerance 0.005. Inspect figure.tsv and panel.tsv.
@@ -59,18 +63,20 @@ public final class MaxQuantTmtCli {
         try {
             var inputs = new ArrayList<>(switch (action) {
                 case "infer" -> List.of("peptides");
+                case "precision" -> List.of("groups");
                 case "figure" -> List.of("groups","figure");
                 case "effects" -> List.of("groups","profiles","design");
                 case "aggregate" -> List.of("peptides","groups");
                 case "score" -> List.of("ranks");
                 case "spectra","fragments" -> List.of("msms","mqpar");
                 case "correct" -> List.of("input","matrix");
-                default -> throw new IllegalArgumentException("Choose infer, aggregate, figure, effects, spectra, fragments, score or correct");
+                default -> throw new IllegalArgumentException("Choose infer, aggregate, precision, figure, effects, spectra, fragments, score or correct");
             });
             var allowed = new HashSet<>(inputs);
             allowed.add("out");
             if (action.equals("infer")) allowed.add("reporters");
             if (action.equals("figure")) allowed.addAll(List.of("effect-tolerance","logp-tolerance"));
+            if (action.equals("precision")) allowed.addAll(List.of("digits","channels","permutations","t-seed"));
             if (action.equals("effects")) allowed.addAll(List.of("permutations","t-seed","anova-seed"));
             if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar","evidence-policy"));
             if (action.equals("fragments")) allowed.add("all-ions");
@@ -109,6 +115,7 @@ public final class MaxQuantTmtCli {
                     switch (action) {
                         case "infer" -> MaxQuantInference.run(files.get("peptides"),
                                 options.getOrDefault("reporters","tmt10"),output,totals,warnings,manifest);
+                        case "precision" -> MaxQuantPrecision.run(options,files.get("groups"),output,totals,warnings,manifest);
                         case "figure" -> MaxQuantFigure.analyze(options,files,output,totals,warnings,manifest);
                         case "effects" -> MaxQuantEffects.analyze(options,files,hashes,output,totals,warnings,manifest);
                         case "aggregate" -> {
@@ -144,6 +151,7 @@ public final class MaxQuantTmtCli {
                     long positives=totals.get(switch (action) {
                         case "infer" -> "groups";
                         case "aggregate" -> "groups_with_signal";
+                        case "precision" -> "complete";
                         case "figure" -> "comparisons";
                         case "effects" -> "tested_profile_rows";
                         case "score" -> "candidates";

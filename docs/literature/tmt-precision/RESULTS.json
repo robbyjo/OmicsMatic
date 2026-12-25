@@ -1,0 +1,512 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "P144"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "bd8731164766a105bd2f8b8f511103cd8fe2c6dfe4a0d6affc7698e29d4b215d",
+    "cumulative": "3934c3b860864ab0c5fdfeadbc84c0d24f2aae90aa88514bb77eca0ae5d2b21d"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1290,
+  "catalog_python_tests_per_checkout": 109,
+  "invocations_per_package": 2,
+  "identical_tables": {
+    "precision/arithmetic.tsv": "87ffeb85fec0a1f6703eb5933fdfa7d441a1edc6a58d9eb535b5d3e61b175b9d",
+    "precision/medians.tsv": "21b587199300ec3b7b9277c7c92ebe128d09de8228f263e071edd6c865059a02",
+    "precision/precision.tsv": "902cf5a1fa5845083e311efbe15d5de7e1bb11d3a397d88a56912146bd94ee95",
+    "precision/summary.tsv": "6da7eaceb143d8a710f146791fa7befe4d5b43d75c2fb7db09409ee6c6a2c18d",
+    "figure/figure.tsv": "df318a05fc63d2ce0f4ac0650323b840a7e6ad4490fb3b50948087755bd3e14b",
+    "figure/panel.tsv": "837e40e7233554ffcb70b0eb4664f028ee6ebc7254f4c94e106156f91786d5d3",
+    "figure/summary.tsv": "d42e607b9afa2acd166bebdd74f431800ebd35bf3524efd7b5a110fbcb958626"
+  },
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/tmt_precision/verify.py": "4f71abd67c51561c0afcd01a1bf1b86ba0c64d82808502645f85f46fc15886ed",
+      "tools/literature/tmt_precision/control.py": "75a873d2835cc8a45749a777cb0f45d80d5d625ad260f11bc270abdb4f092ece",
+      "docs/literature/perseus/draws.ps1": "d178e7ee65c63bbc82ddad7482cb4660dc299fc88f262b25d6b5936a3fa02097",
+      "tools/literature/tmt_figure/study.py": "b61b2532510f028a64032f025933a3b2411982dcf077318c4ab7623ad08eae7a",
+      "tools/literature/tmt_figure/verify.py": "77aa2abf66c8c9f842858b4025d4c712e8a5d0b85d77f712ac706a3e4297f817"
+    },
+    "pins": {
+      "proteinGroups.txt": "2c9b68dcba7a69c493a56b6192b3b15e97adb34a07a67f2899cb638b46d8af18",
+      "P144.xlsx": "e7afeb97a60d0f052a597a9837d357d22ec248bfe7993dce72c5a31bec82560e",
+      "P144.xml": "084f83cf713abecdee19731c157de0d166428cd5dd7cd00efc1a41c335288fc0"
+    },
+    "powershell": "7.7.0",
+    "python": "3.15.3",
+    "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/",
+    "archive": "PXD057390"
+  },
+  "verifier_sha256": "4f71abd67c51561c0afcd01a1bf1b86ba0c64d82808502645f85f46fc15886ed",
+  "comparisons": {
+    "audit": {
+      "export_rows": 9280,
+      "eligible": 8815,
+      "complete": 8558,
+      "draws": 250,
+      "allocations": 9,
+      "selected": 55,
+      "stable_pass": 53,
+      "stable_fail": 8488,
+      "unresolved": 17
+    },
+    "profile_counts": {
+      "DOUBLE_logp_unavailable": 0,
+      "DOUBLE_selected": 55,
+      "INPUT_LOG32_logp_unavailable": 0,
+      "INPUT_LOG32_selected": 55,
+      "INPUT_LOG_CENTER32_logp_unavailable": 0,
+      "INPUT_LOG_CENTER32_selected": 55,
+      "LOG32_logp_unavailable": 0,
+      "LOG32_selected": 55,
+      "LOG_CENTER32_logp_unavailable": 0,
+      "LOG_CENTER32_selected": 55,
+      "STABLE_FAIL": 8488,
+      "STABLE_PASS": 53,
+      "UNRESOLVED": 17,
+      "complete": 8558,
+      "eligible": 8815,
+      "export_rows": 9280,
+      "positive_reporters": 89137,
+      "possible_zero_se": 0,
+      "using_all_digits": 80384,
+      "zero_reporters": 3663
+    },
+    "max_absolute_error": {
+      "effect_low": 2.4869689640993897e-13,
+      "effect": 6.217248937900877e-15,
+      "effect_high": 2.4608093340816595e-13,
+      "se_low": 1.3272716259393746e-13,
+      "se": 2.6645352591003757e-15,
+      "se_high": 1.3312961844036408e-13,
+      "p_low": 2.276445698612406e-11,
+      "p": 1.8118839761882555e-13,
+      "p_high": 2.368466534008462e-11,
+      "q_low": 0,
+      "q": 0,
+      "q_high": 0,
+      "medians": 3.552713678800501e-15,
+      "median_low": 6.039613253960852e-14,
+      "median_high": 6.394884621840902e-14,
+      "arithmetic_effect": 6.217248937900877e-15,
+      "arithmetic_se": 2.6645352591003757e-15,
+      "arithmetic_p": 1.8118839761882555e-13,
+      "arithmetic_q": 0,
+      "arithmetic_logp": 2.913225216616411e-13
+    },
+    "inputs": {
+      "proteinGroups.txt": {
+        "offset": 804471545,
+        "crc32": "0x70ee4e0e",
+        "bytes": 12137912,
+        "compressed": 3631017,
+        "sha256": "2c9b68dcba7a69c493a56b6192b3b15e97adb34a07a67f2899cb638b46d8af18",
+        "archive": {
+          "url": "https://ftp.ebi.ac.uk/pride/data/archive/2025/09/PXD057390/MQ_txt.zip",
+          "bytes": 808146115,
+          "tail_bytes": 65536,
+          "tail_sha256": "58c8ce8d89544cc94645deeda16b2f10896733c477929885c2efff8a35b33433"
+        },
+        "member": "proteinGroups.txt"
+      },
+      "P144.xlsx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/41588_2025_2374_MOESM4_ESM.xlsx",
+        "sha256": "e7afeb97a60d0f052a597a9837d357d22ec248bfe7993dce72c5a31bec82560e",
+        "bytes": 289197
+      },
+      "P144.xml": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/PMC12597822.1.xml",
+        "bytes": 169031,
+        "sha256": "084f83cf713abecdee19731c157de0d166428cd5dd7cd00efc1a41c335288fc0"
+      }
+    },
+    "independent_draws_sha256": "d178e7ee65c63bbc82ddad7482cb4660dc299fc88f262b25d6b5936a3fa02097",
+    "outputs": {
+      "arithmetic.tsv": "87ffeb85fec0a1f6703eb5933fdfa7d441a1edc6a58d9eb535b5d3e61b175b9d",
+      "medians.tsv": "21b587199300ec3b7b9277c7c92ebe128d09de8228f263e071edd6c865059a02",
+      "precision.tsv": "902cf5a1fa5845083e311efbe15d5de7e1bb11d3a397d88a56912146bd94ee95",
+      "summary.tsv": "6da7eaceb143d8a710f146791fa7befe4d5b43d75c2fb7db09409ee6c6a2c18d"
+    },
+    "figure": {
+      "unique": {
+        "rows": 8223,
+        "arithmetic": {
+          "DOUBLE": {
+            "max_abs_effect_error": 2.355518445681243e-06,
+            "logp_mismatch_groups": [
+              488
+            ],
+            "selected": 55,
+            "changed_decisions": 0
+          },
+          "LOG32": {
+            "max_abs_effect_error": 1.271808918984485e-06,
+            "logp_mismatch_groups": [
+              488,
+              2613
+            ],
+            "selected": 55,
+            "changed_decisions": 0
+          },
+          "LOG_CENTER32": {
+            "max_abs_effect_error": 1.271808918984485e-06,
+            "logp_mismatch_groups": [
+              488,
+              2613,
+              4998,
+              8387
+            ],
+            "selected": 55,
+            "changed_decisions": 0
+          },
+          "INPUT_LOG32": {
+            "max_abs_effect_error": 1.2717216796888364e-06,
+            "logp_mismatch_groups": [
+              488,
+              2613
+            ],
+            "selected": 55,
+            "changed_decisions": 0
+          },
+          "INPUT_LOG_CENTER32": {
+            "max_abs_effect_error": 1.2717216796888364e-06,
+            "logp_mismatch_groups": [
+              488,
+              2613,
+              4998,
+              8387
+            ],
+            "selected": 55,
+            "changed_decisions": 0
+          }
+        },
+        "outside_effect": 0,
+        "disjoint_logp_intervals": 0
+      },
+      "effect_assisted": {
+        "rows": 335,
+        "arithmetic": {
+          "DOUBLE": {
+            "max_abs_effect_error": 1.85052721549811e-06,
+            "logp_mismatch_groups": [],
+            "selected": 0,
+            "changed_decisions": 0
+          },
+          "LOG32": {
+            "max_abs_effect_error": 1.272056965845314e-06,
+            "logp_mismatch_groups": [],
+            "selected": 0,
+            "changed_decisions": 0
+          },
+          "LOG_CENTER32": {
+            "max_abs_effect_error": 1.272056965845314e-06,
+            "logp_mismatch_groups": [],
+            "selected": 0,
+            "changed_decisions": 0
+          },
+          "INPUT_LOG32": {
+            "max_abs_effect_error": 9.541655273392902e-07,
+            "logp_mismatch_groups": [],
+            "selected": 0,
+            "changed_decisions": 0
+          },
+          "INPUT_LOG_CENTER32": {
+            "max_abs_effect_error": 9.541655273392902e-07,
+            "logp_mismatch_groups": [],
+            "selected": 0,
+            "changed_decisions": 0
+          }
+        },
+        "outside_effect": 0,
+        "disjoint_logp_intervals": 0
+      }
+    },
+    "review": [
+      {
+        "id": 278,
+        "name": "ELL2",
+        "figure_row": 158,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04833333333333333,
+          0.05473684210526316,
+          0.05642105263157895
+        ]
+      },
+      {
+        "id": 488,
+        "name": "BCAT2",
+        "figure_row": 6294,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "STABLE_FAIL",
+        "q": [
+          0.9172268456375839,
+          0.9400543109300746,
+          0.9582146274777854
+        ]
+      },
+      {
+        "id": 714,
+        "name": "RANBP6",
+        "figure_row": 808,
+        "match": "UNIQUE_NAME",
+        "selected": true,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04050909090909091,
+          0.044814814814814814,
+          0.05116981132075472
+        ]
+      },
+      {
+        "id": 876,
+        "name": "GPC4",
+        "figure_row": 137,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.0536875,
+          0.05453968253968254,
+          0.05650793650793651
+        ]
+      },
+      {
+        "id": 1069,
+        "name": "NDUFA7",
+        "figure_row": 12,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.0536875,
+          0.0536875,
+          0.05650793650793651
+        ]
+      },
+      {
+        "id": 1749,
+        "name": "ITGB5",
+        "figure_row": 8423,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04979710144927536,
+          0.05393939393939394,
+          0.05618461538461538
+        ]
+      },
+      {
+        "id": 1794,
+        "name": "CD33",
+        "figure_row": 243,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04908571428571429,
+          0.05370588235294118,
+          0.05809230769230769
+        ]
+      },
+      {
+        "id": 2052,
+        "name": "ALDH1B1",
+        "figure_row": 539,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04979710144927536,
+          0.05313432835820896,
+          0.05618461538461538
+        ]
+      },
+      {
+        "id": 2460,
+        "name": "HINT1",
+        "figure_row": 317,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04957377049180328,
+          0.05379310344827586,
+          0.05642105263157895
+        ]
+      },
+      {
+        "id": 3293,
+        "name": "LAMTOR4",
+        "figure_row": 512,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04908571428571429,
+          0.05394285714285714,
+          0.05552941176470588
+        ]
+      },
+      {
+        "id": 4220,
+        "name": "RABL3",
+        "figure_row": 7736,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04979710144927536,
+          0.05476923076923077,
+          0.05618461538461538
+        ]
+      },
+      {
+        "id": 4250,
+        "name": "SAMD9",
+        "figure_row": 8448,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.0465,
+          0.05178571428571429,
+          0.055714285714285716
+        ]
+      },
+      {
+        "id": 4640,
+        "name": "FBXO38",
+        "figure_row": 514,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.04908571428571429,
+          0.05292753623188406,
+          0.05809230769230769
+        ]
+      },
+      {
+        "id": 4993,
+        "name": "DPP9",
+        "figure_row": 7955,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.047540983606557376,
+          0.05288135593220339,
+          0.05642105263157895
+        ]
+      },
+      {
+        "id": 7687,
+        "name": "MRPL47",
+        "figure_row": 301,
+        "match": "UNIQUE_NAME",
+        "selected": true,
+        "status": "UNRESOLVED",
+        "q": [
+          0.042254545454545454,
+          0.045672727272727275,
+          0.05377777777777778
+        ]
+      },
+      {
+        "id": 8431,
+        "name": "TAGLN3",
+        "figure_row": 7563,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.05032258064516129,
+          0.0536,
+          0.0607719298245614
+        ]
+      },
+      {
+        "id": 8556,
+        "name": "ZNF346",
+        "figure_row": 555,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.05032258064516129,
+          0.052721311475409836,
+          0.05972413793103448
+        ]
+      },
+      {
+        "id": 8889,
+        "name": "TSC22D4",
+        "figure_row": 8273,
+        "match": "UNIQUE_NAME",
+        "selected": false,
+        "status": "UNRESOLVED",
+        "q": [
+          0.05187096774193548,
+          0.053870967741935484,
+          0.059333333333333335
+        ]
+      }
+    ],
+    "BCAT2": {
+      "effect": [
+        0.07778684898879484,
+        0.07793185427405369,
+        0.0780768596347663
+      ],
+      "figure_effect": 0.077931086,
+      "logp": [
+        0.82191707591827,
+        0.8250174196824164,
+        0.828125102607488
+      ],
+      "figure_logp": 0.82,
+      "profile_logp": {
+        "DOUBLE": 0.8250174196824164,
+        "LOG32": 0.8250116681605929,
+        "LOG_CENTER32": 0.8250036072322848,
+        "INPUT_LOG32": 0.8250116681605929,
+        "INPUT_LOG_CENTER32": 0.8250036072322848
+      }
+    }
+  },
+  "study_uses": [
+    {
+      "paper_id": "P144",
+      "tool_id": "maxquant",
+      "tool": "MaxQuant",
+      "version": "1.6.14.0",
+      "use_summary": "Uses MaxQuant1.6.14.0/Andromeda to search human spectra and quantify TMT10plex MS2 reporter ions with manufacturer correction factors and PIF filtering before Perseus analysis.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Analysis of proteomic data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/"
+    },
+    {
+      "paper_id": "P144",
+      "tool_id": "perseus",
+      "tool": "Perseus",
+      "version": "1.6.15.0",
+      "use_summary": "Filtered MaxQuant groups by flags, unique peptides and complete measurements in at least one condition. Used a permutation-based Student’s t test or ANOVA at 5% FDR.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Analysis of proteomic data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/"
+    }
+  ],
+  "warnings": [
+    "MaxQuant execution remains skipped. Only deposited protein groups were used. No raw search.",
+    "This is a five-significant-digit sensitivity calculation. It uses a fixed complete panel, six specified channels and 250 fixed balanced permutations. No original unrounded intensities were available.",
+    "Review 17 unresolved calls including two nominal selections. Separate interval overlap does not prove joint reproduction or a change of decision.",
+    "BCAT2 remains discrepant using unchanged measurements. Only 8223 pairs use independent unique names. Check the other 335 assignments."
+  ]
+}

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Check TMT precision](tmt-precision.md) before using the P144 permutation selections. Review RANBP6 and MRPL47, plus 15 other unresolved groups. The licensed search remains pending.
+
 [Predict marginal effects and test contrasts](gcta-fixed-contrast.md) with GCTA fixed-effect covariance, a supplied model or Java generalized least squares. For R023, 42 of 45 published panels support only a point check. Review the T2D sensitivity to rounded standard errors.
 
 [Compare gland densities](gland-density.md) using per-gland Welch tests or paired image means. Inspect skipped panels and verify the sampling unit before interpreting the R046 comparisons.
