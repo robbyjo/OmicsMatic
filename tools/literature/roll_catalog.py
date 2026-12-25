@@ -221,6 +221,15 @@ def verify_p032_scripts(data):
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("P014", "ipa"): {74: ("IPA (QIAGEN)", "mammalian endogenous metabolites", "canonical pathways",
+                           "biological functions and gene networks", "mouse, rat, and human")},
+    ("P215", "ipa"): {26: ("Ingenuity-Pathway Analysis Suite", "IPA"),
+                      43: ("differentially upregulated genes", "CSS cell lines at day 10", "determined by IPA"),
+                      44: ("differentially downregulated genes", "CSS cell lines at day 10", "determined by IPA")},
+    ("P233", "ipa"): {20: ("Ingenuity Pathway Analysis", "version 01-22-01", "Comparison analyses",
+                           "activation Z scores", "stromal, endothelial, and perivascular")},
+    ("P239", "ipa"): {12: ("Ingenuity Pathway Analysis", "significant genes", "MASLD", "S-PrediXcan",
+                           "ordered by enrichment p-value", "diseases and functions", "regulatory networks")},
     ("P042", "genefu"): {62: ("gene expression", "duplicates and missing values", "molecular.subtyping",
                               "genefu", "PAM50 model", "five categories")},
     ("P042", "ic10"): {63: ("IntClust", "ic10 R package", "default parameters", "log2 copy number ratios")},
@@ -240,6 +249,14 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("P007", "ipa"): {
+        "GAG metabolism is an evolutionary hotspot / body paragraph 17": (
+            "MPRA", {17: ("ingenuity pathway analysis (IPA)", "MPRA differentially active cCREs",
+                          "genes associated with other active cCREs")}),
+        "Methods / Functional enrichment analyses / body paragraph 70": (
+            "fold changes", {70: ("IPA enrichment analysis", "version 159584291, 6 May 2026",
+                                  "4,463 human-derived differentially expressed genes", "fold change", "FDR-adjusted")}),
+    },
     ("P014", "pubchem"): {
         "Methods / Metabolomics analysis / body paragraph 71": (
             "formula", {71: ("quality control", "PubChem", "formula, mass and compound name")}),
@@ -625,7 +642,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r3")
+    parser.add_argument("--edition", default="20261225-r4")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")

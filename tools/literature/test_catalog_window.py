@@ -11,6 +11,67 @@ import zipfile
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionFourTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r4"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r3"
+
+    def test_ipa_appends_six_observations_across_five_papers(self):
+        self.assertEqual("20261225-r4", edition_id(self.review))
+        self.assertEqual("20261225-r3", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r3.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r4.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        for name in ("tool-uses.tsv", "implementation-status.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4372, len(uses))
+        self.assertEqual(3957, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P007", ""), ("P007", "159584291 (6 May 2026)"), ("P014", ""),
+                          ("P215", ""), ("P233", "01-22-01"), ("P239", "")],
+                         [(r["paper_id"], r["version"]) for r in uses if r["tool_id"] == "ipa"])
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1050, len(tools))
+        self.assertEqual(533, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        self.assertEqual("ipa", tools[-1]["tool_id"])
+        self.assertEqual("native-subset-validated", tools[-1]["project_status"])
+        self.assertEqual("published", tools[-1]["source_publication"])
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/IpaCli.java"))
+
+    def test_p007_distinguishes_the_reporter_and_expression_analyses(self):
+        first, second = self.review["additional_uses"][:2]
+        for name in ("source_file", "source_url", "source_sha256"):
+            self.assertEqual(first[name], second[name])
+        data = (b"<article><body>" + b"<p/>" * 16 +
+                b"<p>ingenuity pathway analysis (IPA) MPRA differentially active cCREs "
+                b"genes associated with other active cCREs</p>" + b"<p/>" * 52 +
+                b"<p>IPA enrichment analysis version 159584291, 6 May 2026 "
+                b"4,463 human-derived differentially expressed genes fold change FDR-adjusted</p></body></article>")
+        for item, other, term in ((first, second, b"MPRA"), (second, first, b"159584291")):
+            verify_article_anchors(data, item)
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data.replace(term, b""), item)
+            self.assertRaisesRegex(ValueError, "Incorrect article role", verify_article_anchors, data,
+                                   dict(item, evidence_section=other["evidence_section"]))
+
+    def test_p215_requires_both_directions_in_addition_to_method(self):
+        item = next(x for x in self.review["additional_uses"] if x["paper_id"] == "P215")
+        data = (b"<article><body>" + b"<p/>" * 25 +
+                b"<p>Ingenuity-Pathway Analysis Suite IPA</p>" + b"<p/>" * 16 +
+                b"<p>differentially upregulated genes CSS cell lines at day 10 determined by IPA</p>"
+                b"<p>differentially downregulated genes CSS cell lines at day 10 determined by IPA</p></body></article>")
+        verify_article_anchors(data, item)
+        for term in (b"Ingenuity", b"upregulated", b"downregulated"):
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data.replace(term, b""), item)
+
+
 class December25RevisionThreeTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r3"

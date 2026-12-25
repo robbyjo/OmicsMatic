@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -297,6 +297,9 @@ final class OmicsCatalogCli {
                     + "For P042 Figures 2g and 2i use study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
             case "dplyr" -> "Check the native table subset. For P042 Figures 2g and 2i use "
                     + "study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
+            case "ipa" -> "Use ipa --input PATHWAYS.tsv --out NEW for independent analysis of supplied pathway "
+                    + "enrichment summary tables only. No QIAGEN software, knowledge base or original enrichment run "
+                    + "is included. See docs/literature/ipa.md.";
             case "pubchem" -> "Use pubchem --input DATA.tsv --reference RECORDS --mass monoisotopic --ppm 5 --out NEW "
                     + "to audit reported identities. Use --reference live for optional public queries and --taxonomy true "
                     + "to review source associations. These cannot establish fossil origin. See docs/literature/pubchem.md.";
