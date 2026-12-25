@@ -1,0 +1,268 @@
+{
+  "scope": "Native sparse GRM generation. Source-profiled SAIGE 1.5.2 sampled operation and independent exhaustive mode. Upstream synthetic data, no study-level replication.",
+  "warning": "Random screening missed 1549 above-cutoff pairs on the upstream test panel. The sampled loop also omits one pair by construction. Use all for a complete graph and verify cohort eligibility independently.",
+  "reference": {
+    "commit": "365deeff9149fc2b5a66da8fa3799637bcb30af3",
+    "archive": "https://api.github.com/repos/saigegit/SAIGE/zipball/365deeff9149fc2b5a66da8fa3799637bcb30af3",
+    "sha256": "d6115052d622d40c9bec3d29614adde34f1fba9a3879526303ef4cf161a26f30",
+    "bytes": 63508259,
+    "source_sha256": {
+      "R/SAIGE_createSparseGRM.R": "01c6e7cba97b4c7d8ebc26040ea64663ca154fd550e3a4f4e2a138047658d6bc",
+      "R/SAIGE_fitGLMM_fast.R": "f2317d0210966fc00ee913764cefd67d6cdfe5d27f576241467073136a669fb8",
+      "extdata/createSparseGRM.R": "21d42158aabd10a72b6e34041db4599cdff4f1c126c6fdf21758adf8ba99e05b",
+      "src/SAIGE_fitGLMM_fast.cpp": "43d2cca214f5d865fc5751d6439489c3ba7b2b7ca683113c848d7707b1cbd76b",
+      "DESCRIPTION": "fd0ac76d46a8c63c44b3d313486f20ec69cd98e907602ec448a112317ef84193"
+    }
+  },
+  "base_R": "4.6.1",
+  "original_check": "Previously saved original 1.5.2 result verified on the exact same genotypes, IDs and reported coordinates. No fresh Linux execution.",
+  "tests_per_package": 606,
+  "jars": {
+    "public": "0dd03b5eae3a1adac95c5d164568c3fbc6e42344561518ac307c776661e4f8e3",
+    "cumulative": "987ae7ff2b0dc334dbf0ec181afad301431764bd1ecc264e3bbec1cddd512d05"
+  },
+  "matched_between_packages": true,
+  "matching_outputs_per_package": 30,
+  "independent_checks": {
+    "higher_cutoff": {
+      "above_cutoff_pairs": 248,
+      "cutoff": 0.125,
+      "max_abs_difference_R": {
+        "all": 9.871249041504271e-06,
+        "sampled": 9.871249041504271e-06
+      },
+      "missed_pairs": 0,
+      "native_sha256": {
+        "all": {
+          "grm.mtx": "17e79bf37485527cd567563f91b455fc9f41de3264ee6eb03279a6188e00a881",
+          "markers.tsv": "07564c43c4f7e135d6f6438760ebc8c9660198d98a7aa0ec9f694f81432e1ee6",
+          "pairs.tsv": "bc87e9ecffbbdf18264fda25657a0adc14d706dc59860a83a84934c3e05b185e",
+          "sample-ids.txt": "803290fc1965c7ed1bfbe88a04ad52fba7c1ec9e0f514000095da1dfa133b474"
+        },
+        "sampled": {
+          "grm.mtx": "17e79bf37485527cd567563f91b455fc9f41de3264ee6eb03279a6188e00a881",
+          "markers.tsv": "cada769d82ba806c8ec91c1ddd5cb6e12338fea85b2e5d4710a148754be92636",
+          "sample-ids.txt": "803290fc1965c7ed1bfbe88a04ad52fba7c1ec9e0f514000095da1dfa133b474"
+        }
+      },
+      "nearest_cutoff_distance": {
+        "full": 0.0049403046204949674,
+        "screen": 0.003963247779766768
+      },
+      "panel": {
+        ".bed": "6a7f0be960d68e27c46e36252b06c0051b3b0aa967f808c803ff5a2606cb8f94",
+        ".bim": "953da57950446105aec618f66dd26e5802c592352b9bc368a0bb785843316bc3",
+        ".fam": "e2ecdcf4f011b5ff71aa2fe9276a0aba1ba93b7225b4b3759b039f61c22444c3"
+      },
+      "reference_coordinates": 4656,
+      "sampled_pairs": 248,
+      "samples": 96,
+      "settings": {
+        "all": {
+          "float_cutoff": 0.125,
+          "random_markers_used": 0,
+          "refined_pairs": 4560,
+          "refinement_markers": 5927,
+          "sampling_pool": 5927
+        },
+        "sampled": {
+          "float_cutoff": 0.125,
+          "random_markers_used": 5000,
+          "refined_pairs": 248,
+          "refinement_markers": 5927,
+          "sampling_pool": 5927
+        }
+      }
+    },
+    "lower_cutoff": {
+      "above_cutoff_pairs": 284,
+      "cutoff": 0.05,
+      "max_abs_difference_R": {
+        "all": 9.871249041504271e-06,
+        "sampled": 9.871249041504271e-06
+      },
+      "missed_pairs": 1,
+      "native_sha256": {
+        "all": {
+          "grm.mtx": "3d729ce478ef03c59b5deb793eee7861ac3918d8151a0736cfcc4fb91b783585",
+          "markers.tsv": "07564c43c4f7e135d6f6438760ebc8c9660198d98a7aa0ec9f694f81432e1ee6",
+          "pairs.tsv": "b6fc617f052710794e64a9534064d1857fa4abd9bf4881222f9aa206118a4846",
+          "sample-ids.txt": "803290fc1965c7ed1bfbe88a04ad52fba7c1ec9e0f514000095da1dfa133b474"
+        },
+        "sampled": {
+          "grm.mtx": "2807c666f0b39eb60a595932130303c877c481e820bb129c6013ba62d5c01a78",
+          "markers.tsv": "cada769d82ba806c8ec91c1ddd5cb6e12338fea85b2e5d4710a148754be92636",
+          "sample-ids.txt": "803290fc1965c7ed1bfbe88a04ad52fba7c1ec9e0f514000095da1dfa133b474"
+        }
+      },
+      "nearest_cutoff_distance": {
+        "full": 0.014387703583245835,
+        "screen": 0.013930004760268247
+      },
+      "panel": {
+        ".bed": "6a7f0be960d68e27c46e36252b06c0051b3b0aa967f808c803ff5a2606cb8f94",
+        ".bim": "953da57950446105aec618f66dd26e5802c592352b9bc368a0bb785843316bc3",
+        ".fam": "e2ecdcf4f011b5ff71aa2fe9276a0aba1ba93b7225b4b3759b039f61c22444c3"
+      },
+      "reference_coordinates": 4656,
+      "sampled_pairs": 283,
+      "samples": 96,
+      "selection": {
+        "cutoff": 0.08838834764831845,
+        "decisions_sha256": "1074e950ad77a582b5ca9b84d91373dd36033d9197acf789e66a1d18d8267271",
+        "eligible": 82,
+        "ineligible": 14,
+        "retained": 32
+      },
+      "settings": {
+        "all": {
+          "float_cutoff": 0.05000000074505806,
+          "random_markers_used": 0,
+          "refined_pairs": 4560,
+          "refinement_markers": 5927,
+          "sampling_pool": 5927
+        },
+        "sampled": {
+          "float_cutoff": 0.05000000074505806,
+          "random_markers_used": 5000,
+          "refined_pairs": 283,
+          "refinement_markers": 5927,
+          "sampling_pool": 5927
+        }
+      }
+    },
+    "upstream": {
+      "above_cutoff_pairs": 5671,
+      "cutoff": 0.125,
+      "max_abs_difference_R": {
+        "all": 7.460425005545446e-07,
+        "sampled": 7.460425005545446e-07
+      },
+      "missed_pairs": 1549,
+      "native_sha256": {
+        "all": {
+          "grm.mtx": "032c26a22211525ae4b1becf9d8c5eddfeac6c8cede5b028a399f1c02a1e64cb",
+          "markers.tsv": "9221836f14615d6488cc23314aa7779c524be08d3d8a364fe6c5d99db48d45b1",
+          "pairs.tsv": "381603f2a4dab9c83b101450ef02d3df6bea4676132e767b794f690964a45077",
+          "sample-ids.txt": "9c1f2a0122d79182a8c2354555ca2b473caf2cea966ad6c31ba1a530a44f9f19"
+        },
+        "sampled": {
+          "grm.mtx": "057da7c524c663332ae76a5226eb45f95b4efb2cb9218983abe252b4df54099c",
+          "markers.tsv": "bb7fbcc7178feb38176b28916a0d6abd95fc6b46570d849d4b3ca99db2684889",
+          "sample-ids.txt": "9c1f2a0122d79182a8c2354555ca2b473caf2cea966ad6c31ba1a530a44f9f19"
+        }
+      },
+      "nearest_cutoff_distance": {
+        "full": 2.4580207710761526e-06,
+        "screen": 1.143712143325537e-07
+      },
+      "original": {
+        "entries": 5122,
+        "ids_sha256": "9c1f2a0122d79182a8c2354555ca2b473caf2cea966ad6c31ba1a530a44f9f19",
+        "matrix_sha256": "10589c97475c5861f59df75236207ebbe7f76f75b3e1ec23a30a72f5de550364",
+        "max_abs_difference": 0.0
+      },
+      "panel": {
+        ".bed": "8e77bf9618a666e9fc1695f77d2b18f1b6fbd2f9a534a97ed3b2ad0f966e2529",
+        ".bim": "56c90b65138d5f3a607c7f47b526cc18544db2b13363e4f9901efba8300fbc58",
+        ".fam": "8cebe9787f2552fee7e284b825bbbfa95dcfda00f3626f5cdaeb3e049099a59d"
+      },
+      "reference_coordinates": 500500,
+      "sampled_pairs": 4122,
+      "samples": 1000,
+      "settings": {
+        "all": {
+          "float_cutoff": 0.125,
+          "random_markers_used": 0,
+          "refined_pairs": 499500,
+          "refinement_markers": 426,
+          "sampling_pool": 426
+        },
+        "sampled": {
+          "float_cutoff": 0.125,
+          "random_markers_used": 100,
+          "refined_pairs": 52779,
+          "refinement_markers": 426,
+          "sampling_pool": 426
+        }
+      }
+    }
+  },
+  "checker_sha256": "450daf8d65cd6ce77974c087d7266380c5042ddc156e3a2bb72e8e8c0c2f518f",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/SaigeToolsCli.java": "bc3882c5448b2e7f02b0cb2eb3aedf234865d0ee7bd79734549326182759ff1e",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "16dfaff5ca5f28434f55526ce5c04eeaffbd4fe4bc5ca0bc08bc99022edc2d6e",
+    "src/main/java/org/jlinalg/genetics/SaigeSparseGrm.java": "c6f56b6cb86b2b87e643f8a92de1eda2bfaf547dad8ce706ce6356eb628bede8",
+    "src/main/java/org/jlinalg/cli/SaigeNativeGrm.java": "230a7fca2adbc1f275eebbbefee8a627373f779b02fd4cc22f311c0947adaaab",
+    "src/main/java/org/jlinalg/cli/SaigeGrmInputs.java": "2c9677d2a3cdd9b5631c785bcea1d3c619fb16af900458a8db3495d97d7b9893",
+    "src/test/java/org/jlinalg/cli/SaigeNativeGrmTest.java": "d033a0a373ba88a17fce7e9f4aa3ef8064af2546927879f2ddb0b479baed2f67",
+    "tools/literature/saige_grm/compare.py": "450daf8d65cd6ce77974c087d7266380c5042ddc156e3a2bb72e8e8c0c2f518f",
+    "tools/literature/saige_grm/reference.R": "3c2d2a8b52cdb05c6c2d80b07cdf8da49e6726d4be9ebaf9dac3a51bfac3d423"
+  },
+  "studies": [
+    {
+      "paper": "P191",
+      "doi": "10.1016/j.ajhg.2026.05.014",
+      "pmcid": "PMC13384252",
+      "xml_sha256": "101ffa4db4eb4694940d49ab503116e132f89c4947e555c186acf1d7a85bf302",
+      "paragraphs": [
+        {
+          "index": 5,
+          "sha256": "9d4f63dab152dde03e8fbe398cefc011215b96d3831288eb8da46235760abbf0"
+        },
+        {
+          "index": 15,
+          "sha256": "da0ecb6bfd1457512beee4790692594fac5c152e227e90625bb31e519c138d89"
+        },
+        {
+          "index": 16,
+          "sha256": "601776eb22ae07ba82661e34f844a5b55050788b7a51f52289aecc800f52e74f"
+        },
+        {
+          "index": 45,
+          "sha256": "b35f1e2db1f2314708d141f33eccc28ae32af8d68f9d85b9259a6ce7d753e3aa"
+        }
+      ]
+    },
+    {
+      "paper": "P194",
+      "doi": "10.1016/j.ajhg.2026.05.013",
+      "pmcid": "PMC13504349",
+      "xml_sha256": "a9e51d0a3c95c1a59bffcf05f003532b48faa2cff0771c8445010f3ddd59e1b7",
+      "paragraphs": [
+        {
+          "index": 41,
+          "sha256": "1890de2640897874198979bef37dfc46a28fd257f7ed26d83d6e30271b0d109c"
+        }
+      ]
+    },
+    {
+      "paper": "P204",
+      "doi": "10.1016/j.ajhg.2025.09.012",
+      "pmcid": "PMC12808971",
+      "xml_sha256": "9639acfef120d7c7ddd99f3fbed8df7a4a2ba9245d3967f3e5f6d6afb71c4b60",
+      "paragraphs": [
+        {
+          "index": 26,
+          "sha256": "d435fa8afc7f400f4d00922a09b7c26d662c6246b36386e09ad6b830708d1930"
+        }
+      ]
+    },
+    {
+      "paper": "P220",
+      "doi": "10.1016/j.ajhg.2025.08.013",
+      "pmcid": "PMC12696503",
+      "xml_sha256": "d84244ca8e83cd017085e5ff90709582d579d8c57f624c58570f278098851f11",
+      "paragraphs": [
+        {
+          "index": 39,
+          "sha256": "69ae7258e4ef4523d2dccd0c437a828a26874ff9167677f3ca58862af88be44a"
+        },
+        {
+          "index": 40,
+          "sha256": "0ff471d7431e3dc22406a64d8a9cf1d38c1e5a64139bf6b45020aeee5cce3905"
+        }
+      ]
+    }
+  ]
+}

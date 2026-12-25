@@ -132,6 +132,8 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Check AutoDock Vina 1.1.2 for P006](vina.md) with `vina p006 --inputs DIR --executable PATH --out NEW`. This independent software check uses one fixed pair, human TULP3 (O75386, v6) and lithocholic acid (CID 9903). The original preparation files and poses were unavailable. Skip this check if the runtime or inputs are missing.
 
+[Generate sparse SAIGE relationship matrices in Java](saige-sparse-grm.md) with `saige-tools --engine native --recipe cohort.json --out NEW`. The default screen can miss relatives. Choose `--pair-screen all` to export the complete threshold graph for unrelated selection.
+
 [Pool binary SAIGE results across ancestries](metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.
 
 [Run single-causal colocalization batches in Java](coloc-signals.md#run-abf-batches-with-java-alone) with `coloc-signals --method abf --engine native`. Review incomplete groups before using maximum H4. SuSiE still requires R and signed LD.

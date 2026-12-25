@@ -206,6 +206,10 @@ final class OmicsCatalogCli {
             case "edger" -> "Use edger-normalize filter --counts counts.tsv --rule filterByExpr --out NEW. "
                     + "Choose published count or CPM thresholds explicitly. Use sum-tech-reps for mapped replicates. "
                     + "See docs/literature/edger-filter.md and docs/literature/EDGER_MODELS.md.";
+            case "saige" -> "For autosomal PLINK panels use saige-tools --engine native --recipe GRM.json "
+                    + "--out NEW. The default random screen may miss relatives. Use --pair-screen all for exhaustive "
+                    + "thresholding. See docs/literature/saige-sparse-grm.md. Model fits and associations require the "
+                    + "original admitted runtime. Skip those steps if unavailable.";
             case "metal" -> "For P107 use metal-native --contrast p107 --estimates pairs.tsv --out NEW. "
                     + "Pair e43+e44 and e33 within each cohort. Verify independent strata and allele alignment. "
                     + "See docs/literature/metal-contrast.md. For standard pooling see docs/literature/metal-native.md. " + apexFrequencies();
