@@ -33,6 +33,10 @@ final class ColocSignalRanking {
     }
 
     static Decision decide(Pair pair, double h4Cutoff, double ratioCutoff) {
+        return decide(pair, h4Cutoff, ratioCutoff, false);
+    }
+
+    static Decision decide(Pair pair, double h4Cutoff, double ratioCutoff, boolean inclusive) {
         if (!Double.isFinite(h4Cutoff) || h4Cutoff < 0 || h4Cutoff > 1)
             throw new IllegalArgumentException("Supply a finite H4 cutoff in [0,1]");
         if (!Double.isFinite(ratioCutoff) || ratioCutoff < 0)
@@ -44,7 +48,7 @@ final class ColocSignalRanking {
         boolean available = Double.isFinite(ratio);
         String conditional = h3 + h4 > 0 ? Double.toString(h4 / (h3 + h4)) : "NA";
         String pass;
-        if (h4 <= h4Cutoff) pass = "FAIL";
+        if (h4 < h4Cutoff || (!inclusive && h4 == h4Cutoff)) pass = "FAIL";
         else if (ratioCutoff == 0) pass = "PASS";
         else if (!available) pass = "UNRESOLVED";
         else pass = ratio > ratioCutoff ? "PASS" : "FAIL";

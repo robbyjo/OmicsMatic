@@ -27,7 +27,7 @@ final class ColocSignalNative {
         throw new IOException("Expected a finite number on line "+line);
     }
 
-    private static ColocAbfInput load(Trait trait,Path snapshot) throws IOException {
+    static ColocAbfInput load(Trait trait,Path snapshot) throws IOException {
         var ids=new ArrayList<String>();
         boolean beta;
         double[] x=new double[256],y=new double[256];

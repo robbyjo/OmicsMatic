@@ -136,7 +136,7 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Pool binary SAIGE results across ancestries](metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.
 
-[Run single-causal colocalization batches in Java](coloc-signals.md#run-abf-batches-with-java-alone) with `coloc-signals --method abf --engine native`. Review incomplete groups before using maximum H4. SuSiE still requires R and signed LD.
+[Run single-causal ABF](coloc-signals.md#run-abf-batches-with-java-alone) or [compare multiple SuSiE signals in Java](coloc-susie.md) with `coloc-signals --method susie --engine native` and signed LD. Check incomplete groups before using maximum H4. For R053 use the inclusive `--h4-rule ge` cutoff.
 
 [Compare human splice-site scores with MaxEntScan](maxentscan.md) for P175, P193 and P206. Supply the model files and verify each allele and strand. P175 and P206 used VEP. P206 also required agreement with SpliceAI.
 
@@ -639,7 +639,7 @@ For [R047 cross-ancestry collapsing analyses](ukb-collapse-meta/README.md), supp
 
 **For [modcalls](modcalls.md), select the correct program and sequencing batch.** Use modbam2bed 0.9.1 for the separate 6mA and 5mC extractions. The Modkit 0.4.2 threshold applies to the later 6mA batch only. Use a permitted research runtime. When execution is unavailable, skip it and use the Java summary command for existing compatible tables. No valid coverage yields an undefined fraction.
 
-**For [coloc-signals](coloc-signals.md), check each row of `comparisons.tsv`.** The original coloc and SuSiE models require R with coloc 5.2.3 or 6.0.3 and susieR 0.14.2. Skip the affected work if installation is unavailable. In a partial run only `OK` comparisons have reportable signal rows. An incomplete group has no maximum. A maximum can fall below the evidence threshold. Inspect its decision before reporting it.
+**For [coloc-signals](coloc-signals.md), check each row of `comparisons.tsv`.** The original upstream engine requires R with coloc 5.2.3 or 6.0.3 and susieR 0.14.2. Skip the affected work if installation is unavailable. In a partial run only `OK` comparisons have reportable signal rows. An incomplete group has no maximum. A maximum can fall below the evidence threshold. Inspect its decision before reporting it.
 
 **For `ldsc-tools rg-batch`, exit 2 or 3 can mean partial success.** Check `pairs.tsv` for each failure or skip. Use only the `OK` pairs in `correlations.tsv`. A diagnostic estimate alone does not qualify.
 

@@ -145,11 +145,18 @@ final class ColocSignalNativeTest {
         assertFalse(Files.exists(run(2,AB,flag,"30").resolve("signals.tsv")));
     }
 
-    @Test void nativeEngineDoesNotReplaceSusie() {
+    @Test void inclusiveH4IsExplicitAndPreservesTheOddsCheck() {
+        var pair = new ColocSignalRanking.Pair("gene","AB",1,2,0,0,0,.2,.8);
+        assertEquals("FAIL",ColocSignalRanking.decide(pair,.8,0).pass());
+        assertEquals("PASS",ColocSignalRanking.decide(pair,.8,0,true).pass());
+        assertEquals("FAIL",ColocSignalRanking.decide(pair,.8,4,true).pass());
+    }
+
+    @Test void nativeSusieReportsMissingManifests() {
         var output = new PrintStream(OutputStream.nullOutputStream());
         int code = ColocSignalsCli.run(new String[]{"--engine","native","--method","susie",
                 "--traits",dir.resolve("missing").toString(),"--pairs",dir.resolve("missing").toString(),
                 "--out",dir.resolve("new").toString()},output,output);
-        assertEquals(2,code);
+        assertEquals(3,code);
     }
 }

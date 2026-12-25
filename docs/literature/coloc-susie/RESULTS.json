@@ -1,0 +1,1401 @@
+{
+  "scope": "Signed LD, known sample size, scalar priors, complete summary statistics. Native SuSiE RSS plus signal-pair colocalization. No original paper refit.",
+  "reference": {
+    "rscript": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+    "R": "4.6.1",
+    "coloc5": {
+      "files": 48,
+      "sha256": "779f189999af8fe70cd7d3a8b87468e198fc0e52aa95bd73b619d27036efb70f",
+      "version": "5.2.3"
+    },
+    "coloc6": {
+      "files": 30,
+      "sha256": "abb695707f45105600f7e6a5aefab968a58d08f2614f2596144cc4e32ceb56fb",
+      "version": "6.0.3"
+    },
+    "susieR": {
+      "files": 75,
+      "sha256": "c9d4b8a00459f1d626aaf3ceb16c909b2c52b49c0b67f51b6df0d42b8bbc5c39",
+      "version": "0.14.2"
+    },
+    "data_table": {
+      "files": 164,
+      "sha256": "e3cc5afa989291f041b0156e99800a1e795df94b0ea9019b03fb2ccd42ebaf44",
+      "version": "1.18.6.1"
+    },
+    "controls": "bc2ac8aa0cbaa57ec8c674fc884a00b168c6a1453eea255858d1636fc08a0fb1",
+    "direct": "c0c6c477b8f826c3c56ec7e777700f5836808ed6eacb864799be4a02463d26bf"
+  },
+  "study_check": "P157 compares pure sets and maximum H4. R053 uses an inclusive H4 cutoff. The P219 controls reconstruct prior choices from reported counts with independent simulated loci. R043 supplement confirms locus-specific fine mapping.",
+  "p157_supplement": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525184.1/41588_2024_1896_MOESM3_ESM.xlsx",
+    "sha256": "ee856cad6eec326bf7c2b850846cf8dd24c3f6e8cf080aa0b568c8672eab24b8",
+    "bytes": 265637,
+    "scope": "573 gene classifications and 235 complex-trait rows. No per-signal H4 panel. Do not substitute PIP products."
+  },
+  "independent_checks": {
+    "5": {
+      "cases": {
+        "example": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 2.9578562541799217e-21,
+                "h1": 1.2976854977752813e-15,
+                "h2": 1.289223852975387e-17,
+                "h3": 5.667484493862562e-12,
+                "h4": 5.667244451501574e-12,
+                "h4_given_h3_or_h4": 5.667466496106499e-12,
+                "h4_over_h3": 8.27593275574618e-09
+              },
+              "rows": 3
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 2.5484642167557508e-15,
+                "h1": 1.1391355740630882e-11,
+                "h2": 1.1107844678781564e-11,
+                "h3": 7.454988848465405e-10,
+                "h4": 7.36837216241959e-10,
+                "h4_given_h3_or_h4": 7.418601843944828e-10,
+                "h4_over_h3": 8.27593275574618e-09
+              },
+              "rows": 9
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 1.615877209815153e-09,
+                "posterior": 1.615877209815153e-09
+              },
+              "rows": 4500
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 4.8595494295256e-10,
+                "purity": 0.0
+              },
+              "rows": 23
+            }
+          },
+          "comparisons": {
+            "D1_D2": "OK",
+            "D1_D3": "OK",
+            "D1_D4": "OK",
+            "D2_D3": "OK",
+            "D2_D4": "OK",
+            "D3_D4": "OK"
+          },
+          "fits": 4,
+          "passing": 6,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 6,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "5.0E-6",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_10": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.6445202702202265e-34,
+                "h1": 3.450939556382803e-23,
+                "h2": 7.61185897617431e-23,
+                "h3": 1.789313142097626e-11,
+                "h4": 1.7896018000840286e-11,
+                "h4_given_h3_or_h4": 1.7893464487883648e-11,
+                "h4_over_h3": 2.437161184129455e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.6445202702202265e-34,
+                "h1": 6.28657265540301e-23,
+                "h2": 7.61185897617431e-23,
+                "h3": 1.789313142097626e-11,
+                "h4": 1.7896018000840286e-11,
+                "h4_given_h3_or_h4": 1.7893464487883648e-11,
+                "h4_over_h3": 2.437161184129455e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "0.002311716430967636",
+            "p12": "2.568573812186262E-4",
+            "p2": "0.0119209381286666",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_25": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 7.950116250450757e-35,
+                "h1": 1.3902404966184738e-23,
+                "h2": 3.560875212134403e-23,
+                "h3": 6.450114747869051e-12,
+                "h4": 6.449063505442609e-12,
+                "h4_given_h3_or_h4": 6.4501737284672345e-12,
+                "h4_over_h3": 2.4371631962272453e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 7.950116250450757e-35,
+                "h1": 6.617444900424221e-23,
+                "h2": 3.560875212134403e-23,
+                "h3": 6.450114747869051e-12,
+                "h4": 6.449063505442609e-12,
+                "h4_given_h3_or_h4": 6.4501737284672345e-12,
+                "h4_over_h3": 2.4371631962272453e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "0.0019264303591396965",
+            "p12": "6.421434530465655E-4",
+            "p2": "0.011535652056838663",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_50": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 4.228661847865671e-35,
+                "h1": 4.929793745117839e-24,
+                "h2": 1.7885937967384627e-23,
+                "h3": 2.108171276438142e-12,
+                "h4": 2.1130874827690604e-12,
+                "h4_given_h3_or_h4": 2.1082025014607098e-12,
+                "h4_over_h3": 2.437162722177841e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.1555579666323415e-33,
+                "h1": 7.279189390466644e-23,
+                "h2": 1.7885937967384627e-23,
+                "h3": 2.108171276438142e-12,
+                "h4": 2.1130874827690604e-12,
+                "h4_given_h3_or_h4": 2.1082025014607098e-12,
+                "h4_over_h3": 2.437162722177841e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "0.001284286906093131",
+            "p12": "0.001284286906093131",
+            "p2": "0.010893508603792096",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_75": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 3.944304526105059e-31,
+                "h1": 1.6757141120885777e-24,
+                "h2": 1.1442660933058722e-23,
+                "h3": 6.692957819909306e-13,
+                "h4": 6.731282198302324e-13,
+                "h4_given_h3_or_h4": 6.692424392440444e-13,
+                "h4_over_h3": 2.4371603495594377e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 3.944304526105059e-31,
+                "h1": 7.279189390466644e-23,
+                "h2": 1.1442660933058722e-23,
+                "h3": 6.692957819909306e-13,
+                "h4": 6.731282198302324e-13,
+                "h4_given_h3_or_h4": 6.692424392440444e-13,
+                "h4_over_h3": 2.4371603495594377e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "6.421434530465657E-4",
+            "p12": "0.0019264303591396963",
+            "p2": "0.01025136515074553",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "inclusive": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.573265571062138e-33,
+                "h1": 5.0591000381693225e-23,
+                "h2": 2.1639678942337257e-23,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.301145283085199e-28,
+                "h1": 7.623296525288703e-21,
+                "h2": 6.088049308390284e-22,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "ge",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "1.0E-5",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        },
+        "partial": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.3058926877138065e-28,
+                "h1": 7.422834473715305e-21,
+                "h2": 1.0968476960999088e-19,
+                "h3": 1.1217738977303826e-12,
+                "h4": 1.120881165661558e-12,
+                "h4_given_h3_or_h4": 1.1217693440812582e-12,
+                "h4_over_h3": 6.820927500643269e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 2.7136815139602806e-28,
+                "h1": 7.422834473715305e-21,
+                "h2": 1.0968476960999088e-19,
+                "h3": 1.1217738977303826e-12,
+                "h4": 1.120881165661558e-12,
+                "h4_given_h3_or_h4": 1.1217693440812582e-12,
+                "h4_over_h3": 6.820927500643269e-10
+              },
+              "rows": 7
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 5.956537818541108e-09,
+                "posterior": 5.8736917551982515e-09
+              },
+              "rows": 580
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.1552447887197559e-10,
+                "purity": 0.0
+              },
+              "rows": 21
+            }
+          },
+          "comparisons": {
+            "all_trimmed": "NO_RESULT",
+            "full": "OK",
+            "no_sets": "NO_RESULT",
+            "one_retained": "OK",
+            "two_retained": "OK"
+          },
+          "fits": 5,
+          "passing": 3,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 6,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "5.0E-6",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        },
+        "three": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.573265571062138e-33,
+                "h1": 5.0591000381693225e-23,
+                "h2": 2.1639678942337257e-23,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.301145283085199e-28,
+                "h1": 7.623296525288703e-21,
+                "h2": 6.088049308390284e-22,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "direct": {
+            "signals.tsv": {
+              "max_absolute_error": 1.9884094371036554e-13,
+              "rows": 12
+            },
+            "snps.tsv": {
+              "max_absolute_error": 7.739295315722927e-09,
+              "rows": 1440
+            }
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "5.2.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "1.0E-5",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        }
+      },
+      "status": "verified",
+      "tolerance": 2e-07
+    },
+    "6": {
+      "cases": {
+        "example": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 2.9578562541799217e-21,
+                "h1": 1.2976854977752813e-15,
+                "h2": 1.289223852975387e-17,
+                "h3": 5.667484493862562e-12,
+                "h4": 5.667244451501574e-12,
+                "h4_given_h3_or_h4": 5.667466496106499e-12,
+                "h4_over_h3": 8.27593275574618e-09
+              },
+              "rows": 3
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 2.5484642167557508e-15,
+                "h1": 1.1391355740630882e-11,
+                "h2": 1.1107844678781564e-11,
+                "h3": 7.454988848465405e-10,
+                "h4": 7.36837216241959e-10,
+                "h4_given_h3_or_h4": 7.418601843944828e-10,
+                "h4_over_h3": 8.27593275574618e-09
+              },
+              "rows": 9
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 1.615877209815153e-09,
+                "posterior": 1.615877209815153e-09
+              },
+              "rows": 4500
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 4.8595494295256e-10,
+                "purity": 0.0
+              },
+              "rows": 23
+            }
+          },
+          "comparisons": {
+            "D1_D2": "OK",
+            "D1_D3": "OK",
+            "D1_D4": "OK",
+            "D2_D3": "OK",
+            "D2_D4": "OK",
+            "D3_D4": "OK"
+          },
+          "fits": 4,
+          "passing": 6,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 6,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "5.0E-6",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_10": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.6445202702202265e-34,
+                "h1": 3.450939556382803e-23,
+                "h2": 7.61185897617431e-23,
+                "h3": 1.789313142097626e-11,
+                "h4": 1.7896018000840286e-11,
+                "h4_given_h3_or_h4": 1.7893464487883648e-11,
+                "h4_over_h3": 2.437161184129455e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.6445202702202265e-34,
+                "h1": 6.28657265540301e-23,
+                "h2": 7.61185897617431e-23,
+                "h3": 1.789313142097626e-11,
+                "h4": 1.7896018000840286e-11,
+                "h4_given_h3_or_h4": 1.7893464487883648e-11,
+                "h4_over_h3": 2.437161184129455e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "0.002311716430967636",
+            "p12": "2.568573812186262E-4",
+            "p2": "0.0119209381286666",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_25": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 7.950116250450757e-35,
+                "h1": 1.3902404966184738e-23,
+                "h2": 3.560875212134403e-23,
+                "h3": 6.450114747869051e-12,
+                "h4": 6.449063505442609e-12,
+                "h4_given_h3_or_h4": 6.4501737284672345e-12,
+                "h4_over_h3": 2.4371631962272453e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 7.950116250450757e-35,
+                "h1": 6.617444900424221e-23,
+                "h2": 3.560875212134403e-23,
+                "h3": 6.450114747869051e-12,
+                "h4": 6.449063505442609e-12,
+                "h4_given_h3_or_h4": 6.4501737284672345e-12,
+                "h4_over_h3": 2.4371631962272453e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "0.0019264303591396965",
+            "p12": "6.421434530465655E-4",
+            "p2": "0.011535652056838663",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_50": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 4.228661847865671e-35,
+                "h1": 4.929793745117839e-24,
+                "h2": 1.7885937967384627e-23,
+                "h3": 2.108171276438142e-12,
+                "h4": 2.1130874827690604e-12,
+                "h4_given_h3_or_h4": 2.1082025014607098e-12,
+                "h4_over_h3": 2.437162722177841e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.1555579666323415e-33,
+                "h1": 7.279189390466644e-23,
+                "h2": 1.7885937967384627e-23,
+                "h3": 2.108171276438142e-12,
+                "h4": 2.1130874827690604e-12,
+                "h4_given_h3_or_h4": 2.1082025014607098e-12,
+                "h4_over_h3": 2.437162722177841e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "0.001284286906093131",
+            "p12": "0.001284286906093131",
+            "p2": "0.010893508603792096",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "exclusive_75": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 3.944304526105059e-31,
+                "h1": 1.6757141120885777e-24,
+                "h2": 1.1442660933058722e-23,
+                "h3": 6.692957819909306e-13,
+                "h4": 6.731282198302324e-13,
+                "h4_given_h3_or_h4": 6.692424392440444e-13,
+                "h4_over_h3": 2.4371603495594377e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 3.944304526105059e-31,
+                "h1": 7.279189390466644e-23,
+                "h2": 1.1442660933058722e-23,
+                "h3": 6.692957819909306e-13,
+                "h4": 6.731282198302324e-13,
+                "h4_given_h3_or_h4": 6.692424392440444e-13,
+                "h4_over_h3": 2.4371603495594377e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "6.421434530465657E-4",
+            "p12": "0.0019264303591396963",
+            "p2": "0.01025136515074553",
+            "prior_mode": "exclusive",
+            "purity": "0.5"
+          }
+        },
+        "inclusive": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.573265571062138e-33,
+                "h1": 5.0591000381693225e-23,
+                "h2": 2.1639678942337257e-23,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.301145283085199e-28,
+                "h1": 7.623296525288703e-21,
+                "h2": 6.088049308390284e-22,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "ge",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "1.0E-5",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        },
+        "partial": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 1.3058926877138065e-28,
+                "h1": 7.422834473715305e-21,
+                "h2": 1.0968476960999088e-19,
+                "h3": 1.1217738977303826e-12,
+                "h4": 1.120881165661558e-12,
+                "h4_given_h3_or_h4": 1.1217693440812582e-12,
+                "h4_over_h3": 6.820927500643269e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 2.7136815139602806e-28,
+                "h1": 7.422834473715305e-21,
+                "h2": 1.0968476960999088e-19,
+                "h3": 1.1217738977303826e-12,
+                "h4": 1.120881165661558e-12,
+                "h4_given_h3_or_h4": 1.1217693440812582e-12,
+                "h4_over_h3": 6.820927500643269e-10
+              },
+              "rows": 7
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 5.956537818541108e-09,
+                "posterior": 5.8736917551982515e-09
+              },
+              "rows": 580
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.1552447887197559e-10,
+                "purity": 0.0
+              },
+              "rows": 21
+            }
+          },
+          "comparisons": {
+            "all_trimmed": "NO_RESULT",
+            "full": "OK",
+            "no_sets": "NO_RESULT",
+            "one_retained": "OK",
+            "two_retained": "OK"
+          },
+          "fits": 5,
+          "passing": 3,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 6,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "5.0E-6",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        },
+        "three": {
+          "checks": {
+            "maxima.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.573265571062138e-33,
+                "h1": 5.0591000381693225e-23,
+                "h2": 2.1639678942337257e-23,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 2
+            },
+            "signals.tsv": {
+              "maximum_scaled_errors": {
+                "h0": 5.301145283085199e-28,
+                "h1": 7.623296525288703e-21,
+                "h2": 6.088049308390284e-22,
+                "h3": 1.9663209862436082e-13,
+                "h4": 1.9884094371036554e-13,
+                "h4_given_h3_or_h4": 1.9662049766111522e-13,
+                "h4_over_h3": 2.4371614100743695e-10
+              },
+              "rows": 12
+            },
+            "snps.tsv": {
+              "maximum_scaled_errors": {
+                "cumulative": 9.360966224392087e-09,
+                "posterior": 7.739295315722927e-09
+              },
+              "rows": 1440
+            },
+            "susie-sets.tsv": {
+              "maximum_scaled_errors": {
+                "coverage": 1.023848783532344e-10,
+                "purity": 0.0
+              },
+              "rows": 17
+            }
+          },
+          "comparisons": {
+            "AB": "OK",
+            "AC": "OK",
+            "BC": "OK"
+          },
+          "direct": {
+            "signals.tsv": {
+              "max_absolute_error": 1.9884094371036554e-13,
+              "rows": 12
+            },
+            "snps.tsv": {
+              "max_absolute_error": 7.739295315722927e-09,
+              "rows": 1440
+            }
+          },
+          "fits": 3,
+          "passing": 1,
+          "reference": {
+            "R": "R version 4.6.1 (2026-06-24 ucrt)",
+            "coloc": "6.0.3",
+            "susieR": "0.14.2"
+          },
+          "selected_variants": 2,
+          "settings": {
+            "coverage": "0.95",
+            "effects": "5",
+            "engine": "native",
+            "h4": "0.8",
+            "h4_rule": "gt",
+            "iterations": "100",
+            "method": "susie",
+            "odds": "0.0",
+            "overlap": "0.5",
+            "p1": "1.0E-4",
+            "p12": "1.0E-5",
+            "p2": "1.0E-4",
+            "prior_mode": "checked",
+            "purity": "0.5"
+          }
+        }
+      },
+      "status": "verified",
+      "tolerance": 2e-07
+    }
+  },
+  "per_version": {
+    "batches": 8,
+    "signal_pairs": 88,
+    "conditional_snp_rows": 13720,
+    "distinct_panels": 3,
+    "decision_differences": 0
+  },
+  "tests_per_package": 829,
+  "suites": 20,
+  "jars": {
+    "public": "e8c8402c78321d420fb413490f27fb445620140a35a33f993d7c560470d5c96e",
+    "cumulative": "e2a799229ebb1fc193be739dd28e020e8a1f52b88aae75a29e526ffdd384d435"
+  },
+  "matched_between_packages": true,
+  "checker_sha256": "4103d42ec0c12e4c7181cfbf9db2f21958d9d3723f3e76c35611d9c1449b7430",
+  "control_sha256": "bc2ac8aa0cbaa57ec8c674fc884a00b168c6a1453eea255858d1636fc08a0fb1",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/ColocSignalsCli.java": "6b0babddf8866060ed0bf763b2a7984b6ff6b7a224e3c33a6565158ed63b0427",
+    "src/main/java/org/jlinalg/cli/ColocSignalResults.java": "34c19d54e6a604faa92a1df28bba33fd7376e3aae4b45cfa53b764c66c2e77e6",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "6558db5f4547a368012c0e80d2e3fa89f26cdded58adfac7fefde8674cb73c22",
+    "src/main/java/org/jlinalg/cli/ColocSignalSusie.java": "ca8a202063b10b841d6a50da90669f2ec2b196a198403b64b41dc16b41a19eeb",
+    "src/main/java/org/jlinalg/cli/ColocSignalNative.java": "1c7d61f694e1c623f8f7f3bd7bfe459ff928cb7ea757a88c8d22bd1a286789c3",
+    "src/main/java/org/jlinalg/cli/SusieRssInput.java": "70b3bc7c26fdcbf4188701e3762b8165495a37878c8c90c5c7ce1785eadd27ff",
+    "src/main/java/org/jlinalg/coloc/ColocSusiePairs.java": "19e7810bcf0d16532c14b00c2ef1ec0fcee226ace3d8e13762f308628bf92bf9",
+    "src/main/java/org/jlinalg/cli/ColocSignalRanking.java": "63972c6bb56f0a0c151c9e00ed6847fc1d8e25be87cbac049bad1d643454685f",
+    "src/main/java/org/jlinalg/cli/ColocSignalEngine.java": "66f68de38ea9e27d2963ce9ea3b83ef3a6a907cc8df440ba3347a1ed7f0083d5",
+    "src/test/java/org/jlinalg/cli/ColocSignalSusieTest.java": "793d37ecb29dae0bf673e1c9f398f01ad2b8a19c293c9a7c8d1ba4d40425c1eb",
+    "src/test/java/org/jlinalg/cli/ColocSignalNativeTest.java": "ea14b9c150f1d92a16a27f5893aa847297b27dcb5ad9afef9ac19d607787b816",
+    "src/test/java/org/jlinalg/coloc/ColocSusiePairsTest.java": "f7ed27a1e0f8b0fb9947e97b41e4204df330bb39b485366e1ea95114c72f233a",
+    "tools/literature/coloc_susie/verify.py": "4103d42ec0c12e4c7181cfbf9db2f21958d9d3723f3e76c35611d9c1449b7430",
+    "tools/literature/coloc_susie/controls.R": "bc2ac8aa0cbaa57ec8c674fc884a00b168c6a1453eea255858d1636fc08a0fb1",
+    "src/main/java/org/jlinalg/cli/SusieRssSolver.java": "fe4acfc2c639012eb1c38ddaf2ec157cf3d9689ab683c16e4b93807432c93bde",
+    "src/main/java/org/jlinalg/cli/ColocSignalSnps.java": "0fb0f4a35b6da8092bb5e905d42060bbc8db8c1157e2f7bfb8dab2505698f157",
+    "src/main/java/org/jlinalg/cli/ColocSignalPlan.java": "1c96baba11311a92c46278572b9b18b8e17c6fa84aa2b76c098c4f0efc82404c",
+    "docs/literature/coloc-signals/reference.R": "c0c6c477b8f826c3c56ec7e777700f5836808ed6eacb864799be4a02463d26bf"
+  },
+  "studies": [
+    {
+      "paper": "P157",
+      "doi": "10.1038/s41588-024-01896-3",
+      "pmcid": "PMC11525184",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11525184.1/PMC11525184.1.xml",
+      "xml_sha256": "b344ec8eb0895d2dc497f8fa7578bf87049046a2de038dc359a97e40311334d4",
+      "paragraphs": [
+        {
+          "index": 20,
+          "sha256": "a7a0c9d5d1a970dc81cee2095cf5aac67b9d7c8f46aa1ec3a8ea10142d0a66bc"
+        },
+        {
+          "index": 65,
+          "sha256": "3fafabfe11afd6c576f1039c11ecd1b1e3c32abfb04100dc3d374617b1bf68c5"
+        },
+        {
+          "index": 68,
+          "sha256": "588ab9def42e0e77d01c31e18912fe4c9e546207ca2e074c809358e4dd59de64"
+        },
+        {
+          "index": 70,
+          "sha256": "d99add5dd298d17d2dc373f2b3c36c5a9b4a50315f05af66fbf2727047316008"
+        }
+      ],
+      "uses": [
+        "Benchmarked single-causal coloc from P-value Bayes factors and SuSiE-coloc over pairs of pure mRNA/protein credible sets; the maximum pairwise H4 represented the gene.",
+        "The authors used susieR to fine-map molecular QTLs with in-sample LD, compared inclusion probabilities against FINEMAP and used credible sets for colocalization."
+      ],
+      "supplement": null
+    },
+    {
+      "paper": "P219",
+      "doi": "10.1016/j.ajhg.2024.07.010",
+      "pmcid": "PMC11393713",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11393713.1/PMC11393713.1.xml",
+      "xml_sha256": "72c46ce66655fd6d0cf6e76c3184e8ee3520033682d761e0a9557e497461f0d3",
+      "paragraphs": [
+        {
+          "index": 33,
+          "sha256": "beec1e9ae5c2822d21af5659f4f13d8157d81bd4b3d35e644c2dc7446a8f8985"
+        },
+        {
+          "index": 69,
+          "sha256": "e1d3bb12282c611c7cbe8ffa410428f48c20e2af2d265c62c00fc7a2ce89529b"
+        },
+        {
+          "index": 100,
+          "sha256": "fa4fc12678793dc83b5998bc26490d2d95c987491b5ac7eeac04328204bbdc84"
+        },
+        {
+          "index": 34,
+          "sha256": "21d28c3690edb350fbfb50b7aa564cd5d8d9befe6ea83650bd36b1e6ede23251"
+        }
+      ],
+      "uses": [
+        "Compared fine-mapped skin methylation and expression QTLs and evaluated priors for their shared causal signals.",
+        "Used SuSiE-coloc for skin cis-eQTL/meQTL pairs after explicit allele/beta flipping, allowing multiple causal signals."
+      ],
+      "supplement": null
+    },
+    {
+      "paper": "P246",
+      "doi": "10.1016/j.ajhg.2025.06.013",
+      "pmcid": "PMC12414667",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12414667.1/PMC12414667.1.xml",
+      "xml_sha256": "37c2bb239560233568a73084427cee22d9a606dbdeb8825be5b0c9831c52f8b4",
+      "paragraphs": [
+        {
+          "index": 10,
+          "sha256": "28ae65f222857431134f3d2a83878d4bc3981b920d9548a23de1f4d5ecce782b"
+        },
+        {
+          "index": 58,
+          "sha256": "a1e930b134e37bf255f7765cd1612548dfedabba5d88b96d88faa558effacbbb"
+        }
+      ],
+      "uses": [
+        "Fine-mapped the CASR region and tested colocalization with 55 phenotypes using Coloc-SuSiE.",
+        "Fine-mapped common association signals and used the resulting credible sets in colocalization tests across phenotypes."
+      ],
+      "supplement": null
+    },
+    {
+      "paper": "R037",
+      "doi": "10.1038/s41586-025-09350-y",
+      "pmcid": "PMC12675292",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12675292.1/PMC12675292.1.xml",
+      "xml_sha256": "cb9ae711fa17bd989a5c40eafdbbf58b2e01632d50bdb8f04a3cc7c0d519fa42",
+      "paragraphs": [
+        {
+          "index": 39,
+          "sha256": "89ec5bdea6ca8dee7cd6b648f773ed5f5e79bb30f85f19d0a7598eccdcecdbb3"
+        },
+        {
+          "index": 42,
+          "sha256": "64dfdde94cabc632529f14d002913ced21d7401e3792e1d7f297ff3e96bf90d9"
+        }
+      ],
+      "uses": [
+        "Evaluated shared gene-expression and trait signals with SuSiE to allow multiple causal variants.",
+        "Fine-mapped regional associations from summary statistics and Taiwanese reference LD to identify credible sets."
+      ],
+      "supplement": null
+    },
+    {
+      "paper": "R043",
+      "doi": "10.1038/s41586-026-10627-z",
+      "pmcid": "PMC13441992",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13441992.1/PMC13441992.1.xml",
+      "xml_sha256": "260ee34e683ae719529ab461c34c6178ae9cfad9cd208657eadb7584459d213d",
+      "paragraphs": [
+        {
+          "index": 39,
+          "sha256": "51f7bbbc6d34ed2a2b61be8e9768d62733dcd7fdb9a6c9d76bf3a0f4883bfaec"
+        }
+      ],
+      "uses": [
+        "Tested pairwise colocalization of single-cell eQTLs with IBD GWAS summary statistics.",
+        "Fine-mapped the Crohn’s disease association at RNF14 using coloc-SuSiE and cohort-specific LD."
+      ],
+      "supplement": {
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13441992.1/41586_2026_10627_MOESM1_ESM.pdf",
+        "bytes": 4929345,
+        "sha256": "fc2576999bbdd3dafee336356baa92112103e3eee5b29dc7c4fcd628facef308",
+        "pages": [
+          4
+        ]
+      }
+    },
+    {
+      "paper": "R053",
+      "doi": "10.1016/j.ajhg.2025.06.001",
+      "pmcid": "PMC12256824",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml",
+      "xml_sha256": "bb8e92c8f105e151fcfd89b13ade7fc5a6184439d75a17a10fd8803874ccf9d3",
+      "paragraphs": [
+        {
+          "index": 17,
+          "sha256": "3c7d2ea8a792eae13bdc1dfddad1caa684151e207bc18168c25972e7a3b8ccd5"
+        }
+      ],
+      "uses": [
+        "Applied coloc.abf to replicated associations with one instrument. Used marginal priors of 1e-4 and a shared prior of 1e-5. The threshold for a shared signal was a posterior probability of at least 0.8.",
+        "Used coloc.susie for associations with multiple instruments and retained the largest posterior probability for a shared signal across credible sets."
+      ],
+      "supplement": null
+    }
+  ]
+}

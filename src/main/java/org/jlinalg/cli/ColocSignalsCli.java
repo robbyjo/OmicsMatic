@@ -21,11 +21,14 @@ public final class ColocSignalsCli {
         + "If unavailable, skip this analysis.";
     private static final String HELP = """
         coloc-signals --method susie|abf --traits traits.tsv --pairs pairs.tsv --out NEW_DIRECTORY
-          --engine r|native    R is the default. Native Java supports --method abf only.
+          --engine r|native    R is the default. Native Java runs both abf and susie.
           --rscript Rscript    Use the installed coloc and susieR packages for the R engine.
           --p1 1e-4 --p2 1e-4 --p12 P   Shared prior defaults to 5e-6 for susie and 1e-5 for abf.
           --h4 0.8 --odds 0    Require H4 > cutoff. Positive odds also require H4/H3 > odds.
+          --h4-rule gt|ge      Default gt. Use ge for inclusive H4 thresholds as in R053.
           --coverage 0.95      Conditional SNP set and SuSiE coverage.
+          --prior-mode checked|exclusive   Default checked. For exclusive per-SNP hypotheses
+            supply all three priors explicitly, with sum < 1 (susie only). See the guide.
           --effects 5 --purity 0.5 --overlap 0.5 --iterations 100 (susie only)
           --timeout 3600       R process limit in seconds.
         Trait columns: trait type n sdY s stats ld. Use NA for unused fields. Paths relative to traits.
@@ -33,23 +36,23 @@ public final class ColocSignalsCli {
         or SNP pvalues MAF for abf. LD needs signed correlations in the same order and effect coding.
         Read WARNINGS.md and comparisons.tsv first. Only complete groups have maxima.
         Exit 3 missing prerequisite, exit 2 failure, exit 0 completed (may include NO_RESULT).
-        See docs/literature/coloc-signals.md for assumptions, supported versions and examples.
+        See docs/literature/coloc-signals.md and docs/literature/coloc-susie.md.
         """;
 
     record Options(String method, String rscript, Path traits, Path pairs, double p1, double p2,
                    double p12, double h4, double odds, double coverage, double purity, double overlap,
-                   int effects, int iterations, int timeout, String engine) {
+                   int effects, int iterations, int timeout, String engine, String h4Rule, String priorMode) {
         static Options parse(Map<String,String> values) {
             String method = required(values, "--method");
             if (!Set.of("susie","abf").contains(method)) throw new IllegalArgumentException("Choose susie or abf");
             boolean multi = method.equals("susie");
             String engine=values.getOrDefault("--engine","r");
             if (!Set.of("native","r").contains(engine)) throw new IllegalArgumentException("Choose --engine r or native");
-            if (engine.equals("native") && (multi || values.containsKey("--rscript") || values.containsKey("--timeout")))
-                throw new IllegalArgumentException("Use --engine native with --method abf and omit --rscript and --timeout");
+            if (engine.equals("native") && (values.containsKey("--rscript") || values.containsKey("--timeout")))
+                throw new IllegalArgumentException("Omit --rscript and --timeout with --engine native");
             for (var flag : values.keySet()) {
                 if (Set.of("--method","--engine","--rscript","--traits","--pairs","--out","--p1","--p2","--p12",
-                        "--h4","--odds","--coverage","--timeout").contains(flag)) continue;
+                        "--h4","--odds","--coverage","--timeout","--h4-rule","--prior-mode").contains(flag)) continue;
                 if (!multi || !Set.of("--effects","--purity","--overlap","--iterations").contains(flag))
                     throw new IllegalArgumentException("Unknown or inapplicable option " + flag);
             }
@@ -57,14 +60,26 @@ public final class ColocSignalsCli {
             if (Path.of(r).getParent()!=null) r = Path.of(r).toAbsolutePath().normalize().toString();
             double a = number(values,"--p1",1e-4), b = number(values,"--p2",1e-4);
             double both = number(values,"--p12",multi?5e-6:1e-5);
-            if (!(both>0 && both<=Math.min(a,b) && a<1 && b<1))
+            String mode = values.getOrDefault("--prior-mode","checked");
+            if (mode.equals("exclusive")) {
+                if (!multi || !values.keySet().containsAll(Set.of("--p1","--p2","--p12"))
+                        || !(a>0 && b>0 && both>0 && a+b+both<1))
+                    throw new IllegalArgumentException("Exclusive SuSiE requires explicit positive p1, p2, p12 with sum below one");
+            } else if (!mode.equals("checked")) {
+                throw new IllegalArgumentException("Choose --prior-mode checked or exclusive");
+            } else if (!(both>0 && both<=Math.min(a,b) && a<1 && b<1))
                 throw new IllegalArgumentException("Require 0 < p12 <= min(p1,p2) and both marginal priors < 1");
             double cover = fraction(values,"--coverage",0.95);
             if (cover==0 || cover==1) throw new IllegalArgumentException("Coverage must be between 0 and 1 exclusively");
+            String rule = values.getOrDefault("--h4-rule","gt");
+            if (!Set.of("gt","ge").contains(rule)) throw new IllegalArgumentException("Choose --h4-rule gt or ge");
+            if (multi && engine.equals("native") && (integer(values,"--effects",5)>5000
+                    || integer(values,"--iterations",100)>100000))
+                throw new IllegalArgumentException("Native SuSiE accepts up to 5000 effects and 100000 iterations");
             return new Options(method,r,Path.of(required(values,"--traits")),Path.of(required(values,"--pairs")),
                 a,b,both,fraction(values,"--h4",0.8),number(values,"--odds",0),cover,
                 fraction(values,"--purity",0.5),fraction(values,"--overlap",0.5),
-                integer(values,"--effects",5),integer(values,"--iterations",100),integer(values,"--timeout",3600),engine);
+                integer(values,"--effects",5),integer(values,"--iterations",100),integer(values,"--timeout",3600),engine,rule,mode);
         }
 
         private static int integer(Map<String,String> m, String k, int fallback) {
@@ -83,13 +98,18 @@ public final class ColocSignalsCli {
             return n;
         }
         void write(Path to) throws IOException {
-            if (engine.equals("native")) {
-                Files.writeString(to,"method\tengine\tcoverage\tp1\tp2\tp12\th4\todds\n"+
-                        row(method,engine,coverage,p1,p2,p12,h4,odds));
+            if (engine.equals("native") && method.equals("susie")) {
+                Files.writeString(to,"method\tengine\teffects\tcoverage\tpurity\titerations\toverlap\tp1\tp2\tp12\th4\todds\th4_rule\tprior_mode\n"
+                        + row(method,engine,effects,coverage,purity,iterations,overlap,p1,p2,p12,h4,odds,h4Rule,priorMode));
                 return;
             }
-            Files.writeString(to, "method\teffects\tcoverage\tpurity\titerations\toverlap\tp1\tp2\tp12\th4\todds\ttimeout\n"
-                + row(method,effects,coverage,purity,iterations,overlap,p1,p2,p12,h4,odds,timeout));
+            if (engine.equals("native")) {
+                Files.writeString(to,"method\tengine\tcoverage\tp1\tp2\tp12\th4\todds\th4_rule\n"+
+                        row(method,engine,coverage,p1,p2,p12,h4,odds,h4Rule));
+                return;
+            }
+            Files.writeString(to, "method\teffects\tcoverage\tpurity\titerations\toverlap\tp1\tp2\tp12\th4\todds\ttimeout\th4_rule\tprior_mode\n"
+                + row(method,effects,coverage,purity,iterations,overlap,p1,p2,p12,h4,odds,timeout,h4Rule,priorMode));
         }
     }
 
@@ -233,7 +253,9 @@ public final class ColocSignalsCli {
         Files.writeString(dir.resolve("inputs.tsv"),manifest);
         Files.writeString(dir.resolve("traits.tsv"),inputs);
         if (cfg.engine().equals("native")) {
-            ColocSignalNative.run(cfg,jobs,skipped.keySet(),copied,tmp,dir);
+            if (cfg.method().equals("susie"))
+                ColocSignalSusie.run(cfg,jobs,skipped.keySet(),copied,tmp,dir);
+            else ColocSignalNative.run(cfg,jobs,skipped.keySet(),copied,tmp,dir);
         } else if (skipped.size()<jobs.size()) {
             Files.writeString(tmp.resolve("traits.tsv"),inputs);
             Files.writeString(tmp.resolve("jobs.tsv"),plan);

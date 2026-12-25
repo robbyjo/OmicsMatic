@@ -88,7 +88,7 @@ final class ColocSignalResults {
                         || !keys.add(x+":"+y)) throw new IOException("Unexpected signal ID or SNP count");
                 Pair p=new Pair(job.group(),job.comparison(),x,y,numeric(r[4]),numeric(r[5]),
                                 numeric(r[6]),numeric(r[7]),numeric(r[8]));
-                Decision d=decide(p,cfg.h4(),cfg.odds());
+                Decision d=decide(p,cfg.h4(),cfg.odds(),cfg.h4Rule().equals("ge"));
                 if (d.pass().equals("UNRESOLVED"))
                     warnings.append("* ").append(job.comparison()).append(" has undefined H4/H3 odds. Check H3 for numerical underflow.\n");
                 List<Snp> values=new ArrayList<>();
@@ -177,9 +177,14 @@ final class ColocSignalResults {
                     +"Restore missing inputs (SKIP3) or resolve errors (FAIL2) and rerun in a fresh directory. "
                     +"NO_RESULT means the model yielded no eligible comparison.\n\n";
         }
+        if (cfg.priorMode().equals("exclusive"))
+            notes.append("* Exclusive per-SNP priors. Confirm that p1 and p2 exclude shared effects. "
+                    + "These priors are used directly even when prior times locus size exceeds one. "
+                    + "Check sensitivity before reporting. See docs/literature/coloc-susie.md.\n");
         Path messages=tmp.resolve("warnings.txt");
         if (Files.isRegularFile(messages) && Files.size(messages)>0)
-            notes.append(cfg.engine().equals("native")?"\n## Native ABF warnings\n\n":"\n## R warnings\n\n")
+            notes.append(!cfg.engine().equals("native") ? "\n## R warnings\n\n"
+                    : cfg.method().equals("susie") ? "\n## Native SuSiE warnings\n\n" : "\n## Native ABF warnings\n\n")
                  .append(Files.readString(messages));
         Files.writeString(dir.resolve("WARNINGS.md"),warning+notes);
         if(!notes.isEmpty() || exit!=0)

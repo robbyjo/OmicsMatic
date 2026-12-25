@@ -110,7 +110,8 @@ final class ColocSignalEngine {
           for(u in list(a,b)) if(!is.null(u$error)) stop(u$error,call.=FALSE)
           ids <- intersect(a$ids,b$ids)
           need(length(ids)>=2,"Fewer than two shared SNPs. Check regional coverage and ID conventions.")
-          need(max(settings$p1*length(a$ids),settings$p2*length(b$ids),settings$p12*length(ids))<1,
+          if (!sus || settings$prior_mode!="exclusive")
+            need(max(settings$p1*length(a$ids),settings$p2*length(b$ids),settings$p12*length(ids))<1,
                "Prior times SNP count must be below one. Specify appropriate smaller priors.")
           if(sus) {
             if(!length(a$value$sets$cs) || !length(b$value$sets$cs)) return("No credible set in one or both traits")

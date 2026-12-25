@@ -554,6 +554,7 @@ final class OmicsCatalogCli {
                     + "remeta merge --p127 TABLE.csv --out NEW to review published component tests. "
                     + "For conditioning SNPs use susie-tools condition-list. See docs/literature/remeta/README.md.";
             case "susie" -> "Use susie-tools --help for original fits. "
+                    + "For colocalization use coloc-signals --method susie --engine native. "
                     + "For R010 use study-stats joint-leads to scan, select and refit regional leads. "
                     + "The workbook reports refits. Check joint-leads.md before interpreting discrepancies. "
                     + "Prepare signed ancestry-weighted LD with susie-tools meta-ld for P200. See docs/literature/meta-ld.md. "
@@ -571,7 +572,8 @@ final class OmicsCatalogCli {
             case "twosamplemr" -> "Use twosamplemr-tools --help for qualified original workflows. "
                     + "For R053 use study-stats mr-replication on prepared instruments or the workbook. "
                     + "Check the stage-specific allele choices in mr-replication.md.";
-            case "coloc" -> "For P097 use coloc-signals mspa with all five hypotheses and peptide detection counts. "
+            case "coloc" -> "For multiple signals use coloc-signals --method susie --engine native with signed LD. "
+                    + "See docs/literature/coloc-susie.md. For P097 use coloc-signals mspa with all five hypotheses and peptide detection counts. "
                     + "See docs/literature/coloc-mspa.md for the published workbook and separate replication rule. "
                     + "Use study-stats brain-coloc for P183 per-probe COLOC with quantitative or case-control GWAS. "
                     + "For the published gene and locus counts see brain-coloc.md. "

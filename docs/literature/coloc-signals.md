@@ -10,7 +10,7 @@
 
 For P234 study summaries, [group credible sets in Java](colocgroups/README.md). The groups command takes deposited pairwise results, computes connected components and reports direct GWAS links separately. Check the Figure 2D discrepancy before interpreting single-type QTL groups.
 
-Use `coloc-signals` to ask whether the same variant could explain two regional association signals. Supply a list of comparison regions and identify which ones belong to the same gene, protein or other reporting group. Choose the original R models (default) or Java for single-causal approximate Bayes factors (ABF). Both paths check posterior distributions, rank variants and report the highest H4 in each complete group. Each distinct trait entry is fitted once in SuSiE mode.
+Use `coloc-signals` to ask whether the same variant could explain two regional association signals. Supply a list of comparison regions and identify which ones belong to the same gene, protein or other reporting group. Choose the original R models (default) or Java for single-causal approximate Bayes factors (ABF) and [multi-signal SuSiE](coloc-susie.md). Both paths check posterior distributions, rank variants and report the highest H4 in each complete group. Each distinct trait entry is fitted once in SuSiE mode.
 
 **Read `analysis-status.json`, `WARNINGS.md` and `comparisons.tsv` first.** Only comparisons marked `OK` yield reportable signal rows. A group can have a maximum even if no comparison passes the evidence threshold. Neither a maximum nor a threshold provides control of the false discovery rate.
 
@@ -26,7 +26,7 @@ java -jar omicsmatic.jar coloc-signals --engine native --method abf \
 
 The Java engine uses the [single-pair ABF implementation](../vignettes/coloc-abf-workflow.md) with uniform priors across variants. It accepts coefficients and variances, P values with minor allele frequencies, or a different format per trait. It computes evidence on the intersection of at least two exact SNP IDs. The prior check uses each full input before intersection. Reused trait snapshots are cached up to one million total variants. Larger batches may reread snapshots.
 
-**Check model assumptions.** ABF allows at most one causal variant per trait in a region. For multiple signals use the R SuSiE model and signed LD. Omit `--rscript` and `--timeout` in native mode. The default R engine never switches models automatically. Check `runtime.tsv` for the selected engine. When subtracting nearly equal evidence terms for H3, Java uses the [6.0.3 cancellation rule](https://github.com/chr1swallace/coloc/blob/27776b1bb14e19d1542798ac7477fa378fc2fc0d/R/claudia.R). An H3 of zero can leave a requested odds test unresolved. Older [5.2.3](https://github.com/cran/coloc/blob/5.2.3/R/claudia.R) can give an undefined result in this case. Inspect warnings before comparing versions.
+**Check model assumptions.** ABF allows at most one causal variant per trait in a region. For multiple signals use SuSiE with signed LD via either engine. Omit `--rscript` and `--timeout` in native mode. The default R engine never switches models automatically. Check `runtime.tsv` for the selected engine. When subtracting nearly equal evidence terms for H3, Java uses the [6.0.3 cancellation rule](https://github.com/chr1swallace/coloc/blob/27776b1bb14e19d1542798ac7477fa378fc2fc0d/R/claudia.R). An H3 of zero can leave a requested odds test unresolved. Older [5.2.3](https://github.com/cran/coloc/blob/5.2.3/R/claudia.R) can give an undefined result in this case. Inspect warnings before comparing versions.
 
 ## Install and check the R runtime
 
@@ -100,7 +100,7 @@ java -jar omicsmatic.jar coloc-signals --method abf \
   --p1 1e-4 --p2 1e-4 --p12 1e-6 --h4 0.8 --odds 5
 ```
 
-The [single-causal model](https://chr1swallace.github.io/coloc/reference/coloc.abf.html) uses `coloc.abf`. The example sets the shared prior explicitly. In both models the two marginal priors default to 10⁻⁴. The shared prior defaults to 10⁻⁵ for ABF and 5 × 10⁻⁶ for SuSiE. Use defensible variant-level priors for the region. For each trait the marginal prior times the number of variants must be below one. The same restriction applies to the shared prior and number of shared variants. Use `--rscript` for a specific executable and `--timeout` to change the 3,600-second limit for the entire R run.
+The [single-causal model](https://chr1swallace.github.io/coloc/reference/coloc.abf.html) uses `coloc.abf`. The example sets the shared prior explicitly. In both models the two marginal priors default to 10⁻⁴. The shared prior defaults to 10⁻⁵ for ABF and 5 × 10⁻⁶ for SuSiE. Use defensible variant-level priors for the region. In default checked mode, the marginal prior for each trait times the number of variants must be below one. The same restriction applies to the shared prior and number of shared variants. For per-SNP exclusive priors see [P219 and the SuSiE prior options](coloc-susie.md#match-the-study-design). Use `--rscript` for a specific executable and `--timeout` to change the 3,600-second limit for the entire R run.
 
 ## Study-specific decisions
 
@@ -129,7 +129,7 @@ These mappings cover selected statistical steps. Prepare study-specific regions 
 | `susie-sets.tsv` | Membership, achieved coverage and minimum absolute within-set correlation for each fitted SuSiE trait signal. These per-trait diagnostics can include traits without an eligible comparison. |
 | `options.tsv`, `runtime.tsv`, `inputs.tsv`, `traits.tsv` | Settings, runtime versions and the mapping from trait IDs to input snapshots and SHA-256 checksums. Snapshot names identify the inputs and are temporary. Retain the original data and manifests to repeat the analysis. |
 
-H4 must exceed `--h4` (default 0.8). A positive `--odds` also requires H4/H3 to exceed the chosen value. At zero H3 the ratio is undefined and may reflect numerical underflow. Requiring the ratio yields `UNRESOLVED` if H4 passed. H4/(H3+H4) is reported separately and is also undefined when both are zero. A regional or conditional probability outside [0,1], a nonfinite number or a sum differing from one by more than 10⁻⁸ prevents admission. The workflow does not renormalize invalid results.
+By default H4 must exceed `--h4` (default 0.8). Choose `--h4-rule ge` to include equality. A positive `--odds` also requires H4/H3 to exceed the chosen value. At zero H3 the ratio is undefined and may reflect numerical underflow. Requiring the ratio yields `UNRESOLVED` if H4 passed. H4/(H3+H4) is reported separately and is also undefined when both are zero. A regional or conditional probability outside [0,1], a nonfinite number or a sum differing from one by more than 10⁻⁸ prevents admission. The workflow does not renormalize invalid results.
 
 ## Reproduce the software checks
 

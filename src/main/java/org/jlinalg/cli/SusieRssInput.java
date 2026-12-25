@@ -20,7 +20,7 @@ record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] miss
         this(ids, z, ld, missing, null);
     }
 
-    private static final int MAX_VARIANTS = 5_000;
+    static final int MAX_VARIANTS = 5_000;
     private static final double EPS = 1e-12;
 
     static SusieRssInput read(Map<String,String> opts, Map<String,Object> manifest, List<String> warnings)
@@ -109,7 +109,7 @@ record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] miss
         if (80L*n*n + 8_388_608L > available)
             throw new IOException("Insufficient Java heap for the complete LD matrix and eigendecomposition. Increase -Xmx");
         double[][] ld = new double[n][n];
-        if (format.equals("tsv")) text(matrix.path(),ids,ld);
+        if (format.equals("tsv")) text(matrix.path(),ids,ld,"variant_id");
         else binary(matrix.path(),ids,ld,manifest);
         validate(ld,manifest,warnings);
         matrix.check();
@@ -123,10 +123,17 @@ record SusieRssInput(List<String> ids, double[] z, double[][] ld, boolean[] miss
                 prior == null ? null : Arrays.copyOf(prior,n));
     }
 
-    private static void text(Path path,List<String> ids,double[][] ld) throws IOException {
+    static double[][] colocLd(Path path, List<String> ids, List<String> warnings) throws IOException {
+        double[][] matrix = new double[ids.size()][ids.size()];
+        text(path, ids, matrix, "SNP");
+        validate(matrix, new HashMap<>(), warnings);
+        return matrix;
+    }
+
+    private static void text(Path path,List<String> ids,double[][] ld,String key) throws IOException {
         try (var reader = textReader(path)) {
-            if (!("variant_id\t"+String.join("\t",ids)).equals(reader.readLine()))
-                throw new IOException("Require variant_id then the exact LD column IDs in summary order");
+            if (!(key+"\t"+String.join("\t",ids)).equals(reader.readLine()))
+                throw new IOException("Require "+key+" then the exact LD column IDs in summary order");
             for (int i=0;i<ld.length;i++) {
                 String line = reader.readLine();
                 if (line == null) throw new IOException("Incomplete LD matrix. Expected row "+(i+1));
