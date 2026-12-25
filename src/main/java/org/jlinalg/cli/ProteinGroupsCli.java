@@ -29,11 +29,15 @@ final class ProteinGroupsCli {
 
             protein-groups p230 --input mmc2.xlsx --out NEW
               Read the original P230 Table S4 (worksheet Table S3). Compare four groups with WT.
+              See group-summary.tsv for replicate means and sample SDs on raw and log2 scales.
               The licensed MaxQuant search is skipped. See docs/literature/ibaq-sensitivity.md.
 
             protein-groups ibaq|tmt --input TABLE.tsv --design DESIGN.tsv [--id-column "Protein IDs"] --out NEW
               Design columns sample and group. Each sample names an exact input intensity column.
               ibaq   log2 positive values, >=2/3 observed in each group, per-sample MinDet q=0.01.
+                     group-input.tsv shows all groups before filtering, including explicit zeros.
+                     group-summary.tsv reports observed raw and log2 means and sample SDs,
+                     plus log2 summaries after MinDet. Check imputed and unresolved counts.
                      Add --reference GROUP to compare pooled and Welch tests with and without fills.
                      Review contrasts.tsv and WARNINGS.md for decision changes and nominal P values.
               tmt    corrected intensities only. Filter identification flags and unique peptides,
@@ -75,6 +79,9 @@ final class ProteinGroupsCli {
                 Pin data = input(opts,"input"), design;
                 if (p230) {
                     IbaqSensitivity.extract(data,dest,m,w);
+                    w.add("P230. KDM1A does not pass the two-thirds filter in every group. "
+                            + "Compare recorded zeros and positive observations in group-input.tsv. "
+                            + "Do not interpret a zero entry as confirmed protein absence.");
                     data = Pin.read(dest.resolve("p230.tsv"));
                     design = Pin.read(dest.resolve("design.tsv"));
                 } else design = input(opts,"design");
@@ -109,7 +116,9 @@ final class ProteinGroupsCli {
                 }
                 var ids = new HashSet<String>();
                 var kept = new ArrayList<Protein>();
+                var originals = new ArrayList<double[]>();
                 try (var table = open(data.path(),required.toArray(String[]::new));
+                     var inputSummary = ibaq ? IbaqGroupSummary.inputs(dest) : null;
                      var excluded = output(dest,"excluded.tsv","protein_id","reason")) {
                     for (var row : table) {
                         String protein = field(row,id);
@@ -120,14 +129,26 @@ final class ProteinGroupsCli {
                             continue;
                         }
                         double[] values = new double[samples.size()];
+                        double[] original = ibaq ? new double[values.length] : null;
                         for (int j=0; j<values.length; j++) {
                             String sample = samples.get(j), raw = row.get(sample);
-                            double value = raw.isBlank() || raw.equals("NA") ? 0 : number(raw,sample);
+                            double value = raw.isBlank() || raw.equals("NA") ? Double.NaN : number(raw,sample);
                             if (value<0) throw new IOException("Negative intensity for "+sample+" at row "+row.getRecordNumber());
-                            values[j] = value==0 ? Double.NaN : ibaq ? Math.log(value)/Math.log(2) : value;
+                            if (ibaq) original[j] = value;
+                            values[j] = value==0 ? Double.NaN : value;
                         }
-                        if (eligible(values,groups.values(),ibaq)) kept.add(new Protein(protein,values));
-                        else excluded.printRecord(protein,ibaq ? "below_two_thirds" : "no_complete_group");
+                        boolean keep = eligible(values,groups.values(),ibaq);
+                        if (ibaq) IbaqGroupSummary.beforeFilter(inputSummary,protein,original,groups,keep);
+                        if (!keep) {
+                            excluded.printRecord(protein,ibaq ? "below_two_thirds" : "no_complete_group");
+                            continue;
+                        }
+                        if (ibaq) {
+                            // Keep measured intensities for raw means and SDs without a log round trip.
+                            originals.add(original);
+                            for (int j=0; j<values.length; j++) values[j]=Math.log(values[j])/Math.log(2);
+                        }
+                        kept.add(new Protein(protein,values));
                     }
                 }
                 if (ids.isEmpty()) throw new IOException("No protein measurements");
@@ -192,6 +213,10 @@ final class ProteinGroupsCli {
                 m.put("retained",kept.size());
                 m.put("excluded",ids.size()-kept.size());
                 m.put("imputed",imputed);
+                if (ibaq) {
+                    m.put("group_input_rows",(long) ids.size()*groups.size());
+                    IbaqGroupSummary.write(dest,groups,kept,originals,m);
+                }
                 if (reference!=null) IbaqSensitivity.compare(dest,reference,groups,kept,observed,m,w);
                 data.check();
                 design.check();

@@ -6,14 +6,18 @@
 The `ibaq` mode follows the measurement preparation in [P230, HDAC3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/).
 The `tmt` mode follows the reported inclusion rules in [P144, mitochondrial
 ribosomal RNA](https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/).
-Both modes require quantified intensities. Neither performs spectrum
-identification, reporter correction, protein inference, significance testing
-or any licensed MaxQuant, Andromeda or Perseus execution.
+Both modes require quantified intensities. They skip spectrum identification,
+reporter correction, protein inference and licensed MaxQuant, Andromeda or Perseus
+execution. The optional iBAQ reference comparison includes significance tests.
 
 ```sh
 java -jar omicsmatic.jar protein-groups ibaq --input ibaq.tsv --design samples.tsv --out ibaq-run
 java -jar omicsmatic.jar protein-groups tmt --input proteinGroups.txt --design reporters.tsv --out tmt-run
 ```
+
+For [iBAQ means and sample SDs](ibaq-groups.md), compare all conditions in
+`group-input.tsv` with eligible conditions in `group-summary.tsv`. Inspect explicit zeros
+separately from blanks. P230 reports the KDM1A eligibility warning.
 
 ## Required inputs
 

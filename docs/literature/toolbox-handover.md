@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Compare iBAQ means and sample SDs](ibaq-groups.md) before and after filtering. In P230, inspect KDM1A in the input table. Its missing measurements prevent a filtered comparison. MaxQuant execution remains pending.
+
 [Test differential genotype missingness](plink-missing.md) with PLINK hard calls in Java. R022 and R048 use raw P cutoffs. Supply the correct testing family for P243. The R039 reference uses an absolute rate difference. Check untested markers before writing a filtered panel.
 
 [Measure pixel signal and noise](imc-snr.md) in multiplexed images with optional label masks. For P040 inspect zero backgrounds and undefined cell ratios. Keep the separate mixture analysis for the authors’ cell-level figure. CyTOF acquisition still needs the instrument and its software.
