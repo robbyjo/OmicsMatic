@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Classify breast tumour profiles with iC10](ic10.md) or review the published P042 calls with `ic10 --published P042.xlsx --out NEW`. Confirm the input modalities, genome build and installed R packages before classification. The published labels alone cannot reproduce the fits.
+
 [Estimate cell density on an existing embedding in Java](scanpy-density.md) with `scanpy-tools embedding-density --h5ad cells.h5ad --basis umap --out NEW`. For P048, recover the exact cells, coordinates, grouping and sample map before attempting replication. Read `groups.tsv` and any warnings before using scaled values.
 
 [Check the layers of a saved LIANA+ fit in Java](causal-fit.md#check-saved-fits-in-java) with `causal-fit layers --fits fitted/fits.tsv --out NEW`. Keep all 100 seeds and the artificial endpoints. A selected signal cycle fails the check. Refit with the original inputs to verify private flows and costs.
@@ -26,7 +28,7 @@
 
 [Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
 
-[Search the revised catalog](catalog-20261224-r2/README.md) with `omics-catalog search --out NEW`. Review `skipped.tsv` first. The five new observations cover R021 cell-cycle scores, R043 and R045 clustering, and P250 projection and cluster colors. Pass `--snapshot 20261224` for the original edition.
+[Search the revised catalog](catalog-20261225/README.md) with `omics-catalog search --out NEW`. Check `skipped.tsv` first. The new observation covers P042 integrative subtyping with iC10. Pass `--snapshot 20261224-r2` for the previous edition.
 
 [Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) details the human studies, including R043 and R045.
 
@@ -200,7 +202,7 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261224-r2/README.md) or open the [tool uses](catalog-20261224-r2/tool-uses.tsv) and [implementation status](catalog-20261224-r2/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,362 uses across 3,949 paper–tool pairs and 1,046 labels. Of those labels, 933 have tested operations, including 530 native Java subsets and 403 upstream adapters.
+[Search the current 250 papers](catalog-20261225/README.md) or open the [tool uses](catalog-20261225/tool-uses.tsv) and [implementation status](catalog-20261225/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,363 uses across 3,950 paper–tool pairs and 1,047 labels. Of those labels, 934 have tested operations, including 530 native Java subsets and 404 upstream adapters.
 
 **[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 20 skipped labels affect 64 uses across 52 papers. Nine tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
@@ -410,11 +412,11 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 **Pending work.** Filter with `--status missing` for 9 labels or `--status needs-project-review` for 8 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
 
-## Skipped analyses for 24 December 2026
+## Skipped analyses for 25 December 2026
 
-**Skip these 20 labels when running the 24 December edition.** The [status table](catalog-20261224/implementation-status.tsv) and [study records](catalog-20261224/tool-uses.tsv) identify 64 uses in 52 papers. This leaves 17 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261224/papers.tsv). Keep private credentials and licensed software outside Git.
+**Skip these 20 labels when running the 25 December edition.** The [status table](catalog-20261225/implementation-status.tsv) and [study records](catalog-20261225/tool-uses.tsv) identify 64 uses in 52 papers. This leaves 17 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261225/papers.tsv). Keep private credentials and licensed software outside Git.
 
-Use the [catalog search](catalog-20261224/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
+Use the [catalog search](catalog-20261225/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
 ### Missing implementations
 

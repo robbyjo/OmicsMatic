@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the December 21, 23 and 24 editions without downloading any literature."""
+"""Check the December 21, 23, 24 and 25 editions without downloading any literature."""
 import csv
 import io
 import json
@@ -9,6 +9,55 @@ from unittest.mock import patch
 import zipfile
 
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
+
+
+class December25Test(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261224-r2"
+
+    def test_retains_old_observations_and_adds_one_distinct_label(self):
+        self.assertEqual(["2023-12-25", "2026-12-25"], self.review["window"])
+        self.assertEqual("20261224-r2", self.review["previous"])
+        self.assertEqual("20261225", edition_id(self.review))
+        self.assertEqual({"tool-uses.tsv", "papers.tsv", "implementation-status.tsv", "version-evidence.tsv",
+                          "../public-source-backlog-20261224-r2.tsv"}, set(self.review["baseline"]))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((self.previous / "../public-source-backlog-20261224-r2.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        for name in ("tool-uses.tsv", "implementation-status.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4363, len(uses))
+        self.assertEqual(3950, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual(("P042", "ic10", "iC10", ""), tuple(uses[-1][k] for k in ("paper_id", "tool_id", "tool", "version")))
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1047, len(tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        self.assertEqual("ic10", tools[-1]["tool_id"])
+        self.assertEqual("upstream-adapter-validated", tools[-1]["project_status"])
+        self.assertEqual("published", tools[-1]["source_publication"])
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/Ic10Cli.java"))
+
+    def test_ic10_requires_input_and_settings_in_the_cited_paragraph(self):
+        item, = self.review["additional_uses"]
+        self.assertEqual("f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d", item["source_sha256"])
+        self.assertEqual("https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+                         item["source_url"])
+        data = (b"<article><body>" + b"<p/>" * 62 +
+                b"<p>IntClust ic10 R package default parameters log<sub>2</sub> copy number ratios</p></body></article>")
+        verify_article_anchors(data, item)
+        for term in (b"ic10 R package", b"default parameters", b"copy number ratios"):
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data.replace(term, b""), item)
+        self.assertRaisesRegex(ValueError, "Incorrect article location", verify_article_anchors, data,
+                               dict(item, evidence_section="Methods / body paragraph 62"))
 
 
 class RevisionTest(unittest.TestCase):
