@@ -42,6 +42,17 @@ final class SusieWorkflowRuntime {
     }
     static String sha(byte[] bytes) {try{return HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));}catch(java.security.NoSuchAlgorithmException e){throw new AssertionError(e);}}
     static void run(Path root,Path requestDirectory,Map<String,Object> r,Map<String,Object> manifest)throws Exception {
+        runWorker(root, requestDirectory, r, manifest, "../source/susie_workflow.R");
+    }
+    static void calibrate(Path root,Map<String,Object> r,Map<String,Object> manifest)throws Exception {
+        sources(root,false);
+        byte[] original=resource("susie_calibration.R");
+        source(root.resolve("source/susie_calibration.R"),original,false);
+        manifest.put("calibration_source_sha256",sha(original));
+        runWorker(root,Path.of("").toAbsolutePath(),r,manifest,"../source/susie_calibration.R");
+    }
+    private static void runWorker(Path root,Path requestDirectory,Map<String,Object> r,
+                                  Map<String,Object> manifest,String script)throws Exception {
         Path worker=root.resolve("worker"),rscript=resolve(requestDirectory,text(r,"rscript"));
         if(!Files.isRegularFile(rscript)||!Files.isExecutable(rscript))throw new Unavailable("Declared Rscript is unavailable or execution is forbidden: "+rscript);
         List<String> libraries=new ArrayList<>();for(Object value:list(r.get("r_libraries"),"r_libraries")) {
@@ -49,7 +60,7 @@ final class SusieWorkflowRuntime {
         }
         Files.write(worker.resolve("runtime-paths.txt"),libraries,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW);
         json(worker.resolve("runtime-bindings.json"),Map.of("rscript",rscript.toString(),"libraries",libraries,"request_directory",requestDirectory.toString(),"profile",text(r,"profile")));
-        Map<String,Long> baseline=footprint(worker);List<String> command=List.of(rscript.toString(),"--vanilla","../source/susie_workflow.R");
+        Map<String,Long> baseline=footprint(worker);List<String> command=List.of(rscript.toString(),"--vanilla",script);
         var builder=new ProcessBuilder(command).directory(worker.toFile()).redirectOutput(worker.resolve("stdout.log").toFile()).redirectError(worker.resolve("stderr.log").toFile());
         Set<String> remove=Set.of("LANG","LANGUAGE","R_LIBS","R_LIBS_USER","R_LIBS_SITE","R_PROFILE","R_PROFILE_USER","R_ENVIRON","R_ENVIRON_USER","R_DEFAULT_PACKAGES","R_TESTS");
         builder.environment().keySet().removeIf(k->k.startsWith("LC_")||remove.contains(k));

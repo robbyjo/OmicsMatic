@@ -1,0 +1,320 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "P234"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "00ba9f33ae33518a79e0f8f45b3da294358fe167cc300275b1f2c09303a74934",
+    "cumulative": "1cc25c5d683033d027c9e8ca840b16ba4f81338653005446843e91f34d97c0be"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1320,
+  "catalog_python_tests_per_checkout": 109,
+  "invocations_per_package": 7,
+  "exit_codes": {
+    "0": 4,
+    "2": 2,
+    "3": 1
+  },
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/susie_calibration/compare.py": "fa36184f9d6108fc3444d4168510b06a131567b1b7b2bccb381e1b03d41cf1af",
+      "tools/literature/susie_calibration/reference.R": "5ed90405e66800eef7e5146262c77e6af1bf2fd4099aa1a9f185fb046a015197",
+      "tools/literature/susie_calibration/check_public.py": "3d805d20101495c440c433c163619077bcb6d56249cda640fa48b49f32145866"
+    },
+    "pins": {
+      "src/main/resources/org/jlinalg/omics/susie_calibration.R": "3441f84347f77fd0b97afd7b542515bb12d2597d780679f6dc03fdb386a543bb",
+      "src/main/resources/org/jlinalg/omics/susie-workflow/SOURCE-PROFILE.json": "18016642e9e137d010cf5f88c54fbf68993c22dce6962db124b3c037e73b8a2b",
+      "src/main/resources/org/jlinalg/omics/susie_workflow.R": "bebec5bedc482bab8e501bfd4618a0f7848d8132976ceaef074f5b73f1d844e0",
+      "src/main/java/org/jlinalg/cli/VariantScoreAnalysis.java": "567f47b746eb84ae32c7ac0ad3d301e3153c9a67f13109d3cfddec65a7394726"
+    },
+    "article_sha256": "9ee3578d72a7c98724a29b5ecdd9e8d764b97fc9f07861110f4818b15f20e239",
+    "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087463.1/mmc1.pdf",
+    "supplement_sha256": "b5a4efa44ab17e720dac5db03e42d9f4714fb34eb512374ef3cc7b53cd16fe31",
+    "page": 4,
+    "notebook": "https://raw.githubusercontent.com/kal26/pcqtls/58ba1a9e3cfdfcd60dd127896622faa65af10dea/workflow/supplemental_figures/figure_s3.ipynb",
+    "notebook_sha256": "17b22270e0ea4c8ee283f7044698b9435301b414f98dcd37e2b333bd27c7fc09",
+    "archives": {
+      "clusters": {
+        "source": "https://zenodo.org/api/records/18320563/files/clusters.tar.gz/content",
+        "bytes": 423366,
+        "sha256": "6b15d1ff7a766fa2300abc7322b1aa56dc529bbb144f771fd7a424c5e3d9a5f7",
+        "source_release": "10.5281/zenodo.18320563",
+        "payload": "In-memory study summary input. Download exact release and verify sha256 before running check_public.py."
+      },
+      "susie": {
+        "source": "https://zenodo.org/api/records/18320563/files/susie.tar.gz/content",
+        "bytes": 9181125,
+        "sha256": "e23ae0d00d52a046680d4285034d63b092ea3b42d48512dd1b8270c57613e8a1",
+        "source_release": "10.5281/zenodo.18320563",
+        "payload": "In-memory study summary input. Download exact release and verify sha256 before running check_public.py."
+      }
+    },
+    "runtime": {
+      "profile": "SuSiE-0.12.35-R4.6.1",
+      "packages": {
+        "Matrix": "1.7.5",
+        "R6": "2.6.1",
+        "RColorBrewer": "1.1.3",
+        "Rcpp": "1.1.2",
+        "S7": "0.2.2",
+        "base": "4.6.1",
+        "cli": "3.6.6",
+        "compiler": "4.6.1",
+        "crayon": "1.5.3",
+        "datasets": "4.6.1",
+        "farver": "2.1.2",
+        "ggplot2": "4.0.4",
+        "glue": "1.8.1",
+        "grDevices": "4.6.1",
+        "graphics": "4.6.1",
+        "grid": "4.6.1",
+        "gtable": "0.3.6",
+        "irlba": "2.4.1",
+        "jsonlite": "2.0.0",
+        "lattice": "0.22.9",
+        "lifecycle": "1.0.5",
+        "matrixStats": "1.5.0",
+        "methods": "4.6.1",
+        "mixsqp": "0.3.54",
+        "plyr": "1.8.9",
+        "reshape": "0.8.10",
+        "rlang": "1.3.0",
+        "scales": "1.4.0",
+        "stats": "4.6.1",
+        "susieR": "0.12.35",
+        "tools": "4.6.1",
+        "utils": "4.6.1",
+        "vctrs": "0.7.3"
+      },
+      "guarded_functions": [
+        ".onLoad",
+        "Eloglik",
+        "Eloglik_rss",
+        "Eloglik_ss",
+        "SER_posterior_e_loglik",
+        "SER_posterior_e_loglik_rss",
+        "SER_posterior_e_loglik_ss",
+        "add_null_effect",
+        "apply_nonzeros",
+        "calc_stderr",
+        "calc_z",
+        "check_projection",
+        "check_semi_pd",
+        "coef.susie",
+        "compute_MXt",
+        "compute_Xb",
+        "compute_Xty",
+        "compute_colSds",
+        "compute_colstats",
+        "compute_suff_stat",
+        "compute_tf_Xb",
+        "compute_tf_Xty",
+        "compute_tf_cm",
+        "compute_tf_csd",
+        "compute_tf_d",
+        "compute_tf_std_d",
+        "est_V_uniroot",
+        "estimate_mad_residual_variance",
+        "estimate_residual_variance",
+        "estimate_residual_variance_ss",
+        "estimate_s_rss",
+        "get_ER2",
+        "get_ER2_rss",
+        "get_ER2_ss",
+        "get_R",
+        "get_cs_correlation",
+        "get_objective",
+        "get_objective_rss",
+        "get_objective_ss",
+        "get_purity",
+        "in_CS",
+        "in_CS_x",
+        "init_finalize",
+        "init_finalize_rss",
+        "init_setup",
+        "init_setup_rss",
+        "is_symmetric_matrix",
+        "kriging_rss",
+        "lbf",
+        "lbf.grad",
+        "loglik",
+        "loglik.grad",
+        "loglik_rss",
+        "muffled_corr",
+        "muffled_cov2cor",
+        "n_in_CS",
+        "n_in_CS_x",
+        "neg.loglik.logscale",
+        "neg.loglik_z.logscale_rss",
+        "negloglik.grad.logscale",
+        "optimize_prior_variance",
+        "optimize_prior_variance_rss",
+        "predict.susie",
+        "print.summary.susie",
+        "remove_null_effects",
+        "set_R_attributes",
+        "single_effect_regression",
+        "single_effect_regression_rss",
+        "single_effect_regression_ss",
+        "summary.susie",
+        "susie",
+        "susie_auto",
+        "susie_get_cs",
+        "susie_get_lfsr",
+        "susie_get_niter",
+        "susie_get_objective",
+        "susie_get_pip",
+        "susie_get_posterior_mean",
+        "susie_get_posterior_samples",
+        "susie_get_posterior_sd",
+        "susie_get_prior_variance",
+        "susie_get_residual_variance",
+        "susie_init_coef",
+        "susie_plot",
+        "susie_plot_changepoint",
+        "susie_plot_iteration",
+        "susie_prune_single_effects",
+        "susie_rss",
+        "susie_rss_lambda",
+        "susie_slim",
+        "susie_suff_stat",
+        "susie_trendfilter",
+        "univariate_regression",
+        "update_Sigma",
+        "update_each_effect",
+        "update_each_effect_rss",
+        "update_each_effect_ss",
+        "warning_message"
+      ],
+      "source_bodies_formals_equal": true,
+      "R_version": "4.6.1"
+    }
+  },
+  "verifier_sha256": "fa36184f9d6108fc3444d4168510b06a131567b1b7b2bccb381e1b03d41cf1af",
+  "comparisons": {
+    "abs_fisher_p_error": 0.0,
+    "clusters": 2,
+    "credible_sets": 9,
+    "embedded_nul_exit": 2,
+    "fisher": {
+      "odds_ratio": "NaN",
+      "original_eqtl": "5",
+      "original_pcqtl": "4",
+      "p_two_sided": "1.0",
+      "shuffled_eqtl": "0",
+      "shuffled_pcqtl": "0"
+    },
+    "invalid_order_exit": 2,
+    "max_abs_pip_error": 0.0,
+    "membership_rows": 13,
+    "missing_runtime_exit": 3,
+    "models": 16,
+    "outputs": {
+      "fisher.tsv": "52cd68c058370f7097361a571f72359360cd81d038c1acf30b6c5a01732d5745",
+      "permutations.tsv": "425f43a8d7eb5c1fe1ca32f2dd3ba4cb0b040fbe29b6c420855a4d0dbb91cd0e",
+      "pip.tsv": "c3c300f6de2a3bbbdbdf99e001a1817fff123ca038de645e921f610c35ac04f1",
+      "sets.tsv": "78feaa76160f0ac9b0b82cdc8d56bf6eb0edb00b541a84e5ad169f3b46451629",
+      "summary.tsv": "1f965672da574c445f93677aa319e02f2e20226ae268e66e3c7ae3eb695eb8af"
+    },
+    "permutations": 8,
+    "phenotypes": 8,
+    "pip_rows": 320,
+    "repeat_identical": true,
+    "samples": 120,
+    "status": "PASS",
+    "summary": [
+      {
+        "arm": "original",
+        "frac_signal": "0.75",
+        "num_cs": "5",
+        "phenotypes": "4",
+        "type": "eqtl",
+        "with_signal": "3"
+      },
+      {
+        "arm": "original",
+        "frac_signal": "0.75",
+        "num_cs": "4",
+        "phenotypes": "4",
+        "type": "pcqtl",
+        "with_signal": "3"
+      },
+      {
+        "arm": "shuffled",
+        "frac_signal": "0.0",
+        "num_cs": "0",
+        "phenotypes": "4",
+        "type": "eqtl",
+        "with_signal": "0"
+      },
+      {
+        "arm": "shuffled",
+        "frac_signal": "0.0",
+        "num_cs": "0",
+        "phenotypes": "4",
+        "type": "pcqtl",
+        "with_signal": "0"
+      }
+    ],
+    "variants_per_cluster": 20
+  },
+  "archive_check": {
+    "status": "PASS",
+    "archive": [
+      {
+        "type": "eqtl",
+        "members": 32390,
+        "with_signal": 1170,
+        "sets": 1629
+      },
+      {
+        "type": "pcqtl",
+        "members": 30203,
+        "with_signal": 1058,
+        "sets": 1494
+      }
+    ],
+    "cluster_count": 861,
+    "phenotypes_per_type": 1872,
+    "figure": [
+      [
+        1809,
+        1673
+      ],
+      [
+        20,
+        18
+      ]
+    ],
+    "fisher": {
+      "original_eqtl": "1809",
+      "original_pcqtl": "1673",
+      "shuffled_eqtl": "20",
+      "shuffled_pcqtl": "18",
+      "odds_ratio": "0.9731619844590556",
+      "p_two_sided": "1.0"
+    },
+    "difference": 359,
+    "historical_shuffles_replayed": false,
+    "discrepancy_explained": false
+  },
+  "study_uses": [
+    {
+      "paper_id": "P234",
+      "tool_id": "susie",
+      "tool": "SuSiE",
+      "version": "0.12.35",
+      "use_summary": "The authors used susieR with individual-level genotypes to fine-map expression and principal-component phenotypes, repeated the analysis after genotype shuffling and used the credible sets for colocalization.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Discovery and fine-mapping of pcQTLs and eQTLs",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13087463/"
+    }
+  ],
+  "warnings": [
+    "The article describes shuffled genotype rows. The Figure S3 notebook shuffles expression, recomputes PCs and uses tensorQTL. No historical shuffles or participant-level analyses were replayed.",
+    "The public release has 359 fewer original sets than Figure S3. Obtain the exact figure inputs and reconcile filtering before combining counts.",
+    "Fisher compares relative set counts by type. It does not estimate FDR. The synthetic check had no shuffled discoveries and an undefined odds ratio."
+  ]
+}
