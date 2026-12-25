@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r14","20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r15","20261225-r14","20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -617,6 +617,11 @@ final class OmicsCatalogCli {
             case "vgam" -> "Use study-regression vgam for a reference-category multinomial fit. "
                     + "For P128 average predicted AT probabilities across participants at each PRS value. "
                     + "Check the baseline category and covariates. See docs/literature/study-regression.md.";
+            case "jtools" -> "For P137 use jtools plot-summs --input coefficients.tsv --profile wgs|ffpe "
+                    + "--out NEW --view range|main|full. For Figure 5 the range view selects two named patient "
+                    + "terms with the same Patient (min/max) label. Check the term IDs before interpreting them. "
+                    + "Use a custom term list for other selections. Extended Data Figure 10 is not a preset. "
+                    + "The article does not report the jtools version.";
             case "betareg" -> "Use study-regression betareg for proportional burden in P137. "
                     + "Choose the FF-WGS or FFPE-PS covariates and check the patient reference level. "
                     + "The paper uses lm for immune dN/dS. R 4.4.2 is the runtime. The betareg release "

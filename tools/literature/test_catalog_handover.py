@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
-EDITION = DOCS / "catalog-20261225-r14"
+EDITION = DOCS / "catalog-20261225-r15"
 
 
 def records(name):

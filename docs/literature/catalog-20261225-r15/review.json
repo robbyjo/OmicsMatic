@@ -1,0 +1,65 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 15,
+  "previous": "20261225-r14",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "b32adcb73cac6dc1b71d7dbbf65503bcf80e52a0d9834c3aa6cf2e0245359600",
+    "implementation-status.tsv": "ef3e6e8cb51d5b5d0c3ae5e1c3d3abb4ccce3e6b218cd2d8dc6eb9e847c5836e",
+    "version-evidence.tsv": "7636187b796d85b97a9c6d54bd384e956e70d50947a8ca1793cd9211812adfdd",
+    "../public-source-backlog-20261225-r14.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "jtools",
+      "tool": "jtools",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/JtoolsCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P137",
+      "tool_id": "jtools",
+      "version": "",
+      "use": "Used jtools plot_summs to display regression coefficients. Figure 5a,b retained the smallest and largest patient coefficients in place of the complete patient list. Extended Data Figure 10 omitted the patient list and panel 10a also omitted sample type.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / Multivariable regression / body paragraph 84",
+      "source_file": "P137.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "source_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc"
+    }
+  ],
+  "p137_plot_script": {
+    "paper_id": "P137",
+    "tool_id": "jtools",
+    "observation_row": 4408,
+    "source_file": "fig5.R",
+    "source_url": "https://raw.githubusercontent.com/elakatos/EPICC_immune_analysis/1d5bfff4f311dec7d08b5456e2bb6b29ea93e13e/5.fig.intra-tumour_differences.R",
+    "sha256": "4d511fadec9cea0ec2acef45b4f2a0f7e128f3211f0198bb9219822ae2a980ff",
+    "lines": [
+      16,
+      17,
+      21,
+      22,
+      23,
+      24,
+      25,
+      30,
+      60,
+      61,
+      66,
+      67,
+      68,
+      69,
+      73
+    ],
+    "scope": "Figure 5 coefficient selections for the two burden models. Lines 25 and 69 each give different patient terms the same label. The Extended Data Figure 10 description comes from the article."
+  }
+}

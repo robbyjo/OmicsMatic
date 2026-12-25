@@ -381,6 +381,13 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("P137", "jtools"): {
+        "Methods / Statistical analysis / Multivariable regression / body paragraph 84": (
+            "plot_summs", {84: ("plot_summs function from the package jtools",
+                                "omitting the full list of coefficients assigned to patients",
+                                "sample type for Extended Data Fig. 10a", "Fig. 5a,b",
+                                "smallest and largest patient-associated coefficients")}),
+    },
     ("P051", "review-mass"): {
         "Methods / Definition of hubs and Kernel density estimation / body paragraphs 91 and 92": (
             "q15 display", {91: ("q15 quantile", "85% of cells", "complete set of cells"),
@@ -799,6 +806,59 @@ def verify_p128_example(data):
             "P128 example covariates have changed")
 
 
+def verify_p137_plot_calls(data):
+    """Distinguish the selected, range and full views in the released plotting code."""
+    lines = data.decode("utf8").splitlines()
+    require(len(lines) >= 73, "Incomplete P137 coefficient plotting script")
+    for first, last, terms in ((16, 23, ["SampleTypeGland", "TissueAdenoma", "EscapeWeak", "EscapeYes", "Purity"]),
+                               (60, 68, ["SampleTypenode", "SampleTypeinvasive", "Purity"])):
+        patients = ["Patient=C518", "Patient=C519"] if first == 16 else ["Patient=C537", "Patient=C550"]
+        for start, requested in ((first, terms), (last, terms + patients)):
+            selection = " ".join(lines[start - 1:]).split("),", 1)[0]
+            require(selection.startswith("plot_summs(all.test.mv, coefs=c("), "Wrong P137 plot model")
+            pairs = re.findall(r"'([^']+)'\s*=\s*'([^']+)'", selection)
+            require([term for label, term in pairs] == requested, "Changed P137 coefficient order or terms")
+            if start == last:
+                require([label for label, term in pairs[-2:]] == ["Patient (min/max)"] * 2,
+                        "The two P137 patient terms must share a display label")
+    for row in (30, 73):
+        require(lines[row - 1].startswith("plot_summs(all.test.mv,") and
+                "omit.coefs = c('(phi)','(Intercept)')" in lines[row - 1], "Changed P137 full-view exclusions")
+    for row in (21, 66):
+        for i, fn in enumerate(("which.min", "which.max")):
+            line = lines[row - 1 + i]
+            require(line.startswith(fn + "(all.test.mv$coefficients$mean[") and
+                    "startsWith(names(all.test.mv$coefficients$mean), 'Patient')" in line,
+                    "Changed P137 patient selection")
+
+
+def verify_p137_plot_review(manifest, retained, uses, sources):
+    script = manifest.get("p137_plot_script")
+    if edition_id(manifest) != "20261225-r15":
+        require(script is None, "Unexpected P137 plot review")
+        return
+    require(digest(json.dumps(script, sort_keys=True, separators=(",", ":")).encode()) ==
+            "0ee4f04817a25e12818aa7362f0a99b7896ce4559f6d837afb963fce4ced6e95", "Missing or changed P137 plotting script evidence")
+    require(len(manifest["additional_uses"]) == 1 and len(manifest["new_tools"]) == 1,
+            "Expected one P137 plotting use and one new label")
+    item = manifest["additional_uses"][0]
+    pmc = retained["P137"]["pmcid"] + ".1"
+    require(item["paper_id"] == "P137" and item["tool_id"] == "jtools" and item["version"] == "" and
+            item["source_file"] == "P137.xml" and item["evidence_kind"] == "article" and
+            item["source_sha256"] == "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc" and
+            item["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmc}/{pmc}.xml" and
+            list(article_anchors(item)) == [84] and all(term in item["use"] for term in
+                ("Figure 5a,b", "smallest and largest patient coefficients", "Extended Data Figure 10",
+                 "10a also omitted sample type")), "Wrong P137 plotting role, release or source")
+    row = script["observation_row"]
+    require(row == len(uses) and uses[row - 1]["paper_id"] == script["paper_id"] and
+            uses[row - 1]["tool_id"] == script["tool_id"], "Mislinked P137 plotting script")
+    if sources is not None:
+        data = (sources / script["source_file"]).read_bytes()
+        require(digest(data) == script["sha256"], "Changed P137 plotting script")
+        verify_p137_plot_calls(data)
+
+
 def verify_p051_density_review(manifest, retained):
     """One reported software version, two visualization rules and three body paragraphs."""
     if edition_id(manifest) != "20261225-r14":
@@ -1063,6 +1123,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     verify_study_regression_review(manifest, retained, kept, citations, sources)
     verify_ordered_trajectories(manifest, retained, kept, citations, sources)
     verify_p051_density_review(manifest, retained)
+    verify_p137_plot_review(manifest, retained, kept, sources)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -1091,7 +1152,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r14")
+    parser.add_argument("--edition", default="20261225-r15")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -1117,6 +1178,9 @@ def main():
               "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
+    if manifest.get("p137_plot_script"):
+        print("Verified P137 plotting calls and article." if args.sources else
+              "P137 sources unchecked. Supply --sources with P137.xml and fig5.R.")
     if args.edition == "20261225-r14" and not args.sources:
         print("P051 article unchecked. Supply --sources with P051.xml to check the three paragraphs.")
     if manifest.get("p128_trajectory_example"):

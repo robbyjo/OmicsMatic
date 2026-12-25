@@ -12,6 +12,61 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionFifteenTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r15"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r14"
+
+    def test_one_plotting_role_across_figures(self):
+        self.assertEqual("20261225-r15", edition_id(self.review))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r14.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r15.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        self.assertTrue(current["tool-uses.tsv"].startswith((self.previous / "tool-uses.tsv").read_bytes()))
+
+        def rows(name):
+            return list(csv.DictReader(io.StringIO(current[name].decode()), delimiter="\t"))
+
+        uses = rows("tool-uses.tsv")
+        self.assertEqual(4408, len(uses))
+        self.assertEqual(3982, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual(("P137", "jtools", ""), tuple(uses[-1][k] for k in ("paper_id", "tool_id", "version")))
+        self.assertTrue(uses[-1]["evidence_section"].endswith("body paragraph 84"))
+        self.assertEqual(167, len(rows("version-evidence.tsv")))
+        tools = rows("implementation-status.tsv")
+        self.assertEqual(1065, len(tools))
+        self.assertTrue(current["implementation-status.tsv"].startswith(
+            (self.previous / "implementation-status.tsv").read_bytes()))
+        self.assertEqual(("jtools", "native-subset-validated", "1", "1"),
+                         tuple(tools[-1][k] for k in ("tool_id", "project_status", "papers", "observations")))
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/org/jlinalg/cli/JtoolsCli.java"))
+
+    def test_reject_inferred_release_wrong_figure_and_mislinked_source(self):
+        item, = self.review["additional_uses"]
+        for fields in ({"version": "4.4.2"}, {"use": item["use"].replace("10a", "10b")}):
+            with patch.dict(item, fields), self.assertRaises(ValueError):
+                build(self.previous, self.review)
+        with patch.dict(self.review["p137_plot_script"], observation_row=4402), self.assertRaises(ValueError):
+            build(self.previous, self.review)
+
+    def test_require_both_article_and_script_details(self):
+        from roll_catalog import verify_p137_plot_calls
+        item, = self.review["additional_uses"]
+        data = ("<article><body>" + "<p/>" * 83 +
+                "<p>plot_summs function from the package jtools</p></body></article>").encode()
+        with self.assertRaises(ValueError):
+            verify_article_anchors(data, item)
+        with self.assertRaises(ValueError):
+            verify_p137_plot_calls(b"plot_summs(all.test.mv)\n" * 74)
+
+
 class December25RevisionFourteenTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r14"
