@@ -1,0 +1,192 @@
+{
+  "profile": "Native variant-major BED selection by marker ID, sample ID and closed autosomal exclusions",
+  "comparisons": "PLINK 2 and an independent bit projection for five synthetic cases. PLINK 1.9 with allele order preserved and PLINK 2 for both QTLtools cases. Compare every retained two-bit call, padding and all six BIM and FAM fields.",
+  "caveat": "The study cohorts were not reproduced. Checks use overlapping outputs from a synthetic fixture and a separate public 1000 Genomes chromosome 22 example.",
+  "fixture_text": "The original fixture manifest hashes for known.bim and samples.tsv use CRLF. Git stores LF. Both text conversions were checked and BED bytes were unchanged.",
+  "papers": [
+    {
+      "id": "P147",
+      "pmcid": "PMC12597826",
+      "doi": "10.1038/s41588-025-02370-4",
+      "xml_sha256": "275bee730110c5c87d92a447e5dd8b7c8a6a2b32776edd094cd38ea4d29b05dc",
+      "matching_paragraphs": 2
+    },
+    {
+      "id": "P184",
+      "pmcid": "PMC13504326",
+      "doi": "10.1016/j.ajhg.2026.06.003",
+      "xml_sha256": "0b2f1b7f557fb249fcfd4efdedc3936af646db0fdc67eca96a497f5685226bcd",
+      "matching_paragraphs": 1
+    },
+    {
+      "id": "P240",
+      "pmcid": "PMC13087405",
+      "doi": "10.1016/j.ajhg.2026.02.011",
+      "xml_sha256": "65381072a3b1accbf88758d6230856a5a44dfdab5ad6a0911c8a056dc583f738",
+      "matching_paragraphs": 31
+    }
+  ],
+  "plink_catalog_papers": 64,
+  "plink_catalog_uses": 70,
+  "reference": {
+    "archive": {
+      "url": "https://codeload.github.com/qtltools/qtltools/tar.gz/a9606ee736d8489e3ec54c8b8c92c32fecad3bd0",
+      "bytes": 73051779,
+      "sha256": "90e45525d8cdf57f910a38d5fcf8b405eb9067e184ae3dd3c8019d298a37b546"
+    },
+    "member": "example_files/genotypes.chr22.vcf.gz",
+    "vcf_sha256": "28ec28eede71d3bfe3ed06a5da1c818924459380ddd1ee16201f334361e345c0",
+    "bytes": 10541195,
+    "plink1_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+    "plink2_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "versions": [
+      "PLINK v1.9.0 64-bit (27 Sep 2026)",
+      "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)"
+    ]
+  },
+  "public_control_checker_sha256": "8c7c3b7b6789b3dc522fd0ba29e930ecbcbd672e3c09f50e86329a3b7b2d08f6",
+  "checker_sha256": "a9168bb945c93c6ca71737dcac294df8308fd3ef207f8679bbf230ad9774d4e8",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/PlinkToolsCli.java": "a275be607ee873d6a624f006dd719756165325c30521bdb2a43f7164a3e50209",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "f1f5add76dc7a8ae8842d74ecb52a5c647dcd4bd0e023d172e8670a4a157d892",
+    "src/main/java/org/jlinalg/cli/PlinkSubset.java": "65c81cf8d1ccb6ff31074fabb76f8bc9443d36b2d2924e7fc0d198ec1bf48213",
+    "src/main/java/org/jlinalg/genetics/PlinkBedSubset.java": "4a92416916ea9358a04450cf52e6b6ab0081b2169226c6f9ef7d1a2a708f6177"
+  },
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/genetics/PlinkBedSubsetTest.java": "7be9bbf52e41d1b2780858a9399e63a4afefe1b6abac665f396b23129f70f538",
+    "src/test/java/org/jlinalg/cli/PlinkSubsetTest.java": "430b7b46764fef069a0be920278342b88accd5d43bea8307ed87c3cd8258a0dd",
+    "src/test/java/org/jlinalg/cli/PlinkMakeBedTest.java": "d2dea808211a7b43e4163590496f34aac2567372fc4b041bece0669f8f2b5878",
+    "src/test/java/org/jlinalg/cli/PlinkImportPanelTest.java": "f71a90e12a788203211d36137148d26031772593d989dc1c651e07c4932e4182",
+    "src/test/java/org/jlinalg/cli/PlinkImportCallsTest.java": "8dab74d88b93ee57b2d97361ed5fe77d19c76e09b8e1194658664477c4b415bd",
+    "src/test/java/org/jlinalg/cli/PlinkImportIdsTest.java": "44c3f42f173b03226b79278009934ff747c5b9581d65be82bc5330a4757b04c6",
+    "src/test/java/org/jlinalg/cli/PlinkPruneCliTest.java": "baefd78cee52f0e0e81877ca56622d63c0eeae358d32bc1a05788af0090bfcd3",
+    "src/test/java/org/jlinalg/cli/PlinkQcCliTest.java": "84428fae9d0555640d1fc12b7e63f856bba25fc292b479229a406bfa0a95c903",
+    "src/test/java/org/jlinalg/cli/PlinkQcInputsTest.java": "bf66adb28d699d432dfc8f46a5b37666d3bdf04ae1b18d179e9e6f9b217f6d50",
+    "src/test/java/org/jlinalg/cli/PlinkQcNativeTest.java": "dd476910247050e31809d8e8c3b64e8c7ff08f1ad3389a95b05ff31db6342b76",
+    "src/test/java/org/jlinalg/cli/PlinkQcReportsTest.java": "9f4862768e8c79ba4fd38fb69a94f4c7f1573a3a82902787d1e6e45bfe877aa3",
+    "src/test/java/org/jlinalg/cli/PlinkToolsCliTest.java": "05797d9984bb0272b5526b185a5827595215409eb80888ccd7b1d922b746ae72",
+    "src/test/java/org/jlinalg/cli/PlinkNativeLdTest.java": "8a1a2d2caeaf4943b3c1c94408fe22add72ec5ce853cb735b42f3eed5770c5d1",
+    "src/test/java/org/jlinalg/cli/PlinkLdCliTest.java": "cc61ad235dae7e9d6b0b9399ab15c5443bc9dfdcfbe9d173817e21ee5424a06e",
+    "src/test/java/org/jlinalg/cli/PlinkPcaInputsTest.java": "7e2d61f2a767e410dd3d13fa633d6544d2d6275690f00d5f4e370db954f014c1",
+    "src/test/java/org/jlinalg/cli/PlinkPcaNativeTest.java": "03a7cf0028ccd2ca249aa4f032c92f667dcfa93ecf4afb221593cc7c82bcf646",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 594,
+  "tests_failed": 0,
+  "tests_remaining_skipped": 0,
+  "public_gradle_passed": 567,
+  "public_gradle_skipped": 27,
+  "public_direct_junit": {
+    "classes": [
+      "org.jlinalg.cli.PlinkPruneCliTest",
+      "org.jlinalg.cli.PlinkQcCliTest",
+      "org.jlinalg.cli.PlinkToolsCliTest"
+    ],
+    "tests": 34,
+    "skipped": 0,
+    "failed": 0,
+    "against_sha256": "98afdb68590055926eee884a1fa1dfcc24026a41ec1f116764e3667efb7004d2",
+    "launcher": "Direct JUnit with explicit verified JLINALG_PLINK_HOME",
+    "gradle_unconfigured": 27
+  },
+  "jars": {
+    "public": "98afdb68590055926eee884a1fa1dfcc24026a41ec1f116764e3667efb7004d2",
+    "cumulative": "465f110ecccd24f2cae7588f5ec09a971e1917c2c1d347adef565209dc45c80f"
+  },
+  "matched_between_packages": true,
+  "independent_checks": {
+    "synthetic": {
+      "cases": {
+        "combined": {
+          "bed_bytes": 243,
+          "bed_sha256": "9ce0e37c6b8289871ef2066214f8a7294471d1a559df64406548db03f6f11cdd",
+          "genotypes": 920,
+          "samples": 23,
+          "variants": 40
+        },
+        "exclude": {
+          "bed_bytes": 2851,
+          "bed_sha256": "67ff8907bdc26d0885578f32917f1691f5bfec35344de747703eff007c43870d",
+          "genotypes": 11392,
+          "samples": 128,
+          "variants": 89
+        },
+        "keep_extract": {
+          "bed_bytes": 158,
+          "bed_sha256": "359bfa251cc05c78eb6c917285ab09a870e71d5bf926817963a9798be73cea48",
+          "genotypes": 558,
+          "samples": 18,
+          "variants": 31
+        },
+        "ranges": {
+          "bed_bytes": 2627,
+          "bed_sha256": "180cbd3865d6614a2cb036fbf0563604aaa0b3042f9fc8bd0320b2405b7adbfa",
+          "genotypes": 10496,
+          "samples": 128,
+          "variants": 82
+        },
+        "remove": {
+          "bed_bytes": 2915,
+          "bed_sha256": "4f047582f7e0ec65eed7ea8d04830f577381e32b1e57a2efcf9f990110c04a04",
+          "genotypes": 11375,
+          "samples": 125,
+          "variants": 91
+        }
+      },
+      "fixture_sha256": {
+        "bed": "c1572b2b7ff9776cf11ee061bc99b3e8c207a4ddda29b652b876b1a1195549b0",
+        "bim": "912d12cb92000ca50ee01474529d4a2cec4765ecc604e10654fc49f0e4aaa86c",
+        "fam": "fadf6de77572f25939a7aa82fed44cd159fa050585c9ecfd002f95bc85de759b"
+      },
+      "plink_version": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)",
+      "source_sha256": "a9168bb945c93c6ca71737dcac294df8308fd3ef207f8679bbf230ad9774d4e8"
+    },
+    "public_chr22": {
+      "versions": [
+        "PLINK v1.9.0 64-bit (27 Sep 2026)",
+        "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)"
+      ],
+      "input_sha256": "28ec28eede71d3bfe3ed06a5da1c818924459380ddd1ee16201f334361e345c0",
+      "samples": 358,
+      "variants": 85485,
+      "cases": {
+        "interval": {
+          "samples": 358,
+          "variants": 85483,
+          "excluded_interval": [
+            16052080,
+            16052962
+          ],
+          "bed_sha256": "3bdaf19dae64cd1d0706ed8fd13279928abdd71e123d26674d4b4f242becf5d4",
+          "genotypes": 30602914
+        },
+        "intersection": {
+          "samples": 119,
+          "variants": 11812,
+          "excluded_interval": [
+            16868364,
+            17866198
+          ],
+          "bed_sha256": "11867b9b1c8dd0efa12f44292bfbaeb19d22171a91cd2dda823a9b16935fbede",
+          "genotypes": 1405628
+        }
+      },
+      "no_match_exit": {
+        "one": 12,
+        "two": 13,
+        "native": 2
+      },
+      "missing_file_exit": 3
+    },
+    "identical_files": 40,
+    "prune": {
+      "samples": 128,
+      "markers": 87,
+      "prune_list_sha256": "cbe7f706903de2bccc526cbc946908e9c0e15061ce569698e36d587f63ac7d95",
+      "bed_sha256": "687111f0fdfd5bcd38bbfce251d5b6a536b7850cba1aa1fa0b4a326bd27813ce",
+      "settings": "native prune, 20 variants, step 5, r2 0.2, backward order, all samples"
+    }
+  }
+}

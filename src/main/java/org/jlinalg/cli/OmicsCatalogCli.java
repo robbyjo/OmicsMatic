@@ -618,7 +618,9 @@ final class OmicsCatalogCli {
             case "review-ricopili" -> "For iPSYCH use ricopili ipsych with matching autosomal BED files. "
                     + "Generate a six-column report with plink-tools --task check-sex --mode x on the separate X panel. "
                     + "Verify the roster and finite F values. See docs/literature/plink-sexcheck.md and docs/literature/ricopili.md.";
-            case "plink" -> ADC + "Use plink-tools --task check-sex for non-PAR X QC. For P203 use --genome-build GRCh37 --mode ycount. "
+            case "plink" -> ADC + "Use plink-tools --task subset for BED marker extraction (P240) or "
+                    + "a declared region exclusion (P147 and P184). Check the build and unmatched IDs in plink-subset.md. "
+                    + "Use plink-tools --task check-sex for non-PAR X QC. For P203 use --genome-build GRCh37 --mode ycount. "
                     + "Check the original panel and phenotype codes. P019 also uses plate intensities. "
                     + "For SPARK review the union with --spark-het. See docs/literature/plink-sexcheck.md. "
                     + "For P073 or P175 exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink1. "

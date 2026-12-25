@@ -441,6 +441,8 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **More than two categories?** [Run an exact Fisher test](fisher-tables.md) with every observed cell, including zeros. R006 Table 8 uses different observed group sizes for the two tests.
 
+[Extract a PLINK BED subset](plink-subset.md) with `plink-tools --task subset`. Feed in a pruning list, paired FID and IID selections or declared chromosome ranges. Read the unmatched IDs before using the panel.
+
 [Run Pearson or Spearman tests](r-correlation.md) on paired measurements or screen a matrix against one column with `r-stats cor`. Use `--exact false` for P087's ordinal fibrosis comparison. Check group sizes, omitted pairs and the reported inference method.
 
 [Calculate detection-weighted colocalization fractions](coloc-mspa.md) with `coloc-signals mspa`. For P097 check the peptide denominator in Tables 8 and 10 separately from the Tarkin and QMDiab replication calls in Table 2.

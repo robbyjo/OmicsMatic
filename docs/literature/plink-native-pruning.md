@@ -24,7 +24,7 @@ java -jar omicsmatic.jar plink-tools --task prune --engine native --bfile panel 
 
 ### Interpret the results
 
-- `prune.in` contains retained IDs. `prune.out` contains removed IDs. Together they partition the selected autosomal markers. Use the retained list in a separate extraction.
+- `prune.in` contains retained IDs. `prune.out` contains removed IDs. Together they partition the selected autosomal markers. Pass the retained IDs to [native BED extraction](plink-subset.md) with `plink-tools --task subset --bfile PANEL --genome-build GRCh38 --extract prune.in --out NEW`. Supply the correct build and reapply any desired sample list. The variant list alone does not restrict samples.
 - `decisions.tsv` records called founders, MAF, outcome, conflicting SNP, paired call count and r². A conflicting SNP can itself be removed. Review both lists before using them. This greedy window procedure can leave correlated pairs outside the tested windows.
 - `manifest.yaml` records selection and file hashes, settings and comparison counts. Check `WARNINGS.md` and `analysis-status.json`. A warning about no comparisons or an empty retained list requires review before proceeding. **SKIP3** means restore the missing files. **FAIL2** means correct the named options or data, then retry with a fresh output directory. If the active window exceeds the cache, verify the units, selection and Java heap. No window is silently shortened.
 
