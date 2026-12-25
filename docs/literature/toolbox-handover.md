@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Fit single and joint carrier likelihoods](wilcox.md#fit-carrier-likelihoods) for R052. Use unselected genes for fitting. Check the CHEK2 threshold difference and the MSH6 effect discrepancy before interpreting the selected public panels.
+
 [Refit a carrier burden after omitting each variant](lovo.md) for R009. Compare participant exclusion with fixed-cohort recoding. Verify callability, carrier overlap and each model's sample count.
 
 [Project expression for Seurat label transfer](seurat-transfer.md#project-expression-before-transfer) for P165 and six related studies. Check the expression layer, reference loadings and query depths. Preserve original ranks for comparison with approximate search.

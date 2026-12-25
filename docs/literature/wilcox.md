@@ -55,3 +55,63 @@ All 107,275 rows cover 15,351 distinct gene labels, all approved in the historic
 A gene can contribute to multiple pairs. Inspect `study/published.tsv` and `study/study.json`. The supplementary sheets contain 614 entries, the Catalog selects 618 and 612 occur in both selections. Only 326 workbook rows agree exactly with the deposited Z and *p* values after numeric parsing. PHF8, REPS2, SLC9A7, M1AP, GPSM3 and DCX pass only in the Catalog selection. ZNF442 and CHEK2 occur in the workbook but lie above the Catalog cutoff.
 
 The article gives GSCST90503278 for kidney. The [kidney metadata](https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90503001-GCST90504000/GCST90503278/GCST90503278.tsv-meta.yaml) specifies GCST90503278. The kidney table prints EX0C7 with a zero and the Catalog uses EXOC7. The ST 6 sheet and opening caption specify bladder while a repeated caption mentions kidney. Keep these differences visible when reconciling the sources.
+
+## Fit carrier likelihoods
+
+**Use all eligible genes to estimate the prior.** The published hit lists are selected. With only a selected panel, score it using independently estimated `--alpha` and `--eta`. Do not interpret the panel total as a genome-wide estimate. Use one row per gene, trait and sex. The command uses aggregate carrier counts. A Z score or a list of significant genes cannot reconstruct these strata.
+
+The model follows [Wilcox et al., Tables 1, 3 and 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC12081281/) and the [supplementary methods, pages 3–10](https://pmc-oa-opendata.s3.amazonaws.com/PMC12081281.1/mmc1.pdf). The Java implementation runs without R. For fitted models, `--rscript` requests an additional check with base R `integrate` and `optim(method="L-BFGS-B")`. Give the path to the Rscript executable. The article reports R 4.3.3. We tested R 4.6.1. The study gives no separate optimizer version. Its original starting points and exact rate bounds were unavailable.
+
+### Prepare a tab-separated file
+
+Use the exact header shown here in a plain or gzip-compressed UTF-8 file. These two illustrative rows have no family history information.
+
+```tsv
+trait	gene	stratum	n0	n1	n2	n3	c0	c1	c2	c3
+A	G1	F	1000	0	100	0	12	0	4	0
+A	G2	F	1000	0	100	0	15	0	1	0
+```
+
+Each `n` is the number of people, **including carriers**. Each `c` is the number of carriers in that cell. For a source that reports noncarriers separately, add carriers to noncarriers for the denominator. The four indices are controls without family history, controls with history, cases without history and cases with history. Without family history, use only slots 0 and 2. Every count must be an integer from zero through 2,147,483,647 and each carrier count must fit its denominator.
+
+Use F, M or both for each trait, with the same strata for all genes within a trait. Each supplied stratum must include cases and controls. Designs with a family-history-only stratum lacking cases are outside this implementation. Use consistent definitions across genes and verify callability upstream. For joint fits, supply exactly two traits with identical gene keys. The first trait encountered is trait 1. The second trait is reordered to the first gene list. Investigate sample overlap and dependence before using the product likelihood.
+
+```sh
+java -jar omicsmatic.jar burden-table likelihood --input panel.tsv --alpha 0.037 --eta 2.4 --out scored
+java -jar omicsmatic.jar burden-table likelihood --input all.tsv.gz --out individual
+java -jar omicsmatic.jar burden-table likelihood --input pair.tsv --mode full --out joint
+java -jar omicsmatic.jar burden-table likelihood --input pair.tsv --mode marginal --rscript /usr/bin/Rscript --timeout 1800 --out checked
+```
+
+Use the path to the installed JAR and a new directory for every run. Choose the mode according to the question.
+
+| Mode | Estimated quantities |
+| --- | --- |
+| `single` (default) | Fit the risk fraction α and exponential rate η separately for each trait. Supply both to score with a fixed prior. |
+| `full` (method 1) | Refit both rates and the four joint probabilities subject to a unit sum. |
+| `marginal` (method 2) | Retain both single-trait fractions. Refit the rates and probability of joint association. |
+| `fixed` (sensitivity analysis) | Retain both single-trait fractions and rates. Fit only the overlap probability. |
+
+### Read the model output
+
+- `single.tsv` gives α, η and the log likelihood relative to all genes having zero effect. The prior is a point mass at zero plus an exponential distribution for positive log effects. Rates range from 0.05 to 50 in this implementation. At α = 0 the rate is unidentified. Ignore its placeholder value and conditional effects.
+- `genes.tsv` gives log Bayes factors, posterior probabilities, the conditional means of β and exp(β), and the posterior-weighted familial relative risk (FRR) λ and its percentage. The two means condition on association. The model weights cells by 1 + k × (exp(β) − 1), where k is 0, 0.5, 1 or 1.5 respectively. The likelihood conditions on each stratum's total carriers.
+- `summary.tsv` reports the median relative risk among associated genes, 1 plus the sum of the FRR increments and 100 × log₂ of that total. This last quantity assumes overall FRR of two. The female frequency formula on page 5 is used without a CNV correction. Male-only FRR and divergent moments appear as NA. The conditional mean of exp(β) diverges when η plus the combined carrier count in slot 0 is at most one.
+- `joint.tsv` and `posteriors.tsv` use the order neither, first only, second only, both. The joint likelihood ratio compares the fitted model with independent single-trait fits. Treat the one-degree-of-freedom chi-square tail as nominal near a boundary. `association.tsv` contains the enrichment odds ratio and two conditional probabilities. Ratios with a zero denominator are NA.
+- Java uses Gauss–Legendre integration with a separate analytic tail. It profiles mixture probabilities and searches the rates with Brent or BOBYQA optimization. Check boundary warnings and alternate fits. The optional R check starts at the Java estimates and requires convergence and an absolute log-likelihood difference at most 10⁻⁶ in `optim.tsv`. The independent simulation check below uses its own starting values.
+
+**If a run stops**, read `WARNINGS.md` and `analysis-status.json`. Exit 3 means a prerequisite is missing. Restore the input or install R where permitted and supply the executable path. If installation is unavailable, skip the requested R check. Exit 2 indicates invalid inputs, a failed optimization or a failed comparison. Inspect the diagnostic, counts, gene keys and bounds. Retry in a new directory. Failed or skipped analyses publish no model tables.
+
+### Check the published estimates
+
+The [workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC12081281.1/mmc2.xlsx) supplies 115 selected ovarian genes and 80 selected endometrial genes in Tables S3 and S2. We scored them with the rounded Table 3 parameters. Matching exact names gave 61 ovarian comparisons with S16 and one endometrial comparison with S15. S16 supplies the label REXO5. The article's Table 3 spells this REX05. We retained the workbook key.
+
+**The available inputs do not reproduce the study estimates.** Above 0.9 both sources identify BRCA1 and BRCA2 for ovarian cancer and MSH6 for endometrial cancer. At 0.5, CHEK2 crosses the ovarian threshold only in the calculation from S3 (0.5248 versus 0.3791 in S16). The largest ovarian probability difference is 0.2386 for USP20. Endometrial MSH6 has a conditional mean relative risk of 35.46 versus 19.01 in S15. The paper used CNV-adjusted frequencies for FRR. Obtain the full model counts, precise fitted parameters, exclusions and CNV adjustment before attributing the differences to a cause or reporting study replication.
+
+[Validation record and individual differences](wilcox/likelihood.json) · [Independent R controls](../../tools/literature/wilcox/reference.R) · [Packaged comparison](../../tools/literature/wilcox/check_likelihood.py)
+
+To repeat the controls, use Python 3, Java and R. The optional public comparison requires openpyxl, pypdf and original `mmc1.pdf` and `mmc2.xlsx` in the supplied directory. The script verifies both checksums. Omit `--refs` to run the synthetic controls alone.
+
+```sh
+python -B tools/literature/wilcox/check_likelihood.py --jar omicsmatic.jar --rscript /usr/bin/Rscript --out controls --refs supplements
+```

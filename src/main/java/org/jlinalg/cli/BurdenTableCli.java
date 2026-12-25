@@ -24,10 +24,16 @@ final class BurdenTableCli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Arrays.asList(args).contains("--help") || Arrays.asList(args).contains("-h")) {
             out.print(HELP);
+            out.print(WilcoxCli.HELP);
             return 0;
         }
         try {
-            if (!args[0].equals("audit")) throw new IllegalArgumentException("Choose audit");
+            if (args[0].equals("likelihood")) {
+                var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),WilcoxCli.OPTIONS);
+                return execute("burden-table","likelihood",opts,out,err,
+                        (dir,manifest,warnings) -> WilcoxCli.run(opts,dir,manifest,warnings));
+            }
+            if (!args[0].equals("audit")) throw new IllegalArgumentException("Choose audit or likelihood");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length),
                     Set.of("input","map","out","threshold","rscript","timeout"));
             if (opts.containsKey("timeout") && !opts.containsKey("rscript"))
