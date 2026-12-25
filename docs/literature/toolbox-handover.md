@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Check MR-Egger sensitivity to exposure measurement error](egger-simex.md). Compare both I²GX definitions for P125. The published table leaves the SIMEX instrument counts and selection statistic unresolved. Review the audit before interpreting results.
+
 [Integrate prepared SCT residuals](seurat-multi.md#integrate-prepared-sct-residuals) with a fixed reference or a merge tree. P096 uses the first dataset as reference. Verify the gene panel, fit and residual layer. Replay the original ranks for comparisons with approximate searches.
 
 [Choose strict or inclusive PLINK QC filters](plink-native-qc.md#choose-which-side-of-a-cutoff-to-keep) for P243, P176 and R039. Confirm the reference population, panel and stage. Examine the final thresholds again after samples or markers have been removed.
