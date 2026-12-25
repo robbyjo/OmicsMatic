@@ -1,5 +1,7 @@
 # PLINK LD for hard calls in Java
 
+**Population comparisons.** [Estimate LD decay directly in Java](plink-ld-decay.md) with separate founder panels, unfiltered r² and distance bins. Review both P180 bin descriptions before selecting a width.
+
 **P235 block lengths.** [Call or review PLINK 1.9 blocks](plink-blocks.md) and compare regional maxima. All 15 regional runs matched direct PLINK. The paper’s autosome-wide percentiles remain unresolved.
 
 **Check dosage retention and fit status.** The [PLINK 2 workflow](plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](plink-dosage-papers.tsv) before choosing a model or reference panel.

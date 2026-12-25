@@ -42,6 +42,24 @@ final class PlinkLdInputs implements AutoCloseable {
 
     static PlinkLdInputs open(Map<String,String> options, Map<String,Object> manifest,
                               List<String> warnings, boolean includeX) throws IOException {
+        return open(options, manifest, warnings, includeX, null);
+    }
+
+    @FunctionalInterface
+    interface RowSink {
+        void accept(Marker marker, HardcallLd.Calls calls) throws IOException;
+    }
+
+    /** Validate and stream selected BED rows without retaining the full BIM marker list. */
+    static void stream(Map<String,String> options, Map<String,Object> manifest, List<String> warnings,
+                       RowSink sink) throws IOException {
+        try (var input = open(options, manifest, warnings, false, sink)) {
+            input.check();
+        }
+    }
+
+    private static PlinkLdInputs open(Map<String,String> options, Map<String,Object> manifest,
+                                      List<String> warnings, boolean includeX, RowSink sink) throws IOException {
         Path prefix = Path.of(FollowupSupport.required(options,"bfile")).toAbsolutePath().normalize();
         var pins = new ArrayList<AnalysisFileSupport.Pin>();
         for (String ext : List.of("fam","bim","bed")) {
@@ -68,7 +86,6 @@ final class PlinkLdInputs implements AutoCloseable {
                 manifest.put("male_founders",selected.length-females.length);
             }
             Set<String> extract = selection(options, "extract", 1, pins, manifest);
-            List<Marker> markers = readMarkers(Path.of(prefix + ".bim"), bed.variantCount(), extract, warnings, includeX);
             var limits = new HardcallLd.Limits(LIMITS.maximumSamples(), LIMITS.maximumSamples(),
                     LIMITS.maximumEstimatedRetainedBytes(), HardcallLd.Limits.defaults().pairWordWork());
             var frame = HardcallLd.frame("plink-ld-founders", bed.samples().size(), selected, limits,
@@ -76,7 +93,10 @@ final class PlinkLdInputs implements AutoCloseable {
             manifest.put("fam_samples", bed.samples().size());
             manifest.put("founders", selected.length);
             manifest.put("bim_markers", bed.variantCount());
-            manifest.put("selected_markers", markers.size());
+            var markers = new ArrayList<Marker>();
+            int count = readMarkers(Path.of(prefix + ".bim"), bed.variantCount(), extract, warnings, includeX,
+                    markers, sink, frame, bed);
+            manifest.put("selected_markers", count);
             var femaleFrame = females == null || females.length == 0 ? null :
                     HardcallLd.frame("plink-ld-female-founders",bed.samples().size(),females,limits,
                             PlinkLdInputs::checkInterrupt);
@@ -132,13 +152,15 @@ final class PlinkLdInputs implements AutoCloseable {
         return Arrays.copyOf(selected, count);
     }
 
-    private static List<Marker> readMarkers(Path path, long expectedRows, Set<String> extract,
-                                            List<String> warnings, boolean includeX) throws IOException {
-        var markers = new ArrayList<Marker>();
+    private static int readMarkers(Path path, long expectedRows, Set<String> extract,
+                                            List<String> warnings, boolean includeX, List<Marker> markers,
+                                            RowSink sink, HardcallLd.Frame frame, PlinkBedDataset bed) throws IOException {
+        int count = 0;
         var ids = new HashSet<String>();
         boolean[] seen = new boolean[includeX ? 26 : 23];
-        long memory = includeX ? Math.max(LIMITS.maximumEstimatedRetainedBytes(),
-                Runtime.getRuntime().maxMemory()/3) : LIMITS.maximumEstimatedRetainedBytes();
+        long memory = LIMITS.maximumEstimatedRetainedBytes();
+        if (includeX) memory = Math.max(memory, Runtime.getRuntime().maxMemory()/3);
+        if (sink != null) memory = Runtime.getRuntime().maxMemory()/3;
         int previousChr = 0, previousBp = 0, placeholders = 0;
         long ordinal = 0, excluded = 0, bytes = 0;
         try (var bim = Files.newBufferedReader(path)) {
@@ -171,13 +193,16 @@ final class PlinkLdInputs implements AutoCloseable {
                         || (f[4].equalsIgnoreCase(f[5]) && !placeholder(f[4])))
                     throw new IOException("Check biallelic BIM allele labels at " + id);
                 if (placeholder(f[4]) || placeholder(f[5])) placeholders++;
-                bytes += 384L + 2L * line.length();
-                if ((!includeX && markers.size() >= LIMITS.maximumSelectedVariants()) || bytes > memory)
+                bytes += sink == null ? 384L + 2L * line.length() : 144L + 2L * id.length();
+                if ((sink == null && !includeX && markers.size() >= LIMITS.maximumSelectedVariants()) || bytes > memory)
                     throw new IOException("Selected BIM metadata exceeds capacity. Select fewer markers with --extract");
                 seen[chr] = true;
                 previousChr = chr;
                 previousBp = (int) bp;
-                markers.add(new Marker(chr, id, (int) bp, f[4], f[5], row));
+                Marker marker = new Marker(chr, id, (int) bp, f[4], f[5], row);
+                count++;
+                if (sink == null) markers.add(marker);
+                else sink.accept(marker, HardcallLd.encode(frame, bed.readPackedRow(row), PlinkLdInputs::checkInterrupt));
             }
         }
         if (ordinal != expectedRows) throw new IOException("BIM changed while selecting LD markers");
@@ -185,11 +210,11 @@ final class PlinkLdInputs implements AutoCloseable {
             throw new IOException((extract.size() - ids.size()) + " --extract IDs absent from BIM rows. Check IDs and chromosomes");
         if (excluded > 0)
             warnings.add("WARNING. Skipped " + excluded + (includeX ? " BIM rows outside autosomes and X." : " nonautosomal or unplaced BIM rows. Review chromosome selection."));
-        if (markers.isEmpty()) throw new IOException(includeX
+        if (count == 0) throw new IOException(includeX
                 ? "Select autosomal or X markers for pruning" : "Select at least one autosomal marker for LD");
         if (placeholders > 0)
             warnings.add("WARNING. Preserved " + placeholders + " markers with 0 or . allele labels. Check their BIM coding before interpreting signed LD.");
-        return markers;
+        return count;
     }
 
     private static boolean placeholder(String allele) {

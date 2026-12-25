@@ -543,6 +543,8 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **Check dosage retention and fit status.** The [PLINK 2 workflow](plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](plink-dosage-papers.tsv) before choosing a model or reference panel.
 
+**P180 population curves.** The [LD-decay guide](plink-ld-decay.md) gives both published bin widths. Check the rank bound and defined-pair counts before comparing panels.
+
 **Check allele order before using an LD matrix.** The [Java PLINK LD command](plink-ld.md) exports signed or squared correlations, paired counts and marker order. See the [13 study uses](plink-ld-papers.tsv) for panel requirements and differences between strict and inclusive cutoffs.
 
 **UMAP in Java.** Use [the native engine](umap-native.md) for numeric matrices, precomputed distances and weighted graphs, including BBKNN output. The [earlier review](umap-native-papers.tsv) covers 47 uses in 46 papers. The current catalog includes 48 uses in 47 papers. The Python adapter remains the default. The catalog counts UMAP once.

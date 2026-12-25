@@ -15,21 +15,26 @@ final class PlinkLdCli {
     static final String HELP = """
         plink-tools --task ld --bfile PREFIX --out NEW [--keep FID_IID] [--extract IDS]
           Native Java autosomal hard-call LD for founders. Input is BED/BIM/FAM in variant order.
-          [--stat r2|r] [--allele-order bim|minor] [--format table|square]
+          [--stat r2|r] [--allele-order bim|minor] [--format table|square|decay]
           Square: [--encoding text|bin] all selected markers, including cross-chromosome pairs.
           Table: [--ld-window 10] [--ld-window-kb 1000] [--ld-window-r2 0.2] [--r2-rule ge|gt]
                  [--ld-snp ID | --ld-snp-list IDS | --pairs TSV]
+          Decay: --ld-window-kb KB --bin-bp BP [--bin-rule right|left] [--zero-distance exclude|include]
+                 [--ld-window N] Optional exclusive rank bound. Default includes all ranks and all defined r2.
+                 For independent populations replace --bfile/--keep/--extract with --decay-panels TSV
+                 (panel bfile keep extract). See docs/literature/plink-ld-decay.md.
+                 Outputs decay.tsv, panels.tsv and, for supported dimensions, decay.svg.
           Supply one ID per line or explicit SNP_A and SNP_B tab-separated columns with header.
           Explicit pairs bypass default distance and rank limits. Supplied limits still apply.
           Named leads include self and both directions when eligible. Filters always operate on r2.
-          Results: markers.tsv, plink.ld or plink.ld.bin, and paired-n.tsv or pair-audit.tsv.
+          Table or square: markers.tsv, plink.ld or plink.ld.bin, and paired-n.tsv or pair-audit.tsv.
           NaN marks undefined estimates. Review WARNINGS.md and docs/literature/plink-ld.md.
           Missing input skips with exit 3. Correct invalid inputs after exit 2. Use a fresh output path.
         """;
 
     static final Set<String> ALLOWED = Set.of("task","bfile","keep","extract","format","stat","encoding",
             "allele-order","ld-window","ld-window-kb","ld-window-r2","r2-rule","ld-snp","ld-snp-list",
-            "pairs","out","options-file");
+            "pairs","out","options-file","bin-bp","bin-rule","zero-distance","decay-panels");
     private static final Set<String> TABLE = Set.of("ld-window","ld-window-kb","ld-window-r2",
             "r2-rule","ld-snp","ld-snp-list","pairs");
 
@@ -40,9 +45,15 @@ final class PlinkLdCli {
         var o = parsed.options();
         return VariantScoreAnalysis.execute("plink-tools","ld",o,out,err,(dir,manifest,warnings) -> {
             PlinkToolsCli.validateOptions(o,ALLOWED);
-            Config c = config(o);
             manifest.put("engine","native-java-hardcall-ld");
             if (parsed.recipeSha256() != null) manifest.put("options_file_sha256",parsed.recipeSha256());
+            if ("decay".equals(o.get("format"))) {
+                PlinkLdDecay.run(dir, o, manifest, warnings);
+                return;
+            }
+            if (!Collections.disjoint(Set.of("bin-bp","bin-rule","zero-distance","decay-panels"),o.keySet()))
+                throw new IllegalArgumentException("Distance bins and panel lists require --format decay");
+            Config c = config(o);
             manifest.put("statistic",c.signed ? "r" : "r2");
             manifest.put("counted_allele",c.minor ? "founder minor, BIM A1 on ties" : "BIM A1");
             manifest.put("format",c.square ? "square" : "table");
@@ -83,7 +94,7 @@ final class PlinkLdCli {
         return new Config(square,binary,signed,minor,window,bp,cutoff,strict);
     }
 
-    private static BigDecimal decimal(Map<String,String> o,String name,String fallback) {
+    static BigDecimal decimal(Map<String,String> o,String name,String fallback) {
         try {
             var value = new BigDecimal(o.getOrDefault(name,fallback));
             if (value.scale() < -308 || value.scale() > 324 || value.precision() > 324)
