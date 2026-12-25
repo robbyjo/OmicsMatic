@@ -74,7 +74,7 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Fit repeated measurements with missing visits](factorial-mixed.md) using `factorial mixed`. Check blocking IDs and choose between model-based and observed-group comparisons. The P020 source check preserves 12 adjusted P discrepancies.
 
-[Fit count models and compare nested designs](deseq2-fit.md) with `deseq2-tools fit`. Supply dispersions or configure the original DESeq2 package for estimation and optimizer retries. Review missing values and Cook’s exclusions before interpreting results.
+[Fit count models and compare nested designs](deseq2-fit.md) with `deseq2-tools fit`. Supply dispersions or configure the original DESeq2 package for estimation and optimizer retries. Review missing values and Cook’s exclusions before interpreting results. [Count replacement and refitting](deseq2-fit.md#replace-influential-counts-and-refit-affected-genes) require an explicit threshold such as `--min-replicates-for-replace 7` and estimated dispersions.
 
 [Integrate two LogNormalize expression matrices in Java](seurat-integration.md) with `seurat-groups integrate`. Check the anchor feature list and the query weighting space. Supply exported pairs and ranks to retain the original neighbor search.
 

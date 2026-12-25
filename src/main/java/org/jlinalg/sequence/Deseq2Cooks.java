@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
- * DESeq2 1.52.0, R/core.R (robustMethodOfMomentsDisp through nOrMoreInCell)
+ * DESeq2 1.52.0, R/core.R (replaceOutliers, refitWithoutOutliers,
+ * robustMethodOfMomentsDisp through nOrMoreInCell)
  * and R/results.R. Java implementation for unweighted matrix designs. */
 package org.jlinalg.sequence;
 
@@ -15,7 +16,7 @@ import jdistlib.F;
 
 /**
  * Cook's distances for a fixed DESeq2 model matrix. Reuse one instance for
- * every feature. There is no count replacement or formula-specific rescue.
+ * every feature. Count replacement is explicit and separate from diagnostics.
  */
 public final class Deseq2Cooks {
     private static final MathContext R_DIGITS = new MathContext(15, RoundingMode.HALF_EVEN);
@@ -25,6 +26,9 @@ public final class Deseq2Cooks {
 
     /** A robust dispersion for diagnostics, all distances, and the eligible maximum (NaN if unavailable). */
     public record Result(double dispersion, double[] distances, double maximum) {}
+
+    /** A flagged row may have no replaceable outlier. The mask marks assignments even if counts are unchanged. */
+    public record Replacement(boolean flagged, int[] counts, boolean[] replaced) {}
 
     /** Each row is a sample. Replicates must agree on every column, including continuous covariates. */
     public Deseq2Cooks(double[][] design) {
@@ -96,6 +100,89 @@ public final class Deseq2Cooks {
     /** Samples in cells with at least three observations, including the sample itself. */
     public int eligibleSamples() { return eligible; }
 
+    /** Samples in design cells reaching the replacement threshold, including the sample itself. */
+    public boolean[] replaceable(int minReplicates) {
+        if (minReplicates < 3)
+            throw new IllegalArgumentException("Count replacement requires at least three replicates per design cell");
+        boolean[] mask = new boolean[samples];
+        for (int[] cell : cells)
+            if (cell.length >= minReplicates)
+                for (int i : cell) mask[i] = true;
+        return mask;
+    }
+
+    private void checkMask(double[] distances, boolean[] replaceable) {
+        if (distances == null || replaceable == null || distances.length != samples || replaceable.length != samples)
+            throw new IllegalArgumentException("Match original Cook's distances and replacement mask to the design rows");
+    }
+
+    /**
+     * After a nonzero row was refitted, use this maximum for every feature.
+     * All replaceable columns are zeroed before applying the three-replicate rule.
+     * If every sample is replaceable, DESeq2 sets the maximum to NA.
+     */
+    public double maskedMaximum(double[] originalDistances, boolean[] replaceable) {
+        checkMask(originalDistances, replaceable);
+        for (boolean value : replaceable)
+            if (!value) return maximum(originalDistances, replaceable);
+        return Double.NaN;
+    }
+
+    private double maximum(double[] distances, boolean[] mask) {
+        if (samples <= terms || eligible == 0) return Double.NaN;
+        double max = Double.NEGATIVE_INFINITY;
+        for (int[] cell : cells)
+            for (int i : cell) max = Math.max(max, mask != null && mask[i] ? 0 : distances[i]);
+        return max;
+    }
+
+    /**
+     * Apply replaceOutliers to one feature using its original Cook's distances.
+     * Any exceedance flags the row for refitting, including those in small cells.
+     * An unavailable distance cannot select a sample or trigger a refit on its own.
+     * Use this step only if at least one design cell qualifies for replacement.
+     */
+    public Replacement replace(int[] counts, double[] factors, double[] distances, boolean[] replaceable) {
+        checkMask(distances, replaceable);
+        if (counts == null || factors == null || counts.length != samples || factors.length != samples)
+            throw new IllegalArgumentException("Match counts and normalization factors to the design rows");
+        int[] result = counts.clone();
+        boolean[] replaced = new boolean[samples];
+        boolean flagged = false, assign = false;
+        for (int i = 0; i < samples; i++) {
+            if (counts[i] < 0 || !(factors[i] > 0 && Double.isFinite(factors[i])))
+                throw new IllegalArgumentException("Check count and normalization factor at sample " + (i+1));
+            if (distances[i] > cutoff) {
+                flagged = true;
+                replaced[i] = replaceable[i];
+                assign |= replaced[i];
+            }
+        }
+        if (!assign) return new Replacement(flagged, result, replaced);
+
+        // One trimmed mean over all samples, before any replacements. Avoid a
+        // rounded partial sum moving the mean across an integer after rescaling.
+        double[] normalized = new double[samples];
+        for (int i = 0; i < samples; i++) {
+            normalized[i] = counts[i] / factors[i];
+            if (!Double.isFinite(normalized[i]))
+                throw new IllegalArgumentException("Nonfinite normalized count at sample " + (i+1));
+        }
+        Arrays.sort(normalized);
+        int trim = samples / 5;
+        BigDecimal sum = BigDecimal.ZERO;
+        for (int i = trim; i < samples - trim; i++) sum = sum.add(new BigDecimal(normalized[i]));
+        double center = sum.divide(BigDecimal.valueOf(samples - 2L * trim), MathContext.DECIMAL128).doubleValue();
+        for (int i = 0; i < samples; i++) {
+            if (!replaced[i]) continue;
+            double value = center * factors[i];
+            if (!Double.isFinite(value) || value >= Integer.MAX_VALUE + 1.0)
+                throw new IllegalArgumentException("Replacement count exceeds the integer range at sample " + (i+1));
+            result[i] = (int)value; // R as.integer truncates toward zero.
+        }
+        return new Replacement(flagged, result, replaced);
+    }
+
     /**
      * Supply raw counts, positive normalization factors, fitted means on the
      * count scale and the full-model hat diagonal, in design order. A unit
@@ -138,13 +225,7 @@ public final class Deseq2Cooks {
             double v = mu[i] + dispersion * (mu[i] * mu[i]);
             distances[i] = (residual * residual / v) / terms * hat[i] / (complement * complement);
         }
-        double maximum = Double.NaN;
-        if (samples > terms && eligible > 0) {
-            maximum = Double.NEGATIVE_INFINITY;
-            for (int[] cell : cells)
-                for (int i : cell) maximum = Math.max(maximum, distances[i]);
-        }
-        return new Result(dispersion, distances, maximum);
+        return new Result(dispersion, distances, maximum(distances, null));
     }
 
     private static double trimmedVariance(double[] work, int n, int trim, double scale) {

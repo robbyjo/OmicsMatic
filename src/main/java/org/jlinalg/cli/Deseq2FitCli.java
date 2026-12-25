@@ -20,7 +20,7 @@ final class Deseq2FitCli {
               [--test wald | --test lrt --reduced reduced.tsv] [--minmu 0.5]
               [--alternative greaterAbs|greaterAbs2014|greaterAbsUPSHOT|greater|less|lessAbs]
               [--lfc-threshold 0] [--filtering true] [--alpha 0.1] [--cooks true]
-              [--rscript PATH --timeout 600]
+              [--min-replicates-for-replace off|N] [--rscript PATH --timeout 600]
             Counts and multiplicative offsets use gene followed by sample IDs. Both designs
             use sample followed by numeric terms. Include your own intercept if needed.
             Supply sample,sizeFactor and gene,dispersion in the same order as counts.
@@ -29,8 +29,10 @@ final class Deseq2FitCli {
             zero weights. Inspect contrast-zeros.tsv for effects reset to zero.
             Wald options change the tested hypothesis. LRT compares both models jointly.
             Use --rscript with DESeq2 1.52.0 in R_LIBS for dispersion estimation or
-            optimizer retries. If unavailable the entire family is skipped. No automatic
-            installation or outlier replacement. Inspect WARNINGS.md and audit.tsv.
+            optimizer retries. If unavailable the entire family is skipped. No automatic installation.
+            Replacement is off by default. To enable, use --estimate-dispersions and
+            --min-replicates-for-replace 7 (integer >=3 per identical design row).
+            --cooks false disables result masking only. Check WARNINGS.md, audit.tsv and refit.tsv.
             """;
     private static final String[] COLUMNS =
             {"gene","baseMean","log2FoldChange","lfcSE","stat","pvalue","padj"};
@@ -48,7 +50,7 @@ final class Deseq2FitCli {
             }
             var options = FollowupSupport.options(local,Set.of("counts","design","coefficient","contrast","dispersions",
                     "estimate-dispersions","size-method","size-factors","normalization-factors","test","reduced",
-                    "alternative","lfc-threshold","filtering","alpha","cooks","minmu","rscript","timeout","out"));
+                    "alternative","lfc-threshold","filtering","alpha","cooks","minmu","min-replicates-for-replace","rscript","timeout","out"));
             return VariantScoreAnalysis.execute("deseq2-tools","fit",options,out,err,
                     (dir,manifest,warnings) -> fit(options,dir,manifest,warnings));
         } catch (IllegalArgumentException ex) {
@@ -114,21 +116,108 @@ final class Deseq2FitCli {
         return Arrays.stream(m.values).mapToDouble(v->v[0]).toArray();
     }
 
-    private record Model(Estimate[] estimates, Set<Integer> retries) {}
-    private static Model model(String name, Matrix x, Deseq2Fit fit, int[][] counts, double[][] nf,
-                               double[] dispersions, double[] means, Deseq2FitRuntime r) throws Exception {
-        var result=new Estimate[counts.length];
-        var retry=new LinkedHashSet<Integer>();
-        for (int i=0;i<result.length;i++) {
-            if (means[i]==0) continue;
-            try {
-                result[i]=fit.fit(counts[i],nf[i],dispersions[i]);
-            } catch (ArithmeticException ex) {
-                retry.add(i);
+    private record Model(Estimate[] estimates, Set<Integer> retries) {
+        Model(int genes) { this(new Estimate[genes],new LinkedHashSet<>()); }
+
+        void fit(String name, Matrix x, Deseq2Fit fit, int[][] counts, double[][] nf,
+                 double[] dispersions, double[] means, List<Integer> rows, Deseq2FitRuntime r) throws Exception {
+            var retry=new ArrayList<Integer>();
+            for (int i : rows) {
+                if (means[i]==0) continue;
+                try {
+                    estimates[i]=fit.fit(counts[i],nf[i],dispersions[i]);
+                } catch (ArithmeticException ex) {
+                    retry.add(i);
+                }
+            }
+            if (!retry.isEmpty()) {
+                r.compute(name,"retry",x.values,counts,nf,dispersions,retry,estimates);
+                retries.addAll(retry);
             }
         }
-        if (!retry.isEmpty()) r.compute(name,"retry",x.values,counts,nf,dispersions,List.copyOf(retry),result);
-        return new Model(result,retry);
+    }
+
+    private static double mean(int[] counts, double[] factors, String gene) throws IOException {
+        double sum=0, correction=0;
+        for (int k=0;k<counts.length;k++) {
+            double a=counts[k]/factors[k]-correction;
+            double b=sum+a;
+            correction=(b-sum)-a;
+            sum=b;
+        }
+        double value=sum/counts.length;
+        if (!Double.isFinite(value) || (value==0 && Arrays.stream(counts).anyMatch(v->v>0)))
+            throw new IOException("Invalid normalized mean for "+gene);
+        return value;
+    }
+
+    // DESeq2 1.52.0 core.R refitWithoutOutliers. The original counts and assays are retained.
+    private static boolean refit(int minimum, Matrix y, Matrix x, Matrix z, Model full, Model reduced,
+                                 int[][] counts, double[][] nf, double[] dispersion, double[] means,
+                                 Deseq2Cooks cooks, boolean[] eligible, Deseq2FitRuntime runtime, Path dir,
+                                 Map<String,Object> manifest, List<String> warnings) throws Exception {
+        int n=eligible.length, samples=0, assignments=0, changed=0, newlyZero=0;
+        for (boolean value : eligible) if (value) samples++;
+        int[][] working=counts.clone();
+        var rows=new ArrayList<Integer>();
+        var header=new String[n+1];
+        header[0]="gene";
+        for (int k=0;k<n;k++) header[k+1]=y.names.get(k);
+        try (var cells=output(dir,"replaceable.tsv","sample","replaceable");
+             var values=output(dir,"replacement-counts.tsv",header);
+             var flags=output(dir,"refit.tsv","gene","assignments","changed","status");
+             var edits=output(dir,"replacements.tsv","gene","sample","original","replacement","cooks")) {
+            for (int k=0;k<n;k++) cells.printRecord(y.names.get(k),eligible[k]);
+            for (int i=0;i<counts.length;i++) {
+                String id=y.ids.get(i);
+                Estimate f=full.estimates[i];
+                if (samples>0 && f!=null) {
+                    var d=cooks.evaluate(counts[i],nf[i],f.mu(),f.hat());
+                    var update=cooks.replace(counts[i],nf[i],d.distances(),eligible);
+                    if (update.flagged()) {
+                        working[i]=update.counts();
+                        int assigned=0, different=0;
+                        for (int k=0;k<n;k++) if (update.replaced()[k]) {
+                            assigned++;
+                            if (working[i][k]!=counts[i][k]) different++;
+                            edits.printRecord(id,y.names.get(k),counts[i][k],working[i][k],show(d.distances()[k]));
+                        }
+                        assignments+=assigned;
+                        changed+=different;
+                        means[i]=mean(working[i],nf[i],id);
+                        if (means[i]>0) rows.add(i);
+                        else newlyZero++;
+                        flags.printRecord(id,assigned,different,means[i]>0 ? "refit" : "replaced-zero");
+                    }
+                }
+                var fields=new Object[n+1];
+                fields[0]=id;
+                for (int k=0;k<n;k++) fields[k+1]=working[i][k];
+                values.printRecord(fields);
+            }
+        }
+        if (!rows.isEmpty()) {
+            runtime.compute("refit","refit",x.values,working,nf,dispersion,rows,null);
+            // The upstream refit uses its own default minimum fitted mean.
+            full.fit("refit-full",x,new Deseq2Fit(x.values,0.5),working,nf,dispersion,means,rows,runtime);
+            if (reduced!=null)
+                reduced.fit("refit-reduced",z,new Deseq2Fit(z.values,0.5),working,nf,dispersion,means,rows,runtime);
+            manifest.put("refit_minmu",0.5);
+        }
+        manifest.put("min_replicates_for_replace",minimum);
+        manifest.put("replaceable_samples",samples);
+        manifest.put("flagged_genes",rows.size()+newlyZero);
+        manifest.put("refitted_genes",rows.size());
+        manifest.put("replacement_zero_genes",newlyZero);
+        manifest.put("replacement_assignments",assignments);
+        manifest.put("changed_counts",changed);
+        warnings.add("WARNING. "+samples+" of "+n+" samples qualify for count replacement. "+
+                changed+" counts changed, "+rows.size()+" genes refitted and "+newlyZero+
+                " genes became all zero. Review replaceable.tsv, replacements.tsv and refit.tsv. "+
+                "mu.tsv, hat.tsv and cooks.tsv retain the original fits.");
+        if (samples==0) warnings.add("No design cell reaches "+minimum+
+                " replicates. Check the design and technical replicate handling before interpreting the unchanged counts.");
+        return !rows.isEmpty();
     }
 
     private static void fit(Map<String,String> o, Path dir, Map<String,Object> manifest,
@@ -145,6 +234,10 @@ final class Deseq2FitCli {
         String trend=o.get("estimate-dispersions");
         if (trend!=null && !Set.of("parametric","local","mean").contains(trend))
             throw new IOException("Use parametric, local or mean for --estimate-dispersions");
+        int minimum=o.getOrDefault("min-replicates-for-replace","off").equals("off") ? 0 :
+                FollowupSupport.integer(o,"min-replicates-for-replace",7,3,Integer.MAX_VALUE);
+        if (minimum>0 && trend==null)
+            throw new IOException("Use --estimate-dispersions for replacement. Fixed dispersions lack the family trend and prior");
         either(o,"coefficient","contrast");
         String term=o.get("coefficient");
         if (lrt && term==null)
@@ -202,24 +295,24 @@ final class Deseq2FitCli {
                 column(matrix(o,manifest,"dispersions","gene",y.ids,List.of("dispersion"))) : new double[g];
         double[] mean=new double[g];
         for (int i=0;i<g;i++) {
-            double sum=0, correction=0;
-            for (int k=0;k<n;k++) {
-                double a=counts[i][k]/nf[i][k]-correction;
-                double b=sum+a;
-                correction=(b-sum)-a;
-                sum=b;
-            }
-            mean[i]=sum/n;
-            if (!Double.isFinite(mean[i]) || (mean[i]==0 && Arrays.stream(counts[i]).anyMatch(v->v>0)))
-                throw new IOException("Invalid normalized mean for "+y.ids.get(i));
+            mean[i]=mean(counts[i],nf[i],y.ids.get(i));
             if (trend==null && mean[i]>0 && Double.isNaN(dispersion[i]))
                 throw new IOException("Supply a dispersion for "+y.ids.get(i));
         }
-        var runtime=new Deseq2FitRuntime(o,dir,manifest,warnings,minmu);
-        if (trend!=null) runtime.compute("dispersion",trend,x.values,counts,nf,dispersion,
-                java.util.stream.IntStream.range(0,g).boxed().toList(),null);
-        var fit=model("full",x,full,counts,nf,dispersion,mean,runtime);
-        var reduced=lrt ? model("reduced",z,small,counts,nf,dispersion,mean,runtime) : null;
+        var fit=new Model(g);
+        var reduced=lrt ? new Model(g) : null;
+        var rows=java.util.stream.IntStream.range(0,g).boxed().toList();
+        boolean[] eligible=minimum>0 ? cooks.replaceable(minimum) : null;
+        Estimate[] original;
+        boolean refitted;
+        try (var runtime=new Deseq2FitRuntime(o,dir,manifest,warnings,minmu)) {
+            if (trend!=null) runtime.compute("dispersion",trend,x.values,counts,nf,dispersion,rows,null);
+            fit.fit("full",x,full,counts,nf,dispersion,mean,rows,runtime);
+            if (lrt) reduced.fit("reduced",z,small,counts,nf,dispersion,mean,rows,runtime);
+            original=minimum>0 ? fit.estimates.clone() : fit.estimates;
+            refitted=minimum>0 && refit(minimum,y,x,z,fit,reduced,counts,nf,dispersion,mean,
+                    cooks,eligible,runtime,dir,manifest,warnings);
+        }
         var states=new String[g];
         double[] stat=new double[g], pv=new double[g], effect=new double[g], se=new double[g];
         String[] header=new String[n+1];
@@ -240,15 +333,32 @@ final class Deseq2FitCli {
                     zeros++;
                     states[i]="zero";
                     stat[i]=pv[i]=NA;
-                    diag.printRecord(id,"NA","NA","NA");
+                    double maximum=NA;
+                    if (refitted) {
+                        double[] missing=new double[n];
+                        Arrays.fill(missing,Double.NaN);
+                        maximum=cooks.maskedMaximum(missing,eligible);
+                    }
+                    diag.printRecord(id,show(maximum),"NA","NA");
                     for (var file : List.of(mu,hat,distance)) file.printRecord(row(id,n,null));
                     continue;
                 }
-                var d=cooks.evaluate(counts[i],nf[i],f.mu(),f.hat());
-                mu.printRecord(row(id,n,f.mu()));
-                hat.printRecord(row(id,n,f.hat()));
+                var first=original[i];
+                var d=cooks.evaluate(counts[i],nf[i],first.mu(),first.hat());
+                mu.printRecord(row(id,n,first.mu()));
+                hat.printRecord(row(id,n,first.hat()));
                 distance.printRecord(row(id,n,d.distances()));
-                diag.printRecord(id,show(d.maximum()),-2*f.logLikelihood(),f.iterations());
+                double maximum=refitted ? cooks.maskedMaximum(d.distances(),eligible) : d.maximum();
+                boolean newlyZero=mean[i]==0;
+                boolean cleared=newlyZero && refitted;
+                diag.printRecord(id,show(maximum),cleared ? "NA" : -2*f.logLikelihood(),cleared ? "NA" : f.iterations());
+                if (newlyZero) {
+                    // results() applies this override after Cook's masking and before filtering.
+                    effect[i]=se[i]=stat[i]=0;
+                    pv[i]=1;
+                    states[i]="replaced-zero";
+                    continue;
+                }
                 if (contrast==null) {
                     effect[i]=f.beta()[j];
                     se[i]=f.se()[j];
@@ -272,7 +382,7 @@ final class Deseq2FitCli {
                     pv[i]=t.pvalue();
                 }
                 states[i]="tested";
-                if (mask && d.maximum()>cooks.cutoff()) {
+                if (mask && maximum>cooks.cutoff()) {
                     pv[i]=NA;
                     states[i]="cooks";
                     excluded++;

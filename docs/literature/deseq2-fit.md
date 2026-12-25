@@ -1,6 +1,6 @@
 # Fit DESeq2 count models and compare nested designs
 
-Use `deseq2-tools fit` with raw integer counts, an explicit model matrix and either a named coefficient or a [numeric Wald contrast](deseq-contrast.md). This command fits negative-binomial models in Java, runs Wald or likelihood-ratio tests (LRTs), computes Cook’s distances and adjusts P values across the family. For [already fitted coefficients](deseq2-wald.md) use `deseq2-tools wald`. For formulas, factor-level and list contrasts, prior fitting, shrinkage, outlier replacement or transformations, use the [original R workflow](../../examples/deseq2-inference/README.md).
+Use `deseq2-tools fit` with raw integer counts, an explicit model matrix and either a named coefficient or a [numeric Wald contrast](deseq-contrast.md). This command fits negative-binomial models in Java, runs Wald or likelihood-ratio tests (LRTs), computes Cook’s distances and adjusts P values across the family. For [already fitted coefficients](deseq2-wald.md) use `deseq2-tools wald`. For formulas, factor-level and list contrasts, prior fitting, shrinkage or transformations, use the [original R workflow](../../examples/deseq2-inference/README.md).
 
 **Check before running.** Supply the entire family to be tested. Collapse technical replicates according to the experimental design. Match sample order exactly. Use a fresh output directory. A skipped or failed run withholds all result tables.
 
@@ -70,11 +70,56 @@ java -jar omicsmatic.jar deseq2-tools fit --counts family.tsv --design design.ts
 
 **When R is needed**, use an authorized installation of DESeq2 1.52.0 visible to `Rscript --vanilla` through `R_LIBS`. We checked R 4.6.1. The worker uses local numeric inputs and never installs software. The timeout defaults to 600 seconds per call. With supplied dispersions the Java path needs R only for unstable or nonconverged rows. It sends those rows together for the original optimizer. If the runtime is unavailable, preserve the family and skip the analysis until it can be run in an eligible environment. Do not omit difficult rows and recompute the multiple-testing correction.
 
+## Replace influential counts and refit affected genes
+
+**Replacement is off unless requested.** Use `--min-replicates-for-replace 7` for the usual [DESeq2 1.52.0](https://bioconductor.org/packages/3.23/bioc/html/DESeq2.html) threshold. Use `off` to retain the initial counts. This option is independent of `--cooks false`, which disables result masking only. The threshold is an integer of at least three. Samples must have identical rows across **every** column of the full design. Collapse technical replicates before counting biological replicates.
+
+```sh
+java -jar omicsmatic.jar deseq2-tools fit --counts family.tsv --design design.tsv --coefficient treated --size-method ratio --estimate-dispersions parametric --min-replicates-for-replace 7 --rscript /path/to/Rscript --out refitted --no-config --no-log
+```
+
+**Use a complete count family for estimation.** Supply `--estimate-dispersions parametric`, `local` or `mean`. Fixed dispersions lack the fitted trend and prior required for refitting. If R or DESeq2 1.52.0 is unavailable, the analysis is skipped (exit 3). Check `WARNINGS.md`, point `--rscript` to an eligible installation, set `R_LIBS` to its library and rerun in a new directory. Exit 2 means to correct the input or execution error first. Never proceed with a partial family.
+
+1. Java checks the **original** Cook’s distances against the F cutoff. When any design cell qualifies, a high distance in any sample flags the gene. Only qualifying samples can have counts replaced.
+2. For each affected count Java takes the mean of the original normalized counts across all samples after trimming 20% from each end. It multiplies by that sample’s normalization factor and truncates to an integer. The original input is unchanged.
+3. DESeq2 estimates gene-wise and posterior dispersions for flagged, nonzero rows with the original family trend and prior. Java refits the full model and, for LRT, the reduced model. Refits use the package default minimum fitted mean of 0.5 even if the initial fit used a different `--minmu`. A gene that becomes all zero gets effect, standard error and statistic zero and P equal to one before adjustment.
+4. If at least one nonzero row was refitted, every gene’s maximum is recomputed with eligible replacement columns set to zero. If all columns qualify, this maximum is missing throughout. Result masking still considers the remaining cells with at least three replicates. Independent filtering and adjustment use the updated means and tests.
+
+| Additional table | How to read it |
+| --- | --- |
+| `replaceable.tsv` | Check which samples reached the threshold. A continuous covariate can leave no qualifying groups. |
+| `replacements.tsv` | Each assignment includes sample ID, original count, assigned count and original distance. An assignment can leave the value unchanged. |
+| `replacement-counts.tsv` | Complete count matrix after assignments, in original order. |
+| `refit.tsv` | Every flagged gene and its assignment and change counts. A gene with zero assignments can still be refitted. `replaced-zero` indicates a newly empty row. |
+
+Read `mu.tsv`, `hat.tsv` and `cooks.tsv` as **original** model diagnostics. The reported dispersion, test, deviance and iteration count reflect the refit where performed. The replacement tables contain sample-level values and should stay private. When checking numeric contrasts with a custom `--minmu`, pass the same value to both `DESeq()` and `results()` in R.
+
+### Paper context and verification
+
+[P029](https://pmc.ncbi.nlm.nih.gov/articles/PMC7618714/) reports default settings in 1.48.1. [P098](https://pmc.ncbi.nlm.nih.gov/articles/PMC13649585/) describes Wald tests and adjusted P values, [P215](https://pmc.ncbi.nlm.nih.gov/articles/PMC11480806/) compares groups using raw counts, and [P228](https://pmc.ncbi.nlm.nih.gov/articles/PMC12696504/) collapses technical replicates. These statements alone do not establish which counts were replaced. Keep replacement off for the reported [R045](https://pmc.ncbi.nlm.nih.gov/articles/PMC12267058/) setting. See the script differences below.
+
+The [reference script](../../tools/literature/deseq2_refit/reference.R) runs nine simulated controls and the 14,599-gene pasilla example included with DESeq2. The measured example uses a threshold of three to exercise replacement with seven libraries. These are software comparisons. The study cohorts were not reanalysed. The [comparison report](deseq2-fit/REFIT.json) records versions, checksums and per-case differences. With `JAVA_HOME` and `R_LIBS` configured, run the following from the repository root using fresh output paths.
+
+```sh
+Rscript --vanilla tools/literature/deseq2_refit/reference.R controls
+python tools/literature/deseq2_refit/check.py --jar omicsmatic.jar --rscript /path/to/Rscript --controls controls --out checks --report comparison.json
+```
+
+### Try the measured example
+
+After generating the reference controls, inspect the measured example with the following command. This threshold includes both the three treated and four untreated libraries. It is a test setting. Choose a threshold for your own analysis before looking at results.
+
+```sh
+java -jar omicsmatic.jar deseq2-tools fit --counts controls/pasilla/counts.tsv --design controls/pasilla/design.tsv --size-factors controls/pasilla/size-factors.tsv --coefficient treated --estimate-dispersions parametric --min-replicates-for-replace 3 --rscript /path/to/Rscript --out pasilla-check --no-config --no-log
+```
+
+The comparison found one changed count and one refitted gene. Check `refit.tsv` and `replacements.tsv` before interpreting the results. Across all ten cases the comparison requires matching missing values, selected genes, integer counts, iterations and audit decisions. The maximum allowed scaled numeric difference is 10⁻⁸.
+
 ## Read the output
 
 | File | What to check |
 | --- | --- |
-| `results.tsv` | One row per gene in input order. All-zero rows have a zero base mean and missing estimates and tests. |
+| `results.tsv` | One row per gene in input order. Originally all-zero rows have a zero base mean and missing estimates and tests. |
 | `selected.tsv` | Adjusted P strictly below `--alpha` (default 0.1), in input order. |
 | `audit.tsv` | All-zero rows, Cook’s exclusions, full and reduced optimizer retries, independent filtering and selection. |
 | `mu.tsv`, `hat.tsv`, `cooks.tsv` | Fitted count means, leverages and Cook’s distances from the full design. |
@@ -82,7 +127,7 @@ java -jar omicsmatic.jar deseq2-tools fit --counts family.tsv --design design.ts
 | `dispersions.tsv`, optional `size-factors.tsv` | Values used by the models. |
 | `manifest.yaml`, `analysis-status.json`, `WARNINGS.md` when present | Parameters, runtime versions, hashes, disposition and required actions. Check the R logs if used. |
 
-The default Cook’s cutoff uses the 99th percentile of F with model and residual degrees of freedom. Only samples in design cells with at least three replicates enter the maximum. No counts are replaced. Check designs with continuous covariates for a lack of eligible cells. The explicit matrix workflow omits formula-specific outlier exceptions. Use `--cooks false` only with a documented reason. Independent filtering uses base means and the DESeq2 1.52.0 selection rule. With `--filtering false` BH adjustment uses all available P values.
+The default Cook’s cutoff uses the 99th percentile of F with model and residual degrees of freedom. Only samples in design cells with at least three replicates enter the maximum. Replacement requires an explicit threshold. Check designs with continuous covariates for a lack of eligible cells. The explicit matrix workflow omits formula-specific outlier exceptions. Use `--cooks false` only with a documented reason. Independent filtering uses base means and the DESeq2 1.52.0 selection rule. With `--filtering false` BH adjustment uses all available P values.
 
 **SKIP3** means restore the missing inputs or configure the specified runtime. **FAIL2** means correct the invalid order, count, model, options or execution failure. Read the reported cause and use a new destination for the next attempt. An existing destination is preserved.
 

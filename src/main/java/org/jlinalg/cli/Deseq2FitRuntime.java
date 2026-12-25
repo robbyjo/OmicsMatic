@@ -9,12 +9,17 @@ import static org.jlinalg.cli.AnalysisFileSupport.*;
 
 /** Batch only the rows requiring DESeq2's own fallback. The optional dispersion
  * phase always receives the entire count family, before per-row inference. */
-final class Deseq2FitRuntime {
+final class Deseq2FitRuntime implements AutoCloseable {
     private final Map<String,String> options;
     private final Path products;
     private final Map<String,Object> manifest;
     private final List<String> warnings;
     private final double minmu;
+    private Pin frozen;
+
+    @Override public void close() throws IOException {
+        if (frozen!=null) Files.deleteIfExists(frozen.path());
+    }
 
     Deseq2FitRuntime(Map<String,String> options, Path products, Map<String,Object> manifest,
                      List<String> warnings, double minmu) {
@@ -60,10 +65,23 @@ final class Deseq2FitRuntime {
                     }
                 }
             }
+            // Only the dispersion worker in this invocation can supply a trend.
+            // Never read a serialized R object from a CLI argument or a previous run.
+            boolean freeze=stage.equals("dispersion") &&
+                    !options.getOrDefault("min-replicates-for-replace","off").equals("off");
+            Path trend=dir.resolve("trend.rds");
+            if (mode.equals("refit")) {
+                if (frozen==null) throw new IOException("Missing original dispersion trend");
+                frozen.check();
+                Files.move(frozen.path(),trend);
+                if (!FollowupSupport.hash(trend).equals(frozen.sha256()))
+                    throw new IOException("Original dispersion trend changed during refitting");
+                frozen=null;
+            }
             Path log=products.resolve(stage+"-R.log").toAbsolutePath();
             var command=List.of(executable.path().toString(),"--vanilla",worker.toString(),mode,
-                    dir.toString(),Double.toString(minmu),
-                    options.containsKey("normalization-factors") ? "matrix" : "sample");
+                    dir.toString(),Double.toString(stage.startsWith("refit") ? 0.5 : minmu),
+                    options.containsKey("normalization-factors") ? "matrix" : "sample", freeze ? "freeze" : "plain");
             int exit=process(command,log,dir,FollowupSupport.integer(options,"timeout",600,1,86400));
             executable.check();
             String tail=diagnostic(log);
@@ -85,6 +103,11 @@ final class Deseq2FitRuntime {
                     +" and confirm the reported fit type ("+meta.get("actual_fit_type")+").");
             if (!tail.isBlank()) warnings.add("R diagnostics for "+stage+". "+tail);
             read(dir.resolve("response.tsv"),indices,design,counts,dispersion,results);
+            if (freeze) {
+                if (!Files.isRegularFile(trend,LinkOption.NOFOLLOW_LINKS))
+                    throw new IOException("Missing DESeq2 dispersion trend for refitting");
+                frozen=Pin.read(Files.move(trend,products.resolve("private-trend.rds")));
+            }
         } finally {
             FollowupSupport.removeTree(dir);
         }

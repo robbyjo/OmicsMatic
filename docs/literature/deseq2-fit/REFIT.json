@@ -1,0 +1,1120 @@
+{
+  "profile": "Cook outlier replacement and selective refitting for unweighted full-rank matrix designs. Original fitted assays retained.",
+  "reference": {
+    "R": "4.6.1",
+    "DESeq2": "1.52.0",
+    "archive_sha256": "8c91699286336350e66eec132ce6fdf5bb4af78e2a4d015a5a61224f62a95984",
+    "core_R_sha256": "1aa7f02de40d176c6930e0990697f1db59ab5b49b8a4bd730bc9de8660042aec",
+    "results_R_sha256": "bf23751da82f2e1483d7a9b66c8464608b4fcd9494d64bda78fb778be305ea47",
+    "generator_sha256": "95aec6929cf457dcf9e872c2de4032c7d2f07e6c4b8530a64ca8609ba6fcfb45",
+    "measured_input": "pasilla counts and sample annotation distributed with DESeq2 1.52.0",
+    "pasilla_source_md5": [
+      "0bca1440140a8db812c894676a66270d",
+      "38dfa30be2873ad6c4ba17fadc5a6575"
+    ]
+  },
+  "papers": [
+    {
+      "id": "P029",
+      "pmcid": "PMC7618714",
+      "doi": "10.1038/s41586-025-09834-x",
+      "xml_sha256": "e29f2e679883e56f5cbe598024a8d52447c11786fa08cd5c8e5476cdf4a9be7a"
+    },
+    {
+      "id": "P098",
+      "pmcid": "PMC13649585",
+      "doi": "10.1038/s41588-026-02745-1",
+      "xml_sha256": "ba9e42bab5724fa432d1ebca231aee315fb21f8925fda26a7236a176ca94b9ed"
+    },
+    {
+      "id": "P215",
+      "pmcid": "PMC11480806",
+      "doi": "10.1016/j.ajhg.2024.07.022",
+      "xml_sha256": "dcd989573016e64ff8b4d09c11e1260ad852e969d3d3c0d53956751e0788b67a"
+    },
+    {
+      "id": "P228",
+      "pmcid": "PMC12696504",
+      "doi": "10.1016/j.ajhg.2025.07.020",
+      "xml_sha256": "0d099fda898e3db56bf2085b77068d4dd911d8ea2c3130c76d4282581a393574"
+    },
+    {
+      "id": "R045",
+      "pmcid": "PMC12267058",
+      "doi": "10.1038/s41586-025-09083-y",
+      "xml_sha256": "364169c2046674d00934fe76be6f4f9319b9ba1a08348acf509d81b04e58ae53"
+    }
+  ],
+  "deseq2_catalog_papers": 42,
+  "observations": 44,
+  "original_cohorts_reanalysed": false,
+  "checker_sha256": "19a1bf44ec4899156edc186734534db2056602f6e097befcf8b0e7a091561708",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/Deseq2FitCli.java": "db9a9a1244e54d9fcaf38ef32760461cade8c81b11dba10aac4aa9778820c491",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "0e2f7d083901570797a0ceecd856cbd9595b0ea7d9fc27848a96944acce1cc1c",
+    "src/main/java/org/jlinalg/cli/Deseq2FitRuntime.java": "28e58f33a024173a9da0f59bdf4e5213bf7874c390b4a38f8fb223c34bfdbcfe",
+    "src/main/java/org/jlinalg/sequence/Deseq2Cooks.java": "528ca2caeb2bc8d93b384c2bf78f3b09c9155465098c0d180e3ca5e3e33f13a8",
+    "src/main/resources/org/jlinalg/omics/deseq2_fit.R": "aea1b66c23b3b56a39f82893bc4f5a3be6409d0e5c3db276b9bb6099aadcf18a"
+  },
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/sequence/Deseq2ReplacementTest.java": "630402013e7ea2d5254558cd53e3b4faf9b73194c9c82f9cc85ebc0b3111005b",
+    "src/test/java/org/jlinalg/cli/Deseq2RefitCliTest.java": "ffe5829d72bc2a2edc55f75df146d4f1d84e02990b9dea32ab865b0b564825f3",
+    "src/test/java/org/jlinalg/sequence/Deseq2CooksTest.java": "36ca62521602342d142529a39655d1c41bc779c5788aeaba650c452ac4187333",
+    "src/test/java/org/jlinalg/sequence/Deseq2FitTest.java": "de1a399c848a234826087583cfa8d288bd96f5d067bdccacb7d73701aae202bf",
+    "src/test/java/org/jlinalg/sequence/Deseq2ContrastTest.java": "60cf8b586bd5d78a078f753ffb89def01582f993bed23a889d10f16e1b0c8e59",
+    "src/test/java/org/jlinalg/cli/Deseq2FitCliTest.java": "a49a5729b5a218f01b7a970c015ebbcdf991c3947fef44d1b07dd8dfe7b7645b",
+    "src/test/java/org/jlinalg/cli/Deseq2ContrastCliTest.java": "c91e3a1a466cdcefa2e004a592398bf95167eab81aa19869e716beeb9515791c",
+    "src/test/java/org/jlinalg/cli/Deseq2WaldCliTest.java": "f7ce7dabf7b4393e6e42c080fef5a79074d1c325715da768c2d5db96740d20ee",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 550,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "13a655ced0b2961a71866987077a789b2529a26d5b132a645927da34ce328feb",
+    "cumulative": "ed9c0ed39502157a8d2e0f7c88b686c725dbc2dddff70793c79119ec9aef3b7a"
+  },
+  "matched_between_packages": true,
+  "compared_replacement_ledgers": true,
+  "off_and_default_unchanged": {
+    "default": {
+      "jar": "13a655ced0b2961a71866987077a789b2529a26d5b132a645927da34ce328feb",
+      "reports": {
+        "results": "133c4edd89be9769566fe0e99924a1fad484825f00832691872cc9df42c8dcb8",
+        "selected": "d618ac4fa600bb241f9e1a926def3f1255f4a967f82f308a0f325c15c1813b84",
+        "audit": "40c22f6f753345278768777d5af7337046ca85fd221a92707bf4978b73eb1928",
+        "size-factors": "57187400090be92ce87f28aa742a51bf4d3a5fda9b8cc32dd1fd96e85b41ce65",
+        "dispersions": "630477f46025b4fd5eb541881627574e3462ae8c0bb81ad1d9fd13253dee7344",
+        "diagnostics": "04cb1f061bad63d9d98f73747c087ab7d281b6d3376d066d274443091e886633",
+        "mu": "bb78b35c2d2de24cd426ebbda000200f8b7dd614a1b193dc29fda75f111273f4",
+        "hat": "5d033e2b9c4598b8e58ee00151b9c62d27e479439c516578274f1bc1b24f3044",
+        "cooks": "79bc6791772d79ae5aad025f8a7f9fce1d1553f29eecccda89df0224ca138cdf"
+      }
+    },
+    "explicit-off": {
+      "jar": "ed9c0ed39502157a8d2e0f7c88b686c725dbc2dddff70793c79119ec9aef3b7a",
+      "reports": {
+        "results": "133c4edd89be9769566fe0e99924a1fad484825f00832691872cc9df42c8dcb8",
+        "selected": "d618ac4fa600bb241f9e1a926def3f1255f4a967f82f308a0f325c15c1813b84",
+        "audit": "40c22f6f753345278768777d5af7337046ca85fd221a92707bf4978b73eb1928",
+        "size-factors": "57187400090be92ce87f28aa742a51bf4d3a5fda9b8cc32dd1fd96e85b41ce65",
+        "dispersions": "630477f46025b4fd5eb541881627574e3462ae8c0bb81ad1d9fd13253dee7344",
+        "diagnostics": "04cb1f061bad63d9d98f73747c087ab7d281b6d3376d066d274443091e886633",
+        "mu": "bb78b35c2d2de24cd426ebbda000200f8b7dd614a1b193dc29fda75f111273f4",
+        "hat": "5d033e2b9c4598b8e58ee00151b9c62d27e479439c516578274f1bc1b24f3044",
+        "cooks": "79bc6791772d79ae5aad025f8a7f9fce1d1553f29eecccda89df0224ca138cdf"
+      }
+    }
+  },
+  "independent_checks": {
+    "case_count": 10,
+    "cases": {
+      "all": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 4.547473508864641e-13,
+            "max_scaled": 2.174128616107752e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 3.552713678800501e-13,
+            "max_scaled": 2.842170943040401e-14,
+            "missing": 14,
+            "numeric": 4466
+          },
+          "deviance": {
+            "max_abs": 5.684341886080802e-14,
+            "max_scaled": 4.860959812274447e-16,
+            "missing": 2,
+            "numeric": 318
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2,
+            "numeric": 318
+          },
+          "lfcSE": {
+            "max_abs": 8.881784197001252e-16,
+            "max_scaled": 8.881784197001252e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 6.217248937900877e-15,
+            "max_scaled": 4.107825191113079e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 320,
+            "numeric": 0
+          },
+          "padj": {
+            "max_abs": 1.4210854715202004e-14,
+            "max_scaled": 1.4210854715202004e-14,
+            "missing": 2,
+            "numeric": 318
+          },
+          "pvalue": {
+            "max_abs": 1.3322676295501878e-14,
+            "max_scaled": 1.3322676295501878e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 4480
+          },
+          "stat": {
+            "max_abs": 3.552713678800501e-14,
+            "max_scaled": 1.7208456881689926e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 4480,
+          "changed_cells": 3,
+          "changed_genes": 3,
+          "flagged": 3,
+          "genes": 320,
+          "missing": 345,
+          "missing_p": 1,
+          "newly_zero": 1,
+          "numeric": 11815,
+          "selected": 201,
+          "unchanged_flagged": 0
+        },
+        "samples": 14,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "7",
+          "minmu": "0.5",
+          "trend": "parametric"
+        }
+      },
+      "contrast": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 4.547473508864641e-13,
+            "max_scaled": 2.174128616107752e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 4.689582056016661e-13,
+            "max_scaled": 9.658940314238862e-15,
+            "missing": 14,
+            "numeric": 4466
+          },
+          "deviance": {
+            "max_abs": 5.684341886080802e-14,
+            "max_scaled": 3.7633020844327235e-16,
+            "missing": 2,
+            "numeric": 318
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2,
+            "numeric": 318
+          },
+          "lfcSE": {
+            "max_abs": 3.3306690738754696e-16,
+            "max_scaled": 3.3306690738754696e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 1.1324274851176597e-14,
+            "max_scaled": 1.0158540675320182e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 320,
+            "numeric": 0
+          },
+          "padj": {
+            "max_abs": 3.241851231905457e-14,
+            "max_scaled": 3.241851231905457e-14,
+            "missing": 2,
+            "numeric": 318
+          },
+          "pvalue": {
+            "max_abs": 3.008704396734174e-14,
+            "max_scaled": 3.008704396734174e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 4480
+          },
+          "stat": {
+            "max_abs": 5.928590951498336e-14,
+            "max_scaled": 4.8396789206566786e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 4480,
+          "changed_cells": 3,
+          "changed_genes": 3,
+          "flagged": 3,
+          "genes": 320,
+          "missing": 345,
+          "missing_p": 1,
+          "newly_zero": 1,
+          "numeric": 11815,
+          "selected": 193,
+          "unchanged_flagged": 0
+        },
+        "samples": 14,
+        "settings": {
+          "alpha": "0.050000000000000003",
+          "coefficient": "NA",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "7",
+          "minmu": "0.5",
+          "trend": "parametric"
+        }
+      },
+      "lrt": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 4.547473508864641e-13,
+            "max_scaled": 2.174128616107752e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 3.552713678800501e-13,
+            "max_scaled": 1.9984014443252818e-14,
+            "missing": 14,
+            "numeric": 4466
+          },
+          "deviance": {
+            "max_abs": 5.684341886080802e-14,
+            "max_scaled": 4.1735391552354164e-16,
+            "missing": 2,
+            "numeric": 318
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2,
+            "numeric": 318
+          },
+          "lfcSE": {
+            "max_abs": 4.440892098500626e-16,
+            "max_scaled": 4.440892098500626e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 5.329070518200751e-15,
+            "max_scaled": 4.884981308350689e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 320,
+            "numeric": 0
+          },
+          "padj": {
+            "max_abs": 5.350164755668629e-13,
+            "max_scaled": 5.350164755668629e-13,
+            "missing": 1,
+            "numeric": 319
+          },
+          "pvalue": {
+            "max_abs": 5.333511410299252e-13,
+            "max_scaled": 5.333511410299252e-13,
+            "missing": 1,
+            "numeric": 319
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 4480
+          },
+          "stat": {
+            "max_abs": 8.526512829121202e-14,
+            "max_scaled": 5.684341886080802e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 4480,
+          "changed_cells": 3,
+          "changed_genes": 3,
+          "flagged": 3,
+          "genes": 320,
+          "missing": 344,
+          "missing_p": 1,
+          "newly_zero": 1,
+          "numeric": 11816,
+          "selected": 201,
+          "unchanged_flagged": 0
+        },
+        "samples": 14,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "FALSE",
+          "minimum": "7",
+          "minmu": "0.5",
+          "trend": "mean"
+        }
+      },
+      "minmu": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 4.547473508864641e-13,
+            "max_scaled": 2.174128616107752e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 3.552713678800501e-13,
+            "max_scaled": 2.842170943040401e-14,
+            "missing": 14,
+            "numeric": 4466
+          },
+          "deviance": {
+            "max_abs": 5.684341886080802e-14,
+            "max_scaled": 4.860959812274447e-16,
+            "missing": 2,
+            "numeric": 318
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2,
+            "numeric": 318
+          },
+          "lfcSE": {
+            "max_abs": 8.881784197001252e-16,
+            "max_scaled": 8.881784197001252e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 6.217248937900877e-15,
+            "max_scaled": 4.107825191113079e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 320,
+            "numeric": 0
+          },
+          "padj": {
+            "max_abs": 1.4210854715202004e-14,
+            "max_scaled": 1.4210854715202004e-14,
+            "missing": 2,
+            "numeric": 318
+          },
+          "pvalue": {
+            "max_abs": 1.3322676295501878e-14,
+            "max_scaled": 1.3322676295501878e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 4480
+          },
+          "stat": {
+            "max_abs": 3.552713678800501e-14,
+            "max_scaled": 1.7208456881689926e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 4480,
+          "changed_cells": 3,
+          "changed_genes": 3,
+          "flagged": 3,
+          "genes": 320,
+          "missing": 345,
+          "missing_p": 1,
+          "newly_zero": 1,
+          "numeric": 11815,
+          "selected": 201,
+          "unchanged_flagged": 0
+        },
+        "samples": 14,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "7",
+          "minmu": "9.9999999999999995e-07",
+          "trend": "parametric"
+        }
+      },
+      "mixed": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 2.2737367544323206e-13,
+            "max_scaled": 2.1707559403794796e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 2.5579538487363607e-13,
+            "max_scaled": 2.042810365310288e-14,
+            "missing": 11,
+            "numeric": 3509
+          },
+          "deviance": {
+            "max_abs": 2.842170943040401e-14,
+            "max_scaled": 3.2334801505946727e-16,
+            "missing": 2,
+            "numeric": 318
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2,
+            "numeric": 318
+          },
+          "lfcSE": {
+            "max_abs": 4.440892098500626e-16,
+            "max_scaled": 4.440892098500626e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 5.773159728050814e-15,
+            "max_scaled": 5.717648576819556e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 2.1316282072803006e-13,
+            "max_scaled": 1.4099832412739488e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "padj": {
+            "max_abs": 1.7430501486614958e-14,
+            "max_scaled": 1.7430501486614958e-14,
+            "missing": 3,
+            "numeric": 317
+          },
+          "pvalue": {
+            "max_abs": 1.4432899320127035e-14,
+            "max_scaled": 1.4432899320127035e-14,
+            "missing": 2,
+            "numeric": 318
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 3520
+          },
+          "stat": {
+            "max_abs": 2.3092638912203256e-14,
+            "max_scaled": 2.220446049250313e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 3520,
+          "changed_cells": 2,
+          "changed_genes": 2,
+          "flagged": 3,
+          "genes": 320,
+          "missing": 25,
+          "missing_p": 2,
+          "newly_zero": 1,
+          "numeric": 10215,
+          "selected": 201,
+          "unchanged_flagged": 1
+        },
+        "samples": 11,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "7",
+          "minmu": "0.5",
+          "trend": "local"
+        }
+      },
+      "nomask": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 2.2737367544323206e-13,
+            "max_scaled": 2.1707559403794796e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 2.5579538487363607e-13,
+            "max_scaled": 2.042810365310288e-14,
+            "missing": 11,
+            "numeric": 3509
+          },
+          "deviance": {
+            "max_abs": 2.842170943040401e-14,
+            "max_scaled": 3.2334801505946727e-16,
+            "missing": 2,
+            "numeric": 318
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2,
+            "numeric": 318
+          },
+          "lfcSE": {
+            "max_abs": 4.440892098500626e-16,
+            "max_scaled": 4.440892098500626e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 5.773159728050814e-15,
+            "max_scaled": 5.717648576819556e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 2.1316282072803006e-13,
+            "max_scaled": 1.4099832412739488e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "padj": {
+            "max_abs": 1.7319479184152442e-14,
+            "max_scaled": 1.7319479184152442e-14,
+            "missing": 2,
+            "numeric": 318
+          },
+          "pvalue": {
+            "max_abs": 1.4432899320127035e-14,
+            "max_scaled": 1.4432899320127035e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 3520
+          },
+          "stat": {
+            "max_abs": 2.3092638912203256e-14,
+            "max_scaled": 2.220446049250313e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 3520,
+          "changed_cells": 2,
+          "changed_genes": 2,
+          "flagged": 3,
+          "genes": 320,
+          "missing": 23,
+          "missing_p": 1,
+          "newly_zero": 1,
+          "numeric": 10217,
+          "selected": 202,
+          "unchanged_flagged": 1
+        },
+        "samples": 11,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "FALSE",
+          "filtering": "TRUE",
+          "minimum": "7",
+          "minmu": "0.5",
+          "trend": "local"
+        }
+      },
+      "none": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 4.547473508864641e-13,
+            "max_scaled": 2.174128616107752e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 3.552713678800501e-13,
+            "max_scaled": 2.842170943040401e-14,
+            "missing": 14,
+            "numeric": 4466
+          },
+          "deviance": {
+            "max_abs": 5.684341886080802e-14,
+            "max_scaled": 4.860959812274447e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "lfcSE": {
+            "max_abs": 8.881784197001252e-16,
+            "max_scaled": 8.881784197001252e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 6.217248937900877e-15,
+            "max_scaled": 4.107825191113079e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 3.552713678800501e-13,
+            "max_scaled": 2.042810365310288e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "padj": {
+            "max_abs": 1.4099832412739488e-14,
+            "max_scaled": 1.4099832412739488e-14,
+            "missing": 4,
+            "numeric": 316
+          },
+          "pvalue": {
+            "max_abs": 1.3322676295501878e-14,
+            "max_scaled": 1.3322676295501878e-14,
+            "missing": 4,
+            "numeric": 316
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 4480
+          },
+          "stat": {
+            "max_abs": 3.552713678800501e-14,
+            "max_scaled": 1.7208456881689926e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 4480,
+          "changed_cells": 0,
+          "changed_genes": 0,
+          "flagged": 0,
+          "genes": 320,
+          "missing": 29,
+          "missing_p": 4,
+          "newly_zero": 0,
+          "numeric": 12131,
+          "selected": 201,
+          "unchanged_flagged": 0
+        },
+        "samples": 14,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "8",
+          "minmu": "0.5",
+          "trend": "parametric"
+        }
+      },
+      "pasilla": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 1.4551915228366852e-11,
+            "max_scaled": 2.2179395920815005e-16,
+            "missing": 0,
+            "numeric": 14599
+          },
+          "cooks": {
+            "max_abs": 1.652011860642233e-13,
+            "max_scaled": 4.829470157119431e-14,
+            "missing": 15680,
+            "numeric": 86513
+          },
+          "deviance": {
+            "max_abs": 4.263256414560601e-14,
+            "max_scaled": 5.382049776196685e-16,
+            "missing": 2240,
+            "numeric": 12359
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2240,
+            "numeric": 12359
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 2240,
+            "numeric": 12359
+          },
+          "lfcSE": {
+            "max_abs": 2.220446049250313e-15,
+            "max_scaled": 1.1549741856318525e-15,
+            "missing": 2240,
+            "numeric": 12359
+          },
+          "log2FoldChange": {
+            "max_abs": 1.021405182655144e-14,
+            "max_scaled": 1.021405182655144e-14,
+            "missing": 2240,
+            "numeric": 12359
+          },
+          "maxCooks": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 14599,
+            "numeric": 0
+          },
+          "padj": {
+            "max_abs": 6.661338147750939e-14,
+            "max_scaled": 6.661338147750939e-14,
+            "missing": 6275,
+            "numeric": 8324
+          },
+          "pvalue": {
+            "max_abs": 6.727951529228449e-14,
+            "max_scaled": 6.727951529228449e-14,
+            "missing": 2240,
+            "numeric": 12359
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 102193
+          },
+          "stat": {
+            "max_abs": 1.0635936575909e-13,
+            "max_scaled": 1.0635936575909e-13,
+            "missing": 2240,
+            "numeric": 12359
+          }
+        },
+        "counts": {
+          "cells": 102193,
+          "changed_cells": 1,
+          "changed_genes": 1,
+          "flagged": 1,
+          "genes": 14599,
+          "missing": 52234,
+          "missing_p": 2240,
+          "newly_zero": 0,
+          "numeric": 298142,
+          "selected": 1060,
+          "unchanged_flagged": 0
+        },
+        "samples": 7,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "3",
+          "minmu": "0.5",
+          "trend": "parametric"
+        }
+      },
+      "noflags": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 4.547473508864641e-13,
+            "max_scaled": 2.174128616107752e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 3.552713678800501e-14,
+            "max_scaled": 1.765254609153999e-14,
+            "missing": 14,
+            "numeric": 4466
+          },
+          "deviance": {
+            "max_abs": 5.684341886080802e-14,
+            "max_scaled": 4.243448980685153e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "lfcSE": {
+            "max_abs": 4.440892098500626e-16,
+            "max_scaled": 4.440892098500626e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 6.217248937900877e-15,
+            "max_scaled": 6.217248937900877e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 3.552713678800501e-14,
+            "max_scaled": 1.65092589717731e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "padj": {
+            "max_abs": 1.2434497875801753e-14,
+            "max_scaled": 1.2434497875801753e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "pvalue": {
+            "max_abs": 1.149080830487037e-14,
+            "max_scaled": 1.149080830487037e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 4480
+          },
+          "stat": {
+            "max_abs": 2.5757174171303632e-14,
+            "max_scaled": 2.1871393585115584e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 4480,
+          "changed_cells": 0,
+          "changed_genes": 0,
+          "flagged": 0,
+          "genes": 320,
+          "missing": 23,
+          "missing_p": 1,
+          "newly_zero": 0,
+          "numeric": 12137,
+          "selected": 203,
+          "unchanged_flagged": 0
+        },
+        "samples": 14,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "7",
+          "minmu": "0.5",
+          "trend": "parametric"
+        }
+      },
+      "zeroonly": {
+        "comparisons": {
+          "baseMean": {
+            "max_abs": 4.547473508864641e-13,
+            "max_scaled": 2.174128616107752e-16,
+            "missing": 0,
+            "numeric": 320
+          },
+          "cooks": {
+            "max_abs": 2.4424906541753444e-14,
+            "max_scaled": 1.8762769116165146e-14,
+            "missing": 14,
+            "numeric": 4466
+          },
+          "deviance": {
+            "max_abs": 5.684341886080802e-14,
+            "max_scaled": 3.777240519485342e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "dispersion": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "iterations": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 1,
+            "numeric": 319
+          },
+          "lfcSE": {
+            "max_abs": 4.440892098500626e-16,
+            "max_scaled": 4.440892098500626e-16,
+            "missing": 1,
+            "numeric": 319
+          },
+          "log2FoldChange": {
+            "max_abs": 6.217248937900877e-15,
+            "max_scaled": 5.551115123125783e-15,
+            "missing": 1,
+            "numeric": 319
+          },
+          "maxCooks": {
+            "max_abs": 2.4424906541753444e-14,
+            "max_scaled": 1.8762769116165146e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "padj": {
+            "max_abs": 1.6264767310758543e-14,
+            "max_scaled": 1.6264767310758543e-14,
+            "missing": 2,
+            "numeric": 318
+          },
+          "pvalue": {
+            "max_abs": 1.304512053934559e-14,
+            "max_scaled": 1.304512053934559e-14,
+            "missing": 1,
+            "numeric": 319
+          },
+          "replacement_counts": {
+            "max_abs": 0.0,
+            "max_scaled": 0.0,
+            "missing": 0,
+            "numeric": 4480
+          },
+          "stat": {
+            "max_abs": 2.4868995751603507e-14,
+            "max_scaled": 2.3314683517128287e-14,
+            "missing": 1,
+            "numeric": 319
+          }
+        },
+        "counts": {
+          "cells": 4480,
+          "changed_cells": 1,
+          "changed_genes": 1,
+          "flagged": 1,
+          "genes": 320,
+          "missing": 24,
+          "missing_p": 1,
+          "newly_zero": 1,
+          "numeric": 12136,
+          "selected": 203,
+          "unchanged_flagged": 0
+        },
+        "samples": 14,
+        "settings": {
+          "alpha": "0.10000000000000001",
+          "coefficient": "treated",
+          "cooks": "TRUE",
+          "filtering": "TRUE",
+          "minimum": "7",
+          "minmu": "0.5",
+          "trend": "parametric"
+        }
+      }
+    },
+    "scaled_tolerance": 1e-08,
+    "totals": {
+      "cells": 140593,
+      "changed_cells": 18,
+      "changed_genes": 18,
+      "flagged": 20,
+      "genes": 17479,
+      "missing": 53737,
+      "missing_p": 2253,
+      "newly_zero": 7,
+      "numeric": 402239,
+      "selected": 2866,
+      "unchanged_flagged": 2
+    }
+  }
+}

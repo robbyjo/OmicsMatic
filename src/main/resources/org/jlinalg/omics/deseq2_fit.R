@@ -2,12 +2,12 @@
 # Numeric-only worker for DESeq2 1.52.0. No user-supplied labels, formulas or R objects.
 options(warn = 1, OutDec = ".")
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 4L) stop("Expected MODE DIR MINMU NORMALIZATION")
+if (length(args) != 5L) stop("Expected MODE DIR MINMU NORMALIZATION RETENTION")
 mode <- args[[1L]]
 directory <- args[[2L]]
 minmu <- as.numeric(args[[3L]])
 trends <- c("parametric", "mean", "local")
-if (!mode %in% c("retry", trends)) stop("Unknown DESeq2 fit mode")
+if (!mode %in% c("retry", "refit", trends)) stop("Unknown DESeq2 fit mode")
 if (!dir.exists(directory)) stop("Missing DESeq2 work directory")
 if (!is.finite(minmu) || minmu <= 0) stop("MINMU must be finite and positive")
 unavailable <- function(reason) {
@@ -81,7 +81,25 @@ if (mode == "retry") {
         stop("DESeq2 returned invalid or nonfinite retry results")
     actual <- "retry"
 } else {
-    dds <- DESeq2::estimateDispersions(dds, modelMatrix = X, fitType = mode, minmu = minmu)
+    trend.path <- file.path(directory, "trend.rds")
+    if (mode == "refit") {
+        if (any(zero)) stop("Omit newly zero rows before refitting")
+        # The launcher moves only this run's own pinned trend into this private directory.
+        fn <- readRDS(trend.path)
+        prior <- attr(fn, "dispPriorVar", exact = TRUE)
+        if (!is.function(fn) || length(prior) != 1L || !is.finite(prior) || prior <= 0)
+            stop("Missing original fitted dispersion function or prior variance")
+        # refitWithoutOutliers reuses the family trend, including varLogDispEsts.
+        # The public setter would re-estimate this variance from the subset.
+        dds@dispersionFunction <- fn
+        dds <- DESeq2::estimateDispersionsGeneEst(dds, quiet = TRUE, modelMatrix = X)
+        S4Vectors::mcols(dds)$dispFit <- fn(S4Vectors::mcols(dds)$baseMean)
+        dds <- DESeq2::estimateDispersionsMAP(dds, quiet = TRUE, dispPriorVar = prior, modelMatrix = X)
+    } else {
+        dds <- DESeq2::estimateDispersions(dds, modelMatrix = X, fitType = mode, minmu = minmu)
+        if (args[[5L]] == "freeze")
+            saveRDS(DESeq2::dispersionFunction(dds), trend.path, compress = FALSE)
+    }
     # A parametric request can fall back to a local trend inside DESeq2.
     actual <- attr(DESeq2::dispersionFunction(dds), "fitType", exact = TRUE)
     if (length(actual) != 1L || !actual %in% trends) stop("Missing or unknown fitted dispersion trend")

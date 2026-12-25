@@ -192,7 +192,9 @@ final class OmicsCatalogCli {
                     + "--out NEW for P032 gene names. For genomic intervals use --method gtf-ranges. "
                     + "See docs/literature/gtf-import.md and docs/rtracklayer.md for the separate BigWig and liftOver workflows.";
             case "deseq2" -> "Use deseq2-tools wald --input fitted.tsv --out NEW for unshrunken Wald coefficients. "
-                    + "See docs/literature/deseq2-wald.md. Use deseq2-normalize rlog --counts counts.tsv --dispersions dispersions.tsv --out NEW "
+                    + "See docs/literature/deseq2-wald.md. For count models see deseq2-tools fit --help and "
+                    + "docs/literature/deseq2-fit.md. Count replacement is opt-in with --min-replicates-for-replace 7. "
+                    + "Use deseq2-normalize rlog --counts counts.tsv --dispersions dispersions.tsv --out NEW "
                     + "for exploratory regularized log expression. See docs/literature/deseq2-rlog.md. "
                     + "Use deseq2-normalize pca --matrix transformed.tsv --metadata samples.tsv --out NEW "
                     + "for sample PCA. See docs/literature/deseq2-pca.md and "
