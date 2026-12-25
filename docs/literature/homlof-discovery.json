@@ -1,0 +1,142 @@
+{
+  "method": "Gene discovery with sample-size matching without replacement",
+  "studies": [
+    "R044"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R044",
+      "tool_id": "review-gnomad",
+      "tool": "gnomAD",
+      "version": "4.1.0",
+      "use_summary": "Used externally released allele counts in sample-size-matched comparisons of homozygous loss-of-function gene discovery.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / PGR subsampling homLoF calculations",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13489957.1/PMC13489957.1.xml"
+    }
+  ],
+  "tests_per_package": 1233,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "08d6777b2c8eabdcdb994826d3c72fd8b76e5b3466c3e1e176cbedbd86df0a99",
+    "public": "80af8b84600ea7ed1de777fa7104b7be4adf11a0f5b19417330cf9403ce97057"
+  },
+  "reference_checks": {
+    "controls": "R044 S7 and S8 public aggregates plus an enumerated 11-person synthetic roster",
+    "scripts": {
+      "tools/literature/homlof/reference.R": "dd369cf2e595f1d6be054cc545c79f896dff78495e950b536e2ef2b00f807043",
+      "tools/literature/homlof/verify_discovery.py": "a8cc66df0f54bfba9b683cb62555224797849b0c69bd597bf6cea896a9d5650a"
+    },
+    "articles": {
+      "R044": {
+        "article": {
+          "paper_id": "R044",
+          "pmcid": "PMC13489957",
+          "doi": "10.1038/s41586-026-10667-5",
+          "pmid": "42310464",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13489957.1/PMC13489957.1.xml",
+          "bytes": 311574,
+          "md5": "0e92c2c810efe3aa7cce88bb2ec2b5c2",
+          "sha256": "e313f9700a9fe85b46bd91809e36d643ee9d5ad4b4b5d886aff1dfa8089c004a",
+          "paragraphs": 79,
+          "verified": true
+        },
+        "paragraph": 58,
+        "tool": "gnomAD 4.1.0",
+        "profile": {
+          "step": 100,
+          "thresholds": [
+            1,
+            2,
+            10
+          ],
+          "replicates": 25,
+          "match_replicates": 10000
+        },
+        "notes": "Aggregate discovery expectations use distinct carriers per gene. Original individual sampling SD and random draws cannot be inferred from S7 or S8. NFE exceeds the pool."
+      },
+      "inputs": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13489957.1/41586_2026_10667_MOESM3_ESM.xlsx",
+        "bytes": 1072687,
+        "sha256": "8c9dbc6a4c31d754c30425b28b61bee89f21c6c42b766c98559640391ddfe26b"
+      }
+    },
+    "runtime": "R version 4.6.1 (2026-06-24 ucrt)",
+    "repeat_identical_files": 7,
+    "scope": "Hypergeometric expectation against R phyper, seeded simulation against complete subset enumeration. Repeated with locale C after a Windows C.UTF-8 startup warning.",
+    "reference_table_sha256": "db449112b95780dc49b259631f3c97d7dcb0bca961dc1172276b29e57c808599",
+    "warnings": [
+      "NFE exceeds the available PGR cohort. No matched number is reported.",
+      "Sampling SD requires joint carrier data. PGR and gnomAD quality filters differ.",
+      "R044 uses the number of distinct carriers per gene as the threshold quantity."
+    ]
+  },
+  "verifier_sha256": "a8cc66df0f54bfba9b683cb62555224797849b0c69bd597bf6cea896a9d5650a",
+  "matched_between_packages": true,
+  "comparisons": {
+    "diagnostics": {
+      "hash_mismatch": "FAIL2",
+      "missing": "SKIP3",
+      "partial_tables": 0
+    },
+    "public": {
+      "absolute_tolerance": 1e-08,
+      "article_counts": {
+        "any_population_genes": 7954,
+        "gnomad_non_sas_participants": 761616,
+        "gnomad_participants": 807162,
+        "pgr_genes": 6476,
+        "pgr_only": 2298,
+        "pgr_only_vs_non_sas": 3323,
+        "pgr_participants": 173303,
+        "pgr_single_carrier_genes": 2397
+      },
+      "carrier_classes": 104,
+      "curve_max_abs_error": 5.9685589803848416e-12,
+      "curve_values": 5205,
+      "gene_person_pairs": 43052,
+      "grid_sizes": 1735,
+      "matched_max_abs_error": 2.7284841053187847e-12,
+      "matched_values": 9,
+      "populations": 11,
+      "reference": "R version 4.6.1 (2026-06-24 ucrt)",
+      "table_sha256": {
+        "comparisons.tsv": "d00c82cb2ebefeeddf6a79ac8cffa2e738cda9455f2c7fc0b15799458c98aafe",
+        "curve.tsv": "2b114bbf2492d6cf9ea46cad7d44030d668facaa081c024f6867d2de5df84515",
+        "populations.tsv": "1d97f91fa7301e41ea9132c6274922000ab28fb76fba24402271e76d787f5a29"
+      },
+      "too_large": [
+        "NFE"
+      ],
+      "workbook_sha256": "8c9dbc6a4c31d754c30425b28b61bee89f21c6c42b766c98559640391ddfe26b"
+    },
+    "synthetic": {
+      "absolute_tolerance": {
+        "expected": 1e-08,
+        "simulation": 0.08
+      },
+      "complement_groups": 3,
+      "curve_draws": 25000,
+      "curve_values": 36,
+      "matched_draws": 10000,
+      "max_abs_error": {
+        "expected": 8.881784197001252e-16,
+        "mean": 0.004785454545454426,
+        "sd": 0.004223958450531973
+      },
+      "participants": 11,
+      "replay_identical": true,
+      "seed": 17,
+      "subsets": 2048,
+      "thresholds": [
+        1,
+        2,
+        10
+      ]
+    }
+  },
+  "scope": "Published population summaries and expected distinct genes from marginal counts. The study roster and original sampling variability were unavailable."
+}

@@ -1,5 +1,7 @@
 # Population allele frequencies and pre-imputation QC
 
+For sample-size matching with published PGR and gnomAD gene counts, see [carrier discovery curves](homlof-discovery.md).
+
 Use `study-stats population-frequency` with local human reference VCFs and a table of normalized allele keys. This is a native Java operation. It takes no credentials, performs no network requests and requires no PLINK, tabix executable or R installation. Use one reference build and record every panel release.
 
 **Read `analysis-status.json` and any `WARNINGS.md` before using results.** Exit 3 means a missing file. Restore the named workbook, panel, index or query and use a new output directory. If access or installation is prohibited, skip the affected analysis. Exit 2 means failure. Correct inconsistent columns, INFO declarations, build mismatches or duplicate alleles and retry. Both paths withhold partial tables. Exit 0 may still have unresolved sites. An absent allele, a filtered site and an observed allele count of zero have different meanings.

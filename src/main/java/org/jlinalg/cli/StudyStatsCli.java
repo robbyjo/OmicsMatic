@@ -126,6 +126,12 @@ final class StudyStatsCli {
                 Fit Wald or IVW estimates, adjust by stage, outcome and cell, and trace replication
                 to the maximum supplied PPH4. Review exclusions and WARNINGS.md before interpreting
                 results. See docs/literature/mr-replication.md for the required alignment and units.
+              homlof-discovery --profile r044 --input SUPPLEMENT.xlsx [--step 100]
+                --profile counts --input GENES.tsv --population N [--targets TARGETS.tsv]
+                --profile participants --input ROSTER.tsv --carriers PAIRS.tsv [--targets TARGETS.tsv]
+                  [--compare-groups true] [--seed 1] [--replicates 25] [--match-replicates 10000]
+                Always supply --out NEW. A full roster includes participants without any reported gene.
+                Summary counts provide exact expected values only. See docs/literature/homlof-discovery.md.
               population-frequency --profile annotate|r048 --panels TSV --build GRCh37|GRCh38
                 Supply variant_id keys CHROM:POS:REF:ALT and local population VCFs.
                 For annotate use optional --max-af P --relation lt|le on all supplied populations.
@@ -207,6 +213,7 @@ final class StudyStatsCli {
                 case "siri" -> "gtf length anchor read lib";
                 case "retention-qtl" -> "source samples measure indels genotypes covariates";
                 case "maxentscan" -> "fasta models format";
+                case "homlof-discovery" -> "profile population carriers targets step compare-groups seed replicates match-replicates";
                 case "population-frequency" -> "profile panels build max-af relation";
                 case "genotype-compare" -> "source index scores bin-size top-wt top-carriers";
                 case "fisher-table" -> "max-work";
@@ -226,6 +233,7 @@ final class StudyStatsCli {
                 else if (op.equals("retention-qtl")) RetentionQtlCli.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("maxentscan")) MaxEntScanCli.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("mr-replication")) StudyMrReplication.run(pin,dir,opts,manifest,warnings);
+                else if (op.equals("homlof-discovery")) HomLofDiscovery.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("population-frequency")) PopulationFrequency.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("genotype-compare")) GenotypeComparison.run(pin,dir,opts,manifest,warnings);
                 else if (op.equals("fisher-table")) StudyFisherTables.run(pin.path(),dir,opts,manifest,warnings);
