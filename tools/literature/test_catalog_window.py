@@ -12,6 +12,66 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionFourteenTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r14"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r13"
+
+    def test_two_density_roles_and_one_new_pair(self):
+        self.assertEqual("20261225-r14", edition_id(self.review))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r13.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r14.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        self.assertTrue(current["tool-uses.tsv"].startswith((self.previous / "tool-uses.tsv").read_bytes()))
+
+        def rows(name):
+            return list(csv.DictReader(io.StringIO(current[name].decode()), delimiter="\t"))
+
+        uses = rows("tool-uses.tsv")
+        self.assertEqual(4407, len(uses))
+        self.assertEqual(3981, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P051", "review-mass", "7.3.61")] * 2,
+                         [(r["paper_id"], r["tool_id"], r["version"]) for r in uses[-2:]])
+        self.assertTrue(uses[-2]["evidence_section"].endswith("body paragraphs 91 and 92"))
+        self.assertTrue(uses[-1]["evidence_section"].endswith("body paragraph 117"))
+        self.assertEqual(167, len(rows("version-evidence.tsv")))
+        tools = rows("implementation-status.tsv")
+        self.assertEqual(1064, len(tools))
+        previous = list(csv.DictReader(io.StringIO((self.previous / "implementation-status.tsv").read_text(
+            encoding="utf8")), delimiter="\t"))
+        mass, = [r for r in previous if r["tool_id"] == "review-mass"]
+        mass.update(papers="4", observations="6")
+        self.assertEqual(previous, tools)
+
+    def test_reject_wrong_versions_and_misassigned_quantiles(self):
+        display, core = self.review["additional_uses"]
+        for item in (display, core):
+            with patch.dict(item, version="7.3-61"), self.assertRaises(ValueError):
+                build(self.previous, self.review)
+        for item, original, changed in ((display, "approximately 85%", "exactly 85%"),
+                                        (core, "strictly above", "at or above")):
+            with patch.dict(item, use=item["use"].replace(original, changed)), self.assertRaises(ValueError):
+                build(self.previous, self.review)
+        with patch.dict(self.review, additional_uses=[core, display]), self.assertRaises(ValueError):
+            build(self.previous, self.review)
+
+    def test_density_anchors_require_both_display_paragraphs(self):
+        display, core = self.review["additional_uses"]
+        data = ("<article><body>" + "<p/>" * 90 +
+                "<p>q15 quantile 85% of cells complete set of cells</p><p>MASS</p>" +
+                "<p/>" * 24 + "<p>MASS kde2d UMAP</p></body></article>").encode()
+        for item in (display, core):
+            with self.assertRaises(ValueError):
+                verify_article_anchors(data, item)
+
+
 class December25RevisionThirteenTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r13"

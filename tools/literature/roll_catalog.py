@@ -381,6 +381,16 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("P051", "review-mass"): {
+        "Methods / Definition of hubs and Kernel density estimation / body paragraphs 91 and 92": (
+            "q15 display", {91: ("q15 quantile", "85% of cells", "complete set of cells"),
+                            92: ("MASS R package (v.7.3.61)", "two-dimensional kernel density estimation",
+                                 "n = 100 grid points in each direction")}),
+        "Methods / Gene module scoring and hub identification / body paragraph 117": (
+            "core display", {117: ("UMAP coordinates", "density values per hub", "kde2d function",
+                                   "MASS R package (n = 100 grid points) (v.7.3.61)",
+                                   "above the 80th percentile of density")}),
+    },
     ("P128", "review-mass"): {
         "Methods / Statistical analysis / body paragraph 56": (
             "neuropathological staging", {56: ("ordinal traits", "neuropathological staging",
@@ -789,6 +799,28 @@ def verify_p128_example(data):
             "P128 example covariates have changed")
 
 
+def verify_p051_density_review(manifest, retained):
+    """One reported software version, two visualization rules and three body paragraphs."""
+    if edition_id(manifest) != "20261225-r14":
+        return
+    items = manifest["additional_uses"]
+    require(len(items) == 2 and not manifest["new_tools"], "Expected two existing MASS uses in P051")
+    pmc = retained["P051"]["pmcid"] + ".1"
+    expected = [
+        ([91, 92], ("100 points per axis", "q15 display", "approximately 85%", "retained the full groups",
+                    "Grid-to-point assignment and the treatment of ties at q15 are unspecified")),
+        ([117], ("kde2d", "UMAP coordinates by hub", "100 grid points per axis",
+                 "strictly above the 80th percentile", "Grid-to-point assignment is unspecified")),
+    ]
+    for item, (paragraphs, terms) in zip(items, expected):
+        require(item["paper_id"] == "P051" and item["tool_id"] == "review-mass" and
+                item["version"] == "7.3.61" and item["source_file"] == "P051.xml" and
+                item["source_sha256"] == "2a6e5c91486015ebdbe1f0f237908c33e0123242a7744a88509de35143e6a1e9" and
+                item["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmc}/{pmc}.xml" and
+                item["evidence_kind"] == "article" and list(article_anchors(item)) == paragraphs and
+                all(term in item["use"] for term in terms), "Wrong P051 density role, release or source")
+
+
 def verify_ordered_trajectories(manifest, retained, uses, citations, sources):
     example = manifest.get("p128_trajectory_example")
     if edition_id(manifest) != "20261225-r13":
@@ -1030,6 +1062,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     verify_proportion_power_review(manifest, retained, kept, sources)
     verify_study_regression_review(manifest, retained, kept, citations, sources)
     verify_ordered_trajectories(manifest, retained, kept, citations, sources)
+    verify_p051_density_review(manifest, retained)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -1058,7 +1091,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r13")
+    parser.add_argument("--edition", default="20261225-r14")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -1084,6 +1117,8 @@ def main():
               "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
+    if args.edition == "20261225-r14" and not args.sources:
+        print("P051 article unchecked. Supply --sources with P051.xml to check the three paragraphs.")
     if manifest.get("p128_trajectory_example"):
         print("Verified P128 article and released example." if args.sources else
               "P128 source files unchecked. Supply --sources with P128.xml and README.md.")

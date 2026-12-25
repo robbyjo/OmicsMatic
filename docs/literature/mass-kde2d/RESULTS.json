@@ -1,0 +1,183 @@
+{
+  "catalog": "20261225-r14",
+  "studies": [
+    "P051"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "8a0033c17200904802e485450afda261ebc85179876affd1fd639d785f63db2d",
+    "cumulative": "dc2670edb051329f4496abf8b8d3cc176dbb58011a6264cb81046f71a7e99be7"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1311,
+  "catalog_python_tests_per_checkout": 106,
+  "invocations_per_package": 6,
+  "additional_grid_smoke_test_per_package": true,
+  "source_checks": {
+    "scripts": {
+      "tools/literature/mass-kde2d/study.py": "b9e1f05a15e9404bea1f9174749a035692a0dcfdfeb37ed97c6e3251beffbc0c",
+      "tools/literature/mass-kde2d/compare.py": "1ce399fe4b24e3b0573d35addde910e29cde587273877e9568e63beeb24976c1",
+      "tools/literature/mass-kde2d/reference.R": "d6425c01a38be4c8bca590f77a2439e7ffc0ad7105b730ebea6a55eda7d803ba"
+    },
+    "R_downloads": {
+      "MASS_7.3-61.tar.gz": {
+        "version": "7.3-61",
+        "url": "https://cran.r-project.org/src/contrib/Archive/MASS/MASS_7.3-61.tar.gz",
+        "bytes": 509902,
+        "sha256": "3144c8bf579dd7b7c47c259728c27f53f53e294e7ed307da434dfd144e800a90"
+      }
+    },
+    "article_xml_sha256": "2a6e5c91486015ebdbe1f0f237908c33e0123242a7744a88509de35143e6a1e9",
+    "public_control": {
+      "paper": "P051",
+      "doi": "10.1038/s41586-025-09807-0",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823425.1/41586_2025_9807_MOESM18_ESM.xlsx?md5=59e28fd877394d2e4dae3a3792dbd7b7",
+      "sha256": "ec63724747be78f3b81ef45c26cb7bb3c398aa573fdf402ea2314f5518a7a4df",
+      "bytes": 5762655,
+      "sheet": "ED 6J",
+      "X": "CD14",
+      "Y": "PD-L1",
+      "id_format": "ED6J_<column pair>_<Excel row>",
+      "rows": 41489,
+      "tsv_sha256": "870791128d7a49a9cd3e751f8a444f6bff84f3968776b708888696dd5eee8c86",
+      "groups": {
+        "naive": {
+          "source_label": "naïve",
+          "label_cell": "A1",
+          "columns": [
+            "B",
+            "C"
+          ],
+          "first_row": 2,
+          "last_row": 4028,
+          "rows": 4027
+        },
+        "flu_intravascular": {
+          "source_label": "flu intravascular",
+          "label_cell": "G1",
+          "columns": [
+            "I",
+            "J"
+          ],
+          "first_row": 2,
+          "last_row": 37463,
+          "rows": 37462
+        }
+      },
+      "scope": "Software control using the first two ED 6J measurement blocks only. The hub column identifies source blocks. These are not UMAP coordinates or published hub calls.",
+      "column_check": "G1 is a group label. H1 is CD11b. The second CD14 and PD-L1 pair occupies I and J."
+    }
+  },
+  "verifier_sha256": "1ce399fe4b24e3b0573d35addde910e29cde587273877e9568e63beeb24976c1",
+  "comparisons": {
+    "runtime": [
+      "R version 4.6.1 (2026-06-24 ucrt)",
+      "7.3-65"
+    ],
+    "points": 41489,
+    "engines": {
+      "archive": {
+        "compared": {
+          "cutoff": 8,
+          "bandwidth": 16,
+          "sigma": 16,
+          "grid_x": 80000,
+          "grid_y": 80000,
+          "grid_density": 80000,
+          "point_density": 165956
+        },
+        "max_absolute_errors": {
+          "cutoff": 0.0,
+          "bandwidth": 0.0,
+          "sigma": 0.0,
+          "grid_x": 0.0,
+          "grid_y": 0.0,
+          "grid_density": 8.470329472543003e-22,
+          "point_density": 8.470329472543003e-22
+        },
+        "matched_calls": 165956
+      },
+      "installed": {
+        "compared": {
+          "cutoff": 8,
+          "bandwidth": 16,
+          "sigma": 16,
+          "grid_x": 80000,
+          "grid_y": 80000,
+          "grid_density": 80000,
+          "point_density": 165956
+        },
+        "max_absolute_errors": {
+          "cutoff": 0.0,
+          "bandwidth": 0.0,
+          "sigma": 0.0,
+          "grid_x": 0.0,
+          "grid_y": 0.0,
+          "grid_density": 8.470329472543003e-22,
+          "point_density": 8.470329472543003e-22
+        },
+        "matched_calls": 165956
+      }
+    },
+    "selected": {
+      "display-nearest": {
+        "naive": {
+          "count": 3424,
+          "cutoff": 3.8881861537267216e-05
+        },
+        "flu_intravascular": {
+          "count": 33093,
+          "cutoff": 3.1640331841560716e-07
+        }
+      },
+      "display-bilinear": {
+        "naive": {
+          "count": 3424,
+          "cutoff": 3.951687807030706e-05
+        },
+        "flu_intravascular": {
+          "count": 31842,
+          "cutoff": 7.459042098734943e-07
+        }
+      },
+      "core-nearest": {
+        "naive": {
+          "count": 793,
+          "cutoff": 0.000386946473647163
+        },
+        "flu_intravascular": {
+          "count": 7322,
+          "cutoff": 1.0333446748084795e-05
+        }
+      },
+      "core-bilinear": {
+        "naive": {
+          "count": 805,
+          "cutoff": 0.00041061561322401966
+        },
+        "flu_intravascular": {
+          "count": 7492,
+          "cutoff": 1.0024917115637244e-05
+        }
+      }
+    },
+    "different_calls": {
+      "display": {
+        "naive": 52,
+        "flu_intravascular": 3455
+      },
+      "core": {
+        "naive": 192,
+        "flu_intravascular": 3874
+      }
+    },
+    "negative_controls": 2,
+    "verified_plots": 8
+  },
+  "study_maps_replayed": false,
+  "warnings": [
+    "ED 6J supplies quantitative pairs for a software check. Original map coordinates and selected points were unavailable for verification.",
+    "The paper leaves point assignment open. The two methods disagree on 3507 display and 4066 core decisions in this control. Display includes ties at q15 by convention. Core excludes ties at q80.",
+    "Archived MASS 7.3-61 density and bandwidth routines ran inside current R with the installed MASS namespace. The original historical environment was not recreated."
+  ]
+}

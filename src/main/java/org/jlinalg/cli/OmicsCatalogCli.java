@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r14","20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -604,7 +604,11 @@ final class OmicsCatalogCli {
             case "genomicsem" -> "Use genomicsem-prep or genomicsem-tools with qualified R inputs. "
                     + "For genetic parallel analysis use study-stats genetic-parallel with S_Stand and V_Stand. "
                     + "P150 used factor spectra. Skip FA without psych and Matrix. See genetic-parallel.md.";
-            case "review-mass" -> "For P128 use study-regression polr for ordered neuropathological staging. "
+            case "review-mass" -> "For P051 use mass-kde2d --input points.tsv --out NEW --x X --y Y --group hub "
+                    + "--profile display|core --assign nearest|bilinear. Both profiles require explicit assignment. "
+                    + "Check the q15 display separately from the core strictly above the 80th percentile. "
+                    + "The paper leaves assignment and q15 ties unspecified. See docs/literature/mass-kde2d.md. "
+                    + "For P128 use study-regression polr for ordered neuropathological staging. "
                     + "Supply the outcome levels in clinical order. Keep the four nominal AT classes separate. "
                     + "Check the proportional odds assumption. See docs/literature/ordered-trajectories.md.";
             case "gamm4", "ggeffects" -> "For P128 use study-regression trajectory with gamm4 0.2-6 and ggeffects 2.0.0. "
