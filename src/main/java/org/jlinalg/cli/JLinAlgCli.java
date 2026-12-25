@@ -1071,6 +1071,8 @@ public final class JLinAlgCli {
             return FlaggerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mitohpc"))
             return MitoHpcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("gamlss"))
+            return GamlssCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("psych"))
             return PsychCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("nlme"))
@@ -2356,6 +2358,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mutect --help
               java -jar omicsmatic-<version>.jar flagger --help
               java -jar omicsmatic-<version>.jar mitohpc --help
+              java -jar omicsmatic-<version>.jar gamlss --help
               java -jar omicsmatic-<version>.jar psych --help
               java -jar omicsmatic-<version>.jar nlme --help
               java -jar omicsmatic-<version>.jar bacon --help

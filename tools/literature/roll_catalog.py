@@ -260,10 +260,71 @@ def verify_p155_observation(item, paper):
             "Incorrect P155 model evidence for " + name)
 
 
+# Fig. 4b uses NBI in the script and Poisson in the caption. Fig. 2e uses
+# survdiff in the script and Mann–Whitney–Wilcoxon in the caption.
+P155_OUTCOMES = {
+    "code/Fig4b.r": (
+        "ae31d9f73ec78f39164c43a197365a77d5977bb29464c8ab8b8367cb17e4bf04",
+        {19: ("library(gamlss)",), 24: ("gamlss(n.met~group+log(n.day)", "data=Fig4b,family=NBI"),
+         33: ("gamlss(n.met~group+log(n.day)", "data=data,family=NBI")}),
+    "code/Fig4c.r": (
+        "9c9fa5ca5de06b99268913099ed16459c5ccc4bdec8735ad88c86feceaaf050e",
+        {19: ("library(gamlss)",), 20: ("library(gamlss.cens)",), 21: ('gen.cens(LOGNO,type="right")',),
+         34: ("gamlss(n.day_surv~group,sigma.formula=~group",), 35: ("data=data,family=LOGNOrc",),
+         61: ("survfit(n.day_surv~group,data=Fig4c)",), 67: ("censw", "sfitw"), 71: ("points(x.cens,y.cens",)}),
+    "code/Fig2e.r": (
+        "752372b06efa7946241b32a7ac377baf58dc49bf5196dd4185c3c22b9d57a3f3",
+        {19: ("library(survival)",), 70: ("survdiff(Surv(n.day) ~ group, data = Fig2e)",)}),
+}
+P155_OUTCOME_ROLES = [
+    ("gamlss", "Fig4b.r#L24,L33", ("NBI", "Poisson")),
+    ("gamlss", "Fig4c.r#L34-L35", ("LOGNOrc", "location and scale")),
+    ("gamlss-cens", "Fig4c.r#L20-L21,L34-L35", ("gen.cens", "LOGNOrc")),
+    ("review-survival", "Fig4c.r#L61-L71", ("survfit", "Kaplan-Meier")),
+    ("review-survival", "Fig2e.r#L19,L70", ("survdiff", "Mann-Whitney-Wilcoxon")),
+]
+
+
+def verify_p155_outcomes(manifest, retained, sources):
+    """Bind each package to its own operation, keeping shared Fig4c.r evidence separate."""
+    captions = manifest.get("p155_captions")
+    if "window" not in manifest or edition_id(manifest) != "20261225-r9":
+        require(captions is None, "Unexpected P155 captions for this edition")
+        return
+    paper = retained["P155"]
+    items = manifest["additional_uses"]
+    require(paper["pmcid"] == "PMC12695649" and paper["doi"] == "10.1038/s41588-025-02389-7" and
+            len(items) == len(P155_OUTCOME_ROLES), "Incorrect P155 study or incomplete outcome review")
+    for item, (tool, section, terms) in zip(items, P155_OUTCOME_ROLES):
+        script = section.partition("#")[0]
+        name = "code/" + script
+        require(isinstance(item, dict) and item.get("paper_id") == "P155" and item.get("tool_id") == tool and
+                item.get("version") == "" and item.get("evidence_section") == section and
+                item.get("evidence_kind") == "released analysis code" and item.get("source_file") == name and
+                item.get("source_url") == P155_CODE + script and item.get("source_sha256") == P155_OUTCOMES[name][0]
+                and all(t in item.get("use", "") for t in terms), "Incorrect P155 script evidence at " + section)
+    require(captions == {
+        "source_file": "P155.xml", "figures": ["Fig2", "Fig4"],
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695649.1/PMC12695649.1.xml",
+        "source_sha256": "86bbfd70dbb91573a010df7442e37325998a960e0170483af78867d7d8649445",
+    }, "Missing or changed P155 caption evidence")
+    if sources is not None:
+        data = (sources / captions["source_file"]).read_bytes()
+        require(digest(data) == captions["source_sha256"], "Changed P155 article")
+        root = ET.fromstring(data)
+        for figure, terms in {"Fig2": ("survival (e)", "Mann–Whitney–Wilcoxon"),
+                              "Fig4": ("Poisson generalized model", "right-censored log-normal GLM")}.items():
+            caption = root.find(f"./body//fig[@id='{figure}']/caption")
+            require(caption is not None and all(t in "".join(caption.itertext()) for t in terms),
+                    "Missing P155 evidence in " + figure)
+
+
 def verify_p155_calls(name, data):
     """Check package attachment and one-based R call sites without executing author code."""
     lines = data.decode("utf-8-sig").splitlines()
-    for number, terms in {19: ("library(nlme)",), **P155_MODELS[name][3]}.items():
+    calls = (P155_OUTCOMES[name][1] if name in P155_OUTCOMES else
+             {19: ("library(nlme)",), **P155_MODELS[name][3]})
+    for number, terms in calls.items():
         line = lines[number - 1].strip() if number <= len(lines) else ""
         require(all(term in line.partition("#")[0] for term in terms),
                 f"Missing P155 call or import in {name} on line {number}")
@@ -376,6 +437,7 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
     """Append primary observations only. Shared files may cite different pages."""
     items = manifest.get("additional_uses", [])
     require(isinstance(items, list), "additional_uses must be an array")
+    verify_p155_outcomes(manifest, retained, sources)
     if not items:
         return []
 
@@ -409,7 +471,8 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
         if name == P032_ZIP or url == P032_URL or checksum == P032_SHA256:
             verify_p032_observation(item, retained[paper])
             script_tools.append(tool)
-        require(re.fullmatch(re.escape(paper) + r"(?:-[A-Za-z0-9_-]+)?\.[A-Za-z0-9]+", name),
+        outcome = name in P155_OUTCOMES and edition_id(manifest) == "20261225-r9"
+        require(outcome or re.fullmatch(re.escape(paper) + r"(?:-[A-Za-z0-9_-]+)?\.[A-Za-z0-9]+", name),
                 "Invalid or unlinked source file " + name)
         require(re.fullmatch(r"[0-9a-f]{64}", checksum), "Invalid SHA-256 for " + name)
         base, marker, fragment = url.partition("#")
@@ -440,11 +503,11 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
     if sources is not None:
         for name, _, checksum in files.values():
             source = sources / name
-            require(source.is_file() and source.resolve().parent == sources.resolve(),
+            require(source.is_file() and source.resolve().parent == sources.resolve() / Path(name).parent,
                     "Missing or misplaced primary source " + name)
             data = source.read_bytes()
             require(digest(data) == checksum, "Changed primary source " + name)
-            if name in P155_MODELS:
+            if name in P155_MODELS or name in P155_OUTCOMES:
                 verify_p155_calls(name, data)
                 continue
             if name == P032_ZIP:
@@ -764,7 +827,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r8")
+    parser.add_argument("--edition", default="20261225-r9")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")

@@ -1,0 +1,99 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 9,
+  "previous": "20261225-r8",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "e96edb4082f48b7e05683b7962fc6557f7594bc9b6676f3c5097246ded70c1d8",
+    "implementation-status.tsv": "93976df5e099cdec666b7c4d5a443e07245ef01dc0ef278c71216bcda1515635",
+    "version-evidence.tsv": "17f695005ee2e6b076912710c9684de240c5798dd2f2aa661da571261cdfe799",
+    "../public-source-backlog-20261225-r8.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "gamlss",
+      "tool": "gamlss",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/GamlssCli.java"
+    },
+    {
+      "tool_id": "gamlss-cens",
+      "tool": "gamlss.cens",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/GamlssCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P155",
+      "tool_id": "gamlss",
+      "version": "",
+      "use": "Fitted negative binomial type I (NBI) models of mouse metastasis counts by group and log days since injection. The Fig. 4b caption describes a Poisson model. The script estimates the log-time coefficient.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig4b.r#L24,L33",
+      "source_file": "code/Fig4b.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig4b.r",
+      "source_sha256": "ae31d9f73ec78f39164c43a197365a77d5977bb29464c8ab8b8367cb17e4bf04"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "gamlss",
+      "version": "",
+      "use": "Fitted a right-censored lognormal model (LOGNOrc) of mouse survival with group-specific location and scale. Releveled groups for comparisons of log median survival.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig4c.r#L34-L35",
+      "source_file": "code/Fig4c.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig4c.r",
+      "source_sha256": "9c9fa5ca5de06b99268913099ed16459c5ccc4bdec8735ad88c86feceaaf050e"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "gamlss-cens",
+      "version": "",
+      "use": "Generated the right-censored LOGNOrc family from LOGNO with gen.cens for the Fig. 4c mouse survival model.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig4c.r#L20-L21,L34-L35",
+      "source_file": "code/Fig4c.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig4c.r",
+      "source_sha256": "9c9fa5ca5de06b99268913099ed16459c5ccc4bdec8735ad88c86feceaaf050e"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "review-survival",
+      "version": "",
+      "use": "Estimated group Kaplan-Meier curves with survfit and located right-censored mice on the curves. The parametric median estimates came from the separate lognormal model.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig4c.r#L61-L71",
+      "source_file": "code/Fig4c.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig4c.r",
+      "source_sha256": "9c9fa5ca5de06b99268913099ed16459c5ccc4bdec8735ad88c86feceaaf050e"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "review-survival",
+      "version": "",
+      "use": "Compared mouse survival between control and HNF4G-KO groups using survdiff with all times treated as events. This log-rank test differs from the Mann-Whitney-Wilcoxon test in the Fig. 2e caption.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig2e.r#L19,L70",
+      "source_file": "code/Fig2e.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig2e.r",
+      "source_sha256": "752372b06efa7946241b32a7ac377baf58dc49bf5196dd4185c3c22b9d57a3f3"
+    }
+  ],
+  "p155_captions": {
+    "source_file": "P155.xml",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695649.1/PMC12695649.1.xml",
+    "source_sha256": "86bbfd70dbb91573a010df7442e37325998a960e0170483af78867d7d8649445",
+    "figures": [
+      "Fig2",
+      "Fig4"
+    ]
+  }
+}

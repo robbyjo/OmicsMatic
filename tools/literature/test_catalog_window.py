@@ -8,8 +8,79 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from roll_catalog import P155_MODELS, verify_p155_calls, verify_p130_script
+from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p130_script
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
+
+
+class December25RevisionNineTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r9"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r8"
+
+    def test_two_new_packages_and_two_additional_survival_uses(self):
+        self.assertEqual("20261225-r9", edition_id(self.review))
+        self.assertEqual("20261225-r8", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r8.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r9.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        self.assertTrue(current["tool-uses.tsv"].startswith((self.previous / "tool-uses.tsv").read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4393, len(uses))
+        self.assertEqual(3970, len({(u["paper_id"], u["tool_id"]) for u in uses}))
+        self.assertEqual(["gamlss", "gamlss", "gamlss-cens", "review-survival", "review-survival"],
+                         [u["tool_id"] for u in uses[-5:]])
+        self.assertEqual([("P155", "", "released analysis code")] * 5,
+                         [(u["paper_id"], u["version"], u["evidence_kind"]) for u in uses[-5:]])
+        status = "implementation-status.tsv"
+        previous = list(csv.DictReader(io.StringIO((self.previous / status).read_bytes().decode()), delimiter="\t"))
+        tools = list(csv.DictReader(io.StringIO(current[status].decode()), delimiter="\t"))
+        self.assertEqual(1058, len(tools))
+        self.assertEqual(541, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        survival = next(t for t in previous if t["tool_id"] == "review-survival")
+        self.assertEqual(("11", "15"), (survival["papers"], survival["observations"]))
+        survival["observations"] = "17"
+        self.assertEqual(previous, tools[:-2])
+        for t, name, n in zip(tools[-2:], ("gamlss", "gamlss.cens"), ("2", "1")):
+            self.assertEqual((name, "1", n), (t["tool"], t["papers"], t["observations"]))
+            self.assertEqual("native-subset-validated", t["project_status"])
+            self.assertEqual("published", t["source_publication"])
+            self.assertTrue(t["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/GamlssCli.java"))
+
+    def test_p155_package_roles_require_correct_locations_and_caption_distinctions(self):
+        items = self.review["additional_uses"]
+        for i, field, value in [(0, "use", "NBI"), (1, "version", "1.0"), (2, "tool_id", "gamlss"),
+                                (3, "evidence_section", items[1]["evidence_section"]),
+                                (4, "source_url", items[3]["source_url"]), (4, "use", "survdiff"),
+                                (0, "source_file", "code/../Fig4b.r"), (1, "source_sha256", "a" * 64)]:
+            records = items.copy()
+            records[i] = dict(records[i], **{field: value})
+            self.assertRaisesRegex(ValueError, "Incorrect P155", build, self.previous,
+                                   dict(self.review, additional_uses=records))
+        for records in (items[:-1], [], items[::-1]):
+            self.assertRaisesRegex(ValueError, "Incorrect P155", build, self.previous,
+                                   dict(self.review, additional_uses=records))
+        self.assertRaisesRegex(ValueError, "P155 caption", build, self.previous,
+                               dict(self.review, p155_captions={}))
+
+    def test_p155_outcomes_require_executable_calls(self):
+        for name, (_, calls) in P155_OUTCOMES.items():
+            lines = [""] * max(calls)
+            for number, tokens in calls.items():
+                lines[number - 1] = " ".join(tokens)
+            verify_p155_calls(name, "\n".join(lines).encode())
+            for number in calls:
+                changed = lines.copy()
+                changed[number - 1] = "# " + changed[number - 1]
+                self.assertRaisesRegex(ValueError, f"line {number}$", verify_p155_calls, name,
+                                       "\n".join(changed).encode())
 
 
 class December25RevisionEightTest(unittest.TestCase):
