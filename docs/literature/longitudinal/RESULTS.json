@@ -1,0 +1,2115 @@
+{
+  "studies": [
+    "P155"
+  ],
+  "paper_uses": [
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "tool": "nlme",
+      "version": "",
+      "use_summary": "Reported nlme lme fits for mouse tumor growth in Figures 2c and 4e. The Methods describe an iterative bootstrap for left truncation. Figure labels differ from the released scripts.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / Growth curves / body paragraph 60",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695649.1/PMC12695649.1.xml"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "tool": "nlme",
+      "version": "",
+      "use_summary": "Fitted random intercepts by mouse for cube-root tumor volume in Fig2f. Compared day alone with a group by day model using a likelihood-ratio test after refitting both REML models by ML.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig2f.r#L25,L75-L76",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig2f.r"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "tool": "nlme",
+      "version": "",
+      "use_summary": "Fitted cube-root tumor volume on five supplied predictors in Fig3g with a correlated random intercept and day slope for each mouse.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig3g.r#L26",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig3g.r"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "tool": "nlme",
+      "version": "",
+      "use_summary": "Fitted log1p tumor volume using four group-specific day effects in Fig4a and a random slope only for each mouse.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig4a.r#L25-L32",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig4a.r"
+    }
+  ],
+  "source": {
+    "status": "PASS",
+    "study": "P155",
+    "doi": "10.1038/s41588-025-02389-7",
+    "commit": "9959035b61bc83ef55df2bc9d73ccb0938ad5daa",
+    "base_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/",
+    "input_sha256": {
+      "code/Fig2f.r": "3f0e28313faa7b47ed570f16333459f3081263bee384a4e7bd3ac7e8caa3ae5a",
+      "code/Fig3g.r": "d765f65278e904e255024c47cdcbdb07c1d54f39861bfd6861bbf8941dc679ee",
+      "code/Fig4a.r": "3e79b5a81ee83c1d03a155dfd1ad3328ad612b635fc9654c2a0ca66429199d7f",
+      "data/Fig2f.rdata": "d14286e26bebd70662d297d4ba05efc927a05bdb91539e4f88616d84c759e0ac",
+      "data/Fig3g.rdata": "d80aa206c4e08b818af7ec5ee4b98bb18621df5f1b310ef6ed194cb58764a691",
+      "data/Fig4a.rdata": "23aeb503458ffab716e17e71c6c03b328d1e4e38e031dc8508ccd22a00076ab2"
+    },
+    "table_sha256": {
+      "Fig2f/design.tsv": "076be32b9d66702aefa606363b24f4869a6a6d4ed9afe5a934f658ec98aa4b50",
+      "Fig2f/ML/coefficients.tsv": "38413df9e930d1744d60de7f35ecaa88d0a6cebd50c491b37b62b6d9d46b99ed",
+      "Fig2f/ML/covariance.tsv": "4c26de3b89d6f60e94742df83b4cbb3a444d0126e5dfddf55ec823346e232566",
+      "Fig2f/ML/fit.tsv": "62782a8c4854b6658dd787f76a5779bc3065beb0a24bc66f6092e26e05288cb5",
+      "Fig2f/ML/fixed.tsv": "c34bb36cd19645d8c5749c6fb1031abe4a5eafea5fd041d490ce3f325c925ad9",
+      "Fig2f/ML/observations.tsv": "d398f9883726d2d619d94317005cbf3d9091d7992194a29125676b17fa278eba",
+      "Fig2f/ML/random.tsv": "e80c85877f7508af5d5c9ec6c3fedaaf57dc831c9a40ffdc031ed6bd907285fb",
+      "Fig2f/ML/subjects.tsv": "a24d0ab35b9a8abbec796aa14b8d4c6bdc9fdbf31a52df3f5034d8bf6192c928",
+      "Fig2f/ML/variance.tsv": "4d598bacd4f6f91f72c18685b39b53efda1086bd386571bec686e420a5cd64ac",
+      "Fig2f/REML/coefficients.tsv": "ba01f1155899673a51c662c2e0ffbcdd16acaccdc7c461a3c1d5780acebe8bdb",
+      "Fig2f/REML/covariance.tsv": "fb3298d5079adfde83ca558c61abcd2b3deab7fbec6dd719ef7802b483cc647f",
+      "Fig2f/REML/fit.tsv": "58f442f273ab2b470ea056b19613863d3b64e6d4416cb276ed32e1a3c21db189",
+      "Fig2f/REML/fixed.tsv": "d63a324825a433e98fbd9bc14f2ebba003cc428e4cecb4fa8fcb03646a1eda13",
+      "Fig2f/REML/observations.tsv": "2bbd62f430d3ecf825590710040c238a6a2564da49ea3d9597ee2f3523436a4c",
+      "Fig2f/REML/random.tsv": "b3a97bdee1606bd6e100cf14f57f0f25162deefefa705103ff93f96fd9faf053",
+      "Fig2f/REML/subjects.tsv": "cacf256e46e972929de5fe0c44742c12a8913a7517f41e200f0096d419887621",
+      "Fig2f/REML/variance.tsv": "608ecc3ecf2e9fc616d24ca646a0774aa152ee9963cf0f6a6d2efc60ef0af87f",
+      "Fig2f/terms.tsv": "c1b66a2fb459bf715f89fbf04b85bee747dee9cd73185ac247e8c05d77438870",
+      "Fig2f.tsv": "14b584168f34ca7e21c9da09e277a3d2f28ef194cc2ef84bb504822a6db2cdbd",
+      "Fig2f_groups.tsv": "efe0aa25b0ee8546e79642358fbd116843de67be25af0b8689b52d284f05844a",
+      "Fig2f_null/design.tsv": "fd5ac42073e004cde526b37769c700e162337bbfbb290fda44d8a178fdcba96e",
+      "Fig2f_null/ML/coefficients.tsv": "03a7bb2e8fc8b96827576855029c77b6c258ee0dc72542fa3b241a04413523f6",
+      "Fig2f_null/ML/covariance.tsv": "82d6c16cf36c23d6925698845c9d2474f18f40dea1d94599a2bd4e686f4c1c1c",
+      "Fig2f_null/ML/fit.tsv": "d0df97da4ba4399627a442b4baf525134cb279634ed4921cf49a32255b7bd87b",
+      "Fig2f_null/ML/fixed.tsv": "e91d4a2f897ff4ab0174f736867284ae852942c78ab96d7cb9423059abf3cc6a",
+      "Fig2f_null/ML/observations.tsv": "0375b5358cbcb126a218b47592b9a996a218d8d490cbf341012cb8f36ec1acfd",
+      "Fig2f_null/ML/random.tsv": "d696e583c1cc6b3db39f6a4b85cd38173fb157fdd7dc06ec07b0b23f9abd26ea",
+      "Fig2f_null/ML/subjects.tsv": "aa1b88ca5cbf83965689eca229f288727147b69b630893930847e3a081ead35e",
+      "Fig2f_null/ML/variance.tsv": "c727ca88a80d62e450bddc396081373d31d43af5587907516f6c28e10702be9c",
+      "Fig2f_null/REML/coefficients.tsv": "b1abb6898f9006b6741224567107696e7a81452fe80cde289870bac80c0e05fb",
+      "Fig2f_null/REML/covariance.tsv": "85191c17d4bf3e39428b639325403bff5f084c9b7873db5fb7d2acff479f01cd",
+      "Fig2f_null/REML/fit.tsv": "3f673c4e6c967e37a630fef27aa01ae4aa4abbf3b2655307539e9279c0847ab1",
+      "Fig2f_null/REML/fixed.tsv": "a0034c1e771f028d495290b8baba2e66908a3652d4f532eaf29b136e171a9bc1",
+      "Fig2f_null/REML/observations.tsv": "f36660968770a2c5862e06aa9b9c69962a1fe621bdc8db0965a5a52e0399444f",
+      "Fig2f_null/REML/random.tsv": "e3fd94b8d82ad5e2f11b39bf47c6f821893c843614c83fb246fd7671ce15fb64",
+      "Fig2f_null/REML/subjects.tsv": "520635ad41af5ff08e6bd02d99d3b613a765832faad4e21f77d6e2f4754b13d7",
+      "Fig2f_null/REML/variance.tsv": "a04189c482b5475f7b3c2356fb153db5ab4d964cd447380453414e4b9a6fd312",
+      "Fig2f_null/terms.tsv": "e48240f12359c43395b8fdd93cdd5ee6ff890c9ed956b99ed1af8f41fd8bbd39",
+      "Fig3g/design.tsv": "b30ffbeba9bbbe9e0d060191d783d6cf4eb9e0e173442dcbcfd13950b2598d19",
+      "Fig3g/ML/coefficients.tsv": "90951ec22b8380e7ca25e14a6cc83ac96390d1339fb0990972053659eabc2e5b",
+      "Fig3g/ML/contrasts.tsv": "aa51752b93145b5ed03b8a11cd8333532f00a688877e4069bec7325fe69217e0",
+      "Fig3g/ML/covariance.tsv": "aa33e83f349dfa69db525689196249344c1db6cb8dfea970f78affc3d767455e",
+      "Fig3g/ML/fit.tsv": "8e98442cfc87f946121b86bd35c08b2324350d17593fdb53a4753e26661f3eb2",
+      "Fig3g/ML/fixed.tsv": "a710ba6bbacf26aadad02129b9a8f0854f41d5527e49ebf35144a39a8dcb857d",
+      "Fig3g/ML/observations.tsv": "9d1093e85c2e90b8890d589d5644ac0094018ae1b588040719538dcd9e0f1d70",
+      "Fig3g/ML/random.tsv": "5aafd4d36125ff01a71687507aba58669f956487a8e917db269be1c274194c25",
+      "Fig3g/ML/subjects.tsv": "2b2c6c2413ad1359f890506c3d3ef2f431381325f558ec9adbd6ac3bb8b683a8",
+      "Fig3g/ML/variance.tsv": "a453675fd9eb1b46d98576c5566377bad728bf952f1b05fe2765e172eba4b306",
+      "Fig3g/REML/coefficients.tsv": "51a40bacc049eca60d9892941aa4fc04832faa717e680c92cb6e460be68d1cc6",
+      "Fig3g/REML/contrasts.tsv": "aa51752b93145b5ed03b8a11cd8333532f00a688877e4069bec7325fe69217e0",
+      "Fig3g/REML/covariance.tsv": "8fa8831ef5d8c597c999cda43c5b3080d81c3eabe7fced552c5b4f433726b062",
+      "Fig3g/REML/fit.tsv": "7a9cc136925d1cffcfd0e167d58cbf2d047b6ee91668910b2a7cf8f5c0a6d26f",
+      "Fig3g/REML/fixed.tsv": "ff2f5f37e64191a9b47683bebec71f34d8f3c0c9b184b184af4626a6610a0d0b",
+      "Fig3g/REML/observations.tsv": "7694673199e9cdffe8e8743e2be89129785555405270146857437b4ffb4cf511",
+      "Fig3g/REML/random.tsv": "f983726a7db4b1122b0df8f29eb7d2e64ac75a59c527f2fd0f2e2a7917642c5f",
+      "Fig3g/REML/subjects.tsv": "e5b01635f03a46a13dacc668b4880460e5c5be6493e4c152d0e3f38fdc648fec",
+      "Fig3g/REML/variance.tsv": "75ccdac799e27437a766569d189c6524df1fd3f9a727a44a2ad9d1db16e4bd64",
+      "Fig3g/terms.tsv": "97ce67bf29a5a40af7bf5d09555745b0d262d742efbcf888d9cdc460a7b5f860",
+      "Fig3g.tsv": "09dd8ec476246897db92a20b40114e6e31ec6b19f9bca3f50a887fe5f5784773",
+      "Fig3g_groups.tsv": "1888414321a8210998056dc92d2e3552add5eef136424b7956ad980eda0399aa",
+      "Fig3g_knots.tsv": "d7e21ff3cfc8834ad6415daf53acaf4982feeae82f62724c2190899764e9d2a4",
+      "Fig4a/design.tsv": "fb04d367e30f45153896137f94e3ef11a4c82f0f301939f9f20a8812c09953d1",
+      "Fig4a/ML/coefficients.tsv": "bacc701029669c460b230dde2a603ccef35f7db6ef38361c1b8d7d510ff52ddf",
+      "Fig4a/ML/contrasts.tsv": "3130111d1d018345c7cac75cf43c36cad138c468712803db6d9d941f1f8eb810",
+      "Fig4a/ML/covariance.tsv": "6067216e34e8445a4b0badebcc811aeec79b3afafff6713ccbf39fc9a805088f",
+      "Fig4a/ML/fit.tsv": "6bfa17bcf7400a00c68643d815ba767833ba836d1e1f5304506bef78c9d67bd7",
+      "Fig4a/ML/fixed.tsv": "50d1a4d3a009dbd85950eefb04f0173f3f38550f4d43327e713ae42365ae3119",
+      "Fig4a/ML/observations.tsv": "a8820366406b3769ea6e3eed5bb49ce375d5931ed35e042100f8a327df9811b0",
+      "Fig4a/ML/random.tsv": "580bddb313bfd4c68bb87761575e98e57615b0a730c80c0b95a911206df66406",
+      "Fig4a/ML/subjects.tsv": "fef78dd8a526dd58d9d4f9d633a376645a49c1413a565fa4591c814124fba039",
+      "Fig4a/ML/variance.tsv": "3783420e630fa5092e6ede87a8c05a8e6408819a66bb83a3508a519f4bf6889d",
+      "Fig4a/REML/coefficients.tsv": "f7b373566e343d5779c35af9760a4ba1f2f385326badaaab4d36b094fac7abc5",
+      "Fig4a/REML/contrasts.tsv": "3130111d1d018345c7cac75cf43c36cad138c468712803db6d9d941f1f8eb810",
+      "Fig4a/REML/covariance.tsv": "f5e7d9e277345e974269066682a3766bfccaf2cf014873f5fcaec79223de3a43",
+      "Fig4a/REML/fit.tsv": "a8e4be6e94c02bd0fcc3d3b27986d65368d0489d2628242dce7f658bfa39f92a",
+      "Fig4a/REML/fixed.tsv": "5e591999e82db48b59d8490d995816102f3360d43fc665561cc2143b07efe718",
+      "Fig4a/REML/observations.tsv": "316aa1ae6ac72987c2370728b65bda1f916f81e35a6d0db0095bdb52d290eed4",
+      "Fig4a/REML/random.tsv": "6c283272a183b8b7764359517fbb87984ada782a8b85759e56278e0c9cc42c8b",
+      "Fig4a/REML/subjects.tsv": "dc038884aa27cebef6a5e43692aa8353348810902721015fa2ddbde3de58829a",
+      "Fig4a/REML/variance.tsv": "055a8976415d26b99a27dccfd9a42222fd847aaa7efa5e294ad2822fa7c4bdb0",
+      "Fig4a/terms.tsv": "91fbf13ab858132e942eeaa3cb310ff8a81e4adae61129062c23db5ad18eb101",
+      "Fig4a.tsv": "1f6609f639fd8653d335a31ca4959b8bba340ffb9c8d5eca9ade97a7928b215e",
+      "Fig4a_groups.tsv": "44b4d6ce0352d39e26a6234d6c4255735249673af9a46387aafaada14cc6cf7b",
+      "lrt.tsv": "36fcdac1f11f2095166e45cbf03373449d12c7d69f3b94d607757c93bc025c7a",
+      "runtime.tsv": "96696c5d188eb01982c51881c85a5b787ae81e5adffc83607a4c189cea0099c1"
+    },
+    "reference_sha256": "6b7271a829d95701febcfc563cf35acaddb183726c327a22c35b3555b822eda2",
+    "study_sha256": "649eb059d729a64de2110a225f1a7a3548bc796275a91bf2277a9f49578710c1",
+    "fits": 8,
+    "bootstrap_reproduced": false,
+    "lag_search_reproduced": false
+  },
+  "original_study_refitted": false,
+  "three_released_mouse_profiles_refitted": true,
+  "comparisons": {
+    "status": "PASS",
+    "reference_sha256": "3a1d0f170c61fed74e7a99b0817010d8cb3cd09d402cb473ba3e3e93ba9254f4",
+    "independent_fits": 8,
+    "java_invocations": 14,
+    "runs": {
+      "Fig2f-ML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 1.2647660696529783e-12,
+            "AIC": 2.5295321393059567e-12,
+            "BIC": 2.5295321393059567e-12,
+            "sigma": 2.649659380793423e-10
+          },
+          "sha256": "53ac7c916ba48b169fee5db265d728a4c05a19262865480e5a0b0920892f5287"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 9.63927826447275e-10,
+            "std_error": 3.793509950611451e-11,
+            "statistic": 7.780037947213714e-09,
+            "p_value": 5.7394355934548e-10
+          },
+          "sha256": "d9f8390b01b9ca9f2d95ca2fb048ea860f2e0108fad6902144804446067b4f4b"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 9.63927826447275e-10
+          },
+          "sha256": "e5abeb9d7e7b0ce720862e21a4f72a8bc56e198104c3b3f1136d36b101fd0381"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 4.0531078493444284e-11
+          },
+          "sha256": "a176784a1aa0c956f39aeb8f9d11242678062d83a0c75b489f832e16a23c912d"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 2.6010991138747386e-09
+          },
+          "sha256": "9f221e876ad4f3842ac956789e97533beb0cdc54c50c358b461ed2b23d1dc35b"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 2.6010991138747386e-09,
+            "std_dev": 1.2159466766803462e-09
+          },
+          "sha256": "528a3a2c0f0845282660f65f6e47c5c1cf8b9869468f460260e803a345d137ca"
+        },
+        "subjects": {
+          "rows": 26,
+          "max_abs": {
+            "estimate": 9.73299218998136e-10
+          },
+          "sha256": "41dcce22a6bf0a83529cb5a91eb683cfb174193a68f7bdbdd7377a10608cf760"
+        },
+        "observations": {
+          "rows": 86,
+          "max_abs": {
+            "response": 0,
+            "marginal": 6.728644308395815e-10,
+            "fitted": 9.469109940596354e-10,
+            "residual": 9.469109940596354e-10
+          },
+          "sha256": "c8297f1b43a9d24e96762ab8db1c31f6fab82d82b2bea40983cb78a049fced3f"
+        }
+      },
+      "Fig2f-ML-profile": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 1.2647660696529783e-12,
+            "AIC": 2.5295321393059567e-12,
+            "BIC": 2.5295321393059567e-12,
+            "sigma": 2.649659380793423e-10
+          },
+          "sha256": "feb385ada5833d24be9743e06e818dc492390a3d5e566c75cfb3f1ea85e7d0e5"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 9.63927826447275e-10,
+            "std_error": 3.793509950611451e-11,
+            "statistic": 7.780037947213714e-09,
+            "p_value": 5.7394355934548e-10
+          },
+          "sha256": "d9f8390b01b9ca9f2d95ca2fb048ea860f2e0108fad6902144804446067b4f4b"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 9.63927826447275e-10
+          },
+          "sha256": "e5abeb9d7e7b0ce720862e21a4f72a8bc56e198104c3b3f1136d36b101fd0381"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 4.0531078493444284e-11
+          },
+          "sha256": "a176784a1aa0c956f39aeb8f9d11242678062d83a0c75b489f832e16a23c912d"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 2.6010991138747386e-09
+          },
+          "sha256": "9f221e876ad4f3842ac956789e97533beb0cdc54c50c358b461ed2b23d1dc35b"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 2.6010991138747386e-09,
+            "std_dev": 1.2159466766803462e-09
+          },
+          "sha256": "528a3a2c0f0845282660f65f6e47c5c1cf8b9869468f460260e803a345d137ca"
+        },
+        "subjects": {
+          "rows": 26,
+          "max_abs": {
+            "estimate": 9.73299218998136e-10
+          },
+          "sha256": "41dcce22a6bf0a83529cb5a91eb683cfb174193a68f7bdbdd7377a10608cf760"
+        },
+        "observations": {
+          "rows": 86,
+          "max_abs": {
+            "response": 0,
+            "marginal": 6.728644308395815e-10,
+            "fitted": 9.469109940596354e-10,
+            "residual": 9.469109940596354e-10
+          },
+          "sha256": "c8297f1b43a9d24e96762ab8db1c31f6fab82d82b2bea40983cb78a049fced3f"
+        },
+        "lrt": {
+          "rows": 1,
+          "max_abs": {
+            "statistic": 1.5916157281026244e-12,
+            "p_value": 4.7001858243141126e-18
+          },
+          "sha256": "a1e103549b003e80c9cb7ee02fe6645db4638e4ef23b1d0f26635c13e852f1b4"
+        }
+      },
+      "Fig2f-REML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 4.831690603168681e-13,
+            "AIC": 9.663381206337363e-13,
+            "BIC": 1.0231815394945443e-12,
+            "sigma": 3.1213193141255147e-09
+          },
+          "sha256": "bda8a3fcd81b53e37f5552c53cac92bc3711e5781ba7bb46dc41e6c61bf3fc5d"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 1.1025719448554128e-08,
+            "std_error": 6.540319397174699e-10,
+            "statistic": 9.098274844632215e-08,
+            "p_value": 6.316420719798543e-09
+          },
+          "sha256": "e1f4fe300875638b9a7d8c6295899a85943b5820b8008a15f93715128cf2be04"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 1.1025719448554128e-08
+          },
+          "sha256": "166a1272620a789b7135ce6556b0461341b725b155e1acc6712e0638bfabc887"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 7.340560936874851e-10
+          },
+          "sha256": "94ffdeefa3c56bd6d1c62d985af1de5263142838f1d0f47aed71e22f62a5c36b"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 3.445183827111009e-08
+          },
+          "sha256": "69fb304f8e1cc7bd7c84956faf3aed9987240082dfbf4c3a31f0ad7825fdc7c9"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 3.445183827111009e-08,
+            "std_dev": 1.537930893746875e-08
+          },
+          "sha256": "61dc8948b16e1462b0a488183b1ec805505b85544ef1146e13cfd546aa609ba6"
+        },
+        "subjects": {
+          "rows": 26,
+          "max_abs": {
+            "estimate": 1.1287648593594213e-08
+          },
+          "sha256": "d3d5622d62d65b02167560bac2753fbdf3551810d7ee09c1a1f52aa94a150fae"
+        },
+        "observations": {
+          "rows": 86,
+          "max_abs": {
+            "response": 0,
+            "marginal": 7.701311588448334e-09,
+            "fitted": 1.0991614729505272e-08,
+            "residual": 1.0991614729505272e-08
+          },
+          "sha256": "271ca0ea62574879d608ff94cb864add58ac9f7f647800a48369a67bb0fcd6e7"
+        }
+      },
+      "Fig2f-REML-profile": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 4.831690603168681e-13,
+            "AIC": 9.663381206337363e-13,
+            "BIC": 1.0231815394945443e-12,
+            "sigma": 3.1213193141255147e-09
+          },
+          "sha256": "c6a57a4c6adc806a439613ea7e8b1091d5acae66149c3d347cd2d0ebf3352fa9"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 1.1025719448554128e-08,
+            "std_error": 6.540319397174699e-10,
+            "statistic": 9.098274844632215e-08,
+            "p_value": 6.316420719798543e-09
+          },
+          "sha256": "e1f4fe300875638b9a7d8c6295899a85943b5820b8008a15f93715128cf2be04"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 1.1025719448554128e-08
+          },
+          "sha256": "166a1272620a789b7135ce6556b0461341b725b155e1acc6712e0638bfabc887"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 7.340560936874851e-10
+          },
+          "sha256": "94ffdeefa3c56bd6d1c62d985af1de5263142838f1d0f47aed71e22f62a5c36b"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 3.445183827111009e-08
+          },
+          "sha256": "69fb304f8e1cc7bd7c84956faf3aed9987240082dfbf4c3a31f0ad7825fdc7c9"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 3.445183827111009e-08,
+            "std_dev": 1.537930893746875e-08
+          },
+          "sha256": "61dc8948b16e1462b0a488183b1ec805505b85544ef1146e13cfd546aa609ba6"
+        },
+        "subjects": {
+          "rows": 26,
+          "max_abs": {
+            "estimate": 1.1287648593594213e-08
+          },
+          "sha256": "d3d5622d62d65b02167560bac2753fbdf3551810d7ee09c1a1f52aa94a150fae"
+        },
+        "observations": {
+          "rows": 86,
+          "max_abs": {
+            "response": 0,
+            "marginal": 7.701311588448334e-09,
+            "fitted": 1.0991614729505272e-08,
+            "residual": 1.0991614729505272e-08
+          },
+          "sha256": "271ca0ea62574879d608ff94cb864add58ac9f7f647800a48369a67bb0fcd6e7"
+        },
+        "lrt": {
+          "rows": 1,
+          "max_abs": {
+            "statistic": 1.5916157281026244e-12,
+            "p_value": 4.7001858243141126e-18
+          },
+          "sha256": "a1e103549b003e80c9cb7ee02fe6645db4638e4ef23b1d0f26635c13e852f1b4"
+        }
+      },
+      "Fig2f_null-ML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 4.689582056016661e-13,
+            "AIC": 9.094947017729282e-13,
+            "BIC": 9.663381206337363e-13,
+            "sigma": 1.8440157179000494e-09
+          },
+          "sha256": "6582bb571e4196c3a2acf87e5ec389a024bba5ac5c36677959a8c3d1b96108fa"
+        },
+        "fixed": {
+          "rows": 2,
+          "max_abs": {
+            "estimate": 6.1420246666443745e-09,
+            "std_error": 7.176963467969699e-10,
+            "statistic": 7.30649247770998e-08,
+            "p_value": 2.2144859188576171e-13
+          },
+          "sha256": "c9df19ab838c7ffe21b9a7234b078f8aa0316e52c478ef1572ff5c72ee0d584e"
+        },
+        "coefficients": {
+          "rows": 2,
+          "max_abs": {
+            "estimate": 6.1420246666443745e-09
+          },
+          "sha256": "d7bdda72796036dabf2b4e0815bed9a27417942ed7f901e774d84ff7f2c5d290"
+        },
+        "covariance": {
+          "rows": 4,
+          "max_abs": {
+            "covariance": 7.25761950537418e-10
+          },
+          "sha256": "1c811484d349759939c3dd8728da7bc0d7f4582f13556eff72f3c075020bc61e"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 3.856811092717294e-08
+          },
+          "sha256": "93366b625f159282d33312911439f890f1c530bf54ca93c7745bbaa081271c41"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 3.856811092717294e-08,
+            "std_dev": 1.1667131483150683e-08
+          },
+          "sha256": "54afabe4b0c3b051b4e109f7ebc863be5900af42bf2cae289ab7e93bc306a6f7"
+        },
+        "subjects": {
+          "rows": 26,
+          "max_abs": {
+            "estimate": 4.694149957629179e-09
+          },
+          "sha256": "109fde159148fb4bfd6c9acb9a6182a02f74b989fdaabed2cda59dfa7c71894b"
+        },
+        "observations": {
+          "rows": 86,
+          "max_abs": {
+            "response": 0,
+            "marginal": 4.261272223970991e-09,
+            "fitted": 4.389061558640606e-09,
+            "residual": 4.389061558640606e-09
+          },
+          "sha256": "0278b18fdac3bfacd4a65cabc978cb87d85627cd82eb607f043668dd517b5693"
+        }
+      },
+      "Fig2f_null-REML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 0,
+            "AIC": 0,
+            "BIC": 0,
+            "sigma": 2.436296053787146e-09
+          },
+          "sha256": "4d4f16c34a20e03b1fb1ab2ce989887ce35ce54947852b74ffaed195ad21dec4"
+        },
+        "fixed": {
+          "rows": 2,
+          "max_abs": {
+            "estimate": 7.993581352394585e-09,
+            "std_error": 1.0271158368269084e-09,
+            "statistic": 9.613782125938997e-08,
+            "p_value": 2.4475166427524904e-13
+          },
+          "sha256": "ea8a5ab4aaf996f6dfe5e115568eb67764fcc394877b25bd743cc9efac984c06"
+        },
+        "coefficients": {
+          "rows": 2,
+          "max_abs": {
+            "estimate": 7.993581352394585e-09
+          },
+          "sha256": "076119852ebf2323d45336bc4a68947a48c6f186efe892583a63ecaf8b15cdd8"
+        },
+        "covariance": {
+          "rows": 4,
+          "max_abs": {
+            "covariance": 1.0655502591383481e-09
+          },
+          "sha256": "0ae1bdf6347c31caae7e374aa7b3b54e33e39b18bd8cb39f501c0a37dc89a5c3"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 5.400107649933261e-08
+          },
+          "sha256": "542935cc798ed832c77553dee5c009f1cb86edada8a661d2e4f7fcaa06df7e12"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 5.400107649933261e-08,
+            "std_dev": 1.5983832035715295e-08
+          },
+          "sha256": "caed144923a155280770d505e2bab5f6b8169e5b6bfeeb8de96f1d1a7cd874df"
+        },
+        "subjects": {
+          "rows": 26,
+          "max_abs": {
+            "estimate": 6.103961336378916e-09
+          },
+          "sha256": "a5d0b3de6949b9a7fdeed5cc2fdbd6204ccfe750b94d4198551673e9f152d9cf"
+        },
+        "observations": {
+          "rows": 86,
+          "max_abs": {
+            "response": 0,
+            "marginal": 5.544828596271145e-09,
+            "fitted": 5.707541550492579e-09,
+            "residual": 5.707541550492579e-09
+          },
+          "sha256": "a405795f664499420210202c0705d898869360e45dfe7d48b8f600b5ba84fc51"
+        }
+      },
+      "Fig3g-ML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 4.774847184307873e-12,
+            "AIC": 9.549694368615746e-12,
+            "BIC": 9.549694368615746e-12,
+            "sigma": 3.0039161158512684e-09
+          },
+          "sha256": "f302b8a4df271f4b545baaca7499c22072e7e02e4fbf6af0e6b1fe7584681332"
+        },
+        "fixed": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.275947540488545e-09,
+            "std_error": 3.983664238760287e-09,
+            "statistic": 3.902984119008579e-06,
+            "p_value": 4.956223853547215e-08
+          },
+          "sha256": "814fd14e9629830474a033845655b244109bd3089c78696683b34d9c6a497783"
+        },
+        "coefficients": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.275947540488545e-09
+          },
+          "sha256": "9c799d02350f09b84549d2842105e429b4146f6ab5bc8d6478986b16cb48d505"
+        },
+        "covariance": {
+          "rows": 25,
+          "max_abs": {
+            "covariance": 1.5526204562472945e-10
+          },
+          "sha256": "ca1efc0c8d92138f85fe9fa4e6ae9d8aa7d52a5fc1d2c2d20eca4b5a3f643ed4"
+        },
+        "random": {
+          "rows": 4,
+          "max_abs": {
+            "covariance": 1.0046203451352653e-06
+          },
+          "sha256": "d7afbfcb5373c97d290a3d737c75d58c0dea9eaafa689b6ab61cf8badce5c0d2"
+        },
+        "variance": {
+          "rows": 3,
+          "max_abs": {
+            "variance": 1.0046203451352653e-06,
+            "std_dev": 4.569768659035134e-07
+          },
+          "sha256": "b1fedb496dc5be76ac79b02f986cf05a59d8c24668b53522f05da929ca85137d"
+        },
+        "subjects": {
+          "rows": 94,
+          "max_abs": {
+            "estimate": 1.4080769792368386e-06
+          },
+          "sha256": "c1a1819302f0edd79e39fa94c6192163d8f83271c2b6e9837d7d86364c016ed3"
+        },
+        "observations": {
+          "rows": 179,
+          "max_abs": {
+            "response": 0,
+            "marginal": 1.945556125093617e-07,
+            "fitted": 2.107222503155981e-07,
+            "residual": 2.107222503155981e-07
+          },
+          "sha256": "f8744cfe577efbdba96d9511ec9ce9fa28f6e68ee8cc9c964c10e53c259d3d66"
+        }
+      },
+      "Fig3g-ML-profile": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 4.774847184307873e-12,
+            "AIC": 9.549694368615746e-12,
+            "BIC": 9.549694368615746e-12,
+            "sigma": 3.0039161158512684e-09
+          },
+          "sha256": "734bd741101ec37cee22a61b735644fc11a04d3692747db4904de7ed94a5eef2"
+        },
+        "fixed": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.275947540488545e-09,
+            "std_error": 3.983664238760287e-09,
+            "statistic": 3.902984119008579e-06,
+            "p_value": 4.956223853547215e-08
+          },
+          "sha256": "814fd14e9629830474a033845655b244109bd3089c78696683b34d9c6a497783"
+        },
+        "coefficients": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.275947540488545e-09
+          },
+          "sha256": "9c799d02350f09b84549d2842105e429b4146f6ab5bc8d6478986b16cb48d505"
+        },
+        "covariance": {
+          "rows": 25,
+          "max_abs": {
+            "covariance": 1.5526204562472945e-10
+          },
+          "sha256": "ca1efc0c8d92138f85fe9fa4e6ae9d8aa7d52a5fc1d2c2d20eca4b5a3f643ed4"
+        },
+        "random": {
+          "rows": 4,
+          "max_abs": {
+            "covariance": 1.0046203451352653e-06
+          },
+          "sha256": "d7afbfcb5373c97d290a3d737c75d58c0dea9eaafa689b6ab61cf8badce5c0d2"
+        },
+        "variance": {
+          "rows": 3,
+          "max_abs": {
+            "variance": 1.0046203451352653e-06,
+            "std_dev": 4.569768659035134e-07
+          },
+          "sha256": "b1fedb496dc5be76ac79b02f986cf05a59d8c24668b53522f05da929ca85137d"
+        },
+        "subjects": {
+          "rows": 94,
+          "max_abs": {
+            "estimate": 1.4080769792368386e-06
+          },
+          "sha256": "c1a1819302f0edd79e39fa94c6192163d8f83271c2b6e9837d7d86364c016ed3"
+        },
+        "observations": {
+          "rows": 179,
+          "max_abs": {
+            "response": 0,
+            "marginal": 1.945556125093617e-07,
+            "fitted": 2.107222503155981e-07,
+            "residual": 2.107222503155981e-07
+          },
+          "sha256": "f8744cfe577efbdba96d9511ec9ce9fa28f6e68ee8cc9c964c10e53c259d3d66"
+        },
+        "contrasts": {
+          "rows": 20,
+          "max_abs": {},
+          "sha256": "7f7ef93691935b6ebdad3c1d67a3d95719c80625c96d0fab78ea49d5556f208c"
+        }
+      },
+      "Fig3g-REML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 1.7337242752546445e-12,
+            "AIC": 3.467448550509289e-12,
+            "BIC": 3.467448550509289e-12,
+            "sigma": 1.976103358725112e-08
+          },
+          "sha256": "ab1cfd18cea6268dd7afa358ead027d24a1117045809c1415567e7ef2602ba9b"
+        },
+        "fixed": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.0808147416804275e-09,
+            "std_error": 1.6629919247224123e-09,
+            "statistic": 1.3536182947859743e-06,
+            "p_value": 2.267743448580717e-08
+          },
+          "sha256": "7c48365ef17a22fda70583c086ee7943b19d5f73d6b51afa7d0d5af4b3873dd5"
+        },
+        "coefficients": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.0808147416804275e-09
+          },
+          "sha256": "12cfb64b6dd5cd8bd9db67d2d01ec2f422a7948f4196d7c81bd1aa21bc272ef6"
+        },
+        "covariance": {
+          "rows": 25,
+          "max_abs": {
+            "covariance": 6.842387496441144e-11
+          },
+          "sha256": "6a9707318733796770b5380220a77dcbb3a4ae46c45f3af3227756d44282935a"
+        },
+        "random": {
+          "rows": 4,
+          "max_abs": {
+            "covariance": 4.460212545964737e-07
+          },
+          "sha256": "21808ecf20378dbc2da0671c3d2b15e171de4ade2f229a4030a6a5245a763940"
+        },
+        "variance": {
+          "rows": 3,
+          "max_abs": {
+            "variance": 4.460212545964737e-07,
+            "std_dev": 1.97232055576535e-07
+          },
+          "sha256": "a3fe21483078652d4bdbac6978fdea670905bc8d16ef651f4d7d9681fb18aaeb"
+        },
+        "subjects": {
+          "rows": 94,
+          "max_abs": {
+            "estimate": 5.509246836510329e-07
+          },
+          "sha256": "61aa08b01040c38aad2b97781a023dc312928b7ce1d19683db602b50c20e5e12"
+        },
+        "observations": {
+          "rows": 179,
+          "max_abs": {
+            "response": 0,
+            "marginal": 1.8567707016359236e-07,
+            "fitted": 1.4173659845795328e-07,
+            "residual": 1.4173659845795328e-07
+          },
+          "sha256": "3b3872fe365a9c5b48a333f9183e161a6b678c9f56ca2cbbeabc3bd71e0be8c0"
+        }
+      },
+      "Fig3g-REML-profile": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 1.7337242752546445e-12,
+            "AIC": 3.467448550509289e-12,
+            "BIC": 3.467448550509289e-12,
+            "sigma": 1.976103358725112e-08
+          },
+          "sha256": "88611cac539cf58fc0081383081f13e4533813ec0046f81eff4fc01da197d7ec"
+        },
+        "fixed": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.0808147416804275e-09,
+            "std_error": 1.6629919247224123e-09,
+            "statistic": 1.3536182947859743e-06,
+            "p_value": 2.267743448580717e-08
+          },
+          "sha256": "7c48365ef17a22fda70583c086ee7943b19d5f73d6b51afa7d0d5af4b3873dd5"
+        },
+        "coefficients": {
+          "rows": 5,
+          "max_abs": {
+            "estimate": 4.0808147416804275e-09
+          },
+          "sha256": "12cfb64b6dd5cd8bd9db67d2d01ec2f422a7948f4196d7c81bd1aa21bc272ef6"
+        },
+        "covariance": {
+          "rows": 25,
+          "max_abs": {
+            "covariance": 6.842387496441144e-11
+          },
+          "sha256": "6a9707318733796770b5380220a77dcbb3a4ae46c45f3af3227756d44282935a"
+        },
+        "random": {
+          "rows": 4,
+          "max_abs": {
+            "covariance": 4.460212545964737e-07
+          },
+          "sha256": "21808ecf20378dbc2da0671c3d2b15e171de4ade2f229a4030a6a5245a763940"
+        },
+        "variance": {
+          "rows": 3,
+          "max_abs": {
+            "variance": 4.460212545964737e-07,
+            "std_dev": 1.97232055576535e-07
+          },
+          "sha256": "a3fe21483078652d4bdbac6978fdea670905bc8d16ef651f4d7d9681fb18aaeb"
+        },
+        "subjects": {
+          "rows": 94,
+          "max_abs": {
+            "estimate": 5.509246836510329e-07
+          },
+          "sha256": "61aa08b01040c38aad2b97781a023dc312928b7ce1d19683db602b50c20e5e12"
+        },
+        "observations": {
+          "rows": 179,
+          "max_abs": {
+            "response": 0,
+            "marginal": 1.8567707016359236e-07,
+            "fitted": 1.4173659845795328e-07,
+            "residual": 1.4173659845795328e-07
+          },
+          "sha256": "3b3872fe365a9c5b48a333f9183e161a6b678c9f56ca2cbbeabc3bd71e0be8c0"
+        },
+        "contrasts": {
+          "rows": 20,
+          "max_abs": {},
+          "sha256": "7f7ef93691935b6ebdad3c1d67a3d95719c80625c96d0fab78ea49d5556f208c"
+        }
+      },
+      "Fig4a-ML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 4.263256414560601e-13,
+            "AIC": 8.526512829121202e-13,
+            "BIC": 8.526512829121202e-13,
+            "sigma": 6.206455238633168e-09
+          },
+          "sha256": "a2493691fac2635f77b5b834598eaef89040584ca1ed0d045284645b200350fb"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 4.707351175525787e-11,
+            "std_error": 2.5756826532719046e-10,
+            "statistic": 7.222780773474824e-07,
+            "p_value": 9.427814162731322e-25
+          },
+          "sha256": "57eec8dce4e80a3654ad07fd43150e0c95eeda5ead103c0a7ef7eabe863f10fa"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 4.707351175525787e-11
+          },
+          "sha256": "2599a5efcc59beb5fcf979d58dc0562a348a84b8c0f3e1b75f1f88160db99242"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 3.9762944456164795e-12
+          },
+          "sha256": "adab695ebb40a9d4b38fa90d6561196242abbd15fc1ad07048750de1ad8f5b6a"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 1.7210680715870966e-11
+          },
+          "sha256": "e322f40c822ccac447af32eae30b01a3279a41675e47cdeed57b5f99642a83a0"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 4.499474987040841e-09,
+            "std_dev": 6.206455238633168e-09
+          },
+          "sha256": "252f107e101eec20a52ab84cb60935aadd4110700ac9d7623cc896b85f8e87fa"
+        },
+        "subjects": {
+          "rows": 19,
+          "max_abs": {
+            "estimate": 4.967099474784131e-10
+          },
+          "sha256": "b2ef45718b61f20196857a7bfa4b33c18a73d547ae9a3d858a1024ca05281302"
+        },
+        "observations": {
+          "rows": 54,
+          "max_abs": {
+            "response": 0,
+            "marginal": 2.259527676073958e-09,
+            "fitted": 2.1207554823376995e-08,
+            "residual": 2.1207554823376995e-08
+          },
+          "sha256": "bbb70229ef4c69627aa9429dda0c0501df9f3c3c5d748fdb40e2956fcfa79a76"
+        }
+      },
+      "Fig4a-ML-profile": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 3.055333763768431e-13,
+            "AIC": 6.110667527536862e-13,
+            "BIC": 6.110667527536862e-13,
+            "sigma": 1.1036014879728384e-08
+          },
+          "sha256": "5f5695b89a571e71c3f4bafadfb8a0bf4cee42f3389864c1973602432e6f40be"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 8.370382165168166e-11,
+            "std_error": 4.5799547140901176e-10,
+            "statistic": 1.284320031658126e-06,
+            "p_value": 1.6764090247829605e-24
+          },
+          "sha256": "bd623a2a9c0814e274c733979aee68eb9f1292e098e0ce830abf1f05f313fc77"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 8.370382165168166e-11
+          },
+          "sha256": "14778f5ad7fab7354d478d727879b2472418d05c3549cf0b35849bbc108f7b96"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 7.070455183247511e-12
+          },
+          "sha256": "ab27af062bec8c602068dac4e815b06a3f0fa7e2ff504d271adecb0d9be85a36"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 3.060320212847599e-11
+          },
+          "sha256": "f695b7e3a17b79a7d33661a325f242f060af650ffb43de5319f229fe37c15373"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 8.000746093417277e-09,
+            "std_dev": 1.1036014879728384e-08
+          },
+          "sha256": "4af7a9192eb9a755140c11d099dadf4a84b223e700fa76658ee7d9b2b89fbede"
+        },
+        "subjects": {
+          "rows": 19,
+          "max_abs": {
+            "estimate": 8.832255551927126e-10
+          },
+          "sha256": "058f79e2aae0e54df7ed143498b9a2ce2fd617cdca25a42a6b6df74dfa62417f"
+        },
+        "observations": {
+          "rows": 54,
+          "max_abs": {
+            "response": 8.881784197001252e-16,
+            "marginal": 4.01778343928072e-09,
+            "fitted": 3.771024470466955e-08,
+            "residual": 3.771024470466955e-08
+          },
+          "sha256": "99db8f3588dc0f506576eae06597ade86867bdeb96a6fc9e9aaa18097b3cdf40"
+        },
+        "contrasts": {
+          "rows": 12,
+          "max_abs": {},
+          "sha256": "9cf6cbea44f4d8ea39da0e4a9fde84cd6549f6dc2d3169aa72a2ea79ea7f18ed"
+        }
+      },
+      "Fig4a-REML-design": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 2.6290081223123707e-13,
+            "AIC": 5.258016244624741e-13,
+            "BIC": 5.400124791776761e-13,
+            "sigma": 4.412787912855265e-09
+          },
+          "sha256": "ece4e14f5844ef9018aa2ac751564ec85177d68251610222c96b05564fc2672e"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 2.963723710891486e-11,
+            "std_error": 2.518075782609319e-10,
+            "statistic": 6.063505821884974e-07,
+            "p_value": 7.640324983112463e-24
+          },
+          "sha256": "c981b1ea4b15921711f1037e22204c875c87c237ea25a8f9fd11eed0ed2a44ff"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 2.963723710891486e-11
+          },
+          "sha256": "51edb4ab4567cd93aaf75498bd3f6d6a63497c7a5948fc6a433c9387f7a2f50c"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 4.534828648662323e-12
+          },
+          "sha256": "ce27a8543937d9088607636762d08722768ae5650c0c46e1796b27c858454526"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 1.9077042950985806e-11
+          },
+          "sha256": "e2b1e4eec70ee1daf0d4e49f499d1360c4ebcf814627de10acc6a9d00cb41fda"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 3.201058307311655e-09,
+            "std_dev": 4.412787912855265e-09
+          },
+          "sha256": "8ae386398298a636a10fe7fdafb69a9afbec8f9dc68b0e6201d07bb244b1811c"
+        },
+        "subjects": {
+          "rows": 19,
+          "max_abs": {
+            "estimate": 3.2980700115370354e-10
+          },
+          "sha256": "6a4f52ed2e33e55a60355e0f7e5c44378af8072b998b72232cdd679f245ea08b"
+        },
+        "observations": {
+          "rows": 54,
+          "max_abs": {
+            "response": 0,
+            "marginal": 1.422588269406333e-09,
+            "fitted": 1.4018324279163608e-08,
+            "residual": 1.4018324279163608e-08
+          },
+          "sha256": "1738f0b375ae4b4b5024d6be6bdcf9c24fcdc7ae93f53fbaa9f6cacbcee0af0b"
+        }
+      },
+      "Fig4a-REML-profile": {
+        "fit": {
+          "rows": 1,
+          "max_abs": {
+            "logLik": 3.979039320256561e-13,
+            "AIC": 7.958078640513122e-13,
+            "BIC": 7.958078640513122e-13,
+            "sigma": 6.1075320911818665e-09
+          },
+          "sha256": "1d5b8c29ab99895c967ec2909ab21bea38ec7634f94bc2c188ad1295e0d96593"
+        },
+        "fixed": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 4.101954886870374e-11,
+            "std_error": 3.48514975559433e-10,
+            "statistic": 8.392211974239672e-07,
+            "p_value": 1.0574614425935121e-23
+          },
+          "sha256": "6c7bbbbc11fe71f3b34b79c81e837b90ce25c1db801c42ca1066d94aea48b596"
+        },
+        "coefficients": {
+          "rows": 4,
+          "max_abs": {
+            "estimate": 4.101954886870374e-11
+          },
+          "sha256": "4c22f4dc020b90472cfa73408fef4d0e7f959937304ece5d89bb6146fc6a6fda"
+        },
+        "covariance": {
+          "rows": 16,
+          "max_abs": {
+            "covariance": 6.27644216168264e-12
+          },
+          "sha256": "5c7f7058a2d34a2f434e39300a9c703593a065695a7b660f27ed82c9c1d65e53"
+        },
+        "random": {
+          "rows": 1,
+          "max_abs": {
+            "covariance": 2.6403634487137673e-11
+          },
+          "sha256": "cb6c86b36f78c046aa72a0913ecb3590f239e23c7e0f0b9da2c96b7cc5e6690d"
+        },
+        "variance": {
+          "rows": 2,
+          "max_abs": {
+            "variance": 4.43043415843114e-09,
+            "std_dev": 6.1075320911818665e-09
+          },
+          "sha256": "f2156b27a3f0c92071f8cc5a3df25d27493686ff9f909a6646473ad0a4cf2ef7"
+        },
+        "subjects": {
+          "rows": 19,
+          "max_abs": {
+            "estimate": 4.5647020191497134e-10
+          },
+          "sha256": "0cbcea327a688655a2acbe9c89363b38c5dd4791bd66510911f1f3b6f1bf7736"
+        },
+        "observations": {
+          "rows": 54,
+          "max_abs": {
+            "response": 8.881784197001252e-16,
+            "marginal": 1.9689387897869892e-09,
+            "fitted": 1.940209948259053e-08,
+            "residual": 1.940209948259053e-08
+          },
+          "sha256": "9f7aef356a962b1b631ee82f1c595adcfe0dd58bfc6ab943be9a0bb1e7d95e49"
+        },
+        "contrasts": {
+          "rows": 12,
+          "max_abs": {},
+          "sha256": "9cf6cbea44f4d8ea39da0e4a9fde84cd6549f6dc2d3169aa72a2ea79ea7f18ed"
+        }
+      }
+    },
+    "study": "P155",
+    "bootstrap_reproduced": false,
+    "lag_search_reproduced": false
+  },
+  "reports": {
+    "Fig2f-ML-design": {
+      "fit": {
+        "model": "design",
+        "method": "ML",
+        "n": "86",
+        "subjects": "26",
+        "df": "6",
+        "logLik": "-112.51120261609532",
+        "AIC": "237.02240523219064",
+        "BIC": "251.74848900971168",
+        "sigma": "0.6348301337087724"
+      },
+      "summary": [
+        {
+          "term": "intercept",
+          "estimate": "-2.012935704891231",
+          "std_error": "0.5602736607742353",
+          "df": "58",
+          "statistic": "-3.5927723286323676",
+          "p_value": "6.752396772167381E-4"
+        },
+        {
+          "term": "ko",
+          "estimate": "-0.7935034088478623",
+          "std_error": "0.9132629947309827",
+          "df": "24",
+          "statistic": "-0.8688662668102547",
+          "p_value": "0.39352648918232913"
+        },
+        {
+          "term": "day",
+          "estimate": "0.2454481504632916",
+          "std_error": "0.012700363447987044",
+          "df": "58",
+          "statistic": "19.326072948108752",
+          "p_value": "5.9379399021430756E-27"
+        },
+        {
+          "term": "ko_day",
+          "estimate": "-0.04034759909761134",
+          "std_error": "0.018692207422111723",
+          "df": "58",
+          "statistic": "-2.158525110837505",
+          "p_value": "0.03503791537767503"
+        }
+      ]
+    },
+    "Fig2f-ML-profile": {
+      "fit": {
+        "model": "Fig2f",
+        "method": "ML",
+        "n": "86",
+        "subjects": "26",
+        "df": "6",
+        "logLik": "-112.51120261609532",
+        "AIC": "237.02240523219064",
+        "BIC": "251.74848900971168",
+        "sigma": "0.6348301337087724"
+      },
+      "summary": [
+        {
+          "term": "intercept",
+          "estimate": "-2.012935704891231",
+          "std_error": "0.5602736607742353",
+          "df": "58",
+          "statistic": "-3.5927723286323676",
+          "p_value": "6.752396772167381E-4"
+        },
+        {
+          "term": "ko",
+          "estimate": "-0.7935034088478623",
+          "std_error": "0.9132629947309827",
+          "df": "24",
+          "statistic": "-0.8688662668102547",
+          "p_value": "0.39352648918232913"
+        },
+        {
+          "term": "day",
+          "estimate": "0.2454481504632916",
+          "std_error": "0.012700363447987044",
+          "df": "58",
+          "statistic": "19.326072948108752",
+          "p_value": "5.9379399021430756E-27"
+        },
+        {
+          "term": "ko_day",
+          "estimate": "-0.04034759909761134",
+          "std_error": "0.018692207422111723",
+          "df": "58",
+          "statistic": "-2.158525110837505",
+          "p_value": "0.03503791537767503"
+        }
+      ],
+      "lrt": {
+        "reduced": "Fig2f_null",
+        "full": "Fig2f",
+        "df": "2",
+        "statistic": "24.07875398903184",
+        "p_value": "5.906973271613549E-6"
+      },
+      "ml_only": [
+        {
+          "model": "Fig2f_null",
+          "method": "ML",
+          "df": "4",
+          "logLik": "-124.55057961061124"
+        },
+        {
+          "model": "Fig2f",
+          "method": "ML",
+          "df": "6",
+          "logLik": "-112.51120261609532"
+        }
+      ]
+    },
+    "Fig2f-REML-design": {
+      "fit": {
+        "model": "design",
+        "method": "REML",
+        "n": "86",
+        "subjects": "26",
+        "df": "6",
+        "logLik": "-119.79101740721094",
+        "AIC": "251.5820348144219",
+        "BIC": "266.0223502980074",
+        "sigma": "0.6449310480329661"
+      },
+      "summary": [
+        {
+          "term": "intercept",
+          "estimate": "-2.016787805479182",
+          "std_error": "0.5611775602322476",
+          "df": "58",
+          "statistic": "-3.5938496982033974",
+          "p_value": "6.72962757730777E-4"
+        },
+        {
+          "term": "ko",
+          "estimate": "-0.8119187120956968",
+          "std_error": "0.9131745745589749",
+          "df": "24",
+          "statistic": "-0.8891166428804914",
+          "p_value": "0.38276581880395744"
+        },
+        {
+          "term": "day",
+          "estimate": "0.24555507757109016",
+          "std_error": "0.012607856805879537",
+          "df": "58",
+          "statistic": "19.47635362233637",
+          "p_value": "4.019211015388744E-27"
+        },
+        {
+          "term": "ko_day",
+          "estimate": "-0.039959797051165445",
+          "std_error": "0.018566397162175542",
+          "df": "58",
+          "statistic": "-2.152264475553377",
+          "p_value": "0.03555020663205935"
+        }
+      ]
+    },
+    "Fig2f-REML-profile": {
+      "fit": {
+        "model": "Fig2f",
+        "method": "REML",
+        "n": "86",
+        "subjects": "26",
+        "df": "6",
+        "logLik": "-119.79101740721094",
+        "AIC": "251.5820348144219",
+        "BIC": "266.0223502980074",
+        "sigma": "0.6449310480329661"
+      },
+      "summary": [
+        {
+          "term": "intercept",
+          "estimate": "-2.016787805479182",
+          "std_error": "0.5611775602322476",
+          "df": "58",
+          "statistic": "-3.5938496982033974",
+          "p_value": "6.72962757730777E-4"
+        },
+        {
+          "term": "ko",
+          "estimate": "-0.8119187120956968",
+          "std_error": "0.9131745745589749",
+          "df": "24",
+          "statistic": "-0.8891166428804914",
+          "p_value": "0.38276581880395744"
+        },
+        {
+          "term": "day",
+          "estimate": "0.24555507757109016",
+          "std_error": "0.012607856805879537",
+          "df": "58",
+          "statistic": "19.47635362233637",
+          "p_value": "4.019211015388744E-27"
+        },
+        {
+          "term": "ko_day",
+          "estimate": "-0.039959797051165445",
+          "std_error": "0.018566397162175542",
+          "df": "58",
+          "statistic": "-2.152264475553377",
+          "p_value": "0.03555020663205935"
+        }
+      ],
+      "lrt": {
+        "reduced": "Fig2f_null",
+        "full": "Fig2f",
+        "df": "2",
+        "statistic": "24.07875398903184",
+        "p_value": "5.906973271613549E-6"
+      },
+      "ml_only": [
+        {
+          "model": "Fig2f_null",
+          "method": "ML",
+          "df": "4",
+          "logLik": "-124.55057961061124"
+        },
+        {
+          "model": "Fig2f",
+          "method": "ML",
+          "df": "6",
+          "logLik": "-112.51120261609532"
+        }
+      ]
+    },
+    "Fig2f_null-ML-design": {
+      "fit": {
+        "model": "design",
+        "method": "ML",
+        "n": "86",
+        "subjects": "26",
+        "df": "4",
+        "logLik": "-124.55057961061124",
+        "AIC": "257.1011592212225",
+        "BIC": "266.9185484062365",
+        "sigma": "0.6516374286590757"
+      },
+      "summary": [
+        {
+          "term": "intercept",
+          "estimate": "-2.477324311257724",
+          "std_error": "0.5176575988456211",
+          "df": "59",
+          "statistic": "-4.785642704332301",
+          "p_value": "1.1816906144883973E-5"
+        },
+        {
+          "term": "day",
+          "estimate": "0.22463920375649302",
+          "std_error": "0.009455961371478798",
+          "df": "59",
+          "statistic": "23.75635801919125",
+          "p_value": "6.772769420277379E-32"
+        }
+      ]
+    },
+    "Fig2f_null-REML-design": {
+      "fit": {
+        "model": "design",
+        "method": "REML",
+        "n": "86",
+        "subjects": "26",
+        "df": "4",
+        "logLik": "-128.4700381110792",
+        "AIC": "264.9400762221584",
+        "BIC": "274.6633434175316",
+        "sigma": "0.6567376779717725"
+      },
+      "summary": [
+        {
+          "term": "intercept",
+          "estimate": "-2.4859075211739836",
+          "std_error": "0.5187098943468954",
+          "df": "59",
+          "statistic": "-4.792481401003494",
+          "p_value": "1.153079046306948E-5"
+        },
+        {
+          "term": "day",
+          "estimate": "0.2248439586177925",
+          "std_error": "0.009423854277081844",
+          "df": "59",
+          "statistic": "23.859023283562152",
+          "p_value": "5.3767306239188E-32"
+        }
+      ]
+    },
+    "Fig3g-ML-design": {
+      "fit": {
+        "model": "design",
+        "method": "ML",
+        "n": "179",
+        "subjects": "47",
+        "df": "9",
+        "logLik": "-201.50884766851277",
+        "AIC": "421.01769533702554",
+        "BIC": "449.7041675895923",
+        "sigma": "0.4270012195514004"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.3435286407827629",
+          "std_error": "0.015848692849733538",
+          "df": "128",
+          "statistic": "21.6755188607582",
+          "p_value": "1.1467070010647642E-44"
+        },
+        {
+          "term": "x2",
+          "estimate": "-0.02060497882016415",
+          "std_error": "0.020047323876693945",
+          "df": "128",
+          "statistic": "-1.0278169269325024",
+          "p_value": "0.3059743102194575"
+        },
+        {
+          "term": "x3",
+          "estimate": "-0.19237128806346318",
+          "std_error": "0.02017883106023248",
+          "df": "128",
+          "statistic": "-9.533321701799652",
+          "p_value": "1.3227464591528913E-16"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.16796770744987036",
+          "std_error": "0.021982755062795623",
+          "df": "128",
+          "statistic": "7.640885183411097",
+          "p_value": "4.445489814314494E-12"
+        },
+        {
+          "term": "x5",
+          "estimate": "0.09068205352669624",
+          "std_error": "0.01591984150967082",
+          "df": "128",
+          "statistic": "5.696165597604074",
+          "p_value": "7.990784602645358E-8"
+        }
+      ]
+    },
+    "Fig3g-ML-profile": {
+      "fit": {
+        "model": "Fig3g",
+        "method": "ML",
+        "n": "179",
+        "subjects": "47",
+        "df": "9",
+        "logLik": "-201.50884766851277",
+        "AIC": "421.01769533702554",
+        "BIC": "449.7041675895923",
+        "sigma": "0.4270012195514004"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.3435286407827629",
+          "std_error": "0.015848692849733538",
+          "df": "128",
+          "statistic": "21.6755188607582",
+          "p_value": "1.1467070010647642E-44"
+        },
+        {
+          "term": "x2",
+          "estimate": "-0.02060497882016415",
+          "std_error": "0.020047323876693945",
+          "df": "128",
+          "statistic": "-1.0278169269325024",
+          "p_value": "0.3059743102194575"
+        },
+        {
+          "term": "x3",
+          "estimate": "-0.19237128806346318",
+          "std_error": "0.02017883106023248",
+          "df": "128",
+          "statistic": "-9.533321701799652",
+          "p_value": "1.3227464591528913E-16"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.16796770744987036",
+          "std_error": "0.021982755062795623",
+          "df": "128",
+          "statistic": "7.640885183411097",
+          "p_value": "4.445489814314494E-12"
+        },
+        {
+          "term": "x5",
+          "estimate": "0.09068205352669624",
+          "std_error": "0.01591984150967082",
+          "df": "128",
+          "statistic": "5.696165597604074",
+          "p_value": "7.990784602645358E-8"
+        }
+      ]
+    },
+    "Fig3g-REML-design": {
+      "fit": {
+        "model": "design",
+        "method": "REML",
+        "n": "179",
+        "subjects": "47",
+        "df": "9",
+        "logLik": "-218.18769042609904",
+        "AIC": "454.3753808521981",
+        "BIC": "482.8068785451288",
+        "sigma": "0.42795691104121003"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.3442148228197172",
+          "std_error": "0.016249218081382192",
+          "df": "128",
+          "statistic": "21.1834699427234",
+          "p_value": "1.1475564913397151E-43"
+        },
+        {
+          "term": "x2",
+          "estimate": "-0.021001549555474137",
+          "std_error": "0.020572520902045744",
+          "df": "128",
+          "statistic": "-1.0208544521826555",
+          "p_value": "0.30924897495658177"
+        },
+        {
+          "term": "x3",
+          "estimate": "-0.193125705629724",
+          "std_error": "0.020560225715283036",
+          "df": "128",
+          "statistic": "-9.39317049842346",
+          "p_value": "2.910844375914111E-16"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.16834532363135052",
+          "std_error": "0.022085323344997704",
+          "df": "128",
+          "statistic": "7.622497574593152",
+          "p_value": "4.903331446260632E-12"
+        },
+        {
+          "term": "x5",
+          "estimate": "0.09103710730274994",
+          "std_error": "0.015941375044770695",
+          "df": "128",
+          "statistic": "5.710743712325692",
+          "p_value": "7.463984937666498E-8"
+        }
+      ]
+    },
+    "Fig3g-REML-profile": {
+      "fit": {
+        "model": "Fig3g",
+        "method": "REML",
+        "n": "179",
+        "subjects": "47",
+        "df": "9",
+        "logLik": "-218.18769042609904",
+        "AIC": "454.3753808521981",
+        "BIC": "482.8068785451288",
+        "sigma": "0.42795691104121003"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.3442148228197172",
+          "std_error": "0.016249218081382192",
+          "df": "128",
+          "statistic": "21.1834699427234",
+          "p_value": "1.1475564913397151E-43"
+        },
+        {
+          "term": "x2",
+          "estimate": "-0.021001549555474137",
+          "std_error": "0.020572520902045744",
+          "df": "128",
+          "statistic": "-1.0208544521826555",
+          "p_value": "0.30924897495658177"
+        },
+        {
+          "term": "x3",
+          "estimate": "-0.193125705629724",
+          "std_error": "0.020560225715283036",
+          "df": "128",
+          "statistic": "-9.39317049842346",
+          "p_value": "2.910844375914111E-16"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.16834532363135052",
+          "std_error": "0.022085323344997704",
+          "df": "128",
+          "statistic": "7.622497574593152",
+          "p_value": "4.903331446260632E-12"
+        },
+        {
+          "term": "x5",
+          "estimate": "0.09103710730274994",
+          "std_error": "0.015941375044770695",
+          "df": "128",
+          "statistic": "5.710743712325692",
+          "p_value": "7.463984937666498E-8"
+        }
+      ]
+    },
+    "Fig4a-ML-design": {
+      "fit": {
+        "model": "design",
+        "method": "ML",
+        "n": "54",
+        "subjects": "19",
+        "df": "6",
+        "logLik": "-41.100907409387474",
+        "AIC": "94.20181481877495",
+        "BIC": "106.13571909816059",
+        "sigma": "0.36248347598699787"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.17110693582967512",
+          "std_error": "0.008336426990550662",
+          "df": "32",
+          "statistic": "20.52521254293054",
+          "p_value": "5.512812474652667E-20"
+        },
+        {
+          "term": "x2",
+          "estimate": "0.17441308666550956",
+          "std_error": "0.007438272278105525",
+          "df": "32",
+          "statistic": "23.448064301019556",
+          "p_value": "1.0078517692521781E-21"
+        },
+        {
+          "term": "x3",
+          "estimate": "0.13847452142326722",
+          "std_error": "0.007200365175976318",
+          "df": "32",
+          "statistic": "19.231597014729335",
+          "p_value": "3.8035955289029127E-19"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.13939421272113736",
+          "std_error": "0.007505918690900081",
+          "df": "32",
+          "statistic": "18.57123937275448",
+          "p_value": "1.0641689983414552E-18"
+        }
+      ]
+    },
+    "Fig4a-ML-profile": {
+      "fit": {
+        "model": "Fig4a",
+        "method": "ML",
+        "n": "54",
+        "subjects": "19",
+        "df": "6",
+        "logLik": "-41.100907409387595",
+        "AIC": "94.20181481877519",
+        "BIC": "106.13571909816083",
+        "sigma": "0.36248347115743823"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.17110693585031614",
+          "std_error": "0.008336427190977868",
+          "df": "32",
+          "statistic": "20.525212051932428",
+          "p_value": "5.512816405492517E-20"
+        },
+        {
+          "term": "x2",
+          "estimate": "0.17441308670213987",
+          "std_error": "0.0074382724579605194",
+          "df": "32",
+          "statistic": "23.448063738977602",
+          "p_value": "1.0078525010322032E-21"
+        },
+        {
+          "term": "x3",
+          "estimate": "0.13847452142019123",
+          "std_error": "0.007200365367900146",
+          "df": "32",
+          "statistic": "19.23159650168902",
+          "p_value": "3.8035985248997363E-19"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.13939421275350056",
+          "std_error": "0.007505918868870774",
+          "df": "32",
+          "statistic": "18.571238936728832",
+          "p_value": "1.0641697319690637E-18"
+        }
+      ]
+    },
+    "Fig4a-REML-design": {
+      "fit": {
+        "model": "design",
+        "method": "REML",
+        "n": "54",
+        "subjects": "19",
+        "df": "6",
+        "logLik": "-56.86778268035047",
+        "AIC": "125.73556536070095",
+        "BIC": "137.2077033932698",
+        "sigma": "0.36270248558740426"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.17116247226594716",
+          "std_error": "0.009004551683305018",
+          "df": "32",
+          "statistic": "19.008439096783988",
+          "p_value": "5.3669185926742035E-19"
+        },
+        {
+          "term": "x2",
+          "estimate": "0.17451115688324795",
+          "std_error": "0.008037648560061748",
+          "df": "32",
+          "statistic": "21.71171774670219",
+          "p_value": "1.0260720390854878E-20"
+        },
+        {
+          "term": "x3",
+          "estimate": "0.13846623681883688",
+          "std_error": "0.007833494754241043",
+          "df": "32",
+          "statistic": "17.676176618854754",
+          "p_value": "4.51110860691657E-18"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.1394845792171827",
+          "std_error": "0.00809941744822229",
+          "df": "32",
+          "statistic": "17.22155699578093",
+          "p_value": "9.615079402063452E-18"
+        }
+      ]
+    },
+    "Fig4a-REML-profile": {
+      "fit": {
+        "model": "Fig4a",
+        "method": "REML",
+        "n": "54",
+        "subjects": "19",
+        "df": "6",
+        "logLik": "-56.86778268035034",
+        "AIC": "125.73556536070068",
+        "BIC": "137.20770339326955",
+        "sigma": "0.3627024838926601"
+      },
+      "summary": [
+        {
+          "term": "x1",
+          "estimate": "0.1711624722724259",
+          "std_error": "0.009004551780012415",
+          "df": "32",
+          "statistic": "19.00843889335599",
+          "p_value": "5.366920285490522E-19"
+        },
+        {
+          "term": "x2",
+          "estimate": "0.17451115689463026",
+          "std_error": "0.008037648646794383",
+          "df": "32",
+          "statistic": "21.711717513831573",
+          "p_value": "1.0260723695218188E-20"
+        },
+        {
+          "term": "x3",
+          "estimate": "0.13846623681786926",
+          "std_error": "0.00783349484507912",
+          "df": "32",
+          "statistic": "17.676176413756323",
+          "p_value": "4.511110130830568E-18"
+        },
+        {
+          "term": "x4",
+          "estimate": "0.13948457922812532",
+          "std_error": "0.008099417534164693",
+          "df": "32",
+          "statistic": "17.221556814395125",
+          "p_value": "9.615082336352895E-18"
+        }
+      ]
+    }
+  },
+  "downstream_wald": {
+    "Fig3g": [
+      {
+        "id": "K1",
+        "prior_label": "author_K1",
+        "unadjusted": {
+          "estimate": -0.193125705629724,
+          "std_error": 0.020560225715283036,
+          "statistic": -9.39317049842346
+        },
+        "absolute_differences_vs_prior": {
+          "estimate": 4.015308002758289e-09,
+          "std_error": 8.018835630230203e-10,
+          "statistic": 1.7105462113420344e-07
+        }
+      },
+      {
+        "id": "K2",
+        "prior_label": "author_K2",
+        "unadjusted": {
+          "estimate": -0.10208859832697406,
+          "std_error": 0.020848144764816116,
+          "statistic": -4.896771366402899
+        },
+        "absolute_differences_vs_prior": {
+          "estimate": 2.0767989411529797e-09,
+          "std_error": 2.3694814860197866e-09,
+          "statistic": 4.5692357897308966e-07
+        }
+      },
+      {
+        "id": "K3",
+        "prior_label": "author_K3",
+        "unadjusted": {
+          "estimate": -0.08108704877149993,
+          "std_error": 0.018160384904709552,
+          "statistic": -4.4650512198379415
+        },
+        "absolute_differences_vs_prior": {
+          "estimate": 6.116201295425228e-10,
+          "std_error": 2.402626948089237e-09,
+          "statistic": 6.244069616911929e-07
+        }
+      },
+      {
+        "id": "K4",
+        "prior_label": "author_K4",
+        "unadjusted": {
+          "estimate": -0.07730821632860058,
+          "std_error": 0.02300814610931982,
+          "statistic": -3.3600367435638647
+        },
+        "absolute_differences_vs_prior": {
+          "estimate": 9.778907267277148e-10,
+          "std_error": 3.0224054786698318e-09,
+          "statistic": 3.988805348242863e-07
+        }
+      }
+    ],
+    "Fig4a": [
+      {
+        "id": "K1",
+        "prior_label": "Cas-9-FOXA1 vs Cas-9",
+        "unadjusted": {
+          "estimate": 0.003348684622204362,
+          "std_error": 0.012070035150248749,
+          "statistic": 0.27743785171457014
+        },
+        "absolute_differences_vs_prior": {
+          "estimate": 1.767136220340304e-11,
+          "std_error": 4.681454494892545e-10,
+          "statistic": 9.296567848871007e-09
+        }
+      },
+      {
+        "id": "K2",
+        "prior_label": "HNF4G-EV vs Cas-9",
+        "unadjusted": {
+          "estimate": -0.03269623545455663,
+          "std_error": 0.01193505736252683,
+          "statistic": -2.7395122169429063
+        },
+        "absolute_differences_vs_prior": {
+          "estimate": 2.6835533795122046e-11,
+          "std_error": 4.778040307157339e-10,
+          "statistic": 1.0742423395271317e-07
+        }
+      },
+      {
+        "id": "K3",
+        "prior_label": "HNF4G+FOXA1 vs Cas-9",
+        "unadjusted": {
+          "estimate": -0.031677893044300576,
+          "std_error": 0.012111255804071649,
+          "statistic": -2.6155745990973847
+        },
+        "absolute_differences_vs_prior": {
+          "estimate": 1.60869234600014e-11,
+          "std_error": 4.662417483342063e-10,
+          "statistic": 1.0201889555361277e-07
+        }
+      }
+    ]
+  },
+  "tests_per_package": 818,
+  "python_tests_per_checkout": 84,
+  "matched_between_packages": true,
+  "jars": {
+    "public": "e19efebb1ccaef803a7507fee5971199f97ee67936a387650525dec5fcb74631",
+    "cumulative": "a4be9cd4a6c945eaa8726674462b0114300c8026fe568facbe97edd28c5dd329"
+  },
+  "verifier_sha256": "cff3c170813e6116d25b15fa23e1e0226afe8acea7d96524e3406ee4e50ed28d",
+  "runtime": {
+    "R": "R version 4.6.1 (2026-06-24 ucrt)",
+    "nlme": "3.1.169"
+  },
+  "scope": "Three public mouse growth data files. Eight independent R fits and six additional Java study profile checks. Figure labels differ. No re-selection of lag, iterative bootstrap, left-truncation correction or article-level rerun.",
+  "multcomp": {
+    "direct_sha256": "e335fecab18a66e5462c806b04e86e6ad5d4187330b4a6c0eb9c76629e2d1f76",
+    "sources": {
+      "zoo_1.8-13.zip": {
+        "url": "https://cran.r-project.org/bin/windows/contrib/4.3/zoo_1.8-13.zip",
+        "bytes": 1026355,
+        "sha256": "aaead568a6c191556affc74d929454bdb814c225ea5fb2eebe91cec5cb48ce64",
+        "metadata_md5": null
+      },
+      "TH.data_1.1-3.zip": {
+        "url": "https://cran.r-project.org/bin/windows/contrib/4.3/TH.data_1.1-3.zip",
+        "bytes": 8754709,
+        "sha256": "60d858cf51c27c42e0372253f109f1b638e7d7c5af349d7977e19be210653143",
+        "metadata_md5": null
+      },
+      "sandwich_3.1-1.zip": {
+        "url": "https://cran.r-project.org/bin/windows/contrib/4.3/sandwich_3.1-1.zip",
+        "bytes": 1500367,
+        "sha256": "c6f94ad5fbcfd458f497360fdd58a9dbacaaa236d7290a47b6d9a5e2e22eb577",
+        "metadata_md5": null
+      },
+      "mvtnorm_1.2-4.zip": {
+        "url": "https://cran.r-project.org/bin/windows/contrib/4.2/mvtnorm_1.2-4.zip",
+        "bytes": 752982,
+        "sha256": "93dbafe68afb10250049246a5118f6442e830ce44d9780245d12a471f6ab0a22",
+        "metadata_md5": null
+      },
+      "jsonlite_2.1.0.zip": {
+        "url": "https://cran.r-project.org/bin/windows/contrib/4.6/jsonlite_2.1.0.zip",
+        "bytes": 819278,
+        "sha256": "79d3741c71660ab4c441585162e9446eb4277a204cffc21a92340e08fe4e1f3c",
+        "metadata_md5": null
+      },
+      "multcomp_1.4-26.tar.gz": {
+        "url": "https://cran.r-project.org/src/contrib/Archive/multcomp/multcomp_1.4-26.tar.gz",
+        "bytes": 597674,
+        "sha256": "a100bbdfaffb8b9cf9a59decf80267421673c4f1eef44c0bc3f77be16b3a69ec",
+        "metadata_md5": null
+      }
+    },
+    "models": {
+      "Fig3g": {
+        "n": 4,
+        "labels": [
+          "author_K1",
+          "author_K2",
+          "author_K3",
+          "author_K4"
+        ],
+        "differences": {
+          "estimate": 4.015308002758289e-09,
+          "std_error": 3.0224054994865135e-09,
+          "statistic": 6.244069599148361e-07,
+          "p_value": 4.286546890011622e-09,
+          "lower": 8.277691004865417e-09,
+          "upper": 6.415138593951486e-09
+        },
+        "sha256": "193a74af82725bf50d5495e903ed9c265ea8aeaaddc2f21755f636b70dc7b5eb",
+        "runtime": {
+          "operation": "glht",
+          "multcomp_version": "1.4-26",
+          "input_sha256": {
+            "coefficients": "12cfb64b6dd5cd8bd9db67d2d01ec2f422a7948f4196d7c81bd1aa21bc272ef6",
+            "covariance": "6a9707318733796770b5380220a77dcbb3a4ae46c45f3af3227756d44282935a",
+            "contrasts": "7f7ef93691935b6ebdad3c1d67a3d95719c80625c96d0fab78ea49d5556f208c"
+          },
+          "n_contrasts": 4,
+          "df": 0,
+          "seed": 125,
+          "confidence": 0.95,
+          "adjustment": "single-step",
+          "alternative": "two.sided",
+          "packages": {
+            "multcomp": "1.4-26",
+            "mvtnorm": "1.2-4",
+            "TH.data": "1.1-3",
+            "sandwich": "3.1-1"
+          },
+          "integration_error": 0.000919144582238749,
+          "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
+          "coefficient_terms": [
+            "x1",
+            "x2",
+            "x3",
+            "x4",
+            "x5"
+          ],
+          "warnings": []
+        }
+      },
+      "Fig4a": {
+        "n": 3,
+        "labels": [
+          "Cas-9-FOXA1 vs Cas-9",
+          "HNF4G-EV vs Cas-9",
+          "HNF4G+FOXA1 vs Cas-9"
+        ],
+        "differences": {
+          "estimate": 2.6835499100652527e-11,
+          "std_error": 4.778039994907113e-10,
+          "statistic": 1.0742423039999949e-07,
+          "p_value": 6.800482600655133e-09,
+          "lower": 1.1441136024692433e-09,
+          "upper": 1.112404397762834e-09
+        },
+        "sha256": "b66f931e8e7bcabc39cdecb77db7b634a5384347e94314416cfb450343b799f4",
+        "runtime": {
+          "operation": "glht",
+          "multcomp_version": "1.4-26",
+          "input_sha256": {
+            "coefficients": "4c22f4dc020b90472cfa73408fef4d0e7f959937304ece5d89bb6146fc6a6fda",
+            "covariance": "5c7f7058a2d34a2f434e39300a9c703593a065695a7b660f27ed82c9c1d65e53",
+            "contrasts": "9cf6cbea44f4d8ea39da0e4a9fde84cd6549f6dc2d3169aa72a2ea79ea7f18ed"
+          },
+          "n_contrasts": 3,
+          "df": 0,
+          "seed": 125,
+          "confidence": 0.95,
+          "adjustment": "single-step",
+          "alternative": "two.sided",
+          "packages": {
+            "multcomp": "1.4-26",
+            "mvtnorm": "1.2-4",
+            "TH.data": "1.1-3",
+            "sandwich": "3.1-1"
+          },
+          "integration_error": 0.000715339048610365,
+          "r_version": "R version 4.6.1 (2026-06-24 ucrt)",
+          "coefficient_terms": [
+            "x1",
+            "x2",
+            "x3",
+            "x4"
+          ],
+          "warnings": []
+        }
+      }
+    },
+    "control_path": "docs/literature/multcomp/PUBLIC-STUDY-RESULTS.json",
+    "warning": "The temporary Windows runtime reported that jsonlite 2.1.0 was built under R 4.6.2. Both JARs completed with R 4.6.1. Review the reported integration error."
+  }
+}

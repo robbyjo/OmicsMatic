@@ -8,7 +8,75 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
+from roll_catalog import P155_MODELS, verify_p155_calls
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
+
+
+class December25RevisionSevenTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r7"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r6"
+
+    def test_nlme_adds_four_observations_to_one_paper(self):
+        self.assertEqual("20261225-r7", edition_id(self.review))
+        self.assertEqual("20261225-r6", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r6.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r7.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        for name in ("tool-uses.tsv", "implementation-status.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4384, len(uses))
+        self.assertEqual(3964, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P155", "nlme", "")] * 4,
+                         [(r["paper_id"], r["tool_id"], r["version"]) for r in uses[-4:]])
+        self.assertEqual(["article"] + ["released analysis code"] * 3, [r["evidence_kind"] for r in uses[-4:]])
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1055, len(tools))
+        self.assertEqual(538, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        nlme = tools[-1]
+        self.assertEqual(("nlme", "1", "4"), (nlme["tool_id"], nlme["papers"], nlme["observations"]))
+        self.assertEqual("native-subset-validated", nlme["project_status"])
+        self.assertEqual("published", nlme["source_publication"])
+        self.assertTrue(nlme["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/NlmeCli.java"))
+
+    def test_p155_preserves_article_and_code_locations(self):
+        article, first, second, third = self.review["additional_uses"]
+        data = (b"<article><body>" + b"<p/>" * 59 +
+                b"<p>Figs. 2c and 4e function lme of the nlme R package left truncation "
+                b"iterative bootstrap random slope model</p></body></article>")
+        verify_article_anchors(data, article)
+        for term in (b"2c", b"4e", b"nlme", b"bootstrap"):
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data.replace(term, b""), article)
+        for item, field, value in [(first, "evidence_section", "Fig2f.r#L25"),
+                                   (second, "source_url", third["source_url"]),
+                                   (third, "source_sha256", second["source_sha256"]),
+                                   (second, "use", first["use"]), (article, "version", "unreported")]:
+            records = [dict(r, **{field: value}) if r is item else r for r in self.review["additional_uses"]]
+            self.assertRaises(ValueError, build, self.previous, dict(self.review, additional_uses=records))
+        self.assertRaisesRegex(ValueError, "Incomplete", build, self.previous,
+                               dict(self.review, additional_uses=[article, first, second]))
+
+    def test_p155_expects_active_calls_at_the_reviewed_lines(self):
+        for name, (_, _, _, calls) in P155_MODELS.items():
+            lines = [""] * max(calls)
+            lines[18] = "library(nlme)"
+            for index, terms in calls.items():
+                lines[index - 1] = " ".join(terms)
+            verify_p155_calls(name, "\n".join(lines).encode())
+            for number in (19, *calls):
+                commented = lines.copy()
+                commented[number - 1] = "# " + commented[number - 1]
+                self.assertRaisesRegex(ValueError, f"line {number}", verify_p155_calls, name,
+                                       "\n".join(commented).encode())
 
 
 class December25RevisionSixTest(unittest.TestCase):

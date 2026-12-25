@@ -218,9 +218,62 @@ def verify_p032_scripts(data):
                     f"Missing P032 call or import for {key} on line {line}")
 
 
+# P155 cites different panels in the Methods and released analysis code.
+# Anchor the three published fits separately, keeping the article's own numbering.
+P155_CODE = ("https://raw.githubusercontent.com/igorchern/jclabcode/"
+             "9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/")
+P155_METHODS = "Methods / Statistical analysis / Growth curves / body paragraph 60"
+P155_MODELS = {
+    "P155-Fig2f.r": (
+        "3f0e28313faa7b47ed570f16333459f3081263bee384a4e7bd3ac7e8caa3ae5a",
+        "Fig2f.r#L25,L75-L76", "likelihood-ratio test",
+        {25: ("lme(", "volume^(1/3)", "~group*day", "random=~1|mouse"),
+         75: ("lme(", "volume^(1/3)", "~day", "random=~1|mouse"),
+         76: ("anova(", 'update(fit0,method="ML")', 'update(fit1,method="ML")')}),
+    "P155-Fig3g.r": (
+        "d765f65278e904e255024c47cdcbdb07c1d54f39861bfd6861bbf8941dc679ee",
+        "Fig3g.r#L26", "correlated random intercept",
+        {26: ("lme(", "volume^(1/3)", "~0+x1+x2+x3+x4+x5", "random=~day|mouse")}),
+    "P155-Fig4a.r": (
+        "3e79b5a81ee83c1d03a155dfd1ad3328ad612b635fc9654c2a0ca66429199d7f",
+        "Fig4a.r#L25-L32", "random slope only",
+        {25: ("dataw", "Fig4a"), 26: ("for(gw in 1:n.group)",), 27: ("$group==", "$day"),
+         28: ('paste0("x",gw)',), 31: ("lme(log1p(volume)", "~ 0 + x1 + x2 + x3 + x4", "random=~day+0|mouse"),
+         32: ("coef(summary(fit.lme))",)}),
+}
+
+
+def verify_p155_observation(item, paper):
+    name = item["source_file"]
+    require(item["paper_id"] == "P155" and paper["pmcid"] == "PMC12695649" and
+            paper["doi"] == "10.1038/s41588-025-02389-7" and item["tool_id"] == "nlme" and
+            not item["version"], "Incorrect P155 study, tool or version")
+    if name == "P155.xml":
+        require(item["evidence_kind"] == "article" and item["evidence_section"] == P155_METHODS
+                and "2c and 4e" in item["use"], "Incorrect P155 Methods evidence")
+        return
+    require(name in P155_MODELS, "Unexpected P155 model script")
+    checksum, location, operation, _ = P155_MODELS[name]
+    require(item["source_url"] == P155_CODE + name.removeprefix("P155-") and
+            item["source_sha256"] == checksum and item["evidence_section"] == location and
+            item["evidence_kind"] == "released analysis code" and operation in item["use"],
+            "Incorrect P155 model evidence for " + name)
+
+
+def verify_p155_calls(name, data):
+    """Check package attachment and one-based R call sites without executing author code."""
+    lines = data.decode("utf-8-sig").splitlines()
+    for number, terms in {19: ("library(nlme)",), **P155_MODELS[name][3]}.items():
+        line = lines[number - 1].strip() if number <= len(lines) else ""
+        require(all(term in line.partition("#")[0] for term in terms),
+                f"Missing P155 call or import in {name} on line {number}")
+
+
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("P155", "nlme"): {60: ("Figs. 2c and 4e", "function lme of the nlme R package",
+                            "left truncation", "iterative bootstrap", "random slope model")},
     ("P173", "epismoker"): {12: ("EpiSmokEr R package", "smoking score (SSc)", "187 CpG sites",
                                  "summed for each individual", "fixed-effect covariates", "OSCA analysis")},
     ("P173", "bacon"): {12: ("six metabolic traits", "first 20 methylation-based principal components",
@@ -324,6 +377,7 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
 
     seen = {identity(r["paper_id"], r["tool_id"], r["use_summary"]) for r in uses}
     files, urls, rows, script_tools = {}, {}, [], []
+    p155_sources = []
     role_locations = set()
     for item in items:
         require(isinstance(item, dict) and item.keys() == ADDITIONAL_FIELDS, "Invalid additional use fields")
@@ -342,6 +396,9 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
             role_locations.add(location)
 
         name, checksum, url = item["source_file"], item["source_sha256"], item["source_url"]
+        if (paper, tool) == ("P155", "nlme") or name in P155_MODELS:
+            verify_p155_observation(item, retained[paper])
+            p155_sources.append(name)
         if name == P032_ZIP or url == P032_URL or checksum == P032_SHA256:
             verify_p032_observation(item, retained[paper])
             script_tools.append(tool)
@@ -369,6 +426,8 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
                          use_summary=summary, evidence_kind=item["evidence_kind"],
                          evidence_section=item["evidence_section"], source_url=url))
 
+    if p155_sources:
+        require(p155_sources == ["P155.xml", *P155_MODELS], "Incomplete, repeated or reordered P155 model review")
     if script_tools:
         require(script_tools == list(P032_CALLS), "Incomplete, repeated or reordered P032 script review")
     if sources is not None:
@@ -378,6 +437,9 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
                     "Missing or misplaced primary source " + name)
             data = source.read_bytes()
             require(digest(data) == checksum, "Changed primary source " + name)
+            if name in P155_MODELS:
+                verify_p155_calls(name, data)
+                continue
             if name == P032_ZIP:
                 verify_p032_scripts(data)
             for item in items:
@@ -664,7 +726,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r6")
+    parser.add_argument("--edition", default="20261225-r7")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")

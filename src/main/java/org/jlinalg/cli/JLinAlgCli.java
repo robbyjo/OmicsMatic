@@ -1071,6 +1071,8 @@ public final class JLinAlgCli {
             return FlaggerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mitohpc"))
             return MitoHpcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("nlme"))
+            return NlmeCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("bacon"))
             return BaconCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("epismoker"))
@@ -2352,6 +2354,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mutect --help
               java -jar omicsmatic-<version>.jar flagger --help
               java -jar omicsmatic-<version>.jar mitohpc --help
+              java -jar omicsmatic-<version>.jar nlme --help
               java -jar omicsmatic-<version>.jar bacon --help
               java -jar omicsmatic-<version>.jar epismoker --help
               java -jar omicsmatic-<version>.jar family-fit --help

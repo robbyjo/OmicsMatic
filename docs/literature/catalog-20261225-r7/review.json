@@ -1,0 +1,72 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 7,
+  "previous": "20261225-r6",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "bcd953653db17ea4a0d6b3e4d8e02aa75d5c92d2a23b6062d4fff426436b086d",
+    "implementation-status.tsv": "681e8a56d883a26ade4b759dfe31051d6fec50ad0695fa99a2fe4230cbaaaf23",
+    "version-evidence.tsv": "0600938ec9611327b4325681ee1631561491df5d8a89708e8bc97602739a402c",
+    "../public-source-backlog-20261225-r6.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "nlme",
+      "tool": "nlme",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/NlmeCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "version": "",
+      "use": "Reported nlme lme fits for mouse tumor growth in Figures 2c and 4e. The Methods describe an iterative bootstrap for left truncation. Figure labels differ from the released scripts.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / Growth curves / body paragraph 60",
+      "source_file": "P155.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695649.1/PMC12695649.1.xml",
+      "source_sha256": "86bbfd70dbb91573a010df7442e37325998a960e0170483af78867d7d8649445"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "version": "",
+      "use": "Fitted random intercepts by mouse for cube-root tumor volume in Fig2f. Compared day alone with a group by day model using a likelihood-ratio test after refitting both REML models by ML.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig2f.r#L25,L75-L76",
+      "source_file": "P155-Fig2f.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig2f.r",
+      "source_sha256": "3f0e28313faa7b47ed570f16333459f3081263bee384a4e7bd3ac7e8caa3ae5a"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "version": "",
+      "use": "Fitted cube-root tumor volume on five supplied predictors in Fig3g with a correlated random intercept and day slope for each mouse.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig3g.r#L26",
+      "source_file": "P155-Fig3g.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig3g.r",
+      "source_sha256": "d765f65278e904e255024c47cdcbdb07c1d54f39861bfd6861bbf8941dc679ee"
+    },
+    {
+      "paper_id": "P155",
+      "tool_id": "nlme",
+      "version": "",
+      "use": "Fitted log1p tumor volume using four group-specific day effects in Fig4a and a random slope only for each mouse.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "Fig4a.r#L25-L32",
+      "source_file": "P155-Fig4a.r",
+      "source_url": "https://raw.githubusercontent.com/igorchern/jclabcode/9959035b61bc83ef55df2bc9d73ccb0938ad5daa/RaoEtAlNatureGenetics2025/Fig_1f_2ef_3fg_4abc/code/Fig4a.r",
+      "source_sha256": "3e79b5a81ee83c1d03a155dfd1ad3328ad612b635fc9654c2a0ca66429199d7f"
+    }
+  ]
+}
