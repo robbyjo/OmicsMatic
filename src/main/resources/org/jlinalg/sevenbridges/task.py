@@ -57,6 +57,7 @@ RUN_STATES = {"CREATED", "RUNNING", "ABORTED", "FINISHED", "FAILED", "QUEUED_FOR
 
 
 def validate_automation(doc, action):
+    json_limits(doc)
     required = {"automation", "package", "version"}
     if action == "rheo-run":
         required.update(("name", "inputs"))
@@ -79,12 +80,67 @@ def validate_automation(doc, action):
                                                           doc["version"]), "INPUT")
 
 
+def json_limits(value, depth=1):
+    """Apply the standalone Java reader's numeric and nesting bounds to RHEO JSON."""
+    require(depth <= 80, "INPUT")
+    if type(value) is int:
+        require(-(2**63) <= value < 2**63, "INPUT")
+    elif type(value) is float:
+        require(math.isfinite(value), "INPUT")
+    elif isinstance(value, (list, dict)):
+        for item in value.values() if isinstance(value, dict) else value:
+            json_limits(item, depth+1)
+
+
+def volume(value):
+    slug, sep, path = value.partition(":")
+    if not sep or not re.fullmatch(f"{ID}/{ID}", slug):
+        return False
+    if "\\" in path or re.search(r"[\x00-\x1f\x7f-\x9f]", path):
+        return False
+    return all(part.strip() and part not in (".", "..") for part in path.split("/"))
+
+
+def typed(kind, value):
+    """True for checked types, False for partial coverage, Stop for invalid values."""
+    if not isinstance(kind, str):
+        return False
+    many = kind == "List" or (kind.startswith("List[") and kind.endswith("]"))
+    if many:
+        require(isinstance(value, list), "SCHEMA")
+        if kind == "List":
+            return False
+        name = kind[5:-1]
+        kind = {"int": "Int", "float": "Float", "bool": "Bool", "str": "String"}.get(name, name)
+    if kind not in ("String", "Bool", "Boolean", "Int", "Float", "File", "Folder",
+                    "Project", "VolumeFile", "VolumeFolder"):
+        return False
+    for item in value if many else (value,):
+        if kind == "String":
+            valid = isinstance(item, str)
+        elif kind in ("Bool", "Boolean"):
+            valid = type(item) is bool
+        elif kind == "Int":
+            valid = type(item) is int
+        elif kind == "Float":
+            valid = type(item) in (float, int) and math.isfinite(item)
+        elif kind in ("File", "Folder"):
+            valid = isinstance(item, str) and re.fullmatch(ID, item)
+        elif kind == "Project":
+            valid = isinstance(item, str) and re.fullmatch(f"{ID}/{ID}", item)
+        else:
+            valid = isinstance(item, str) and volume(item)
+        require(valid, "SCHEMA")
+    return True
+
+
 def check_schema(package, inputs):
     """Check effective inputs without changing the request sent to the client."""
     schema = package.get("schema")
     require(isinstance(schema, dict), "SCHEMA")
     fields = schema.get("inputs")
     require(isinstance(fields, dict) and inputs.keys() <= fields.keys(), "SCHEMA")
+    partial = False
     for key, field in fields.items():
         require(isinstance(field, dict), "SCHEMA")
         required = field.get("required", False)
@@ -93,15 +149,13 @@ def check_schema(package, inputs):
         if value is None:
             require(not required, "SCHEMA")
             continue
-        kind = field.get("type")
-        if kind == "String":
-            require(isinstance(value, str), "SCHEMA")
-        elif kind in ("Bool", "Boolean"):
-            require(type(value) is bool, "SCHEMA")
-        elif kind == "Int":
-            require(type(value) is int, "SCHEMA")
-        elif kind == "Float":
-            require(type(value) in (float, int) and math.isfinite(value), "SCHEMA")
+        if key not in inputs:
+            # package -> schema -> inputs -> field -> default
+            json_limits(value, 5)
+            check_inputs({key: value})
+        if not typed(field.get("type"), value):
+            partial = True
+    return partial
 
 
 def state_digest(value):
@@ -124,9 +178,8 @@ def automation(api, action, doc):
     require(type(package.get("archived")) is bool, "PACKAGE")
     if action in ("rheo-check", "rheo-run"):
         require(not package["archived"], "ARCHIVED")
-    if "inputs" in doc:
-        check_schema(package, doc["inputs"])
-    identifier, status, digest = "-", "READY", "-"
+    partial = "inputs" in doc and check_schema(package, doc["inputs"])
+    identifier, status, digest = "-", "PARTIAL" if partial else "READY", "-"
     if action != "rheo-check":
         if action == "rheo-run":
             run = api.automation_runs.create(package=doc["package"], inputs=doc["inputs"],
@@ -150,7 +203,10 @@ def automation(api, action, doc):
         require(status in RUN_STATES, "STATE")
         if action == "rheo-state":
             digest = state_digest(run.get_state())
-    print("\t".join((action, doc["automation"], doc["package"], doc["version"], identifier, status, digest)))
+    fields = [action, doc["automation"], doc["package"], doc["version"], identifier, status, digest]
+    if partial and action == "rheo-run":
+        fields.append("PARTIAL")
+    print("\t".join(fields))
 
 
 def validate(doc, action):

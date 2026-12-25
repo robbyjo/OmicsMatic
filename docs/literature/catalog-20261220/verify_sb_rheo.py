@@ -61,7 +61,7 @@ def example(path):
 
 
 def observe(root, tls, java, jar, python, label, action, request, replies, *, expected=0,
-            status=None, consent=True, missing=False):
+            status=None, consent=True, missing=False, partial=False):
     case = root / label
     case.mkdir()
     dest, source = case / "out", case / "request.json"
@@ -120,9 +120,10 @@ def observe(root, tls, java, jar, python, label, action, request, replies, *, ex
     require(table.read_text(encoding="utf8").splitlines() == [
         "action\tautomation\tpackage\tversion\trun\tstatus\tstate_sha256", "\t".join(fields)
     ], label + " automation report")
+    require((b"PARTIAL" in warnings) == partial, label + " partial warning")
     if status in {"FAILED", "ABORTED"}:
         require(("RHEO RUN " + status).encode() in warnings, label + " remote error warning")
-    elif status not in {"READY", "FINISHED"}:
+    elif status not in {"READY", "PARTIAL", "FINISHED"}:
         require(b"TRANSITION IN PROGRESS" in warnings, label + " transition warning")
     result.update(status=status, table_sha256=sha(table))
     return result

@@ -14,7 +14,6 @@ import java.util.regex.Pattern;
 final class SevenBridgesValidation {
     private SevenBridgesValidation() {}
 
-    private static final Pattern FILE_ID = Pattern.compile("[A-Za-z0-9_][A-Za-z0-9._-]*");
     private static final Set<String> PRIVATE_KEYS = Set.of("sbauthtoken", "authtoken", "xsbgauthtoken",
             "authorization", "token", "secretsettings", "password", "accesstoken", "apikey");
     private static final Set<String> CHECK = Set.of("automation", "package", "version", "inputs");
@@ -60,10 +59,10 @@ final class SevenBridgesValidation {
     private static void checkInputs(Object value) {
         if (value instanceof Map<?,?> map) {
             if ("File".equals(map.get("class")) || "Folder".equals(map.get("class")))
-                require(matches(map.get("path"), FILE_ID), "Use platform IDs in File or Folder paths.");
+                require(matches(map.get("path"), RheoInputTypes.ID), "Use platform IDs in File or Folder paths.");
             for (var entry : map.entrySet()) {
                 String key = entry.getKey().toString().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
-                require(!PRIVATE_KEYS.contains(key), "Remove credentials and private settings from request inputs.");
+                require(!PRIVATE_KEYS.contains(key), "Remove credentials and private settings from inputs and effective defaults.");
                 checkInputs(entry.getValue());
             }
         } else if (value instanceof List<?> list) {
@@ -128,19 +127,7 @@ final class SevenBridgesValidation {
             }
             if (explicit) supplied++;
             else defaulted++;
-            String kind = type instanceof String s ? s : "";
-            boolean valid = switch (kind) {
-                case "String" -> value instanceof String;
-                case "Int" -> value instanceof Long;
-                case "Boolean", "Bool" -> value instanceof Boolean;
-                case "Float" -> value instanceof Number;
-                default -> {
-                    unchecked++;
-                    yield true;
-                }
-            };
-            if (!valid) throw new IllegalArgumentException(where + " expects " + kind
-                    + (explicit ? ". Correct the supplied value." : ". Correct the default or supply an override."));
+            if (!RheoInputTypes.checked(type, value, where, explicit)) unchecked++;
         }
     }
 
@@ -163,6 +150,7 @@ final class SevenBridgesValidation {
                     "Check field " + index + " in schema order. The required flag must be Boolean.");
             boolean explicit = inputs.containsKey(entry.getKey());
             Object value = explicit ? inputs.get(entry.getKey()) : spec.get("default");
+            if (!explicit && value != null) checkInputs(Map.of(entry.getKey(), value));
             counts.accept(index, spec.get("type"), value, Boolean.TRUE.equals(spec.get("required")), explicit);
         }
         String status = counts.unchecked == 0 ? "LOCAL_CHECKED" : "LOCAL_PARTIAL";

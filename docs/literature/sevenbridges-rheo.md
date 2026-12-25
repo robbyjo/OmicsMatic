@@ -45,7 +45,25 @@ The [vendor's input documentation](https://docs.sevenbridges.com/docs/automation
 1. Reject undeclared input names and non-Boolean `required` flags. An omitted flag is treated as false.
 2. Use a supplied value when its key is present. Otherwise check the declared default, including zero, false and the empty string. A valid explicit override can replace an invalid default. No defaults are inserted into the request.
 3. A required field needs a non-null effective value. Explicit null suppresses the fallback in this local check and is accepted only for optional fields. Verify how your deployed code treats nulls.
-4. Check non-null `String`, `Boolean` or `Bool`, `Int` and `Float` fields using JSON string, Boolean, integer literal or finite number respectively. A Boolean is distinct from a number. These are adapter checks. The server may impose additional rules. Manually verify settings, permissions, file IDs, lists, enumerations and any other custom input types.
+4. Check non-null `String`, `Boolean` or `Bool`, `Int` and `Float` fields using a JSON string, Boolean, signed integer literal or finite number respectively. Booleans are distinct from numbers.
+5. Check the resource and list shapes below for supplied and default values. A missing type declaration, unfamiliar type, enum or unspecified element type requires manual review. Generic checks for embedded credentials and malformed CWL File or Folder paths also apply to defaults in use.
+
+### Resource and list inputs
+
+These are local checks based on the [documented input conventions](https://docs.sevenbridges.com/docs/automation-inputs). Resource syntax cannot establish existence, file type, access, volume attachment or suitability for the study. Confirm those separately in the authorized project. Use the package's actual declarations and keep the original export intact.
+
+| Type in the input definition | Example JSON value | Check |
+| --- | --- | --- |
+| `File` or `Folder` | `"5f12345678000000abcd0123"` | A single platform ID. Supply the ID directly. CWL objects and filesystem paths fail. |
+| `Project` | `"owner/project-a"` | Two slash-separated identifiers. |
+| `VolumeFile` | `"owner/volume:batch 1/metrics.tsv"` | A volume slug and a nonempty relative path separated by a colon. |
+| `VolumeFolder` | `"owner/volume:batch 1"` | Same format. Empty, dot and parent components, control characters and backslashes fail. |
+| `List[File]` | `["5f12345678000000abcd0123"]` | Every element must satisfy the named type. Null elements fail. An empty array is allowed. |
+| `List` | `["item"]` | The outer value must be an array. Its elements need manual review. |
+
+The ID check accepts ASCII letters, digits or underscore at the start and also allows dots and hyphens after that. The adapter recognizes literal `List[T]` declarations for the scalar and resource types above and the spellings `List[str]`, `List[int]`, `List[bool]` and `List[float]`. These list forms are tested with synthetic declarations based on the developer notation. The public deployment example contains a String field. It does not establish how every development kit version serializes structured declarations. Unrecognized encodings remain partial. Check enums, custom types, metadata constraints, settings and defaults against the deployed code.
+
+**Stop on a partial check and review the inputs before requesting a run.** The check commands make no submission. An explicit `rheo-run --allow start-automation` can still submit a custom type that the local validator cannot verify. A PARTIAL warning accompanying a run status means a request already went through. Check the run on the platform before taking any further action.
 
 ### Interpret the local result
 
@@ -66,7 +84,8 @@ Read `WARNINGS.md` and `analysis-status.json`. A failed or skipped check writes 
 | --- | --- |
 | **SKIP3** | Supply a readable request, the permitted Python installation and private credentials. Skip the analysis if a prerequisite is unavailable. |
 | **FAIL2** | Review the package, version, inputs, permissions, connection and platform history. An error after a submission can leave a remote run active. Never resubmit blindly. |
-| **READY** | The package matched and was active. Verify permissions, input types, settings and cost separately. |
+| **READY** | The package matched and was active. Omitting `inputs` checks identity and archive status only. Verify settings, permissions and cost separately. |
+| **PARTIAL** | A non-null supplied or defaulted field needs manual review. Use `rheo-validate` with a current export, then verify its custom declarations. |
 | **CREATED**, **RUNNING**, **SENT_TO_EXECUTION**, **QUEUED_FOR_EXECUTION**, **QUEUED_FOR_TERMINATION** | Use `rheo-status` later on the same run. Do not start it again. |
 | **FAILED** or **ABORTED** | Inspect platform logs, costs and incomplete data. An API command can exit successfully while reporting a failed remote run. |
 | **FINISHED** | Check the actual outputs, sample identities and workflow version independently. |
@@ -88,7 +107,7 @@ The following `check.json` uses synthetic IDs and a placeholder port. Replace al
 }
 ```
 
-Run a read-only check first. Omitting `inputs` limits the check to package identity, version and archive status. With `inputs`, the command checks declared names, required entries and effective scalar values as described above. Both `rheo-check` and `rheo-run` reject an invalid effective default after the package lookup and before submission. Check other types and permissions manually. File and Folder objects require platform IDs in their path fields.
+Run a read-only check first. Omitting `inputs` limits the check to package identity, version and archive status. Include `inputs` to check declared names, required entries and effective values as described above. Both `rheo-check` and `rheo-run` reject invalid values for supported types after the package lookup and before submission. Malformed requests can fail before any lookup.
 
 ```sh
 java -jar "$JAR" sb-task rheo-check --input check.json --python "$PYTHON" --live eu --out package-review --no-log --no-config
@@ -125,4 +144,7 @@ Use Python 3.11 or later, an isolated SDK interpreter with the official wheel, J
 python -B docs/literature/catalog-20261220/verify_sb_rheo.py --jar "$JAR" --python "$PYTHON" --tutorial deployment.html --out rheo-checks.json
 python -I -B tools/literature/sevenbridges/verify_offline.py --java /path/to/java --jar "$JAR" --tutorial deployment.html --loopback rheo-checks.json --out local-checks.json
 python -B docs/literature/catalog-20261220/verify_sb_task.py --jar "$JAR" --python "$PYTHON" --out task-checks.json
+python -B tools/literature/sevenbridges/verify_inputs.py --java /path/to/java --openssl /path/to/openssl --jar "$JAR" --python "$PYTHON" --tutorial deployment.html --out structured-checks.json
 ```
+
+The [structured-input comparison](sevenbridges-rheo/INPUTS.json) checks the standalone tutorial schema and the nested package separately. It compares Java validation, a package check and an explicitly permitted run on the local HTTPS test server, including request counts, submitted values, redaction and partial warnings. It uses no study data. R047 reports use of the Python client and RHEO in [Supplementary Note 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx). Its deployed code and settings have not been verified.

@@ -1,0 +1,424 @@
+{
+  "scope": "Local RHEO input validation for R047. Java package and schema checks, SDK requests against a loopback HTTPS endpoint. No hosted execution, participant data, or study package.",
+  "warning": "The tutorial verifies String input exports. Structured input declarations use synthetic examples. Review LOCAL_PARTIAL and PARTIAL before any submission. Explicit run permission can still submit custom inputs. Resource checks establish syntax only.",
+  "reference": {
+    "sdk": "sevenbridges-python 2.11.2",
+    "model_sha256": "e1d0fe4d08dec03353e51049ab64ed45eebc403e6f67da89ba2b78b9a581f6cd",
+    "model_source": "https://github.com/sbg/sevenbridges-python/blob/ed3de94bab744a33f614111c1845af68b5433c54/sevenbridges/models/automation.py",
+    "packages": [
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "idna==3.22",
+      "requests==2.34.2",
+      "sevenbridges-python==2.11.2",
+      "urllib3==2.8.1"
+    ],
+    "tutorial": {
+      "url": "https://docs.sevenbridges.com/docs/deploy-and-run-automations-on-the-seven-bridges-platform",
+      "page_sha256": "a0be78caab34aeec584c6b2252e26c6b33525b760e4ab22a3556136f3ccec645",
+      "example_sha256": "5d353340eb5db2c548af8b1730d3642e31eef8c77fb062ed09b506fff6a2c330",
+      "standalone_sha256": "729bccb95172458b6ce0572a14175d29a49fa21b3d28929962383408f13ee573",
+      "identical_inputs_sha256": "bd612c549d5ed1a77577f76af68ede3df5b0bb2fc1049ae40c44dae84084873e",
+      "settings_different": true
+    },
+    "documentation": "https://docs.sevenbridges.com/docs/automation-inputs"
+  },
+  "tests_per_package": 588,
+  "suites": 11,
+  "jars": {
+    "public": "74735d2788c451a0858893a54f20c662f385483d27691f758eeee4885812d48c",
+    "cumulative": "8adb1f209a7845fa2ce5779b32595e7d2be62f833b303b58e198b665af63bc95"
+  },
+  "matched_between_packages": true,
+  "independent_checks": {
+    "checks": {
+      "bool_list": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "cwl_as_file": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "cwl_default": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "empty_file": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "empty_typed": {
+        "check": "READY",
+        "counts": {
+          "absent": 0,
+          "defaulted": 0,
+          "fields": 1,
+          "nulls": 0,
+          "supplied": 1,
+          "unchecked": 0
+        },
+        "get_requests": 2,
+        "local": "LOCAL_CHECKED",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "enum_default": {
+        "check": "PARTIAL",
+        "counts": {
+          "absent": 0,
+          "defaulted": 1,
+          "fields": 1,
+          "nulls": 0,
+          "supplied": 0,
+          "unchecked": 1
+        },
+        "get_requests": 2,
+        "local": "LOCAL_PARTIAL",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "excessive_depth": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 0,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "file_list": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "float_list": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "folder_list": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "int_list": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "invalid_folder": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "invalid_project": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "optional_null": {
+        "check": "READY",
+        "counts": {
+          "absent": 1,
+          "defaulted": 0,
+          "fields": 2,
+          "nulls": 1,
+          "supplied": 0,
+          "unchecked": 0
+        },
+        "get_requests": 2,
+        "local": "LOCAL_CHECKED",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "override": {
+        "check": "READY",
+        "counts": {
+          "absent": 0,
+          "defaulted": 0,
+          "fields": 1,
+          "nulls": 0,
+          "supplied": 1,
+          "unchecked": 0
+        },
+        "get_requests": 2,
+        "local": "LOCAL_CHECKED",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "oversized_default": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "oversized_integer": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 0,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "private_default": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "project_list": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "tutorial_package": {
+        "check": "READY",
+        "counts": {
+          "absent": 0,
+          "defaulted": 0,
+          "fields": 1,
+          "nulls": 0,
+          "supplied": 1,
+          "unchecked": 0
+        },
+        "get_requests": 2,
+        "local": "LOCAL_CHECKED",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "tutorial_schema": {
+        "check": "READY",
+        "counts": {
+          "absent": 0,
+          "defaulted": 0,
+          "fields": 1,
+          "nulls": 0,
+          "supplied": 1,
+          "unchecked": 0
+        },
+        "get_requests": 2,
+        "local": "LOCAL_CHECKED",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "typed_defaults": {
+        "check": "READY",
+        "counts": {
+          "absent": 0,
+          "defaulted": 15,
+          "fields": 15,
+          "nulls": 0,
+          "supplied": 0,
+          "unchecked": 0
+        },
+        "get_requests": 2,
+        "local": "LOCAL_CHECKED",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "typed_inputs": {
+        "check": "READY",
+        "counts": {
+          "absent": 0,
+          "defaulted": 0,
+          "fields": 15,
+          "nulls": 0,
+          "supplied": 15,
+          "unchecked": 0
+        },
+        "get_requests": 2,
+        "local": "LOCAL_CHECKED",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "unknown_item": {
+        "check": "PARTIAL",
+        "counts": {
+          "absent": 0,
+          "defaulted": 0,
+          "fields": 1,
+          "nulls": 0,
+          "supplied": 1,
+          "unchecked": 1
+        },
+        "get_requests": 2,
+        "local": "LOCAL_PARTIAL",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "untyped_list": {
+        "check": "PARTIAL",
+        "counts": {
+          "absent": 0,
+          "defaulted": 0,
+          "fields": 1,
+          "nulls": 0,
+          "supplied": 1,
+          "unchecked": 1
+        },
+        "get_requests": 2,
+        "local": "LOCAL_PARTIAL",
+        "post_requests": 1,
+        "run": "QUEUED_FOR_EXECUTION"
+      },
+      "untyped_scalar": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "volume_backslash": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "volume_dot": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "volume_empty": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "volume_missing_path": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      },
+      "volume_parent": {
+        "check": "FAIL2",
+        "counts": {},
+        "get_requests": 2,
+        "local": "FAIL2",
+        "post_requests": 0,
+        "run": "FAIL2"
+      }
+    },
+    "counts": {
+      "FAIL2": 21,
+      "LOCAL_CHECKED": 7,
+      "LOCAL_PARTIAL": 3,
+      "cases": 31,
+      "get_requests": 58,
+      "local_checks": 31,
+      "post_requests": 10,
+      "sdk_checks": 31,
+      "sdk_runs": 31
+    },
+    "hosted_execution": false,
+    "sdk": "sevenbridges-python 2.11.2",
+    "sdk_model_sha256": "e1d0fe4d08dec03353e51049ab64ed45eebc403e6f67da89ba2b78b9a581f6cd",
+    "status": "verified",
+    "tutorial_response_sha256": "5d353340eb5db2c548af8b1730d3642e31eef8c77fb062ed09b506fff6a2c330",
+    "tutorial_schema_sha256": "729bccb95172458b6ce0572a14175d29a49fa21b3d28929962383408f13ee573"
+  },
+  "regression": {
+    "rheo": {
+      "matched_cases": 73,
+      "sha256": "a9cd74e8487a020a72cc78ff336e695628da94e5c4733d19abfbf41753d2faa7"
+    },
+    "offline": {
+      "matched_cases": 18,
+      "sha256": "181ec399e840b50ea81c8d93bc353edc77072158fe5504f2c4d30fca5960210c"
+    },
+    "tasks": {
+      "matched_cases": 22,
+      "sha256": "94c03d6b13d321c21e592a77620e143517d3a5b6bcd5d3e12b08f926de32176f"
+    }
+  },
+  "checker_sha256": "e97b6cf7234f8da864aeceacc89ec492ce1a979eb092ada40a10a45f4b283efe",
+  "observer_sha256": "f300da29ec3c5b41642d0f69f355f7ae718822e51034fdfa3e65c41c94102955",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/SevenBridgesValidation.java": "56bedfec9b7529ffa98943b43c8b6c4685b4aeffa22c24710a64a6f1b9d99867",
+    "src/main/java/org/jlinalg/cli/SevenBridgesTaskCli.java": "6782e50bd3127ac79012e3feb31614023cf9cb7afa7a42a35d15409bbb4f75f5",
+    "src/main/java/org/jlinalg/cli/RheoInputTypes.java": "15748fbe4fb9a74d9a8c73a0093ae92b0919161ebc203e57b3077937434da970",
+    "src/main/java/org/jlinalg/cli/SevenBridgesRheo.java": "6bb6d88c6c8c34f57e6b36f64d9dd44cfc03a7de7312d10daa2ee06f7701234a",
+    "src/main/resources/org/jlinalg/sevenbridges/task.py": "48166e0523c68f3b92db68e1c06e0e8d0da99a2ae02d57bb5679734447fc55f3",
+    "src/test/java/org/jlinalg/cli/RheoInputTypesTest.java": "f6e7bab3a1ee6ae5fd9566be0948c935fbdea88914bda26a77a9c4351accb216",
+    "tools/literature/sevenbridges/verify_inputs.py": "e97b6cf7234f8da864aeceacc89ec492ce1a979eb092ada40a10a45f4b283efe",
+    "docs/literature/catalog-20261220/verify_sb_rheo.py": "f300da29ec3c5b41642d0f69f355f7ae718822e51034fdfa3e65c41c94102955",
+    "tools/literature/sevenbridges/verify_offline.py": "8af6f04935d654f1e1c1859b3f44e106dec3926bc1a0552d2c1e6e22e5bfcc7f",
+    "docs/literature/catalog-20261220/verify_sb_task.py": "a222eac7bec3a60a0b276e74835774d9a01580acc676836882487df20001b0b7"
+  },
+  "studies": [
+    {
+      "paper": "R047",
+      "doi": "10.1038/s41586-025-09272-9",
+      "pmcid": "PMC12443626",
+      "article_sha256": "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175",
+      "supplement_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+      "supplement_sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13",
+      "paragraphs": [
+        {
+          "index": 2251,
+          "sha256": "d2738cd332190b9a06669d6f364d61b4b0918d6416f8b087eaf524d487d00069"
+        },
+        {
+          "index": 2253,
+          "sha256": "c25f1265c44b0d6483edbe99ab5e75808458862a228c32f6da0d2825de92b5a2"
+        },
+        {
+          "index": 2276,
+          "sha256": "d8d42f733825541b0aabbddf961a2cc0d3eea70844124980d0ba76378ea586c3"
+        }
+      ]
+    }
+  ]
+}

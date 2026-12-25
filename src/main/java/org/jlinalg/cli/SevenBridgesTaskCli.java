@@ -24,7 +24,8 @@ public final class SevenBridgesTaskCli {
               Neither result confirms a hosted deployment, permissions or cost.
             sb-task rheo-check|rheo-run|rheo-status|rheo-state --input request.json --python EXE --out NEW --live eu
               Require automation and package UUIDs and exact version in every RHEO request.
-              rheo-check reads package metadata. Include inputs to check names, defaults and scalar types.
+              rheo-check reads package metadata. Include inputs to check names, defaults, resources and typed lists.
+              Check PARTIAL before starting a run. Review custom types and resource permissions.
               Verify permissions, settings and full types with your own deployment.
               rheo-run needs --allow start-automation plus name and inputs. This can incur charges.
               rheo-status and rheo-state need a run UUID. Only a digest of the state is written.
@@ -181,11 +182,11 @@ public final class SevenBridgesTaskCli {
                 case "PACKAGE" -> "Check the RHEO automation ID, package ID, exact version and archive flag.";
                 case "RUN" -> "Check the run identity and associations in RHEO before continuing.";
                 case "ARCHIVED" -> "Choose an active package and verify its version.";
-                case "SCHEMA" -> "Check deployed names, required flags, scalar types and defaults. Override an invalid default or fix the package. Use rheo-validate locally.";
+                case "SCHEMA" -> "Check deployed names, required flags, types, list items, resource IDs and defaults. Use rheo-validate locally.";
                 case "MEMORY" -> "Use an integer memory_limit of 1 to 4000 MB or omit it.";
                 case "STATE" -> "Check the returned status or state on the platform.";
                 case "APP" -> "Supply an app with its numerical revision.";
-                case "FILE" -> "Use authorized platform file IDs in CWL path fields.";
+                case "FILE" -> "Check supplied and default File or Folder paths for valid platform IDs.";
                 case "MISMATCH" -> "Verify task ID, project and exact app revision.";
                 case "DRAFT" -> "Only a DRAFT without validation errors can be started.";
                 case "CHANGED" -> "Request changed. Supply a stable file.";
