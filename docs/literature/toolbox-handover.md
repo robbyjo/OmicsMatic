@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Measure pixel signal and noise](imc-snr.md) in multiplexed images with optional label masks. For P040 inspect zero backgrounds and undefined cell ratios. Keep the separate mixture analysis for the authors’ cell-level figure. CyTOF acquisition still needs the instrument and its software.
+
 [Rank MAGMA genes for scDRS](magma-rank.md) using existing signed Z scores or one-sided gene probabilities. Review tied cutoffs and the mapping ledger. For P024 the APOE exclusion belongs upstream of MAGMA. P123 reports five gene-set sizes. The original P169 cell scoring still needs the study inputs.
 
 [Audit QTL signals and fit annotation enrichment](qtl-enrichment.md) for P234. Both public archives are sufficient for the 13-tissue audit. A study fit requires aligned VEP 114 annotations, TAD flags and signed log2 aFC. The eight tested fits use synthetic annotations.

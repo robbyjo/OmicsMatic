@@ -18,6 +18,9 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 final class ImcPrepareCli {
     private ImcPrepareCli() {}
     private static final String HELP="""
+            imc-prepare snr --input planes.tsv --out NEW
+              Supply image_id, marker, image and page (one-based TIFF), optionally mask and mask_page.
+              Apply one EBImage-style Otsu threshold per plane. See docs/literature/imc-snr.md.
             imc-prepare list --input RUN.mcd --out NEW
             imc-prepare export --input RUN.mcd --acquisition ID [--pixel-um N] --out NEW
               List MCD v2 metadata or export one acquisition as raw float32 OME-TIFF and channel CSV.
@@ -44,11 +47,11 @@ final class ImcPrepareCli {
         try {
             String mode=args[0];
             var allowed=switch (mode) {
-                case "list" -> Set.of("input","out");
+                case "snr", "list" -> Set.of("input","out");
                 case "export" -> Set.of("input","out","acquisition","pixel-um");
                 case "convert" -> Set.of("input","panel","out","hpf","pixel-um","crop-size","crop-um",
                         "crop-at","seed-name","acquisition");
-                default -> throw new IllegalArgumentException("Choose list, export or convert");
+                default -> throw new IllegalArgumentException("Choose snr, list, export or convert");
             };
             var opt=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
             return VariantScoreAnalysis.execute("imc-prepare",mode,opt,out,err,(dir,m,w)->prepare(mode,opt,dir,m,w));
@@ -65,6 +68,10 @@ final class ImcPrepareCli {
 
     private static void prepare(String mode,Map<String,String> opt,Path dir,Map<String,Object> m,List<String> warnings)
             throws Exception {
+        if (mode.equals("snr")) {
+            ImcSnr.run(opt,dir,m,warnings);
+            return;
+        }
         Pin source=input(opt,"input");
         if (mode.equals("list")) {
             McdPixels.inventory(source.path(),dir,m,warnings);

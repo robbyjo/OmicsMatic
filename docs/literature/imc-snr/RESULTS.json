@@ -1,0 +1,704 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "P040"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "f6ab81d4f197ec35c4c9131bc4256d8d5488476e21b4e60380ca19d63eaf7131",
+    "cumulative": "eee9f97feb660514d40afac1593f88cd17708470674d403a48edba016f76df78"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1290,
+  "catalog_python_tests_per_checkout": 109,
+  "invocations_per_package": 1,
+  "identical_tables": {
+    "planes.tsv": "9411b5765adaa18a332c89640351178fa9f4f300635a386a884feb792d02473d",
+    "cells.tsv.gz": "c066b5296dc85064b402c5af04f73730d88d2ff1bd5024f9d42dcca18c295f7f",
+    "markers.tsv": "1bd0d6f3d236c5eaed4404468cdf918d9bdd96f63fd56278b5d403592bd1862f",
+    "analysis-status.json": "289e9330ee08244f9fa0c36fec78935c8305470931da002d99f01562a33264d5",
+    "WARNINGS.md": "17a2c0fc01312d8bd5a60213e29b590b3f8fb3a7111c78d777908bccc12f96ba"
+  },
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/imc_snr/verify.py": "ddac9da8b886060a621aad7e6215eeff1ef17e70ea380527369dfff17ec3fcbb",
+      "tools/literature/imc_snr/reference.R": "eec59df1acb0ef98b04192dee42d41c166b5cb48557ed6e01a2ce660899db4f8",
+      "tools/literature/imc_snr/prepare.py": "cd482b3682987b174f24bd9150fd00261168d1b434c9f273b6b21ddca9262568"
+    },
+    "pins": {
+      "article.xml": "f29d120a4bc0c64762105d79ec6f3f53f79659097901d194decd3aa2069ef61b",
+      "otsu.R": "049485512861c638ef9a81363d07514292b456536453f4a508f6eae2a7a9ac44",
+      "images_spe.rds": "1b7daf2fdab0a87f66690a700054ebfb450649773607a56e5a3252bfa9668a95",
+      "masks_spe.rds": "95fba802121b4f53527444769bf26be206fb8ee22887a432a6669f79b73bcff4"
+    },
+    "versions": {
+      "numpy": "2.3.5",
+      "pandas": "3.0.1",
+      "tifffile": "2025.6.11"
+    },
+    "R": "4.6.1",
+    "python": "3.12.14",
+    "ebimage_numerical_function": "https://raw.githubusercontent.com/bioc/EBImage/6f9e0ab7863da69645a0c341a7a1e4aba631132b/R/otsu.R",
+    "data": "https://doi.org/10.5281/zenodo.20038486",
+    "article": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13645638.1/PMC13645638.1.xml",
+    "workflow": "https://github.com/BodenmillerGroup/IMCDataAnalysis/blob/89bfb3f0f2d5732334bb26a8aa32847bbc67ff81/06-quality_control.Rmd#L137-L170",
+    "controls": "R on original XDR double planes, upstream function on plain grayscale matrices. Python and NumPy on original XDR labels and pixels, using the R thresholds. Full comparison tolerance 2e-12 relative.",
+    "r_ranges": {
+      "R-1.tsv": "f9f20d7edf5822e2f59fac918cc2008b947d480df6a7e60c742d5523d4b948a6",
+      "R-166.tsv": "ecc5b72e5236c06a659b6ad37a1eed24312bb361c53c16ee120924cf3550eb6f",
+      "R-251.tsv": "623d6c4294249576073903b2e3bd9e9d67316eea25f5a3f9385235f0e62cfa7d",
+      "R-86.tsv": "07379001cc976eca0599d473c4940584061472b742b7e0cba480da99718e1d7f"
+    }
+  },
+  "verifier_sha256": "ddac9da8b886060a621aad7e6215eeff1ef17e70ea380527369dfff17ec3fcbb",
+  "comparisons": {
+    "fields": 352,
+    "planes": 14080,
+    "pixels": 3510560000,
+    "marker_count": 40,
+    "labels": 870277,
+    "cell_marker_pairs": 34811080,
+    "empty_masks": 0,
+    "plane_status": {
+      "ZERO_NOISE": 5358,
+      "OK": 8722
+    },
+    "cell_status": {
+      "ZERO_NOISE": 12582508,
+      "NO_SIGNAL": 6488840,
+      "OK": 15739160,
+      "NO_NOISE": 572
+    },
+    "markers": [
+      {
+        "marker": "CD141",
+        "images": "352",
+        "finite": "252",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "21.420614450983745",
+        "mean_signal": "5.8253589459563916E-5",
+        "log2_mean_signal": "-14.067293526198387",
+        "status": {
+          "ZERO_NOISE": 100,
+          "OK": 252
+        }
+      },
+      {
+        "marker": "CD11c",
+        "images": "352",
+        "finite": "188",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "66.90402338869703",
+        "mean_signal": "1.0161449159896365E-4",
+        "log2_mean_signal": "-13.264606214968099",
+        "status": {
+          "ZERO_NOISE": 164,
+          "OK": 188
+        }
+      },
+      {
+        "marker": "TOX",
+        "images": "352",
+        "finite": "17",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "1206.0315017927533",
+        "mean_signal": "1.2598284137337618E-4",
+        "log2_mean_signal": "-12.954485124802286",
+        "status": {
+          "ZERO_NOISE": 335,
+          "OK": 17
+        }
+      },
+      {
+        "marker": "CD14",
+        "images": "352",
+        "finite": "327",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "12.324614974926329",
+        "mean_signal": "8.347926188434603E-5",
+        "log2_mean_signal": "-13.548222630054317",
+        "status": {
+          "OK": 327,
+          "ZERO_NOISE": 25
+        }
+      },
+      {
+        "marker": "IDO",
+        "images": "352",
+        "finite": "32",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "77.42336713258047",
+        "mean_signal": "3.4044996480502485E-5",
+        "log2_mean_signal": "-14.842197690389996",
+        "status": {
+          "ZERO_NOISE": 320,
+          "OK": 32
+        }
+      },
+      {
+        "marker": "Ki-67",
+        "images": "352",
+        "finite": "327",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "126.48390573837537",
+        "mean_signal": "2.5466623022224444E-4",
+        "log2_mean_signal": "-11.939104714483703",
+        "status": {
+          "OK": 327,
+          "ZERO_NOISE": 25
+        }
+      },
+      {
+        "marker": "CD163",
+        "images": "352",
+        "finite": "279",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "125.97966839456161",
+        "mean_signal": "2.1349742698120253E-4",
+        "log2_mean_signal": "-12.19349369660686",
+        "status": {
+          "OK": 279,
+          "ZERO_NOISE": 73
+        }
+      },
+      {
+        "marker": "CD1c",
+        "images": "352",
+        "finite": "21",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "1140.8163721162914",
+        "mean_signal": "1.986473864862895E-4",
+        "log2_mean_signal": "-12.297502566883937",
+        "status": {
+          "ZERO_NOISE": 331,
+          "OK": 21
+        }
+      },
+      {
+        "marker": "CD15",
+        "images": "352",
+        "finite": "207",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "154.45164423223486",
+        "mean_signal": "3.947645482363198E-4",
+        "log2_mean_signal": "-11.306719944922733",
+        "status": {
+          "ZERO_NOISE": 145,
+          "OK": 207
+        }
+      },
+      {
+        "marker": "PD-L1",
+        "images": "352",
+        "finite": "1",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "1670.547713950762",
+        "mean_signal": "2.1050826755996363E-5",
+        "log2_mean_signal": "-15.535763579228117",
+        "status": {
+          "ZERO_NOISE": 351,
+          "OK": 1
+        }
+      },
+      {
+        "marker": "CD31",
+        "images": "352",
+        "finite": "341",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "63.454046906306694",
+        "mean_signal": "2.3399915773598446E-4",
+        "log2_mean_signal": "-12.061209042613868",
+        "status": {
+          "OK": 341,
+          "ZERO_NOISE": 11
+        }
+      },
+      {
+        "marker": "CD45",
+        "images": "352",
+        "finite": "346",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "6.47631436244015",
+        "mean_signal": "3.051556751817443E-4",
+        "log2_mean_signal": "-11.678166958135611",
+        "status": {
+          "ZERO_NOISE": 6,
+          "OK": 346
+        }
+      },
+      {
+        "marker": "D2-40",
+        "images": "352",
+        "finite": "182",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "55.65544299907393",
+        "mean_signal": "9.06455222823253E-5",
+        "log2_mean_signal": "-13.429404719118638",
+        "status": {
+          "ZERO_NOISE": 170,
+          "OK": 182
+        }
+      },
+      {
+        "marker": "TIM-3",
+        "images": "352",
+        "finite": "141",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "19.26673844581004",
+        "mean_signal": "3.942727512146417E-5",
+        "log2_mean_signal": "-14.630446467379164",
+        "status": {
+          "ZERO_NOISE": 211,
+          "OK": 141
+        }
+      },
+      {
+        "marker": "FoxP3",
+        "images": "352",
+        "finite": "3",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "4263.272867987179",
+        "mean_signal": "4.3104778985867225E-5",
+        "log2_mean_signal": "-14.501792646027381",
+        "status": {
+          "ZERO_NOISE": 349,
+          "OK": 3
+        }
+      },
+      {
+        "marker": "CD4",
+        "images": "352",
+        "finite": "312",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "16.808535814764937",
+        "mean_signal": "9.509015560718003E-5",
+        "log2_mean_signal": "-13.36034448342295",
+        "status": {
+          "ZERO_NOISE": 40,
+          "OK": 312
+        }
+      },
+      {
+        "marker": "SOX10",
+        "images": "352",
+        "finite": "39",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "308.83669024768835",
+        "mean_signal": "2.909106174953613E-5",
+        "log2_mean_signal": "-15.06906452234933",
+        "status": {
+          "OK": 39,
+          "ZERO_NOISE": 313
+        }
+      },
+      {
+        "marker": "CD68",
+        "images": "352",
+        "finite": "347",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "27.7010497599832",
+        "mean_signal": "5.43544783882026E-4",
+        "log2_mean_signal": "-10.845313472497828",
+        "status": {
+          "OK": 347,
+          "ZERO_NOISE": 5
+        }
+      },
+      {
+        "marker": "CTLA-4",
+        "images": "352",
+        "finite": "1",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "1200.3351116217991",
+        "mean_signal": "2.21034034559578E-5",
+        "log2_mean_signal": "-15.465371943237148",
+        "status": {
+          "ZERO_NOISE": 351,
+          "OK": 1
+        }
+      },
+      {
+        "marker": "CD20",
+        "images": "352",
+        "finite": "329",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "30.94903381881675",
+        "mean_signal": "2.1309765546687092E-4",
+        "log2_mean_signal": "-12.1961976590939",
+        "status": {
+          "OK": 329,
+          "ZERO_NOISE": 23
+        }
+      },
+      {
+        "marker": "CD8a",
+        "images": "352",
+        "finite": "327",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "35.9695033740842",
+        "mean_signal": "9.970471485999281E-5",
+        "log2_mean_signal": "-13.291978745698017",
+        "status": {
+          "OK": 327,
+          "ZERO_NOISE": 25
+        }
+      },
+      {
+        "marker": "CD169",
+        "images": "352",
+        "finite": "348",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "88.8668948719995",
+        "mean_signal": "0.0017238749635432463",
+        "log2_mean_signal": "-9.180129148296535",
+        "status": {
+          "OK": 348,
+          "ZERO_NOISE": 4
+        }
+      },
+      {
+        "marker": "CD69",
+        "images": "352",
+        "finite": "232",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "23.906095460451578",
+        "mean_signal": "1.036898629255798E-4",
+        "log2_mean_signal": "-13.235437521288883",
+        "status": {
+          "ZERO_NOISE": 120,
+          "OK": 232
+        }
+      },
+      {
+        "marker": "PD-1",
+        "images": "352",
+        "finite": "13",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "3841.3559957947",
+        "mean_signal": "2.0249366922074554E-4",
+        "log2_mean_signal": "-12.269835575387285",
+        "status": {
+          "ZERO_NOISE": 339,
+          "OK": 13
+        }
+      },
+      {
+        "marker": "CD45RA",
+        "images": "352",
+        "finite": "348",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "9.87230871177711",
+        "mean_signal": "4.8483424621754805E-4",
+        "log2_mean_signal": "-11.01022077252229",
+        "status": {
+          "OK": 348,
+          "ZERO_NOISE": 4
+        }
+      },
+      {
+        "marker": "GranzymeB",
+        "images": "352",
+        "finite": "246",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "111.22579665326207",
+        "mean_signal": "4.722318937906526E-4",
+        "log2_mean_signal": "-11.048216897365037",
+        "status": {
+          "ZERO_NOISE": 106,
+          "OK": 246
+        }
+      },
+      {
+        "marker": "CD127",
+        "images": "352",
+        "finite": "342",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "7.542719782945214",
+        "mean_signal": "1.0610726874565284E-4",
+        "log2_mean_signal": "-13.202188889893252",
+        "status": {
+          "OK": 342,
+          "ZERO_NOISE": 10
+        }
+      },
+      {
+        "marker": "Coll-I",
+        "images": "352",
+        "finite": "264",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "21.306849562575614",
+        "mean_signal": "1.5039669935250268E-4",
+        "log2_mean_signal": "-12.698939473970254",
+        "status": {
+          "OK": 264,
+          "ZERO_NOISE": 88
+        }
+      },
+      {
+        "marker": "CD3",
+        "images": "352",
+        "finite": "352",
+        "mean_snr": "16.67468870360522",
+        "log2_mean_snr": "4.0595879231663625",
+        "finite_mean_snr": "16.67468870360522",
+        "mean_signal": "0.001062082693789062",
+        "log2_mean_signal": "-9.878888185869506",
+        "status": {
+          "OK": 352
+        }
+      },
+      {
+        "marker": "CD27",
+        "images": "352",
+        "finite": "284",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "10.404476107987303",
+        "mean_signal": "5.941004329742827E-5",
+        "log2_mean_signal": "-14.038933634478052",
+        "status": {
+          "ZERO_NOISE": 68,
+          "OK": 284
+        }
+      },
+      {
+        "marker": "BCL6",
+        "images": "352",
+        "finite": "0",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "NaN",
+        "mean_signal": "1.7045361590609692E-5",
+        "log2_mean_signal": "-15.840261270121976",
+        "status": {
+          "ZERO_NOISE": 352
+        }
+      },
+      {
+        "marker": "TCF1",
+        "images": "352",
+        "finite": "323",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "22.351338304017116",
+        "mean_signal": "1.3869242834827224E-4",
+        "log2_mean_signal": "-12.815823350954766",
+        "status": {
+          "OK": 323,
+          "ZERO_NOISE": 29
+        }
+      },
+      {
+        "marker": "HLA-DR",
+        "images": "352",
+        "finite": "348",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "13.642249190875381",
+        "mean_signal": "5.609561341626693E-4",
+        "log2_mean_signal": "-10.79982442065889",
+        "status": {
+          "OK": 348,
+          "ZERO_NOISE": 4
+        }
+      },
+      {
+        "marker": "CD25",
+        "images": "352",
+        "finite": "302",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "32.55380490438742",
+        "mean_signal": "2.677611431248674E-4",
+        "log2_mean_signal": "-11.866765764250967",
+        "status": {
+          "OK": 302,
+          "ZERO_NOISE": 50
+        }
+      },
+      {
+        "marker": "GATA3",
+        "images": "352",
+        "finite": "0",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "NaN",
+        "mean_signal": "1.710766853010185E-5",
+        "log2_mean_signal": "-15.834997314799372",
+        "status": {
+          "ZERO_NOISE": 352
+        }
+      },
+      {
+        "marker": "DNAI",
+        "images": "352",
+        "finite": "352",
+        "mean_snr": "9.715188322651601",
+        "log2_mean_snr": "3.2802419617933527",
+        "finite_mean_snr": "9.715188322651601",
+        "mean_signal": "1.422420519504535E-4",
+        "log2_mean_signal": "-12.779364338138992",
+        "status": {
+          "OK": 352
+        }
+      },
+      {
+        "marker": "DNAII",
+        "images": "352",
+        "finite": "352",
+        "mean_snr": "8.501337356235434",
+        "log2_mean_snr": "3.087689811302438",
+        "finite_mean_snr": "8.501337356235434",
+        "mean_signal": "2.522291261596514E-4",
+        "log2_mean_signal": "-11.952977499046456",
+        "status": {
+          "OK": 352
+        }
+      },
+      {
+        "marker": "CSK-I",
+        "images": "352",
+        "finite": "58",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "115.87398958365463",
+        "mean_signal": "1.1523495788946817E-4",
+        "log2_mean_signal": "-13.083133937741525",
+        "status": {
+          "ZERO_NOISE": 294,
+          "OK": 58
+        }
+      },
+      {
+        "marker": "CSK-II",
+        "images": "352",
+        "finite": "187",
+        "mean_snr": "Inf",
+        "log2_mean_snr": "Inf",
+        "finite_mean_snr": "12.863127473514664",
+        "mean_signal": "6.598322488174306E-5",
+        "log2_mean_signal": "-13.887541184148365",
+        "status": {
+          "OK": 187,
+          "ZERO_NOISE": 165
+        }
+      },
+      {
+        "marker": "CSK-III",
+        "images": "352",
+        "finite": "352",
+        "mean_snr": "4.4001869115428525",
+        "log2_mean_snr": "2.1375648079837153",
+        "finite_mean_snr": "4.4001869115428525",
+        "mean_signal": "8.14129516029814E-5",
+        "log2_mean_signal": "-13.58438215012904",
+        "status": {
+          "OK": 352
+        }
+      }
+    ],
+    "nonidentical_thresholds": 0,
+    "maximum_relative_error": {
+      "threshold": 0.0,
+      "planes": 1.7138646660836678e-15,
+      "cells": 3.735803089879022e-15
+    },
+    "outputs": {
+      "planes.tsv": "9411b5765adaa18a332c89640351178fa9f4f300635a386a884feb792d02473d",
+      "cells.tsv.gz": "c066b5296dc85064b402c5af04f73730d88d2ff1bd5024f9d42dcca18c295f7f",
+      "markers.tsv": "1bd0d6f3d236c5eaed4404468cdf918d9bdd96f63fd56278b5d403592bd1862f",
+      "analysis-status.json": "289e9330ee08244f9fa0c36fec78935c8305470931da002d99f01562a33264d5",
+      "WARNINGS.md": "17a2c0fc01312d8bd5a60213e29b590b3f8fb3a7111c78d777908bccc12f96ba"
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "3.0.1",
+      "tifffile": "2025.6.11"
+    }
+  },
+  "study_uses": [
+    {
+      "paper_id": "P040",
+      "tool_id": "cellprofiler",
+      "tool": "CellProfiler",
+      "version": "4.2.5",
+      "use_summary": "The authors used CellProfiler to crop imaging mass cytometry data for ilastik classification, generate cell masks, and extract staining intensities by cell and channel. The study's three archived projects preserve those distinct stages.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Cell segmentation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/"
+    },
+    {
+      "paper_id": "P040",
+      "tool_id": "cytof_software",
+      "tool": "CyTOF software",
+      "version": "7.1",
+      "use_summary": "CyTOF software7.1 acquired IMC images on the Hyperion Imaging System. This is an acquisition-software role; no separate offline analytical procedure or instrument control is implemented here.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Image acquisition",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/"
+    },
+    {
+      "paper_id": "P040",
+      "tool_id": "cytomapper",
+      "tool": "cytomapper",
+      "version": "",
+      "use_summary": "Used for marker-based phenotype gating and visual validation of labels on cell masks with image marker expression; a separate paragraph explicitly reports plotPixels for channel visualization. The gating function and package version are not reported.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Cell-type annotation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/"
+    },
+    {
+      "paper_id": "P040",
+      "tool_id": "imc_segmentation",
+      "tool": "Bodenmiller IMC segmentation pipeline",
+      "version": "",
+      "use_summary": "Named the Bodenmiller IMC segmentation pipeline for conversion of MCD/text into TIFF, hot-pixel filtering, CellProfiler cropping/segmentation and ilastik classification. Exact pipeline source revision and orchestration settings remain unresolved.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Cell segmentation",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13645638/"
+    },
+    {
+      "paper_id": "P040",
+      "tool_id": "review-mclust",
+      "tool": "mclust",
+      "version": "",
+      "use_summary": "Fits a two-component mixture to each marker’s per-cell exprs values. The larger and smaller means of the classified cells are signal and noise, and their ratio is plotted after log2 transformation. The code sets seed 220224.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "scripts/Figures/FigureS1.Rmd#L23-L33",
+      "source_url": "https://github.com/pulmed/Spatial-proteogenomics-of-tumour-draining-lymph-nodes-/blob/c8074a59e2fd6497e4e613eb2b2f9ea4f2a85e3d/scripts/Figures/FigureS1.Rmd#L23-L33"
+    }
+  ],
+  "warnings": [
+    "Check the status counts. Zero noise gives Inf. The finite-only average excludes undefined and infinite ratios and can select a small subset of images.",
+    "The 352 deposited fields and their masks are a public control. The original pixel settings are unknown. The authors used a different, cell-level Gaussian mixture for the figure.",
+    "The R check replaces EBImage object dispatch only. The EBImage package was unavailable locally. Acquisition with CyTOF software remains skipped."
+  ]
+}
