@@ -5,16 +5,17 @@ LTPI estimates a research phenotype from correlated health records. The original
 | Command | Inputs and output |
 | --- | --- |
 | [`ltpi covariance`](covariance.md) | Build genetic and environmental matrices in Java from LDSC reports. Review pair coverage and eigenvalues before scoring. |
+| [`ltpi binary`](binary.md) | Native single-trait Monte Carlo or two-pass GHK with a reproducible seed. Writes a binary output pair for `ltpi quantitative`. |
 | `ltpi binary-original` | Binary traits, prevalences and genetic covariance. Writes scores and a configuration summary for the next fit. |
 | `ltpi quantitative` | Native Java refinement of binary liabilities with quantitative traits and labelled covariance. |
 | `ltpi quantitative-original` | Quantitative refinement through the authors’ Python release. |
 | `ltpi select` and `ltpi select-original` | Choose auxiliary traits for a target and report their contributions using Java or the original release. |
 | `ltpi rank-int` | Apply the release’s standalone inverse-normal transform to one numeric column with stochastic or averaged ties. |
 
-For the authors’ example, run these commands from a directory containing the released `example/` folder. Configure the original Python software before the binary fit. [Original runtime setup](ORIGINAL.md)
+For the authors’ example, run these commands from a directory containing the released `example/` folder. These commands use Java. [Original runtime setup for the optional Python adapters](ORIGINAL.md)
 
 ~~~sh
-java -jar omicsmatic.jar ltpi binary-original --bin example/binput.txt \
+java -jar omicsmatic.jar ltpi binary --seed 143 --bin example/binput.txt \
   --prevalence example/prevalence.txt --gencov example/genetic_covariance_bin.txt --out binary
 java -jar omicsmatic.jar ltpi quantitative --con example/qinput.txt \
   --gencov example/genetic_covariance_con.txt --bout binary/result --out quantitative

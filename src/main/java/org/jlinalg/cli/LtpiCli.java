@@ -13,6 +13,7 @@ final class LtpiCli {
             out.print("""
                     LTPI research phenotype scores for genome-wide association studies
                       ltpi covariance --help              Build target-first genetic and environmental matrices from LDSC
+                      ltpi binary --help                  Estimate binary-trait liabilities in Java with a fixed seed
                       ltpi binary-original --help         Estimate liabilities from binary traits with upstream LTPI
                       ltpi quantitative --help            Refine binary liabilities with quantitative traits in Java
                       ltpi quantitative-original --help   Refine scores with upstream LTPI
@@ -25,6 +26,7 @@ final class LtpiCli {
         String[] rest = Arrays.copyOfRange(args, 1, args.length);
         return switch (args[0]) {
             case "covariance" -> LtpiCovariance.run(rest, out, err);
+            case "binary" -> LtpiBinary.run(rest, out, err);
             case "binary-original", "quantitative-original", "select-original" ->
                 LtpiOriginalCli.run(args[0], rest, out, err);
             case "quantitative", "select" -> LtpiNativeCli.run(args, out, err);

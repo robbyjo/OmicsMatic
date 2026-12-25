@@ -97,7 +97,7 @@ final class LtpiNativeData {
             warnings.add("The " + kind + " covariance has a repeated eigenvalue within a correlated block. "
                     + "Native scores use an orthogonal symmetric eigenbasis. LTPI 1.0's general eigensolver "
                     + "can return a nonorthogonal basis and materially different scores. "
-                    + "Use ltpi quantitative-original with the same inputs for that historical numerical behavior.");
+                    + "Use ltpi quantitative-original or ltpi binary-original with the same inputs for that historical numerical behavior.");
         }
         boolean changed = false;
         for (int i = 0; i < w.length; i++) {

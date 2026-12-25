@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Estimate LTPI binary scores in Java](ltpi/binary.md) for P147. Set the target with `--pi` and preserve the seed and sample count. Pass the result prefix to `ltpi quantitative`. Review the configuration spreads before GWAS.
+
 [Build LTPI covariance matrices from LDSC](ltpi/covariance.md) for P147. Review missing pairs, free intercepts, scale and the minimum eigenvalues. The P035 reference panel has an indefinite genetic matrix.
 
 [Compare iBAQ means and sample SDs](ibaq-groups.md) before and after filtering. In P230, inspect KDM1A in the input table. Its missing measurements prevent a filtered comparison. MaxQuant execution remains pending.

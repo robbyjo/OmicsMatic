@@ -1,0 +1,211 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "P147"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "e56daa97fa0ef62354edf1040a704e34c8e4d37d49ea6a74449744a9bf55ccac",
+    "cumulative": "c5c185191b1a3d5120fa8977bd3bd3732cc1daa180fa2126cb37a007b5d8a892"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1200,
+  "catalog_python_tests_per_checkout": 109,
+  "panels_per_package": 5,
+  "invocations_per_package": 12,
+  "ldsc_to_binary_to_quantitative": {
+    "input_h2": "trait\th2\tscale\ntrait_C\t0.5\tliability\ntrait_B\t0.5\tliability\ntrait_A\t0.5\tliability\n",
+    "input_pairs": "trait1\ttrait2\trg\tgcov_intercept\ntrait_B\ttrait_C\t0.26\t0\ntrait_A\ttrait_B\t0.50\t0\ntrait_C\ttrait_A\t0.46\t0\n",
+    "synthetic_inputs": true,
+    "example_seed": 143,
+    "numeric_difference_vs_direct": {
+      "config_summary": {
+        "n": 14,
+        "max_abs_error": 1.1102230246251565e-15
+      },
+      "ltpi_scores.gz": {
+        "n": 7,
+        "max_abs_error": 1.1102230246251565e-15
+      },
+      "quantitative": {
+        "n": 4,
+        "max_abs_error": 1.1102230246251565e-15
+      }
+    },
+    "reason": "Reconstructed h2=0.5 covariances differ from archived decimal values by floating-point rounding, e.g. 0.25000000000000006 instead of 0.25.",
+    "sha256": {
+      "h2.tsv": "4c7f82e8f9f5dc4b9d92088049e5b1dfab0e2d482dc0190c8617782a014deeec",
+      "pairs.tsv": "8345ee5962918f00edfc8bb91b6128204ef2d644732039a8844d3feb1581e686",
+      "matrices/gencov.tsv": "2430409f7b2b37a4eb993858b58eb056f4b2aa81e06be9d7a70a1e46cef4236e",
+      "matrices/envcov.tsv": "ed76e8ea138f3b7e099a57001bedf1a26c185db4f1b5ca1e0ff113b314947d88",
+      "binary/result.config_summary": "c546aac328c3e04c9d927662b4c008be518c80dab82236d0262dcdc0ab525c70",
+      "binary/result.ltpi_scores.gz": "8db6277c5c66462c89a8725bc8552eb5d641ec8afd3d829cb6476e07be1580b1",
+      "quantitative/ltpi_scores.tsv": "13198d83cd89d3e0aaa12fb65c2f89b61c58ee00a55c7d67ec5061a2ee47f4c6"
+    }
+  },
+  "identical_tables": {
+    "archived/fit/result.config_summary": "6cfb5f1bb9310aaaefd5eeb43dbcac6b9e49a5061fca8afd2f0576303f2c7dc7",
+    "archived/fit/result.ltpi_scores.gz": "03ea23c8139ab3d83899cea60acdf338d75c5da1515b0161c35af5873dee3563",
+    "archived/quantitative/ltpi_scores.tsv": "488d50eb77dd1946f2c460c3609985f8649e8cd2c2ed0e91078c189f31407d62",
+    "archived_ranks/fit/result.config_summary": "02e53dbc6a81954857987b49cf6bd66145aa54d414e9eac64fe6ca8517e27e34",
+    "archived_ranks/fit/result.ltpi_scores.gz": "07cfad231d729556db861b26f9ccf3fa7f5fa631804110c39e11736385fb6925",
+    "archived_ranks/quantitative/ltpi_scores.tsv": "42a5251465f98788680bd9df4331d24d0e3918f8871a379618e23aa5ecc59156",
+    "single/fit/result.config_summary": "f93f28b8e1e8a894a5e68f1e5e1a297ab0d8362a5e0ebfe711027b8a6ac94fea",
+    "single/fit/result.ltpi_scores.gz": "38484f09a6efff34257611f97b7cabb6298590fca8a2730bd90f5181ce98714f",
+    "signed/fit/result.config_summary": "c054133a35deded9457585fa7fd38b0998f6589582588e3c4ebb8ffebc8f5711",
+    "signed/fit/result.ltpi_scores.gz": "eedc78e92fbb6f4dfffed3802bd6bf587aa8166132cbe636198a9e7c0268a629",
+    "signed_ranks/fit/result.config_summary": "28a93fe40f5f71b8de3ef5de8343945408eb4350250f98761a6e46f2c88c7d69",
+    "signed_ranks/fit/result.ltpi_scores.gz": "162c23ee5b8eca6ebcfbed839a1a151001de5f12b9e67e7cc8f33fdde0371afa"
+  },
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/ltpi_binary/verify.py": "19674bb3c88183af28feb579789bbaaf51bbf7046426f8c6d9c6a3ae11cdad26",
+      "tools/literature/ltpi_binary/reference.py": "53f215015d15ed43567ca9667d428e9d533cb8c6777a1700ee3c13ebf4021855"
+    },
+    "pins": {
+      "LTPI-main.zip": "8f9c76dcf068aa0490eb97e262a2d50c46dabb876a54d1907ced3e41d50d43cc"
+    },
+    "source": {
+      "LTPI-main.zip": "https://zenodo.org/records/14531633/files/LTPI-main.zip"
+    },
+    "ltpi_release": "1.0",
+    "article": "https://doi.org/10.1038/s41588-025-02370-4",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "python": "3.12",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.7.2",
+    "numba": "0.63.1",
+    "llvmlite": "0.46.0",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0",
+    "pytz": "2025.2"
+  },
+  "verifier_sha256": "19674bb3c88183af28feb579789bbaaf51bbf7046426f8c6d9c6a3ae11cdad26",
+  "comparisons": {
+    "archived": {
+      "seed": 143,
+      "nsample": 50000,
+      "rint": false,
+      "config_summary": {
+        "rows": 7,
+        "numbers": 14,
+        "max_abs_error": 4.718447854656915e-15,
+        "sha256": "6cfb5f1bb9310aaaefd5eeb43dbcac6b9e49a5061fca8afd2f0576303f2c7dc7"
+      },
+      "ltpi_scores.gz": {
+        "rows": 7,
+        "numbers": 7,
+        "max_abs_error": 4.718447854656915e-15,
+        "sha256": "03ea23c8139ab3d83899cea60acdf338d75c5da1515b0161c35af5873dee3563"
+      },
+      "quantitative": {
+        "rows": 4,
+        "numbers": 4,
+        "max_abs_error": 3.7192471324942744e-15,
+        "sha256": "488d50eb77dd1946f2c460c3609985f8649e8cd2c2ed0e91078c189f31407d62"
+      }
+    },
+    "archived_ranks": {
+      "seed": 301,
+      "nsample": 3000,
+      "rint": true,
+      "config_summary": {
+        "rows": 7,
+        "numbers": 21,
+        "max_abs_error": 2.6645352591003757e-15,
+        "sha256": "02e53dbc6a81954857987b49cf6bd66145aa54d414e9eac64fe6ca8517e27e34"
+      },
+      "ltpi_scores.gz": {
+        "rows": 7,
+        "numbers": 14,
+        "max_abs_error": 2.6645352591003757e-15,
+        "sha256": "07cfad231d729556db861b26f9ccf3fa7f5fa631804110c39e11736385fb6925"
+      },
+      "quantitative": {
+        "rows": 4,
+        "numbers": 4,
+        "max_abs_error": 3.3306690738754696e-16,
+        "sha256": "42a5251465f98788680bd9df4331d24d0e3918f8871a379618e23aa5ecc59156"
+      }
+    },
+    "single": {
+      "seed": 147,
+      "nsample": 12,
+      "rint": false,
+      "config_summary": {
+        "rows": 3,
+        "numbers": 6,
+        "max_abs_error": 1.0880185641326534e-14,
+        "sha256": "f93f28b8e1e8a894a5e68f1e5e1a297ab0d8362a5e0ebfe711027b8a6ac94fea"
+      },
+      "ltpi_scores.gz": {
+        "rows": 3,
+        "numbers": 3,
+        "max_abs_error": 4.884981308350689e-15,
+        "sha256": "38484f09a6efff34257611f97b7cabb6298590fca8a2730bd90f5181ce98714f"
+      }
+    },
+    "signed": {
+      "seed": 4294967295,
+      "nsample": 8192,
+      "rint": false,
+      "config_summary": {
+        "rows": 6,
+        "numbers": 12,
+        "max_abs_error": 4.3298697960381105e-15,
+        "sha256": "c054133a35deded9457585fa7fd38b0998f6589582588e3c4ebb8ffebc8f5711"
+      },
+      "ltpi_scores.gz": {
+        "rows": 7,
+        "numbers": 7,
+        "max_abs_error": 4.3298697960381105e-15,
+        "sha256": "eedc78e92fbb6f4dfffed3802bd6bf587aa8166132cbe636198a9e7c0268a629"
+      }
+    },
+    "signed_ranks": {
+      "seed": 0,
+      "nsample": 7777,
+      "rint": true,
+      "config_summary": {
+        "rows": 6,
+        "numbers": 18,
+        "max_abs_error": 3.3306690738754696e-15,
+        "sha256": "28a93fe40f5f71b8de3ef5de8343945408eb4350250f98761a6e46f2c88c7d69"
+      },
+      "ltpi_scores.gz": {
+        "rows": 7,
+        "numbers": 14,
+        "max_abs_error": 3.3306690738754696e-15,
+        "sha256": "162c23ee5b8eca6ebcfbed839a1a151001de5f12b9e67e7cc8f33fdde0371afa"
+      }
+    }
+  },
+  "study_uses": [
+    {
+      "paper_id": "P147",
+      "tool_id": "ltpi",
+      "tool": "LTPI",
+      "version": "1.0 (software list)",
+      "use_summary": "P147 used LTPI v1.0 to estimate genetic liability from related phenotypes, evaluated prediction in eMERGE and used liability in REGENIE 3.2.2 GWAS of nine UK Biobank diseases.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Comprehensive analysis framework using the UKBB / LTPI score construction",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597826/"
+    }
+  ],
+  "maximum_absolute_error": 1.0880185641326534e-14,
+  "numeric_checks_per_package": 124,
+  "configuration_rows": 29,
+  "binary_sample_rows": 31,
+  "quantitative_rows": 8,
+  "fail_closed": {
+    "wrong_target": 2,
+    "missing_input": 3
+  },
+  "warnings": [
+    "Synthetic controls and the archived release example only. No individual-level study replication.",
+    "Single-trait Monte Carlo uses a million draws per configuration, irrespective of nsample. GHK uses fresh shifted draws for the second moment.",
+    "The initial upstream quantitative run with pandas 3.0.1 failed on a read-only array. Both final comparisons used pandas 2.3.3 with unchanged LTPI source.",
+    "The native command does not implement joint selection, shrinkage, or automatic retries under a different model."
+  ]
+}
