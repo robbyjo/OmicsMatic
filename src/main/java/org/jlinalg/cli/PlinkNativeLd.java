@@ -15,7 +15,7 @@ import java.util.Set;
 import static java.nio.file.StandardOpenOption.*;
 import static org.jlinalg.cli.PlinkLdPanel.*;
 
-/** Pairwise-complete, unphased dosage correlation on a founder panel. */
+/** Pairwise-complete dosage correlation or inferred haplotype LD on a founder panel. */
 final class PlinkNativeLd {
     private PlinkNativeLd() {}
 
@@ -26,19 +26,34 @@ final class PlinkNativeLd {
             throw new IOException("Choose --stat r|r2 and --allele-order ref|major");
         var clump = association == null ? null : PlinkNativeClump.settings(options, p107);
         manifest.put("engine","java");
-        manifest.put("ld_mode","unphased");
+        String mode = PlinkDosageCli.ldMode(options, clump != null);
+        boolean inferPhase = mode.equals("haplotype");
+        manifest.put("ld_mode", mode);
+        if (inferPhase) {
+            manifest.put("phase_source", "maximum likelihood from unphased dosages");
+            warnings.add("WARNING. Haplotype LD is estimated from unphased dosages. Check the reference panel "
+                    + "and phase convention. Use --engine plink2 for observed phase.");
+        }
         manifest.put("ld_missing","pairwise complete");
         try (var panel = PlinkLdPanel.read(options, input, sample, dir, manifest, warnings)) {
             if (clump != null) clump.run(panel, association, dir, manifest, warnings);
             else {
                 manifest.put("stat", stat);
-                matrix(panel, dir, stat.equals("r2"), order.equals("major"));
+                long ties = matrix(panel, dir, stat.equals("r2"), order.equals("major"), inferPhase);
+                if (inferPhase) manifest.put("phase_sign_ties", ties);
+                if (ties > 0)
+                    warnings.add("WARNING. " + ties + " pairs have equally likely opposite signs. "
+                            + "Inspect phase-ties.tsv. Use r2 or resolve phase before interpreting signed LD.");
                 PlinkDosageReports.matrix(dir, stat, order, panel.markers, manifest, warnings);
             }
         }
     }
 
-    record Pair(int overlap, double r, double r2) {}
+    record Pair(int overlap, double r, double r2, boolean signTie) {
+        Pair(int overlap, double r, double r2) {
+            this(overlap, r, r2, false);
+        }
+    }
 
     private static double centered(int n, long product, long x, long y) {
         // n^2 * 16384^2 fits in a signed long up to 185363 founders.
@@ -66,11 +81,11 @@ final class PlinkNativeLd {
         return new Pair(n, Math.max(-1, Math.min(1, num / Math.sqrt(denom))), Math.min(1, num * num / denom));
     }
 
-    private static void matrix(PlinkLdPanel panel, Path dir, boolean squared, boolean major) throws IOException {
+    private static long matrix(PlinkLdPanel panel, Path dir, boolean squared, boolean major, boolean inferPhase) throws IOException {
         int n = panel.sites.size();
         if (n > 400_000 || 8L*n*n > Files.getFileStore(dir).getUsableSpace())
             throw new IOException("Select a smaller locus for square LD. At least 8 bytes per matrix cell are required");
-        Path file = dir.resolve("panel.unphased.vcor" + (squared ? "2" : "1") + ".bin");
+        Path file = PlinkDosageReports.matrixPath(dir, squared, inferPhase);
         try (var vars = Files.newBufferedWriter(Path.of(file + ".vars"));
              var counts = Files.newBufferedWriter(dir.resolve("panel.acount"));
              var miss = Files.newBufferedWriter(dir.resolve("panel.vmiss"))) {
@@ -89,15 +104,25 @@ final class PlinkNativeLd {
         int width = (int) Math.max(1, Math.min(128, (Runtime.getRuntime().maxMemory() / 16) / (4L * panel.samples)));
         double[][] block = new double[width][width];
         ByteBuffer line = ByteBuffer.allocate(8 * width).order(ByteOrder.LITTLE_ENDIAN);
-        try (var matrix = FileChannel.open(file, CREATE_NEW, WRITE)) {
+        long count = 0;
+        try (var matrix = FileChannel.open(file, CREATE_NEW, WRITE);
+             var ties = inferPhase ? Files.newBufferedWriter(dir.resolve("phase-ties.tsv")) : null) {
+            if (ties != null) ties.write("ID_A\tID_B\tN_PAIR\tR2\n");
             for (int i = 0; i < n; i += width) {
                 char[][] a = rows(panel, i, width);
                 for (int j = 0; j <= i; j += width) {
                     char[][] b = i == j ? a : rows(panel, j, width);
                     for (int u = 0; u < a.length; ++u) {
                         for (int v = 0; v < b.length && (i != j || v <= u); ++v) {
-                            Pair p = pair(a[u], b[v]);
-                            boolean reverse = major && panel.sites.get(i+u).flip() != panel.sites.get(j+v).flip();
+                            boolean flipA = major && panel.sites.get(i+u).flip();
+                            boolean flipB = major && panel.sites.get(j+v).flip();
+                            Pair p = inferPhase ? PlinkDosagePhase.pair(a[u], b[v], flipA, flipB) : pair(a[u], b[v]);
+                            if (p.signTie) {
+                                count++;
+                                ties.write(panel.sites.get(i+u).id() + "\t" + panel.sites.get(j+v).id()
+                                        + "\t" + p.overlap + "\t" + p.r2 + "\n");
+                            }
+                            boolean reverse = !inferPhase && flipA != flipB;
                             block[u][v] = squared ? p.r2 : reverse ? -p.r : p.r;
                             if (i == j) block[v][u] = block[u][v];
                         }
@@ -107,6 +132,7 @@ final class PlinkNativeLd {
                 }
             }
         }
+        return count;
     }
 
     private static char[][] rows(PlinkLdPanel panel, int start, int width) throws IOException {

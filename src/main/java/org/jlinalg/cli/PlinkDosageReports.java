@@ -193,9 +193,13 @@ final class PlinkDosageReports {
         if (failed > 0) warnings.add("WARNING. "+failed+" unavailable estimates. Exclude non-PASS rows. Review the original ERRCODE column.");
     }
 
+    static Path matrixPath(Path dir, boolean squared, boolean haplotype) {
+        return dir.resolve("panel." + (haplotype ? "phased" : "unphased") + ".vcor" + (squared ? "2" : "1") + ".bin");
+    }
+
     static void matrix(Path dir,String stat,String order,Map<String,Marker> markers,
                        Map<String,Object> manifest,List<String> warnings) throws IOException {
-        Path file = dir.resolve("panel.unphased.vcor"+(stat.equals("r") ? "1" : "2")+".bin");
+        Path file = matrixPath(dir, stat.equals("r2"), "haplotype".equals(manifest.get("ld_mode")));
         long cells = (long)markers.size()*markers.size();
         if (Files.size(file)!=8*cells) throw new IOException("Unexpected square LD matrix length");
         try (var ids = textReader(Path.of(file+".vars")); var out = Files.newBufferedWriter(dir.resolve("markers.tsv"))) {

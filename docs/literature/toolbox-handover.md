@@ -76,7 +76,7 @@
 
 [Import one VCF or ordered chromosome files into PLINK BED in Java](plink-make-bed.md) with `plink-tools --task make-bed`. Review sample selection, allele orientation and discarded phase before QC, PCA or LD. [Call BGEN or VCF dosages for COJO](plink-hard-calls.md) only after checking allele order. For analyses that retain uncertainty, use the dosage workflow.
 
-[Compute unphased dosage LD and clump associations in Java](plink-dosage-ld.md) with `plink-tools --task dosage --engine native`. Use `--operation ld` or `--operation clump --ld-mode unphased` on founder panels. Review undefined correlations and the member ledger before interpreting P107 or adapting P088.
+[Compute dosage LD and clump associations in Java](plink-dosage-ld.md) with `plink-tools --task dosage --engine native`. Use `--operation ld` or `--operation clump` and select `--ld-mode unphased` for correlation or `--ld-mode haplotype` for maximum likelihood on unphased founders. Check sign ties, missingness and member counts before interpreting P107 or adapting P088. For supplied phase use the original engine.
 
 [Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
 

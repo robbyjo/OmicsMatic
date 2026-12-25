@@ -82,12 +82,17 @@ final class PlinkDsBgen {
 
     static void scan(Path bgen, Path sample, String refMode, List<Id> ids, PlinkDsVcf.Sink sink,
                      Map<String,Object> manifest, List<String> warnings) throws IOException {
+        scan(bgen, sample, refMode, ids, sink, manifest, warnings, false);
+    }
+
+    static void scan(Path bgen, Path sample, String refMode, List<Id> ids, PlinkDsVcf.Sink sink,
+                     Map<String,Object> manifest, List<String> warnings, boolean requireUnphased) throws IOException {
         Panel panel = panel(bgen, sample, refMode);
         if (!panel.ids().equals(ids)) throw new IOException("BGEN sample IDs or order changed since reading the header");
         boolean first = refMode.equals("ref-first");
         var seen = new HashSet<String>();
         long present = 0, missing = 0, skipped = 0;
-        try (var reader = panel.source().open()) {
+        try (var reader = requireUnphased ? panel.source().openUnphased() : panel.source().open()) {
             for (var block = reader.read(1); block != null; block = reader.read(1)) {
                 var v = block.variants().get(0);
                 if (!valid(v.chromosome())) throw new IOException("Missing BGEN chromosome at " + v.id());
@@ -121,6 +126,8 @@ final class PlinkDsBgen {
                 }
                 sink.variant(chr.group(1), Long.toString(v.position()), id, first ? a : b, first ? b : a, ".", d);
             }
+        } catch (BgenVariantSource.PhasedRecordException e) {
+            throw new IOException(e.getMessage() + ". Use --engine plink2 for phased BGEN.", e);
         }
         if (present == 0) throw new IOException("No observed autosomal BGEN dosages. Check the panel and chromosome names");
         manifest.put("bgen_ref_mode", refMode);

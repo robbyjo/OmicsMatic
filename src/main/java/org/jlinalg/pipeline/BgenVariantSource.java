@@ -60,12 +60,29 @@ public final class BgenVariantSource implements VariantSource {
 
     @Override
     public VariantBlockReader open(int[] requestedOrder) throws IOException {
+        return open(requestedOrder, false);
+    }
+
+    /** Read all samples, rejecting any phased block before its haplotype probabilities are pooled. */
+    public VariantBlockReader openUnphased() throws IOException {
+        return open(null, true);
+    }
+
+    public static final class PhasedRecordException extends IOException {
+        private static final long serialVersionUID = 1L;
+
+        private PhasedRecordException() {
+            super("Expected unphased BGEN probabilities but found a phased record");
+        }
+    }
+
+    private VariantBlockReader open(int[] requestedOrder, boolean requireUnphased) throws IOException {
         int[] order = DelimitedVariantSource.normalizeOrder(requestedOrder,
             metadata.sampleIds().size());
         RandomAccessFile input = new RandomAccessFile(path.toFile(), "r");
         try {
             input.seek(header.variantStart());
-            return new Reader(input, order);
+            return new Reader(input, order, requireUnphased);
         } catch (IOException | RuntimeException exception) {
             input.close();
             throw exception;
@@ -75,12 +92,14 @@ public final class BgenVariantSource implements VariantSource {
     private final class Reader implements VariantBlockReader {
         private final RandomAccessFile input;
         private final int[] order;
+        private final boolean requireUnphased;
         private long variantIndex;
         private boolean closed;
 
-        private Reader(RandomAccessFile input, int[] order) {
+        private Reader(RandomAccessFile input, int[] order, boolean requireUnphased) {
             this.input = input;
             this.order = order;
+            this.requireUnphased = requireUnphased;
         }
 
         @Override
@@ -128,7 +147,7 @@ public final class BgenVariantSource implements VariantSource {
                     "BGEN multiallelic records are not yet supported: "
                     + displayId(variantId, rsid, chromosome, position, alleles));
             Decoded decoded = decode(probabilityData,
-                header.sampleCount(), alleleCount);
+                header.sampleCount(), alleleCount, requireUnphased);
             double[] selected = new double[order.length];
             byte[] selectedPloidies = new byte[order.length];
             for (int index = 0; index < order.length; index++) {
@@ -210,7 +229,7 @@ public final class BgenVariantSource implements VariantSource {
 
     private record Decoded(double[] dosages,byte[] ploidies) { }
     private static Decoded decode(
-            byte[] block, int expectedSamples, int expectedAlleles)
+            byte[] block, int expectedSamples, int expectedAlleles, boolean requireUnphased)
             throws IOException {
         Bytes input = new Bytes(block);
         int samples = arrayLength(input.unsignedInt(), "BGEN probability sample count");
@@ -231,6 +250,7 @@ public final class BgenVariantSource implements VariantSource {
         int bits = input.unsignedByte();
         if ((phased != 0 && phased != 1) || bits < 1 || bits > 32)
             throw new IOException("invalid BGEN phased flag or probability precision");
+        if (requireUnphased && phased == 1) throw new PhasedRecordException();
         BitReader probabilities = new BitReader(block, input.position(), bits);
         double denominator = bits == 32
             ? 4294967295.0 : (1L << bits) - 1.0;

@@ -33,8 +33,8 @@ def compare_counts(out, direct, ids):
                         f"{direct.name} {name} ALT_CTS differs: {row} vs {ref}")
 
 
-def compare_ld(out, direct, stat, ids):
-    suffix = ".unphased.vcor" + ("1" if stat == "r" else "2") + ".bin"
+def compare_ld(out, direct, stat, ids, phase="unphased", symmetric=None):
+    suffix = "." + phase + ".vcor" + ("1" if stat == "r" else "2") + ".bin"
     reports = [(out / "panel").with_suffix(suffix), direct.with_suffix(suffix)]
     n = len(ids)
     require([r["ID"] for r in read_tsv(out / "markers.tsv")] == ids, "Incorrect marker order")
@@ -43,6 +43,13 @@ def compare_ld(out, direct, stat, ids):
         require(file.stat().st_size == n*n*8, "Wrong matrix dimensions")
     largest = 0.
     undefined = negative = 0
+    ties = set()
+    if phase == "phased":
+        for m in read_tsv(out / "phase-ties.tsv"):
+            u, v = m["ID_A"], m["ID_B"]
+            require((u, v) not in ties and symmetric(u, v), "Incorrect symmetry claim")
+            ties.update(((u, v), (v, u)))
+    opposite = 0
     rows = struct.Struct(f"<{n}d")
     with reports[0].open("rb") as actual, reports[1].open("rb") as expected:
         for i in range(n):
@@ -53,17 +60,25 @@ def compare_ld(out, direct, stat, ids):
                     undefined += 1
                     continue
                 error = abs(x-y)
+                if stat == "r" and (ids[i], ids[j]) in ties:
+                    require(x < 0, "Expected lower root for equal-likelihood alternatives")
+                    if y > 0:
+                        opposite += 1
+                    error = abs(abs(x)-abs(y))
                 if not error <= TOLERANCE:
                     raise ValueError(f"{direct.name} {ids[i]},{ids[j]} differs: {x} vs {y}")
                 negative += x < 0
                 largest = max(largest, error)
     require(undefined < n*n, "No finite correlations")
     compare_counts(out, direct, ids)
-    return dict(cells=n*n, undefined=undefined, negative=negative, max_abs_error=largest,
-                count_rows=n, missingness_rows=n, ordered_ids=True)
+    result = dict(cells=n*n, undefined=undefined, negative=negative, max_abs_error=largest,
+                  count_rows=n, missingness_rows=n, ordered_ids=True)
+    if phase == "phased":
+        result.update(tied_cells=len(ties), opposite_tied_signs=opposite)
+    return result
 
 
-def compare_clump(work, command, direct, rows, profile, options):
+def compare_clump(work, command, direct, rows, profile, options, phase="unphased"):
     wanted = eligible(rows) if profile else rows
     fields = ["ID", "A1", "P"]
     (work / "assoc.tsv").write_bytes(table(fields + (["INFO"] if profile else []), rows))
@@ -71,10 +86,12 @@ def compare_clump(work, command, direct, rows, profile, options):
     (work / "control.tsv").write_bytes(control)
     out = work / "clump"
     native = ["--profile", "p107"] if profile else options
-    run([*command, "--operation", "clump", "--ld-mode", "unphased", "--association", "assoc.tsv",
+    mode = "unphased" if phase == "unphased" else "haplotype"
+    run([*command, "--operation", "clump", "--ld-mode", mode, "--association", "assoc.tsv",
          *native, "--out", out], work)
     require((out / "candidates.tsv").read_bytes() == control, "Candidate selection, order or tokens differ")
-    run([*direct, "--clump", "control.tsv", "--clump-unphased", *options, "--out", "original"], work)
+    flags = ["--clump-unphased"] if phase == "unphased" else []
+    run([*direct, "--clump", "control.tsv", *flags, *options, "--out", "original"], work)
     observed = read_tsv(out / "result.clumps")
     expected = read_tsv(work / "original.clumps")
     require(len(observed) == len(expected) > 0, f"{work.name} index count differs")
@@ -92,8 +109,8 @@ def compare_clump(work, command, direct, rows, profile, options):
     require(len(set(m["ID"] for m in ledger)) == len(ledger), "Repeated clump member")
     require(set(m["ID"] for m in ledger).isdisjoint(grouped), "Lead claimed as member")
     p = {r[0]: Decimal(r[2]) for r in wanted}
-    if (work / "direct-r2-ref.unphased.vcor2.bin").exists():
-        binary = work / "direct-r2-ref.unphased.vcor2.bin"
+    if (work / f"direct-r2-ref.{phase}.vcor2.bin").exists():
+        binary = work / f"direct-r2-ref.{phase}.vcor2.bin"
         ids = Path(str(binary)+".vars").read_text().splitlines()
         index = {v: i for i, v in enumerate(ids)}
         values = binary.read_bytes()

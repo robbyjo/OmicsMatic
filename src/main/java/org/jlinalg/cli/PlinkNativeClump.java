@@ -14,14 +14,13 @@ import java.util.Map;
 import static org.jlinalg.cli.PlinkLdPanel.Site;
 
 /** One association per biallelic site. Lead ties and displayed members follow panel order. */
-record PlinkNativeClump(boolean p107, BigDecimal p1, BigDecimal p2, double r2, long radius) {
+record PlinkNativeClump(boolean p107, BigDecimal p1, BigDecimal p2, double r2, long radius, boolean haplotype) {
     private static final double EPS = 0x1.0p-44;
     private static final BigDecimal[] BINS = {new BigDecimal(".05"), new BigDecimal(".01"),
             new BigDecimal(".001"), new BigDecimal(".0001")};
 
     static PlinkNativeClump settings(Map<String,String> o, boolean p107) throws IOException {
-        if (!"unphased".equals(o.get("ld-mode")))
-            throw new IOException("Use --ld-mode unphased for native dosage clumping or --engine plink2 for haplotype LD");
+        boolean haplotype = PlinkDosageCli.ldMode(o, true).equals("haplotype");
         if (p107 && o.keySet().stream().anyMatch(k -> k.startsWith("clump-")))
             throw new IOException("Use standard profile to change clumping settings");
         BigDecimal p1 = probability(o, "clump-p1", p107 ? "2.5e-8" : ".0001");
@@ -32,7 +31,7 @@ record PlinkNativeClump(boolean p107, BigDecimal p1, BigDecimal p2, double r2, l
         if (!Double.isFinite(kb) || kb < .001 || kb > Integer.MAX_VALUE / 1000.)
             throw new IOException("Choose --clump-kb between 0.001 and 2147483.647");
         // PLINK converts kb to an integer base count, then subtracts one for the inclusive search.
-        return new PlinkNativeClump(p107, p1, p2, r2, (long) (kb * 1000 * (1 + EPS)) - 1);
+        return new PlinkNativeClump(p107, p1, p2, r2, (long) (kb * 1000 * (1 + EPS)) - 1, haplotype);
     }
 
     private static BigDecimal probability(Map<String,String> o, String key, String fallback) throws IOException {
@@ -99,7 +98,8 @@ record PlinkNativeClump(boolean p107, BigDecimal p1, BigDecimal p2, double r2, l
                     Site b = hit.site;
                     if (b.bp() > a.bp() + radius) break;
                     if (assigned[b.index()]) continue;
-                    var pair = PlinkNativeLd.pair(x, panel.row(b.index()));
+                    char[] y = panel.row(b.index());
+                    var pair = haplotype ? PlinkDosagePhase.pair(x, y, false, false) : PlinkNativeLd.pair(x, y);
                     compared++;
                     if (Double.isNaN(pair.r2())) undefined++;
                     if (pair.r2() > r2 * (1 + EPS)) {

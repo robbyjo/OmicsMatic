@@ -48,8 +48,9 @@ final class PlinkLdPanel implements AutoCloseable {
         int n = vcf ? names.size() : ids.size();
         var panel = new PlinkLdPanel(dir, n, Math.min(256L << 20, Runtime.getRuntime().maxMemory() / 4));
         try {
-            if (vcf) PlinkDsVcf.scan(input, field, names, false, panel::add, manifest, warnings);
-            else PlinkDsBgen.scan(input, sample, field, ids, panel::add, manifest, warnings);
+            boolean inferPhase = "haplotype".equals(options.get("ld-mode"));
+            if (vcf) PlinkDsVcf.scan(input, field, names, false, panel::add, manifest, warnings, inferPhase);
+            else PlinkDsBgen.scan(input, sample, field, ids, panel::add, manifest, warnings, inferPhase);
             manifest.put("samples", n);
             manifest.put("founders", "All samples assumed founders");
             manifest.put("autosomal_markers", panel.sites.size());

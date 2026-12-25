@@ -68,6 +68,11 @@ final class PlinkDsVcf {
 
     static void scan(Path vcf, String field, List<String> samples, boolean p107, Sink sink,
                      Map<String,Object> manifest, List<String> warnings) throws IOException {
+        scan(vcf, field, samples, p107, sink, manifest, warnings, false);
+    }
+
+    static void scan(Path vcf, String field, List<String> samples, boolean p107, Sink sink,
+                     Map<String,Object> manifest, List<String> warnings, boolean requireUnphased) throws IOException {
         var ids = new HashSet<String>();
         long present = 0, fallback = 0, missing = 0, skipped = 0, record = 0;
         boolean gp = field.equals("GP");
@@ -102,6 +107,9 @@ final class PlinkDsVcf {
                     throw new IOException("Check VCF FORMAT keys at " + id + ". Require unique keys with GT first when present");
                 int index = format.indexOf(field);
                 if (index < 0) throw new IOException("Missing FORMAT/" + field + " at " + id);
+                if (requireUnphased && (format.contains("HDS") || format.contains("AP1") || format.contains("AP2")))
+                    throw new IOException("Phased dosage fields at " + id
+                            + ". Use --engine plink2 with a phase-aware panel or provide unphased dosages");
                 boolean hasGt = format.get(0).equals("GT");
                 double[] dosage = new double[samples.size()];
                 for (int i = 0; i < dosage.length; i++) {
@@ -109,6 +117,8 @@ final class PlinkDsVcf {
                         String[] cell = row[9 + i].split(":", -1);
                         if (cell.length > format.size() || Arrays.asList(cell).contains(""))
                             throw new IOException("Check empty or extra VCF sample fields");
+                        if (requireUnphased && hasGt && cell[0].contains("|"))
+                            throw new IOException("Phased GT detected. Use --engine plink2 to preserve phase");
                         double gt = hasGt ? genotype(cell[0]) : Double.NaN;
                         String value = index < cell.length ? cell[index] : ".";
                         if (value.equals(".") || (gp && value.equals(".,.,."))) {

@@ -180,7 +180,7 @@ class PlinkNativeLdTest {
         run(2,"stat","ld","--vcf",vcf,"--dosage","DS","--stat","D");
         run(2,"home","ld","--vcf",vcf,"--dosage","DS","--home",tmp.toString());
         run(2,"pfile","ld","--pfile",tmp.resolve("prefix").toString());
-        run(2,"phase","clump","--vcf",vcf,"--dosage","DS","--ld-mode","haplotype",
+        run(2,"phase","clump","--vcf",vcf,"--dosage","DS","--ld-mode","invalid",
                 "--association",input("phase.tsv",P107));
     }
 }

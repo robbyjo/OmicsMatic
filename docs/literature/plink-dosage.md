@@ -4,7 +4,7 @@
 
 **Combine scores by participant.** The [PLINK 2 and Java score workflow](plink-score.md) applies PRS-CS weights, checks the scored alleles and sums the chromosome reports. Require all 22 autosomes for genome-wide scores. For P088, remove the effects of ten ancestry PCs before standardization.
 
-Use `plink-tools --task dosage` to run the [PLINK 2 regression](https://www.cog-genomics.org/plink/2.0/assoc), [clumping](https://www.cog-genomics.org/plink/2.0/postproc#clump) or [unphased LD](https://www.cog-genomics.org/plink/2.0/ld) operation. An independent Java operation screens submitted summary statistics. The [16 catalog records from 15 papers](plink-dosage-papers.tsv) identify which input and model choices still need checking.
+Use `plink-tools --task dosage` to run the [PLINK 2 regression](https://www.cog-genomics.org/plink/2.0/assoc), [clumping](https://www.cog-genomics.org/plink/2.0/postproc#clump) or [LD](https://www.cog-genomics.org/plink/2.0/ld) operation. An independent Java operation screens submitted summary statistics. The [16 catalog records from 15 papers](plink-dosage-papers.tsv) identify which input and model choices still need checking.
 
 **Do not interpret an unfinished fit as an association.** Inspect `STATUS`, `WARNINGS.md`, the raw PLINK report and the sample ledger before using estimates. Keep only successful, harmonized rows for the intended cohort and stratum. Protect the output directory as study data. It can contain participant identifiers, coded phenotypes, covariates and local paths.
 
@@ -65,7 +65,9 @@ The association table requires `ID`, `A1`, `P` and, for P107, the LD panel's `IN
 
 Choose `--ld-mode unphased` for dosage-vector LD or `--ld-mode haplotype` for PLINK's haplotype-based estimate. Omitting the P107 profile selects the standard mode, with configurable `--clump-p1`, `--clump-p2`, `--clump-r2` and `--clump-kb`. Those defaults are 0.0001, 0.01, 0.5 and 250.
 
-## Export signed or squared unphased LD
+## Export signed or squared LD
+
+Matrices default to `--ld-mode unphased`. Add `--ld-mode haplotype` to request PLINK 2's phased statistic and read `panel.phased.vcor1.bin` or `panel.phased.vcor2.bin`. For the native estimator, phase restrictions, tie report and known missing-data difference see the [LD guide](plink-dosage-ld.md).
 
 ```text
 java -jar omicsmatic.jar plink-tools --task dosage --operation ld --home PRIVATE_HOME --vcf panel.vcf --dosage DS --stat r --allele-order ref --out matrix --no-log --no-config

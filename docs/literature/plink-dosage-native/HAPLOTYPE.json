@@ -1,0 +1,773 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "P088",
+    "P107"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "16e8d38ac5b698f1a7c244b9f2c4cec7d90a1a32275a6f74cb4b008a2281f7f5",
+    "cumulative": "8fdb33029b7d3e9b1d42260ededcc3827f3544d65a79423a0a8c5f08ab1b7fc2"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1250,
+  "tests_retried_with_sealed_profile": 8,
+  "catalog_python_tests_per_checkout": 109,
+  "panels_per_package": 5,
+  "invocations_per_package": 61,
+  "exit_codes": {
+    "3": 1,
+    "0": 58,
+    "2": 2
+  },
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/plink_dosage/check_haplotype.py": "c6a291d06dbe2be83a5bdc4bcf0ede479bb71c759920cc6f11b51c1296f2432b",
+      "tools/literature/plink_dosage/check_native_ld.py": "3823e5df843e223b69cc3f8f7e415dc9c71708c6268c9718598d6837bd4ecf60",
+      "tools/literature/plink_dosage/check_native_score.py": "a90a5fad1e09e00ccb0cde997a05c6a89f574302f24ebf3c7ab14806008093b5",
+      "tools/literature/plink_dosage/check_glm.py": "fc81deec76f61dfb7af8070c0bd3cbdc064a5ee679e307df70cb7aa5190f4d96",
+      "tools/literature/plink_dosage/check_clump.py": "83b45abd0a652409e191b203a7822b18eb179a8c5d1f7863b53f3cb9c3f4a0f8",
+      "tools/literature/plink_dosage/check_ld.py": "86ef52f2c8659f0329eada6179fa29c31eabb5a821d6e934a2784120f528b495"
+    },
+    "pins": {
+      "tools/literature/plink-runtime-lock.json": "58b05d2d20d9c277436db1dc5a5beddfb43acbe452c175fb51aa396f71c1d421",
+      "src/test/resources/org/jlinalg/genetics/beagle-reference/5.4-impute.vcf.gz": "c19590418ea7da8cc1b73d6fabe072a82dcf7f9fad79a9dcc75189877d363be2",
+      "docs/literature/plink-dosage-papers.tsv": "46f1d7b6469a24ea5549d8ebd717bb5ba80b2d4134521df9d66be5ff453b1f59"
+    },
+    "original_src": "https://github.com/chrchang/plink-ng/blob/cc2c95e61c509d49aaf884d2ec0956a921770745/2.0/plink2_ld.cc",
+    "source_sha256": "cfad7f0312976f3b332f809a0158738a11419828d41760ff40a2e2a27a6a3c44",
+    "article_sha256": {
+      "P088": "eca555c862aaec7bb1047da71824b51aa744f6bebf8361a3f1f598c6c8db5827",
+      "P107": "3fce222355b45db856e7ebd5e604983d46ad4edbd1a923a3da3853172f10a73f"
+    }
+  },
+  "verifier_sha256": "c6a291d06dbe2be83a5bdc4bcf0ede479bb71c759920cc6f11b51c1296f2432b",
+  "comparisons": {
+    "adapter_binary_identical": true,
+    "cases": {
+      "DS": {
+        "clump": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 5,
+          "leads": [
+            "M6",
+            "M18",
+            "M120",
+            "M222",
+            "M296"
+          ],
+          "ledger_rows": 290,
+          "secondary": 290
+        },
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.0177249588092536e-14,
+            "missingness_rows": 300,
+            "negative": 45656,
+            "opposite_tied_signs": 676,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.9080284147674504e-14,
+            "missingness_rows": 300,
+            "negative": 42452,
+            "opposite_tied_signs": 756,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 2.6291902682773483e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.0557154029331457e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          }
+        }
+      },
+      "GP": {
+        "clump": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 5,
+          "leads": [
+            "M6",
+            "M18",
+            "M120",
+            "M222",
+            "M296"
+          ],
+          "ledger_rows": 290,
+          "secondary": 290
+        },
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.0177249588092536e-14,
+            "missingness_rows": 300,
+            "negative": 45666,
+            "opposite_tied_signs": 670,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.9080284147674504e-14,
+            "missingness_rows": 300,
+            "negative": 42466,
+            "opposite_tied_signs": 768,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 2.6291902682773483e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.0557154029331457e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          }
+        }
+      },
+      "missing-GP": {
+        "clump": {
+          "all_columns": true,
+          "associations": 20,
+          "candidates": 20,
+          "indices": 8,
+          "leads": [
+            "v1_100",
+            "v6_199",
+            "v1_105",
+            "v1_320",
+            "v6_200",
+            "v1_122",
+            "v6_320",
+            "v6_150"
+          ],
+          "ledger_rows": 12,
+          "secondary": 12
+        },
+        "matrices": {
+          "r-major": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 3.3306690738754696e-16,
+            "missingness_rows": 20,
+            "negative": 170,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 0,
+            "undefined": 76
+          },
+          "r-ref": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 4.440892098500626e-16,
+            "missingness_rows": 20,
+            "negative": 190,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 0,
+            "undefined": 76
+          },
+          "r2-major": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 4.440892098500626e-16,
+            "missingness_rows": 20,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 0,
+            "undefined": 76
+          },
+          "r2-ref": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 5.551115123125783e-16,
+            "missingness_rows": 20,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 0,
+            "undefined": 76
+          }
+        }
+      },
+      "ref-first": {
+        "clump": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 5,
+          "leads": [
+            "M6",
+            "M18",
+            "M120",
+            "M222",
+            "M296"
+          ],
+          "ledger_rows": 290,
+          "secondary": 290
+        },
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.0177249588092536e-14,
+            "missingness_rows": 300,
+            "negative": 45660,
+            "opposite_tied_signs": 676,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 4.796163466380676e-14,
+            "missingness_rows": 300,
+            "negative": 42452,
+            "opposite_tied_signs": 734,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 2.6291902682773483e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.918957172666104e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          }
+        }
+      },
+      "ref-last": {
+        "clump": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 5,
+          "leads": [
+            "M6",
+            "M18",
+            "M120",
+            "M222",
+            "M296"
+          ],
+          "ledger_rows": 290,
+          "secondary": 290
+        },
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.0177249588092536e-14,
+            "missingness_rows": 300,
+            "negative": 45656,
+            "opposite_tied_signs": 676,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.9080284147674504e-14,
+            "missingness_rows": 300,
+            "negative": 42452,
+            "opposite_tied_signs": 756,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 2.6291902682773483e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 3.0557154029331457e-15,
+            "missingness_rows": 300,
+            "negative": 0,
+            "opposite_tied_signs": 0,
+            "ordered_ids": true,
+            "tied_cells": 2776,
+            "undefined": 0
+          }
+        }
+      }
+    },
+    "fixture": "synthetic",
+    "matrices": 20,
+    "matrix_cells": 1441600,
+    "max_abs_error_except_tied_sign": 4.796163466380676e-14,
+    "missing_control": {
+      "alone-major": {
+        "expected": -0.5,
+        "native": -0.5,
+        "upstream": -0.5,
+        "upstream_discrepancy": false
+      },
+      "alone-ref": {
+        "expected": 0.5,
+        "native": 0.5,
+        "upstream": 0.5,
+        "upstream_discrepancy": false
+      },
+      "preceded-major": {
+        "expected": -0.5,
+        "native": -0.5,
+        "upstream": -0.12500000000000006,
+        "upstream_discrepancy": true
+      },
+      "preceded-ref": {
+        "expected": 0.5,
+        "native": 0.5,
+        "upstream": 0.35355339059327373,
+        "upstream_discrepancy": true
+      }
+    },
+    "missing_input_exit": 3,
+    "phase_rejection": [
+      "VCF",
+      "BGEN"
+    ],
+    "plink_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "plink_version": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)",
+    "status": "PASS_WITH_DOCUMENTED_DIFFERENCES",
+    "unidentifiable_sign_differences": 5712,
+    "vcf_sha256": "c19590418ea7da8cc1b73d6fabe072a82dcf7f9fad79a9dcc75189877d363be2"
+  },
+  "study_uses": [
+    {
+      "paper_id": "P088",
+      "tool_id": "plink2",
+      "tool": "PLINK 2",
+      "version": "various versions from May 2020 release onwards",
+      "use_summary": "Clumped cis-expression and protein QTL instruments for Mendelian randomization and applied PRS-CS weights to All of Us genotypes.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Locus definitions, variant annotation and gene prioritization / MR and colocalization for eQTLs and pQTLs",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631763/"
+    },
+    {
+      "paper_id": "P107",
+      "tool_id": "plink2",
+      "tool": "PLINK 2",
+      "version": "",
+      "use_summary": "Runs additive dosage GLM association with Firth fallback for AD case/control cohorts and uses PLINK 2 clumping to define signals within loci at r2 greater than 0.01.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / GWAS analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649558/"
+    }
+  ],
+  "max_r2_error": 3.918957172666104e-15,
+  "unphased_regression": {
+    "cases": {
+      "DS": {
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 41416,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 38588,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          }
+        },
+        "p107": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 12,
+          "leads": [
+            "M6",
+            "M120",
+            "M222",
+            "M228",
+            "M268",
+            "M19",
+            "M291",
+            "M269",
+            "M27",
+            "M28",
+            "M29",
+            "M267"
+          ],
+          "ledger_rows": 283,
+          "secondary": 283
+        },
+        "variants": 300
+      },
+      "GP": {
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 41428,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 38600,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          }
+        },
+        "p107": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 12,
+          "leads": [
+            "M6",
+            "M120",
+            "M222",
+            "M228",
+            "M268",
+            "M19",
+            "M291",
+            "M269",
+            "M27",
+            "M28",
+            "M29",
+            "M267"
+          ],
+          "ledger_rows": 283,
+          "secondary": 283
+        },
+        "variants": 300
+      },
+      "missing-GP": {
+        "matrices": {
+          "r-major": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 20,
+            "negative": 162,
+            "ordered_ids": true,
+            "undefined": 76
+          },
+          "r-ref": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 20,
+            "negative": 190,
+            "ordered_ids": true,
+            "undefined": 76
+          },
+          "r2-major": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 0.0,
+            "missingness_rows": 20,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 76
+          },
+          "r2-ref": {
+            "cells": 400,
+            "count_rows": 20,
+            "max_abs_error": 0.0,
+            "missingness_rows": 20,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 76
+          }
+        },
+        "standard": {
+          "all_columns": true,
+          "associations": 20,
+          "candidates": 20,
+          "indices": 7,
+          "leads": [
+            "v1_100",
+            "v6_199",
+            "v1_105",
+            "v1_320",
+            "v6_200",
+            "v6_320",
+            "v6_150"
+          ],
+          "ledger_rows": 13,
+          "secondary": 13
+        },
+        "variants": 20
+      },
+      "ref-first": {
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 41420,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 38588,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          }
+        },
+        "p107": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 12,
+          "leads": [
+            "M6",
+            "M120",
+            "M222",
+            "M228",
+            "M268",
+            "M19",
+            "M291",
+            "M269",
+            "M27",
+            "M28",
+            "M29",
+            "M267"
+          ],
+          "ledger_rows": 283,
+          "secondary": 283
+        },
+        "variants": 300
+      },
+      "ref-last": {
+        "matrices": {
+          "r-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 41416,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 1.1102230246251565e-16,
+            "missingness_rows": 300,
+            "negative": 38588,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-major": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          },
+          "r2-ref": {
+            "cells": 90000,
+            "count_rows": 300,
+            "max_abs_error": 0.0,
+            "missingness_rows": 300,
+            "negative": 0,
+            "ordered_ids": true,
+            "undefined": 3564
+          }
+        },
+        "p107": {
+          "all_columns": true,
+          "associations": 300,
+          "candidates": 295,
+          "indices": 12,
+          "leads": [
+            "M6",
+            "M120",
+            "M222",
+            "M228",
+            "M268",
+            "M19",
+            "M291",
+            "M269",
+            "M27",
+            "M28",
+            "M29",
+            "M267"
+          ],
+          "ledger_rows": 283,
+          "secondary": 283
+        },
+        "variants": 300
+      }
+    },
+    "fixture": "synthetic",
+    "matrices": 20,
+    "matrix_cells": 1441600,
+    "max_abs_error": 1.1102230246251565e-16,
+    "plink_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "plink_version": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)",
+    "standard_boundary": {
+      "all_columns": true,
+      "associations": 9,
+      "candidates": 9,
+      "indices": 2,
+      "leads": [
+        "e0",
+        "e2"
+      ],
+      "ledger_rows": 6,
+      "secondary": 6
+    },
+    "status": "PASS",
+    "tolerance": 2e-12,
+    "undefined": 57328,
+    "vcf_sha256": "c19590418ea7da8cc1b73d6fabe072a82dcf7f9fad79a9dcc75189877d363be2"
+  },
+  "warnings": [
+    "Synthetic controls only. Phase settings for both papers require confirmation.",
+    "Haplotype matrix errors compare signed r except for exact symmetry verified independently from the dosage sums. There, the sign is unidentified and only magnitudes are compared. Opposite signs are counted separately. Squared correlations are always compared directly.",
+    "The separate missing-data control exposes a discrepancy in the original build. Java uses only samples observed at both sites.",
+    "Native inference requires unphased input. Use the original adapter and phase-aware input to retain observed phase."
+  ]
+}

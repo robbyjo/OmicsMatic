@@ -27,8 +27,10 @@ final class PlinkDosageCli {
           No PLINK installation or runtime options. See docs/literature/plink-dosage-native.md.
         Java score: add --engine native for diploid VCF DS/GP or BGEN. Effects count A1.
           Mean imputation requires at least 50 samples treated as founders. See docs/literature/plink-score.md.
-        Java ld: add --engine native for square unphased r or r2 with VCF DS/GP or BGEN.
-        Java clump: add --engine native --ld-mode unphased. Supply a founder-only panel.
+        Java ld: add --engine native for square r or r2 with VCF DS/GP or BGEN.
+        Java clump: add --engine native --ld-mode unphased|haplotype.
+          Both require a founder-only panel. Haplotype mode estimates LD from unphased input.
+          For observed phase, supply a phase-aware panel to --engine plink2.
           See docs/literature/plink-dosage-ld.md for LD, clumping and member reports.
         Original PLINK 2 operations (default or --engine plink2) require --home SEALED_HOME
         or JLINALG_PLINK_HOME
@@ -43,7 +45,8 @@ final class PlinkDosageCli {
           clump: --association TSV --ld-mode unphased|haplotype
                [--profile p107 | --clump-p1 0.0001 --clump-p2 0.01 --clump-r2 0.5 --clump-kb 250]
                ID A1 P plus INFO for P107. Use separate stratum and locus inputs.
-          ld: [--stat r|r2 --allele-order ref|major] square unphased float64 LD and .vars order
+          ld: [--stat r|r2 --allele-order ref|major --ld-mode unphased|haplotype]
+               Square float64 LD with .vars order. Default unphased.
           score: --weights PRS_CS_FILE --chromosome 1..22 --model-id NAME
                --missing mean|omit --absent fail|skip --ambiguous keep|drop --mhc none|START-END
                Use per-allele PRS-CS effects on one autosome. Mean requires an adequate reference cohort.
@@ -58,7 +61,7 @@ final class PlinkDosageCli {
             "score",Set.of("engine","weights","chromosome","model-id","missing","absent","ambiguous","mhc"),
             "score-combine",Set.of("parts","scope","standardize","pcs"),
             "glm",Set.of("engine","cohort","model","binary-coding","covariates","profile","contrasts","missing"),
-            "ld",Set.of("engine","stat","allele-order"),
+            "ld",Set.of("engine","stat","allele-order","ld-mode"),
             "clump",Set.of("engine","profile","association","ld-mode","clump-p1","clump-p2","clump-r2","clump-kb"),
             "cohort-qc",Set.of("summary","cases","controls"));
     static final Set<String> ALLOWED;
@@ -376,16 +379,31 @@ final class PlinkDosageCli {
         if (n > 400_000 || 8*n*n > Files.getFileStore(dir).getUsableSpace())
             throw new IOException("Select a smaller locus for square LD. At least 8 bytes per matrix cell are required");
         var args = panel();
-        args.addAll(List.of("--"+stat+"-unphased","square","bin"));
+        String mode = ldMode(o, false);
+        manifest.put("ld_mode", mode);
+        if (mode.equals("haplotype")) warnExternalPhase();
+        args.addAll(List.of("--"+stat+(mode.equals("haplotype") ? "-phased" : "-unphased"),"square","bin"));
         if (order.equals("ref")) args.add("ref-based");
         args.addAll(List.of("--freq","counts","--missing","variant-only","vcols=chrom,pos,nmissdosage,nmiss,nobs"));
         original(args,"panel","ld");
         PlinkDosageReports.matrix(dir,stat,order,markers,manifest,warnings);
     }
 
-    private void clump(Map<String,PlinkDosageReports.Marker> markers) throws Exception {
-        String mode = required(o,"ld-mode");
+    private void warnExternalPhase() {
+        warnings.add("WARNING. The pinned PLINK 2 build gave different LD on a control with missing calls "
+                + "when a fractional marker was added. Check sample overlap and repeat critical pairs in isolation.");
+    }
+
+    static String ldMode(Map<String,String> options, boolean clump) throws IOException {
+        String mode = clump ? required(options, "ld-mode") : options.getOrDefault("ld-mode", "unphased");
         if (!Set.of("unphased","haplotype").contains(mode)) throw new IOException("Choose --ld-mode unphased or haplotype");
+        return mode;
+    }
+
+    private void clump(Map<String,PlinkDosageReports.Marker> markers) throws Exception {
+        String mode = ldMode(o, true);
+        manifest.put("ld_mode", mode);
+        if (mode.equals("haplotype")) warnExternalPhase();
         if (p107 && o.keySet().stream().anyMatch(k -> k.startsWith("clump-")))
             throw new IOException("Use standard profile to change clumping settings");
         for (String option : List.of("clump-p1","clump-p2","clump-r2","clump-kb")) {
