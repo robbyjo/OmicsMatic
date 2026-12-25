@@ -5,7 +5,7 @@ import java.util.*;
 import org.jlinalg.singlecell.SeuratTransferWeights.Anchor;
 import org.jlinalg.singlecell.SeuratTransferWeights.Neighbor;
 
-/** Single reference and query in shared or reciprocal reductions, without anchor filtering.
+/** Single reference and query in shared or reciprocal reductions, with optional CCA filtering.
  * Input indices are zero based. Within-set searches include the cell itself.
  * The order of the returned pairs affects subsequent weighting.
  */
@@ -15,6 +15,15 @@ public final class SeuratAnchors {
     /** Find mutual neighbors and score shared neighbors in two projected matrices.
      * No PCA or input scaling is fitted. */
     public static Anchor[] find(double[][] reference, double[][] query, int kAnchor, int kScore, boolean l2) {
+        return find(reference,query,kAnchor,kScore,l2,null);
+    }
+
+    static int[][] highDimensional(double[][] a, double[][] b, int k) {
+        return ranks(normalize(a),normalize(b),k);
+    }
+
+    static Anchor[] find(double[][] reference, double[][] query, int kAnchor, int kScore,
+                         boolean l2, int[][] filter) {
         int width = check(reference);
         if (check(query) != width)
             throw new IllegalArgumentException("Reference and query must use the same reduction");
@@ -27,7 +36,7 @@ public final class SeuratAnchors {
         int[][] bb = ranks(b,b,kScore);
         int[][] ab = ranks(a,b,k);
         int[][] ba = ranks(b,a,k);
-        return score(aa,bb,ab,ba,kAnchor,kScore);
+        return score(aa,bb,ab,ba,kAnchor,kScore,filter);
     }
 
     /**
@@ -51,7 +60,7 @@ public final class SeuratAnchors {
             throw new IllegalArgumentException("Use positive k-anchor and k-score smaller than both cell counts");
         int[][] ab = crossRanks(refInQuery,query,k,l2);
         int[][] ba = crossRanks(queryInRef,ref,k,l2);
-        return score(ranks(ref,ref,kScore),ranks(query,query,kScore),ab,ba,kAnchor,kScore);
+        return score(ranks(ref,ref,kScore),ranks(query,query,kScore),ab,ba,kAnchor,kScore,null);
     }
 
     private static int[][] crossRanks(double[][] projected, double[][] self, int k, boolean l2) {
@@ -104,11 +113,13 @@ public final class SeuratAnchors {
     }
 
     private static Anchor[] score(int[][] aa, int[][] bb, int[][] ab, int[][] ba,
-                                  int kAnchor, int kScore) {
+                                  int kAnchor, int kScore, int[][] filter) {
         int[] inA = new int[aa.length], inB = new int[bb.length];
+        int[] allowed = new int[bb.length];
         var pairs = new ArrayList<Pair>();
         for (int i=0;i<aa.length;i++) {
             int stamp = i+1;
+            if (filter != null) for (int j : filter[i]) allowed[j] = stamp;
             for (int r=0;r<kScore;r++) {
                 inA[aa[i][r]] = stamp;
                 inB[ab[i][r]] = stamp;
@@ -118,7 +129,7 @@ public final class SeuratAnchors {
             for (int back=0;back<kAnchor;back++) {
                 for (int f=0;f<kAnchor;f++) {
                     int j = ab[i][f];
-                    if (ba[j][back] != i) continue;
+                    if (ba[j][back] != i || (filter != null && allowed[j] != stamp)) continue;
                     int shared = 0;
                     for (int r=0;r<kScore;r++) {
                         if (inA[ba[j][r]] == stamp) shared++;

@@ -19,11 +19,17 @@ final class SeuratGroupsCli {
               ScaleData linear fit, cells in rows. Review models.tsv, statistics.tsv and WARNINGS.md.
               See docs/literature/seurat-groups/scale.md for input layers and split alignment.
             seurat-groups integrate-many --datasets LIST.tsv --out NEW
-              Integrate LogNormalize matrices listed by dataset,file. Use unique cell IDs.
+              Use unique cells in a dataset,file manifest. Default log requires LogNormalize.
+              [--normalization log|sct] [--reduction rpca|cca] [--reference-index N]
+              SCT uses signed residual TSVs or residuals.mtx export directories.
+              Use --panel-only true with --features to select and order the SCT columns.
+              SCT CCA uses --k-filter 200 (0 disables) and --max-features 200.
+              A fixed one-based reference replaces the tree. Map each query independently.
               [--features FEATURES.tsv] [--dims 30] [--k-anchor 5] [--k-score 30] [--l2 true]
               [--tree TREE.tsv] [--preserve-order false] [--k-weight 100] [--sd-weight 1]
               Optional --anchors PAIRS.tsv supplies forward cell1,cell2,score rows.
-              Add --tree, --preserve-order true and --neighbors RANKS.tsv for full replay.
+              Replay --neighbors RANKS.tsv with --reference-index or --tree and --preserve-order true.
+              SCT also writes scale-data.tsv with centered, upper-clipped residuals.
               Inspect steps.tsv, weights.tsv and WARNINGS.md. See docs/literature/seurat-multi.md.
             seurat-groups integrate --reference REF.tsv --query QUERY.tsv --out NEW
               Use two LogNormalize matrices with cell then identical ordered gene columns.

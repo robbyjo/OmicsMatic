@@ -38,7 +38,7 @@ def diff(a, b):
     return max(abs(x - y) for cell in a for x, y in zip(a[cell], b[cell], strict=True))
 
 
-def audit(data, dest, mode):
+def audit(data, dest, mode, sct=False, fixed=0):
     inputs = table(data / "manifest.tsv")
     ids, base, owner = {}, {}, {}
     keys, observed = matrix(dest / "integrated.tsv")
@@ -69,7 +69,7 @@ def audit(data, dest, mode):
     sizes = Counter(owner.values())
     for pair in table(dest / "pair-counts.tsv"):
         a, b = pair["dataset1"], pair["dataset2"]
-        n = counts.pop((a, b))
+        n = counts.pop((a, b), 0)
         require(int(pair["pairs"]) == n and float(pair["similarity"]) == 2*n/min(sizes[a], sizes[b]),
                 "Pair similarity differs")
     require(not counts, "Missing pair counts")
@@ -93,7 +93,12 @@ def audit(data, dest, mode):
     allowed = {(a["cell1"], a["cell2"]) for a in pairs}
     allowed |= {(b, a) for a, b in allowed}
     for step, (row, summary) in enumerate(zip(tree, table(dest / "steps.tsv"), strict=True), 1):
-        ref, query = ids.pop(int(row["left"])), ids.pop(int(row["right"]))
+        if fixed:
+            require(int(row["left"]) == -fixed, "The reference changed")
+            ref = ids[-fixed]
+        else:
+            ref = ids.pop(int(row["left"]))
+        query = ids.pop(int(row["right"]))
         require(int(summary["step"]) == step and int(summary["reference_cells"]) == len(ref)
                 and int(summary["query_cells"]) == len(query), "Incorrect branch sizes")
         update = {}
@@ -108,12 +113,28 @@ def audit(data, dest, mode):
             entries += len(w)
         require(entries == int(summary["positive_weights"]), "Weight count differs")
         base.update(update)
-        ids[step] = ref + query
+        if not fixed:
+            ids[step] = ref + query
         weight_rows += entries
     reconstructed = diff(observed, base)
     require(len(ids) == 1 and not sparse and normalized < 1e-12 and reconstructed < 1e-12,
             "Inconsistent sparse matrix or unconsumed merges")
-    return dict(control=data.name, mode=mode, datasets=len(inputs), steps=len(tree), cells=len(observed),
+    extra = {}
+    if sct:
+        name = "expected-scale.tsv" if mode == "discover" else "original-scale.tsv"
+        scale_keys, scaled = matrix(dest / "scale-data.tsv")
+        expected_keys, expected_scale = matrix(data / name)
+        require(scale_keys == expected_keys == keys, "SCT scale.data feature mismatch")
+        means = [math.fsum(col)/len(observed) for col in zip(*observed.values(), strict=True)]
+        centered = {k: [min(x-m, 10) for x, m in zip(row, means, strict=True)]
+                    for k, row in observed.items()}
+        scale_error = diff(expected_scale, scaled)
+        require(scale_error < (1e-8 if mode == "discover" else 1e-12)
+                and diff(centered, scaled) < 1e-12, f"SCT centering differs by {scale_error}")
+        extra = dict(scale_data_error=scale_error, reference_index=fixed)
+    else:
+        require(not (dest / "scale-data.tsv").exists(), "Unexpected SCT layer")
+    return dict(control=data.name, mode=mode, datasets=len(inputs), steps=len(tree), cells=len(observed), **extra,
                 genes=len(keys)-1, anchors=len(pairs), neighbors=len(neighbors), positive_weights=weight_rows,
                 rank_differences_vs_original=changes, score_error=max(scores), distance_error=distance_err,
                 maximum_weight_sum_error=normalized, reconstructed_error=reconstructed,
@@ -121,31 +142,47 @@ def audit(data, dest, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sct", action="store_true")
     parser.add_argument("--java", default="java")
     for k in ("jar", "controls", "out"):
         parser.add_argument("--" + k, type=Path, required=True)
     args = parser.parse_args()
     args.out.mkdir()
     report = []
-    for tag in ("pbmc", "balanced", "unequal"):
+    cases = ("first", "panel", "limited", "second", "pbmc", "balanced") if args.sct else ("pbmc", "balanced", "unequal")
+    for tag in cases:
         data = args.controls / tag
         settings, = table(data / "settings.tsv")
+        fixed = int(settings.get("fixed", 0))
         for mode in ("discover", "replay"):
             dest = args.out / f"{tag}-{mode}"
             command = [args.java, "-jar", args.jar, "seurat-groups", "integrate-many",
                        "--datasets", data / "manifest.tsv", "--k-weight", settings["kw"],
                        "--sd-weight", settings["sd"], "--out", dest, "--no-log", "--no-config"]
+            if args.sct:
+                command += ["--normalization", "sct"]
+            if fixed:
+                command += ["--reference-index", str(fixed)]
             if mode == "discover":
+                if args.sct:
+                    command += ["--reduction", settings["reduction"]]
+                    if settings["reduction"] == "cca":
+                        command += ["--k-filter", settings["kfilter"]]
+                        if int(settings["kfilter"]):
+                            command += ["--max-features", settings["maxfeatures"]]
                 command += ["--features", data / "features.tsv", "--dims", settings["dims"],
                             "--k-anchor", settings["ka"], "--k-score", settings["ks"],
-                            "--l2", settings["l2"], "--preserve-order", settings["preserve"]]
+                            "--l2", settings["l2"]]
+                if not fixed:
+                    command += ["--preserve-order", settings["preserve"]]
                 if settings["manual"] == "true":
                     command += ["--tree", data / "requested.tsv"]
             else:
-                command += ["--tree", data / "tree.tsv", "--preserve-order", "true",
-                            "--anchors", data / "anchors.tsv", "--neighbors", data / "original-neighbors.tsv"]
+                if not fixed:
+                    command += ["--tree", data / "tree.tsv", "--preserve-order", "true"]
+                command += ["--anchors", data / "anchors.tsv", "--neighbors", data / "original-neighbors.tsv"]
             subprocess.run(command, check=True, timeout=600)
-            row = audit(data, dest, mode)
+            row = audit(data, dest, mode, args.sct, fixed)
             print(tag, mode, row["max_vs_exact"], row["max_vs_original"], flush=True)
             report.append(row)
     with (args.out / "checks.json").open("x", encoding="utf-8") as out:

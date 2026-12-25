@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Independent Seurat controls. No Java outputs or precomputed anchors are read.
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 1L || file.exists(args[1L]))
-  stop("Usage: Rscript --vanilla reference.R NEW_DIR")
+sct <- length(args) == 2L && args[2L] == "--sct"
+if ((!sct && length(args) != 1L) || file.exists(args[1L]))
+  stop("Usage: Rscript --vanilla reference.R NEW_DIR [--sct]")
 root <- args[1L]
 suppressPackageStartupMessages(library(Seurat))
 stopifnot(packageVersion("Seurat") == "5.6.0",
@@ -22,7 +23,7 @@ flag <- function(x) if (x) "true" else "false"
 instrument <- function(exact, log) {
   ns <- asNamespace("Seurat")
   local.ns <- new.env(parent = ns)
-  for (name in c("IntegrateData", "PairwiseIntegrateReference", "RunIntegration")) {
+  for (name in c("IntegrateData", "PairwiseIntegrateReference", "RunIntegration", "MapQueryData")) {
     f <- get(name, envir = ns, inherits = FALSE)
     environment(f) <- local.ns
     local.ns[[name]] <- f
@@ -83,7 +84,9 @@ simulate <- function(sizes, seed) {
   y
 }
 
-reference <- function(tag, y, sizes, seed, dims, l2, sd, requested = NULL) {
+reference <- function(tag, y, sizes, seed, dims, l2, sd, requested = NULL, fixed = 0L,
+                      reduction = "rpca", kfilter = NA_integer_, alternate = FALSE, maxfeatures = 200L) {
+  normalization <- if (sct) "SCT" else "LogNormalize"
   ka <- 5L
   ks <- 10L
   kw <- 8L
@@ -105,26 +108,46 @@ reference <- function(tag, y, sizes, seed, dims, l2, sd, requested = NULL) {
     objects <- lapply(seq_len(n), function(i) {
       obj <- CreateSeuratObject(counts = y[, parts[[i]], drop = FALSE], project = paste0("D", i))
       stopifnot(inherits(obj[["RNA"]], "Assay5"))
-      NormalizeData(obj, normalization.method = "LogNormalize", verbose = FALSE)
+      if (!sct) return(NormalizeData(obj, normalization.method = "LogNormalize", verbose = FALSE))
+      # Provide a numeric nuisance covariate for the synthetic controls.
+      obj$mitoRatio <- as.numeric(y[1, parts[[i]]]) / colSums(y[, parts[[i]]])
+      SCTransform(obj, vst.flavor = "v1", vars.to.regress = "mitoRatio",
+                  variable.features.n = 60, return.only.var.genes = FALSE, verbose = FALSE)
     })
-    data <- lapply(objects, function(obj) t(as.matrix(LayerData(obj, layer = "data")[genes, ])))
-    common <- Reduce("&", lapply(data, function(x) {
-      colSums(x > 0) >= 3L & apply(x, 2L, function(v) max(v) > min(v))
-    }))
-    # Include genes outside the PCA panel in every corrected expression table.
-    features <- head(genes[common], 96L)
-    stopifnot(length(features) > 2L * dims, length(features) < length(genes))
-    objects <- lapply(objects, function(obj) {
-      obj <- ScaleData(obj, features = features, verbose = FALSE)
+    if (sct) {
+      layers <- lapply(objects, function(o) LayerData(o, assay = "SCT", layer = "scale.data"))
+      available <- Reduce(intersect, lapply(layers, rownames))
+      for (layer in layers) {
+        available <- available[apply(layer[available, , drop = FALSE], 1L, sd) > 0]
+      }
+      stopifnot(length(available) > 2 * dims)
+      nfeatures <- min(96L, length(available))
+      features <- if (alternate) tail(available, nfeatures) else head(available, nfeatures)
+      genes <- features
+      objects <- PrepSCTIntegration(object.list = objects, anchor.features = features, verbose = FALSE)
+      data <- lapply(objects, function(obj) t(as.matrix(LayerData(obj, layer = "scale.data")[genes, ])))
+    } else {
+      data <- lapply(objects, function(obj) t(as.matrix(LayerData(obj, layer = "data")[genes, ])))
+      common <- Reduce("&", lapply(data, function(x) {
+        colSums(x > 0) >= 3L & apply(x, 2L, function(v) max(v) > min(v))
+      }))
+      # Include genes outside the PCA panel in every corrected expression table.
+      features <- head(genes[common], 96L)
+      stopifnot(length(features) > 2L * dims, length(features) < length(genes))
+    }
+    if (reduction == "rpca") objects <- lapply(objects, function(obj) {
+      if (!sct) obj <- ScaleData(obj, features = features, verbose = FALSE)
       RunPCA(obj, features = features, npcs = dims, approx = FALSE, verbose = FALSE)
     })
-    a <- FindIntegrationAnchors(object.list = objects, reduction = "rpca",
-      normalization.method = "LogNormalize", anchor.features = features, dims = seq_len(dims),
+    a <- FindIntegrationAnchors(object.list = objects, reduction = reduction,
+      normalization.method = normalization, anchor.features = features, dims = seq_len(dims),
+      reference = if (fixed) fixed else NULL, k.filter = kfilter, max.features = maxfeatures,
+      svd.method = "rspectra",
       k.anchor = ka, k.score = ks, nn.method = "rann", l2.norm = l2, verbose = FALSE)
     pairs <- a@anchors[a@anchors$dataset1 < a@anchors$dataset2, , drop = FALSE]
     stopifnot(nrow(pairs) * 2L == nrow(a@anchors), all(is.finite(pairs$score)),
               all(pairs$score >= 0 & pairs$score <= 1))
-    if (manual) break
+    if (manual || fixed) break
     sim <- Seurat:::CountAnchors(a@anchors, a@offsets, sizes)
     pair.scores <- sim[lower.tri(sim)]
     stopifnot(all(pair.scores > 0))
@@ -138,14 +161,16 @@ reference <- function(tag, y, sizes, seed, dims, l2, sd, requested = NULL) {
   stopifnot(!anyNA(anchors), !anyDuplicated(anchors[, 1:2]))
   run <- function(IntegrateData) {
     set.seed(seed)
-    integrated <- IntegrateData(anchorset = a, normalization.method = "LogNormalize",
+    integrated <- IntegrateData(anchorset = a, normalization.method = normalization,
       features = features, features.to.integrate = genes, dims = seq_len(dims),
       k.weight = kw, sd.weight = sd, preserve.order = preserve, sample.tree = requested,
       verbose = FALSE)
     x <- LayerData(integrated, assay = "integrated", layer = "data")
     stopifnot(identical(colnames(x), ids), setequal(rownames(x), genes))
+    scaled <- if (sct) LayerData(integrated, assay = "integrated", layer = "scale.data") else NULL
     list(value = t(as.matrix(x[genes, ids, drop = FALSE])),
-         tree = integrated@tools$Integration@sample.tree)
+         scaled = if (sct) t(as.matrix(scaled[genes, ids, drop = FALSE])) else NULL,
+         tree = if (fixed) cbind(-fixed, -setdiff(seq_len(n), fixed)) else integrated@tools$Integration@sample.tree)
   }
   original <- run(Seurat::IntegrateData)
   observed <- new.env(parent = emptyenv())
@@ -177,12 +202,17 @@ reference <- function(tag, y, sizes, seed, dims, l2, sd, requested = NULL) {
   for (i in seq_len(n)) expression(files[i], data[[i]])
   emit("features", data.frame(feature = features))
   emit("settings", data.frame(dims = dims, ka = ka, ks = ks, kw = kw, sd = fmt(sd),
-       l2 = flag(l2), preserve = flag(preserve), manual = flag(manual)))
+       l2 = flag(l2), preserve = flag(preserve), manual = flag(manual),
+       fixed = fixed, reduction = reduction, maxfeatures = maxfeatures, kfilter = if (is.na(kfilter)) 0L else kfilter))
   emit("anchors", anchors)
   tree("tree", original$tree)
   if (manual) tree("requested", requested)
   expression("expected", expected$value)
   expression("original", original$value)
+  if (sct) {
+    expression("expected-scale", expected$scaled)
+    expression("original-scale", original$scaled)
+  }
   emit("original-neighbors", do.call(rbind, observed$neighbors))
   emit("exact-neighbors", do.call(rbind, controlled$neighbors))
   cat(tag, "partition", seed + attempt, "cells", length(ids), "features", length(features),
@@ -190,9 +220,24 @@ reference <- function(tag, y, sizes, seed, dims, l2, sd, requested = NULL) {
 }
 
 pb <- LayerData(pbmc_small, assay = "RNA", layer = "counts")
-reference("pbmc", pb, c(23L, 26L, 31L), 291L, 4L, TRUE, 1)
-sizes <- rep(28L, 4L)
-requested <- rbind(c(-1L, -2L), c(-3L, -4L), c(1L, 2L))
-reference("balanced", simulate(sizes, 1934L), sizes, 1934L, 5L, FALSE, 1.25, requested)
-sizes <- c(23L, 31L, 37L)
-reference("unequal", simulate(sizes, 834L), sizes, 834L, 5L, TRUE, .75)
+if (!sct) {
+  reference("pbmc", pb, c(23L, 26L, 31L), 291L, 4L, TRUE, 1)
+  sizes <- rep(28L, 4L)
+  requested <- rbind(c(-1L, -2L), c(-3L, -4L), c(1L, 2L))
+  reference("balanced", simulate(sizes, 1934L), sizes, 1934L, 5L, FALSE, 1.25, requested)
+  sizes <- c(23L, 31L, 37L)
+  reference("unequal", simulate(sizes, 834L), sizes, 834L, 5L, TRUE, .75)
+} else {
+  sizes <- c(40L, 47L, 43L)
+  y <- simulate(sizes, 831L)
+  reference("first", y, sizes, 831L, 5L, TRUE, 1, fixed = 1L, reduction = "cca")
+  reference("panel", y, sizes, 831L, 5L, TRUE, 1, fixed = 1L, reduction = "cca",
+            kfilter = 14L, alternate = TRUE)
+  reference("limited", y, sizes, 831L, 5L, TRUE, 1, fixed = 1L, reduction = "cca",
+            kfilter = 14L, alternate = TRUE, maxfeatures = 42L)
+  reference("second", y, sizes, 831L, 5L, FALSE, 1.2, fixed = 2L)
+  reference("pbmc", pb, c(23L, 26L, 31L), 291L, 4L, TRUE, 1)
+  sizes <- rep(32L, 4L)
+  requested <- rbind(c(-1L, -2L), c(-3L, -4L), c(1L, 2L))
+  reference("balanced", simulate(sizes, 1934L), sizes, 1934L, 5L, TRUE, 1.25, requested)
+}

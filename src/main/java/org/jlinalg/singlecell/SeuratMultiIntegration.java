@@ -7,7 +7,7 @@ import org.jlinalg.singlecell.SeuratTransferWeights.*;
 import static org.jlinalg.singlecell.SeuratIntegration.*;
 
 /**
- * Multi-object Seurat 5.6.0 LogNormalize integration. Each object is cells by
+ * Multi-object Seurat 5.6.0 LogNormalize and prepared SCT integration. Each object is cells by
  * genes. Global cell indices run from zero in original dataset and row order.
  * Anchors use those indices and point from the earlier dataset to the later.
  * The tree uses R hclust indices. Step numbers are one based.
@@ -17,6 +17,14 @@ public final class SeuratMultiIntegration {
 
     public record Settings(int dims, int kAnchor, int kScore, boolean l2,
                            int kWeight, double sdWeight, boolean preserveOrder) {}
+    /** Zero reference indicates recursive merging. Positive references are one-based. */
+    public record Profile(boolean sct, boolean cca, int reference, int kFilter, int maxFeatures) {
+        public Profile {
+            if (reference < 0 || kFilter < 0 || maxFeatures < 1 || (!cca && kFilter != 0) || (cca && !sct))
+                throw new IllegalArgumentException("Choose a valid reference and enable CCA filtering only for SCT CCA");
+        }
+        public static Profile logNormalize() { return new Profile(false,false,0,0,200); }
+    }
     public record Result(double[][] integrated, Anchor[] anchors, int[][] pairCounts,
                          int[][] proposed, int[][] tree, int[] features) {}
     public record Step(int number, int[] reference, int[] query, Anchor[] localAnchors,
@@ -33,9 +41,9 @@ public final class SeuratMultiIntegration {
 
     private record Group(int[] cells, double[][] expression) {}
 
-    private static int[] validate(double[][][] data, int[] selected) {
+    private static int[] validate(double[][][] data, int[] selected, boolean sct) {
         if (data==null || data.length<2 || data[0]==null || data[0].length==0 || data[0][0]==null)
-            throw new IllegalArgumentException("Supply at least two nonempty LogNormalize matrices");
+            throw new IllegalArgumentException("Supply at least two nonempty matrices");
         int genes=data[0][0].length;
         int[] offsets=new int[data.length+1];
         for (int i=0;i<data.length;i++) {
@@ -45,8 +53,8 @@ public final class SeuratMultiIntegration {
             for (double[] row : data[i]) {
                 if (row==null || row.length!=genes || genes==0)
                     throw new IllegalArgumentException("Match gene columns in dataset "+(i+1));
-                for (double v : row) if (!(v>=0 && Double.isFinite(v)))
-                    throw new IllegalArgumentException("Use finite nonnegative LogNormalize expression in dataset "+(i+1));
+                for (double v : row) if (!Double.isFinite(v) || (!sct && v<0))
+                    throw new IllegalArgumentException((sct ? "Use finite SCT residuals in dataset " : "Use finite nonnegative LogNormalize expression in dataset ")+(i+1));
             }
         }
         if (selected==null || selected.length==0)
@@ -59,22 +67,24 @@ public final class SeuratMultiIntegration {
         return offsets;
     }
 
-    private static Anchor[] discover(double[][][] data, int[] offsets, int[] features, Settings s) {
+    private static Anchor[] discover(double[][][] data, int[] offsets, int[] features, Settings s, Profile profile) {
         int n=data.length;
         double[][][] scaled=new double[n][][];
         Pca[] basis=new Pca[n];
         for (int i=0;i<n;i++) {
             if (s.dims<1 || s.dims>features.length || s.dims>=data[i].length)
                 throw new IllegalArgumentException("Reduce --dims to the shared variable features and below every cell count");
-            scaled[i]=scale(data[i],features);
-            basis[i]=decompose(scaled[i],s.dims);
+            scaled[i]=profile.sct ? SeuratSctIntegration.panel(data[i],features,false) : scale(data[i],features);
+            if (!profile.cca) basis[i]=decompose(scaled[i],s.dims);
         }
         // expand.grid with the first index varying fastest. Within each pair
         // both projections use the two original, independently scaled layers.
         var all=new ArrayList<Anchor>();
         for (int j=1;j<n;j++) for (int i=0;i<j;i++) {
+            if (profile.reference>0 && profile.reference!=i+1 && profile.reference!=j+1) continue;
             try {
-                var pairs=SeuratAnchors.reciprocal(basis[i].scores(),basis[j].scores(),
+                var pairs=profile.cca ? SeuratSctIntegration.cca(scaled[i],scaled[j],s,profile.kFilter,profile.maxFeatures)
+                        : SeuratAnchors.reciprocal(basis[i].scores(),basis[j].scores(),
                         project(scaled[i],basis[j].loadings()),project(scaled[j],basis[i].loadings()),
                         s.kAnchor,s.kScore,s.l2);
                 for (Anchor a : pairs)
@@ -119,7 +129,7 @@ public final class SeuratMultiIntegration {
     }
 
     private static Group merge(Group ref, Group q, Anchor[] pairs, int total, int[] features,
-                               Settings s, int step, Ranks ranks, Audit audit) throws IOException {
+                               Settings s, int step, Ranks ranks, Audit audit, boolean sct) throws IOException {
         Anchor[] local=filter(pairs,ref.cells,q.cells,total);
         int k=Math.min(s.kWeight,local.length);
         if (k<2 || (long)k*q.cells.length>Integer.MAX_VALUE-8L)
@@ -137,7 +147,7 @@ public final class SeuratMultiIntegration {
             kept=Arrays.stream(features).filter(j->varies(rows,j)).toArray();
             if (s.dims<1 || s.dims>kept.length || s.dims>=rows.length)
                 throw new IllegalArgumentException("Check --dims against joint variable features and cell count");
-            var pcs=decompose(scale(rows,kept),s.dims);
+            var pcs=decompose(sct ? SeuratSctIntegration.panel(rows,kept,true) : scale(rows,kept),s.dims);
             double[][] queryScores=Arrays.copyOfRange(pcs.scores(),n,rows.length);
             neighbors=SeuratAnchors.neighbors(queryScores,local,k,false);
         } else {
@@ -156,15 +166,27 @@ public final class SeuratMultiIntegration {
     /** Supply null pairs or tree for discovery. Ranks require supplied pairs and an ordered tree. */
     public static Result integrate(double[][][] data, int[] selected, Settings settings,
                                    Anchor[] supplied, int[][] tree, Ranks ranks, Audit audit) throws IOException {
-        int[] offsets=validate(data,selected);
+        return integrate(data,selected,settings,supplied,tree,ranks,audit,Profile.logNormalize());
+    }
+
+    /** A fixed reference is never updated by a query. Its mapping schedule is not a binary tree. */
+    public static Result integrate(double[][][] data, int[] selected, Settings settings,
+                                   Anchor[] supplied, int[][] tree, Ranks ranks, Audit audit,
+                                   Profile profile) throws IOException {
+        Objects.requireNonNull(profile,"profile");
+        int[] offsets=validate(data,selected,profile.sct);
+        if (profile.reference>data.length || (profile.reference>0 && tree!=null))
+            throw new IllegalArgumentException("Choose a reference in the dataset list and omit --tree");
+        if (profile.cca && supplied!=null)
+            throw new IllegalArgumentException("Omit CCA discovery settings with external anchors");
         if (settings==null || settings.kWeight<2 || !(settings.sdWeight>0 && Double.isFinite(settings.sdWeight)))
             throw new IllegalArgumentException("Use k-weight of at least 2 and positive finite sd-weight");
-        if (ranks!=null && (supplied==null || tree==null || !settings.preserveOrder))
+        if (ranks!=null && (supplied==null || (profile.reference==0 && (tree==null || !settings.preserveOrder))))
             throw new IllegalArgumentException("Use supplied anchors, an ordered tree and --preserve-order true for rank replay");
         int n=data.length, total=offsets[n];
         int[] features=supplied==null ? Arrays.stream(selected)
                 .filter(j->Arrays.stream(data).allMatch(x->varies(x,j))).toArray() : selected.clone();
-        Anchor[] pairs=supplied==null ? discover(data,offsets,features,settings) : supplied.clone();
+        Anchor[] pairs=supplied==null ? discover(data,offsets,features,settings,profile) : supplied.clone();
         int[][] counts=counts(offsets,pairs);
         int[] sizes=new int[n];
         var groups=new HashMap<Integer,Group>();
@@ -173,13 +195,36 @@ public final class SeuratMultiIntegration {
             int[] ids=java.util.stream.IntStream.range(offsets[i],offsets[i+1]).toArray();
             groups.put(-i-1,new Group(ids,data[i]));
         }
+        if (profile.reference>0) {
+            int ref=profile.reference;
+            for (int i=0;i<n;i++) for (int j=0;j<i;j++)
+                if (i+1!=ref && j+1!=ref && counts[i][j]!=0)
+                    throw new IllegalArgumentException("Do not supply query-query anchors with a fixed reference");
+            int[][] plan=new int[n-1][2];
+            double[][] result=new double[total][];
+            Group fixed=groups.get(-ref);
+            for (int i=0;i<fixed.cells.length;i++) result[fixed.cells[i]]=fixed.expression[i].clone();
+            int step=0;
+            for (int i=1;i<=n;i++) if (i!=ref) {
+                plan[step++]=new int[]{-ref,-i};
+                Group query=groups.get(-i);
+                try {
+                    Group mapped=merge(fixed,query,pairs,total,features,settings,step,ranks,audit,profile.sct);
+                    for (int j=0;j<query.cells.length;j++)
+                        result[query.cells[j]]=mapped.expression[fixed.cells.length+j];
+                } catch (IllegalArgumentException ex) {
+                    throw new IllegalArgumentException("Reference "+ref+", query "+i+". "+ex.getMessage(),ex);
+                }
+            }
+            return new Result(result,pairs,counts,plan,plan,features);
+        }
         int[][] proposed=tree==null ? SeuratMergeTree.infer(sizes,counts) : tree;
         int[][] oriented=SeuratMergeTree.orient(sizes,proposed,settings.preserveOrder);
         for (int i=0;i<oriented.length;i++) {
             int left=oriented[i][0], right=oriented[i][1];
             try {
                 groups.put(i+1,merge(groups.remove(left),groups.remove(right),pairs,total,features,
-                        settings,i+1,ranks,audit));
+                        settings,i+1,ranks,audit,profile.sct));
             } catch (IllegalArgumentException ex) {
                 throw new IllegalArgumentException("Merge "+(i+1)+" ("+left+", "+right+"). "+ex.getMessage(),ex);
             }

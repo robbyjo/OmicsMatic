@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Integrate prepared SCT residuals](seurat-multi.md#integrate-prepared-sct-residuals) with a fixed reference or a merge tree. P096 uses the first dataset as reference. Verify the gene panel, fit and residual layer. Replay the original ranks for comparisons with approximate searches.
+
 [Choose strict or inclusive PLINK QC filters](plink-native-qc.md#choose-which-side-of-a-cutoff-to-keep) for P243, P176 and R039. Confirm the reference population, panel and stage. Examine the final thresholds again after samples or markers have been removed.
 
 [Compare repeated measurements](repeated-comparisons.md) with the native factorial command for P005, P034 and P048. Confirm matched blocks and correction choices. P034 has 74 available CXCL10 rows and 75 plotted observations. Keep that discrepancy open.

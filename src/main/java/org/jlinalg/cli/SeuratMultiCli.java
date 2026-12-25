@@ -8,19 +8,21 @@ import java.util.*;
 import org.apache.commons.csv.*;
 import org.jlinalg.cli.SeuratTransfer.Matrix;
 import org.jlinalg.singlecell.SeuratMultiIntegration;
+import org.jlinalg.singlecell.SeuratSctIntegration;
 import org.jlinalg.singlecell.SeuratMultiIntegration.*;
 import org.jlinalg.singlecell.SeuratTransferWeights.Anchor;
 import org.jlinalg.singlecell.SeuratTransferWeights.Neighbor;
 import static org.jlinalg.cli.AnalysisFileSupport.*;
 import static org.jlinalg.cli.VariantScoreAnalysis.output;
 
-/** All-pairs anchors and recursive expression correction for named LogNormalize datasets. */
+/** All-pairs or fixed-reference correction of normalized expression and SCT residuals. */
 final class SeuratMultiCli {
     private SeuratMultiCli() {}
     private static final CSVFormat TSV = CSVFormat.TDF.builder().setIgnoreSurroundingSpaces(false).get();
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         var opts=FollowupSupport.options(args,Set.of("datasets","features","dims","k-anchor","k-score",
+                "normalization","reduction","k-filter","max-features","reference-index","panel-only",
                 "l2","anchors","tree","preserve-order","neighbors","k-weight","sd-weight","out"));
         return VariantScoreAnalysis.execute("seurat-groups","integrate-many",opts,out,err,
                 (dir,meta,warnings)->analyze(opts,dir,meta,warnings));
@@ -85,12 +87,31 @@ final class SeuratMultiCli {
     private static void analyze(Map<String,String> opts,Path dir,Map<String,Object> meta,
                                 List<String> warnings) throws IOException {
         boolean external=opts.containsKey("anchors"), replay=opts.containsKey("neighbors");
+        String normalization=opts.getOrDefault("normalization","log");
+        String reduction=opts.getOrDefault("reduction","rpca");
+        if (!Set.of("log","sct").contains(normalization) || !Set.of("rpca","cca").contains(reduction))
+            throw new IOException("Choose --normalization log or sct and --reduction rpca or cca");
+        boolean sct=normalization.equals("sct"), cca=reduction.equals("cca");
+        boolean panelOnly=FollowupSupport.bool(opts,"panel-only",false);
+        if (opts.containsKey("panel-only") && (!sct || !opts.containsKey("features")))
+            throw new IOException("Use --panel-only with --normalization sct and --features");
+        if (cca && !sct) throw new IOException("CCA requires --normalization sct and prepared residuals");
+        if (!cca && (opts.containsKey("k-filter") || opts.containsKey("max-features")))
+            throw new IOException("Use --k-filter and --max-features only with --reduction cca");
+        int filter=cca ? FollowupSupport.integer(opts,"k-filter",200,0,Integer.MAX_VALUE) : 0;
+        if (filter==0 && opts.containsKey("max-features"))
+            throw new IOException("Remove --max-features when anchor filtering is off");
+        int ref=opts.containsKey("reference-index") ?
+                FollowupSupport.integer(opts,"reference-index",1,1,Integer.MAX_VALUE) : 0;
+        if (ref>0 && (opts.containsKey("tree") || opts.containsKey("preserve-order")))
+            throw new IOException("Fixed reference mapping requires no --tree or --preserve-order");
+        var profile=new Profile(sct,cca,ref,filter,FollowupSupport.integer(opts,"max-features",200,1,Integer.MAX_VALUE));
         boolean preserve=FollowupSupport.bool(opts,"preserve-order",false);
-        if (external) for (String key : List.of("k-anchor","k-score","l2"))
+        if (external) for (String key : List.of("k-anchor","k-score","l2","reduction"))
             if (opts.containsKey(key)) throw new IOException("Remove --"+key+" when supplying anchors");
-        if (replay && (!external || !preserve || !opts.containsKey("tree") ||
-                opts.containsKey("features") || opts.containsKey("dims")))
-            throw new IOException("Use --neighbors with --anchors, --tree and --preserve-order true. Omit --dims and --features");
+        if (replay && (!external || (ref==0 && (!preserve || !opts.containsKey("tree"))) ||
+                (opts.containsKey("features") && !panelOnly) || opts.containsKey("dims")))
+            throw new IOException("Use --neighbors with --anchors and either --reference-index or --tree with --preserve-order true. Omit --dims and use --features only with --panel-only true");
         var pins=new LinkedHashMap<String,Pin>();
         for (String key : List.of("datasets","features","tree","anchors","neighbors"))
             if (key.equals("datasets") || opts.containsKey(key)) pins.put(key,input(opts,key));
@@ -104,11 +125,28 @@ final class SeuratMultiCli {
                 String name=field(row,"dataset");
                 if (datasets.contains(name) || !name.strip().equals(name) || name.chars().anyMatch(Character::isISOControl))
                     throw new IOException("Use unique, unpadded dataset names at row "+row.getRecordNumber());
-                var file=Pin.read(list.path().getParent().resolve(field(row,"file")).normalize());
-                for (Pin existing : pins.values()) if (Files.isSameFile(existing.path(),file.path()))
-                    throw new IOException("Use a separate matrix for dataset "+name);
-                pins.put("matrix_"+(datasets.size()+1),file);
-                Matrix m=SeuratTransfer.matrix(file);
+                Path path=list.path().getParent().resolve(field(row,"file")).normalize();
+                String key="matrix_"+(datasets.size()+1);
+                Matrix m;
+                if (sct && Files.isDirectory(path)) {
+                    m=SeuratSctMatrix.read(path,key,pins);
+                } else {
+                    var file=Pin.read(path);
+                    for (Pin existing : pins.values()) if (Files.isSameFile(existing.path(),file.path()))
+                        throw new IOException("Use a separate matrix for dataset "+name);
+                    pins.put(key,file);
+                    m=SeuratTransfer.matrix(file);
+                }
+                if (panelOnly) {
+                    int[] chosen=SeuratIntegrate.selected(pins.get("features"),m.header());
+                    var names=new ArrayList<String>();
+                    names.add("cell");
+                    for (int j : chosen) names.add(m.header().get(j+1));
+                    double[][] subset=new double[m.ids().size()][chosen.length];
+                    for (int i=0; i<subset.length; i++)
+                        for (int j=0; j<chosen.length; j++) subset[i][j]=m.data()[i][chosen[j]];
+                    m=new Matrix(m.ids(),List.copyOf(names),subset);
+                }
                 if (header==null) header=m.header();
                 if (!m.header().equals(header)) throw new IOException("Match ordered gene columns for dataset "+name);
                 for (String id : m.ids()) if (index.putIfAbsent(id,index.size())!=null)
@@ -128,20 +166,29 @@ final class SeuratMultiCli {
                 FollowupSupport.integer(opts,"k-score",30,1,Integer.MAX_VALUE),
                 FollowupSupport.bool(opts,"l2",true),FollowupSupport.integer(opts,"k-weight",100,2,Integer.MAX_VALUE),
                 FollowupSupport.number(opts,"sd-weight",1),preserve);
-        var result=runSteps(dir,cells,header,data,features,s,inputAnchors,inputTree,pins.get("neighbors"),warnings);
+        var result=runSteps(dir,cells,header,data,features,s,inputAnchors,inputTree,pins.get("neighbors"),warnings,profile);
         var hashes=new LinkedHashMap<String,String>();
         for (var item : pins.entrySet()) {
             item.getValue().check();
             hashes.put(item.getKey(),item.getValue().sha256());
         }
-        meta.put("profile","Seurat 5.6.0 multi-object LogNormalize");
+        meta.put("profile",sct ? "Seurat 5.6.0 prepared SCT residuals" : "Seurat 5.6.0 multi-object LogNormalize");
+        meta.put("normalization",normalization);
+        meta.put("panel_only",panelOnly);
+        if (ref!=0) meta.put("reference_index",ref);
+        if (cca) {
+            meta.put("k_filter",filter);
+            if (filter>0) meta.put("max_features",profile.maxFeatures());
+            if (Arrays.stream(data).anyMatch(m->m.length<filter))
+                warnings.add("CCA retained all candidate anchors before scoring for pairs smaller than k-filter. Review pair-counts.tsv.");
+        }
         meta.put("input_sha256",hashes);
         meta.put("datasets",datasets);
         meta.put("cells",cells.size());
         meta.put("genes",header.size()-1);
-        meta.put("anchor_source",external ? "supplied" : "all-pairs-rpca");
+        meta.put("anchor_source",external ? "supplied" : (ref==0 ? "all-pairs-" : "reference-")+reduction);
         meta.put("anchors",result.anchors().length);
-        meta.put("tree_source",inputTree==null ? "complete-linkage" : "supplied");
+        meta.put("tree_source",ref>0 ? "independent-queries" : inputTree==null ? "complete-linkage" : "supplied");
         meta.put("preserve_order",preserve);
         meta.put("weight_search",replay ? "supplied" : "joint-pca-exhaustive");
         meta.put("k_weight",s.kWeight());
@@ -157,14 +204,21 @@ final class SeuratMultiCli {
         }
         warnings.add(replay ? "Verify the external step ranks and raw distances. Their search space is not reconstructed."
                 : "Exact PCA and exhaustive search can differ from IRLBA and Annoy. Check steps.tsv and neighbors.tsv.");
-        warnings.add("Check the LogNormalize inputs, tree direction, cell mixing and marker preservation. "+
+        if (sct) warnings.add("Verify the SCT residual panel and original fit for each dataset. Use scale-data.tsv for centered residuals and original counts for count models. Inspect anchors, mixing and marker preservation.");
+        else warnings.add("Check the LogNormalize inputs, tree direction, cell mixing and marker preservation. "+
                 "Corrections can be negative. Use original counts for count models.");
         write(dir,datasets,cells,header,data,result,replay);
+        if (sct) {
+            double[][] scaled=SeuratSctIntegration.scaleData(result.integrated());
+            try (var table=output(dir,"scale-data.tsv",header.toArray(String[]::new))) {
+                for (int i=0;i<cells.size();i++) table.printRecord(SeuratIntegrate.row(cells.get(i),scaled[i]));
+            }
+        }
     }
 
     private static Result runSteps(Path dir,List<String> cells,List<String> header,double[][][] data,
                                    int[] features,Settings s,Anchor[] pairs,int[][] tree,Pin replay,
-                                   List<String> warnings) throws IOException {
+                                   List<String> warnings,Profile profile) throws IOException {
         try (var input=replay==null ? null : table(replay,"step","cell","rank","anchor_query","distance");
              var steps=output(dir,"steps.tsv","step","reference_cells","query_cells","anchors",
                      "anchor_endpoints","k_weight","positive_weights","pca_features");
@@ -194,7 +248,7 @@ final class SeuratMultiCli {
                                 cells.get(step.query()[a.query()]),w.weights()[p]);
                     }
                 }
-            });
+            },profile);
             if (iterator!=null && iterator.hasNext()) throw new IOException("Extra rows in --neighbors");
             return result;
         }
