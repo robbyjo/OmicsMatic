@@ -567,6 +567,8 @@ final class OmicsCatalogCli {
                     + "probabilities see study-stats mr-replication and mr-replication.md.";
             case "ldsc" -> "Use ldsc-tools make-annot with a single-chromosome BIM and matching BED or gene windows. "
                     + "Check genome build and SNP boundaries in docs/literature/ldsc-make-annot.md before scoring. "
+                    + "For overlapping annotations set export_panel to true in LdscReferenceCli. "
+                    + "Use the resulting prefix in ldsc-tools partitioned as described in docs/literature/ldsc-reference-panels.md. "
                     + "Use ldsc-tools munge --sumstats GWAS --out NEW for signed P-to-Z conversion in Java. "
                     + "Supply --merge-alleles PANEL for reference order and allele checks. Keep the study effect allele. "
                     + "Use complete.sumstats.gz for rg-batch. Check qc.tsv and WARNINGS.md before interpreting results. "

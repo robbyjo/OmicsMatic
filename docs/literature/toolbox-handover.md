@@ -36,6 +36,8 @@
 
 [Compare groups with a numeric DESeq2 Wald contrast](deseq-contrast.md) using `deseq2-tools fit --contrast weights.tsv`. Keep the design order and review any effects reset to zero in `contrast-zeros.tsv`.
 
+[Export a matched LDSC panel](ldsc-reference-panels.md) with `export_panel` set to true in the scoring request. Reuse the same prefix for LD scores and frequencies when fitting overlapping annotations. Check the retained markers, common markers and printed score rows separately.
+
 [Generate LDSC binary annotations](ldsc-make-annot.md) from BED tracks or gene sets with explicit windows. Use the same assembly and one autosome per BIM. Check coverage and coordinates before computing LD scores. The P023 study option includes 517 additional SNPs at interval boundaries across the 22 autosomes.
 
 [Compare standardized S-LDSC effects](ldsc-taustar.md). Use tau-star.tsv for full-fit effects. P092 Figure 6 and its public scripts differ in test direction and the scope of multiple testing. Use ldsc-tools tau-star to see both decisions.

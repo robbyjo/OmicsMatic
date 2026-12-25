@@ -1,0 +1,305 @@
+{
+  "profile": "Java retained annotation and selected-sample MAF export to overlapping partitioned regressions. Synthetic checks only.",
+  "reference": {
+    "name": "CBIIT LDSC 3.0.2",
+    "source": "https://github.com/CBIIT/ldsc/tree/6c673952cee74bd5c57aef1555a03b1c015399a0/ldscore",
+    "modules_sha256": {
+      "__init__.py": "2e94cea154085cf70658e7fbe7257687bcf27da783a57dfd886f532eb23c21b6",
+      "sumstats.py": "56d1fc8b76b26ff0f93257610c5c2f20298f261747ae6d1ca07e139b0fd4936e",
+      "regressions.py": "676625e556d94dae08c8b31c9426e84ee74acd6d8689f87f76d898a551ed010e",
+      "irwls.py": "e0a8e7712b4cd3958c96cb37b464675dc591926aeadbc8ac1c62dd6aef153867",
+      "jackknife.py": "e41eaa7126f422ab7dccb6669efa112e658a1ea6f9d5b4522bf9daafe990bc0c",
+      "parse.py": "6135c9a287994669e472c49d109a2f8b302eab918f49c957ace2e9b53ca5f3bc",
+      "ldscore.py": "df98f324ca775ece05a6e8f93e0584c88bde9535c360fda6ff96bb7f475e726b",
+      "ldsc_utils.py": "c45145b031478e5cd374cde281803117f72044a74d61a0a75d01b37da9f27e59"
+    },
+    "versions": {
+      "python": "3.13.13",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "bitarray": "3.8.0"
+    },
+    "estimator": "Hsq with old_weights=True and free intercept, 40 deletion blocks, common and full M",
+    "synthetic_inputs_sha256": {
+      "examples/ldsc-reference/binary-annotations/request.json": "f7ace64fe4b98e86208d81c6349b82dc1925550806966fbf2eba724e07ca99c0",
+      "src/test/resources/magma/annotation.genes.annot.txt": "37668b03036e53430bbd0c260600a63228730d909b2b077b3c80467acf4f04c2",
+      "src/test/resources/magma/genes.tsv": "3c88a2cd21c1584a9505e51edf4b1fc2ea85e45816dc4746603fcd706334778b",
+      "src/test/resources/magma/gwas.tsv": "7d75cede953d51dd17af6cf83b08c5e365c06c484b5c9e33088e58bd453b7cb2",
+      "src/test/resources/magma/reference.bed": "92525bef6a3cb5c573db8fb90c712cfa5325a641730050639210ebb79fdc7edc",
+      "src/test/resources/magma/reference.bim": "65160fe9f91e57d5b5af64842ed97fad9b7c71602066c74cc9d14548acfda4f1",
+      "src/test/resources/magma/reference.fam": "d233ed9cf181140eb01c5bc39ab775b974537b34bec8789a373092c3dcb0d8c1",
+      "src/test/resources/magma/sets.annot": "168de085778fa69c5cef8aeb46c87e0fdf469a8ab3b711a1d6d0a2467ec2c948",
+      "tools/literature/ldsc_stratified/panels.py": "e70552ed117baaddaf829d56da70bee38f54c916ef3a41d18d3e50c3d4394e41"
+    }
+  },
+  "population": "Retained genotype rows include unprinted markers. The 5% threshold selects the common reference before the trait intersection.",
+  "caveat": "For the complement of 19/20, scientific notation restores the strict frequency mask in pandas 2.3.3. Its parsed frequency differs by one binary step from Java.",
+  "papers": [
+    {
+      "id": "P023",
+      "pmcid": "PMC12893915",
+      "doi": "10.1038/s41586-025-09866-3",
+      "xml_sha256": "989d0e8ee8940ea7fc2fb7f27aff84c87a65df3f0028cdbfadb0f7463ccdbd4b",
+      "matching_paragraphs": 12
+    },
+    {
+      "id": "P046",
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "xml_sha256": "c267ba990caabaf2cb62f8327889178bb34160d96df51b4fee3a2547b26e656b",
+      "matching_paragraphs": 5
+    },
+    {
+      "id": "P073",
+      "pmcid": "PMC11631754",
+      "doi": "10.1038/s41588-024-02019-8",
+      "xml_sha256": "abd3a302c6c80071f0e40c7fa9c7ae4aa34f9b6ddd22f78356295aa6c96bdc1a",
+      "matching_paragraphs": 2
+    },
+    {
+      "id": "P092",
+      "pmcid": "PMC13649587",
+      "doi": "10.1038/s41588-026-02755-z",
+      "xml_sha256": "fc014a5aa8da660c539697a0420623b1288783da0719eb32c7d0b637989eeae2",
+      "matching_paragraphs": 9
+    },
+    {
+      "id": "P151",
+      "pmcid": "PMC13447110",
+      "doi": "10.1038/s41588-026-02681-0",
+      "xml_sha256": "6c32c283991485f33e6695482bffe8479ef4cdfe60f9d9356e2d178aababb478",
+      "matching_paragraphs": 3
+    },
+    {
+      "id": "P153",
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "xml_sha256": "0a31c7538c9f597b5d197d9e5c9af0c2d95e08c8679968460fb4138405dfd07a",
+      "matching_paragraphs": 3
+    },
+    {
+      "id": "P182",
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "xml_sha256": "b589ed5447b0ff4c20b6247ebdecffb9cddca11626b5617e15ab6ef05a1b2f05",
+      "matching_paragraphs": 5
+    },
+    {
+      "id": "P187",
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "xml_sha256": "bd89ad616ad9e6efc4c0025f9171fafa63bc1b757191bb2926df3cf3fb1c8b8e",
+      "matching_paragraphs": 2
+    },
+    {
+      "id": "R045",
+      "pmcid": "PMC12267058",
+      "doi": "10.1038/s41586-025-09083-y",
+      "xml_sha256": "364169c2046674d00934fe76be6f4f9319b9ba1a08348acf509d81b04e58ae53",
+      "matching_paragraphs": 7
+    }
+  ],
+  "ldsc_catalog_papers": 47,
+  "ldsc_catalog_uses": 56,
+  "original_cohorts_reanalysed": false,
+  "identical_tables": 43,
+  "checker_sha256": "02a3e93f896c202599fe6ed6c48798df2598c590d727c15f96ffc98a1b22ea50",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/LdscReferenceCli.java": "eb39849764608ff1369fb7483bccd4f9543e83400ddef82494d587e8dea094e7",
+    "src/main/java/org/jlinalg/cli/LdscStratifiedPanels.java": "42661c9159de9c3fcd6a9b361272f093023c6694c583167ad3b8d7ace837d8c7",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "c66a9e31f6065e7bd02447bc8eef936e69e1e7df34a801e3e92c9505c1dcd7d3"
+  },
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/cli/LdscReferencePanelTest.java": "76a7fd53e14d1045e237a1623f9935db652de5fdae0a4a063d198c866d1c565c",
+    "src/test/java/org/jlinalg/cli/LdscMakeAnnotTest.java": "09aa933c85c6eabcac63d286392de38c2945dcfe00cfa9a80c06fbb14b11feb3",
+    "src/test/java/org/jlinalg/genetics/LdscIntervalsTest.java": "7257af6b7a3ffe5c0ec59879cc7c3594eddeb4fb16c76bc9585489bd540c73fc",
+    "src/test/java/org/jlinalg/cli/LdscReferenceCliTest.java": "bd72bedfddbadf35ee0d9ad788bc6f00139ed1a7ab41fa8f73135091b1467534",
+    "src/test/java/org/jlinalg/genetics/LdscLdScoresTest.java": "9b2a1368cb96a6ecbfd785d34f3f723152018512a46b7e1b5a5ce44ecb8a8c4b",
+    "src/test/java/org/jlinalg/cli/LdscToolsCliTest.java": "bcc946848e8b05654561f04d5dde24d40c90391735b3f4fc4f0013713dde22a7",
+    "src/test/java/org/jlinalg/cli/LdscAnnotationsTest.java": "54b0687f0fdaf04ae5e4be88c72cbfd1e8c5c6f1dd0e7aa71e90d7fd0a28794b",
+    "src/test/java/org/jlinalg/cli/LdscAnnotationInputTest.java": "c3cb9cdca37f3a6787d47dbe18c1e10b2cddf101e605775be536980209961ec2",
+    "src/test/java/org/jlinalg/cli/LdscStratifiedPanelsTest.java": "ba58910a9a2d12cf333a08d56627c4fedcf71657e5d6751dc3bbb788c72095dc",
+    "src/test/java/org/jlinalg/cli/StratifiedLdscCliTest.java": "03f974ac35c894942f3f698ff37276ab0617b9de06bce4464291678890bc720d",
+    "src/test/java/org/jlinalg/cli/LdscMungeTest.java": "ef9ad2a836e0bfed62e873ff7b4edb5380b828bfacfb6633d10723da06dda6c2",
+    "src/test/java/org/jlinalg/cli/LdscSegTest.java": "fb92dbecb3d449192060fa8d547f812044f5be344b97495f8d7796994a0c1719",
+    "src/test/java/org/jlinalg/cli/LdscTauStarTest.java": "b7a9b64a855a8e1280d448a96da2382d83935c469f3e973684e0190cd9c722ce",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 597,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "7a79e8511ff1435d212da445d7c5d830f39f4411ac23548ea1dcd10ec0da35e0",
+    "cumulative": "1d1f1a5f5765a8d355c3f7469b48851ad46251deccda608f40173c29021dff5f"
+  },
+  "matched_between_packages": true,
+  "independent_checks": {
+    "commit": "6c673952cee74bd5c57aef1555a03b1c015399a0",
+    "versions": {
+      "python": "3.13.13",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "bitarray": "3.8.0"
+    },
+    "synthetic": {
+      "input": 995,
+      "retained": 993,
+      "common": 968,
+      "printed": 850,
+      "checked_scores": 3400,
+      "max_score_error": 1.3322676295501878e-15,
+      "synthetic_bed_sha256": "c954bfa9b069f01efa3b90d6206fb460f88de41fde4dc1be0bec422a57e27c84"
+    },
+    "common": {
+      "universe": 968,
+      "m": [
+        968.0,
+        92.0,
+        98.0,
+        326.0
+      ],
+      "overlap": [
+        [
+          968.0,
+          92.0,
+          98.0,
+          326.0
+        ],
+        [
+          92.0,
+          92.0,
+          0.0,
+          32.0
+        ],
+        [
+          98.0,
+          0.0,
+          98.0,
+          33.0
+        ],
+        [
+          326.0,
+          32.0,
+          33.0,
+          326.0
+        ]
+      ],
+      "retained": 784,
+      "h2": 0.12942000245337196,
+      "se": 0.11769593246027918,
+      "blocks": 40,
+      "checks": {
+        "numbers": 244,
+        "missing": 2
+      },
+      "maximum_absolute_errors": {
+        "h2": 9.803269307440132e-14,
+        "se": 2.568778523226456e-14,
+        "intercept": 1.0308420783644578e-12,
+        "intercept_se": 2.8621549574836536e-13,
+        "mean_chisq": 0,
+        "lambda_gc": 0,
+        "proportion_snps": 0,
+        "proportion_h2": 4.29101199017623e-13,
+        "base_proportion_h2_se": 2.5332845861013143e-09,
+        "enrichment": 4.5146109073357366e-12,
+        "base_enrichment_se": 2.5332845861013143e-09,
+        "coefficient": 1.0121704906509987e-16,
+        "coefficient_se": 2.553296116203363e-17,
+        "coefficient_z": 7.491229858658244e-13,
+        "proportion_h2_se": 1.5432100042289676e-13,
+        "enrichment_se": 1.623590151211829e-12,
+        "enrichment_p": 6.2727600891321345e-15,
+        "enrichment_log_p": 2.4158453015843406e-13,
+        "delete_coefficient": 1.1136111564141737e-16,
+        "delete_intercept": 1.1347311978937569e-12
+      }
+    },
+    "all": {
+      "universe": 993,
+      "m": [
+        993.0,
+        95.0,
+        101.0,
+        333.0
+      ],
+      "overlap": [
+        [
+          993.0,
+          95.0,
+          101.0,
+          333.0
+        ],
+        [
+          95.0,
+          95.0,
+          0.0,
+          34.0
+        ],
+        [
+          101.0,
+          0.0,
+          101.0,
+          35.0
+        ],
+        [
+          333.0,
+          34.0,
+          35.0,
+          333.0
+        ]
+      ],
+      "retained": 784,
+      "h2": 0.1333085750923774,
+      "se": 0.1207365807863388,
+      "blocks": 40,
+      "checks": {
+        "numbers": 244,
+        "missing": 2
+      },
+      "maximum_absolute_errors": {
+        "h2": 8.107403637325206e-14,
+        "se": 7.26640969617165e-14,
+        "intercept": 8.313905119905485e-13,
+        "intercept_se": 7.247535904753022e-13,
+        "mean_chisq": 0,
+        "lambda_gc": 0,
+        "proportion_snps": 0,
+        "proportion_h2": 3.453903829608862e-13,
+        "base_proportion_h2_se": 5.015325552909173e-09,
+        "enrichment": 3.610445276081009e-12,
+        "base_enrichment_se": 5.015325552909173e-09,
+        "coefficient": 8.164042358815848e-17,
+        "coefficient_se": 7.342759213158079e-17,
+        "coefficient_z": 1.3926637620897964e-12,
+        "proportion_h2_se": 4.3298697960381105e-13,
+        "enrichment_se": 4.526157226791838e-12,
+        "enrichment_p": 3.6637359812630166e-15,
+        "enrichment_log_p": 7.247535904753022e-13,
+        "delete_coefficient": 1.1513549445438254e-16,
+        "delete_intercept": 1.1722289805504715e-12
+      }
+    },
+    "rejected": {
+      "swapped": 2,
+      "missing": 3
+    },
+    "boundary": {
+      "exported": [
+        "0.05",
+        "5.0000000000000044E-2"
+      ],
+      "upstream": [
+        0.05,
+        0.05000000000000005
+      ],
+      "selected": [
+        "high"
+      ]
+    }
+  }
+}

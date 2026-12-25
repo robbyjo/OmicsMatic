@@ -47,10 +47,14 @@ public final class LdscReferenceCli {
         private static final Pattern DECIMAL=Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?");
         private Backend(){ }
         static int execute(String[] args,PrintStream output,PrintStream error,State state)throws Exception {
-            if(args.length==0||args.length==1&&args[0].equals("--help")){output.println("java -cp OMICSMATIC_JAR org.jlinalg.cli.LdscReferenceCli --request UTF8_JSON\nRequired schema1 fields: schema_version,analysis=ld-scores,bed_prefix,reference_table,sample_table (path or null for all FAM),print_variants (path or null),print_policy (all-retained with null; source-membership or require-retained with a file),annotation_mode (unpartitioned/binary/continuous),annotations (ordered labels; unpartitioned=[base]),coordinate_units (cm/bp/retained-snp-index),window,chunk_size,minimum_maf,allow_whole_reference (boolean),limits (standard or explicit numeric/bed/io maps),out NEW,data_provenance,sample_provenance,coordinate_provenance,annotation_provenance. Use --default-limits to inspect standard limits.\nReference literal TSV header: variant<TAB>coordinate, followed by declared annotation labels for binary/continuous mode. Exact selected BIM order; no sorting/join/deduplication. cm values are the declared finite map; bp values must equal BIM positions. For retained-snp-index, every coordinate field is the literal retained-index; ordinals are derived after the explicit genotype filter. Sample table: FID<TAB>IID, exact unique pairs in declared order. Print table: variant header and unique exact IDs; print policy controls missing IDs and affects output rows only.\nA cheap unpartitioned self-score pass previews the retained population and graph before requested pair accumulation. Whole-reference graphs require allow_whole_reference=true after review; source chunk expansion/fallback is not changed silently. Outputs include exact source captures, full-precision scores.tsv, standard reference.l2.ldscore.gz, M/M_5_50, optional binary overlaps, full filter/map/sample/chunk audits, checksums and admission records.\n"+SCOPE+"\n"+ACTION);output.flush();return output.checkError()?2:0;}
+            if(args.length==0||args.length==1&&args[0].equals("--help")){output.println("java -cp OMICSMATIC_JAR org.jlinalg.cli.LdscReferenceCli --request UTF8_JSON\nRequired schema1 fields: schema_version,analysis=ld-scores,bed_prefix,reference_table,sample_table (path or null for all FAM),print_variants (path or null),print_policy (all-retained with null; source-membership or require-retained with a file),annotation_mode (unpartitioned/binary/continuous),annotations (ordered labels; unpartitioned=[base]),coordinate_units (cm/bp/retained-snp-index),window,chunk_size,minimum_maf,allow_whole_reference (boolean),limits (standard or explicit numeric/bed/io maps),out NEW,data_provenance,sample_provenance,coordinate_provenance,annotation_provenance. Optional export_panel (boolean, default false) writes reference.annot.gz and reference.frq for every retained marker on one sorted autosome, including unprinted markers. Use prefix reference for both --ref-ld and --frqfile in ldsc-tools partitioned --overlap-annot true. Review docs/literature/ldsc-reference-panels.md before regression. Use --default-limits to inspect standard limits.\nReference literal TSV header: variant<TAB>coordinate, followed by declared annotation labels for binary/continuous mode. Exact selected BIM order; no sorting/join/deduplication. cm values are the declared finite map; bp values must equal BIM positions. For retained-snp-index, every coordinate field is the literal retained-index; ordinals are derived after the explicit genotype filter. Sample table: FID<TAB>IID, exact unique pairs in declared order. Print table: variant header and unique exact IDs; print policy controls missing IDs and affects output rows only.\nA cheap unpartitioned self-score pass previews the retained population and graph before requested pair accumulation. Whole-reference graphs require allow_whole_reference=true after review; source chunk expansion/fallback is not changed silently. Outputs include exact source captures, full-precision scores.tsv, standard reference.l2.ldscore.gz, M/M_5_50, optional binary overlaps, full filter/map/sample/chunk audits, checksums and admission records.\n"+SCOPE+"\n"+ACTION);output.flush();return output.checkError()?2:0;}
             if(args.length==1&&args[0].equals("--default-limits")){output.println(NextflowJson.json(resourceMap(standard())));output.flush();return output.checkError()?2:0;}
             require(args.length==2&&args[0].equals("--request"),"Use --request JSON, --default-limits or --help");Path request=regular(Path.of(args[1]));var requestIdentity=NextflowFiles.identity(request,1048576,()->{});byte[] requestBytes=NextflowFiles.bytes(request,1048576);require(requestIdentity.pin().equals(pin(requestBytes)),"Request changed during capture");Map<?,?> m=NextflowFiles.object(NextflowParameters.parse(NextflowFiles.utf8(requestBytes),1048576,200000));
-            NextflowFiles.keys(m,"schema_version","analysis","bed_prefix","reference_table","sample_table","print_variants","print_policy","annotation_mode","annotations","coordinate_units","window","chunk_size","minimum_maf","allow_whole_reference","limits","out","data_provenance","sample_provenance","coordinate_provenance","annotation_provenance");NextflowFiles.integer(m.get("schema_version"),1,1);if(!NextflowFiles.text(m.get("analysis")).equals("ld-scores"))throw new Skipped("Unsupported requested analysis; no estimator substitution");
+            var required = new LinkedHashMap<>(m);
+            boolean export = Boolean.TRUE.equals(m.get("export_panel"));
+            if (m.containsKey("export_panel"))
+                require(required.remove("export_panel") instanceof Boolean, "export_panel must be a JSON boolean");
+            NextflowFiles.keys(required,"schema_version","analysis","bed_prefix","reference_table","sample_table","print_variants","print_policy","annotation_mode","annotations","coordinate_units","window","chunk_size","minimum_maf","allow_whole_reference","limits","out","data_provenance","sample_provenance","coordinate_provenance","annotation_provenance");NextflowFiles.integer(m.get("schema_version"),1,1);if(!NextflowFiles.text(m.get("analysis")).equals("ld-scores"))throw new Skipped("Unsupported requested analysis; no estimator substitution");
             Resources resources=resources(m.get("limits"));String mode=NextflowFiles.text(m.get("annotation_mode")),units=NextflowFiles.text(m.get("coordinate_units"));if(!Set.of("unpartitioned","binary","continuous").contains(mode)||!Set.of("cm","bp","retained-snp-index").contains(units))throw new Skipped("Unsupported annotation or coordinate model: "+mode+" / "+units);
             var names=new ArrayList<String>();var seen=new HashSet<String>();for(Object o:NextflowFiles.list(m.get("annotations"))){String name=label(NextflowFiles.text(o));require(seen.add(name)&&!Set.of("variant","coordinate").contains(name),"Unique annotation labels distinct from reference headers required");names.add(name);}require(!names.isEmpty()&&names.size()<=resources.numeric().maximumAnnotations()&&(!mode.equals("unpartitioned")||names.equals(List.of("base"))),"Declare all annotation labels; unpartitioned uses exactly [base]");
             double window=number(m.get("window")),maf=number(m.get("minimum_maf"));require(window>=0&&maf>=0&&maf<=.5,"Nonnegative finite window and MAF in [0,.5] required");if(units.equals("retained-snp-index"))require(window==Math.rint(window),"SNP-count window must be an integer");int chunk=(int)NextflowFiles.integer(m.get("chunk_size"),1,Integer.MAX_VALUE);require(m.get("allow_whole_reference") instanceof Boolean,"Declare allow_whole_reference explicitly");boolean allowWhole=(Boolean)m.get("allow_whole_reference");
@@ -71,8 +75,20 @@ public final class LdscReferenceCli {
                 if((Boolean)preview.get("whole_reference_graph")&&!allowWhole)throw new Skipped("The actual selected source chunk graph spans the whole retained reference. Review map, chunk size, population and resources; explicitly set allow_whole_reference=true only if this is intended. No requested pair accumulation performed.");
                 boolean[] printed=printSelection(dest,budget,printFile==null?null:dest.resolve("source-print-variants.tsv"),printPolicy,variants,pre,resources.io().tableLine());int printedCount=0;for(boolean selected:printed)if(selected)printedCount++;
                 var result=LdscLdScores.fromPlink(data,keep,coordinates,ref.annotation(),!mode.equals("continuous"),window,chunk,maf,resources.numeric());require(result.variantAudit().equals(pre.variantAudit())&&Arrays.equals(result.retainedInputIndices(),kept)&&result.correlations()==graph.correlations()&&result.chunks().equals(graph.chunks()),"Population or source graph changed after preflight; no result admitted");
-                writeScores(dest,budget,names,variants,result,printed);writeCounts(dest,budget,names,result);writeGraph(dest.resolve("chunk-graph.tsv"),budget,graph);
+                String scoreChromosome = export ? writePanel(dest, budget, names, variants, kept, ref, result,
+                        resources.bed().maximumLineBytes()) : chromosome;
+                writeScores(dest,budget,names,variants,result,printed,scoreChromosome);writeCounts(dest,budget,names,result);writeGraph(dest.resolve("chunk-graph.tsv"),budget,graph);
                 var model=new LinkedHashMap<String,Object>();model.put("profile",PROFILE);model.put("annotations",names);model.put("annotation_mode",mode);model.put("coordinate_units",units);model.put("window",window);model.put("minimum_maf",maf);model.put("requested_chunk_size",chunk);model.put("effective_chunk_size",result.effectiveChunkSize());model.put("input_variants",result.inputVariants());model.put("retained_variants",kept.length);model.put("selected_samples",result.samples());model.put("reference_chromosome",chromosome);model.put("correlations",result.correlations());model.put("beyond_nominal_window_pairs",result.beyondNominalWindowPairs());model.put("peak_cached_genotype_cells",result.peakCachedGenotypeCells());model.put("estimated_retained_bytes",result.estimatedRetainedBytes());model.put("unique_full_reference_variants",kept.length);model.put("unique_common_reference_variants",result.commonVariants());model.put("diagnostic_tables",List.of("filter-audit.tsv","variant-map.tsv","selected-samples.tsv","pairing-preview.tsv","retained-graph.tsv","chunk-graph.tsv","scores.tsv","annotation-counts.tsv","print-selection.tsv"));model.put("limits",resourceMap(resources));
+                if (export) {
+                    model.put("retained_panel", Map.of("annotations", "reference.annot.gz", "frequencies", "reference.frq",
+                            "rows", kept.length, "chromosome", scoreChromosome, "cm_source", "BIM",
+                            "frequency", "Selected-sample MAF before the common-SNP filter"));
+                    Files.writeString(dest.resolve("WARNINGS.md"),
+                            "\n## Check the panel before partitioned regression\n\nUse reference.annot.gz and reference.frq from this run together. Both contain all "
+                            + kept.length + " retained markers, including any omitted from the " + printedCount
+                            + " printed scores. CM comes from the BIM. Review the scoring map in variant-map.tsv. Preserve MAF precision for the strict 5% filter. Verify assembly, ancestry, matching regression weights and M before fitting.\n",
+                            StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+                }
                 model.put("print_policy",printPolicy);model.put("printed_variants",printedCount);NextflowFiles.writeJson(dest.resolve("model.json"),model);
                 Files.writeString(dest.resolve("WARNINGS.md"),"\n## Observed source/model warnings\n\n"+String.join("\n\n",result.warnings())+"\n\nPrint selection affects score rows only. Counts, overlaps and contributions still describe the complete retained reference; inspect print-selection.tsv.\n",StandardCharsets.UTF_8,StandardOpenOption.APPEND);
                 check();for(Source source:sources){require(NextflowFiles.identity(source.original(),Math.max(1048576,resources.io().sourceFile()),Backend::check).equals(source.identity()),"Original source changed: "+source.member());require(NextflowFiles.pin(dest.resolve(source.member()),Math.max(1048576,resources.io().sourceFile()),Backend::check).equals(source.identity().pin()),"Captured source changed: "+source.member());}require(runtime.equals(runtimeBinding()),"Program code artifact changed during preparation");
@@ -148,11 +164,74 @@ public final class LdscReferenceCli {
             if(absent>0)Files.writeString(dest.resolve("WARNINGS.md"),"\nPrint policy "+policy+": "+absent+" requested IDs are unavailable after declared reference selection/filtering. See print-selection.tsv; no identifiers are repaired.\n",StandardCharsets.UTF_8,StandardOpenOption.APPEND);
             require(!policy.equals("require-retained")||absent==0,"Strict print selection contains unavailable IDs; inspect the retained preflight/audit and supply the intended exact selection");require(selected>0,"No requested print IDs remain in the declared retained reference");return print;
         }
-        static void writeScores(Path dest,OutputBudget budget,List<String> names,List<PlinkBedDataset.Variant> variants,LdscLdScores.Result result,boolean[] printed)throws IOException {
+        // For 19/20 second-allele copies the complemented double is just above
+        // .05. Pandas' default parser rounds its fixed-point spelling down to
+        // .05. Scientific notation preserves both Java's double and LDSC's mask.
+        private static String frequencyText(double maf) {
+            if (maf == 1.0 - .95)
+                return java.math.BigDecimal.valueOf(maf).movePointRight(2).toPlainString() + "E-2";
+            return Double.toString(maf);
+        }
+
+        private static boolean panelToken(String value) {
+            return !value.isBlank() && !value.equals(".") && !value.equals("NA")
+                    && value.chars().noneMatch(c -> c == '"' || c == '\ufffd'
+                        || Character.isWhitespace(c) || Character.isSpaceChar(c));
+        }
+
+        // The print mask limits regression scores only. Both companion files span
+        // precisely the contributor population, before any common-SNP filter.
+        private static String writePanel(Path dest, OutputBudget budget, List<String> names,
+                List<PlinkBedDataset.Variant> variants, int[] kept, Ref ref,
+                LdscLdScores.Result result, int maximumLineBytes) throws IOException {
+            String chr = variants.get(0).chromosome().replaceFirst("(?i)^chr", "");
+            require(chr.matches("[1-9]|1[0-9]|2[0-2]"),
+                    "Panel export needs one autosome 1 through 22, optionally prefixed with chr");
+            for (String name : names)
+                require(panelToken(name) && !Set.of("CHR","BP","SNP","CM").contains(name),
+                        "Panel export requires single-token annotation names distinct from CHR BP SNP CM");
+
+            // Preserve BIM cM even for bp and retained-index windows. The genotype
+            // reader numbers nonblank records, including unselected markers.
+            try (var bim = new Lines(dest.resolve("source-bed/reference.bim"), maximumLineBytes);
+                 var annot = budget.writer(dest.resolve("reference.annot.gz"), true);
+                 var freq = budget.writer(dest.resolve("reference.frq"), false)) {
+                annot.write("CHR\tBP\tSNP\tCM\t" + String.join("\t", names) + "\n");
+                freq.write("CHR\tSNP\tBP\tMAF\n");
+                long last = 0;
+                long ordinal = -1;
+                for (int i : kept) {
+                    var v = variants.get(i);
+                    require(panelToken(v.id()), "Panel export requires a nonmissing single-token SNP ID");
+                    require(v.position() >= 1 && v.position() <= Integer.MAX_VALUE && v.position() >= last,
+                            "Panel export requires sorted positive integer BP. Check BIM positions at " + v.id());
+                    last = v.position();
+                    String line;
+                    do {
+                        line = bim.next();
+                        require(line != null, "Incomplete BIM while exporting " + v.id());
+                        if (!line.isBlank()) ordinal++;
+                    } while (ordinal < v.ordinal());
+                    String[] fields = line.strip().split("[ \\t]+");
+                    require(fields.length == 6 && fields[1].equals(v.id()) && fields[0].equals(v.chromosome())
+                                    && Long.parseLong(fields[3]) == last,
+                            "Check captured BIM order and positions at " + v.id());
+                    double cm = decimalValue(fields[2]);
+                    annot.write(chr + "\t" + last + "\t" + v.id() + "\t" + cm);
+                    if (ref.annotation() == null) annot.write("\t1");
+                    else for (double value : ref.annotation()[i]) annot.write("\t" + value);
+                    annot.write('\n');
+                    freq.write(chr + "\t" + v.id() + "\t" + last + "\t" + frequencyText(result.variantAudit().get(i).maf()) + "\n");
+                }
+            }
+            return chr;
+        }
+
+        static void writeScores(Path dest,OutputBudget budget,List<String> names,List<PlinkBedDataset.Variant> variants,LdscLdScores.Result result,boolean[] printed,String chromosome)throws IOException {
             int[] kept=result.retainedInputIndices();double[][] scores=result.ldScores();
             try(var literal=budget.writer(dest.resolve("scores.tsv"),false);var standard=budget.writer(dest.resolve("reference.l2.ldscore.gz"),true)) {
                 literal.write("variant\t"+String.join("\t",names)+"\n");standard.write("CHR\tSNP\tBP");for(String name:names)standard.write("\t"+quoted(names.size()==1?"L2":name+"L2"));standard.write('\n');
-                for(int i=0;i<kept.length;i++){check();if(!printed[i])continue;var v=variants.get(kept[i]);literal.write(v.id());standard.write(quoted(v.chromosome())+"\t"+quoted(v.id())+"\t"+v.position());for(double score:scores[i]){String text=Double.toString(score);literal.write("\t"+text);standard.write("\t"+text);}literal.write('\n');standard.write('\n');}
+                for(int i=0;i<kept.length;i++){check();if(!printed[i])continue;var v=variants.get(kept[i]);literal.write(v.id());standard.write(quoted(chromosome)+"\t"+quoted(v.id())+"\t"+v.position());for(double score:scores[i]){String text=Double.toString(score);literal.write("\t"+text);standard.write("\t"+text);}literal.write('\n');standard.write('\n');}
             }
         }
         static void writeCounts(Path dest,OutputBudget budget,List<String> names,LdscLdScores.Result result)throws IOException {

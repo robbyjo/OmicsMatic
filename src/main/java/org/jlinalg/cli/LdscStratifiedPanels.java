@@ -21,6 +21,8 @@ final class LdscStratifiedPanels {
             --ref-ld-chr BASE.@,TARGET.@ --w-ld-chr WT.@ and --frqfile-chr FRQ.@ if needed.
             The tab-separated trait list has trait and file columns. Each GWAS needs SNP, Z and N.
             M defaults to .l2.M_5_50. For overlap supply .annot and matching .frq with SNP IDs.
+            LdscReferenceCli with export_panel=true prepares the matching reference prefix.
+            Verify the retained panel and supply weights separately. See docs/literature/ldsc-reference-panels.md.
             --not-m-5-50 true uses .l2.M and all annotation rows, without frequency files.
             Read traits.tsv and WARNINGS.md. SKIP3 restore missing files. FAIL2 review input order,
             M and design rank. Retry in a new directory. Only OK traits have coefficient tables.
