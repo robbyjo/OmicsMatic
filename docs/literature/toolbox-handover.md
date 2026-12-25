@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Choose strict or inclusive PLINK QC filters](plink-native-qc.md#choose-which-side-of-a-cutoff-to-keep) for P243, P176 and R039. Confirm the reference population, panel and stage. Examine the final thresholds again after samples or markers have been removed.
+
 [Compare repeated measurements](repeated-comparisons.md) with the native factorial command for P005, P034 and P048. Confirm matched blocks and correction choices. P034 has 74 available CXCL10 rows and 75 plotted observations. Keep that discrepancy open.
 
 [Run FUSION TWAS and classical COLOC](fusion-coloc.md) for matched tissue models. For P120, P131 and R030, check the full-precision TWAS P value and any unreported posteriors before applying paper-specific criteria.

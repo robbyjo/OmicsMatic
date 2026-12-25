@@ -29,15 +29,17 @@ final class PlinkQcNative {
     private final PlinkQcPipeline.Settings settings;
     private final Path directory, output;
     private final Double chromosomeLimit;
+    private final PlinkQcThresholds thresholds;
     private final long start = System.nanoTime();
 
     PlinkQcNative(PlinkQcInputs.Prepared input, PlinkQcPipeline.Settings settings,
-                  Path directory, Path output, Double chromosomeLimit) {
+                  Path directory, Path output, Double chromosomeLimit, PlinkQcThresholds thresholds) {
         this.input = input;
         this.settings = settings;
         this.directory = directory;
         this.output = output;
         this.chromosomeLimit = chromosomeLimit;
+        this.thresholds = thresholds;
     }
 
     private void checkTime() throws IOException {
@@ -106,7 +108,7 @@ final class PlinkQcNative {
         for (Id id : people) {
             var count = new Missing(total[index++], variants.size());
             counts.put(id, count);
-            if (count.fraction() > settings.mind()) failures.put(id, "SAMPLE_MISSINGNESS");
+            if (!thresholds.passSample(count)) failures.put(id, "SAMPLE_MISSINGNESS");
         }
         if (chromosomeLimit != null) {
             String name = "chromosome-missingness.tsv";
@@ -151,7 +153,7 @@ final class PlinkQcNative {
                 for (int index : selected) if (call(row, index) == 1) nMissing++;
                 var missing = new Missing(nMissing, selected.length);
                 data.missing().put(id, missing);
-                if (missing.fraction() <= settings.geno()) data.passMissing().add(id);
+                if (thresholds.passVariant(missing)) data.passMissing().add(id);
                 else if (!finalPass) return;
 
                 long ac = 0, an = 0;
@@ -163,8 +165,7 @@ final class PlinkQcNative {
                 }
                 var freq = new Frequency(variant.a1(), variant.a2(), ac, an - ac);
                 data.frequency().put(id, freq);
-                if (freq.minorCount() >= settings.mac() &&
-                        (settings.maf() == 0 || freq.minorFrequency() >= settings.maf())) data.passFrequency().add(id);
+                if (thresholds.passFrequency(freq)) data.passFrequency().add(id);
                 else if (!finalPass) return;
                 if (writer == null) return;
 
@@ -182,10 +183,9 @@ final class PlinkQcNative {
                 long n = hwe.called(), allele = 2L * aa + ab;
                 boolean excess = 2L * n * ab > allele * (2L * n - allele);
                 double threshold = Math.log(settings.hweP()) - n * settings.hweK() * Math.log(10);
-                boolean passes = settings.hweK() == 0 && result.p() >= Double.MIN_NORMAL
-                        ? result.p() >= settings.hweP() : result.logP() >= threshold;
                 // Zero calls are routed through the explicit unreportable policy in the pipeline.
-                if (n == 0 || (settings.keepFewHet() && !excess) || passes) data.passHwe().add(id);
+                if (n == 0 || (settings.keepFewHet() && !excess)
+                        || thresholds.passHwe(variant.original(), aa, ab, bb, result, threshold)) data.passHwe().add(id);
                 writer.write((finalPass ? "final" : "decision") + "\t" + variant.original() + "\t"
                         + aa + "\t" + ab + "\t" + bb + "\t" + result.p() + "\t" + result.logP()
                         + "\t" + threshold + "\t" + excess + "\n");

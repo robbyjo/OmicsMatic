@@ -17,6 +17,7 @@ final class PlinkQcCli {
     private PlinkQcCli() { }
     static final Set<String> ALLOWED=Set.of("task","engine","home","bfile","samples","out","options-file","genome-build",
         "qc-order","chromosome-scope","unresolved-alleles","maximum-sample-missing","maximum-chromosome-sample-missing","maximum-variant-missing","minimum-maf","minimum-mac","frequency-population",
+        "maf-comparison","maximum-maf","maximum-maf-comparison","hwe-comparison","sample-missing-comparison","variant-missing-comparison",
         "hwe-mode","hwe-p","hwe-k","hwe-keep-fewhet","hwe-population","hwe-founders","hwe-unreportable","final-check",
         "threads","memory-mib","timeout-seconds","maximum-samples","maximum-variants","maximum-cells","maximum-metadata-mib","maximum-retained-mib","maximum-line-bytes","maximum-bed-mib","maximum-samples-mib","maximum-report-mib");
     private static final String RECOVERY="Required action: inspect WARNINGS.md, session.yaml, sample-decisions.tsv, variant-decisions.tsv, final-threshold-violations.tsv and retained upstream logs. Correct the named input, explicit reference population, threshold, operation order or resource bound and rerun to a new output directory. No threshold or statistic is relaxed automatically. Failed filtered genotype files are quarantined under partial/. "+PlinkRuntime.setup();
@@ -40,7 +41,7 @@ final class PlinkQcCli {
             double mind=range(options,"maximum-sample-missing",0,1),geno=range(options,"maximum-variant-missing",0,1),maf=range(options,"minimum-maf",0,.5);long mac=Long.parseLong(required(options,"minimum-mac"));if(mac<0)throw new IllegalArgumentException("--minimum-mac must be a nonnegative integer");
             String frequency=choice(options,"frequency-population",Set.of("founders","all")),hweMode=choice(options,"hwe-mode",Set.of("off","exact","midp")),finalCheck=choice(options,"final-check",Set.of("fail","warn"));
             double hweP=Double.NaN,hweK=0;boolean keepFew=false;String hwePopulation="not-requested",hweFounders="not-requested",unreportable="not-requested";
-            var hweOptions=Set.of("hwe-p","hwe-k","hwe-keep-fewhet","hwe-population","hwe-founders","hwe-unreportable");
+            var hweOptions=Set.of("hwe-comparison","hwe-p","hwe-k","hwe-keep-fewhet","hwe-population","hwe-founders","hwe-unreportable");
             if(hweMode.equals("off")){for(String key:hweOptions)if(options.containsKey(key))throw new IllegalArgumentException("Unused --"+key+" is forbidden when --hwe-mode off");}
             else {hweP=range(options,"hwe-p",0,1);if(hweP==0||hweP==1)throw new IllegalArgumentException("--hwe-p must be strictly between0and1 in this QC subset;use --hwe-mode off to disable HWE explicitly");hwePopulation=choice(options,"hwe-population",Set.of("all","controls"));hweFounders=choice(options,"hwe-founders",Set.of("founders","all"));unreportable=choice(options,"hwe-unreportable",Set.of("error","exclude","retain-with-warning"));
                 if(engine.equals("plink2")){hweK=range(options,"hwe-k",0,Double.MAX_VALUE);keepFew=choice(options,"hwe-keep-fewhet",Set.of("yes","no")).equals("yes");}
@@ -54,6 +55,7 @@ final class PlinkQcCli {
             var bounds=new PlinkGlmInputs.Bounds(integer(options,"maximum-samples",100000),integer(options,"maximum-variants",2000000),positive(options,"maximum-cells",500000000),mib(options,"maximum-metadata-mib",512),mib(options,"maximum-retained-mib",512),integer(options,"maximum-line-bytes",16384),mib(options,"maximum-bed-mib",65536),mib(options,"maximum-samples-mib",64));if(bounds.line()<64)throw new IllegalArgumentException("--maximum-line-bytes must be at least64");long reportBytes=mib(options,"maximum-report-mib",4096);
             String configuredHome=javaMode?null:options.getOrDefault("home",System.getenv("JLINALG_PLINK_HOME"));if(configuredHome!=null&&!configuredHome.isBlank()){Path home=PlinkToolsCli.resolved(Path.of(configuredHome)),destination=PlinkToolsCli.resolved(Path.of(options.get("out")));if(destination.startsWith(home)||home.startsWith(destination))throw new IllegalArgumentException("QC output must be outside the sealed runtime home");}
             var settings=new PlinkQcPipeline.Settings(engine,order,mind,geno,maf,mac,frequency,hweMode,hweP,hweK,keepFew,hwePopulation,hweFounders,unreportable,finalCheck,threads,memory,timeout,reportBytes);
+            var thresholds = new PlinkQcThresholds(settings, options);
             int[] code={0};boolean[] warned={false};
             externalTransaction(options,javaMode?"plink-native-autosomal-hardcall-qc":"plink-original-autosomal-hardcall-qc",(directory,manifest)->{
                 var session=new LinkedHashMap<String,Object>();var warnings=new ArrayList<String>();session.put("scope",(javaMode?"Native Java":"Original pinned")+" autosomal BED hard-call QC with explicit reference populations and one-pass order. No clinical/sample identity/ancestry/relatedness/caller certification,genome-build validation,imputation or whole-paper replay. Final retained calls are checked exactly against source input before export.");session.put("qc_policy",new LinkedHashMap<>(options));
@@ -71,6 +73,7 @@ final class PlinkQcCli {
                         Path samples = Path.of(options.get("samples"));
                         if (Files.notExists(samples)) throw new java.nio.file.NoSuchFileException(samples.toString());
                         session.put("engine", "native");
+                        thresholds.describe(session);
                         session.put("chromosome_missingness", chromosomeLimit == null ? "off" : chromosomeLimit);
                         if (!settings.hweMode().equals("off")) {
                             session.put("hwe_k", settings.hweK());
@@ -81,7 +84,7 @@ final class PlinkQcCli {
                     session.put("population_contract","Frequency and HWE populations are explicitly selected subsets. Founder selection uses recorded FAM parents both0;control selection uses only the explicit QC sample-table group. HWE/MAF reference subsets never remove cases/nonfounders from the final cohort by themselves. Staged FAM phenotypes are -9 and ignored;source FAM phenotype,parents and sex are restored unchanged in the final export.");
                     session.put("staging_contract","Deterministic ASCII surrogate IDs;full source identity mapping in decision tables. Native packed-reader admission permits missing allele labels only for QC;scoring/GLM default resolved-allele contracts remain unchanged. FAM/BIM/whole BED input and staged hashes are rechecked after the pipeline. Original runtime keep/extract masks are checked after each use.");
                     if(options.containsKey("options-file")){Path recipe=Path.of(options.get("options-file"));if(!parsed.recipeSha256().equals(hash(recipe)))throw new IOException("QC recipe changed after parsing");Files.copy(recipe,directory.resolve("options-input.json"));if(!parsed.recipeSha256().equals(hash(directory.resolve("options-input.json"))))throw new IOException("QC recipe snapshot differs");}
-                    new PlinkQcPipeline(inputs,runtime,upstream,settings,session,warnings).execute(directory, chromosomeLimit);
+                    new PlinkQcPipeline(inputs,runtime,upstream,settings,session,warnings).execute(directory, chromosomeLimit, thresholds);
                     if (!javaMode) runtime.verify();
                     if(options.containsKey("options-file")&&!parsed.recipeSha256().equals(hash(Path.of(options.get("options-file")))))throw new IOException("QC recipe changed during analysis");
                     if(build.equals("unspecified"))warnings.add("Genome build is explicitly unspecified. Required action: establish assembly/coordinate provenance before genomic interpretation;this workflow validates genotype/identity preservation,not a reference assembly.");
@@ -112,7 +115,11 @@ final class PlinkQcCli {
           --maximum-sample-missing FRACTION --maximum-variant-missing FRACTION
           [native only: --maximum-chromosome-sample-missing FRACTION]
           --minimum-maf FRACTION --minimum-mac COUNT --frequency-population founders|all
+          [native only: --maf-comparison ge|gt --maximum-maf FRACTION
+           --maximum-maf-comparison le|lt --sample-missing-comparison le|lt
+           --variant-missing-comparison le|lt]
           --hwe-mode off|exact|midp --final-check fail|warn
+          [native with HWE enabled: --hwe-comparison ge|gt]
           [if HWE enabled: --hwe-p POSITIVE_P --hwe-population all|controls
            --hwe-founders founders|all --hwe-unreportable error|exclude|retain-with-warning]
           [PLINK2 HWE additionally requires: --hwe-k NONNEGATIVE --hwe-keep-fewhet yes|no]
@@ -124,7 +131,7 @@ final class PlinkQcCli {
         Native Java needs no external installation. Omit --home, --threads and --memory-mib.
         Native HWE defaults to --hwe-k 0 --hwe-keep-fewhet no. See hwe-native.tsv for log P.
         Native sample missingness is assessed across all selected variants and optionally
-        on each represented chromosome. Fractions equal to the limits pass. Review
+        on each represented chromosome. Chromosome limits are inclusive. Review
         chromosome-missingness.tsv for counts at decision and final stages.
         QC sample TSV header: fid, iid, include, group (tabs). Name every FAM pair once;
         include=yes|no, group=control|case|unassigned. FAM phenotype is ignored for QC.
@@ -134,8 +141,13 @@ final class PlinkQcCli {
         in the final cohort. Native initial policies exclude nonautosomes and optionally
         unresolved allele labels before any missingness calculation. Original decision
         masks are authoritative;rounded report fractions/P-values never decide filters.
-        Explicit minimum-maf0 disables that filter by omitting --maf (PLINK1 rejects0);
-        minimum-mac0 is passed explicitly. Enabled HWE thresholds are strictly below1.
+        Native lower bounds default to ge (>=), upper bounds to le (<=). Choose gt (>)
+        or lt (<) to reject equality. Upper MAF requires --maximum-maf in [0,0.5].
+        Explicit comparisons use decimal cutoffs for count ratios. Enabled HWE uses
+        0 < P < 1. With explicit comparison and k=0, close HWE decisions use integer
+        weights up to 4096 minor alleles and fail above that limit. Positive k uses log P.
+        --minimum-maf 0 disables the lower bound unless gt is set. A strict lower
+        or any upper MAF bound requires called alleles. MAC stays inclusive.
         Source HWE P=1 with zero calls is unreportable. Explicit policy is required.
         Monomorphic/singleton conditional tests are flagged as degenerate. PLINK2 k is
         never selected implicitly. One-pass order can change final criteria;final-check

@@ -42,9 +42,9 @@ final class PlinkQcPipeline {
         for(var sample:input.samples().values())sampleReasons.put(sample.staged(),sample.initialInclude()?"RETAINED":"PREEXCLUDED_BY_SAMPLE_TABLE");
         for(var variant:input.variants().values())variantReasons.put(variant.staged(),!variant.autosomal()?"PREEXCLUDED_NONAUTOSOMAL":!variants.contains(variant.staged())?"PREEXCLUDED_UNRESOLVED_ALLELES":"RETAINED");
     }
-    long execute(Path output, Double chromosomeLimit) throws Exception {
+    long execute(Path output, Double chromosomeLimit, PlinkQcThresholds thresholds) throws Exception {
         if (settings.engine().equals("native"))
-            javaQc = new PlinkQcNative(input, settings, directory, output, chromosomeLimit);
+            javaQc = new PlinkQcNative(input, settings, directory, output, chromosomeLimit, thresholds);
         try {
             if(settings.order().equals("samples-then-variants")){sampleFilter();variantFilters();}
             else {variantFilters();sampleFilter();}
@@ -156,7 +156,12 @@ final class PlinkQcPipeline {
         long count=0;for(String id:reports.keySet())if(!reports.get(id).informative()||!input.variants().get(id).resolved()){count++;if(policy.equals("error"))throw new IOException("HWE has no interpretable calls/P-value or unresolved alleles at "+input.variants().get(id).original()+";P=1 with zero calls is not evidence of equilibrium");if(policy.equals("exclude"))retained.remove(id);}
         if(count>0&&policy.equals("retain-with-warning"))warnings.add((finalPass?"Final":"Decision-stage")+" HWE has "+count+" unreportable markers retained under the explicit policy. Required action: inspect reference-cohort call counts and allele metadata;do not interpret a zero-call "+(javaQc == null ? "original " : "")+"P=1 as a tested equilibrium result. All other filters are still respected.");
     }
-    private void filter(Set<String> retained,String reason,int population) throws IOException {if(retained.isEmpty())throw new IOException("No variant remains after "+reason);for(String id:variants)if(!retained.contains(id))variantReasons.put(id,reason);stage(reason,samples.size(),samples.size(),variants.size(),retained.size(),population);variants=new LinkedHashSet<>(retained);}
+    private void filter(Set<String> retained, String reason, int population) throws IOException {
+        for (String id : variants) if (!retained.contains(id)) variantReasons.put(id, reason);
+        stage(reason, samples.size(), samples.size(), variants.size(), retained.size(), population);
+        variants = new LinkedHashSet<>(retained);
+        if (variants.isEmpty()) throw new IOException("No variant remains after " + reason);
+    }
     private void stage(String name,int beforeSamples,int afterSamples,int beforeVariants,int afterVariants,int population){stages.add(Map.of("stage",name,"before_samples",beforeSamples,"after_samples",afterSamples,"before_variants",beforeVariants,"after_variants",afterVariants,"reference_population_samples",population));}
     private void markFinalDifference(Set<String> retained,String reason){for(String id:variants)if(!retained.contains(id))finalVariantFailures.merge(id,reason,(a,b)->a+";"+b);}
     private void run(String stage,Set<PlinkQcInputs.Id> people,Set<String> markers,List<String> flags) throws Exception {
