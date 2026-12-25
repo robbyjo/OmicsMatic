@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Fit a UMAT layout](umat.md) from component scores or saved adjacent-stage neighbours. Check the stage order and overlapping graph blocks before use. P104 cites P021 for this method.
+
 [Estimate TWAS inflation](predixcan.md#estimate-model-specific-inflation-for-s-predixcan) from null squared statistics for R024. Choose the paper’s grid or the authors’ separate single-setting job. Check gene matches before supplying a new model to MetaXcan.
 [Scan multiple quantitative traits](plink-quantitative.md) with native PLINK models. Choose whether to rank the original trait or adjusted residuals, and specify each predictor set. Check withheld tests before pooled FDR correction.
 [Plot model coefficients](jtools.md) with the new native `jtools plot-summs` command. Check the model scale, reference categories and selected terms. The P137 profiles require mean coefficients and standard errors.

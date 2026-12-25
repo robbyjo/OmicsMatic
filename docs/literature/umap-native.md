@@ -1,5 +1,7 @@
 # UMAP in Java
 
+[Fit a UMAT layout](umat.md) from component scores or saved adjacent-stage neighbours. Check the stage order and overlapping graph blocks before use. P104 cites P021 for this method.
+
 To place new observations onto a fixed layout, use [UMAP query projection](umap-project.md). Save the original reference matrix, results.tsv and fit settings together.
 
 Use `cell-embed --method umap --engine java` to lay out a feature matrix, a precomputed distance matrix, [ranked neighbor distances](umap-knn.md) or an existing weighted neighborhood graph in two or three dimensions. The Java engine runs locally without Python. Omitting `--engine java` keeps the original Python adapter and its own version requirements.

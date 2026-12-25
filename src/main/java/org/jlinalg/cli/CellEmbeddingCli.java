@@ -21,6 +21,8 @@ final class CellEmbeddingCli {
         if (Arrays.asList(arguments).contains("--help")) { output.println(help()); return 0; }
         if (SnfCli.requested(arguments)) return SnfCli.run(arguments, output, error);
         if (LeidenNativeCli.requested(arguments)) return LeidenNativeCli.run(arguments, output, error);
+        if (java.util.Collections.indexOfSubList(Arrays.asList(arguments), List.of("--method","umat")) >= 0)
+            return UmatCli.run(arguments, output, error);
         if (UmapNative.requested(arguments)) return UmapNative.run(arguments, output, error);
         try {
             Map<String, String> o = options(arguments, Set.of("method", "matrix", "nodes", "graph", "python", "out", "metadata", "batch", "batch-columns", "neighbors", "components", "resolution", "min-dist", "seed", "timeout", "perplexity", "iterations", "learning-rate", "early-exaggeration", "exaggeration-iterations", "min-gradient-norm", "engine", "rscript", "r-library", "theta", "lambda", "sigma", "clusters", "early-stop", "objective", "resolution-sweep", "split-ratio", "metric", "top-mad", "gene-list", "exclude-genes", "gene-annotations"));
@@ -161,6 +163,10 @@ final class CellEmbeddingCli {
           Read results.tsv, quality.tsv and graph.tsv. See docs/literature/scanpy-leiden.md.
         Upstream methods below require --python PYTHON:
         UMAP (default Python adapter): [--neighbors 15 --components 2 --min-dist 0.1 --seed 1]
+        Ordered-stage embedding: --method umat --engine java --stages LABELS --stage-order ORDER --out NEW
+          --matrix PCS [--pcs N | --variance-ratios TABLE] or --nodes IDS --pair-knn MANIFEST
+          [--neighbors 100 --solver bisection|newton --graph-only true --seed 123456 --min-dist 0.5]
+          Refit each adjacent pair. Later pairs replace earlier within-stage edges. See docs/literature/umat.md.
         Native UMAP requires no Python. Use cell-embed --method umap --engine java --out NEW
           --matrix TSV [--metric euclidean|cosine|precomputed --neighbors 15
           --local-connectivity 1 --set-op-mix-ratio 1] or --nodes TSV --graph TSV_OR_MTX.

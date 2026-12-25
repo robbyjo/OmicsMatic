@@ -21,19 +21,19 @@ final class UmapTables {
 
     private static final Pattern NUMBER = Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?");
 
-    private static String label(String s) throws IOException {
+    static String label(String s) throws IOException {
         if (s.isBlank() || s.indexOf('"') >= 0 || !s.equals(s.strip()) || s.indexOf('\uFFFD') >= 0)
             throw new IOException("Missing or invalid UMAP identifier or label");
         return s;
     }
 
-    private static String[] fields(String line, int width) throws IOException {
+    static String[] fields(String line, int width) throws IOException {
         String[] row = line.split("\t", -1);
         if (row.length != width) throw new IOException("Expected " + width + " tab-separated fields");
         return row;
     }
 
-    private static double number(String s) throws IOException {
+    static double number(String s) throws IOException {
         if (!NUMBER.matcher(s).matches()) throw new IOException("Expected a finite decimal value");
         double x = Double.parseDouble(s);
         if (!Float.isFinite((float)x)) throw new IOException("Value outside finite UMAP float32 range");
@@ -151,6 +151,10 @@ final class UmapTables {
     }
 
     static Ranked ranked(Path file, List<String> reference) throws IOException {
+        return ranked(file, reference, 2);
+    }
+
+    static Ranked ranked(Path file, List<String> reference, int minimumWidth) throws IOException {
         String header = "cell\trank\tneighbor\tdistance";
         var ids = new ArrayList<String>();
         int width = 0, rank = 0;
@@ -175,8 +179,8 @@ final class UmapTables {
         int n = ids.size();
         if (n == 1) width = rank;
         int vertices = reference == null ? n : reference.size();
-        if (n < (reference == null ? 3 : 1) || width < 2 || width >= vertices || rank != width)
-            throw new IOException("Supply the same 2 to reference count minus 1 neighbors per cell");
+        if (n < (reference == null ? 3 : 1) || width < minimumWidth || width >= vertices || rank != width)
+            throw new IOException("Supply the same " + minimumWidth + " to reference count minus 1 neighbors per cell");
         var positions = index(ids);
         if (reference != null) positions = index(reference);
         int[][] indices = new int[n][width];

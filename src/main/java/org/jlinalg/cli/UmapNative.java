@@ -127,11 +127,14 @@ final class UmapNative {
         } else {
             graph = UmapTables.graph(pins.get("graph").path(),ids);
         }
-        int epochs = integer(o,"epochs",UmapLayout.defaultEpochs(ids.size()),2,1_000_000);
-        var opts = new UmapLayout.Options(d,epochs,seed,init,curve,number(o,"learning-rate",1),
-                integer(o,"negative-sample-rate",5,1,10000),number(o,"repulsion-strength",1));
-        double[][] supplied = pins.containsKey("initial") ? UmapTables.initial(pins.get("initial").path(),ids,d) : null;
-        var result = UmapLayout.fit(graph.offsets(),graph.columns(),graph.weights(),opts,supplied);
+        layout(o,dir,manifest,warnings,ids,graph,d,seed,init,curve,
+                pins.containsKey("initial") ? pins.get("initial").path() : null, false);
+        for (var pin : pins.values()) pin.check();
+    }
+
+    static void layout(Map<String,String> o, Path dir, Map<String,Object> manifest, List<String> warnings,
+                       List<String> ids, UmapTables.Edges graph, int d, long seed, String init,
+                       UmapLayout.Curve curve, Path initial, boolean graphOnly) throws IOException {
         try (var t = output(dir,"graph.tsv","source","target","weight")) {
             for (int i = 0; i < ids.size(); i++) {
                 for (int p = graph.offsets()[i]; p < graph.offsets()[i+1]; p++) {
@@ -143,15 +146,21 @@ final class UmapNative {
         try (var t = output(dir,"nodes.tsv","obs_id")) {
             for (String id : ids) t.printRecord(id);
         }
+        manifest.put("engine","java");
+        manifest.put("observations",ids.size());
+        manifest.put("edges",graph.weights().length/2);
+        if (graphOnly) return;
+        int epochs = integer(o,"epochs",UmapLayout.defaultEpochs(ids.size()),2,1_000_000);
+        var opts = new UmapLayout.Options(d,epochs,seed,init,curve,number(o,"learning-rate",1),
+                integer(o,"negative-sample-rate",5,1,10000),number(o,"repulsion-strength",1));
+        double[][] supplied = initial == null ? null : UmapTables.initial(initial,ids,d);
+        var result = UmapLayout.fit(graph.offsets(),graph.columns(),graph.weights(),opts,supplied);
         positions(dir,"initial.tsv",ids,result.initial(),d);
         int isolates = positions(dir,"results.tsv",ids,result.coordinates(),d);
         if (isolates != 0) warnings.add("WARNING. " + isolates + " isolated observations have NA coordinates. "
                 + "Check graph connectivity and weights, or increase --epochs to retain weak edges.");
-        manifest.put("engine","java");
         manifest.put("dimensions",d);
-        manifest.put("observations",ids.size());
         manifest.put("isolates",isolates);
-        manifest.put("edges",graph.weights().length/2);
         manifest.put("retained_edges",result.retainedEdges());
         manifest.put("epochs",epochs);
         manifest.put("init",init);
@@ -161,7 +170,6 @@ final class UmapNative {
         manifest.put("learning_rate",opts.learningRate());
         manifest.put("negative_sample_rate",opts.negativeSampleRate());
         manifest.put("repulsion_strength",opts.repulsion());
-        for (var pin : pins.values()) pin.check();
     }
 
     static int positions(Path dir, String file, List<String> ids, double[][] x, int d) throws IOException {
