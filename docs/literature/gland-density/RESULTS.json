@@ -1,0 +1,88 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "R046"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "4f2f427753fd8b1fdd455166b2823001015305347861d83ccbe4bfba9079b343",
+    "cumulative": "2f51125aee951ac44f8b2c8980de653d3b2fb7cb927e424d9b247811d97f69b1"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1241,
+  "catalog_python_tests_per_checkout": 109,
+  "invocations_per_package": 1,
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/cohort_workflows/verify_gland_density.py": "33cbd4b87c4441838dd46d83d91d4ac915b71b32c40106de5af9b1d457dbbfd4",
+      "tools/literature/cohort_workflows/check_gland_density.R": "2ffc0c30a94986042794493dad6d1f733ecd64abcdc702fcad29c891195888e0",
+      "tools/literature/cohort_workflows/tissue_check.py": "41e625bf6e8516306eb1876d553b87e7fb1858315bc1f841d896809e5ed86d5a"
+    },
+    "r_version": "4.6.1",
+    "sources": {
+      "3_compare_T_cells_R.ipynb": "https://raw.githubusercontent.com/Teichlab/PanGIAtlas/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/10_image_quantification/3_compare_T_cells_R.ipynb",
+      "regions.csv": "https://raw.githubusercontent.com/Teichlab/PanGIAtlas/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/10_image_quantification/tables/regions.csv"
+    }
+  },
+  "verifier_sha256": "33cbd4b87c4441838dd46d83d91d4ac915b71b32c40106de5af9b1d457dbbfd4",
+  "comparisons": {
+    "pins": {
+      "regions.csv": "01fa4cde840cc380c4f5ebc538328560b90cae4a20acb93e093d0874d0bd3867",
+      "3_compare_T_cells_R.ipynb": "fff5b7e83decfc089bb4be4b67b41aa36e0939579225812565460d47ec73c606"
+    },
+    "reference": "2ffc0c30a94986042794493dad6d1f733ecd64abcdc702fcad29c891195888e0",
+    "verifier": "33cbd4b87c4441838dd46d83d91d4ac915b71b32c40106de5af9b1d457dbbfd4",
+    "source_r": "4.2.2",
+    "glands": 187,
+    "images": 6,
+    "phenotypes": 7,
+    "density_rows": 1309,
+    "image_means": 84,
+    "excluded_image": "RE_IBD_20221220_B18-150-1_B17-31592-1_B18-150-1_B17-31592-1_Scan1.ome.tiff [resolution #1]",
+    "complete": 61,
+    "skipped": 9,
+    "singleton": 7,
+    "zero_variance": 2,
+    "max_abs_errors": {
+      "df": 7.389644451905042e-13,
+      "difference": 3.686287386450715e-18,
+      "lower": 3.2526065174565133e-18,
+      "mean_control": 3.469446951953614e-18,
+      "mean_muc6": 3.686287386450715e-18,
+      "p": 6.661338147750939e-16,
+      "se": 5.149960319306146e-19,
+      "t": 5.551115123125783e-15,
+      "upper": 4.336808689942018e-19
+    },
+    "numerical_checks": 576,
+    "tcell_all_p": {
+      "all_welch": 0.3193103642195362,
+      "all_paired": 0.24990994139003117,
+      "excluded_welch": 0.004776918597684876,
+      "excluded_paired": 0.16424784770856427
+    },
+    "outputs": {
+      "densities.tsv": "2f1ba7ad6a3e26053d54bc52f1efd1e77681bd2756a5db897cf31d0ab983ba63",
+      "image-means.tsv": "9a9137a80e0ac068cd089dd32e9767d985ca50f4c74f7589f3edf3383d8383e2",
+      "results.tsv": "6da909e3f5f1234e1ed65948fa5dc2fe00623ecbf6e9027f5af68b43b2496cb2",
+      "skipped.tsv": "085bf65ee2ed9a71e9ad06f87473cf73278c9faf01e0bf160d574cc5f90f5d3a"
+    }
+  },
+  "study_uses": [
+    {
+      "paper_id": "R046",
+      "tool_id": "ggpubr",
+      "tool": "ggpubr",
+      "version": "",
+      "use_summary": "Added t-test comparisons to the regional T-cell quantification figure.",
+      "evidence_kind": "released analysis code",
+      "evidence_section": "notebooks/5_disease_analysis/10_image_quantification/3_compare_T_cells_R.ipynb#L561-L561",
+      "source_url": "https://github.com/Teichlab/PanGIAtlas/blob/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/10_image_quantification/3_compare_T_cells_R.ipynb#L561-L561"
+    }
+  ],
+  "warnings": [
+    "The historical ggpubr version is unknown. We compared the statistics with base R. The plot rendering and acquisition were not reproduced.",
+    "Seven comparisons have a single gland per group. Two additional panels have all-zero densities. R returned zero standard error and undefined test statistics in those panels. The nine affected comparisons are skipped.",
+    "Glands can be correlated. Check independence of images and repeated donors. The two-sided p-values are unadjusted."
+  ]
+}

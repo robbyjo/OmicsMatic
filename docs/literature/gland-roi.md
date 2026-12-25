@@ -1,5 +1,7 @@
 # Manual gland outlines and T-cell density
 
+For comparisons across sections use [gland-roi density](gland-density.md). Add an image identifier to the per-gland counts or read the original R046 regions.csv file.
+
 [R046, Oliver et al., Nature (2024)](https://doi.org/10.1038/s41586-024-07571-1) used PathViewer 3.4.0 to trace whole gland cross-sections in MUC6-positive and neighbouring control epithelium. The [image quantification methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578898/) describe separate cell segmentation and marker measurements. This workflow implements manual tracing, calibrated region measurements and counting from existing cell contours and marker means. It uses a local browser for tracing and Java for analysis. It requires no PathViewer account.
 
 **Scope.** The inputs cover one image from one section. The implementation does not perform autofluorescence correction, segmentation, staining interpretation, donor-level inference or the paper's regression. The cell inputs must already be registered to the same image. The operator determines which neighbouring epithelium represents control. The editor provides no automatic MUC6 classification.

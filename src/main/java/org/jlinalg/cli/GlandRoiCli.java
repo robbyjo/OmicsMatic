@@ -17,6 +17,10 @@ final class GlandRoiCli {
     private static final String HEADER = "image_sha256\tum_x\tum_y\tgland\tgroup\tring\trole\tvertex\tx\ty";
     private static final Set<String> GROUPS = Set.of("MUC6+","control");
     private static final String HELP = """
+            gland-roi density --format r046|tsv --input TABLE --out NEW [--exclude-image NAME]
+              Welch tests of per-gland densities and paired comparisons of image means.
+              Use the original regions.csv or long TSV (image gland group area_um2 phenotype count).
+              Inspect WARNINGS.md and skipped.tsv. See docs/literature/gland-density.md.
             gland-roi outline --input IMAGE --spacing-um X,Y --out NEW
             gland-roi outline --input IMAGE --outlines outlines.tsv --out NEW
               Open annotate.html locally. Trace each gland, select MUC6+ or control, export TSV.
@@ -33,11 +37,15 @@ final class GlandRoiCli {
         }
         try {
             var keys = switch (args[0]) {
+                case "density" -> Set.of("input","format","out","exclude-image");
                 case "outline" -> Set.of("input","spacing-um","outlines","out");
                 case "count" -> Set.of("input","outlines","cells","vertices","out");
-                default -> throw new IllegalArgumentException("Choose outline or count");
+                default -> throw new IllegalArgumentException("Choose outline, count or density");
             };
             var opt = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),keys);
+            if (args[0].equals("density"))
+                return VariantScoreAnalysis.execute("gland-roi","density",opt,out,err,
+                        (dir,m,w)->GlandDensity.run(opt,dir,m,w));
             return VariantScoreAnalysis.execute("gland-roi",args[0],opt,out,err,
                     (dir,m,w)->execute(args[0].equals("count"),opt,dir,m,w));
         } catch (IllegalArgumentException ex) {

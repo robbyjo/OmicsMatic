@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Compare gland densities](gland-density.md) using per-gland Welch tests or paired image means. Inspect skipped panels and verify the sampling unit before interpreting the R046 comparisons.
+
 [Fit a UMAT layout](umat.md) from component scores or saved adjacent-stage neighbours. Check the stage order and overlapping graph blocks before use. P104 cites P021 for this method.
 
 [Estimate TWAS inflation](predixcan.md#estimate-model-specific-inflation-for-s-predixcan) from null squared statistics for R024. Choose the paper’s grid or the authors’ separate single-setting job. Check gene matches before supplying a new model to MetaXcan.
