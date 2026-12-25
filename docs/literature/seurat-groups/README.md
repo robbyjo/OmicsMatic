@@ -1,5 +1,7 @@
 # Seurat group summaries in Java
 
+[Check raw counts and filter cells](qc.md) per sample. Compare ERCC handling before selecting variable features.
+
 [Choose variable genes and integration features](features.md) from sparse RNA counts or supplied per-dataset ranks.
 
 For paired embeddings use [weighted nearest neighbors](wnn.md). The WNN command consumes two reductions and produces directed neighbors and two sparse graphs.

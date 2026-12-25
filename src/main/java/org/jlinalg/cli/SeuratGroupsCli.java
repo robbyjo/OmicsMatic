@@ -12,6 +12,13 @@ final class SeuratGroupsCli {
     private SeuratGroupsCli() {}
 
     private static final String HELP = """
+            seurat-groups qc --samples LIST.tsv --spike-ins include|exclude --out NEW
+              Choose --profile r053 or supply --min-features N --min-counts N --max-counts N --max-percent-mt P.
+              [--mito-prefix MT-] uses case-sensitive symbols. Limits are inclusive. Zero depth fails.
+              Tab-separated dataset,file rows for dense gene-by-cell counts, or dataset,file,genes,cells
+              for sorted Matrix Market with headerless feature and barcode files. Relative to LIST.tsv.
+              Review WARNINGS.md, cell-qc.tsv and sample-qc.tsv. Each retained.tsv entry has raw counts.
+              See docs/literature/seurat-groups/qc.md for the ERCC- sensitivity and study limitations.
             seurat-groups scale (--expression CELLS.tsv | --matrix X.mtx --genes GENES --cells CELLS) --out NEW
               [--features GENE_LIST.tsv] [--normalize none|log] [--scale-factor 10000] [--feature-type TYPE]
               [--metadata META.tsv --regress S.Score,G2M.Score,batch --factors batch] [--split-by group]
@@ -98,6 +105,7 @@ final class SeuratGroupsCli {
             String op = args[0];
             if (op.equals("vst") || op.equals("integration-features"))
                 return SeuratFeatures.run(op, Arrays.copyOfRange(args, 1, args.length), out, err);
+            if (op.equals("qc")) return SeuratQc.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("scale")) return SeuratScaleCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("integrate-many")) return SeuratMultiCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("integrate")) return SeuratIntegrate.run(Arrays.copyOfRange(args, 1, args.length), out, err);
@@ -113,7 +121,7 @@ final class SeuratGroupsCli {
                 }
                 case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
                         "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
-                default -> throw new IllegalArgumentException("Choose scale, vst, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
+                default -> throw new IllegalArgumentException("Choose qc, scale, vst, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
             }
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {

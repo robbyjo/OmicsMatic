@@ -1,0 +1,221 @@
+{
+  "method": "Per-sample Seurat RNA quality control and ERCC sensitivity",
+  "studies": [
+    "R053"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R053",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "5.1.0",
+      "use_summary": "Filtered cells from 15 carotid plaques, normalized and scaled expression, selected features and integrated samples with anchors. Used principal components for clustering and markers for annotation.",
+      "evidence_kind": "article",
+      "evidence_section": "Single-cell expression / body paragraph 19",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    }
+  ],
+  "tests_per_package": 1228,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "c4e22cc4cbfb330347872926873474e3a5af64c4f757f8947dceaebf0cbcf2ce",
+    "public": "e64af09e78413908b172b2d11a53f2e965feaf3d043a893db7e7c882d04b19e4"
+  },
+  "reference_checks": {
+    "controls": "All 15 deposited GSE260657 count matrices under both ERCC policies",
+    "scripts": {
+      "tools/literature/seurat_qc/seurat_reference.R": "9c9e1bbef7b691ea30dd9210480f34b26f670e3dd616f008a1cf88d9daf0edbb",
+      "tools/literature/seurat_qc/scale_reference.R": "dca4d3ce8d7b84f997e5e00dfcbcc830faa8208a5bc11ea0e7d71add2f578db7",
+      "tools/literature/seurat_qc/verify_qc.py": "a43a32481e6ed46b4e66dea9c3d709c6b2a770c775e0cb8d888c0e5689fb0381"
+    },
+    "articles": {
+      "R053": {
+        "article": {
+          "paper_id": "R053",
+          "pmcid": "PMC12256824",
+          "doi": "10.1016/j.ajhg.2025.06.001",
+          "pmid": "40555237",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "paragraphs": 53,
+          "verified": true,
+          "sha256": "bb8e92c8f105e151fcfd89b13ade7fc5a6184439d75a17a10fd8803874ccf9d3",
+          "bytes": 145859,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml",
+          "md5": "2c74c9acedf61801a270cfff56e46f91"
+        },
+        "paragraph": 19,
+        "tool": "Seurat 5.1.0",
+        "profile": {
+          "min_features": 300,
+          "min_counts": 50000,
+          "max_counts": 750000,
+          "max_percent_mt": 10
+        },
+        "notes": "ERCC handling, exact mitochondrial list, SeuratObject version and post-filter cell total unspecified. Check the two denominator choices separately."
+      },
+      "inputs": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260657/suppl/GSE260657_RAW.tar",
+        "sha256": "a3ed99119d70c0286086857804342dd0b544f929dc1bc9341e7579d46e44a40e",
+        "bytes": 81920000,
+        "metadata_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260657/soft/GSE260657_family.soft.gz",
+        "soft_plaintext_sha256": "a74338d3f5cae4701e7a9a6535e415cb48e8218c09c2caa4d5f33dfc3cedfda4",
+        "members": {
+          "GSM8121894_athero_human_1.txt.gz": {
+            "sha256": "0b5ac316d32f10e7b0b7fa48666ecaab49a018bcbffa20a80284193f6d6af79d",
+            "bytes": 7103937
+          },
+          "GSM8121895_athero_human_2.txt.gz": {
+            "sha256": "0c225666528a056b75c35b405cac1ed8a04347dd4f28960455460a7da66e99c4",
+            "bytes": 4604768
+          },
+          "GSM8121896_athero_human_3.txt.gz": {
+            "sha256": "c36de0ae274062fab778ae5c5017d078d25a51528994918dd837532c66b0e93a",
+            "bytes": 4767638
+          },
+          "GSM8121897_athero_human_4.txt.gz": {
+            "sha256": "fb31df63f9f8d642403d441dd2776f6434398ba2648af4b7540bccad3dab6e00",
+            "bytes": 4548216
+          },
+          "GSM8121898_athero_human_5.txt.gz": {
+            "sha256": "b693dea726fad9bb80914e67bfac4c046c3763cb6fa3cb9bddfc57e968b0ccdb",
+            "bytes": 2431151
+          },
+          "GSM8121899_athero_human_6.txt.gz": {
+            "sha256": "1394b4fd6f43994467725e75b1189b082223677e9cffbd98edd7f2b02f048eeb",
+            "bytes": 2495424
+          },
+          "GSM8121900_athero_human_7.txt.gz": {
+            "sha256": "044cdf4fad0598ecefce066a73ed19401aba1d5d53e591a47e2a1d33dc9b70b8",
+            "bytes": 6999768
+          },
+          "GSM8121901_athero_human_8.txt.gz": {
+            "sha256": "79a886d6b7303879fc9ff472c82f01c51d477ed91e3c5f5ad5fca34b47b1b29b",
+            "bytes": 2619833
+          },
+          "GSM8121902_athero_human_9.txt.gz": {
+            "sha256": "f0cc00024007706e1f450fe9edcf1310abe7db7f7e2f5e052684622ec7d7a1db",
+            "bytes": 8280364
+          },
+          "GSM8121903_athero_human_10.txt.gz": {
+            "sha256": "fc8e05606e47ab72a454f143c7e089fdc22f62188dd21155821ebb57cd97ef7b",
+            "bytes": 4921873
+          },
+          "GSM8121904_athero_human_11.txt.gz": {
+            "sha256": "59019327c5581000b96f4f3f11f9f070ab58e7e3ed3f812a4b8ee9ff8809ddd6",
+            "bytes": 6970662
+          },
+          "GSM8121905_athero_human_12.txt.gz": {
+            "sha256": "116f2b555a1dddc98b6550ab946e85f7c76729bc15f046c8b3f5115bdb29e735",
+            "bytes": 6173938
+          },
+          "GSM8121906_athero_human_13.txt.gz": {
+            "sha256": "f4c4e0bf082d9bda407fc270f16a979f9edca3bc38308cfe4f476010c9668ffb",
+            "bytes": 8797303
+          },
+          "GSM8121907_athero_human_14.txt.gz": {
+            "sha256": "b80e493bfb735b3a561e338ca384c3f723d588044d3ae095e0c0a229c95721fd",
+            "bytes": 8639334
+          },
+          "GSM8121908_athero_human_15.txt.gz": {
+            "sha256": "456f4ed63ec38337bab2055a7f6f1fdc1bebe84b5e7d85ba9f4f7ebed18252f7",
+            "bytes": 2546893
+          }
+        }
+      },
+      "upstream": {
+        "seurat.R": {
+          "url": "https://raw.githubusercontent.com/satijalab/seurat/v5.1.0/R/utilities.R",
+          "bytes": 90638,
+          "sha256": "9449b050185bbdda587f133d43f2564313c6da1046a32cf766e6064f94673b29"
+        },
+        "object.R": {
+          "url": "https://raw.githubusercontent.com/satijalab/seurat-object/v5.0.2/R/assay5.R",
+          "bytes": 87794,
+          "sha256": "dd2cc5df3e84d96852923aac868c96146d6beacccd2919e2b6b1b208c702f934"
+        }
+      },
+      "original_methods": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11122742.1/res-134-1405-s015.pdf",
+        "sha256": "41282ab654437f2e33b410409706288385bfdc6736b42cacabd7851260b7b59f",
+        "pages": [
+          2,
+          3
+        ],
+        "note": "GEO labels all 15 samples human and reports mouse GRCm38. The original methods distinguish mouse and human references. Counts alone cannot certify assembly."
+      }
+    },
+    "runtime": "R 4.6.1, Matrix 1.7-5",
+    "repeat_identical_files": 100,
+    "scope": "Original PercentageFeatureSet from Seurat 5.1.0 and .CalcN.default from SeuratObject 5.0.2 with single-layer accessors. Every exported coordinate reconstructed from the GEO counts. Secondary R check uses log1p and scale for the five selected features.",
+    "warnings": [
+      "The authors did not report ERCC handling or the feature list. Prefix MT- is an explicit choice.",
+      "GEO reports human cells but lists mouse GRCm38. Verify the annotation before interpretation.",
+      "Use dataset and cell identifiers together. Neither retention set confirms the exact cells used by the study."
+    ]
+  },
+  "verifier_sha256": "a43a32481e6ed46b4e66dea9c3d709c6b2a770c775e0cb8d888c0e5689fb0381",
+  "matched_between_packages": true,
+  "comparisons": {
+    "include": {
+      "retained": 7688,
+      "reasons": {
+        "PASS": 7688,
+        "LOW_COUNTS": 2
+      },
+      "max_percent_mt_error": 5.329070518200751e-15,
+      "verified_matrix_nonzeros": 54994363
+    },
+    "exclude": {
+      "retained": 7606,
+      "reasons": {
+        "PASS": 7606,
+        "LOW_COUNTS": 27,
+        "HIGH_MT": 55,
+        "LOW_COUNTS|HIGH_MT": 2
+      },
+      "max_percent_mt_error": 4.973799150320701e-14,
+      "verified_matrix_nonzeros": 54338278
+    },
+    "samples": 15,
+    "cells": 7690,
+    "include_exclude": {
+      "true_true": 7606,
+      "true_false": 82,
+      "false_false": 2
+    },
+    "tolerance": 1e-12
+  },
+  "downstream": {
+    "include": {
+      "dataset": "GSM8121908",
+      "genes": [
+        "ACTB",
+        "GAPDH",
+        "LIPA",
+        "MT-ND1",
+        "CD74"
+      ],
+      "cells": 209,
+      "entries": 1045,
+      "max_error": 1.0347278589506459e-13,
+      "scaled_sha256": "23d968992b11d675d280fcdde1f70877e9891975a4f4649b62fc487d6df7e911"
+    },
+    "exclude": {
+      "dataset": "GSM8121908",
+      "genes": [
+        "ACTB",
+        "GAPDH",
+        "LIPA",
+        "MT-ND1",
+        "CD74"
+      ],
+      "cells": 205,
+      "entries": 1025,
+      "max_error": 7.327471962526033e-14,
+      "scaled_sha256": "006359d7a6d7220f0ded829b0d0f6cd97d324f5ece2d1d75be372eddd96dff44"
+    }
+  },
+  "scope": "Count-level QC on public matrices and a five-gene normalization and scaling check. No reproduction of clustering, cell annotation or imaging."
+}
