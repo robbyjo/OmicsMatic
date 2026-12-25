@@ -42,7 +42,7 @@ final class PlinkLdInputs implements AutoCloseable {
 
     static PlinkLdInputs open(Map<String,String> options, Map<String,Object> manifest,
                               List<String> warnings, boolean includeX) throws IOException {
-        return open(options, manifest, warnings, includeX, null);
+        return open(options, manifest, warnings, includeX, null, null);
     }
 
     @FunctionalInterface
@@ -53,13 +53,19 @@ final class PlinkLdInputs implements AutoCloseable {
     /** Validate and stream selected BED rows without retaining the full BIM marker list. */
     static void stream(Map<String,String> options, Map<String,Object> manifest, List<String> warnings,
                        RowSink sink) throws IOException {
-        try (var input = open(options, manifest, warnings, false, sink)) {
+        try (var input = open(options, manifest, warnings, false, sink, null)) {
             input.check();
         }
     }
 
+    static PlinkLdInputs regional(Map<String,String> options, Map<String,Object> manifest,
+                                  List<String> warnings, PlinkLdRegions.Selection selection) throws IOException {
+        return open(options, manifest, warnings, false, null, selection);
+    }
+
     private static PlinkLdInputs open(Map<String,String> options, Map<String,Object> manifest,
-                                      List<String> warnings, boolean includeX, RowSink sink) throws IOException {
+                                      List<String> warnings, boolean includeX, RowSink sink,
+                                      PlinkLdRegions.Selection selection) throws IOException {
         Path prefix = Path.of(FollowupSupport.required(options,"bfile")).toAbsolutePath().normalize();
         var pins = new ArrayList<AnalysisFileSupport.Pin>();
         for (String ext : List.of("fam","bim","bed")) {
@@ -95,7 +101,7 @@ final class PlinkLdInputs implements AutoCloseable {
             manifest.put("bim_markers", bed.variantCount());
             var markers = new ArrayList<Marker>();
             int count = readMarkers(Path.of(prefix + ".bim"), bed.variantCount(), extract, warnings, includeX,
-                    markers, sink, frame, bed);
+                    markers, sink, frame, bed, selection);
             manifest.put("selected_markers", count);
             var femaleFrame = females == null || females.length == 0 ? null :
                     HardcallLd.frame("plink-ld-female-founders",bed.samples().size(),females,limits,
@@ -154,13 +160,14 @@ final class PlinkLdInputs implements AutoCloseable {
 
     private static int readMarkers(Path path, long expectedRows, Set<String> extract,
                                             List<String> warnings, boolean includeX, List<Marker> markers,
-                                            RowSink sink, HardcallLd.Frame frame, PlinkBedDataset bed) throws IOException {
+                                            RowSink sink, HardcallLd.Frame frame, PlinkBedDataset bed,
+                                            PlinkLdRegions.Selection selection) throws IOException {
         int count = 0;
         var ids = new HashSet<String>();
         boolean[] seen = new boolean[includeX ? 26 : 23];
         long memory = LIMITS.maximumEstimatedRetainedBytes();
         if (includeX) memory = Math.max(memory, Runtime.getRuntime().maxMemory()/3);
-        if (sink != null) memory = Runtime.getRuntime().maxMemory()/3;
+        if (sink != null || selection != null) memory = Runtime.getRuntime().maxMemory()/3;
         int previousChr = 0, previousBp = 0, placeholders = 0;
         long ordinal = 0, excluded = 0, bytes = 0;
         try (var bim = Files.newBufferedReader(path)) {
@@ -171,11 +178,12 @@ final class PlinkLdInputs implements AutoCloseable {
                 String[] f = line.strip().split("[ \\t]+");
                 if (f.length != 6) throw new IOException("Expected six BIM fields at marker " + ordinal);
                 String id = f[1];
-                if (extract != null && !extract.contains(id)) continue;
+                boolean requested = extract == null || extract.contains(id);
+                if (!requested && selection == null) continue;
                 boolean x = includeX && (f[0].equals("23") || f[0].equals("X"));
                 boolean xy = includeX && (f[0].equals("25") || f[0].equals("XY"));
                 if (!x && !xy && NON_AUTOSOMES.contains(f[0])) {
-                    if (extract != null && !ids.add(id)) throw new IOException("Duplicate extracted BIM marker ID " + id);
+                    if (extract != null && requested && !ids.add(id)) throw new IOException("Duplicate extracted BIM marker ID " + id);
                     excluded++;
                     continue;
                 }
@@ -184,21 +192,28 @@ final class PlinkLdInputs implements AutoCloseable {
                 catch (NumberFormatException ex) { throw new IOException("Invalid BIM chromosome at " + id, ex); }
                 if (!x && !xy && (chr < 1 || chr > 22 || !f[0].equals(Integer.toString(chr))))
                     throw new IOException("Require canonical autosomes 1 through 22 at BIM marker " + id);
-                if (id.equals(".") || !ids.add(id)) throw new IOException("Missing or duplicate BIM marker ID " + id);
+                if (requested && (selection == null || extract != null) && (id.equals(".") || !ids.add(id)))
+                    throw new IOException("Missing or duplicate BIM marker ID " + id);
                 long bp = Long.parseLong(f[3]);
                 if (bp < 0 || bp > Integer.MAX_VALUE || (chr == previousChr && bp < previousBp)
                         || (chr != previousChr && seen[chr]))
                     throw new IOException("Group BIM chromosomes and sort nonnegative 32-bit positions within each block at " + id);
+                seen[chr] = true;
+                previousChr = chr;
+                previousBp = (int) bp;
+                if (selection != null) {
+                    // Observe all positions before extraction so a split site cannot appear biallelic.
+                    if (!selection.visit(chr, (int) bp) || !requested) continue;
+                    if (extract == null && (id.equals(".") || !ids.add(id)))
+                        throw new IOException("Missing or duplicate regional BIM marker ID " + id);
+                }
                 if (f[4].contains(",") || f[5].contains(",")
                         || (f[4].equalsIgnoreCase(f[5]) && !placeholder(f[4])))
                     throw new IOException("Check biallelic BIM allele labels at " + id);
                 if (placeholder(f[4]) || placeholder(f[5])) placeholders++;
-                bytes += sink == null ? 384L + 2L * line.length() : 144L + 2L * id.length();
-                if ((sink == null && !includeX && markers.size() >= LIMITS.maximumSelectedVariants()) || bytes > memory)
+                bytes += sink == null ? (selection == null ? 384L : 640L) + 2L * line.length() : 144L + 2L * id.length();
+                if ((sink == null && !includeX && selection == null && markers.size() >= LIMITS.maximumSelectedVariants()) || bytes > memory)
                     throw new IOException("Selected BIM metadata exceeds capacity. Select fewer markers with --extract");
-                seen[chr] = true;
-                previousChr = chr;
-                previousBp = (int) bp;
                 Marker marker = new Marker(chr, id, (int) bp, f[4], f[5], row);
                 count++;
                 if (sink == null) markers.add(marker);
@@ -210,7 +225,7 @@ final class PlinkLdInputs implements AutoCloseable {
             throw new IOException((extract.size() - ids.size()) + " --extract IDs absent from BIM rows. Check IDs and chromosomes");
         if (excluded > 0)
             warnings.add("WARNING. Skipped " + excluded + (includeX ? " BIM rows outside autosomes and X." : " nonautosomal or unplaced BIM rows. Review chromosome selection."));
-        if (count == 0) throw new IOException(includeX
+        if (count == 0 && selection == null) throw new IOException(includeX
                 ? "Select autosomal or X markers for pruning" : "Select at least one autosomal marker for LD");
         if (placeholders > 0)
             warnings.add("WARNING. Preserved " + placeholders + " markers with 0 or . allele labels. Check their BIM coding before interpreting signed LD.");

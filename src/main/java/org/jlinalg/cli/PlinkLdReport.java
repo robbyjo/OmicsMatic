@@ -28,14 +28,21 @@ final class PlinkLdReport {
     private final LinkedHashMap<Integer,Calls> cache = new LinkedHashMap<>(256,0.75f,true);
     private final int capacity;
     private final boolean[] flipped;
+    private final Map<String,Marker> anchors;
     private final Map<String,Long> counts = new LinkedHashMap<>();
     private long evaluated, undefined, written;
 
     PlinkLdReport(Path dir, PlinkLdInputs inputs, PlinkLdCli.Config config) {
+        this(dir, inputs, config, inputs.markers(), Map.of());
+    }
+
+    PlinkLdReport(Path dir, PlinkLdInputs inputs, PlinkLdCli.Config config,
+                  List<Marker> selected, Map<String,Marker> anchors) {
+        this.anchors = anchors;
         this.dir = dir;
         this.inputs = inputs;
         this.config = config;
-        markers = inputs.markers();
+        markers = selected;
         // At most three long arrays per cached encoded row plus object and map overhead.
         long perRow = 320 + 24L*((inputs.founders()+63L)/64);
         capacity = (int)Math.max(2, Math.min(markers.size(), (128L<<20)/perRow));
@@ -49,7 +56,7 @@ final class PlinkLdReport {
     private Calls calls(int i) throws IOException {
         Calls c = cache.get(i);
         if (c == null) {
-            c = inputs.encoded(i);
+            c = inputs.encoded(markers.get(i));
             if (cache.size() == capacity) cache.remove(cache.keySet().iterator().next());
             cache.put(i,c);
         }
@@ -61,7 +68,9 @@ final class PlinkLdReport {
             for (int i = 0; i < markers.size(); i++) {
                 Marker m = markers.get(i);
                 var f = calls(i).frequencies();
-                flipped[i] = config.minor() && f.allele1Count() > f.allele2Count();
+                Marker anchor = anchors.get(m.id());
+                flipped[i] = anchor == null ? config.minor() && f.allele1Count() > f.allele2Count()
+                        : !anchor.a1().equalsIgnoreCase(m.a1());
                 double freq = f.called() == 0 ? Double.NaN :
                         (flipped[i] ? f.allele2Count() : f.allele1Count())/(2.0*f.called());
                 t.printRecord(i+1,m.chr(),m.bp(),m.id(),m.a1(),m.a2(),flipped[i] ? m.a2() : m.a1(),f.called(),freq);

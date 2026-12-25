@@ -543,6 +543,8 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **Check dosage retention and fit status.** The [PLINK 2 workflow](plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](plink-dosage-papers.tsv) before choosing a model or reference panel.
 
+**P203 population-specific fine-mapping.** [Compute regional LD matrices](plink-ld-regions.md) with --maf-gt 0.05. Supply the regions and match each matrix to its own counted alleles.
+
 **P180 population curves.** The [LD-decay guide](plink-ld-decay.md) gives both published bin widths. Check the rank bound and defined-pair counts before comparing panels.
 
 **Check allele order before using an LD matrix.** The [Java PLINK LD command](plink-ld.md) exports signed or squared correlations, paired counts and marker order. See the [13 study uses](plink-ld-papers.tsv) for panel requirements and differences between strict and inclusive cutoffs.

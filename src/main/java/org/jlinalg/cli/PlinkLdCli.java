@@ -15,7 +15,7 @@ final class PlinkLdCli {
     static final String HELP = """
         plink-tools --task ld --bfile PREFIX --out NEW [--keep FID_IID] [--extract IDS]
           Native Java autosomal hard-call LD for founders. Input is BED/BIM/FAM in variant order.
-          [--stat r2|r] [--allele-order bim|minor] [--format table|square|decay]
+          [--stat r2|r] [--allele-order bim|minor] [--format table|square|decay|regions]
           Square: [--encoding text|bin] all selected markers, including cross-chromosome pairs.
           Table: [--ld-window 10] [--ld-window-kb 1000] [--ld-window-r2 0.2] [--r2-rule ge|gt]
                  [--ld-snp ID | --ld-snp-list IDS | --pairs TSV]
@@ -24,6 +24,10 @@ final class PlinkLdCli {
                  For independent populations replace --bfile/--keep/--extract with --decay-panels TSV
                  (panel bfile keep extract). See docs/literature/plink-ld-decay.md.
                  Outputs decay.tsv, panels.tsv and, for supported dimensions, decay.svg.
+          Regions: --regions TSV (region chr start end, 1-based inclusive) --maf-gt FRACTION
+                   [--ld-panels TSV (panel bfile keep extract) instead of --bfile/--keep/--extract]
+                   [--stat r|r2] [--encoding text|bin] [--allele-order bim|minor|first]
+                   See regions.tsv, filters.tsv and docs/literature/plink-ld-regions.md.
           Supply one ID per line or explicit SNP_A and SNP_B tab-separated columns with header.
           Explicit pairs bypass default distance and rank limits. Supplied limits still apply.
           Named leads include self and both directions when eligible. Filters always operate on r2.
@@ -34,7 +38,7 @@ final class PlinkLdCli {
 
     static final Set<String> ALLOWED = Set.of("task","bfile","keep","extract","format","stat","encoding",
             "allele-order","ld-window","ld-window-kb","ld-window-r2","r2-rule","ld-snp","ld-snp-list",
-            "pairs","out","options-file","bin-bp","bin-rule","zero-distance","decay-panels");
+            "regions","ld-panels","maf-gt","pairs","out","options-file","bin-bp","bin-rule","zero-distance","decay-panels");
     private static final Set<String> TABLE = Set.of("ld-window","ld-window-kb","ld-window-r2",
             "r2-rule","ld-snp","ld-snp-list","pairs");
 
@@ -47,6 +51,12 @@ final class PlinkLdCli {
             PlinkToolsCli.validateOptions(o,ALLOWED);
             manifest.put("engine","native-java-hardcall-ld");
             if (parsed.recipeSha256() != null) manifest.put("options_file_sha256",parsed.recipeSha256());
+            if ("regions".equals(o.get("format"))) {
+                PlinkLdRegions.run(dir, o, manifest, warnings);
+                return;
+            }
+            if (!Collections.disjoint(Set.of("regions","ld-panels","maf-gt"),o.keySet()))
+                throw new IllegalArgumentException("Use --format regions for --regions, --maf-gt and --ld-panels");
             if ("decay".equals(o.get("format"))) {
                 PlinkLdDecay.run(dir, o, manifest, warnings);
                 return;

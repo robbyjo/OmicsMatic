@@ -1,5 +1,7 @@
 # PLINK LD for hard calls in Java
 
+**Regional matrices.** [Compare population-specific LD](plink-ld-regions.md) with explicit regions, strict within-panel MAF filters, marker lists and allele alignment.
+
 **Population comparisons.** [Estimate LD decay directly in Java](plink-ld-decay.md) with separate founder panels, unfiltered r² and distance bins. Review both P180 bin descriptions before selecting a width.
 
 **P235 block lengths.** [Call or review PLINK 1.9 blocks](plink-blocks.md) and compare regional maxima. All 15 regional runs matched direct PLINK. The paper’s autosome-wide percentiles remain unresolved.

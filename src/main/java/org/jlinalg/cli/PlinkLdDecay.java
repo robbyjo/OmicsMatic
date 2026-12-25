@@ -22,7 +22,7 @@ final class PlinkLdDecay implements PlinkLdInputs.RowSink {
     private static final Set<String> FLAGS = Set.of("task", "bfile", "extract", "keep", "decay-panels",
             "format", "stat", "bin-bp", "bin-rule", "zero-distance", "ld-window", "ld-window-kb",
             "out", "options-file");
-    private record Panel(String label, Map<String,String> input) {}
+    record Panel(String label, Map<String,String> input) {}
     private record Row(int bp, Calls calls) {}
     private record Bins(int max, int width, int count, int rank, boolean left, boolean includeZero) {
         static Bins read(Map<String,String> options) throws IOException {
@@ -128,15 +128,15 @@ final class PlinkLdDecay implements PlinkLdInputs.RowSink {
         peak = Math.max(peak, window.size());
     }
 
-    private static List<Panel> panels(Map<String,String> opts, Map<String,Object> manifest) throws IOException {
-        if (!opts.containsKey("decay-panels")) {
-            if (!opts.containsKey("bfile")) throw new IOException("Supply --bfile or --decay-panels");
+    static List<Panel> panels(Map<String,String> opts, Map<String,Object> manifest, String option) throws IOException {
+        if (!opts.containsKey(option)) {
+            if (!opts.containsKey("bfile")) throw new IOException("Supply --bfile or --" + option);
             return List.of(new Panel("all", opts));
         }
         for (String key : List.of("bfile", "keep", "extract"))
-            if (opts.containsKey(key)) throw new IOException("Use the --decay-panels columns instead of --" + key);
-        var pin = input(opts, "decay-panels");
-        manifest.put("decay_panels_sha256", pin.sha256());
+            if (opts.containsKey(key)) throw new IOException("Use the --" + option + " columns instead of --" + key);
+        var pin = input(opts, option);
+        manifest.put(option.replace('-', '_') + "_sha256", pin.sha256());
         var list = new ArrayList<Panel>();
         var seen = new HashSet<String>();
         String[] header = {"panel", "bfile", "keep", "extract"};
@@ -157,7 +157,7 @@ final class PlinkLdDecay implements PlinkLdInputs.RowSink {
             }
         }
         pin.check();
-        if (list.isEmpty()) throw new IOException("Supply at least one row in --decay-panels");
+        if (list.isEmpty()) throw new IOException("Supply at least one row in --" + option);
         return list;
     }
 
@@ -165,7 +165,7 @@ final class PlinkLdDecay implements PlinkLdInputs.RowSink {
             throws IOException {
         PlinkToolsCli.validateOptions(opts, FLAGS);
         Bins bins = Bins.read(opts);
-        List<Panel> panels = panels(opts, manifest);
+        List<Panel> panels = panels(opts, manifest, "decay-panels");
         manifest.put("format", "decay");
         manifest.put("statistic", "mean of defined pairwise-complete r2");
         manifest.put("bin_width_bp", bins.width);
