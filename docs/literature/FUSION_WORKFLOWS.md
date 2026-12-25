@@ -1,5 +1,7 @@
 # Original FUSION workflows
 
+For Java TWAS and classical COLOC on prepared models use [fusion-tools coloc](fusion-coloc.md). The optional R converter reads trusted weight files and aligns the summary statistics to the reference panel.
+
 `fusion-tools` runs the bundled original FUSION R scripts, pinned to revision
 `9346c1222bffbb34499fa7a8e23c1b701b55cb05`. It provides prepared-weight TWAS,
 prediction-model training and postprocessing, with saved inputs, runtime versions,

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Run FUSION TWAS and classical COLOC](fusion-coloc.md) for matched tissue models. For P120, P131 and R030, check the full-precision TWAS P value and any unreported posteriors before applying paper-specific criteria.
+
 [Estimate LTPI binary scores in Java](ltpi/binary.md) for P147. Set the target with `--pi` and preserve the seed and sample count. Pass the result prefix to `ltpi quantitative`. Review the configuration spreads before GWAS.
 
 [Build LTPI covariance matrices from LDSC](ltpi/covariance.md) for P147. Review missing pairs, free intercepts, scale and the minimum eigenvalues. The P035 reference panel has an indefinite genetic matrix.

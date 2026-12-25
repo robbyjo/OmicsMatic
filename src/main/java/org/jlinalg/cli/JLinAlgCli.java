@@ -52,6 +52,12 @@ public final class JLinAlgCli {
                 return EnrichrWorkflowCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("gprofiler-tools"))
                 return GprofilerWorkflowCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+            if (arguments.length > 1 && arguments[0].equals("fusion-tools")) {
+                if (arguments[1].equals("coloc"))
+                    return FusionColoc.run(Arrays.copyOfRange(arguments, 2, arguments.length), output, errorOutput);
+                if (arguments.length == 2 && arguments[1].equals("--help"))
+                    output.println("fusion-tools coloc --help    Native association and COLOC for matched FUSION models");
+            }
             if (arguments.length > 0 && arguments[0].equals("fusion-tools"))
                 return FusionWorkflowCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
             if (arguments.length > 0 && arguments[0].equals("smartpca-tools"))
