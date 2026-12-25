@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Analyze trait correlations and mediation](psych.md) with `psych kmo`, `psych fa`, `psych polychoric` or `psych mediate`. Check the sample size before using fit statistics. The P131 numerical comparison uses the number of traits. Participant data for P024 and P130 were unavailable.
+
 [Fit repeated measurements](longitudinal.md) with `nlme --input observations.tsv --out NEW`. Include a constant column for a fixed intercept. The three P155 profiles follow the released mouse scripts. Check figure labels, transformed responses and the unavailable iterative bootstrap.
 
 [Fit an empirical null or calculate a methylation smoking score](ewas.md) with `bacon` or `epismoker`. Check the sampler trace and probe coverage. Fixed replay requires supplied bias and inflation. The original P173 script leaves its seed unspecified.
@@ -44,7 +46,7 @@
 
 [Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
 
-[Search the revised catalog](catalog-20261225-r7/README.md) with `omics-catalog search --out NEW`. Check `skipped.tsv` first. P155 now includes nlme and three released mouse growth analyses. Pass `--snapshot 20261225-r6` for the previous edition.
+[Search the revised catalog](catalog-20261225-r8/README.md) with `omics-catalog search --out NEW`. Check `skipped.tsv` first. P024, P130, P131 and P150 now include psych. Pass `--snapshot 20261225-r7` for the previous edition.
 
 [Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) details the human studies, including R043 and R045.
 
@@ -218,7 +220,7 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261225-r7/README.md) or open the [tool uses](catalog-20261225-r7/tool-uses.tsv) and [implementation status](catalog-20261225-r7/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,384 uses across 3,964 paper–tool pairs and 1,055 labels. Of those labels, 942 have tested operations, including 538 native Java subsets and 404 upstream adapters.
+[Search the current 250 papers](catalog-20261225-r8/README.md) or open the [tool uses](catalog-20261225-r8/tool-uses.tsv) and [implementation status](catalog-20261225-r8/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,388 uses across 3,968 paper–tool pairs and 1,056 labels. Of those labels, 943 have tested operations, including 539 native Java subsets and 404 upstream adapters.
 
 **[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 20 skipped labels affect 64 uses across 52 papers. Nine tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
@@ -430,9 +432,9 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 ## Skipped analyses for 25 December 2026
 
-**Skip these 20 labels when running the 25 December edition.** The [status table](catalog-20261225-r7/implementation-status.tsv) and [study records](catalog-20261225-r7/tool-uses.tsv) identify 64 uses in 52 papers. This leaves 17 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261225-r7/papers.tsv). Keep private credentials and licensed software outside Git.
+**Skip these 20 labels when running the 25 December edition.** The [status table](catalog-20261225-r8/implementation-status.tsv) and [study records](catalog-20261225-r8/tool-uses.tsv) identify 64 uses in 52 papers. This leaves 17 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261225-r8/papers.tsv). Keep private credentials and licensed software outside Git.
 
-Use the [catalog search](catalog-20261225-r7/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
+Use the [catalog search](catalog-20261225-r8/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
 ### Missing implementations
 

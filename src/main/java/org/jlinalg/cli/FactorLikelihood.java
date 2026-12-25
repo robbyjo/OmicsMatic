@@ -42,11 +42,15 @@ final class FactorLikelihood {
     }
 
     static Fit fit(RealMatrix correlation, RealMatrix precision, int k, double lower) {
+        return fit(correlation, precision, k, lower, 1 - 0.5 * k / correlation.getRowDimension());
+    }
+
+    static Fit fit(RealMatrix correlation, RealMatrix precision, int k, double lower, double startScale) {
         int p = correlation.getRowDimension();
         double[][] r = correlation.getData();
         double[] x = new double[p];
         for (int i = 0; i < p; i++)
-            x[i] = Math.max(lower, Math.min(1, (1 - 0.5 * k / p) / precision.getEntry(i, i)));
+            x[i] = Math.max(lower, Math.min(1, startScale / precision.getEntry(i, i)));
         var current = evaluate(r, k, x);
         double[][] inv = MatrixUtils.createRealIdentityMatrix(p).getData();
         for (int iteration = 0; iteration <= 500; iteration++) {

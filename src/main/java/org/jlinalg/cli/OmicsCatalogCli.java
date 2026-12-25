@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -297,6 +297,9 @@ final class OmicsCatalogCli {
                     + "For P042 Figures 2g and 2i use study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
             case "dplyr" -> "Check the native table subset. For P042 Figures 2g and 2i use "
                     + "study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
+            case "psych" -> "Use psych kmo for sampling adequacy, psych fa for exploratory factor analysis, "
+                    + "psych mediate for mediation and psych polychoric for ordinal correlations. "
+                    + "See docs/literature/psych.md for supported inputs and study limits.";
             case "nlme" -> "Use nlme --help for longitudinal mouse models. The P155 Methods and scripts use "
                     + "different figure labels. Skip iterative bootstrap and lag selection, which are unsupported. "
                     + "See docs/literature/longitudinal.md.";

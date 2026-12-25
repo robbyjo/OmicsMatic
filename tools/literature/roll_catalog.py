@@ -272,6 +272,13 @@ def verify_p155_calls(name, data):
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("P024", "psych"): {95: ("645 individuals", "AD contrast", "mediation (", "psych (", "cross-checked",
+                             "estimated coefficients", "mediation effects")},
+    ("P130", "psych"): {73: ("polychoric correlations", "NPE pairs", "hierarchical clustering",
+                             "polycor 0.8-1", "psych", "pheatmap 1.0.12")},
+    ("P131", "psych"): {44: ("LDSC covariance matrix", "‘fa’ function", "‘psych’ R package", "oblimin",
+                             "maximum likelihood", "eigenvalues greater than one", "0.30")},
+    ("P150", "psych"): {57: ("KMO test", "sampling adequacy", "R package psych v.2.1.9")},
     ("P155", "nlme"): {60: ("Figs. 2c and 4e", "function lme of the nlme R package",
                             "left truncation", "iterative bootstrap", "random slope model")},
     ("P173", "epismoker"): {12: ("EpiSmokEr R package", "smoking score (SSc)", "187 CpG sites",
@@ -617,6 +624,36 @@ def edition_id(manifest):
     return f"{day}-r{revision}"
 
 
+def verify_p130_script(data):
+    """Confirm the source of the heatmap matrix without running the R workflow."""
+    lines = data.decode("utf-8-sig").splitlines()
+    for number, term in [(7, "library(psych)"), (19, "setnames(pheno_pca, colnames(pheno_pca), labels)"),
+                         (30, "cors <- polychoric(pheno_pca)"), (31, "pheatmap(cors$rho,")]:
+        require(len(lines) >= number and term in lines[number - 1].partition("#")[0],
+                f"Missing P130 package or matrix call on line {number}")
+    require(len(re.findall(r'"[^"]+"', " ".join(lines[15:18]))) == 11, "Changed P130 trait labels")
+
+
+def verify_psych_review(manifest, retained, uses, citations, sources):
+    """Attach the reporting forms to their primary observations without extra rows."""
+    script = manifest.get("p130_script")
+    forms = manifest.get("psych_reporting_forms")
+    if edition_id(manifest) != "20261225-r8":
+        require(script is None and forms is None, "Unexpected psych review for this edition")
+        return
+    require(digest(json.dumps([script, forms], sort_keys=True, separators=(",", ":")).encode()) ==
+            "077ab090a8c698b8f9a783ae97ca7dd65223d1c54453f89c12c2900995cd029b", "Missing or changed psych source review")
+    row = script["observation_row"]
+    require(0 < row <= len(uses) and uses[row - 1]["paper_id"] == "P130" and
+            uses[row - 1]["tool_id"] == "psych" and "polychoric" in uses[row - 1]["use_summary"],
+            "Unlinked P130 script")
+    if sources is not None:
+        data = (sources / script["source_file"]).read_bytes()
+        require(digest(data) == script["sha256"], "Changed P130 script")
+        verify_p130_script(data)
+    apply_release_review(forms, retained, uses, citations, sources)
+
+
 def build(previous, manifest, sources=None, release_sources=None):
     papers, uses, evidence, status = [read(previous / name) for name in TABLES]
     tools = {t["tool_id"]: t for t in status}
@@ -698,6 +735,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
     release_review(previous, manifest, retained, kept, citations, release_sources)
     kept.extend(additional_uses(manifest, retained, tools, kept, sources))
+    verify_psych_review(manifest, retained, kept, citations, sources)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -726,7 +764,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r7")
+    parser.add_argument("--edition", default="20261225-r8")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -752,6 +790,8 @@ def main():
               "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
+    if args.sources and manifest.get("psych_reporting_forms"):
+        print("Verified P130 script and both reporting form hashes. Check PDF anchors visually.")
     if args.sources and manifest.get("additional_uses"):
         print("Verified primary files for", len(manifest["additional_uses"]), "additional observations")
     for name, data in outputs.items():

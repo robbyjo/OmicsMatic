@@ -1,0 +1,108 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 8,
+  "previous": "20261225-r7",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "c196ae52009a6e6a2267058f68898a31f86a9775daf3287931af27e06d5bae7e",
+    "implementation-status.tsv": "618d61d583e3efe15512e6199a57f1bb968b587f8b0ce97d13dd80e6a209d434",
+    "version-evidence.tsv": "0600938ec9611327b4325681ee1631561491df5d8a89708e8bc97602739a402c",
+    "../public-source-backlog-20261225-r7.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "psych",
+      "tool": "psych",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/PsychCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P024",
+      "tool_id": "psych",
+      "version": "",
+      "use": "Cross-checked mediation coefficients and effects with the mediation and psych packages in the Alzheimer's disease analysis of 645 participants.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Causal mediation analysis / Methods / body paragraph 95",
+      "source_file": "P024.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13600946.1/PMC13600946.1.xml",
+      "source_sha256": "f4fb2f157abaaa39e264fa6ed4656290e01fb70cfc3a8bca55949af8b603ad31"
+    },
+    {
+      "paper_id": "P130",
+      "tool_id": "psych",
+      "version": "",
+      "use": "Estimated polychoric correlations among neuropathology traits before hierarchical clustering. The released script loads psych and passes the polychoric result for 11 traits to pheatmap.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Defining and harmonizing NPEs for analysis / body paragraph 73",
+      "source_file": "P130.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549054.1/PMC11549054.1.xml",
+      "source_sha256": "e00efd75a02cad1832124959e83265bf1730a2db63e9be61f1a7bd7a1c7937af"
+    },
+    {
+      "paper_id": "P131",
+      "tool_id": "psych",
+      "version": "",
+      "use": "Applied fa to the LDSC covariance matrix using maximum likelihood and oblimin rotation. Selected factors with eigenvalues above one and flagged loadings at a 0.30 cutoff.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Latent factor models / Exploratory factor analysis / body paragraph 44",
+      "source_file": "P131.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553304.1/PMC13553304.1.xml",
+      "source_sha256": "90e44c85365c5b2fcb01d0ddaeb787fd6080bfe57d7010643fbc8fc6d85199f7"
+    },
+    {
+      "paper_id": "P150",
+      "tool_id": "psych",
+      "version": "2.1.9",
+      "use": "Assessed individual and overall sampling adequacy with the Kaiser-Meyer-Olkin (KMO) test before factor analysis.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / KMO test / body paragraph 57",
+      "source_file": "P150.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+      "source_sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91"
+    }
+  ],
+  "psych_reporting_forms": [
+    {
+      "observation_row": "4386",
+      "paper_id": "P130",
+      "tool_id": "psych",
+      "original_use_sha256": "19b371768f592431636546432a7461854b849e2b3bc7c6061b3b2efa8ef28d8a",
+      "release": "2.3.3",
+      "scope": "",
+      "source_kind": "pdf-visual",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549054.1/41588_2024_1939_MOESM2_ESM.pdf#page=2",
+      "source_file": "41588_2024_1939_MOESM2_ESM.pdf",
+      "sha256": "8347c8ff07220ba22b62d7cd7475b287f9846b96b9b8d03e75240faccecce37f",
+      "location": "2",
+      "anchor": "R package psych 2.3.3"
+    },
+    {
+      "observation_row": "4387",
+      "paper_id": "P131",
+      "tool_id": "psych",
+      "original_use_sha256": "f19038e4b3e944027e2891d063fc7aa030cd5cf52f58bdb6bd7278c7e3a052d9",
+      "release": "2.4.6.26",
+      "scope": "",
+      "source_kind": "pdf-visual",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553304.1/41588_2026_2735_MOESM2_ESM.pdf#page=1",
+      "source_file": "41588_2026_2735_MOESM2_ESM.pdf",
+      "sha256": "a56671c3990739583793b130f049189809616dfaeb32219c418871422071ec92",
+      "location": "1",
+      "anchor": "psych R package v2.4.6.26"
+    }
+  ],
+  "p130_script": {
+    "observation_row": 4386,
+    "source_file": "figure_S1_dendrogram.R",
+    "sha256": "4e6c45d851538d0648a87ff84ec1f77047fde556733d02011f8c48fac51b1960",
+    "source_url": "https://raw.githubusercontent.com/lincoln-shade/np_phewas/511a3848ce6fa58d4794496216703341fdde3236/code/manuscript/figure_S1_dendrogram.R#L7-L31"
+  }
+}

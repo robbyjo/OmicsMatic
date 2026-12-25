@@ -8,8 +8,86 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from roll_catalog import P155_MODELS, verify_p155_calls
+from roll_catalog import P155_MODELS, verify_p155_calls, verify_p130_script
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
+
+
+class December25RevisionEightTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r8"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r7"
+
+    def test_psych_keeps_four_roles_and_two_reporting_forms(self):
+        self.assertEqual("20261225-r8", edition_id(self.review))
+        self.assertEqual("20261225-r7", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r7.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r8.tsv"])
+        self.assertEqual((self.previous / "papers.tsv").read_bytes(), current["papers.tsv"])
+        for name in ("tool-uses.tsv", "implementation-status.tsv", "version-evidence.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4388, len(uses))
+        self.assertEqual(3968, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P024", ""), ("P130", ""), ("P131", ""), ("P150", "2.1.9")],
+                         [(u["paper_id"], u["version"]) for u in uses if u["tool_id"] == "psych"])
+        citations = list(csv.DictReader(io.StringIO(current["version-evidence.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(160, len(citations))
+        self.assertEqual([("P130", "4386", "2.3.3", "page=2"), ("P131", "4387", "2.4.6.26", "page=1")],
+                         [(v["paper_id"], v["observation_row"], v["version"], v["source_url"].split("#")[-1])
+                          for v in citations if v["tool_id"] == "psych" and v["evidence_type"] == "pdf-visual"])
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1056, len(tools))
+        self.assertEqual(539, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        self.assertEqual(("psych", "4", "4"), tuple(tools[-1][k] for k in ("tool_id", "papers", "observations")))
+        self.assertEqual("native-subset-validated", tools[-1]["project_status"])
+        self.assertEqual("published", tools[-1]["source_publication"])
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/PsychCli.java"))
+
+    def test_rejects_changed_psych_release_evidence(self):
+        reports = self.review["psych_reporting_forms"]
+        for key, value in [("release", "2.4.6"), ("location", "1"), ("paper_id", "P131")]:
+            changed = [dict(reports[0], **{key: value}), reports[1]]
+            self.assertRaisesRegex(ValueError, "psych source review", build, self.previous,
+                                   dict(self.review, psych_reporting_forms=changed))
+        records = list(self.review["additional_uses"])
+        records[2] = dict(records[2], version="2.4.6.26")
+        self.assertRaisesRegex(ValueError, "previously versioned", build, self.previous,
+                               dict(self.review, additional_uses=records))
+
+    def test_p130_script_requires_the_polychoric_call_and_heatmap_input(self):
+        lines = [""] * 31
+        lines[6] = "library(psych)"
+        lines[15] = 'labels = c(' + ','.join(f'"trait{i}"' for i in range(11)) + ')'
+        lines[18] = "setnames(pheno_pca, colnames(pheno_pca), labels)"
+        lines[29] = "cors <- polychoric(pheno_pca)"
+        lines[30] = "dendrogram <- pheatmap(cors$rho,"
+        script = "\n".join(lines).encode()
+        verify_p130_script(script)
+        for term in (b"library(psych)", b'"trait8"', b"polychoric(", b"cors$rho"):
+            self.assertRaisesRegex(ValueError, "P130", verify_p130_script, script.replace(term, b""))
+
+    def test_psych_article_locations_and_operations(self):
+        samples = [
+            (95, "645 individuals AD contrast mediation ( psych ( cross-checked estimated coefficients mediation effects",
+             "cross-checked"),
+            (73, "polychoric correlations NPE pairs hierarchical clustering polycor 0.8-1 psych pheatmap 1.0.12",
+             "psych"),
+            (44, "LDSC covariance matrix ‘fa’ function ‘psych’ R package oblimin maximum likelihood "
+                 "eigenvalues greater than one 0.30", "oblimin"),
+            (57, "KMO test sampling adequacy R package psych v.2.1.9", "2.1.9"),
+        ]
+        for item, (paragraph, terms, marker) in zip(self.review["additional_uses"], samples):
+            article = ("<article><body>" + "<p/>" * (paragraph - 1) + f"<p>{terms}</p></body></article>").encode()
+            verify_article_anchors(article, item)
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors,
+                                   article.replace(marker.encode(), b""), item)
 
 
 class December25RevisionSevenTest(unittest.TestCase):

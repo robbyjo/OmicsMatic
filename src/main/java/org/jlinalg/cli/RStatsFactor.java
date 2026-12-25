@@ -27,21 +27,16 @@ final class RStatsFactor {
               on exit 2 and retry with a new output directory.
             """;
 
-    static void run(Map<String,String> opts, Path dir, Map<String,Object> manifest, List<String> warnings)
-            throws IOException {
-        String rotation = required(opts, "rotation");
-        if (!Set.of("none", "varimax", "promax").contains(rotation))
-            throw new IOException("Choose --rotation none, varimax or promax");
-        double lower = PhmTables.number(opts.getOrDefault("lower", "0.005"), "--lower");
-        if (!(lower > 0 && lower < 1)) throw new IOException("Use 0 < --lower < 1");
-        var pin = PhmTables.input(opts, "input");
+    record NamedMatrix(List<String> traits, double[][] values) {}
+
+    static NamedMatrix read(Path path) throws IOException {
         List<String> traits;
         double[][] matrix;
         // The default TDF reader silently strips whitespace from unquoted axis labels.
         var format = CSVFormat.TDF.builder().setHeader().setSkipHeaderRecord(true)
                 .setDuplicateHeaderMode(DuplicateHeaderMode.DISALLOW)
                 .setIgnoreSurroundingSpaces(false).setIgnoreEmptyLines(false).get();
-        try (var reader = textReader(pin.path()); var table = format.parse(reader)) {
+        try (var reader = textReader(path); var table = format.parse(reader)) {
             var header = table.getHeaderNames();
             if (header.size() < 4 || !Set.of("trait", "id").contains(header.get(0)))
                 throw new IOException("Begin header with trait or id and supply at least three variables");
@@ -62,6 +57,20 @@ final class RStatsFactor {
             }
             if (i != p) throw new IOException("Expected one row for each named trait");
         }
+        return new NamedMatrix(traits, matrix);
+    }
+
+    static void run(Map<String,String> opts, Path dir, Map<String,Object> manifest, List<String> warnings)
+            throws IOException {
+        String rotation = required(opts, "rotation");
+        if (!Set.of("none", "varimax", "promax").contains(rotation))
+            throw new IOException("Choose --rotation none, varimax or promax");
+        double lower = PhmTables.number(opts.getOrDefault("lower", "0.005"), "--lower");
+        if (!(lower > 0 && lower < 1)) throw new IOException("Use 0 < --lower < 1");
+        var pin = PhmTables.input(opts, "input");
+        var data = read(pin.path());
+        var traits = data.traits();
+        var matrix = data.values();
         pin.check();
         int p = traits.size();
         int n = opts.containsKey("observations") ? PhmTables.positive(opts.get("observations"), "--observations") : 0;
@@ -112,11 +121,11 @@ final class RStatsFactor {
         }
     }
 
-    private static long df(int p, int k) {
+    static long df(int p, int k) {
         return ((long) (p - k) * (p - k) - p - k) / 2;
     }
 
-    private static RealMatrix correlation(double[][] c) throws IOException {
+    static RealMatrix correlation(double[][] c) throws IOException {
         for (int i = 0; i < c.length; i++) for (int j = 0; j < i; j++) {
             double a = c[i][j], b = c[j][i];
             if (a != b) throw new IOException("Matrix is asymmetric. Check rows " + (j + 1) + " and " + (i + 1));
@@ -130,7 +139,7 @@ final class RStatsFactor {
     }
 
 
-    private static void adequacy(Path dir, List<String> traits, RealMatrix r, RealMatrix inv,
+    static void adequacy(Path dir, List<String> traits, RealMatrix r, RealMatrix inv,
                                  List<String> warnings) throws IOException {
         int p = traits.size();
         double[] raw = new double[p + 1], partial = new double[p + 1];
