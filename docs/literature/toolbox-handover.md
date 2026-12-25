@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Predict gene expression in Java](predixcan.md) with `predixcan --model weights.db --vcf panel.vcf.gz --mode gt --out NEW`. Confirm allele coding and genome build. Read the warnings and check partial coverage and missing calls before using any predictions.
+
 [Compare exported pathway scores](ipa.md) with `ipa --input PATHWAYS.tsv --out NEW`. Supply BH-adjusted scores as negative base-10 logarithms. Check the missing Z scores, ratio disagreements and unreported contrasts. Original enrichment requires the appropriate licensed software and reference data.
 
 [Audit compound annotations in Java](pubchem.md) with `pubchem --input data.tsv --reference DIR --mass monoisotopic --ppm 5 --out NEW`. Choose a mass definition and tolerance for your data. Review every disagreement and incomplete row. For organism links, use `--taxonomy true` and consult the original sources before drawing conclusions.

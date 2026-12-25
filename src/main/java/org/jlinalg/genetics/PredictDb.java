@@ -50,6 +50,18 @@ public final class PredictDb {
         return readSelected(file,limits,new Key(null),check).model();
     }
     public static SelectedModel readSelected(Path file,Limits limits,Key key,Runnable check)throws IOException {
+        return readSelected(file, limits, key, AlleleColumns.PREDICTDB, check);
+    }
+
+    /** Explicitly select the two allele column names. The R015 release uses camelCase. */
+    public enum AlleleColumns {
+        PREDICTDB("ref_allele,eff_allele"), ROSSI_CIS("refAllele,effectAllele");
+        private final String columns;
+        AlleleColumns(String columns) { this.columns = columns; }
+    }
+
+    public static SelectedModel readSelected(Path file, Limits limits, Key key, AlleleColumns allelesSchema,
+                                             Runnable check) throws IOException {
         Objects.requireNonNull(file);Objects.requireNonNull(limits);Objects.requireNonNull(key);Objects.requireNonNull(check);check.run();
         Path path=file.toAbsolutePath().normalize();
         if(!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||!path.toRealPath().equals(path)||Files.size(path)<100||Files.size(path)>limits.bytes())throw new IOException("Require a bounded canonical regular PredictDB SQLite file: "+path);
@@ -75,7 +87,7 @@ public final class PredictDb {
             String firstSourceVariant=null;boolean prefix=false;
             query.setMaxRows(limits.weights()+1);
             // The key is a validated literal existing column, never an SQL expression.
-            try(var r=query.executeQuery("SELECT \""+selectedColumn+"\",gene,weight,ref_allele,eff_allele FROM weights")) {
+            try(var r=query.executeQuery("SELECT \""+selectedColumn+"\",gene,weight,"+allelesSchema.columns+" FROM weights")) {
                 while(r.next()) {
                     check.run();if(weights.size()>=limits.weights())throw new IOException("Complete PredictDB weight capacity exceeded");
                     String raw=id(r,1);if(firstSourceVariant==null){firstSourceVariant=raw;prefix=key.column()!=null&&raw.contains("_b38")&&!raw.contains("chr");}
