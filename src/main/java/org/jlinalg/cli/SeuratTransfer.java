@@ -18,7 +18,7 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 final class SeuratTransfer {
     private SeuratTransfer() {}
 
-    private record Matrix(List<String> ids, List<String> header, double[][] data) {}
+    record Matrix(List<String> ids, List<String> header, double[][] data) {}
     private record Labels(List<String> ids, List<String> names, int[] codes) {}
     private static final CSVFormat TSV = CSVFormat.TDF.builder().setIgnoreSurroundingSpaces(false).get();
 
@@ -128,7 +128,7 @@ final class SeuratTransfer {
         return cell;
     }
 
-    private static Matrix matrix(Pin pin) throws IOException {
+    static Matrix matrix(Pin pin) throws IOException {
         var cells = new LinkedHashSet<String>();
         var data = new ArrayList<double[]>();
         try (var table = open(pin.path(),TSV,"cell")) {
@@ -176,7 +176,7 @@ final class SeuratTransfer {
         return i;
     }
 
-    private static Anchor[] readAnchors(Pin pin, List<String> references, List<String> queries) throws IOException {
+    static Anchor[] readAnchors(Pin pin, List<String> references, List<String> queries) throws IOException {
         var ref = index(references);
         var qry = index(queries);
         var result = new ArrayList<Anchor>();
@@ -189,7 +189,7 @@ final class SeuratTransfer {
         return result.toArray(Anchor[]::new);
     }
 
-    private static Neighbor[][] readRanks(Pin pin, Matrix query, int k) throws IOException {
+    static Neighbor[][] readRanks(Pin pin, Matrix query, int k) throws IOException {
         var ids = index(query.ids);
         var result = new Neighbor[query.ids.size()][k];
         int pos = 0;

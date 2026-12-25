@@ -12,6 +12,12 @@ final class SeuratGroupsCli {
     private SeuratGroupsCli() {}
 
     private static final String HELP = """
+            seurat-groups integrate --reference REF.tsv --query QUERY.tsv --out NEW
+              Use two LogNormalize matrices with cell then identical ordered gene columns.
+              [--features FEATURES.tsv] [--dims 30] [--k-anchor 5] [--k-score 30] [--l2 true]
+              Use --anchors PAIRS.tsv --weight-space PCS.tsv to replay scored pairs instead.
+              [--neighbors RANKS.tsv] [--k-weight 100] [--sd-weight 1]
+              See docs/literature/seurat-integration.md for PCA and search assumptions.
             seurat-groups transfer --query QUERY.tsv --labels LABELS.tsv --out NEW
               Use --reference REF.tsv [--k-anchor 5] [--k-score 30] [--l2 true] for mutual anchors
               or --anchors ANCHORS.tsv for scored reference_cell, query_cell, score rows.
@@ -69,6 +75,7 @@ final class SeuratGroupsCli {
             String op = args[0];
             if (op.equals("vst") || op.equals("integration-features"))
                 return SeuratFeatures.run(op, Arrays.copyOfRange(args, 1, args.length), out, err);
+            if (op.equals("integrate")) return SeuratIntegrate.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("transfer")) return SeuratTransfer.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("wnn")) return SeuratWnn.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             var allowed = new HashSet<>(List.of("matrix", "genes", "cells", "features", "group-by", "levels", "out"));
@@ -81,7 +88,7 @@ final class SeuratGroupsCli {
                 }
                 case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
                         "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
-                default -> throw new IllegalArgumentException("Choose vst, integration-features, aggregate, average, dotplot, heatmap, wnn or transfer");
+                default -> throw new IllegalArgumentException("Choose vst, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer or integrate");
             }
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {

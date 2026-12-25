@@ -5,7 +5,7 @@ import java.util.*;
 import org.jlinalg.singlecell.SeuratTransferWeights.Anchor;
 import org.jlinalg.singlecell.SeuratTransferWeights.Neighbor;
 
-/** Single reference and query in a shared reduction, without anchor filtering.
+/** Single reference and query in shared or reciprocal reductions, without anchor filtering.
  * Input indices are zero based. Within-set searches include the cell itself.
  * The order of the returned pairs affects subsequent weighting.
  */
@@ -27,9 +27,87 @@ public final class SeuratAnchors {
         int[][] bb = ranks(b,b,kScore);
         int[][] ab = ranks(a,b,k);
         int[][] ba = ranks(b,a,k);
-        int[] inA = new int[a.length], inB = new int[b.length];
+        return score(aa,bb,ab,ba,kAnchor,kScore);
+    }
+
+    /**
+     * Find reciprocal PCA anchors from precomputed cell-by-component scores.
+     * Projection rows follow their original cell order. The same component
+     * range must be selected in both bases. Within-dataset searches always
+     * use the original scores. For cross-search only, l2 divides each axis by
+     * the pooled sample SD in that basis (without subtracting the mean) and
+     * then normalizes each cell. See Seurat 5.6.0 ReciprocalProject and FindNN.
+     */
+    public static Anchor[] reciprocal(double[][] ref, double[][] query,
+                                      double[][] refInQuery, double[][] queryInRef,
+                                      int kAnchor, int kScore, boolean l2) {
+        int width = check(ref);
+        if (check(query)!=width || check(refInQuery)!=width || check(queryInRef)!=width)
+            throw new IllegalArgumentException("Select the same component range in both PCA bases");
+        if (ref.length!=refInQuery.length || query.length!=queryInRef.length)
+            throw new IllegalArgumentException("Match projection rows to their original cells");
+        int k = Math.max(kAnchor,kScore);
+        if (kAnchor<1 || kScore<1 || k>=Math.min(ref.length,query.length))
+            throw new IllegalArgumentException("Use positive k-anchor and k-score smaller than both cell counts");
+        int[][] ab = crossRanks(refInQuery,query,k,l2);
+        int[][] ba = crossRanks(queryInRef,ref,k,l2);
+        return score(ranks(ref,ref,kScore),ranks(query,query,kScore),ab,ba,kAnchor,kScore);
+    }
+
+    private static int[][] crossRanks(double[][] projected, double[][] self, int k, boolean l2) {
+        if (!l2) return ranks(projected,self,k);
+        double[] sd = new double[self[0].length];
+        long n = (long)projected.length+self.length;
+        for (int j=0;j<sd.length;j++) {
+            double sum = 0;
+            boolean varies = false;
+            for (double[] row : projected) {
+                sum += row[j];
+                varies |= row[j]!=self[0][j];
+            }
+            for (double[] row : self) {
+                sum += row[j];
+                varies |= row[j]!=self[0][j];
+            }
+            double mean = sum/n;
+            double squares = 0;
+            for (double[] row : projected) {
+                double delta = row[j]-mean;
+                squares += delta*delta;
+            }
+            for (double[] row : self) {
+                double delta = row[j]-mean;
+                squares += delta*delta;
+            }
+            sd[j] = Math.sqrt(squares/(n-1));
+            if (!varies || !(sd[j]>0) || !Double.isFinite(sd[j]))
+                throw new IllegalArgumentException("Undefined pooled SD at component "+(j+1)+". Check projected scores");
+        }
+        return ranks(scaledRows(projected,sd),scaledRows(self,sd),k);
+    }
+
+    private static double[][] scaledRows(double[][] scores, double[] sd) {
+        double[][] scaled = new double[scores.length][sd.length];
+        for (int i=0;i<scores.length;i++) {
+            double squares = 0;
+            for (int j=0;j<sd.length;j++) {
+                double value = scores[i][j]/sd[j];
+                scaled[i][j] = value;
+                squares += value*value;
+            }
+            double norm = Math.sqrt(squares);
+            if (!(norm>0) || !Double.isFinite(norm))
+                throw new IllegalArgumentException("Undefined L2 norm at cell "+(i+1)+". Check projected scores");
+            for (int j=0;j<sd.length;j++) scaled[i][j] /= norm;
+        }
+        return scaled;
+    }
+
+    private static Anchor[] score(int[][] aa, int[][] bb, int[][] ab, int[][] ba,
+                                  int kAnchor, int kScore) {
+        int[] inA = new int[aa.length], inB = new int[bb.length];
         var pairs = new ArrayList<Pair>();
-        for (int i=0;i<a.length;i++) {
+        for (int i=0;i<aa.length;i++) {
             int stamp = i+1;
             for (int r=0;r<kScore;r++) {
                 inA[aa[i][r]] = stamp;
@@ -132,10 +210,10 @@ public final class SeuratAnchors {
     }
 
     private static int check(double[][] x) {
-        if (x.length==0 || x[0].length==0)
+        if (x==null || x.length==0 || x[0]==null || x[0].length==0)
             throw new IllegalArgumentException("Supply nonempty cell coordinates");
         for (double[] row : x) {
-            if (row.length!=x[0].length) throw new IllegalArgumentException("Inconsistent coordinate dimension");
+            if (row==null || row.length!=x[0].length) throw new IllegalArgumentException("Inconsistent coordinate dimension");
             for (double v : row) if (!Double.isFinite(v))
                 throw new IllegalArgumentException("Coordinates must be finite");
         }

@@ -44,6 +44,46 @@ public final class SeuratTransferWeights {
                 throw new IllegalArgumentException("Invalid class code at reference index " + i);
         }
         int features = checkValues(referenceValues, referenceClasses.length);
+        Weights matrix = weights(referenceClasses.length, anchors, neighbors, sdWeight);
+        int[] pointers = matrix.pointers, rows = matrix.rows;
+        double[] weights = matrix.weights;
+        int[] classes = new int[anchors.length];
+        for (int r = 0; r < anchors.length; r++) classes[r] = referenceClasses[anchors[r].reference];
+        int n = neighbors.length;
+        double[] missing = new double[n];
+        double[][] values = referenceValues == null ? null : new double[n][features];
+        for (int target = 0; target < n; target++) {
+            for (int p = pointers[target]; p < pointers[target + 1]; p++) {
+                int r = rows[p];
+                double w = weights[p];
+                if (classes[r] == -1) missing[target] += w;
+                if (values != null) {
+                    double[] input = referenceValues[anchors[r].reference];
+                    for (int j = 0; j < features; j++) values[target][j] += input[j] * w;
+                }
+            }
+            if (values != null) {
+                for (double value : values[target]) {
+                    if (!Double.isFinite(value)) throw invalid(target, "Continuous transfer overflow");
+                }
+            }
+        }
+        double[][] scores = ReferenceLabelScores.scores(classCount, classes, pointers, rows, weights);
+        return new Result(pointers, rows, weights, scores, missing, values);
+    }
+
+    /** Positive weights, with anchor rows and query columns in compressed-column order. */
+    public record Weights(int[] pointers, int[] rows, double[] weights) {}
+
+    /**
+     * Construct the sparse FindWeightsC kernel without requiring reference labels.
+     * Supply one row of ranked anchored-query neighbors for each target query cell.
+     * The last distance sets its radius. Original anchor order breaks expansion ties.
+     *
+     * @throws IllegalArgumentException for invalid anchors, ranks or undefined weights
+     */
+    public static Weights weights(int referenceCount, Anchor[] anchors, Neighbor[][] neighbors, double sdWeight) {
+        if (referenceCount < 1) throw new IllegalArgumentException("Require a positive reference cell count");
         if (anchors == null || anchors.length == 0 || neighbors == null || neighbors.length == 0)
             throw new IllegalArgumentException("Supply scored anchors and one neighbor list per query");
         if (!(sdWeight > 0 && Double.isFinite(sdWeight)))
@@ -54,8 +94,8 @@ public final class SeuratTransferWeights {
             throw new IllegalArgumentException("The kernel scale (2/sd.weight)^2 exceeds the numeric range");
 
         int n = neighbors.length;
-        int[] first = new int[n], next = new int[anchors.length], classes = new int[anchors.length];
-        int distinct = indexAnchors(anchors, referenceClasses, first, next, classes);
+        int[] first = new int[n], next = new int[anchors.length];
+        int distinct = indexAnchors(anchors, referenceCount, first, next);
         if (neighbors[0] == null || neighbors[0].length < 2 || neighbors[0].length > distinct)
             throw invalid(0, "Require 2 <= k.weight <= distinct anchored query cells (" + distinct + ")");
         int k = neighbors[0].length;
@@ -64,8 +104,6 @@ public final class SeuratTransferWeights {
 
         int[] pointers = new int[n + 1], rows = new int[n * k], seen = new int[n];
         double[] weights = new double[rows.length], raw = new double[anchors.length];
-        double[] missing = new double[n];
-        double[][] values = referenceValues == null ? null : new double[n][features];
         int used = 0;
         for (int target = 0; target < n; target++) {
             Neighbor[] ranked = neighbors[target];
@@ -93,28 +131,14 @@ public final class SeuratTransferWeights {
             for (int p = start; p < used; p++) mass += raw[rows[p]];
             if (!(mass > 0 && Double.isFinite(mass)))
                 throw invalid(target, "Zero or nonfinite weight mass. Check distances, scores and sd.weight");
-            for (int p = start; p < used; p++) {
-                int r = rows[p];
-                double w = weights[p] = raw[r] / mass;
-                if (classes[r] == -1) missing[target] += w;
-                if (values != null) {
-                    double[] input = referenceValues[anchors[r].reference];
-                    for (int j = 0; j < features; j++) values[target][j] += input[j] * w;
-                }
-            }
-            if (values != null) {
-                for (double value : values[target]) {
-                    if (!Double.isFinite(value)) throw invalid(target, "Continuous transfer overflow");
-                }
-            }
+            for (int p = start; p < used; p++) weights[p] = raw[rows[p]] / mass;
             pointers[target + 1] = used;
         }
         if (used < rows.length) {
             rows = Arrays.copyOf(rows, used);
             weights = Arrays.copyOf(weights, used);
         }
-        double[][] scores = ReferenceLabelScores.scores(classCount, classes, pointers, rows, weights);
-        return new Result(pointers, rows, weights, scores, missing, values);
+        return new Weights(pointers, rows, weights);
     }
 
     private static int checkValues(double[][] values, int references) {
@@ -133,15 +157,14 @@ public final class SeuratTransferWeights {
         return width;
     }
 
-    private static int indexAnchors(Anchor[] anchors, int[] referenceClasses,
-                                    int[] first, int[] next, int[] classes) {
+    private static int indexAnchors(Anchor[] anchors, int referenceCount, int[] first, int[] next) {
         Arrays.fill(first, -1);
         int distinct = 0;
         // Prepending backwards preserves the source order for each query cell,
         // including noncontiguous occurrences in the original anchor list.
         for (int r = anchors.length - 1; r >= 0; r--) {
             Anchor a = anchors[r];
-            if (a == null || a.reference < 0 || a.reference >= referenceClasses.length
+            if (a == null || a.reference < 0 || a.reference >= referenceCount
                     || a.query < 0 || a.query >= first.length)
                 throw new IllegalArgumentException("Invalid reference or query at anchor index " + r);
             if (!(a.score >= 0 && a.score <= 1))
@@ -149,9 +172,8 @@ public final class SeuratTransferWeights {
             if (first[a.query] == -1) distinct++;
             next[r] = first[a.query];
             first[a.query] = r;
-            classes[r] = referenceClasses[a.reference];
         }
-        int[] seen = new int[referenceClasses.length];
+        int[] seen = new int[referenceCount];
         for (int q = 0; q < first.length; q++) {
             for (int r = first[q]; r >= 0; r = next[r]) {
                 int ref = anchors[r].reference;
