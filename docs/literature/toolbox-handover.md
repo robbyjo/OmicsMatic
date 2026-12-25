@@ -36,6 +36,8 @@
 
 [Compare groups with a numeric DESeq2 Wald contrast](deseq-contrast.md) using `deseq2-tools fit --contrast weights.tsv`. Keep the design order and review any effects reset to zero in `contrast-zeros.tsv`.
 
+[Generate LDSC binary annotations](ldsc-make-annot.md) from BED tracks or gene sets with explicit windows. Use the same assembly and one autosome per BIM. Check coverage and coordinates before computing LD scores. The P023 study option includes 517 additional SNPs at interval boundaries across the 22 autosomes.
+
 [Compare standardized S-LDSC effects](ldsc-taustar.md). Use tau-star.tsv for full-fit effects. P092 Figure 6 and its public scripts differ in test direction and the scope of multiple testing. Use ldsc-tools tau-star to see both decisions.
 
 [REMETA quantitative gene tests](remeta-score.md) now pool HTPv4 scores and signed LD across independent cohorts. Verify allele order, missing correlations and family coverage. Use the default HTP precision when comparing with the original merge.

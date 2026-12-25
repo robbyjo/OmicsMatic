@@ -31,6 +31,8 @@ public final class LdscToolsCli {
                     return LdscAnnotations.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("matched"))
                     return LdscMatched.run(Arrays.copyOfRange(args,1,args.length),output,error);
+                if (operation.equals("make-annot"))
+                    return LdscMakeAnnot.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("munge"))
                     return LdscMunge.run(Arrays.copyOfRange(args,1,args.length),output,error);
                 if (operation.equals("rg-expression"))
@@ -107,6 +109,7 @@ public final class LdscToolsCli {
                 output.print(GleanrCovariance.HELP);
                 output.print(LdscWgsScores.HELP);
                 output.print(LdscOriginal.HELP);
+                output.print(LdscMakeAnnot.HELP);
                 output.print(LdscMunge.HELP);
                 output.print(LdscH2Batch.HELP);
                 output.print(LdscStratifiedPanels.HELP);

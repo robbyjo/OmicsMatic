@@ -563,7 +563,9 @@ final class OmicsCatalogCli {
                     + "See docs/literature/colocgroups/README.md for the H4 cutoff and cross-tissue keys. "
                     + "Use coloc-signals --help for pairwise inference. For R053 supplied posterior "
                     + "probabilities see study-stats mr-replication and mr-replication.md.";
-            case "ldsc" -> "Use ldsc-tools munge --sumstats GWAS --out NEW for signed P-to-Z conversion in Java. "
+            case "ldsc" -> "Use ldsc-tools make-annot with a single-chromosome BIM and matching BED or gene windows. "
+                    + "Check genome build and SNP boundaries in docs/literature/ldsc-make-annot.md before scoring. "
+                    + "Use ldsc-tools munge --sumstats GWAS --out NEW for signed P-to-Z conversion in Java. "
                     + "Supply --merge-alleles PANEL for reference order and allele checks. Keep the study effect allele. "
                     + "Use complete.sumstats.gz for rg-batch. Check qc.tsv and WARNINGS.md before interpreting results. "
                     + "Use ldsc-tools liability --input TABLE --prevalence TRAITS --out NEW to rescale observed h2 and genetic covariance. "

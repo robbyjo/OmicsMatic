@@ -1,0 +1,540 @@
+{
+  "profile": "LDSC merged binary annotations from BED and padded gene coordinates, one autosome per BIM.",
+  "reference": {
+    "dependencies": {
+      "python3-numpy": [
+        "1:1.26.4+ds-6ubuntu1",
+        "480e35b664e381dc6bb9627b728e138ae13acd3ebb9dffd220fb8806709e69f1"
+      ],
+      "python3-pandas": [
+        "2.1.4+dfsg-7",
+        "de254273678a970c01616f5cdd697c6bed7a217046bef741d4f8f21c4cd588eb"
+      ],
+      "python3-pandas-lib": [
+        "2.1.4+dfsg-7",
+        "89cc7ee4cabebbede18830a55c30df57d7fe955f1cc881851439d0c06e71b6d9"
+      ],
+      "python3-pybedtools": [
+        "0.9.1-1build1",
+        "d220f1b63b56295c987f9b9e0bf347c8b08b166c4be18b6ba9a1fe47ffb2f76f"
+      ],
+      "python3-pysam": [
+        "0.22.0+ds-1build2",
+        "5d767768cdedb66d85810dfbeb9648534ce2e26e3a35cff0ba343eaa840e391d"
+      ],
+      "python3-six": [
+        "1.16.0-4",
+        "54e6bb624a89feccbcf6bc16f0641b9aa24231dd1988d4e0b50f430b44a7a1ae"
+      ],
+      "python3-dateutil": [
+        "2.8.2-3ubuntu1",
+        "cdee46578ba57ad77ade552a1c8b92d7b9350384c60564cc22aafb898c517d68"
+      ],
+      "python3-tz": [
+        "2024.1-2",
+        "fea61f0993810c2ad36aa46757e1c3f4c1da3cbb8b2b2bb42975f5a4dad9300f"
+      ],
+      "libhts3t64": [
+        "1.19+ds-1.1build3",
+        "bc2767358187371b77b4a91fbe898d3f563c1594429daeffdcc83679c964f575"
+      ],
+      "libhtscodecs2": [
+        "1.6.0-1build1",
+        "ee8b7af9af5431673ab4639fcab73fe9ba0e2e91f5c4e0f593d478ee93129216"
+      ],
+      "libblas3": [
+        "3.12.0-3build1.1",
+        "1b0ef0ad0893ff77bf7d5ab75723771788e16137ea1efde557dbac7b7b83a758"
+      ],
+      "liblapack3": [
+        "3.12.0-3build1.1",
+        "05ced5049d4fd393e0ae6dc71211e7c07ed0c85e8099649d679cf4b5a1aed59b"
+      ],
+      "libgfortran5": [
+        "14.2.0-4ubuntu2~24.04.2",
+        "97476f3e8e20729471d7593b80b7fc5f080fe574325e738373ff9a1e66f10189"
+      ]
+    },
+    "cases": {
+      "bed": [
+        "a04fa0fefeb33abd3e1f81d905db6b3b72f8d6432a4b8b8bd227bb835f384189",
+        18
+      ],
+      "gene0": [
+        "fc0a0ee047264fd771885857004c33aa6af77c12f204d466ea14ecc9527a995d",
+        12
+      ],
+      "gene1": [
+        "9af4a797672e4731375deff84a07538a61eca8e0360aebe1411e6219ff0d5020",
+        18
+      ],
+      "gene10": [
+        "938d21cb23dfb58e9ca9b9f9b6e13a10943855521403c401218d3f09ebbf6885",
+        63
+      ],
+      "gene100000": [
+        "0015e21521d1ace977b1628f9b22184a6d393628e60905dbb0d7773b1195f59b",
+        301
+      ]
+    },
+    "source": "https://raw.githubusercontent.com/CBIIT/ldsc/6c673952cee74bd5c57aef1555a03b1c015399a0/make_annot.py",
+    "python": "3.12.3",
+    "bedtools": "bedtools v2.31.1",
+    "estimated_bytes": 134286336,
+    "sha256": "9d89c0efcb5ffc97b684be6e9d56c5502b0a603325ca4fcd0774964fd3c4fff6",
+    "inputs": {
+      "x.bim": "53d9faaa2959d0184248b2f34d6311269250c06b5766efd5df5c2b724ae22697",
+      "x.bed": "2bcd73dcc444fb0bbae30ad18c7817e3db3f58bd8941d1cb5a8ec07542283d36",
+      "genes": "483e6dee058dbc1cb8ff8e36c687919fe3527762d9c86fc604b9cd40fbc4474e",
+      "coords": "46e8812cb05e3e4f48e8c0bcdbde632a1ae00322936d88abf520eec89b9fa632"
+    },
+    "bytes": 132174189,
+    "temporary_directory_removed": true
+  },
+  "ordered_membership": {
+    "variants": 9997231,
+    "assignments": 19994462,
+    "different_at_boundary": 517,
+    "negative_cm_rows": 1035,
+    "matching_files": 44
+  },
+  "scope": "All-variant P023 K562 reference, both endpoint conventions. Only the synthetic scoring test performs LD-score estimation.",
+  "papers": [
+    {
+      "id": "P023",
+      "pmcid": "PMC12893915",
+      "doi": "10.1038/s41586-025-09866-3",
+      "xml_sha256": "989d0e8ee8940ea7fc2fb7f27aff84c87a65df3f0028cdbfadb0f7463ccdbd4b",
+      "matching_paragraphs": 12
+    },
+    {
+      "id": "P046",
+      "pmcid": "PMC13668669",
+      "doi": "10.1038/s41586-026-10987-6",
+      "xml_sha256": "c267ba990caabaf2cb62f8327889178bb34160d96df51b4fee3a2547b26e656b",
+      "matching_paragraphs": 5
+    },
+    {
+      "id": "P073",
+      "pmcid": "PMC11631754",
+      "doi": "10.1038/s41588-024-02019-8",
+      "xml_sha256": "abd3a302c6c80071f0e40c7fa9c7ae4aa34f9b6ddd22f78356295aa6c96bdc1a",
+      "matching_paragraphs": 2
+    },
+    {
+      "id": "P092",
+      "pmcid": "PMC13649587",
+      "doi": "10.1038/s41588-026-02755-z",
+      "xml_sha256": "fc014a5aa8da660c539697a0420623b1288783da0719eb32c7d0b637989eeae2",
+      "matching_paragraphs": 9
+    },
+    {
+      "id": "P151",
+      "pmcid": "PMC13447110",
+      "doi": "10.1038/s41588-026-02681-0",
+      "xml_sha256": "6c32c283991485f33e6695482bffe8479ef4cdfe60f9d9356e2d178aababb478",
+      "matching_paragraphs": 3
+    },
+    {
+      "id": "P153",
+      "pmcid": "PMC13447104",
+      "doi": "10.1038/s41588-026-02695-8",
+      "xml_sha256": "0a31c7538c9f597b5d197d9e5c9af0c2d95e08c8679968460fb4138405dfd07a",
+      "matching_paragraphs": 3
+    },
+    {
+      "id": "P182",
+      "pmcid": "PMC11639091",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "xml_sha256": "b589ed5447b0ff4c20b6247ebdecffb9cddca11626b5617e15ab6ef05a1b2f05",
+      "matching_paragraphs": 5
+    },
+    {
+      "id": "P187",
+      "pmcid": "PMC12805840",
+      "doi": "10.1016/j.ajhg.2025.11.009",
+      "xml_sha256": "bd89ad616ad9e6efc4c0025f9171fafa63bc1b757191bb2926df3cf3fb1c8b8e",
+      "matching_paragraphs": 2
+    },
+    {
+      "id": "R045",
+      "pmcid": "PMC12267058",
+      "doi": "10.1038/s41586-025-09083-y",
+      "xml_sha256": "364169c2046674d00934fe76be6f4f9319b9ba1a08348acf509d81b04e58ae53",
+      "matching_paragraphs": 7
+    }
+  ],
+  "ldsc_catalog_papers": 47,
+  "ldsc_catalog_observations": 56,
+  "original_cohorts_reanalysed": false,
+  "sources_p023_manifest_sha256": "403cb2f7617317761de3ffa2b30a8b1ec0d03b28117dd915edcc3fc38a1c8f03",
+  "checker_sha256": "b400081b6896c84ef65f85131cbd7430fe066c00332c9f20cebeb438919045bf",
+  "score_checker_sha256": "973697c06198ab60ab16a032fc1bcc46910134bcd9dee59ab9b5dd507e92b84a",
+  "independent_checker_sha256": "8592ed22745c6734acf201128625cc89b5845f210b5ea33e35da5178120210f9",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/LdscToolsCli.java": "a6a49aa370e99c1f51045fdf6c8660b621c2326a7a7c184385a20ce5e1adba18",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "e41d71e95590d6de614db2939391d8f1bd1310597305508e985c1a5363095dbb",
+    "src/main/java/org/jlinalg/genetics/LdscIntervals.java": "953cd2c35f9cc2635eb985bb46f490cb071a4e035443f1b0a9a7d85ea9e66c5d",
+    "src/main/java/org/jlinalg/cli/LdscIntervalSources.java": "74ccd674807193d9e20c98de206e7a8c1cfa1527720e859c626e6c94143b7f0a",
+    "src/main/java/org/jlinalg/cli/LdscMakeAnnot.java": "c771e62078a244af5b2c05b7f7e7ed206131367023c581540b861249bd1ad2d8"
+  },
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/cli/LdscMakeAnnotTest.java": "09aa933c85c6eabcac63d286392de38c2945dcfe00cfa9a80c06fbb14b11feb3",
+    "src/test/java/org/jlinalg/genetics/LdscIntervalsTest.java": "7257af6b7a3ffe5c0ec59879cc7c3594eddeb4fb16c76bc9585489bd540c73fc",
+    "src/test/java/org/jlinalg/cli/LdscReferenceCliTest.java": "bd72bedfddbadf35ee0d9ad788bc6f00139ed1a7ab41fa8f73135091b1467534",
+    "src/test/java/org/jlinalg/genetics/LdscLdScoresTest.java": "9b2a1368cb96a6ecbfd785d34f3f723152018512a46b7e1b5a5ce44ecb8a8c4b",
+    "src/test/java/org/jlinalg/cli/LdscToolsCliTest.java": "bcc946848e8b05654561f04d5dde24d40c90391735b3f4fc4f0013713dde22a7",
+    "src/test/java/org/jlinalg/cli/LdscAnnotationsTest.java": "54b0687f0fdaf04ae5e4be88c72cbfd1e8c5c6f1dd0e7aa71e90d7fd0a28794b",
+    "src/test/java/org/jlinalg/cli/LdscAnnotationInputTest.java": "c3cb9cdca37f3a6787d47dbe18c1e10b2cddf101e605775be536980209961ec2",
+    "src/test/java/org/jlinalg/cli/LdscStratifiedPanelsTest.java": "ba58910a9a2d12cf333a08d56627c4fedcf71657e5d6751dc3bbb788c72095dc",
+    "src/test/java/org/jlinalg/cli/StratifiedLdscCliTest.java": "03f974ac35c894942f3f698ff37276ab0617b9de06bce4464291678890bc720d",
+    "src/test/java/org/jlinalg/cli/LdscMungeTest.java": "ef9ad2a836e0bfed62e873ff7b4edb5380b828bfacfb6633d10723da06dda6c2",
+    "src/test/java/org/jlinalg/cli/LdscSegTest.java": "fb92dbecb3d449192060fa8d547f812044f5be344b97495f8d7796994a0c1719",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 585,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "ed6f0e639e393cb7de21fd6f220f873398d15d3d91d356eb42bebd4556f583d9",
+    "cumulative": "6bcac308d2c56235b2bcf7dbe271463e98e87fb805d54b89e51debc8ce11cfba"
+  },
+  "matched_between_packages": true,
+  "independent_checks": {
+    "original": {
+      "bed": {
+        "hits": 18,
+        "snps": 301,
+        "sha256": "a04fa0fefeb33abd3e1f81d905db6b3b72f8d6432a4b8b8bd227bb835f384189"
+      },
+      "gene0": {
+        "hits": 12,
+        "snps": 301,
+        "sha256": "fc0a0ee047264fd771885857004c33aa6af77c12f204d466ea14ecc9527a995d"
+      },
+      "gene1": {
+        "hits": 18,
+        "snps": 301,
+        "sha256": "9af4a797672e4731375deff84a07538a61eca8e0360aebe1411e6219ff0d5020"
+      },
+      "gene10": {
+        "hits": 63,
+        "snps": 301,
+        "sha256": "938d21cb23dfb58e9ca9b9f9b6e13a10943855521403c401218d3f09ebbf6885"
+      },
+      "gene100000": {
+        "hits": 301,
+        "snps": 301,
+        "sha256": "0015e21521d1ace977b1628f9b22184a6d393628e60905dbb0d7773b1195f59b"
+      }
+    },
+    "missing_exit": 3,
+    "invalid_exit": 2,
+    "scores": {
+      "fixture": "controls/examples-validation-1/binary-annotations/linux-result/",
+      "archive_sha256": "c41b8c582e18640c6e2dc74effd1dbc3f6ac4243d91850e6324989823b1ff7c1",
+      "input_variants": 35,
+      "retained_variants": 30,
+      "selected_samples": 26,
+      "annotations": 4,
+      "membership_fields": 140,
+      "annotation_max_error": 0.0,
+      "score_fields": 120,
+      "score_max_error": 0.0,
+      "export_max_error": 0.0,
+      "overlap_fields": 32,
+      "M": [
+        30,
+        11,
+        22,
+        22
+      ],
+      "M_5_50": [
+        28,
+        11,
+        21,
+        21
+      ]
+    },
+    "p023": {
+      "one-base": {
+        "snps": 9997231,
+        "hits": 341281,
+        "chromosomes": [
+          {
+            "chromosome": 1,
+            "snps": 779354,
+            "hits": 38044,
+            "thin_sha256": "e74150c00244ea75635252761b9615dc82ba2662a9c4a1ffe21fa3bd67e44046"
+          },
+          {
+            "chromosome": 2,
+            "snps": 839590,
+            "hits": 26871,
+            "thin_sha256": "88f336eb5c80e8f8f3ecb781d2566d3250d3d2077e8852fb99a9c3fc22f03a83"
+          },
+          {
+            "chromosome": 3,
+            "snps": 706350,
+            "hits": 20052,
+            "thin_sha256": "e1a40ab050ad896328d5b4c9ae860a7ada7e058224840f793297fea99cfda4a4"
+          },
+          {
+            "chromosome": 4,
+            "snps": 729645,
+            "hits": 15636,
+            "thin_sha256": "d850c380a885af407d2ca136bea18d63fca09d6c12c71ba39e194d059507f356"
+          },
+          {
+            "chromosome": 5,
+            "snps": 633015,
+            "hits": 17079,
+            "thin_sha256": "04f44a0588608c071fcdebb23d45bff9ebe5267200eb77af6b464e4fdbe1f8d6"
+          },
+          {
+            "chromosome": 6,
+            "snps": 664016,
+            "hits": 27313,
+            "thin_sha256": "0092892c9184a211f3cf2f1abe771c8aca54c3cb1c3ba7740a2fbe225fc93b24"
+          },
+          {
+            "chromosome": 7,
+            "snps": 589569,
+            "hits": 24233,
+            "thin_sha256": "c9deed40fda67ceca8f1ab9131f5754a71d54fc667e14a74c823f6e0fe23149e"
+          },
+          {
+            "chromosome": 8,
+            "snps": 549971,
+            "hits": 14938,
+            "thin_sha256": "4fba47fdacc05693b7a2f0d3ffbf3ad15a961b2d761367539c027cdd89036b16"
+          },
+          {
+            "chromosome": 9,
+            "snps": 438106,
+            "hits": 12759,
+            "thin_sha256": "181caaec078118a649daf78fdbb5b9aca53519aa6f8849837b79846ef9bbcf26"
+          },
+          {
+            "chromosome": 10,
+            "snps": 510501,
+            "hits": 16432,
+            "thin_sha256": "9ecb3bdd8cdd69111a2adac7288fef40117b6b37813798b02bc9fda95c45707b"
+          },
+          {
+            "chromosome": 11,
+            "snps": 493922,
+            "hits": 16919,
+            "thin_sha256": "ce06c9acdf83045d0a4407e4c6a8c1f5a6cdc3a62c2e7e422946c12dabbdfba4"
+          },
+          {
+            "chromosome": 12,
+            "snps": 480110,
+            "hits": 15333,
+            "thin_sha256": "b10552f317f2336ef69b27556183a4edda5ee545d9b2570eada054a37cf4795c"
+          },
+          {
+            "chromosome": 13,
+            "snps": 366200,
+            "hits": 6517,
+            "thin_sha256": "bb68ce4c4e029008ac92d5cbc0c69d9fe656471ec39fc3dae58cb60901c70bfd"
+          },
+          {
+            "chromosome": 14,
+            "snps": 324698,
+            "hits": 8628,
+            "thin_sha256": "c59285fb6d53cf03d48ba1cee82fd8bbbc4034014bb4a40fccb759d2be293ee8"
+          },
+          {
+            "chromosome": 15,
+            "snps": 287001,
+            "hits": 10795,
+            "thin_sha256": "11898473b4ef6f314464eca706d45546da94cc0e0cf14c5f9618f72665f5f044"
+          },
+          {
+            "chromosome": 16,
+            "snps": 316981,
+            "hits": 12670,
+            "thin_sha256": "e90b0a841bc9963ce531703d6e411372a1b741d3ceffc0e2c8e783bd46bf56cf"
+          },
+          {
+            "chromosome": 17,
+            "snps": 269222,
+            "hits": 13249,
+            "thin_sha256": "cf67e89a2384982a3c5a7c573adc1cff8814e5dfcfefd2102cae48ee21ab53d9"
+          },
+          {
+            "chromosome": 18,
+            "snps": 285156,
+            "hits": 7275,
+            "thin_sha256": "74d2717fb7dae1ffe80fa28ad44198f434279b297b43db49b06cb890ae0293ec"
+          },
+          {
+            "chromosome": 19,
+            "snps": 232363,
+            "hits": 14716,
+            "thin_sha256": "89188ad4c6267fffa4b9d73fca9bddfc4572281bcb8ec886d2a3aac38f800d6d"
+          },
+          {
+            "chromosome": 20,
+            "snps": 221626,
+            "hits": 8057,
+            "thin_sha256": "bdf349362724447ec31ad0df4547fea69976e0c3b1b3b6d7c81fc2a18f8528f7"
+          },
+          {
+            "chromosome": 21,
+            "snps": 138712,
+            "hits": 5751,
+            "thin_sha256": "6de7f23485cabac0f74694624bd37442ddc94534ca7790e2b0b17e59d4d742d9"
+          },
+          {
+            "chromosome": 22,
+            "snps": 141123,
+            "hits": 8014,
+            "thin_sha256": "a7d6d56b090285ea417a2d71a250297dd0044eed2f29afb9770129a11b248b1d"
+          }
+        ]
+      },
+      "p023-point": {
+        "snps": 9997231,
+        "hits": 341798,
+        "chromosomes": [
+          {
+            "chromosome": 1,
+            "snps": 779354,
+            "hits": 38117,
+            "thin_sha256": "60b5c4ef02900f052a955517ad06953361386c5f7d17ddebf4aa19f97ce19650"
+          },
+          {
+            "chromosome": 2,
+            "snps": 839590,
+            "hits": 26910,
+            "thin_sha256": "5807e697ae9bc1c2276940eca94de8655a85e00ffd8f352cb0ddf1366b90e9cc"
+          },
+          {
+            "chromosome": 3,
+            "snps": 706350,
+            "hits": 20081,
+            "thin_sha256": "770d7631db37a710b71d96a867c214f4691f9efc47a9e1593858c2b34268d850"
+          },
+          {
+            "chromosome": 4,
+            "snps": 729645,
+            "hits": 15665,
+            "thin_sha256": "94f2b65da3581df88200b003baadf0d0eb7f7d5a7b5933260214070b2619bf7f"
+          },
+          {
+            "chromosome": 5,
+            "snps": 633015,
+            "hits": 17108,
+            "thin_sha256": "d7ea525c20370dcd9002e2d7eb7719d36acb3578112e1057d15cb6f5e00b7c08"
+          },
+          {
+            "chromosome": 6,
+            "snps": 664016,
+            "hits": 27354,
+            "thin_sha256": "c8e8054f8bea0bc1ba56ab4b97cd8c0aabadc8534928e88ff4a7874dda4d9f23"
+          },
+          {
+            "chromosome": 7,
+            "snps": 589569,
+            "hits": 24267,
+            "thin_sha256": "da440793f0fc967429a0a388efb99753a3aa70d57b0064273172de0608f123b7"
+          },
+          {
+            "chromosome": 8,
+            "snps": 549971,
+            "hits": 14960,
+            "thin_sha256": "68b93f2c7ccedd96c0ee9610c72224dc26059f46143fbf9cc57c0bb09b72d7c1"
+          },
+          {
+            "chromosome": 9,
+            "snps": 438106,
+            "hits": 12781,
+            "thin_sha256": "19a59ce3c2116ad35b5d5fff3512346bd96ed6747851d38f2ffd8b9cf0b85f1d"
+          },
+          {
+            "chromosome": 10,
+            "snps": 510501,
+            "hits": 16454,
+            "thin_sha256": "fe49f4165830e646cc257798092ae1d3fe6085487f0a14d137d26f36c2166340"
+          },
+          {
+            "chromosome": 11,
+            "snps": 493922,
+            "hits": 16940,
+            "thin_sha256": "fb4f7d5c164d665d459898234eaf426c9ef01856c2b7f2d304fa0f75aa16c9da"
+          },
+          {
+            "chromosome": 12,
+            "snps": 480110,
+            "hits": 15356,
+            "thin_sha256": "d5024a19873e8814e080a8ce58276b4038df1220aca705e1ba530b05658460ef"
+          },
+          {
+            "chromosome": 13,
+            "snps": 366200,
+            "hits": 6525,
+            "thin_sha256": "1247b38bd7e8538a36a5282127fb048789e721ef6abe0cbf93fd63390cb99ce6"
+          },
+          {
+            "chromosome": 14,
+            "snps": 324698,
+            "hits": 8644,
+            "thin_sha256": "6afcb47dd40fadfc5f621ec33c4899a1674316843b9a6bc8a7b1b7bff7fc307e"
+          },
+          {
+            "chromosome": 15,
+            "snps": 287001,
+            "hits": 10811,
+            "thin_sha256": "73a65e6cd5c42f46ffd64a6e063ed587097dfef44e62855e46b2435cc2612ce1"
+          },
+          {
+            "chromosome": 16,
+            "snps": 316981,
+            "hits": 12688,
+            "thin_sha256": "824efaa1e505aca9a1a522e9745d5646b657a5a949efcd0e483f498359def60e"
+          },
+          {
+            "chromosome": 17,
+            "snps": 269222,
+            "hits": 13256,
+            "thin_sha256": "a6cd50a9378239eae1f2861dd36193653e50902442476cd1314790dd44cbac5f"
+          },
+          {
+            "chromosome": 18,
+            "snps": 285156,
+            "hits": 7288,
+            "thin_sha256": "dcaf34481e1deb726f1903317e7b718379f6260e082f6a5e732ae3f01b5790d2"
+          },
+          {
+            "chromosome": 19,
+            "snps": 232363,
+            "hits": 14734,
+            "thin_sha256": "b0ab2308e70dc701809795357d14b5815eaa19c97126a33e2dd976de634813d6"
+          },
+          {
+            "chromosome": 20,
+            "snps": 221626,
+            "hits": 8073,
+            "thin_sha256": "7e967532e00ccded19064929c0e9432134a3c661b67cec2bc11371b08662c8b9"
+          },
+          {
+            "chromosome": 21,
+            "snps": 138712,
+            "hits": 5762,
+            "thin_sha256": "e8ca74a6de813b4fcc3fd79f125ca645c1086a1604face033170994fb64fc82a"
+          },
+          {
+            "chromosome": 22,
+            "snps": 141123,
+            "hits": 8024,
+            "thin_sha256": "e6fa78c43bffb65702ff0ac0896b07d7f75043f3f93d8f6bc807f30d3ed2c8ea"
+          }
+        ]
+      }
+    }
+  }
+}
