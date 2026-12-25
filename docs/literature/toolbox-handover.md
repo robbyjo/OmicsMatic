@@ -441,6 +441,8 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **More than two categories?** [Run an exact Fisher test](fisher-tables.md) with every observed cell, including zeros. R006 Table 8 uses different observed group sizes for the two tests.
 
+[Calculate detection-weighted colocalization fractions](coloc-mspa.md) with `coloc-signals mspa`. For P097 check the peptide denominator in Tables 8 and 10 separately from the Tarkin and QMDiab replication calls in Table 2.
+
 **Only PP3 and PP4 available?** [Review reported colocalization probabilities](coloc-reported.md) without filling in missing hypotheses. R035 uses separate decisions for plasma proteins and primary tissues. Check allele order before interpreting effect directions.
 
 **P235 block lengths.** [Call or review PLINK 1.9 blocks](plink-blocks.md) and compare regional maxima. All 15 regional runs matched direct PLINK. The paper’s autosome-wide percentiles remain unresolved.

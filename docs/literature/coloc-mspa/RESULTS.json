@@ -1,0 +1,181 @@
+{
+  "profile": "P097 detection-weighted colocalization, regional replication decision, and public workbook audit",
+  "reference": {
+    "name": "coloc 6.0.3 statistical functions",
+    "source": "https://raw.githubusercontent.com/chr1swallace/coloc/27776b1bb14e19d1542798ac7477fa378fc2fc0d/R/claudia.R",
+    "sha256": "428f68c70d9351668c2eb61b0c870a31877dae731ff34b83d7c3096edd57b2cc",
+    "R": "4.6.1",
+    "python": "Python 3.13.13",
+    "openpyxl": "3.1.5",
+    "estimator": "Unmodified approx.bf.estimates and combine.abf for 100 synthetic quantitative pairs"
+  },
+  "st10_support_vs_interval_count": [
+    {
+      "st10": 13,
+      "reported_support": 5,
+      "reported_conflict": 4,
+      "ci_excludes_zero": 9
+    },
+    {
+      "st10": 47,
+      "reported_support": 26,
+      "reported_conflict": 3,
+      "ci_excludes_zero": 29
+    },
+    {
+      "st10": 84,
+      "reported_support": 18,
+      "reported_conflict": 2,
+      "ci_excludes_zero": 20
+    },
+    {
+      "st10": 93,
+      "reported_support": 16,
+      "reported_conflict": 2,
+      "ci_excludes_zero": 18
+    },
+    {
+      "st10": 137,
+      "reported_support": 5,
+      "reported_conflict": 2,
+      "ci_excludes_zero": 7
+    },
+    {
+      "st10": 141,
+      "reported_support": 3,
+      "reported_conflict": 1,
+      "ci_excludes_zero": 4
+    },
+    {
+      "st10": 178,
+      "reported_support": 14,
+      "reported_conflict": 1,
+      "ci_excludes_zero": 15
+    },
+    {
+      "st10": 337,
+      "reported_support": 2,
+      "reported_conflict": 1,
+      "ci_excludes_zero": 3
+    }
+  ],
+  "workbook": {
+    "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695657.1/41588_2025_2413_MOESM10_ESM.xlsx",
+    "bytes": 20069447,
+    "sha256": "7214c9fb3b735de3962b65cafa27668ada0461ed1475c2856f3b58ab939775c8"
+  },
+  "population": "Table 10 B and E joined to Table 8 I and B. Sum BJ detections on nonmissing BP entries. Compare to ordinary MSPA and the reported coloc fractions. Check ST2 replication separately.",
+  "caveat": "The denominator is inferred from the workbook. Individual peptide winners and a complete set of regional summary statistics are unavailable. Original cohort models were not rerun.",
+  "papers": [
+    {
+      "id": "P097",
+      "pmcid": "PMC12695657",
+      "doi": "10.1038/s41588-025-02413-w",
+      "xml_sha256": "12a61d748afa7a2a4f2d5e5491e64d9710f68655ea775f0240b68ff8669a8419",
+      "matching_paragraphs": 8
+    }
+  ],
+  "coloc_catalog_papers": 35,
+  "coloc_catalog_uses": 38,
+  "original_cohorts_reanalysed": false,
+  "identical_tables": 18,
+  "identical_abf_inputs_verified_by_sha256": 202,
+  "workbook_checker_sha256": "d1e45d54d24b2bdc194fc68e1fd799d0931ce9f9827d8afe131c43cd58aafec7",
+  "checker_sha256": "cc70f55a4264d7bb8f4300fe65f81667ab6fcf9a8c7535ad16a2aeee8533ed78",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/ColocSignalsCli.java": "8aece4da0e746c3714544b22ff356d84ab81c46f228e4048848e049b9ff40f6b",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "2234a76f0db9f4d01152a94ec3074656082db588117385060746a41db73f142e",
+    "src/main/java/org/jlinalg/cli/ColocMspa.java": "ac62211e216536471a1c463b7146cc4cbdb0cb4d37176712b978402ea477dc69",
+    "src/main/java/org/jlinalg/cli/P097Coloc.java": "086218acdb1287f099614a004ba598099310692005aaa3f9ff0b8492bb1e6b32",
+    "src/main/java/org/jlinalg/coloc/PeptideColocalization.java": "804ef618054ab503de32755330b2bfdfd965f463efbc7445fa0277add3809e5a"
+  },
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/coloc/PeptideColocalizationTest.java": "820f2ef1b641f35286c4adf6db90b682ea0761fbe9bb08f1e47872a7005cec79",
+    "src/test/java/org/jlinalg/cli/ColocMspaTest.java": "ead7edc78394c3b3cd0d2a8071be225845ad5e7096becde59c85dded74ad2013",
+    "src/test/java/org/jlinalg/cli/ColocReportedTest.java": "fe81f7cac803190176a8a29540f7da86472a15c5f09dc7537fc4c92a73ebad8d",
+    "src/test/java/org/jlinalg/cli/ColocOaPlasmaTest.java": "982d5387ff4aef3b061d65b95ffa6efbf9f3c035a522295b98b0ad6bca547650",
+    "src/test/java/org/jlinalg/cli/ColocOaSignalsTest.java": "9432b95075cc187b068da6b4437a738354a25c5f2359b267507bd8fdd1e5d25d",
+    "src/test/java/org/jlinalg/cli/ColocOaTissuesTest.java": "baa2b3057157b184be281914869af71ea8864bff9556a2164e5577b78b05c5e3",
+    "src/test/java/org/jlinalg/cli/ColocGroupsTest.java": "7b67afbe438dc4c9c801a65baaf0fe6befbec7f2d697b3f6e8192467790209d5",
+    "src/test/java/org/jlinalg/cli/ColocSignalNativeTest.java": "947ad06618963a806ed03c15b20b0e0e1604169d7651c87127d5979b91d59a30",
+    "src/test/java/org/jlinalg/cli/ColocSignalPlanTest.java": "944a054a9f280047f407c6efbc980a06650a92046d8a40821bc68e379d3b83dd",
+    "src/test/java/org/jlinalg/cli/ColocSignalRankingTest.java": "eef5fd1e0102ac6e1c9c4a74f93f24b6c8be718a3717d461e35c9552c4bf57a8",
+    "src/test/java/org/jlinalg/cli/ColocSignalSnpsTest.java": "674c806646c86cf7428236e9732d9561179be906447d48af2c6638997090ff76",
+    "src/test/java/org/jlinalg/cli/ColocSignalsCliTest.java": "28b649bd208cc77fefe01eac11bff37de75f91ae8873bb43fe239e28d8dd9d82",
+    "src/test/java/org/jlinalg/cli/ColocPriorCliTest.java": "92f3dcb08edb7137b6cb1ba32cb28079e3b87d09a4caac1d379771fc2c0afde8",
+    "src/test/java/org/jlinalg/cli/ColocIntervalsCliTest.java": "948bc5552501773873a30e3560fde167ec513c1f63974f7548b1421eb8b0b38d",
+    "src/test/java/org/jlinalg/coloc/ColocAbfTest.java": "62798971d56e4ba940550d478d21f4c9301c85b8ebe277d2e6ad6fc5757a454d",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 749,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "8da2d8aabec035db95e8b6e98569d376796cf889781411380a8c85be2da3ab48",
+    "cumulative": "054910934069fea9a86424959299bd5c8d3dd225ec9784a03167811d84199eda"
+  },
+  "matched_between_packages": true,
+  "independent_checks": {
+    "openpyxl": "3.1.5",
+    "workbook": {
+      "replication": {
+        "REPLICATED": 102,
+        "NOT_REPLICATED": 229,
+        "UNAVAILABLE": 33
+      },
+      "published": {
+        "rows": 392,
+        "missing_intervals": 558,
+        "eligible": 7571,
+        "low_mspa": 224,
+        "low_mspa_low_either": 205,
+        "low_mspa_high_h4": 0,
+        "low_mspa_high_h3": 1,
+        "unavailable": 2
+      },
+      "counts": {
+        "scored": 390,
+        "unavailable": 2,
+        "eligible": 7571,
+        "detections": 5637800,
+        "support_detections": 1784169,
+        "missing_intervals": 558,
+        "coverage_count_differs": 219,
+        "low_mspa": 224,
+        "low_mspa_low_either": 205,
+        "low_mspa_high_h3": 1,
+        "low_mspa_high_h4": 0
+      }
+    },
+    "synthetic": {
+      "checked_probabilities": 500,
+      "max_absolute_error": 3.3306690738754696e-15,
+      "winners": {
+        "H0": 20,
+        "H1": 20,
+        "H2": 20,
+        "H3": 20,
+        "H4": 20
+      },
+      "replication": {
+        "NOT_REPLICATED": 87,
+        "CHECK_DIRECTION": 3,
+        "REPLICATED": 10
+      },
+      "groups": 10,
+      "modes": [
+        "signals",
+        "posterior",
+        "winners"
+      ],
+      "failures": {
+        "partial": 2,
+        "missing": 3
+      },
+      "r_version": "4.6.1",
+      "source_sha256": "428f68c70d9351668c2eb61b0c870a31877dae731ff34b83d7c3096edd57b2cc"
+    }
+  }
+}

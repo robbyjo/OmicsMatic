@@ -1,5 +1,7 @@
 # Compare GWAS and QTL signals with coloc and SuSiE
 
+[Calculate detection-weighted colocalization fractions](coloc-mspa.md) with `coloc-signals mspa`. For P097 check the peptide denominator in Tables 8 and 10 separately from the Tarkin and QMDiab replication calls in Table 2.
+
 **Only PP3 and PP4 available?** [Review reported colocalization probabilities](coloc-reported.md) without filling in missing hypotheses. R035 uses separate decisions for plasma proteins and primary tissues. Check allele order before interpreting effect directions.
 
 **Check the shared prior in P201.** [GWAS decision intervals](coloc-intervals.md) reproduced all 68 passing comparisons and 565 published ranges. Reweighting the released evidence to the prior stated in the paper left two passes. Read the warnings about unavailable and invalid grids.

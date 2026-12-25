@@ -558,7 +558,9 @@ final class OmicsCatalogCli {
             case "twosamplemr" -> "Use twosamplemr-tools --help for qualified original workflows. "
                     + "For R053 use study-stats mr-replication on prepared instruments or the workbook. "
                     + "Check the stage-specific allele choices in mr-replication.md.";
-            case "coloc" -> "Use study-stats brain-coloc for P183 per-probe COLOC with quantitative or case-control GWAS. "
+            case "coloc" -> "For P097 use coloc-signals mspa with all five hypotheses and peptide detection counts. "
+                    + "See docs/literature/coloc-mspa.md for the published workbook and separate replication rule. "
+                    + "Use study-stats brain-coloc for P183 per-probe COLOC with quantitative or case-control GWAS. "
                     + "For the published gene and locus counts see brain-coloc.md. "
                     + "For P234 use coloc-signals groups --gwas GWAS --pairs PAIRS --susie SUSIE --out NEW "
                     + "with the deposited archives. Read direct.tsv separately from connected groups. "
