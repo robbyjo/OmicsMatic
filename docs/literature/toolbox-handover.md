@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Compare repeated measurements](repeated-comparisons.md) with the native factorial command for P005, P034 and P048. Confirm matched blocks and correction choices. P034 has 74 available CXCL10 rows and 75 plotted observations. Keep that discrepancy open.
+
 [Run FUSION TWAS and classical COLOC](fusion-coloc.md) for matched tissue models. For P120, P131 and R030, check the full-precision TWAS P value and any unreported posteriors before applying paper-specific criteria.
 
 [Estimate LTPI binary scores in Java](ltpi/binary.md) for P147. Set the target with `--pi` and preserve the seed and sample count. Pass the result prefix to `ltpi quantitative`. Review the configuration spreads before GWAS.

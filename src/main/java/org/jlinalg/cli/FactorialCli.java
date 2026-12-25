@@ -16,8 +16,14 @@ final class FactorialCli {
               ordinary   id, A, B, value. Unique independent rows. Default full interaction.
                          [--model full|additive] [--ss III|II|I]
                          [--compare none|cells|A|B|A-within-B|B-within-A] [--adjust METHOD] [--alpha 0.05]
-              repeated   subject, A, B, value. Fixed group A with repeated factor B per subject.
-                         [--correction gg|none]  Requires complete blocks. Omnibus tests only.
+              repeated   Complete subject blocks. Default --design matched uses subject, A, B, value.
+                         For one repeated factor use --design one-way with subject, B, value.
+                         [--correction gg|none] [--compare none|A-within-B|B-within-A] (one-way uses B)
+                         [--control LABEL] [--family separate|joint] [--alpha 0.05]
+                         [--adjust holm|holm-sidak|sidak|bonferroni|dunnett|none] (default holm)
+                         Dunnett requires --control for B comparisons within a single stratum at a time.
+                         gg uses paired or Welch follow-ups. none uses pooled error terms.
+                         See docs/literature/repeated-comparisons.md.
               mixed      subject, A, B, value. Random intercept REML for observed visits. NA allowed.
                          [--design matched|block] [--df satterthwaite|kenward-roger|legacy] [--boundary fail|legacy]
                          [--compare none|A|B|A-within-B|B-within-A|cells] [--family separate|joint]
@@ -42,7 +48,7 @@ final class FactorialCli {
             options.addAll(switch (mode) {
                 case "ordinary" -> Set.of("model","ss","compare","adjust","alpha");
                 case "mixed" -> Set.of("compare","alpha","adjust","design","df","boundary","posthoc","family");
-                case "repeated" -> Set.of("correction");
+                case "repeated" -> Set.of("design","correction","compare","control","family","alpha","adjust");
                 case "contrasts" -> Set.of("covariance","df","adjust","alpha");
                 case "letters" -> Set.of("alpha");
                 default -> throw new IllegalArgumentException("Choose ordinary, repeated, mixed, contrasts or letters");
@@ -58,7 +64,7 @@ final class FactorialCli {
                 String adjust=opts.getOrDefault("adjust","tukey");
                 switch (mode) {
                     case "mixed" -> MixedFactorial.run(file.path(),dir,opts,meta,warnings,alpha);
-                    case "repeated" -> repeated(file.path(),dir,opts,meta,warnings);
+                    case "repeated" -> repeated(file.path(),dir,opts,meta,warnings,alpha);
                     case "ordinary" -> ordinary(file.path(),dir,opts,meta,warnings,alpha,adjust);
                     case "contrasts" -> contrasts(file.path(),dir,opts,meta,warnings,alpha,adjust);
                     case "letters" -> letters(file.path(),dir,meta,warnings,alpha);
@@ -81,18 +87,28 @@ final class FactorialCli {
             "F","p","epsilon","tested_df","tested_error_df"};
 
     private static void repeated(Path file,Path dir,Map<String,String> opts,Map<String,Object> meta,
-                                 List<String> warnings) throws IOException {
+                                 List<String> warnings,double alpha) throws IOException {
         boolean gg=switch (opts.getOrDefault("correction","gg")) {
             case "gg" -> true;
             case "none" -> false;
             default -> throw new IOException("Choose gg or none");
         };
+        boolean oneWay=switch (opts.getOrDefault("design","matched")) {
+            case "one-way" -> true;
+            case "matched" -> false;
+            default -> throw new IOException("Choose --design matched or one-way");
+        };
         var data=new ArrayList<RepeatedFactorial.Row>();
-        try (var in=open(file,"subject","A","B","value")) {
-            for (var row:in) data.add(new RepeatedFactorial.Row(label(row,"subject"),label(row,"A"),label(row,"B"),
-                    number(field(row,"value"),"value")));
+        String[] fields=oneWay ? new String[]{"subject","B","value"} : new String[]{"subject","A","B","value"};
+        try (var in=open(file,org.apache.commons.csv.CSVFormat.TDF.builder()
+                .setIgnoreSurroundingSpaces(false).get(),fields)) {
+            if (oneWay && in.getHeaderNames().size()!=fields.length)
+                throw new IOException("Supply only subject, B and value for one-way. Check the design before removing any grouping");
+            for (var row:in) data.add(new RepeatedFactorial.Row(label(row,"subject"),oneWay ? "B" : label(row,"A"),
+                    label(row,"B"),number(field(row,"value"),"value")));
         }
-        var fit=RepeatedFactorial.fit(data,gg);
+        var fit=RepeatedFactorial.fit(data,gg,oneWay);
+        RepeatedComparisons.write(dir,data,fit,opts,meta,warnings,gg,oneWay,alpha);
         try (var out=output(dir,"anova.tsv",EFFECTS)) {
             for (var e:fit.effects()) out.printRecord(e.term(),e.ss(),e.df(),e.ss()/e.df(),e.errorSS(),
                     e.errorDf(),e.errorSS()/e.errorDf(),e.f(),e.p(),e.epsilon(),e.epsilon()*e.df(),e.epsilon()*e.errorDf());
@@ -101,7 +117,9 @@ final class FactorialCli {
         meta.put("observations",data.size());
         meta.put("greenhouse_geisser_epsilon",fit.epsilon());
         meta.put("correction",gg ? "gg" : "none");
-        warnings.add("Verify subject identifiers and complete matching across B. A is a between-subject factor.");
+        meta.put("design",oneWay ? "one-way" : "matched");
+        warnings.add("Verify subject identifiers and complete matching across B."
+                + (oneWay ? "" : " A is a between-subject factor."));
         if (!gg) warnings.add("Uncorrected within-subject tests assume sphericity. Review --correction gg.");
     }
 

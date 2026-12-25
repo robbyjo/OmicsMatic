@@ -24,6 +24,10 @@ final class RepeatedFactorial {
     }
 
     static Result fit(List<Row> data, boolean gg) throws IOException {
+        return fit(data, gg, false);
+    }
+
+    static Result fit(List<Row> data, boolean gg, boolean oneWay) throws IOException {
         if (data == null || data.isEmpty()) throw new IOException("Supply complete observations for each subject");
         var subjects = new TreeMap<String,Subject>();
         var levels = new TreeSet<String>();
@@ -46,7 +50,8 @@ final class RepeatedFactorial {
             groups.computeIfAbsent(s.a, k -> new Group(b));
         }
         int a = groups.size();
-        if (a < 2) throw new IOException("Supply at least two between-subject groups");
+        if (oneWay && a != 1) throw new IOException("One-way analysis requires a single set of matched subjects");
+        if (!oneWay && a < 2) throw new IOException("Supply at least two between-subject groups");
         if (n <= a) throw new IOException("Need more subjects than groups for residual degrees of freedom");
 
         // Work relative to one common baseline. Each subject decomposes into a scalar
@@ -111,13 +116,17 @@ final class RepeatedFactorial {
             i++;
         }
         betweenError *= b;
-        if (!(betweenError > 0 && withinError > 0)
-                || !Double.isFinite(betweenError) || !Double.isFinite(withinError))
+        if (oneWay && (!(withinError > 0) || !Double.isFinite(withinError)))
+            throw new IOException("Repeated-measures residual variance must be positive and finite. Check or rescale the data");
+        if (!oneWay && (!(betweenError > 0 && withinError > 0)
+                || !Double.isFinite(betweenError) || !Double.isFinite(withinError)))
             throw new IOException("Both pooled error sums of squares must be positive and finite. Check or rescale the data");
 
         double epsilon = greenhouseGeisser(profiles, withinError);
         double correction = gg ? epsilon : 1.0;
         int errorDf = (n - a) * (b - 1);
+        if (oneWay)
+            return new Result(List.of(effect("B", within, b - 1, withinError, errorDf, correction)), epsilon, n);
         return new Result(List.of(
                 effect("A", between, a - 1, betweenError, n - a, 1.0),
                 effect("B", within, b - 1, withinError, errorDf, correction),
@@ -126,7 +135,8 @@ final class RepeatedFactorial {
     }
 
     private static boolean missing(String label) {
-        return label == null || label.isBlank() || label.equals("NA");
+        return label == null || label.isBlank() || label.equals("NA") || !label.equals(label.strip())
+                || label.chars().anyMatch(Character::isISOControl);
     }
 
     private static double square(double x) { return x * x; }

@@ -42,7 +42,7 @@ java -jar omicsmatic.jar factorial repeated --input matched.tsv --correction gg 
 
 Use `subject`, `A`, `B`, `value`. Each subject belongs to a single between-subject group A and has exactly one observation at each level of the within-subject factor B. Group sizes may differ. Incomplete blocks, duplicate observations and reuse of a subject across groups stop the analysis. Missing visits, additional nesting or multiple repeated factors require a different model.
 
-The A test uses between-subject error. B tests the equally weighted marginal profile. B and A × B use pooled within-subject error. By default the Greenhouse–Geisser correction multiplies both degrees of freedom for those two tests by the estimated epsilon. `--correction none` assumes sphericity. In `anova.tsv`, `df` and `error_df` are uncorrected. `tested_df` and `tested_error_df` determine the reported p-value. This mode fits omnibus tests only.
+The A test uses between-subject error. B tests the equally weighted marginal profile. B and A × B use pooled within-subject error. By default the Greenhouse–Geisser correction multiplies both degrees of freedom for those two tests by the estimated epsilon. `--correction none` assumes sphericity. In `anova.tsv`, `df` and `error_df` are uncorrected. `tested_df` and `tested_error_df` determine the reported p-value. Use [repeated-measures comparisons](repeated-comparisons.md) for paired or Welch follow-ups, separate or joint multiplicity correction, and the one-way design with only subject, B and value.
 
 ## Marginal means and comparison families
 
