@@ -230,6 +230,9 @@ final class OmicsCatalogCli {
             case "scanpy" -> "For R021 use scanpy-tools score-genes --matrix EXPR --cells CELLS.tsv "
                     + "--sets SETS.tsv --cell-cycle true --out NEW. Supply S and G2M gene sets and use continuous scores. "
                     + "The paper does not specify the scoring helper. See docs/literature/scanpy-score.md. "
+                    + "For R046 use scanpy-tools wilcoxon --filter-markers cutoffs --min-fold-change 0.25 "
+                    + "--max-p 0.05 and specify --p-column adjusted or raw. Confirm the P column before use. "
+                    + "See docs/literature/scanpy-marker-filter.md. "
                     + "For the upstream workflow see scanpy-tools --help. Skip unavailable external steps.";
             case "leiden" -> "Use cell-embed --method leiden --engine java --nodes NODES --graph GRAPH "
                     + "--resolution VALUE --out NEW with each undirected edge once. R043 used lineage-specific values. "

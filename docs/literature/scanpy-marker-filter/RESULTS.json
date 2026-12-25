@@ -1,0 +1,578 @@
+{
+  "scope": "Scanpy 1.13.0 marker filtering after Wilcoxon ranking. Software fixtures and synthetic inputs. Decisions counted once per setting across dense and sparse formats.",
+  "study": {
+    "paper": "R046",
+    "doi": "10.1038/s41586-024-07571-1",
+    "pmcid": "PMC11578898",
+    "xml_sha256": "2331e6a51b26d0370a52e7f32c33071901973f375cb474eb3c508ff014499127",
+    "paragraphs": [
+      {
+        "index": 58,
+        "sha256": "941142afee1a6fa562a5931e8e5e3cf1ce1469916d304b5dfdc24a27d52baffa"
+      }
+    ],
+    "reported_log_fold_change": 0.25,
+    "reported_p_cutoff": 0.05,
+    "p_column_unspecified": true,
+    "exact_cohort_replication": false
+  },
+  "tests_per_package": 519,
+  "jars": {
+    "public": "0a1814d8f00a4c77a41c01ad1f63f91c25ee055875ebee6a13ce8bfc767ecb8b",
+    "cumulative": "c25a0cec6bf8f54741b4a4b75ced930e3f977afc2a2ea929d8ed7037c164d4fd"
+  },
+  "matched_between_packages": true,
+  "matching_tables_per_package": 112,
+  "independent_checks": {
+    "boundaries_sha256": "13b3c03f8bbc30cf58dd4946739f320696af31b62d2f50bc05e197c26efd2c66",
+    "cases": {
+      "archived": {
+        "adjusted": {
+          "adjusted_below_005": {
+            "group-0": 30,
+            "group-1": 31,
+            "group-2": 29
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--tie-correct",
+            "true",
+            "--filter-markers",
+            "cutoffs",
+            "--min-fold-change",
+            "0.25",
+            "--max-p",
+            "0.05",
+            "--p-column",
+            "adjusted"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rejected": 208,
+          "rows": 240,
+          "selected": 32,
+          "sha256": {
+            "filtered-markers.tsv": "6adf1d12d9d0ff12ec77ad9f9a3eab729b2a5f2ea79d94d36391b92a142d8fa9",
+            "marker-filter.tsv": "05041b48b1977f80beab7412a7850e1fdb6be55783bd58aab719b0d604c4563e",
+            "markers.tsv": "0c7aa76d13a907f041abdee9478a0052671a3a7604838ef2fa9a2c4cfcbafde4",
+            "selected-markers.tsv": "139b83b690074c4a052a1b58f9b50a13a8b209b18bf25ac4c1a6fddb45312756"
+          }
+        },
+        "raw": {
+          "adjusted_below_005": {
+            "group-0": 30,
+            "group-1": 31,
+            "group-2": 29
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--tie-correct",
+            "true",
+            "--filter-markers",
+            "cutoffs",
+            "--min-fold-change",
+            "0.25",
+            "--max-p",
+            "0.05",
+            "--p-column",
+            "raw"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rejected": 205,
+          "rows": 240,
+          "selected": 35,
+          "sha256": {
+            "filtered-markers.tsv": "f6f04ad32c81f784fced9f3425c4a35cd4080ea768a22204396b8624812d166c",
+            "marker-filter.tsv": "cf4d11b2e768615faf64ead5d42e940ae7e1c409273a7d30a28a736a125e7d28",
+            "markers.tsv": "0c7aa76d13a907f041abdee9478a0052671a3a7604838ef2fa9a2c4cfcbafde4",
+            "selected-markers.tsv": "7a7a1e35c7aab16a23752d579525582c1910a849feb4743134eeb942b81ea296"
+          }
+        },
+        "signed": {
+          "adjusted_below_005": {
+            "group-0": 30,
+            "group-1": 31,
+            "group-2": 29
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--tie-correct",
+            "true",
+            "--filter-markers",
+            "scanpy"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rejected": 240,
+          "rows": 240,
+          "selected": 0,
+          "sha256": {
+            "filtered-markers.tsv": "73a67e7f55e930f2c44f7309a06f140aeafd29b557a092da320c467bf1d4de73",
+            "marker-filter.tsv": "ed80d3ac51d4d95920f9e9dbe1336b2f598b31b1b496bc57864803c4481f8bba",
+            "markers.tsv": "0c7aa76d13a907f041abdee9478a0052671a3a7604838ef2fa9a2c4cfcbafde4",
+            "selected-markers.tsv": "37d533f1e86f9ce0c2731bf423b935959207716a12799c44fb8f9a0728e27a9b"
+          }
+        }
+      },
+      "arithmetic": {
+        "signed": {
+          "adjusted_below_005": {
+            "A": 0
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--mean-in-log-space",
+            "false",
+            "--filter-markers",
+            "scanpy"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.1102230246251565e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rejected": 8,
+          "rows": 8,
+          "selected": 0,
+          "sha256": {
+            "filtered-markers.tsv": "8391dd1acbc03ab5875a61a4d5c4276192d3148e518a3811f8669b1bc6d2200c",
+            "marker-filter.tsv": "2d1d4bc0c90fbeeb3016b16a43327bf517833acd48a6d05466421335ee1145da",
+            "markers.tsv": "d3fb4cf59f1491dc06c3ad0831ef8b982d63607aa20a4dff82566fec2ce09b35",
+            "selected-markers.tsv": "37d533f1e86f9ce0c2731bf423b935959207716a12799c44fb8f9a0728e27a9b"
+          }
+        }
+      },
+      "base2": {
+        "absolute": {
+          "adjusted_below_005": {
+            "A": 0,
+            "B": 2,
+            "C": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--log-base",
+            "2",
+            "--filter-markers",
+            "scanpy",
+            "--min-in-group-fraction",
+            "0.25",
+            "--max-out-group-fraction",
+            "0.5",
+            "--min-fold-change",
+            "1",
+            "--compare-abs",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rejected": 21,
+          "rows": 24,
+          "selected": 3,
+          "sha256": {
+            "filtered-markers.tsv": "296f4b8b5b407fbdba992cb820b65d9c22d996104fb2a44e70d09ceb83946d51",
+            "marker-filter.tsv": "3dec2ae0a12af31d7086fa5b48acc3587387e8f4426905e4e34f16f236ecb33e",
+            "markers.tsv": "d0889d2be40320c0d9a1496097131c983f8b155711d0c1346533c66c94628714",
+            "selected-markers.tsv": "29f46fa7bb9ffe32265761a4045877cbddba3b767866c398fbef1fd0256c073c"
+          }
+        },
+        "signed": {
+          "adjusted_below_005": {
+            "A": 0,
+            "B": 2,
+            "C": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--log-base",
+            "2",
+            "--filter-markers",
+            "scanpy"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rejected": 22,
+          "rows": 24,
+          "selected": 2,
+          "sha256": {
+            "filtered-markers.tsv": "a568f94ac18ae3e75c04b81f913a81ac5cc9dac6dc74c449cd0b929716f451c1",
+            "marker-filter.tsv": "19f1371f3359bb0bc3228fae53446d3378c10b2d8a197988754cdcac980e86e7",
+            "markers.tsv": "d0889d2be40320c0d9a1496097131c983f8b155711d0c1346533c66c94628714",
+            "selected-markers.tsv": "bc2210d6c0d9550bbd2d932c72a5a27524136ca213a8fe02ca52d125e44a8b1f"
+          }
+        }
+      },
+      "boundaries": {
+        "absolute": {
+          "adjusted_below_005": {
+            "A": 0
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--filter-markers",
+            "scanpy",
+            "--min-in-group-fraction",
+            "0.25",
+            "--max-out-group-fraction",
+            "0.5",
+            "--min-fold-change",
+            "1",
+            "--compare-abs",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rejected": 3,
+          "rows": 5,
+          "selected": 2,
+          "sha256": {
+            "filtered-markers.tsv": "54ead83bec82cae09f7be904804d3172513fb6a46ff40551413c08d87df1c234",
+            "marker-filter.tsv": "9db9998e7b94cb556f3a12bfd76dbc5b9e7c59a74d9540b7c3a653bed50afba9",
+            "markers.tsv": "b0fd1e59686530bddbeb4b8cb67d9d80246635bbbd96a6a88c5f256a4e7c380f",
+            "selected-markers.tsv": "22f18871871dc4984e3ab139dd877773ff3de635c5d18b45eca40353a59d3427"
+          }
+        },
+        "signed": {
+          "adjusted_below_005": {
+            "A": 0
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--filter-markers",
+            "scanpy"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-16,
+            "pvals_adj": 2.7755575615628914e-16,
+            "scores": 0
+          },
+          "rejected": 4,
+          "rows": 5,
+          "selected": 1,
+          "sha256": {
+            "filtered-markers.tsv": "481a80b385955533372c9947157148c957b8b430dc91fd6a177c873fda963287",
+            "marker-filter.tsv": "12293ecc9f9473e8af3f893b8aafee7ec4ac8371c75d030f99493ff617f74894",
+            "markers.tsv": "b0fd1e59686530bddbeb4b8cb67d9d80246635bbbd96a6a88c5f256a4e7c380f",
+            "selected-markers.tsv": "00d64a744d776b8c6ccb2660540a7dc8550ec2b9664cc4b9402483abef1646e1"
+          }
+        }
+      },
+      "named": {
+        "absolute": {
+          "adjusted_below_005": {
+            "A": 1
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--reference",
+            "B",
+            "--correction",
+            "bonferroni",
+            "--rankby-abs",
+            "true",
+            "--filter-markers",
+            "scanpy",
+            "--min-in-group-fraction",
+            "0.25",
+            "--max-out-group-fraction",
+            "0.5",
+            "--min-fold-change",
+            "1",
+            "--compare-abs",
+            "true"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-17,
+            "pvals_adj": 1.1102230246251565e-16,
+            "scores": 0
+          },
+          "rejected": 8,
+          "rows": 8,
+          "selected": 0,
+          "sha256": {
+            "filtered-markers.tsv": "9d0c6ecee7051f9d40aeec58ac4caa5aaaaadae718b6c7e29e9d29883e01872f",
+            "marker-filter.tsv": "667dac93c9bc1db86e3d32a689f3d0e3127998f033f0fa727f509818cdaeff50",
+            "markers.tsv": "401133d2029fb791de5ebd3bb30a3d476a9940d4cbd993141dc20531032fdcfe",
+            "selected-markers.tsv": "37d533f1e86f9ce0c2731bf423b935959207716a12799c44fb8f9a0728e27a9b"
+          }
+        },
+        "signed": {
+          "adjusted_below_005": {
+            "A": 1
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "A",
+            "--reference",
+            "B",
+            "--correction",
+            "bonferroni",
+            "--rankby-abs",
+            "true",
+            "--filter-markers",
+            "scanpy"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 1.3877787807814457e-17,
+            "pvals_adj": 1.1102230246251565e-16,
+            "scores": 0
+          },
+          "rejected": 8,
+          "rows": 8,
+          "selected": 0,
+          "sha256": {
+            "filtered-markers.tsv": "9d0c6ecee7051f9d40aeec58ac4caa5aaaaadae718b6c7e29e9d29883e01872f",
+            "marker-filter.tsv": "f15589541ce40972940359dad84342dd3ec0e8f84b91eb45b66c2f0a8b822c75",
+            "markers.tsv": "401133d2029fb791de5ebd3bb30a3d476a9940d4cbd993141dc20531032fdcfe",
+            "selected-markers.tsv": "37d533f1e86f9ce0c2731bf423b935959207716a12799c44fb8f9a0728e27a9b"
+          }
+        }
+      },
+      "pbmc": {
+        "adjusted": {
+          "adjusted_below_005": {
+            "CD19+ B": 336
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "CD19+ B",
+            "--reference",
+            "CD14+ Monocyte",
+            "--tie-correct",
+            "true",
+            "--filter-markers",
+            "cutoffs",
+            "--min-fold-change",
+            "0.25",
+            "--max-p",
+            "0.05",
+            "--p-column",
+            "adjusted"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rejected": 581,
+          "rows": 765,
+          "selected": 184,
+          "sha256": {
+            "filtered-markers.tsv": "367d3e5820f48ef945958b00eff8b7e0e6e79f6dd0171efd3cb5035cfea7e55c",
+            "marker-filter.tsv": "8fabb12a030da2ca682e645e5f9c146a28d99c6f28310df49a9ca8db0eb9930d",
+            "markers.tsv": "725f58f3ce176a66711bfe411cdba595d6bb71ab887d7286bac17d2ef0e81568",
+            "selected-markers.tsv": "918e3e5024e08cc05f4c022ea53c7838a80bf2fbdd4f01c0a92118d6ea2f499a"
+          }
+        },
+        "raw": {
+          "adjusted_below_005": {
+            "CD19+ B": 336
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "CD19+ B",
+            "--reference",
+            "CD14+ Monocyte",
+            "--tie-correct",
+            "true",
+            "--filter-markers",
+            "cutoffs",
+            "--min-fold-change",
+            "0.25",
+            "--max-p",
+            "0.05",
+            "--p-column",
+            "raw"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rejected": 548,
+          "rows": 765,
+          "selected": 217,
+          "sha256": {
+            "filtered-markers.tsv": "61373caab2d96cd21a3709ff404259c181419242358b482921a11f7f82a51ec8",
+            "marker-filter.tsv": "3f4a721b7d65e94f8362917657c8d4bc8c9939ad54247569ba3ac3e69aa97a1a",
+            "markers.tsv": "725f58f3ce176a66711bfe411cdba595d6bb71ab887d7286bac17d2ef0e81568",
+            "selected-markers.tsv": "94c04225ba8d2ddd555f2e1319619ac3f5098ba0746fe559284c9b9aa3f69b3c"
+          }
+        },
+        "signed": {
+          "adjusted_below_005": {
+            "CD19+ B": 336
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "CD19+ B",
+            "--reference",
+            "CD14+ Monocyte",
+            "--tie-correct",
+            "true",
+            "--filter-markers",
+            "scanpy"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 0,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.220446049250313e-16,
+            "pvals_adj": 3.3306690738754696e-16,
+            "scores": 0
+          },
+          "rejected": 699,
+          "rows": 765,
+          "selected": 66,
+          "sha256": {
+            "filtered-markers.tsv": "43d98bb88a8f22f8d39203cf4e7ea9956234baca8e39e70ffcae4cab9037c903",
+            "marker-filter.tsv": "1c6ca2912c624228e1f87bf3ce833f5172085a4a22128b30df18b7c99dcefa61",
+            "markers.tsv": "725f58f3ce176a66711bfe411cdba595d6bb71ab887d7286bac17d2ef0e81568",
+            "selected-markers.tsv": "c418dcc0a275c43e7f00fbceb0f6ea19cef21d99fabca354bdd9a211e5c101f8"
+          }
+        }
+      },
+      "subset": {
+        "signed": {
+          "adjusted_below_005": {
+            "B": 2
+          },
+          "dense_sparse_identical": true,
+          "flags": [
+            "--group",
+            "B",
+            "--tie-correct",
+            "true",
+            "--filter-markers",
+            "scanpy"
+          ],
+          "max_abs_difference": {
+            "logfoldchanges": 1.1211992481325922e-15,
+            "pct_nz_group": 0,
+            "pct_nz_reference": 0,
+            "pvals": 2.0816681711721685e-17,
+            "pvals_adj": 5.551115123125783e-17,
+            "scores": 0
+          },
+          "rejected": 7,
+          "rows": 8,
+          "selected": 1,
+          "sha256": {
+            "filtered-markers.tsv": "9e0543b0adc5248e514d96d3a8470b66711ab131f054b7a5efd58a1b3f0f79b2",
+            "marker-filter.tsv": "cf7d8a72c9cc59abeb5ed637c3917317238104d50d0dc5226464df318bd4c1fc",
+            "markers.tsv": "356496da15881c268d28c7af846945209e7bbe7a8acfc026725591e7cafe99aa",
+            "selected-markers.tsv": "37e38162d9e4fbcc85364ed16e50789d2d94847b8e2bcaf3ad7e4d552b475654"
+          }
+        }
+      }
+    },
+    "comparisons": 14,
+    "conventions": "Rows count each filter once across both input formats. Controls are reused.",
+    "java_runs": 28,
+    "preset": "scanpy-v1",
+    "python": "3.14.10",
+    "reference_manifest_sha256": "6b19cf79a6d6cd1c4bebb1e6f1e29fdf2a322740afcd80e799f75130325d7770",
+    "rejected": 2562,
+    "rows": 3105,
+    "selected": 543,
+    "sources_sha256": {
+      "10x_pbmc68k_reduced.zarr.zip": "1afd91a3e8edca5f7a5ecb9c6caed1a471b4046f51e6ad033677e42ffac11358",
+      "evidence.zip": "328d98893c94a6e079887159d47c222058e1accafac0c026c1c7340a999795d3"
+    },
+    "versions": {
+      "anndata": "0.14.0",
+      "h5py": "3.16.0",
+      "numba": "0.68.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scanpy": "1.13.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0"
+    }
+  },
+  "checker_sha256": "05a5275d2a2a72d338582c68071d772c90c609f930166ed54db39967e1fad4c5",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/ScanpyMarkerCli.java": "4052ea6755448db547b58e30a5dc89cd25c8f617fbfc9425f9fb9d6b995d0783",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "9b6258d8e135b19333b49b429885c02234eaa7c63ab8653c842a66fb391624ab",
+    "src/main/java/org/jlinalg/singlecell/ScanpyMarkerFilter.java": "3af2a377d2b68374be2cffbf44ac7475f14f8abf61bec2c7755030ac5e4f8e9b",
+    "src/main/java/org/jlinalg/cli/ScanpyMarkerFilterCli.java": "d524fa6db9d1ec58cc84eca69cf6d4a59605b1ead428904a4e26ee2777405c7a",
+    "src/main/java/org/jlinalg/cli/ScanpyWorkflowCli.java": "87d3b173424965cfff1fcd5bc70995284e944bb4034f929a6eb310d5ae8324ea",
+    "src/main/java/org/jlinalg/singlecell/ScanpyWilcoxon.java": "be316c13fdd0f01b806c40c5c1535211e96415a0ded1be72919db69cd0b55bb6",
+    "tools/literature/scanpy_markers/filter_compare.py": "05a5275d2a2a72d338582c68071d772c90c609f930166ed54db39967e1fad4c5",
+    "tools/literature/scanpy_markers/reference.py": "7b70bb39e55af64c9e783dee0ec266a5fb84daa86c43f5ac6be1b7a0ae548404",
+    "tools/literature/scanpy_markers/compare.py": "df8a460792d9450d50b8204b21c84e0e6e24bcf92b615855655208442b144ff2",
+    "src/test/java/org/jlinalg/cli/ScanpyMarkerFilterTest.java": "77d4109e7d0c6773d8d77d1d4e0ced8d1129f8c3d91dc2524a8970fa8bc64b0c"
+  },
+  "reference_sha256": {
+    "scanpy/tools/_rank_genes_groups.py": "701e9e5d12ed1c182a13186b9290dfde906bdf31eb786d7b696ee2fee406188a",
+    "scanpy/get/get.py": "e34fbe7280d5d256e3d5667473c7434138865be16e944881b79375b29819090f"
+  },
+  "wheel_sha256": "1a93f9d2136f1441ae5dfd3fcdbc3d809f6f15cc6581ab7863cd17c5c4cdd22d"
+}

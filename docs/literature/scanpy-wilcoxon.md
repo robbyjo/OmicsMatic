@@ -1,5 +1,7 @@
 # Rank single-cell markers with Wilcoxon tests
 
+[Select markers after ranking](scanpy-marker-filter.md) using detection fractions or explicit fold-change and P-value cutoffs. The selection audit preserves the reason for each rejection.
+
 Use `scanpy-tools wilcoxon` to rank genes in a prepared expression matrix. The native command runs in Java. The [existing Scanpy workflow](../../src/main/java/org/jlinalg/cli/ScanpyWorkflowCli.java) remains available for ordered operations on original AnnData objects.
 
 **Choose the expression layer before running.** The default expects nonnegative, natural-log `log1p` expression. Do any library normalization and filtering upstream. Pass `--scale as-is` for a different transform, including signed residuals. This leaves the fold change unavailable. Exact numeric equality defines ties. Even rounding a stored expression matrix or changing the order of normalization operations can alter a rank.

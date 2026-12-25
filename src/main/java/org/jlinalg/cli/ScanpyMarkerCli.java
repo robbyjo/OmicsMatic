@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.IntStream;
 import org.apache.commons.csv.CSVFormat;
+import org.jlinalg.singlecell.ScanpyMarkerFilter;
 import org.jlinalg.singlecell.ScanpyWilcoxon;
 import org.jlinalg.singlecell.ScanpyWilcoxon.Result;
 import org.jlinalg.singlecell.ScanpyWilcoxon.Scale;
@@ -26,11 +27,18 @@ final class ScanpyMarkerCli {
               [--scale log1p|as-is] [--log-base NUMBER] [--mean-in-log-space true|false]
               Defaults are all targets vs rest, no tie correction, BH, signed descending,
               all genes, natural log1p and averaging in log space. as-is omits fold changes.
+              Optional marker selection after ranking and --top, for log1p data only:
+              --filter-markers scanpy [--min-in-group-fraction 0.25 --max-out-group-fraction 0.5
+                --min-fold-change 1] compares to all other cells, without P filtering.
+              --filter-markers cutoffs --min-fold-change NUMBER --max-p P --p-column adjusted|raw
+                uses the ranked contrast. Both use strict bounds on log2 fold change and
+                accept --compare-abs true|false (default false). See docs/literature/scanpy-marker-filter.md.
               Read WARNINGS.md. Cell-level markers cannot establish donor-level significance.
             """;
     private static final Set<String> KEYS = Set.of("matrix", "genes", "cells", "group-by", "group",
             "reference", "tie-correct", "correction", "rankby-abs", "top", "scale", "log-base",
-            "mean-in-log-space", "out");
+            "mean-in-log-space", "filter-markers", "min-in-group-fraction", "max-out-group-fraction",
+            "min-fold-change", "compare-abs", "max-p", "p-column", "out");
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 1 && args[0].equals("--help")) {
@@ -100,12 +108,21 @@ final class ScanpyMarkerCli {
             warnings.add("Small group or reference (at most 25 cells). Treat normal-approximation p-values with caution.");
         if (scale == Scale.AS_IS)
             warnings.add("logfoldchanges is NA for as-is input. Supply log1p values for fold changes.");
+        var filter = ScanpyMarkerFilterCli.parse(opts, scale, manifest, warnings);
+        // For a named reference Scanpy recomputes detection statistics against
+        // the complement. Keep the pairwise ranks and reported statistics intact.
+        boolean recompute = filter != null && filter.rule() == ScanpyMarkerFilter.Rule.DETECTION
+                && reference != ScanpyWilcoxon.REST;
+        var rest = recompute ? new ScanpyWilcoxon(sizes, targets, ScanpyWilcoxon.REST, false, Scale.LOG_MEAN, base) : null;
+        var comparison = new ArrayList<Result[]>();
+        if (recompute) warnings.add("Named reference applies to ranking only. See marker-filter.tsv for target-versus-rest values.");
         var names = new ArrayList<String>();
         var results = new ArrayList<Result[]>();
         ScanpyMarkerMatrix.read(matrix.path(), genes == null ? null : genes.path(), cellGroups, (gene, v, g) -> {
             names.add(gene);
             try {
                 results.add(method.rank(v, g));
+                if (rest != null) comparison.add(rest.rank(v, g));
             } catch (IllegalArgumentException e) {
                 throw new IllegalArgumentException("Gene " + gene + ". " + e.getMessage(), e);
             }
@@ -132,8 +149,16 @@ final class ScanpyMarkerCli {
         boolean tied = false, split = false;
         int n = names.size(), keep = Math.min(limit, n);
         Path folder = Files.createDirectory(dir.resolve("results"));
-        try (var table = VariantScoreAnalysis.output(folder, "markers.tsv", "group", "names", "scores",
-                "logfoldchanges", "pvals", "pvals_adj", "pct_nz_group", "pct_nz_reference")) {
+        String[] header = {"group", "names", "scores", "logfoldchanges", "pvals", "pvals_adj",
+                "pct_nz_group", "pct_nz_reference"};
+        long accepted = 0;
+        var selectedCounts = new LinkedHashMap<String,Integer>();
+        try (var table = VariantScoreAnalysis.output(folder, "markers.tsv", header);
+             var masked = filter == null ? null : VariantScoreAnalysis.output(folder, "filtered-markers.tsv", header);
+             var selected = filter == null ? null : VariantScoreAnalysis.output(folder, "selected-markers.tsv", header);
+             var audit = filter == null ? null : VariantScoreAnalysis.output(folder, "marker-filter.tsv",
+                     "group", "rank", "gene", "selected", "reason", "filter_log2fc", "fraction_in",
+                     "fraction_out", "filter_p")) {
             for (int j = 0; j < targets.length; j++) {
                 String label = labels.get(targets[j]);
                 double[] p = new double[n], key = new double[n];
@@ -148,15 +173,40 @@ final class ScanpyMarkerCli {
                 double[] q = ScanpyWilcoxon.adjust(p, bonferroni);
                 Arrays.sort(order, Comparator.<Integer>comparingDouble(i -> key[i]).reversed());
                 if (keep < n && key[order[keep - 1]] == key[order[keep]]) split = true;
+                int passed = 0;
                 for (int k = 0; k < keep; k++) {
                     int i = order[k];
                     if (k > 0 && key[i] == key[order[k - 1]]) tied = true;
                     Result r = results.get(i)[j];
-                    table.printRecord(label, names.get(i), (double)(float)r.score(),
+                    Object[] row = {label, names.get(i), (double)(float)r.score(),
                             scale == Scale.AS_IS ? "NA" : (double)(float)r.log2FoldChange(),
-                            r.p(), q[i], r.fraction(), r.referenceFraction());
+                            r.p(), q[i], r.fraction(), r.referenceFraction()};
+                    table.printRecord(row);
+                    if (filter != null) {
+                        var d = filter.evaluate(r, q[i], recompute ? comparison.get(i)[j] : null);
+                        audit.printRecord(label, k + 1, names.get(i), d.selected(), d.reason(), d.log2FoldChange(),
+                                d.inFraction(), d.outFraction(), Double.isNaN(d.p()) ? "NA" : d.p());
+                        if (d.selected()) {
+                            selected.printRecord(row);
+                            passed++;
+                        } else {
+                            row[1] = "";
+                        }
+                        masked.printRecord(row);
+                    }
+                }
+                if (filter != null) {
+                    selectedCounts.put(label, passed);
+                    accepted += passed;
+                    if (passed == 0) warnings.add("No markers passed for group " + label
+                            + ". Check marker-filter.tsv before downstream analysis.");
                 }
             }
+        }
+        if (filter != null) {
+            manifest.put("selected_rows", accepted);
+            manifest.put("selected_by_group", selectedCounts);
+            if (keep < n) warnings.add("Marker filtering follows --top. Omit --top to screen every tested gene.");
         }
         if (constants > 0) warnings.add(constants + " constant gene contrasts received score 0 and p-value 1.");
         if (tied || split) warnings.add("Equal ranking scores retain input gene order. Scanpy may order ties differently.");
