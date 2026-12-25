@@ -1,0 +1,317 @@
+{
+  "method": "Native review of GATK modeled segments",
+  "studies": [
+    "R006"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R006",
+      "tool_id": "review-churchill",
+      "tool": "Churchill",
+      "version": "",
+      "use_summary": "Processed matched AML and normal exomes for variants, copy number and loss of heterozygosity.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Integrated molecular profiling",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549055/"
+    },
+    {
+      "paper_id": "R006",
+      "tool_id": "gatk",
+      "tool": "GATK",
+      "version": "",
+      "use_summary": "Assessed copy number alterations including loss of heterozygosity.",
+      "evidence_kind": "supplementary-pdf",
+      "evidence_section": "Supplementary Methods, PDF page 10",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549055.1/41588_2024_1929_MOESM1_ESM.pdf#page=10"
+    }
+  ],
+  "tests_per_package": 1253,
+  "adapter_rerun": 4,
+  "adapter_runtime": "GATK 4.7.0.0 for existing adapter tests",
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "2692a96864d7ab0dd70b3e88653c0afe90aad1aaa9efb8b08cb1a103c6702521",
+    "public": "afe96717dde0fb9a24fc9bb155aa53b474bfad144f33301955be2f08e0f5a89b"
+  },
+  "reference_checks": {
+    "controls": "GATK 4.1.9.0 official plotting tests and variants",
+    "scripts": {
+      "tools/literature/gatk_cn/plot_reference.R": "c2b5be5b10503b69b0887c0b0f5083d63670c4d68bdc80bd146faf04c8d1caf2",
+      "tools/literature/gatk_cn/verify_plots.py": "de855352af8e970efde5e2a741b9991ad34019a0cd863750ee03e6a868179a1e"
+    },
+    "articles": {
+      "R006": {
+        "article": {
+          "paper_id": "R006",
+          "pmcid": "PMC11549055",
+          "doi": "10.1038/s41588-024-01929-x",
+          "pmid": "39367245",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549055.1/PMC11549055.1.xml",
+          "bytes": 186475,
+          "md5": "30b849dd018e49649246dcac41be46c5",
+          "sha256": "ebb601623944632d885da434a8075560aad410860d4137d637bb417d2ebe43c4",
+          "paragraphs": 69,
+          "verified": true
+        },
+        "methods": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549055.1/41588_2024_1929_MOESM1_ESM.pdf#page=10",
+        "workbook_sha256": "5dbac2d16aae9e0f08f8044d2744fc8bf5dc2a7eb36930c6d3a1d096c7273a06",
+        "workbook_bytes": 48703,
+        "scope": "In-house visualization. No named plotting command, version or individual input tracks available for this step. Do not infer LOH from this display."
+      }
+    },
+    "runtime": "R 4.6.1",
+    "repeat_identical_files": 72,
+    "upstream": "https://github.com/broadinstitute/gatk/tree/9d5727df8db3a475b1ba5f9bff6bc92a322f5633",
+    "scope": "Original R plotting loop with substituted input reading, device and drawing hooks. Numeric comparisons only. No clinical or patient analysis.",
+    "warnings": [
+      "In the combined fixture, 27 copy-ratio midpoints are past the X segment end. Check model assignments.",
+      "Source traces include a repeated boundary point and a trailing missing row per track. Count unique measurements in points.tsv.",
+      "R006 used in-house visualization. The study does not specify a plotting command or version for this stage."
+    ]
+  },
+  "verifier_sha256": "de855352af8e970efde5e2a741b9991ad34019a0cd863750ee03e6a868179a1e",
+  "matched_between_packages": true,
+  "comparisons": {
+    "cases": {
+      "combined": {
+        "observations": 7524,
+        "draws": 7528,
+        "draw_types": {
+          "OBSERVED": 7524,
+          "EXTRA": 2,
+          "PAST_END": 2
+        },
+        "boxes": 6,
+        "axes": [
+          {
+            "track": "COPY_RATIO",
+            "maximum": "4.0"
+          },
+          {
+            "track": "ALT_FRACTION",
+            "maximum": "1.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 7524,
+        "flags": {
+          "OK": 7524,
+          "OUTSIDE_SEGMENT": 27
+        }
+      },
+      "copy": {
+        "observations": 6811,
+        "draws": 6813,
+        "draw_types": {
+          "OBSERVED": 6811,
+          "EXTRA": 1,
+          "PAST_END": 1
+        },
+        "boxes": 2,
+        "axes": [
+          {
+            "track": "COPY_RATIO",
+            "maximum": "4.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 6811,
+        "flags": {
+          "OK": 6811,
+          "OUTSIDE_SEGMENT": 27
+        }
+      },
+      "alleles": {
+        "observations": 713,
+        "draws": 715,
+        "draw_types": {
+          "OBSERVED": 713,
+          "EXTRA": 1,
+          "PAST_END": 1
+        },
+        "boxes": 4,
+        "axes": [
+          {
+            "track": "ALT_FRACTION",
+            "maximum": "1.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 713,
+        "flags": {
+          "OK": 713
+        }
+      },
+      "reordered": {
+        "observations": 7524,
+        "draws": 7528,
+        "draw_types": {
+          "OBSERVED": 7524,
+          "EXTRA": 2,
+          "PAST_END": 2
+        },
+        "boxes": 6,
+        "axes": [
+          {
+            "track": "COPY_RATIO",
+            "maximum": "4.0"
+          },
+          {
+            "track": "ALT_FRACTION",
+            "maximum": "1.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 7524,
+        "flags": {
+          "OK": 7524,
+          "OUTSIDE_SEGMENT": 27
+        }
+      },
+      "subset": {
+        "observations": 7524,
+        "draws": 7528,
+        "draw_types": {
+          "OBSERVED": 7524,
+          "EXTRA": 2,
+          "PAST_END": 2
+        },
+        "boxes": 6,
+        "axes": [
+          {
+            "track": "COPY_RATIO",
+            "maximum": "4.0"
+          },
+          {
+            "track": "ALT_FRACTION",
+            "maximum": "1.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 1879,
+        "flags": {
+          "OK": 7524,
+          "HIDDEN_CONTIG": 5645,
+          "OUTSIDE_SEGMENT": 27
+        }
+      },
+      "auto": {
+        "observations": 7524,
+        "draws": 7528,
+        "draw_types": {
+          "OBSERVED": 7524,
+          "EXTRA": 2,
+          "PAST_END": 2
+        },
+        "boxes": 6,
+        "axes": [
+          {
+            "track": "COPY_RATIO",
+            "maximum": "2.0333933548076364"
+          },
+          {
+            "track": "ALT_FRACTION",
+            "maximum": "1.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 7524,
+        "flags": {
+          "OK": 7524,
+          "OUTSIDE_SEGMENT": 27
+        }
+      },
+      "clipped": {
+        "observations": 7524,
+        "draws": 7528,
+        "draw_types": {
+          "OBSERVED": 7524,
+          "EXTRA": 2,
+          "PAST_END": 2
+        },
+        "boxes": 6,
+        "axes": [
+          {
+            "track": "COPY_RATIO",
+            "maximum": "1.0"
+          },
+          {
+            "track": "ALT_FRACTION",
+            "maximum": "1.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 3722,
+        "flags": {
+          "ABOVE_MAX": 3802,
+          "OK": 3722,
+          "OUTSIDE_SEGMENT": 27
+        }
+      },
+      "zero": {
+        "observations": 7524,
+        "draws": 7528,
+        "draw_types": {
+          "OBSERVED": 7524,
+          "EXTRA": 2,
+          "PAST_END": 2
+        },
+        "boxes": 6,
+        "axes": [
+          {
+            "track": "COPY_RATIO",
+            "maximum": "4.0"
+          },
+          {
+            "track": "ALT_FRACTION",
+            "maximum": "1.0"
+          }
+        ],
+        "max_absolute_error": 0.0,
+        "visible": 7523,
+        "flags": {
+          "OK": 7523,
+          "OUTSIDE_SEGMENT": 27,
+          "ZERO_DEPTH": 1
+        }
+      }
+    },
+    "rejected": {
+      "plotting-allelic-counts-out-of-dictionary-bounds.tsv": 2,
+      "plotting-allelic-counts-with-sample-name-mismatch.tsv": 2,
+      "plotting-copy-ratios-out-of-dictionary-bounds.tsv": 2,
+      "plotting-copy-ratios-with-missing-intervals.tsv": 2,
+      "plotting-copy-ratios-with-sample-name-mismatch.tsv": 2,
+      "plotting-modeled-segments-out-of-dictionary-bounds.seg": 2,
+      "plotting-modeled-segments-with-sample-name-mismatch.seg": 2,
+      "plotting-modeled-segments-with-wrong-num-points-allele-fraction.seg": 2,
+      "plotting-modeled-segments-with-wrong-num-points-copy-ratio.seg": 2,
+      "plotting-sequence-dictionary-with-no-contigs-above-minimum-length.dict": 2
+    },
+    "missing_input": 3,
+    "reference_sha256": {
+      "CNVPlottingLibrary.R": "e052d8cde78a3f9de515ff8a24bdec6a27d7d10a71f1ef8a8c01548d8d6c7e51",
+      "PlotModeledSegments.R": "40cb6c6417c8743e0c7a0807e5686646ad1f1798f6f4bd4cc0889b011f0b8cb6",
+      "plotting-allelic-counts-out-of-dictionary-bounds.tsv": "ab0adfec2783098d608e30c9108de9bb28db1a33a60658d7e1d638300426dfa0",
+      "plotting-allelic-counts-with-sample-name-mismatch.tsv": "1b66750355653548381ac781ba08b84efceaf6c35cb279dbe09bd68d38f6156a",
+      "plotting-allelic-counts.tsv": "ff7e1a3fc8a10addaed8d5dfc885007b46fe80ae7a1661ead7354f1356519aa1",
+      "plotting-copy-ratios-out-of-dictionary-bounds.tsv": "297e829f45509f702277c4e5d074153cc71c9417f8aaf42bddd03f903f12a3c0",
+      "plotting-copy-ratios-with-missing-intervals.tsv": "f287037d95588554f6fd97fb05790d990b0a5d50d5aec4d69ab64346ac3f1d5f",
+      "plotting-copy-ratios-with-sample-name-mismatch.tsv": "ffcf250136984625777c10b2728337c700c11c4383a03495e59886c6db66e92b",
+      "plotting-copy-ratios.tsv": "05d786d2dc80b5e52358c9b7d5bc9eba4c708e0d906c62562ad819bc20ee4774",
+      "plotting-modeled-segments-out-of-dictionary-bounds.seg": "373d958578208abe357249ca257b1abc8cef5d47ee85e391cec669c684aa0cd0",
+      "plotting-modeled-segments-with-sample-name-mismatch.seg": "2f74e30cec62909cc18fa365f2d63a7d3a19c51daa97d89b952fee98af0847da",
+      "plotting-modeled-segments-with-wrong-num-points-allele-fraction.seg": "5d182e85f4ba10de6ba273ff34c62b5c0e62106567ce34ffa00f13e8578aae84",
+      "plotting-modeled-segments-with-wrong-num-points-copy-ratio.seg": "f8cd7b8bfa5372ab3b788105124a34d57ecccc6d85752e8b52ef23730096feef",
+      "plotting-modeled-segments.seg": "38547a153d149b74f2daeb76b3ec52fff13d9ee4893aca9108a1dbf91e145f52",
+      "plotting-sequence-dictionary-with-no-contigs-above-minimum-length.dict": "990d2b169f646bfac719775912c04b218e7a4cab60ec1707e48261bbf168cefa",
+      "plotting-sequence-dictionary.dict": "13ef5f5071389ead4e4e8c186276ff2f569225588361699860a375d075229feb"
+    },
+    "r_driver_sha256": "c2b5be5b10503b69b0887c0b0f5083d63670c4d68bdc80bd146faf04c8d1caf2",
+    "absolute_tolerance": 2e-14
+  },
+  "scope": "Measured denoised copy ratios, alternate fractions and modeled intervals. No new segmentation, LOH classification or study replay."
+}

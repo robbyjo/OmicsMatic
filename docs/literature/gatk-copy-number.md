@@ -1,5 +1,7 @@
 # GATK copy ratios in human exomes
 
+[Plot modeled copy ratios and allele fractions](gatk-segment-plots.md) locally. Check segment boundaries and missing values in the offline viewer.
+
 [Count copy-number events and affected patients](cna-burden.md) from R006, event ledgers or GATK segments. Resolve the conflicting R006 group totals before interpreting comparisons.
 
 [Review tumor and normal allele counts](gatk-hets.md) with native GATK site selection. Fitted runs also check the original site exports. Review depth and sample pairing before interpreting allele balance.

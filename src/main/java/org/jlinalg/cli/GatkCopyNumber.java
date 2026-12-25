@@ -29,6 +29,7 @@ final class GatkCopyNumber {
 
         """;
     static final Map<String,Set<String>> OPTIONS=Map.of(
+            "plot-modeled-segments",GatkSegmentPlot.OPTIONS,
             "genotype-hets",GatkHets.OPTIONS,
             "model-segments",Set.of("ratios","tumor-counts","normal-counts","gatk","gatk-version","java","memory-mb","timeout"),
             "call-copy-ratio-segments",Set.of("input"));
@@ -37,6 +38,17 @@ final class GatkCopyNumber {
     static int run(String method,Map<String,String> o,PrintStream out,PrintStream err) {
         return VariantScoreAnalysis.execute("gatk-tools",method,o,out,err,(dir,m,w)->{
             Map<String,Pin> files=new LinkedHashMap<>();
+            if (method.equals("plot-modeled-segments")) {
+                for (String k:o.keySet()) if (!GatkSegmentPlot.OPTIONS.contains(k))
+                    throw new IOException("--"+k+" does not apply to "+method);
+                Path segments=pin(o,"segments",files);
+                Path ratios=o.containsKey("ratios") ? pin(o,"ratios",files) : null;
+                Path hets=o.containsKey("hets") ? pin(o,"hets",files) : null;
+                Path dictionary=o.containsKey("sequence-dictionary") ? pin(o,"sequence-dictionary",files) : null;
+                GatkSegmentPlot.plot(o,dir,segments,ratios,hets,dictionary,m,w);
+                checkInputs(files,m);
+                return;
+            }
             if (method.equals("genotype-hets")) {
                 for (String k:o.keySet()) if (!GatkHets.OPTIONS.contains(k))
                     throw new IOException("--"+k+" does not apply to "+method);

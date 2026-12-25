@@ -69,7 +69,7 @@ final class GatkCopyTable implements AutoCloseable {
 
     IOException bad(String msg) {return new IOException(file.getFileName()+" line "+line+". "+msg);}
 
-    private int integer(String text) throws IOException {
+    int integer(String text) throws IOException {
         try {
             int n=Integer.parseInt(text);
             if (n>=0) return n;
@@ -177,7 +177,7 @@ final class GatkCopyTable implements AutoCloseable {
         return records;
     }
 
-    private void quantiles(String[] v,int offset,int count,boolean fraction) throws IOException {
+    void quantiles(String[] v,int offset,int count,boolean fraction) throws IOException {
         double previous=Double.NEGATIVE_INFINITY;
         for (int i=offset;i<offset+3;i++) {
             double x=value(v[i],count==0);
