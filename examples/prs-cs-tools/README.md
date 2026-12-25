@@ -1,9 +1,12 @@
 # PRS-CS synthetic command examples
 
-**The validated development command passed 218 focused tests, 12 packaged
-workflows and 28 controls on Java 21/25.** Use the candidate and SHA-256 in the
-[workflow guide](../../docs/literature/omics-2023-2026/PRSCS_WORKFLOWS.md).
-The older canonical executable lacks this command.
+Run a current [native Java workflow](../../docs/literature/prs-cs-native.md) from the project root.
+
+```sh
+java -jar build/cli/omicsmatic-0.4.1.jar prs-cs-tools --engine native --options-file examples/prs-cs-tools/current-beta-se-auto-both.json --out demo-prs-cs
+```
+
+Keep the original Python engine as the default for existing recipes. The [historical workflow guide](../../docs/literature/omics-2023-2026/PRSCS_WORKFLOWS.md) records the original development qualification.
 
 These examples contain synthetic data. Twenty variants enter the model from
 25 target rows and 26 summary rows. The supplied two-chromosome LD matrices are
@@ -11,11 +14,11 @@ synthetic correlations. Sampling settings 40 iterations, 20 burn-in and thinning
 exercise the software; scientific work needs its own justified schedule and
 assessment of chain stability and predictive performance.
 
-Run from the repository root. Install an admitted private runtime where permitted,
-set `JLINALG_PRSCS_HOME`, then supply a recipe and a new output directory:
+For the original engine, install a permitted private runtime, set
+`JLINALG_PRSCS_HOME` and run the recipe from the repository root.
 
 ```powershell
-java -jar build/literature-review/prscs-candidate-1/jlinalg-0.3.7.jar prs-cs-tools `
+java -jar build/cli/omicsmatic-0.4.1.jar prs-cs-tools --engine original `
   --options-file examples/prs-cs-tools/current-beta-se-auto-both.json `
   --out build/prscs-example-new-attempt
 ```

@@ -475,6 +475,8 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **Check signed LD before fine-mapping.** [SuSiE RSS diagnostics](susie-rss-diagnostics.md) run in Java. Review allele-switch flags separately from residual outliers. The optional one-pass LD update follows the R045 script.
 
+[Infer PRS-CS posterior weights in Java](prs-cs-native.md) with `prs-cs-tools --engine native`. Check GWAS ancestry, the LD panel, sample size, global shrinkage and stability across seeds. Use the score export only after reviewing allele alignment.
+
 **Combine scores by participant.** The [PLINK 2 and Java score workflow](plink-score.md) applies PRS-CS weights, checks the scored alleles and sums the chromosome reports. Require all 22 autosomes for genome-wide scores. For P088, remove the effects of ten ancestry PCs before standardization.
 
 **Check dosage retention and fit status.** The [PLINK 2 workflow](plink-dosage.md) runs dosage regression, clumping and LD, with separate Java cohort screening. Review [16 study records](plink-dosage-papers.tsv) before choosing a model or reference panel.

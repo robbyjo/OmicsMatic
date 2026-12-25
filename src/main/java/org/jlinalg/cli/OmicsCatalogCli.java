@@ -715,6 +715,9 @@ final class OmicsCatalogCli {
                     + "GENESIS workflow with a verified runtime. See docs/literature/GENESIS_INTEGRATION.md.";
             case "genesis-zhang" -> "Run genesis-m2 fit for the two-component effect-size mixture. For R051 "
                     + "use genesis-m2 r051 with regional sample counts. See docs/literature/genesism2.md for sensitivity runs.";
+            case "prscs" -> "Use prs-cs-tools --engine native for single-population posterior weights. "
+                    + "Supply aligned GWAS and BIM files, a matching LD panel, N and the sampling schedule. "
+                    + "Check automatic or fixed shrinkage in docs/literature/prs-cs-native.md.";
             case "shaprs" -> "Use shaprs blend for two GWAS tables or shaprs ibd for R048 panel selection and refitting. "
                     + "Review audit.tsv and supply the study overlap. Use shaprs ld only for independent studies. "
                     + "See docs/literature/shaprs.md. Individual scores require a downstream method.";

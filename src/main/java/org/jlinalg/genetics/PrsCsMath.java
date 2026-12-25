@@ -12,7 +12,7 @@ import jdistlib.Normal;
  * genotype frequencies, study sample size or phenotype scale. Its allele rules
  * reproduce the original parser's branch order, including its strand-ambiguous
  * behavior. Callers must explicitly decide whether to admit palindromic SNPs and
- * strand complements. Posterior inference remains a separate upstream operation.</p>
+ * strand complements. For native posterior inference see {@link PrsCsPosterior}.</p>
  */
 public final class PrsCsMath {
     private PrsCsMath() { }

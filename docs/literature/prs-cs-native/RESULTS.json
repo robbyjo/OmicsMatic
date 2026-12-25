@@ -1,0 +1,986 @@
+{
+  "scope": "Single-population native PRS-CS. Automatic and fixed phi, profile-specific SE/P choices, mean or draw outputs and per-allele weights. No full study replication or predictive performance claim.",
+  "profiles": {
+    "source-fbc9ec0": {
+      "commit": "fbc9ec017652f0b40a6ab47f63747d97fa7d033b",
+      "sha256": {
+        "PRScs.py": "c3834ddfd9c1972bbf986e34faffd72a43b2b14288e197f8b62a695d40145a5e",
+        "parse_genet.py": "44dcf2e8804ecd3c931376bdafe0109642f32b27a90cc314880bcea5d8f0c95b",
+        "mcmc_gtb.py": "84d64a4fa2f3c6e3bc05d87ef5e616e402cf81f411e0e419193483df1ade9546",
+        "gigrnd.py": "a0abf794dd0026383e566dfdfea333559fa2bb1e6b55605453599e26fe2212cf",
+        "README.md": "02f9fd9d35c47b345347385d3899b1c7938959f699511f31d2d80391cc413659",
+        "LICENSE": "db1c1a4f35cfcee2238ab974cb0ec91f28c29fe6329b5157445b567dfabd3a8d"
+      }
+    },
+    "1.1.0": {
+      "commit": "60219e3a5284212eca1b57a8e783e5c5253630c5",
+      "sha256": {
+        "PRScs.py": "d81da61ce160e821a8e2da364869044b7a70022684c7d12bcaa69b552d87bf6a",
+        "parse_genet.py": "8de7d977099646a42658bff2cfcdf0bfc445720aeace5fc92e2602357176c932",
+        "mcmc_gtb.py": "c5bc72691edee82619bdf85cd344e30586df83055e257328b4bae0a2cd0ea473",
+        "gigrnd.py": "a0abf794dd0026383e566dfdfea333559fa2bb1e6b55605453599e26fe2212cf",
+        "README.md": "91dcef1ce31a1adf2fb109fc1854dfeaec81cc0f82c0207dfbea6858e30206f8",
+        "LICENSE": "db1c1a4f35cfcee2238ab974cb0ec91f28c29fe6329b5157445b567dfabd3a8d"
+      }
+    },
+    "1.0.0": {
+      "commit": "36827146c32e1b45972a290b965e621d990142c3",
+      "sha256": {
+        "PRScs.py": "c4167cc443b1a79e6f871988024da420476a6c1bb708db1be801724728cd30f2",
+        "parse_genet.py": "7ce62585ccae1df7555420580d8eaf9da3ba426a95eb7aaaadedb8369bc62ce2",
+        "mcmc_gtb.py": "9436d2e985ab079ec1b54ff1eeffcb148a125dc350b0e3f195638df72e3a6b68",
+        "gigrnd.py": "8911109edfde9bb79545e58136138977756428f3881fdf67ba12e21f6b956400",
+        "README.md": "cab7ca3230d7e02c1263919c0fd3b5564ac64676e31c6d1c1ded38d5e433a74f",
+        "LICENSE": "db1c1a4f35cfcee2238ab974cb0ec91f28c29fe6329b5157445b567dfabd3a8d"
+      }
+    }
+  },
+  "fixture_sha256": "411ed3157ca7e0af882a4c50f4742b336565314f1a3591fbcd9077ac35b56f23",
+  "software_comparisons_per_package": 68,
+  "comparison": "Exact marker identity, order and alleles. Absolute error <= 1e-12 + 1e-6 times absolute original printed value. Local shrinkage and effect counts include repeated checks across outputs. Double-precision native versus 7-significant-digit original output.",
+  "totals": {
+    "effects": 125107,
+    "local_shrinkage": 4494,
+    "rows": 4654,
+    "max_abs_error": 4.994650795731026e-08,
+    "max_psi_error": 4.986471799361958e-08
+  },
+  "frozen": "56 original jobs with the project's 20-marker two-chromosome fixture across three source profiles.",
+  "autosomes": "10 new original runs on 154 synthetic markers in 44 blocks on all 22 autosomes. Five paired mean and draw controls. Phi auto uses 1000/500/5. The four fixed P074 settings use 100/50/5. N=20000, seed=916.",
+  "empirical_scope": "Two fresh original runs with upstream test_data/test.bim and sumstats_se.txt. Pearson LD derived from PLINK A1 counts of the public GSA-MiXeR 503-person European benchmark. 997 of 1000 positions matched. Sixteen analyst-defined contiguous blocks up to 64 markers. This is a comparison using shared input matrices, not the original reference panel or any reviewed study cohort.",
+  "eur_panel": [
+    {
+      "path": "toy/g1000_eur_hm3_chr21to22.bim",
+      "bytes": 975101,
+      "sha256": "b2564d3c70220d4050820c94b9b1b0f3426047d2c0ced1ad9c9d5afebc83fb46",
+      "source": "https://raw.githubusercontent.com/precimed/gsa-mixer/ab28c098d5394b1c95c0f3494915da4e825e0d3e/precimed/mixer-test/data/g1000_eur_hm3_chr21to22.bim"
+    },
+    {
+      "path": "toy/g1000_eur_hm3_chr21to22.bed",
+      "bytes": 4404711,
+      "sha256": "318d3e26736d9e4672cdbcfeeb22386137db0217f7686ce3cee576109e9cd0ed",
+      "source": "https://raw.githubusercontent.com/precimed/gsa-mixer/ab28c098d5394b1c95c0f3494915da4e825e0d3e/precimed/mixer-test/data/g1000_eur_hm3_chr21to22.bed"
+    },
+    {
+      "path": "toy/g1000_eur_hm3_chr21to22.fam",
+      "bytes": 12575,
+      "sha256": "79dee21226fd04b5a889cbbeacd08079e1740e7d63b0a4dea115527e8fea4dae",
+      "source": "https://raw.githubusercontent.com/precimed/gsa-mixer/ab28c098d5394b1c95c0f3494915da4e825e0d3e/precimed/mixer-test/data/g1000_eur_hm3_chr21to22.fam"
+    }
+  ],
+  "empirical": {
+    "blocks": 16,
+    "burnin": 500,
+    "draws": {
+      "effects": 99700,
+      "local_shrinkage": 997,
+      "max_abs_error": 4.99148674996952e-09,
+      "max_psi_error": 4.977877179901391e-08,
+      "rows": 997,
+      "sha256": "400445d4850866826e8f66836368d46128a1b6c0617ed8da41774e3e790c8447"
+    },
+    "excluded": [
+      "rs2542109",
+      "rs362181",
+      "rs9606468"
+    ],
+    "input_sha256": {
+      "sumstats_se.txt": "7997ab4f173bbf56b234fe08af2454dd0956184dfcfdceed6d033e11defab223",
+      "test.bim": "b0ae33a47afec03c0e0b15e210cf40df1e3059dc7390d60ed4bfecd99d70e5b2"
+    },
+    "iterations": 1000,
+    "mean": {
+      "effects": 997,
+      "local_shrinkage": 997,
+      "max_abs_error": 4.890987562872207e-10,
+      "max_psi_error": 4.977877179901391e-08,
+      "rows": 997,
+      "sha256": "bb85430d1c8d5618c97b8aed67ba5d88708809c17ca092caf977999c6d44b893"
+    },
+    "n_gwas": 200000,
+    "n_reference": 503,
+    "phi": 0.01,
+    "seed": 1193,
+    "thin": 5
+  },
+  "independent_checks": {
+    "1.0.0-beta-p-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.3489360529447296e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "587135297fa3c3df1e2e488aa2f717ba88041285bd249f7262ce07d85b0d076e"
+    },
+    "1.0.0-beta-p-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.03146456495751e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "bbd5290846a71e626bebc260917dacf3c5b42613c3804bf2c9b4a72fcca27490"
+    },
+    "1.0.0-beta-p-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.766210279227856e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "8a76e4835bb9a3858614c70b0d39339153ab5761fc44726d500c202f1c62f999"
+    },
+    "1.0.0-beta-p-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.677557552401623e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "ff5ad7d9abf8bb212d35d1e38685074c770021d327a7a1640f5f3618119b0faf"
+    },
+    "1.0.0-or-p-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.3489360529447296e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "587135297fa3c3df1e2e488aa2f717ba88041285bd249f7262ce07d85b0d076e"
+    },
+    "1.0.0-or-p-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.03146456495751e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "bbd5290846a71e626bebc260917dacf3c5b42613c3804bf2c9b4a72fcca27490"
+    },
+    "1.0.0-or-p-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.766210279227856e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "8a76e4835bb9a3858614c70b0d39339153ab5761fc44726d500c202f1c62f999"
+    },
+    "1.0.0-or-p-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 0,
+      "max_abs_error": 4.677557552401623e-08,
+      "max_psi_error": 0,
+      "rows": 20,
+      "sha256": "ff5ad7d9abf8bb212d35d1e38685074c770021d327a7a1640f5f3618119b0faf"
+    },
+    "1.1.0-beta-p-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.3489360529447296e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "587135297fa3c3df1e2e488aa2f717ba88041285bd249f7262ce07d85b0d076e"
+    },
+    "1.1.0-beta-p-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.03146456495751e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "bbd5290846a71e626bebc260917dacf3c5b42613c3804bf2c9b4a72fcca27490"
+    },
+    "1.1.0-beta-p-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.766210279227856e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "8a76e4835bb9a3858614c70b0d39339153ab5761fc44726d500c202f1c62f999"
+    },
+    "1.1.0-beta-p-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.677557552401623e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "ff5ad7d9abf8bb212d35d1e38685074c770021d327a7a1640f5f3618119b0faf"
+    },
+    "1.1.0-beta-se-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.711058578833749e-10,
+      "max_psi_error": 4.138450010460204e-08,
+      "rows": 20,
+      "sha256": "96abce35ec68eabadbce13a3ab983d16904e39d5f3d9f80fce22d675a896e131"
+    },
+    "1.1.0-beta-se-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.96221032580263e-10,
+      "max_psi_error": 4.138450010460204e-08,
+      "rows": 20,
+      "sha256": "90e4cd6a03dd479190d619b1f1da98f52eb71bbed2e9b3e63c8e9ce5e8abe290"
+    },
+    "1.1.0-beta-se-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.3366870337846475e-10,
+      "max_psi_error": 4.126228392298259e-08,
+      "rows": 20,
+      "sha256": "82104293fedf91b85973c3cf5e3ef7bd1c34f73b5c8b547672d0b1a88a811200"
+    },
+    "1.1.0-beta-se-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.226974690407781e-10,
+      "max_psi_error": 4.126228392298259e-08,
+      "rows": 20,
+      "sha256": "8fb45e0e53e364f9c40d2fe8916c83173255fa5b5ba42c919886bb2f69a113a4"
+    },
+    "1.1.0-or-p-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.3489360529447296e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "587135297fa3c3df1e2e488aa2f717ba88041285bd249f7262ce07d85b0d076e"
+    },
+    "1.1.0-or-p-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.03146456495751e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "bbd5290846a71e626bebc260917dacf3c5b42613c3804bf2c9b4a72fcca27490"
+    },
+    "1.1.0-or-p-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.766210279227856e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "8a76e4835bb9a3858614c70b0d39339153ab5761fc44726d500c202f1c62f999"
+    },
+    "1.1.0-or-p-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.677557552401623e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "ff5ad7d9abf8bb212d35d1e38685074c770021d327a7a1640f5f3618119b0faf"
+    },
+    "1.1.0-or-se-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.711058734958862e-10,
+      "max_psi_error": 4.1384500076846464e-08,
+      "rows": 20,
+      "sha256": "03de2a5b23ceb9905b7bfc9835f9575b6bcf350e8b0e921cf0b332c6ffaa9eed"
+    },
+    "1.1.0-or-se-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.962210373507525e-10,
+      "max_psi_error": 4.1384500076846464e-08,
+      "rows": 20,
+      "sha256": "0b7e68a2a8102c672e12897bcebaad91613d29ea2eb84c4bc091860a3e9101ba"
+    },
+    "1.1.0-or-se-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.336687137868056e-10,
+      "max_psi_error": 4.1262284589116405e-08,
+      "rows": 20,
+      "sha256": "3cfc961049924e42fd46a0dd76a403f46a2aa2723f6f314a225d44cdaf7784cf"
+    },
+    "1.1.0-or-se-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.226974673060546e-10,
+      "max_psi_error": 4.1262284589116405e-08,
+      "rows": 20,
+      "sha256": "a169cb8835a9a5d4e10e3371975bffcc5cba49c313f25547a17ebe49a081da4f"
+    },
+    "autosomes-0.01-draws": {
+      "effects": 1540,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.982441313694519e-09,
+      "max_psi_error": 4.8087330312140963e-08,
+      "rows": 154,
+      "sha256": "8f16f86a11659912e8fb214773b5cdd6f3f17ffb98ce71e90910821efc68f57d"
+    },
+    "autosomes-0.01-mean": {
+      "effects": 154,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.928521015780396e-10,
+      "max_psi_error": 4.8087330312140963e-08,
+      "rows": 154,
+      "sha256": "4a680d5e1c5ac9aae8cad49205aca07ec16e5e79ba955f4c408331fff4d6546a"
+    },
+    "autosomes-1-draws": {
+      "effects": 1540,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.9927044581954405e-09,
+      "max_psi_error": 4.973380984818476e-08,
+      "rows": 154,
+      "sha256": "9bafd110a617171b87b6f85f0d6e4eec2cb4c6ae2bdbe01437d9ebe7977edadc"
+    },
+    "autosomes-1-mean": {
+      "effects": 154,
+      "local_shrinkage": 154,
+      "max_abs_error": 1.9391058082157686e-09,
+      "max_psi_error": 4.973380984818476e-08,
+      "rows": 154,
+      "sha256": "6d1bb28a8a9223c70c0f660eefe6d09c0c106dadda948c148d7f0abc358fcf2f"
+    },
+    "autosomes-1e-4-draws": {
+      "effects": 1540,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.5716272087381604e-09,
+      "max_psi_error": 2.9040030768978653e-08,
+      "rows": 154,
+      "sha256": "4e994ac4fe2982be87ff061937663a13572fde93f4340b62d0c544bae70f5dc1"
+    },
+    "autosomes-1e-4-mean": {
+      "effects": 154,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.533399957512563e-10,
+      "max_psi_error": 2.9040030768978653e-08,
+      "rows": 154,
+      "sha256": "2d153777cfb4ae71291badef1ae1d152c645853c005ad39c9745cdf217c3d29d"
+    },
+    "autosomes-1e-6-draws": {
+      "effects": 1540,
+      "local_shrinkage": 154,
+      "max_abs_error": 7.273804735613565e-10,
+      "max_psi_error": 4.3450937514677435e-08,
+      "rows": 154,
+      "sha256": "dee28af2585691a09a79bce611629d5cc49f0fef1e990d3da48e7db1650ec193"
+    },
+    "autosomes-1e-6-mean": {
+      "effects": 154,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.57582465841766e-10,
+      "max_psi_error": 4.3450937514677435e-08,
+      "rows": 154,
+      "sha256": "49c522cc6d35fd0f464ddd460c0a7c4e26bc0111cc6b1f05e5f6ac55ca8b543d"
+    },
+    "autosomes-auto-draws": {
+      "effects": 15400,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.986622477790026e-09,
+      "max_psi_error": 4.986471799361958e-08,
+      "rows": 154,
+      "sha256": "7d594acde1db0e17e58529a66603fe8c947494c20ff77f069a6ab0df28850193"
+    },
+    "autosomes-auto-mean": {
+      "effects": 154,
+      "local_shrinkage": 154,
+      "max_abs_error": 4.912317635996644e-10,
+      "max_psi_error": 4.986471799361958e-08,
+      "rows": 154,
+      "sha256": "b41195a5df5d513c169fe8b3470c0671384fd06c5a647fd13cb867c07806932f"
+    },
+    "source-fbc9ec0-beta-p-auto-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.994650795731026e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "2a7f646e28238997bada20b4ba697599c2bdd3eb314813a68a683e0850ad3a22"
+    },
+    "source-fbc9ec0-beta-p-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.3489360529447296e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "587135297fa3c3df1e2e488aa2f717ba88041285bd249f7262ce07d85b0d076e"
+    },
+    "source-fbc9ec0-beta-p-auto-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.85288879636947e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "c82afd982793d4a3d4556e3d244397e370921207201f59ea191f6231e001145a"
+    },
+    "source-fbc9ec0-beta-p-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.03146456495751e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "bbd5290846a71e626bebc260917dacf3c5b42613c3804bf2c9b4a72fcca27490"
+    },
+    "source-fbc9ec0-beta-p-fixed-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.96898537871715e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "0e396f5380f1ace7272972d0ad425f7aee9d91bfda93a9051b8c3b8dc645d632"
+    },
+    "source-fbc9ec0-beta-p-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.766210279227856e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "8a76e4835bb9a3858614c70b0d39339153ab5761fc44726d500c202f1c62f999"
+    },
+    "source-fbc9ec0-beta-p-fixed-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.990019822348479e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "e9f01ae885aff669bdeb7860d6338e35f8a1c432e53c25f0212b991a267c365f"
+    },
+    "source-fbc9ec0-beta-p-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.677557552401623e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "ff5ad7d9abf8bb212d35d1e38685074c770021d327a7a1640f5f3618119b0faf"
+    },
+    "source-fbc9ec0-beta-se-auto-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 3.668526593614274e-09,
+      "max_psi_error": 4.138450010460204e-08,
+      "rows": 20,
+      "sha256": "03b6e0c0f867a8952ea64f37b928bc99877475e4085972e015132b73fe2b7353"
+    },
+    "source-fbc9ec0-beta-se-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.711058578833749e-10,
+      "max_psi_error": 4.138450010460204e-08,
+      "rows": 20,
+      "sha256": "96abce35ec68eabadbce13a3ab983d16904e39d5f3d9f80fce22d675a896e131"
+    },
+    "source-fbc9ec0-beta-se-auto-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 2.2120828502281142e-09,
+      "max_psi_error": 4.138450010460204e-08,
+      "rows": 20,
+      "sha256": "4f545cdaecefe3b222296d7ee25e3dc967843a8b3c85bbd0fee049a96da21eab"
+    },
+    "source-fbc9ec0-beta-se-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.96221032580263e-10,
+      "max_psi_error": 4.138450010460204e-08,
+      "rows": 20,
+      "sha256": "90e4cd6a03dd479190d619b1f1da98f52eb71bbed2e9b3e63c8e9ce5e8abe290"
+    },
+    "source-fbc9ec0-beta-se-fixed-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.8738881611165574e-09,
+      "max_psi_error": 4.126228392298259e-08,
+      "rows": 20,
+      "sha256": "2441bdfe5b6c3f01b6b3b20556f13a0263ee2ecfb55048805a2f9ad7fe516bf2"
+    },
+    "source-fbc9ec0-beta-se-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.3366870337846475e-10,
+      "max_psi_error": 4.126228392298259e-08,
+      "rows": 20,
+      "sha256": "82104293fedf91b85973c3cf5e3ef7bd1c34f73b5c8b547672d0b1a88a811200"
+    },
+    "source-fbc9ec0-beta-se-fixed-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.99875878320552e-10,
+      "max_psi_error": 4.126228392298259e-08,
+      "rows": 20,
+      "sha256": "66295c1fb3cff0e874819ffd3ea9e0afe8920ed330941929c4b607db28f9fbb7"
+    },
+    "source-fbc9ec0-beta-se-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.226974690407781e-10,
+      "max_psi_error": 4.126228392298259e-08,
+      "rows": 20,
+      "sha256": "8fb45e0e53e364f9c40d2fe8916c83173255fa5b5ba42c919886bb2f69a113a4"
+    },
+    "source-fbc9ec0-or-p-auto-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.994650795731026e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "2a7f646e28238997bada20b4ba697599c2bdd3eb314813a68a683e0850ad3a22"
+    },
+    "source-fbc9ec0-or-p-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.3489360529447296e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "587135297fa3c3df1e2e488aa2f717ba88041285bd249f7262ce07d85b0d076e"
+    },
+    "source-fbc9ec0-or-p-auto-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.85288879636947e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "c82afd982793d4a3d4556e3d244397e370921207201f59ea191f6231e001145a"
+    },
+    "source-fbc9ec0-or-p-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.03146456495751e-08,
+      "max_psi_error": 4.126556973904627e-08,
+      "rows": 20,
+      "sha256": "bbd5290846a71e626bebc260917dacf3c5b42613c3804bf2c9b4a72fcca27490"
+    },
+    "source-fbc9ec0-or-p-fixed-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.96898537871715e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "0e396f5380f1ace7272972d0ad425f7aee9d91bfda93a9051b8c3b8dc645d632"
+    },
+    "source-fbc9ec0-or-p-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.766210279227856e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "8a76e4835bb9a3858614c70b0d39339153ab5761fc44726d500c202f1c62f999"
+    },
+    "source-fbc9ec0-or-p-fixed-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.990019822348479e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "e9f01ae885aff669bdeb7860d6338e35f8a1c432e53c25f0212b991a267c365f"
+    },
+    "source-fbc9ec0-or-p-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.677557552401623e-08,
+      "max_psi_error": 3.527318381824074e-08,
+      "rows": 20,
+      "sha256": "ff5ad7d9abf8bb212d35d1e38685074c770021d327a7a1640f5f3618119b0faf"
+    },
+    "source-fbc9ec0-or-se-auto-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 3.668526597083721e-09,
+      "max_psi_error": 4.1384500076846464e-08,
+      "rows": 20,
+      "sha256": "2210e5b7ca5cbbffa3e26de0deaa0bdb82cc302a6a7f91d1275e04bb35863891"
+    },
+    "source-fbc9ec0-or-se-auto-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.711058734958862e-10,
+      "max_psi_error": 4.1384500076846464e-08,
+      "rows": 20,
+      "sha256": "03de2a5b23ceb9905b7bfc9835f9575b6bcf350e8b0e921cf0b332c6ffaa9eed"
+    },
+    "source-fbc9ec0-or-se-auto-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 2.2120828519628377e-09,
+      "max_psi_error": 4.1384500076846464e-08,
+      "rows": 20,
+      "sha256": "caf0ad98e0c1075533b45383f1feb5c96188a643b4923abafddfe9d53d4368fb"
+    },
+    "source-fbc9ec0-or-se-auto-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.962210373507525e-10,
+      "max_psi_error": 4.1384500076846464e-08,
+      "rows": 20,
+      "sha256": "0b7e68a2a8102c672e12897bcebaad91613d29ea2eb84c4bc091860a3e9101ba"
+    },
+    "source-fbc9ec0-or-se-fixed-allele-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.873888195811027e-09,
+      "max_psi_error": 4.1262284589116405e-08,
+      "rows": 20,
+      "sha256": "0aac9dd10637c271e100f97e338f6118919d2a6a641d0df04d285047b1d03b73"
+    },
+    "source-fbc9ec0-or-se-fixed-allele-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.336687137868056e-10,
+      "max_psi_error": 4.1262284589116405e-08,
+      "rows": 20,
+      "sha256": "3cfc961049924e42fd46a0dd76a403f46a2aa2723f6f314a225d44cdaf7784cf"
+    },
+    "source-fbc9ec0-or-se-fixed-std-draws": {
+      "effects": 80,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.998758778868712e-10,
+      "max_psi_error": 4.1262284589116405e-08,
+      "rows": 20,
+      "sha256": "a3cfe3e4158c7368cceefce9773b3aaff0f8aff1b6f6596cf6ffe37af38c693d"
+    },
+    "source-fbc9ec0-or-se-fixed-std-mean": {
+      "effects": 20,
+      "local_shrinkage": 20,
+      "max_abs_error": 4.226974673060546e-10,
+      "max_psi_error": 4.1262284589116405e-08,
+      "rows": 20,
+      "sha256": "a169cb8835a9a5d4e10e3371975bffcc5cba49c313f25547a17ebe49a081da4f"
+    }
+  },
+  "tests_per_package": 533,
+  "suites": 14,
+  "jars": {
+    "public": "07fd32d51b64678e3ed6ad2faf713dfa8f80f6461215b932166c949f4be71abe",
+    "cumulative": "fc292adaf942cacb2f366b9420638c1f8226f78e514fed2b872fe31d88d9f68e"
+  },
+  "matched_between_packages": true,
+  "checker_sha256": "90287610df8c9b5cc448eb2e2563177b1655b86e7c0af1d9535791aa4eb97f8a",
+  "empirical_checker_sha256": "bf4f0dba32a12f7cc03b34d97d53111503f9eb2dfc52fe75ebc47f7c63c5702c",
+  "example_weights_sha256": "b26e8444f63b38e2bcc082ab7aa470ce5e20125ac49fae01092fdacb7ec4291e",
+  "missing_reference": "Exit 3, named missing file and no weights on both JARs.",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "1a8daf6b4160949540dbedcd0fee395fcd90ed47ebe0c9daf0af16202243c0ea",
+    "src/main/java/org/jlinalg/cli/PrsCsToolsCli.java": "c3164f4507195e2e1c2f9dca54c09f619101275bcf9e4cd7dbcf52bbfd45af85",
+    "src/main/java/org/jlinalg/cli/PrsCsNative.java": "487edc324db02f21300891651d61416117fc24614544e8029476ce4d1e809260",
+    "src/main/java/org/jlinalg/genetics/PrsCsPosterior.java": "385657cfca366adb76e724f6e2c34ef6bb0f81dc7ef52b82f5647881c9017370",
+    "src/main/java/org/jlinalg/genetics/PrsCsRandom.java": "f516ab1985c5a0c943f02602dd3584439aec67db05fd8a0d5d08120dff4db39b",
+    "src/main/java/org/jlinalg/cli/PrsCsNativeLd.java": "ab98f1e12ce3d2c59881ebeef0747307c908fca3e1e44b278710a282bfffe38e",
+    "src/main/java/org/jlinalg/genetics/PrsCsMath.java": "b49ff3fea0dda3698e013140230301a9b477741fc325131baeff2defe4edb7ef",
+    "src/test/java/org/jlinalg/cli/PrsCsNativeTest.java": "44461ed05c2aa75bfdf60ccf46f9606b9567b72349d56083ffb01cf3536a0ad9",
+    "src/test/java/org/jlinalg/genetics/PrsCsPosteriorTest.java": "7050819dc261d8aa4d2f4126e37105333649e2f81c2355f9b99685f747a04b18",
+    "src/test/java/org/jlinalg/genetics/PrsCsRandomTest.java": "844f11d68f95f960bd9667160b7f628dff77f492ea48415bf296f3f48f3983c0",
+    "src/test/java/org/jlinalg/cli/PrsCsNativeLdTest.java": "52b7bfc6cd55d305195850c2f28c09bccc28e8031cfa608b520db8e0cd5bb8b2",
+    "tools/literature/prs_cs_native/compare.py": "90287610df8c9b5cc448eb2e2563177b1655b86e7c0af1d9535791aa4eb97f8a",
+    "tools/literature/prs_cs_native/empirical.py": "bf4f0dba32a12f7cc03b34d97d53111503f9eb2dfc52fe75ebc47f7c63c5702c",
+    "src/main/resources/org/jlinalg/omics/prscs-runtime-lock.json": "b00c83a5d99a4d831112bb8394b74f26dfeceb2d900774dd9385ab10568b6f05",
+    "src/main/java/org/jlinalg/cli/PrsCsInputs.java": "67598ba92ab1780f2e0dee793bc70c8d0f87d64399402514a3bd4e673e3f3207",
+    "src/main/java/org/jlinalg/cli/PrsCsRuntime.java": "d377f0a5f9e9c177e8d7ed15ed9774dfbf23b1bf0cd129af7c232c0100392262",
+    "src/main/java/org/jlinalg/stats/NumpyRandomState.java": "da7889bcc99fc90e397a8206c055a40fb242bc9372240e19ac8ae8d5d8aed099"
+  },
+  "studies": [
+    {
+      "paper_id": "P024",
+      "doi": "10.1038/s41586-025-09573-z",
+      "pmcid": "PMC13600946",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13600946.1/PMC13600946.1.xml",
+      "sha256": "f4fb2f157abaaa39e264fa6ed4656290e01fb70cfc3a8bca55949af8b603ad31",
+      "body_paragraphs_1_based": [
+        67
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Inferred Alzheimer disease SNP weights.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13600946/",
+          "evidence_section": "Methods / PRS calculation"
+        }
+      ]
+    },
+    {
+      "paper_id": "P074",
+      "doi": "10.1038/s41588-025-02417-6",
+      "pmcid": "PMC12807872",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807872.1/PMC12807872.1.xml",
+      "sha256": "b6df843a644e0ce7341601dbb3dad54f840fffe0e23388ed0eddf0dfebffc09b",
+      "body_paragraphs_1_based": [
+        58,
+        59
+      ],
+      "uses": [
+        {
+          "version": "2021-Jun-4",
+          "use_summary": "Estimated aortic stenosis polygenic-score weights using ancestry-matched association statistics and LD reference panels.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807872/",
+          "evidence_section": "Methods / Development of an AS PRS"
+        }
+      ]
+    },
+    {
+      "paper_id": "P088",
+      "doi": "10.1038/s41588-024-01975-5",
+      "pmcid": "PMC11631763",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631763.1/PMC11631763.1.xml",
+      "sha256": "eca555c862aaec7bb1047da71824b51aa744f6bebf8361a3f1f598c6c8db5827",
+      "body_paragraphs_1_based": [
+        58,
+        61
+      ],
+      "uses": [
+        {
+          "version": "2022-11",
+          "use_summary": "Inferred genome-wide DCM score weights from GWAS-DCM and MTAG-DCM summary statistics using auto shrinkage and the ldblk_ukbb_eur LD reference. Excluded MGB for All of Us and excluded Amsterdam while retaining MGB for the Amsterdam analysis.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631763.1/PMC11631763.1.xml",
+          "evidence_section": "Methods / PRS analyses / body paragraphs 58 and 61"
+        }
+      ]
+    },
+    {
+      "paper_id": "P090",
+      "doi": "10.1038/s41588-024-01952-y",
+      "pmcid": "PMC11631752",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631752.1/PMC11631752.1.xml",
+      "sha256": "02d7324ce0ef727ade8cf4906f5b89ef8910eb22a01d48fa5c9ef03830858590",
+      "body_paragraphs_1_based": [
+        46
+      ],
+      "uses": [
+        {
+          "version": "1.0",
+          "use_summary": "Inferred dilated-cardiomyopathy PRS weights with PRS-CS-auto and a European 1000 Genomes phase3 LD panel after UKB-excluded GWAS/MTAG analysis; PLINK1.9 applied the resulting SNP weights.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631752/",
+          "evidence_section": "Methods / Polygenic risk score generation and testing"
+        }
+      ]
+    },
+    {
+      "paper_id": "P114",
+      "doi": "10.1038/s41588-026-02732-6",
+      "pmcid": "PMC13649597",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649597.1/PMC13649597.1.xml",
+      "sha256": "90a9fa5f9d8751955545e2e39397e4048856c26d9da065789503188d2510e37c",
+      "body_paragraphs_1_based": [
+        17,
+        53
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Inferred schizophrenia PRS weights from East Asian GWAS.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649597/",
+          "evidence_section": "Methods / PRS calculation"
+        }
+      ]
+    },
+    {
+      "paper_id": "P120",
+      "doi": "10.1038/s41588-025-02410-z",
+      "pmcid": "PMC12695664",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695664.1/PMC12695664.1.xml",
+      "sha256": "ad29e87183d5d3d8e0f53b1664e810b0e421f278833ca0c34cb6157612659371",
+      "body_paragraphs_1_based": [
+        41
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Inferred hypothyroidism PRS weights from the GWAS meta-analysis using PRS-CS with a UK Biobank LD reference panel before UKB/GESUS phenotype evaluation.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12695664/",
+          "evidence_section": "Methods / PRS derivation and validation"
+        }
+      ]
+    },
+    {
+      "paper_id": "P126",
+      "doi": "10.1038/s41588-024-01947-9",
+      "pmcid": "PMC11549050",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549050.1/PMC11549050.1.xml",
+      "sha256": "a214eb2d9260880b2bd89942bf9acb05b599d60956acbbeaeafa8853c7d994d7",
+      "body_paragraphs_1_based": [
+        57
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Estimated type 2 diabetes polygenic-score weights with PRS-CS-auto from a European GWAS excluding UK Biobank, using European UK Biobank linkage disequilibrium for subsequent carrier stratification.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549050/",
+          "evidence_section": "Methods / Analysis of variants in monogenic diabetes genes / PRSs to stratify carriers of monogenic diabetes variants"
+        }
+      ]
+    },
+    {
+      "paper_id": "P128",
+      "doi": "10.1038/s41588-026-02722-8",
+      "pmcid": "PMC13553296",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553296.1/PMC13553296.1.xml",
+      "sha256": "c3652af7340956299b010c23821c8fc1b9fd5a9a48dc80b1954f92a3908f2f5b",
+      "body_paragraphs_1_based": [
+        4,
+        7,
+        31,
+        45,
+        47
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Inferred separate population-specific Alzheimer disease PRS weights using ancestry-matched 1000 Genomes HapMap3 LD panels; PRSice2 applied scores without clumping before ADGC combination-weight learning and ADSP evaluation.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553296/",
+          "evidence_section": "Methods / PRS development / PRS-CS"
+        }
+      ]
+    },
+    {
+      "paper_id": "P141",
+      "doi": "10.1038/s41588-026-02705-9",
+      "pmcid": "PMC13553284",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553284.1/PMC13553284.1.xml",
+      "sha256": "3823c23ad43aa34a8f793fb71db2ec39fb6fcfa25034a791d422e6d823fa5a2c",
+      "body_paragraphs_1_based": [
+        16,
+        59
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Used PRS-CS as an alternative method for the common-variant PRS component when comparing and combining it with separately estimated rare-variant scores.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13553284/",
+          "evidence_section": "Methods / Rare variant PRS calculation"
+        }
+      ]
+    },
+    {
+      "paper_id": "P150",
+      "doi": "10.1038/s41588-024-01933-1",
+      "pmcid": "PMC11549047",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/PMC11549047.1.xml",
+      "sha256": "4c0034dab25c088fac21ec8e9ce629d76f79665046059e36bd7053bab6777f91",
+      "body_paragraphs_1_based": [
+        28,
+        74
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Inferred PRS weights for metabolic-syndrome components and latent factors from UKB-excluded GWAS.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11549047/",
+          "evidence_section": "Methods / PRS analysis"
+        }
+      ]
+    },
+    {
+      "paper_id": "P205",
+      "doi": "10.1016/j.ajhg.2026.05.006",
+      "pmcid": "PMC13504350",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504350.1/PMC13504350.1.xml",
+      "sha256": "9e7bfb3bf412cae703d63d2ab33b13889c0b295573f25858b2b57b2ee66e7ec5",
+      "body_paragraphs_1_based": [
+        40
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Used PRS-CS to adjust SNP effects for simulated GWAS data in the conventional multi-population PRS comparator pipeline, followed by independent tuning and linear combination of single-GWAS scores.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13504350/",
+          "evidence_section": "Results / Overview of multi-population GWAS PRS model"
+        }
+      ]
+    },
+    {
+      "paper_id": "R028",
+      "doi": "10.1016/j.ajhg.2024.04.020",
+      "pmcid": "PMC11179409",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11179409.1/PMC11179409.1.xml",
+      "sha256": "7c851e3011545a83e9163c0f96d1ffff8c02a4d9fb3f4ad6b80b4fc804154d63",
+      "body_paragraphs_1_based": [
+        28
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Trained polygenic scores from external GWAS.",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11179409/",
+          "evidence_section": "Material and methods / PGS browser"
+        }
+      ]
+    },
+    {
+      "paper_id": "R037",
+      "doi": "10.1038/s41586-025-09350-y",
+      "pmcid": "PMC12675292",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12675292.1/PMC12675292.1.xml",
+      "sha256": "cb9ae711fa17bd989a5c40eafdbbf58b2e01632d50bdb8f04a3cc7c0d519fa42",
+      "body_paragraphs_1_based": [
+        17,
+        43
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Estimated Bayesian shrinkage weights for single-trait polygenic scores.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12675292.1/PMC12675292.1.xml",
+          "evidence_section": "Methods / Single-trait and multitrait PRS"
+        }
+      ]
+    },
+    {
+      "paper_id": "R039",
+      "doi": "10.1038/s41586-025-09542-6",
+      "pmcid": "PMC12571882",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12571882.1/PMC12571882.1.xml",
+      "sha256": "b9c7143a1e3d25770b6d49bafb714a78f793a11a94c8beb166f7a674828de364",
+      "body_paragraphs_1_based": [
+        88
+      ],
+      "uses": [
+        {
+          "version": "1.1.0",
+          "use_summary": "Calculated scores for childhood- and later-diagnosed autism using iPSYCH GWAS.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12571882.1/PMC12571882.1.xml",
+          "evidence_section": "Methods / SPARK: association analyses / Polygenic score association analyses"
+        }
+      ]
+    },
+    {
+      "paper_id": "R040",
+      "doi": "10.1038/s41586-025-10054-6",
+      "pmcid": "PMC12999510",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12999510.1/PMC12999510.1.xml",
+      "sha256": "91a09c20ab115a8a66da78de91035c354ce7755bbcf099f5ea747b2d8ab255c2",
+      "body_paragraphs_1_based": [],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Estimated additive and interaction polygenic-score weights using the automatic shrinkage mode. The Reporting Summary (p. 1) lists PRS-CS June 4th, 2021.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12999510.1/41586_2025_10054_MOESM1_ESM.pdf",
+          "evidence_section": "Supplementary Information / Polygenic score construction"
+        }
+      ],
+      "supplement": {
+        "paper_id": "R040",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12999510.1/41586_2025_10054_MOESM1_ESM.pdf",
+        "bytes": 1812998,
+        "sha256": "279a6a3925a0f6e81da9300233e9415b26cf6e28f2e889fda8cf14607e6bc435",
+        "matched_pages": [
+          40
+        ]
+      }
+    },
+    {
+      "paper_id": "R048",
+      "doi": "10.1016/j.ajhg.2024.04.009",
+      "pmcid": "PMC11179256",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11179256.1/PMC11179256.1.xml",
+      "sha256": "78af92565097a7e1418799956235c28f67c6412c234515ef388e3f0810bfdaf2",
+      "body_paragraphs_1_based": [
+        19,
+        22,
+        36,
+        38,
+        40,
+        43,
+        50,
+        53
+      ],
+      "uses": [
+        {
+          "version": "",
+          "use_summary": "Estimates final score weights with the expanded reference blocks.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11179256.1/PMC11179256.1.xml",
+          "evidence_section": "IBD association and score estimation / body paragraph 19"
+        },
+        {
+          "version": "",
+          "use_summary": "Estimates shrinkage automatically for score construction with and without the preprocessing step.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11179256.1/PMC11179256.1.xml",
+          "evidence_section": "Cross-ancestry LD and score estimation / body paragraph 22"
+        }
+      ]
+    }
+  ]
+}
