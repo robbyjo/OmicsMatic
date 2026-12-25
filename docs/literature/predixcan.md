@@ -1,4 +1,6 @@
-# Predict gene expression from individual genotypes
+# Predict gene expression and estimate TWAS inflation
+
+[Estimate model-specific inflation](#estimate-model-specific-inflation-for-s-predixcan) from null statistics, or predict expression using the workflow below.
 
 Use `predixcan` with fitted PredictDB weights. It produces one predicted expression value per person and covered gene. Scoring runs entirely in Java. Choose the tissue, population, genome assembly and model key before running.
 
@@ -60,3 +62,65 @@ Seven synthetic samples exercise 57,815 weights across 4,732 genes. The referenc
 | Complete hard calls | 4,732 | 0 | 0 | 33,124 | 0 |
 
 The largest observed absolute difference across 98,765 finite values was zero. The verifier uses absolute and relative tolerances of 1e-12. All 159 missing values agreed. This comparison tests the fitted-weight calculation with synthetic inputs. It does not establish predictive accuracy in a study population.
+
+## Estimate model-specific inflation for S-PrediXcan
+
+Use `predixcan estimate-phi` with **null squared Z statistics** for one model and tissue. Predicting expression alone does not estimate inflation. Choose the estimator before preparing files. Both run locally in Java. No R installation or upstream download is required for analysis.
+
+| Method | What to supply | Reported φ for each gene |
+|---|---|---|
+| `grid` | Means or replicate files across sample sizes N and simulated heritabilities h² | max(0, slope + slope SE) |
+| `job` | Replicate statistics at one N and h² | max(0, (mean − 1 + 2s) / (N h²)) |
+
+The [R024 article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13087401/) describes an unweighted regression of the mean squared Z on N times h². The [authors’ guide](https://github.com/hakyimlab/twas-inflation/wiki/Estimating-phi-for-variance-control-method) fits a free intercept and floors the adjusted slope at zero. Its example settings differ from the paper. The paper used 1,000 simulations at each of 35 combinations of N (2,000, 6,000, 10,000, 14,000, 16,000, 18,000 and 20,000) and h² (0, 0.25, 0.5, 0.75 and 1). Each combination contributes one mean, even if replicate counts differ. The usual residual degrees of freedom are the number of settings minus two.
+
+The [single-setting job](https://github.com/hakyimlab/twas-inflation/blob/9a1577e6a802978cce7952847d76d7f981c318c6/submission/predixcan_n-and-p-null_pred.slurm) runs [est_phi.R](https://github.com/hakyimlab/twas-inflation/blob/9a1577e6a802978cce7952847d76d7f981c318c6/code/est_phi.R). For r replicates, the script uses s = sample SD / √(r − 1). The script sets reported `chi_se` to zero whenever φ is zero, including when replicate values vary.
+
+### Files and commands
+
+Use plain UTF-8 TSV with literal tabs and unquoted fields. Gzip files may end in `.gz`, `.bgz` or `.bgzf`. A replicate file starts with unique gene IDs, one per column, in the same order for every file. There is no row ID. Each subsequent line is one null replicate. Provide at least two per file. Check that values are finite and nonnegative. Signed scores, observed association statistics and P values are inappropriate inputs.
+
+```tsv
+G1.1	G2.2
+6	0.25
+7	0.50
+8	0.75
+```
+
+For the grid, supply a settings file with header `sample_size`, `h2`, `path`. Paths can be absolute or relative to that file. Give a different file for each distinct setting. Use at least three settings and at least two distinct products of N and h². Use positive integer N and simulation h² from 0 to 1. The single-setting job requires h² above zero.
+
+```tsv
+sample_size	h2	path
+2000	0	null-2000-0.tsv.gz
+6000	0.5	null-6000-05.tsv.gz
+10000	1	null-10000-1.tsv.gz
+```
+
+For precomputed means use `--grid`. Replace the path column with one column per gene, preserving literal IDs. The output flags unknown replicate counts. The following commands illustrate separate runs. Use an unused destination and a closed input database without an existing φ column.
+
+```sh
+java -jar omicsmatic.jar predixcan estimate-phi --method grid --grid-files settings.tsv --model original.db --out grid-calibration
+java -jar omicsmatic.jar predixcan estimate-phi --method grid --grid means.tsv --out grid-estimates
+java -jar omicsmatic.jar predixcan estimate-phi --method job --sample-size 100000 --h2 0.9 --chi-table null.tsv.gz --model original.db --out job-calibration
+```
+
+### Check the output before use
+
+1. Inspect `settings.tsv` for counts, N, h², products and input checksums. Review the input hashes in `manifest.yaml`. Check the simulation population and model provenance separately.
+2. Read `phi.tsv` for every input gene, including estimates absent from the database. It includes the fitted intercept, signed slope and its SE for the grid, or the mean and reported SE for the job. Replicate counts are totals over settings. Inapplicable or unknown fields use `NA`. The Java reader keeps underscores literally and warns because the R job splits names on underscores.
+3. With `--model`, review `matches.tsv`. The new `model.db` contains only `extra` and `weights` plus the four job indexes. It appends φ to exactly matched annotations, omits unmatched annotations and retains all weights, even for missing annotations. Supply unique text keys in `extra.gene` and weight columns `gene` and `varID`. Check your downstream allele and model schema separately. Additional tables and constraints are outside this export. The original database stays unchanged.
+4. For MetaXcan tag 0.8.1, select the new model and `source-phi` calibration. Supply the **target GWAS** sample size and heritability. The downstream correction divides the raw Z by the square root of 1 + φ N h². Check every required gene has a factor. Never fill missing factors with zero.
+
+**Exit 3 skips analysis.** Restore missing inputs, resolve a model with no overlapping gene IDs, or install a complete platform-compatible JAR with a writable executable temporary directory for SQLite. **Exit 2 means an error.** Correct malformed tables or options. For a database with a journal or WAL, export a closed standalone copy using SQLite. Preserve live sidecars. Read stderr and `WARNINGS.md` when available and retry in a fresh directory. Review warnings even on success.
+
+### Reproduce the checks
+
+[Recorded comparisons](predixcan/PHI-RESULTS.json) separate synthetic controls from the [published model](https://uchicago.box.com/s/w0nzszuvuwcsznvo8x4c15o4hujqrwm7/file/1698223674379) and [Table S2](https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/mmc3.xlsx). The 660 published pairs of quantiles and means fall within the range allowed by the 7,247 model factors, assuming matched gene sets. Three negative reported heritabilities produce increases. Three other estimates exceed one. The audit retains all six values as published. These aggregate bounds cannot recover the missing null replicates, individual gene corrections or participant-level results.
+
+Use Python 3.11+ from the repository root. For the first check, supply the unmodified linked R script from the indicated commit and install the R packages listed in [reference_phi.R](../../tools/literature/predixcan/reference_phi.R). The second uses a synthetic model with 7,247 columns. The third checks SHA-256 before reading the two public files in memory and requires SQLite deserialization support. Replace `--download` with `--model en_Whole_Blood.db --table mmc3.xlsx` for offline use.
+
+```sh
+python tools/literature/predixcan/verify_phi.py --jar omicsmatic.jar --upstream est_phi.R --out comparison
+python tools/literature/predixcan/scale_phi.py --jar omicsmatic.jar --out width-check
+python tools/literature/predixcan/check_r024.py --download --out published.json
+```

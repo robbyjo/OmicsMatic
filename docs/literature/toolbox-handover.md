@@ -1,5 +1,6 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Estimate TWAS inflation](predixcan.md#estimate-model-specific-inflation-for-s-predixcan) from null squared statistics for R024. Choose the paper’s grid or the authors’ separate single-setting job. Check gene matches before supplying a new model to MetaXcan.
 [Scan multiple quantitative traits](plink-quantitative.md) with native PLINK models. Choose whether to rank the original trait or adjusted residuals, and specify each predictor set. Check withheld tests before pooled FDR correction.
 [Plot model coefficients](jtools.md) with the new native `jtools plot-summs` command. Check the model scale, reference categories and selected terms. The P137 profiles require mean coefficients and standard errors.
 [Test weighted group effects](group-effects.md) with `r-stats group-anova` or check published coefficients with `r-stats group-summary`. See the R033 comparison before choosing sample counts.

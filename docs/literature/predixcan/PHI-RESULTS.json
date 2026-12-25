@@ -1,0 +1,174 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "R024"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "f8b920bd30a5f1a3403906a3d2a1f4658638836652e0a9ee60d8998845e9970d",
+    "cumulative": "5aa36a0606a3514cc27d76c1d6c26d29cf5607c8cc16b44886fbce3fe5eb67ea"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1254,
+  "catalog_python_tests_per_checkout": 109,
+  "invocations_per_package": 4,
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/predixcan/verify_phi.py": "304e73e45b0751526ec8b00caad3e761a61c12401fc7383c070ffc79dc1485ea",
+      "tools/literature/predixcan/check_r024.py": "c84acee85685b5cb2b5ab9c1687a7ea5ca790efe0ba1937dbba7eff882cb1cfd",
+      "tools/literature/predixcan/reference_phi.R": "c572d99e09c574167dd07862529d7b6571ccee0ab35cf7c62ea0f56eee35ce33",
+      "tools/literature/predixcan/scale_phi.py": "12d9f6c66eaefd747558ce892752d18fac19d753a11d262c8f0c0df86ea50598"
+    },
+    "articles": {
+      "R024": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/PMC13087401.1.xml",
+        "name": "R024.xml",
+        "sha256": "ba3a7587bdcc50af25ce82b04bb45df047ba75e94b73f73e2a469d7933f167f8",
+        "bytes": 154251,
+        "checked_sources": [],
+        "resolved_metadata": true,
+        "pmcid": "PMC13087401"
+      }
+    },
+    "upstream": {
+      "est_phi.R": {
+        "url": "https://raw.githubusercontent.com/hakyimlab/twas-inflation/9a1577e6a802978cce7952847d76d7f981c318c6/code/est_phi.R",
+        "name": "est_phi.R",
+        "sha256": "13e7188a65a82dbe09de28bd9d58cab3656fdd63585d337706bbce0b375352a9",
+        "bytes": 2455
+      },
+      "pred.slurm": {
+        "url": "https://raw.githubusercontent.com/hakyimlab/twas-inflation/9a1577e6a802978cce7952847d76d7f981c318c6/submission/predixcan_n-and-p-null_pred.slurm",
+        "name": "pred.slurm",
+        "sha256": "bfcfb17038cae7f6e752aa723ba010e7f80bec93dd9801d455cb3ff333fce7a1",
+        "bytes": 2476
+      },
+      "null_sims.R": {
+        "url": "https://raw.githubusercontent.com/hakyimlab/twas-inflation/9a1577e6a802978cce7952847d76d7f981c318c6/code/polygenic_null_sims.R",
+        "name": "null_sims.R",
+        "sha256": "6c24353273bb48865bec57e29937db336012346a49e70e0dedfe17a08e568906",
+        "bytes": 6241
+      },
+      "wiki.md": {
+        "url": "https://github.com/hakyimlab/twas-inflation/wiki/Estimating-phi-for-variance-control-method",
+        "sha256": "f7108f92d0f437793240d04d4df390edfcedc79443b1f5e267dc27d645e39932"
+      }
+    }
+  },
+  "verifier_sha256": "304e73e45b0751526ec8b00caad3e761a61c12401fc7383c070ffc79dc1485ea",
+  "comparisons": {
+    "absolute_tolerance": 1e-14,
+    "est_phi_sha256": "13e7188a65a82dbe09de28bd9d58cab3656fdd63585d337706bbce0b375352a9",
+    "genes": 4,
+    "grid": {
+      "max_absolute_error": {
+        "intercept": 8.881784197001252e-16,
+        "model_phi": 5.421010862427522e-20,
+        "phi": 5.421010862427522e-20,
+        "slope": 8.131516293641283e-20,
+        "slope_se": 1.2387856853594142e-20
+      },
+      "model_phi": {
+        "A.1": 9.911657485979718e-05,
+        "B.2": 0.0,
+        "C.3": 2.5019557304071793e-05
+      },
+      "settings": 35
+    },
+    "indexes": 4,
+    "job": {
+      "h2": 0.9,
+      "max_absolute_error": {
+        "chi_se": 4.163336342344337e-17,
+        "mean_chi": 3.552713678800501e-15,
+        "model_phi": 4.0657581468206416e-20,
+        "phi": 4.0657581468206416e-20,
+        "upstream_phi": 4.0657581468206416e-20
+      },
+      "model_phi": {
+        "A.1": 4.6475076126659363e-05,
+        "B.2": 0.0,
+        "C.3": 2.9095396196743594e-07
+      },
+      "sample_size": 100000
+    },
+    "matched": 3,
+    "relative_tolerance": 1e-12,
+    "replicates_per_setting": 1000,
+    "scope": "R024 simulated squared Z statistics, no cohort data",
+    "versions": {
+      "DBI": "1.4.0",
+      "R": "R version 4.6.1 (2026-06-24 ucrt)",
+      "RSQLite": "3.54.1",
+      "data.table": "1.18.6.1",
+      "dplyr": "1.2.1",
+      "optparse": "1.9.1",
+      "tidyr": "1.3.2",
+      "tidyverse": "2.0.0"
+    },
+    "weights": 5
+  },
+  "public_summary": {
+    "consistency": {
+      "calibrated_over_uncalibrated": "1 / (1 + N * h2 * phi) per gene",
+      "scope": "Necessary consistency check for five quantiles and the mean on matching gene sets. Cannot reproduce individual corrections or estimate phi from these summaries.",
+      "statistic": "Z^2",
+      "summary_pairs_within_bounds": 660,
+      "traits_with_all_summaries_decreased": 107,
+      "traits_with_all_summaries_increased": 3,
+      "traits_with_full_gene_count": 74
+    },
+    "sources": {
+      "en_Whole_Blood.db": {
+        "bytes": 38535168,
+        "sha256": "70af800f48c0b8086c828ddca7ed89b8c47d11962e8f64e81b536028e3bd45fc",
+        "url": "https://uchicago.box.com/index.php?rm=box_download_shared_file&shared_name=w0nzszuvuwcsznvo8x4c15o4hujqrwm7&file_id=f_1698223674379"
+      },
+      "mmc3.xlsx": {
+        "bytes": 29861,
+        "sha256": "01b8b515e8f764e0b30ac19588fa258033bd6e21b7183bb8e9f074f6f5055100",
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/mmc3.xlsx"
+      }
+    },
+    "study": "https://doi.org/10.1016/j.ajhg.2025.12.014",
+    "table_s2": {
+      "abs_tolerance": 2e-11,
+      "genes_range": [
+        7088,
+        7247
+      ],
+      "h2_above_one": 3,
+      "h2_below_zero": 3,
+      "h2_range": [
+        -0.0015,
+        1.4569
+      ],
+      "max_abs_nh2_error": 1.4551915228366852e-11,
+      "sample_size_range": [
+        6974,
+        337119
+      ],
+      "traits": 110
+    },
+    "whole_blood": {
+      "genes": 7247,
+      "phi_max": 0.0005794372179901847,
+      "phi_mean": 2.955953544651571e-05,
+      "phi_min": 5.304518167749876e-07
+    }
+  },
+  "scale": {
+    "synthetic_genes": 7247,
+    "heap_mib": 256,
+    "job_replicates": 1000,
+    "mean_settings": 35,
+    "job_max_absolute_error": 0.0,
+    "grid_max_absolute_error": 2.710505431213761e-20
+  },
+  "workflow": "MetaXcan tag 0.8.1 raw and source-phi calibrated Z and P values for the two fixture genes, followed by saved analysis verification.",
+  "warnings": [
+    "Only simulated null estimates and a small independent model fixture were checked end to end. The original participant data and per-gene null replicates were unavailable.",
+    "Table S2 provides aggregate checks only. Six published heritability estimates fall outside the simulation range. No estimate was clipped in that audit.",
+    "Some R packages were built under 4.6.2 and raised version warnings under R 4.6.1. All reference checks passed."
+  ]
+}

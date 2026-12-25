@@ -24,6 +24,10 @@ final class PredixcanCli {
               --skip-palindromic true  Drop strand-ambiguous variants before scoring.
               Read WARNINGS.md, variants.tsv and coverage.tsv before using predictions.tsv.
               Missing inputs or no overlap skip with exit 3. Invalid inputs fail with exit 2.
+            predixcan estimate-phi --method job --chi-table Z2.tsv --sample-size N --h2 H [--model INPUT.db] --out NEW
+            predixcan estimate-phi --method grid (--grid-files SETTINGS.tsv | --grid MEANS.tsv) [--model INPUT.db] --out NEW
+              Use null squared statistics only. Each column identifies a gene. See phi.tsv before using model.db.
+              The job uses one setting and two SEs. The grid fits a slope plus one SE across settings.
               See docs/literature/predixcan.md for dosage layout, sample order and study limits.
             """;
 
@@ -33,6 +37,8 @@ final class PredixcanCli {
             return 0;
         }
         try {
+            if (args[0].equals("estimate-phi"))
+                return PredixcanPhi.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             var opts = options(args, Set.of("model", "schema", "key", "genes", "dosage", "samples", "vcf",
                     "vcf-list", "mode", "match", "bgen", "sample", "use-rsid", "skip-palindromic", "out"));
             return VariantScoreAnalysis.execute("PrediXcan", "predict", opts, out, err,
