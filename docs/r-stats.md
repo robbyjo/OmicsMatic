@@ -1,6 +1,8 @@
 # R stats for omics and GWAS
 
-Use `r-stats` to fit a model to a prepared table, test an association, or combine and adjust results. Commands ending in `-original` call the selected R installation. The remaining commands run in Java. The December 15 catalog has 63 R stats observations across 40 papers. Some sources list several packages without identifying the function used. [Search the catalog by tool ID `review-r-stats`](literature/catalog-20261215/tool-uses.tsv)
+Use `r-stats` to fit a model to a prepared table, test an association, or combine and adjust results. Commands ending in `-original` call the selected R installation. The remaining commands run in Java. The December 24 catalog has 61 R stats observations across 39 papers. Some sources list several packages without identifying the function used. [Search the catalog by tool ID `review-r-stats`](literature/catalog-20261224-r2/tool-uses.tsv)
+
+[Test paired values or screen a matrix](literature/r-correlation.md) with `r-stats cor`. Use `--group` to separate comparisons and `--screen-id` to compare one feature with every column. The output records the observations used, missing pairs and the test applied.
 
 [Run exact binomial tests in Java](literature/binomial-enrichment.md) for aggregate counts. Check one-sided and two-sided GWAS comparisons, published values and declared testing families.
 

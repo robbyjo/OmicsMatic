@@ -441,6 +441,8 @@ The remaining notes describe the previous catalog. Use `--snapshot 20261220` to 
 
 **More than two categories?** [Run an exact Fisher test](fisher-tables.md) with every observed cell, including zeros. R006 Table 8 uses different observed group sizes for the two tests.
 
+[Run Pearson or Spearman tests](r-correlation.md) on paired measurements or screen a matrix against one column with `r-stats cor`. Use `--exact false` for P087's ordinal fibrosis comparison. Check group sizes, omitted pairs and the reported inference method.
+
 [Calculate detection-weighted colocalization fractions](coloc-mspa.md) with `coloc-signals mspa`. For P097 check the peptide denominator in Tables 8 and 10 separately from the Tarkin and QMDiab replication calls in Table 2.
 
 **Only PP3 and PP4 available?** [Review reported colocalization probabilities](coloc-reported.md) without filling in missing hypotheses. R035 uses separate decisions for plasma proteins and primary tissues. Check allele order before interpreting effect directions.
@@ -857,7 +859,7 @@ All 901 qualified labels in the 20 December snapshot link to implementation sour
 
 GeneOverlap now implements pairwise and matrix comparisons plus an adapter to the original Bioconductor package. The three papers report different levels of detail about version and background. [Command and warnings](../geneoverlap.md) · [Comparison with upstream](geneoverlap/QUALIFICATION.md)
 
-R stats now has a public command for the 40-paper catalog label. The native group comparison fits Gaussian common-mean and group-specific models with optional prior weights. Specify the ANOVA test and dispersion when comparing historical results. [R stats commands](../r-stats.md) · [Diabetes GWAS](https://doi.org/10.1038/s41586-024-07019-6)
+The December 24 catalog records 61 R stats observations across 39 papers. The native group comparison fits Gaussian common-mean and group-specific models with optional prior weights. Specify the ANOVA test and dispersion when comparing historical results. [R stats commands](../r-stats.md) · [Diabetes GWAS](https://doi.org/10.1038/s41586-024-07019-6)
 
 GRNBoost2 now ranks expression-based TF–target links with the original Arboreto 0.1.6 package. It accepts dense and sparse expression matrices and runs independently of downstream motif pruning. [Installation, warnings and examples](../grnboost2.md) · [Settings from all four studies](grnboost2/STUDIES.md)
 

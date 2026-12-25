@@ -1,0 +1,137 @@
+{
+  "profile": "R stats Pearson and Spearman inference, grouped comparisons and P087 array screening",
+  "reference": {
+    "name": "stats::cor.test and stats::cor",
+    "R": "4.6.1",
+    "python": "Python 3.13.13",
+    "limma": {
+      "url": "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/limma_3.68.5.zip",
+      "bytes": 2963554,
+      "sha256": "8feaaf7819b8d9fc88375f8dc07bff5d7160249260644e9f283a1c22f345f4e9",
+      "prior_version": "3.68.1",
+      "version": "3.68.5"
+    },
+    "statmod": "1.5.2",
+    "estimator": "69 paired synthetic checks plus two full Pearson screens of the reconstructed P087 matrix"
+  },
+  "study_inputs": [
+    {
+      "file": "author-code.zip",
+      "source": "https://zenodo.org/api/records/21997255/files/olr1-paper-RamachandranOLR1_V3.zip/content",
+      "bytes": 1803514,
+      "sha256": "5834a9c9c94f466df06c64f4403cfdfd74e31e6414f4aad20d79946dcc739125"
+    },
+    {
+      "file": "GSE47189-GPL6947_series_matrix.txt.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE47nnn/GSE47189/matrix/GSE47189-GPL6947_series_matrix.txt.gz",
+      "bytes": 53716827,
+      "sha256": "56a1069eea179d40bda115c92bfde3fd3223e26e46675e852e2f2e359afcf50a"
+    },
+    {
+      "file": "GPL6947.annot.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6947/annot/GPL6947.annot.gz",
+      "bytes": 6956785,
+      "sha256": "244c4ef6394abd8c87309318f3f27e9e63c45d2d1c3e89303818f1f63a290824"
+    }
+  ],
+  "population": "GSE47189 GPL6947. Normalize 47463 probes across 384 arrays. Retain 314 monocyte or macrophage samples. Pool maximum expression by symbol and median by condition. Use 67 conditions for both markers.",
+  "caveat": "Reference values are recomputed from a shared reconstruction. Original study correlation exports and paired fibrosis measurements were unavailable. The original P010 and R002 cohorts were not rerun.",
+  "papers": [
+    {
+      "id": "P087",
+      "pmcid": "PMC13649586",
+      "doi": "10.1038/s41588-026-02774-w",
+      "xml_sha256": "ad689cc22b754f0e5012a66ea6df117a87aea8dbdfc1bae79667732d952caafe",
+      "matching_paragraphs": 11
+    },
+    {
+      "id": "R002",
+      "pmcid": "PMC11387194",
+      "doi": "10.1038/s41588-024-01872-x",
+      "xml_sha256": "6538e49981e6ce06f74e2458b65bef6dea091283e3ffb314ec8941fdb24abfa7",
+      "matching_paragraphs": 19
+    },
+    {
+      "id": "P010",
+      "pmcid": "PMC12893904",
+      "doi": "10.1038/s41586-025-09873-4",
+      "xml_sha256": "62fd9528e3787d24540f52ceed420bc03837a9537193cd1d8a1784141be7a539",
+      "matching_paragraphs": 8
+    }
+  ],
+  "r_stats_catalog_papers": 39,
+  "r_stats_catalog_uses": 61,
+  "identical_tables": 8,
+  "guide_example_identical": true,
+  "preparation_sha256": "d0b8354509067695e3bfd3a1abdede6261d59371b410f01ebbc03539b4637f8c",
+  "differential_checker_sha256": "0e48cc6050b59d2589299845bd49362fc803fb27380db0fcc7c3cb945c950f11",
+  "checker_sha256": "542f528f56e0c622ffdd0774e84f74820237d99b6037d12210a6c1e6e894f16e",
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/RStatsCli.java": "98e5057e44d4113c98405670ff61c6e7628d4dfcebdefbbd6999fce360b85af1",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "4b038088e3325b3260b80034dc0793eeedb1587e1f45dcdfc9a9346cbea058d0",
+    "src/main/java/org/jlinalg/cli/RStatsCorrelation.java": "65fb1ba6b060192cf051a8ddc1411a032fc74e0d601fdcf4bfff574ed8145d3d",
+    "src/main/java/org/jlinalg/stats/RCorrelation.java": "9b8a2992c5aadb1f347966caf4dd5f4f7f6276a9f40c4d0bf311416dc71d3920"
+  },
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/stats/RCorrelationTest.java": "8c9bdc9a1dac46da4f83647b6a008c29df5d0a0f2be5c55f3b90fbf661b31378",
+    "src/test/java/org/jlinalg/cli/RStatsCorrelationTest.java": "e880d6824859282dbbc762641ea61016a313dfc6c90c24dadb03da040136f2cd",
+    "src/test/java/org/jlinalg/cli/ScipyCorrelationTest.java": "1b02e149f47e65dac1718ef9159a8dfb3f7babf2e84f5a3a4a7a11375cac3753",
+    "src/test/java/org/jlinalg/cli/ScipyStatsTestCliTest.java": "b0616a537ab774f69c88acc4e593cf62bd83770f920510325bc653923d8c8934",
+    "src/test/java/org/jlinalg/cli/RStatsEnrichmentTest.java": "2fbabf787171d26f07f96c48d75a520ac78da30160da0733e6168c59fd738f9c",
+    "src/test/java/org/jlinalg/cli/RStatsFactorTest.java": "b3f4a272a3f49a250188d6a076c0628ebd51a120a37b3db02b9f79f162aa3c27",
+    "src/test/java/org/jlinalg/cli/RStatsGroupAnovaCliTest.java": "ec57f3b7651fed9ded3da9cd5595e79b5c106cd4381206c25d7ae040cba0ed63",
+    "src/test/java/org/jlinalg/cli/RStatsGroupModelTest.java": "b1fceed1693ed7161f31acc8e5c74dcac28860fd9709fc7c79cb8a8fdfcdb9fc",
+    "src/test/java/org/jlinalg/cli/RStatsNativeTest.java": "5e04bd245265ffafb99de959a1d6563151b25b74c252b916ae9994dad654b1f6",
+    "src/test/java/org/jlinalg/cli/RStatsOriginalTest.java": "cf103e51dd3f04069410c36d9c31cbb9ee67ad35c40f8a4025bc367ed38a7055",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 517,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "55fb713ee1f6c8bc141d06b3a2a98abd64bce79f17e6141867f87f95298888c9",
+    "cumulative": "88beefd2de19043fc2ba9e3ab213c827e6980000f70fda06e92c3eb8350a67a6"
+  },
+  "matched_between_packages": true,
+  "independent_checks": {
+    "synthetic": {
+      "R": "4.6.1",
+      "calls": 6,
+      "rows": 69,
+      "checked_fields": 339,
+      "extreme_t_sign_checks": 6,
+      "R_tied_fallbacks": 2,
+      "max_abs_error": {
+        "estimate": 2.220446049250313e-16,
+        "statistic": 2.842170943040401e-14,
+        "p": 3.3306690738754696e-16,
+        "lower": 7.771561172376096e-16,
+        "upper": 6.522560269672795e-16
+      }
+    },
+    "public_expression": {
+      "conditions": 67,
+      "genes": 19262,
+      "reference_sha256": "74d21f1a3f2fa2d797d94cbe6bf952a5f422c7bfe8f82f721fcadf301b973f52",
+      "author_script_sha256": "70789af1b8d94eb99fae29e8ab4d8761b7d1e675eea6b6afb32b8e2d33190ef4",
+      "targets": {
+        "OLR1": {
+          "coefficients": 19262,
+          "max_absolute_error": 2.220446049250313e-16,
+          "self_correlation": 1.0
+        },
+        "GPNMB": {
+          "coefficients": 19262,
+          "max_absolute_error": 2.220446049250313e-16,
+          "self_correlation": 1.0
+        }
+      }
+    },
+    "exit_codes": {
+      "missing": 3,
+      "partial": 2
+    }
+  }
+}

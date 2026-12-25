@@ -551,7 +551,9 @@ final class OmicsCatalogCli {
             case "genomicsem" -> "Use genomicsem-prep or genomicsem-tools with qualified R inputs. "
                     + "For genetic parallel analysis use study-stats genetic-parallel with S_Stand and V_Stand. "
                     + "P150 used factor spectra. Skip FA without psych and Matrix. See genetic-parallel.md.";
-            case "review-r-stats" -> "Use r-stats --help for supported original workflows. "
+            case "review-r-stats" -> "Use r-stats cor for native Pearson and Spearman tests by group. "
+                    + "P087 used --method spearman --exact false. See r-correlation.md. "
+                    + "Use r-stats --help for supported original workflows. "
                     + "For R010 joint Gaussian models see study-stats joint-leads and joint-leads.md. "
                     + "For exact aggregate count tests use study-stats binomial. See binomial-enrichment.md "
                     + "for direction concordance and the P144 correction discrepancy.";

@@ -15,12 +15,14 @@ final class RStatsCli {
             out.print(RStatsGroupAnova.HELP);
             out.print(RStatsEnrichment.HELP);
             out.print(RStatsExplore.HELP);
+            out.print(RStatsCorrelation.HELP);
             out.print(RStatsFactor.HELP);
             return 0;
         }
         String operation = args[0];
         var accepted = switch (operation) {
             case "regression-original","fisher-original","contingency-original","ivw-original" -> RStatsOriginal.OPTIONS;
+            case "cor" -> RStatsCorrelation.OPTIONS;
             case "factor" -> RStatsFactor.OPTIONS;
             case "pool-folds" -> RStatsNative.OPTIONS;
             case "group-anova" -> RStatsGroupAnova.OPTIONS;
@@ -38,6 +40,7 @@ final class RStatsCli {
                 switch (operation) {
                     case "regression-original","fisher-original","contingency-original","ivw-original" ->
                             RStatsOriginal.run(operation,opts,dir,manifest,warnings);
+                    case "cor" -> RStatsCorrelation.run(opts,dir,manifest,warnings);
                     case "factor" -> RStatsFactor.run(opts,dir,manifest,warnings);
                     case "pool-folds" -> RStatsNative.run(opts,dir,manifest,warnings);
                     case "group-anova" -> RStatsGroupAnova.run(opts,dir,manifest,warnings);
