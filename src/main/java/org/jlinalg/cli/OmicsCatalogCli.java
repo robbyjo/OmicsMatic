@@ -579,7 +579,9 @@ final class OmicsCatalogCli {
             case "hail" -> "For eligible inputs, check the Hail runtime and supported operations. See docs/literature/HAIL_WORKFLOWS.md. "
                     + "For P191 after liftover and external raw scoring, use prs-validation calibrate with separate "
                     + "AoUPRS sums and supplied ancestry PCs. See docs/literature/prs-calibration.md.";
-            case "plink2" -> ADC + "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
+            case "plink2" -> ADC + "For P097 use plink-tools --task make-bed to import VCF hard calls before QC. "
+                    + "See docs/literature/plink-make-bed.md. "
+                    + "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
                     + "For P249 review the chromosome 1 panel. For P191 use --algorithm approx --components 20 "
                     + "with --pca-missing mean, a declared seed and an explicit residual limit. Check panel size "
                     + "and confirm the pruning window. See docs/literature/plink-approx-pca.md. "
@@ -620,6 +622,7 @@ final class OmicsCatalogCli {
                     + "For R047 and R009 use plink-tools --task prune --engine native --maf 0.01 with a selected founder roster. "
                     + "For P116 use --maf-gt 0.005. Check docs/literature/plink-maf-prune.md before choosing pair order. "
                     + "For R036 and R047 convert BED sets with plink-tools --task vcf. See docs/literature/plink-vcf.md. "
+                    + "Prepare autosomal GT panels with plink-tools --task make-bed before QC, PCA or LD. "
                     + "For P200, see docs/literature/gwas-groups.md for two-stage clumping and singleton checks. "
                     + "For P244 use plink-clump --gleanr-studies with the full study roster and GRCh37 panel. "
                     + "P is a ranking score in this mode. See docs/literature/plink-gleanr.md. "

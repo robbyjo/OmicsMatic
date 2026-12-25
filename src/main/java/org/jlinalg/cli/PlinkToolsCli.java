@@ -30,7 +30,7 @@ final class PlinkToolsCli {
     static int run(String[] args,PrintStream output,PrintStream error) {
         // This dispatcher precedes the application's optional log writer.
         args = java.util.Arrays.stream(args).filter(a -> !a.equals("--no-log") && !a.equals("--no-config")).toArray(String[]::new);
-        if (args.length==1 && args[0].equals("--help")) { output.println(help()+"\n"+PlinkQcCli.help()+"\n"+PlinkPruneCli.help()+"\n"+PlinkPcaCli.help()+"\n"+PlinkRohCli.HELP+"\n"+PlinkLdCli.HELP+"\n"+PlinkDosageCli.HELP+"\n"+PlinkProfile.HELP+"\n"+PlinkScore2.HELP+"\n"+PlinkBlocksCli.HELP+"\n"+PlinkHet.HELP+"\n"+PlinkSexCheckCli.HELP+"\n"+PlinkKing.HELP+"\n"+PlinkGenome.HELP+"\n"+PlinkModelFisher.HELP+"\n"+PlinkCnvGenes.HELP+"\n"+PlinkStrata.HELP+"\n"+PlinkQuantitative.HELP+"\n"+PlinkVcf.HELP);return 0; }
+        if (args.length==1 && args[0].equals("--help")) { output.println(help()+"\n"+PlinkQcCli.help()+"\n"+PlinkPruneCli.help()+"\n"+PlinkPcaCli.help()+"\n"+PlinkRohCli.HELP+"\n"+PlinkLdCli.HELP+"\n"+PlinkDosageCli.HELP+"\n"+PlinkProfile.HELP+"\n"+PlinkScore2.HELP+"\n"+PlinkBlocksCli.HELP+"\n"+PlinkHet.HELP+"\n"+PlinkSexCheckCli.HELP+"\n"+PlinkKing.HELP+"\n"+PlinkGenome.HELP+"\n"+PlinkModelFisher.HELP+"\n"+PlinkCnvGenes.HELP+"\n"+PlinkStrata.HELP+"\n"+PlinkQuantitative.HELP+"\n"+PlinkVcf.HELP+"\n"+PlinkMakeBed.HELP);return 0; }
         if (args.length == 3 && args[0].equals("--task") && args[1].equals("roh") && args[2].equals("--help")) {
             output.print(PlinkRohCli.HELP);
             return 0;
@@ -90,6 +90,10 @@ final class PlinkToolsCli {
             output.println(help() + "\n" + PlinkStrata.HELP);
             return 0;
         }
+        if (args.length == 3 && args[0].equals("--task") && args[1].equals("make-bed") && args[2].equals("--help")) {
+            output.print(PlinkMakeBed.HELP);
+            return 0;
+        }
         if (args.length == 3 && args[0].equals("--task") && args[1].equals("vcf") && args[2].equals("--help")) {
             output.print(PlinkVcf.HELP);
             return 0;
@@ -123,6 +127,7 @@ final class PlinkToolsCli {
                 if (args[i].equals("--task") && args[i + 1].equals("roh")) roh = true;
             }
             var parsed=parse(args);var options=parsed.options();
+            if ("make-bed".equals(options.get("task"))) return PlinkMakeBed.run(parsed, output, error);
             if ("vcf".equals(options.get("task"))) return PlinkVcf.run(parsed, output, error);
             if ("quantitative".equals(options.get("task"))) return PlinkQuantitative.run(parsed, output, error);
             if ("glm".equals(options.get("task")) && "native".equals(options.get("engine")))
@@ -142,7 +147,7 @@ final class PlinkToolsCli {
             if (roh) return PlinkRohCli.run(parsed, output, error);
             if("qc".equals(options.get("task")))return PlinkQcCli.run(parsed,output,error);if("prune".equals(options.get("task")))return PlinkPruneCli.run(parsed,output,error);if("pca".equals(options.get("task")))return PlinkPcaCli.run(parsed,output,error);validateOptions(options,GLM_ALLOWED);required(options,"out");
             required(options,"bfile");required(options,"cohort");
-            if (!required(options,"task").equals("glm")) throw new IllegalArgumentException("--task must be glm, quantitative, vcf, qc, prune, pca, roh, ld, score, score2, blocks, het, check-sex, king, genome, model-fisher, cnv-genes or dosage");
+            if (!required(options,"task").equals("glm")) throw new IllegalArgumentException("--task must be glm, quantitative, vcf, make-bed, qc, prune, pca, roh, ld, score, score2, blocks, het, check-sex, king, genome, model-fisher, cnv-genes or dosage");
             String engine=required(options,"engine"),model=required(options,"model"),missing=required(options,"missing"),build=required(options,"genome-build");
             if (!Set.of("plink1","plink2").contains(engine) || !Set.of("linear","logistic","firth","firth-fallback").contains(model)) throw new IllegalArgumentException("Declare plink1|plink2 and linear|logistic|firth|firth-fallback");
             if (engine.equals("plink1") && (model.equals("firth") || model.equals("firth-fallback"))) throw new IllegalArgumentException("Original PLINK1 does not support this Firth workflow; select plink2 explicitly");
@@ -245,6 +250,10 @@ final class PlinkToolsCli {
             if (code[0]!=0) error.println("ORIGINAL PLINK ASSOCIATION "+(code[0]==3?"SKIPPED":"FAILED")+": see "+Path.of(options.get("out")).resolve("WARNINGS.md")+" for cause and required action.");
             else { output.println("Original PLINK association completed: "+options.get("out"));if (warned[0]) error.println("ORIGINAL PLINK ASSOCIATION WARNINGS: review "+Path.of(options.get("out")).resolve("WARNINGS.md")+" before downstream use."); }return code[0];
         } catch (Exception failure) {
+            if (java.util.Arrays.asList(args).contains("make-bed")) {
+                error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task make-bed --help.");
+                return 2;
+            }
             if (java.util.Arrays.asList(args).contains("vcf")) {
                 error.println("FAIL2. " + failure.getMessage() + ". Review plink-tools --task vcf --help.");
                 return 2;
@@ -334,6 +343,7 @@ final class PlinkToolsCli {
         allowed.addAll(PlinkStrata.ALLOWED);
         allowed.addAll(PlinkQuantitative.ALLOWED);
         allowed.addAll(PlinkVcf.ALLOWED);
+        allowed.addAll(PlinkMakeBed.ALLOWED);
         var direct=options(args,allowed);if (!direct.containsKey("options-file")) return new Parsed(direct,null);Path path=Path.of(direct.get("options-file"));if (!Files.isRegularFile(path) || Files.size(path)>1048576) throw new IOException("Require a UTF-8 options JSON file <=1MiB");
         byte[] raw;try (var stream=Files.newInputStream(path)) { raw=stream.readNBytes(1048577); }if (raw.length>1048576) throw new IOException("Options JSON grew beyond1MiB");
         String digest=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(raw));

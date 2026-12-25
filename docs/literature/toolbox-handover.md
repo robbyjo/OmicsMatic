@@ -8,6 +8,8 @@
 
 [Find related commands and their scope](catalog-families.md) with `omics-catalog search --family gcta --out NEW`. Inspect `families.tsv` for 23 related labels used across 54 papers. The catalog preserves the reported tool, evidence and version.
 
+[Import one VCF or ordered chromosome files into PLINK BED in Java](plink-make-bed.md) with `plink-tools --task make-bed`. Review sample selection, allele orientation and discarded phase before QC, PCA or LD. Use the dosage workflow for DS or GP.
+
 [Compute unphased dosage LD and clump associations in Java](plink-dosage-ld.md) with `plink-tools --task dosage --engine native`. Use `--operation ld` or `--operation clump --ld-mode unphased` on founder panels. Review undefined correlations and the member ledger before interpreting P107 or adapting P088.
 
 [Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
