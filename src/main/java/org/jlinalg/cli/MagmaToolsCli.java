@@ -20,6 +20,8 @@ final class MagmaToolsCli {
     private static final Set<String> GENE=Set.of("annotation","reference-panel","ancestry","input-mode","phenotype-kind","pvalues","sample-size","unmatched-variants","model","prune","snp-min-maf","snp-min-mac","snp-max-missing","permutations");
     private static final Set<String> GSA=Set.of("gene-bundle","sets","properties","condition","condition-hide","joint","analyse","set-direction","property-direction","correct","self-contained","missing-values","missing-genes","max-missing");
     static int run(String[] args,PrintStream output,PrintStream error){
+        if (args.length > 0 && args[0].equals("rank"))
+            return MagmaRank.run(Arrays.copyOfRange(args,1,args.length),output,error);
         if(Arrays.asList(args).contains("--help")){output.println(help());return 0;}
         try{
             var allowed=new HashSet<>(BASE);for(var s:List.of(RUNTIME,ANNOTATE,GENE,GSA))allowed.addAll(s);allowed.addAll(Set.of("families", "comparison"));
@@ -121,7 +123,7 @@ final class MagmaToolsCli {
         var rows=new ArrayList<Map<String,String>>();var seen=new HashSet<String>();List<String> columns;int extra=0,missing=0;try(var in=Files.newBufferedReader(file)){String header=in.readLine();if(header==null)throw new IOException("Empty gene-property input");columns=List.of(header.split("\t",-1));if(columns.size()<2||!columns.get(0).equals("GENE")||new HashSet<>(columns).size()!=columns.size())throw new IOException("Properties require GENE first and unique header columns");for(String name:columns.subList(1,columns.size()))if(!name.matches("[A-Za-z0-9_.-]+")||variables.putIfAbsent(name,"COVAR")!=null)throw new IOException("Property names must be simple and distinct from set names");String line;while((line=in.readLine())!=null){String[] f=line.split("\t",-1);if(f.length!=columns.size()||!GeneWindowMapping.token(f[0])||!seen.add(f[0]))throw new IOException("Invalid/duplicate property gene or inconsistent columns");var row=new LinkedHashMap<String,String>();for(int i=0;i<f.length;i++){if(i>0){if(f[i].equals("NA")){missing++;if(o.getOrDefault("missing-values","error").equals("error"))throw new IOException("Missing property value requires an explicit missing-values policy");}else MagmaTables.number(f[i]);}row.put(columns.get(i),f[i]);}rows.add(row);if(!universe.contains(f[0]))extra++;}}
         long absent=universe.stream().filter(g->!seen.contains(g)).count();if(absent>0&&o.getOrDefault("missing-genes","error").equals("error"))throw new IOException("Properties omit "+absent+" tested genes; provide exact rows or explicitly choose --missing-genes drop");if(absent>0||extra>0||missing>0)warnings.add("PROPERTY UNIVERSE/MISSINGNESS: "+absent+" tested genes absent, "+extra+" extra input genes, "+missing+" NA cells. Explicit missing policies may alter the gene universe; inspect NGENES and original properties.");return new MagmaTables.Table(columns,rows);
     }
-    static String help(){return """
+    static String help(){return MagmaRank.HELP + """
         magma-tools --method adjust --families MANIFEST.tsv [--comparison lt|le] --out NEW_DIR
           Native Java on existing results. Declare complete BH groups, Bonferroni denominators
           or fixed raw thresholds. See docs/literature/magma-adjust.md. No MAGMA runtime needed.

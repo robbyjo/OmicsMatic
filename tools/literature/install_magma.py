@@ -13,7 +13,7 @@ import urllib.request
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[2]
-URL='https://vu.data.surf.nl/index.php/s/TOH4SuvczAKE29d/download'
+URL='https://raw.githubusercontent.com/cadeleeuw/MAGMA/dbaa4ff9e17853a1a82131666e5a1549b28a9baf/program/magma_v1.10_win.zip'
 ARCHIVE_SHA='953a2a88eb3a7047b2963712a5fce5d74ab82ca63c9ac32bc3184b3055020507'
 FILES={'magma.exe':'e05e3d963215a973064852ec33640118d65745884cc800a5119ca7cffe6cb859','manual_v1.10.pdf':'2528587cb151177ab693aacc274bb5c528974e3ceee77f4cb6b60e2e9b4d4ffe','readme.txt':'0ee7257e5e8e87642a853c63ba24a3b7a4c12b6690416d7914a3016f60d4419a','changelog.txt':'cf2a5221bce26abf5ccf4553a525b815690965ee87a09739aea26c0cc48d89d9'}
 MARKER='.jlinalg-magma.json'
@@ -41,7 +41,7 @@ def download(path):
     with urllib.request.urlopen(URL,timeout=180) as stream,path.open('wb') as out:shutil.copyfileobj(stream,out)
 def install(args):
     home=args.environment.resolve();cache=args.archive.resolve();report=args.report.resolve();report.mkdir(parents=True,exist_ok=True);attempts=report/'attempts';attempts.mkdir(exist_ok=True);attempt=Path(tempfile.mkdtemp(prefix=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ-'),dir=attempts))
-    record=dict(**identity(),source=URL,official_page='https://cncr.nl/research/magma/',environment=str(home),download_authorized=args.allow_download,recorded_utc=dt.datetime.now(dt.timezone.utc).isoformat(),attempt=str(attempt))
+    record=dict(**identity(),source=URL,official_page='https://github.com/cadeleeuw/MAGMA',environment=str(home),download_authorized=args.allow_download,recorded_utc=dt.datetime.now(dt.timezone.utc).isoformat(),attempt=str(attempt))
     try:
         if sys.platform!='win32' or platform.machine().lower() not in {'amd64','x86_64'}:record.update(status='skipped-platform-unavailable',error='This exact runtime profile requires Windows x86_64; obtain the unmodified upstream binary and validate on a supported permitted host')
         elif available(home):probe(home,attempt/'version.log');record.update(status='available-not-yet-analysis-validated',runtime_reused=True)
