@@ -10,6 +10,7 @@ final class RStatsCli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || args[0].equals("help") || Arrays.asList(args).contains("--help")
                 || Arrays.asList(args).contains("-h")) {
+            out.print(RStatsLovo.HELP);
             out.print(RStatsOriginal.HELP);
             out.print(RStatsNative.HELP);
             out.print(RStatsGroupAnova.HELP);
@@ -23,6 +24,7 @@ final class RStatsCli {
         }
         String operation = args[0];
         var accepted = switch (operation) {
+            case "lovo" -> RStatsLovo.OPTIONS;
             case "regression-original","fisher-original","contingency-original","ivw-original" -> RStatsOriginal.OPTIONS;
             case "cor" -> RStatsCorrelation.OPTIONS;
             case "prop-test" -> RStatsProportion.OPTIONS;
@@ -42,6 +44,7 @@ final class RStatsCli {
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),accepted);
             return VariantScoreAnalysis.execute("r-stats",operation,opts,out,err,(dir,manifest,warnings) -> {
                 switch (operation) {
+                    case "lovo" -> RStatsLovo.run(opts,dir,manifest,warnings);
                     case "regression-original","fisher-original","contingency-original","ivw-original" ->
                             RStatsOriginal.run(operation,opts,dir,manifest,warnings);
                     case "cor" -> RStatsCorrelation.run(opts,dir,manifest,warnings);

@@ -53,8 +53,13 @@ final class UkbCarrierRegression {
         }
         if (transform) inverseNormal(y);
 
-        // Each observed level absorbs one dimension, including the intercept.
-        int batches = levels.size();
+        return prepare(y, columns, group, levels.size());
+    }
+
+    // Caller passes complete, owned arrays. The factor includes the intercept.
+    // This preparation centers and normalizes y and columns in place.
+    static Design prepare(double[] y, double[][] columns, int[] group, int batches) {
+        int n = y.length;
         if (batches == n) return new Design(unavailable("NO_RESIDUAL_DF", n));
         int[] counts = new int[batches];
         for (int g : group) counts[g]++;
@@ -71,22 +76,24 @@ final class UkbCarrierRegression {
 
         // With the design stored transposed, V is the thin sample-space basis.
         // Never allocate the n-by-n projection matrix or invert normal equations.
+        if (columns.length == 0)
+            return new Design(group,counts,columns,y,scale,dot(y,y),1e-12,0,null);
         var svd = new SingularValueDecomposition(new Array2DRowRealMatrix(columns, false));
         double[] singular = svd.getSingularValues();
-        double tolerance = Math.max(1e-12, Math.ulp(1.0) * Math.max(n, COVARIATES));
+        double tolerance = Math.max(1e-12, Math.ulp(1.0) * Math.max(n, columns.length));
         int k = 0;
         while (k < singular.length && singular[k] > tolerance * singular[0]) {
             double[] axis = svd.getV().getColumn(k++);
             columns[k-1] = axis;
             subtract(y, axis, dot(y, axis));
         }
-        return new Design(group,counts,Arrays.copyOf(columns,k),y,scale,dot(y,y),tolerance,null);
+        return new Design(group,counts,Arrays.copyOf(columns,k),y,scale,dot(y,y),tolerance,columns.length,null);
     }
 
     /** Cache only for a fixed sample set. A changed missingness pattern needs its own projection. */
     record Design(int[] group, int[] counts, double[][] basis, double[] y, double scale, double normY2,
-                  double tolerance, Fit failure) {
-        private Design(Fit failure) { this(null,null,null,null,0,0,0,failure); }
+                  double tolerance, int covariateCount, Fit failure) {
+        private Design(Fit failure) { this(null,null,null,null,0,0,0,0,failure); }
 
         Fit fit(BitSet carriers) throws IOException {
             if (failure!=null) return failure;
@@ -134,7 +141,7 @@ final class UkbCarrierRegression {
             double se=(residual/Math.sqrt(n-rank)/norm)*scale;
             if (!Double.isFinite(beta) || !Double.isFinite(se) || !(se>0))
                 return unavailable("NUMERIC_FAILURE",rank);
-            return new Fit(basis.length<COVARIATES ? "OK_REDUNDANT" : "OK",beta,se,rank);
+            return new Fit(basis.length<covariateCount ? "OK_REDUNDANT" : "OK",beta,se,rank);
         }
 
         private static double sum(BitSet chosen,double[] v) {

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Refit a carrier burden after omitting each variant](lovo.md) for R009. Compare participant exclusion with fixed-cohort recoding. Verify callability, carrier overlap and each model's sample count.
+
 [Project expression for Seurat label transfer](seurat-transfer.md#project-expression-before-transfer) for P165 and six related studies. Check the expression layer, reference loadings and query depths. Preserve original ranks for comparison with approximate search.
 
 [Check MR-Egger sensitivity to exposure measurement error](egger-simex.md). Compare both I²GX definitions for P125. The published table leaves the SIMEX instrument counts and selection statistic unresolved. Review the audit before interpreting results.

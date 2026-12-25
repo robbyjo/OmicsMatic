@@ -1,0 +1,547 @@
+{
+  "method": "Leave-one-variant-out carrier burden refits",
+  "studies": [
+    "R009"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R009",
+      "tool_id": "review-r",
+      "tool": "R",
+      "version": "4.0.2",
+      "use_summary": "Refit gene-mask models after omitting each variant in turn to find drivers of burden associations.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Genome-wide gene-burden testing in the UKBB",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12513836/"
+    }
+  ],
+  "tests_per_package": 1215,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "76881a0148681ea3ca8bec213471add77412f3d756abb0b7e1f2bf05e0c86bf0",
+    "public": "fca042541c30dab9a9fb1daf341677cbefcc516edceec8f762d480e7717cd3af"
+  },
+  "reference_checks": {
+    "versions": {
+      "R": "4.6.1",
+      "study_R": "4.0.2"
+    },
+    "scripts": {
+      "tools/literature/lovo/check.py": "689e9efb4fceee07d713c0b83baf3d94d1359c48a8917f00158ad981c67e0581",
+      "tools/literature/lovo/reference.R": "b1c942ab039d6b90c0a337966034a72ae6236aba6c17b571ba17b3cee1628dab"
+    },
+    "pins": {
+      "src/main/java/org/jlinalg/cli/PhewasAssociation.java": "acb45b07caf8bf222fecf058f8edc6ad38354e68ff169755fbc8113784f3e1e6",
+      "src/main/java/org/jlinalg/cli/AnalysisFileSupport.java": "6027bbe97e590dcd12be24fc7c4bab2fd580a05eb98ef882dea8b0172295efd1",
+      "src/main/java/org/jlinalg/cli/VariantScoreAnalysis.java": "567f47b746eb84ae32c7ac0ad3d301e3153c9a67f13109d3cfddec65a7394726",
+      "src/main/java/org/jlinalg/cli/FollowupSupport.java": "db4fab32db9e5a33c1dd0f1bbf957a004a5bbd5398b7fa3c759cc6796df46c8a",
+      "src/main/java/org/jlinalg/internal/LeastSquaresSolver.java": "65edb448d69b0736fcdde35342b9de1133b7d795801d1c728df641a2045605fc"
+    },
+    "articles": {
+      "R009": {
+        "article": {
+          "paper_id": "R009",
+          "pmcid": "PMC12513836",
+          "doi": "10.1038/s41588-025-02364-2",
+          "pmid": "41073786",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12513836.1/PMC12513836.1.xml",
+          "bytes": 183903,
+          "md5": "c7d89865bf11cce2d8a4cef2b65af6e5",
+          "sha256": "a05c309f0c21aad9cf80031acef2e908243599f77f923df4da9a3b26e75c79e5",
+          "paragraphs": 63,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12513836/",
+        "anchors": [
+          {
+            "index": 11,
+            "sha256": "e478936bd8b282d40f3bbc40fb0a8cfa9321d3f94ef24a3f902f6e12e286030a"
+          },
+          {
+            "index": 43,
+            "sha256": "762afa6e32b44825b913c201f44bd23d23cd82f0ed25cfda8f17a88a513e0183"
+          },
+          {
+            "index": 44,
+            "sha256": "8ddb49e544fef04bca48707e61dd07f80a749415fc8acedf01f0fbabbeef15f4"
+          },
+          {
+            "index": 45,
+            "sha256": "e4fea2dc6392bf51516aff9d4bcd211582595afe29ab229f499ed8fb9508a936"
+          },
+          {
+            "index": 46,
+            "sha256": "987741487c9ceed332e8cc307c10910d169053ceb0d17f99590b7f87b0581718"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8.",
+        "supplement": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12513836.1/41588_2025_2364_MOESM4_ESM.xlsx",
+          "sha256": "87006b41762ad6c8ede3902bd0adf1c6ab44f00997f8435d6c65c6d26fb6e113",
+          "bytes": 26651810,
+          "sheet": "STX4",
+          "range": "A1:I2179"
+        }
+      }
+    },
+    "repeat_identical_files": 13,
+    "implementation": "Base R glm with Gaussian and logit links. Complete cases selected per trait. Separate exclusion and recoding policies.",
+    "data": "Simulated samples and Supplementary Table 4. No UKBB individual data.",
+    "warnings": [
+      "Original R 4.0.2 and the individual records were unavailable.",
+      "BMI sample loss inferred by inverting each Wald t probability. T2D z probabilities cannot resolve sample handling."
+    ]
+  },
+  "verifier_sha256": "689e9efb4fceee07d713c0b83baf3d94d1359c48a8917f00158ad981c67e0581",
+  "matched_between_packages": true,
+  "comparisons": {
+    "BMI-recode": {
+      "rows": 18,
+      "max_abs": {
+        "beta": 5.0737192225369654e-14,
+        "se": 4.191091917959966e-15,
+        "statistic": 1.5720758028692217e-13,
+        "p": 2.3925306180672123e-14,
+        "log_p": 8.135714324453147e-13,
+        "delta_beta": 8.326672684688674e-14
+      },
+      "numeric_fields": 108,
+      "complete": 2394,
+      "min_n": 2394,
+      "overlaps": 14
+    },
+    "BMI-exclude": {
+      "rows": 18,
+      "max_abs": {
+        "beta": 4.796163466380676e-14,
+        "se": 4.6074255521944e-15,
+        "statistic": 1.5010215292932116e-13,
+        "p": 2.3925306180672123e-14,
+        "log_p": 7.283063041541027e-13,
+        "delta_beta": 8.459899447643693e-14
+      },
+      "numeric_fields": 108,
+      "complete": 2394,
+      "min_n": 2225,
+      "overlaps": 14
+    },
+    "T2D-recode": {
+      "rows": 18,
+      "max_abs": {
+        "beta": 2.3869795029440866e-15,
+        "se": 5.828670879282072e-16,
+        "statistic": 1.9539925233402755e-14,
+        "p": 2.3314683517128287e-15,
+        "log_p": 1.0302869668521453e-13,
+        "delta_beta": 2.0539125955565396e-15
+      },
+      "numeric_fields": 108,
+      "complete": 2395,
+      "min_n": 2395,
+      "overlaps": 14
+    },
+    "T2D-exclude": {
+      "rows": 18,
+      "max_abs": {
+        "beta": 3.219646771412954e-15,
+        "se": 7.216449660063518e-16,
+        "statistic": 3.552713678800501e-14,
+        "p": 3.774758283725532e-15,
+        "log_p": 1.865174681370263e-13,
+        "delta_beta": 3.552713678800501e-15
+      },
+      "numeric_fields": 108,
+      "complete": 2395,
+      "min_n": 2226,
+      "overlaps": 14
+    }
+  },
+  "supplement": {
+    "sheet": "STX4",
+    "sha256": "87006b41762ad6c8ede3902bd0adf1c6ab44f00997f8435d6c65c6d26fb6e113",
+    "rows": 2178,
+    "masks": 27,
+    "summaries": [
+      {
+        "trait": "BMI",
+        "gene": "APBA1",
+        "mask": "HC_PTV",
+        "carriers": 134,
+        "omissions": 65,
+        "zero_lost": 1,
+        "max_lost": 21,
+        "full_p": 3.0042447836549e-07,
+        "max_p": 6.32313424320017e-06,
+        "peak_variant": "9:69456246:C:T",
+        "peak_change": 0.18113838647254
+      },
+      {
+        "trait": "BMI",
+        "gene": "BSN",
+        "mask": "HC_PTV",
+        "carriers": 88,
+        "omissions": 72,
+        "zero_lost": 0,
+        "max_lost": 3,
+        "full_p": 1.63672579967807e-07,
+        "max_p": 2.04856743385323e-06,
+        "peak_variant": "3:49655428:CAG:C",
+        "peak_change": -0.21887185517738006
+      },
+      {
+        "trait": "BMI",
+        "gene": "MC4R",
+        "mask": "HC_PTV",
+        "carriers": 222,
+        "omissions": 28,
+        "zero_lost": 0,
+        "max_lost": 63,
+        "full_p": 7.51496039438535e-17,
+        "max_p": 3.60491813030637e-12,
+        "peak_variant": "18:60372245:G:T",
+        "peak_change": 0.35534628633992016
+      },
+      {
+        "trait": "BMI",
+        "gene": "MC4R",
+        "mask": "MISS_REVEL_05",
+        "carriers": 858,
+        "omissions": 72,
+        "zero_lost": 1,
+        "max_lost": 150,
+        "full_p": 2.38892833524442e-25,
+        "max_p": 8.57984449337302e-18,
+        "peak_variant": "18:60371596:C:T",
+        "peak_change": 0.27174426148709996
+      },
+      {
+        "trait": "BMI",
+        "gene": "MC4R",
+        "mask": "MISS_REVEL_07",
+        "carriers": 414,
+        "omissions": 33,
+        "zero_lost": 0,
+        "max_lost": 150,
+        "full_p": 5.56796330215732e-12,
+        "max_p": 3.17220893220803e-05,
+        "peak_variant": "18:60371596:C:T",
+        "peak_change": 0.6847865120469903
+      },
+      {
+        "trait": "BMI",
+        "gene": "PCSK1",
+        "mask": "HC_PTV",
+        "carriers": 130,
+        "omissions": 42,
+        "zero_lost": 0,
+        "max_lost": 18,
+        "full_p": 2.7847907422391e-07,
+        "max_p": 4.08084949845087e-06,
+        "peak_variant": "5:96399993:T:A",
+        "peak_change": -0.15871429056563024
+      },
+      {
+        "trait": "BMI",
+        "gene": "PTPRG",
+        "mask": "HC_PTV",
+        "carriers": 248,
+        "omissions": 146,
+        "zero_lost": 0,
+        "max_lost": 17,
+        "full_p": 6.5021694259591e-09,
+        "max_p": 1.06633510513394e-07,
+        "peak_variant": "3:62243856:C:T",
+        "peak_change": 0.16489101691483987
+      },
+      {
+        "trait": "BMI",
+        "gene": "RIF1",
+        "mask": "HC_PTV",
+        "carriers": 117,
+        "omissions": 79,
+        "zero_lost": 1,
+        "max_lost": 12,
+        "full_p": 3.52135630161949e-09,
+        "max_p": 6.87675179242571e-08,
+        "peak_variant": "2:151465556:AGAAAC:A",
+        "peak_change": -0.19305798946120012
+      },
+      {
+        "trait": "BMI",
+        "gene": "SLTM",
+        "mask": "HC_PTV",
+        "carriers": 103,
+        "omissions": 65,
+        "zero_lost": 4,
+        "max_lost": 9,
+        "full_p": 3.01111425002494e-11,
+        "max_p": 4.40417162139938e-10,
+        "peak_variant": "15:58893820:C:G",
+        "peak_change": 0.41413402487836004
+      },
+      {
+        "trait": "BMI",
+        "gene": "TNK2",
+        "mask": "HC_PTV",
+        "carriers": 702,
+        "omissions": 133,
+        "zero_lost": 1,
+        "max_lost": 97,
+        "full_p": 2.40097095793431e-06,
+        "max_p": 0.000187321128629164,
+        "peak_variant": "3:195870174:C:CG",
+        "peak_change": -0.12822310675107396
+      },
+      {
+        "trait": "BMI",
+        "gene": "UBR2",
+        "mask": "HC_PTV",
+        "carriers": 163,
+        "omissions": 82,
+        "zero_lost": 2,
+        "max_lost": 25,
+        "full_p": 4.01099434656119e-08,
+        "max_p": 9.17672917178147e-07,
+        "peak_variant": "6:42594302:G:T",
+        "peak_change": -0.20485741380852995
+      },
+      {
+        "trait": "BMI",
+        "gene": "UBR3",
+        "mask": "HC_PTV",
+        "carriers": 111,
+        "omissions": 92,
+        "zero_lost": 2,
+        "max_lost": 4,
+        "full_p": 3.62197007612785e-08,
+        "max_p": 5.98341666415019e-07,
+        "peak_variant": "2:169827688:GCCGAGCGGCCGCTGGC:G",
+        "peak_change": -0.2223656535219698
+      },
+      {
+        "trait": "T2D",
+        "gene": "GCK",
+        "mask": "HC_PTV",
+        "carriers": 52,
+        "omissions": 32,
+        "zero_lost": 1,
+        "max_lost": 10,
+        "full_p": 1.0109095197033e-26,
+        "max_p": 2.69928418033424e-21,
+        "peak_variant": "7:44150939:CCCTCCACCCGGCCCA:C",
+        "peak_change": 0.20914648520968004
+      },
+      {
+        "trait": "T2D",
+        "gene": "GCK",
+        "mask": "MISS_REVEL_05",
+        "carriers": 904,
+        "omissions": 183,
+        "zero_lost": 1,
+        "max_lost": 108,
+        "full_p": 3.09494532510402e-17,
+        "max_p": 6.71215796943044e-15,
+        "peak_variant": "7:44147677:T:C",
+        "peak_change": 0.09555655583102796
+      },
+      {
+        "trait": "T2D",
+        "gene": "GCK",
+        "mask": "MISS_REVEL_07",
+        "carriers": 544,
+        "omissions": 125,
+        "zero_lost": 0,
+        "max_lost": 106,
+        "full_p": 8.75094245429792e-23,
+        "max_p": 1.41838811787191e-19,
+        "peak_variant": "7:44147677:T:C",
+        "peak_change": 0.20557724613397
+      },
+      {
+        "trait": "T2D",
+        "gene": "GIGYF1",
+        "mask": "HC_PTV",
+        "carriers": 182,
+        "omissions": 102,
+        "zero_lost": 0,
+        "max_lost": 48,
+        "full_p": 2.32310638565418e-16,
+        "max_p": 1.60189445496611e-12,
+        "peak_variant": "7:100684236:C:T",
+        "peak_change": -0.04396728447009002
+      },
+      {
+        "trait": "T2D",
+        "gene": "HNF1A",
+        "mask": "HC_PTV",
+        "carriers": 43,
+        "omissions": 19,
+        "zero_lost": 0,
+        "max_lost": 8,
+        "full_p": 1.49445353736392e-21,
+        "max_p": 6.82889351834146e-16,
+        "peak_variant": "12:120994313:G:GC",
+        "peak_change": -0.28248946644164974
+      },
+      {
+        "trait": "T2D",
+        "gene": "HNF4A",
+        "mask": "MISS_REVEL_05",
+        "carriers": 2384,
+        "omissions": 159,
+        "zero_lost": 0,
+        "max_lost": 663,
+        "full_p": 6.20433416017431e-12,
+        "max_p": 2.15696697395988e-07,
+        "peak_variant": "20:44419774:G:A",
+        "peak_change": 0.18320820841772695
+      },
+      {
+        "trait": "T2D",
+        "gene": "HNF4A",
+        "mask": "MISS_REVEL_07",
+        "carriers": 1386,
+        "omissions": 102,
+        "zero_lost": 0,
+        "max_lost": 664,
+        "full_p": 4.59197119270672e-07,
+        "max_p": 0.00177870664701364,
+        "peak_variant": "20:44419774:G:A",
+        "peak_change": 0.403952523523135
+      },
+      {
+        "trait": "T2D",
+        "gene": "IGF1R",
+        "mask": "MISS_REVEL_07",
+        "carriers": 526,
+        "omissions": 190,
+        "zero_lost": 0,
+        "max_lost": 33,
+        "full_p": 3.61843673672122e-08,
+        "max_p": 2.79143413087149e-07,
+        "peak_variant": "15:98935404:G:A",
+        "peak_change": 0.04147092710360001
+      },
+      {
+        "trait": "T2D",
+        "gene": "IP6K1",
+        "mask": "MISS_REVEL_05",
+        "carriers": 84,
+        "omissions": 24,
+        "zero_lost": 0,
+        "max_lost": 38,
+        "full_p": 5.41828078788276e-07,
+        "max_p": 1.35126741060412e-05,
+        "peak_variant": "3:49747880:C:T",
+        "peak_change": 0.25495586807332016
+      },
+      {
+        "trait": "T2D",
+        "gene": "IRS2",
+        "mask": "HC_PTV",
+        "carriers": 58,
+        "omissions": 39,
+        "zero_lost": 0,
+        "max_lost": 7,
+        "full_p": 7.32356453524835e-11,
+        "max_p": 3.09683535823568e-08,
+        "peak_variant": "13:109785054:T:TG",
+        "peak_change": -0.13668984367416992
+      },
+      {
+        "trait": "T2D",
+        "gene": "NAA15",
+        "mask": "HC_PTV",
+        "carriers": 39,
+        "omissions": 26,
+        "zero_lost": 0,
+        "max_lost": 7,
+        "full_p": 3.45492519236153e-06,
+        "max_p": 0.000120869183576292,
+        "peak_variant": "4:139336946:CAT:C",
+        "peak_change": -0.1946551961733498
+      },
+      {
+        "trait": "T2D",
+        "gene": "RMC1",
+        "mask": "HC_PTV",
+        "carriers": 138,
+        "omissions": 54,
+        "zero_lost": 0,
+        "max_lost": 34,
+        "full_p": 3.90887439698355e-06,
+        "max_p": 0.000189729707649005,
+        "peak_variant": "18:23527797:TTAAG:T",
+        "peak_change": -0.138632727450145
+      },
+      {
+        "trait": "T2D",
+        "gene": "TNRC6B",
+        "mask": "HC_PTV",
+        "carriers": 96,
+        "omissions": 60,
+        "zero_lost": 0,
+        "max_lost": 17,
+        "full_p": 1.31995221622062e-06,
+        "max_p": 5.68136493154537e-06,
+        "peak_variant": "22:40281161:G:T",
+        "peak_change": 0.17367353365961002
+      },
+      {
+        "trait": "T2D",
+        "gene": "UBB",
+        "mask": "MISS_REVEL_05",
+        "carriers": 66,
+        "omissions": 35,
+        "zero_lost": 0,
+        "max_lost": 7,
+        "full_p": 6.8604326475437e-06,
+        "max_p": 0.000761552093631761,
+        "peak_variant": "17:16382476:C:A",
+        "peak_change": -0.21610132285181005
+      },
+      {
+        "trait": "T2D",
+        "gene": "UBR3",
+        "mask": "HC_PTV",
+        "carriers": 115,
+        "omissions": 92,
+        "zero_lost": 0,
+        "max_lost": 4,
+        "full_p": 1.09340728922917e-07,
+        "max_p": 2.07902831975607e-06,
+        "peak_variant": "2:170073484:C:CCAAA",
+        "peak_change": -0.09606529953173992
+      }
+    ],
+    "bmi_full_df": [
+      481110
+    ],
+    "max_stat_error": 8.881784197001252e-14,
+    "by_trait": {
+      "BMI": {
+        "rows": 921,
+        "full": 12,
+        "max_logp_error": 5.115907697472721e-13,
+        "fixed_df_max_logp_error": 2.3909189081905424e-06,
+        "fixed_df_mismatches": 897
+      },
+      "T2D": {
+        "rows": 1257,
+        "full": 15,
+        "max_logp_error": 5.329070518200751e-13,
+        "fixed_df_max_logp_error": 5.329070518200751e-13,
+        "fixed_df_mismatches": 0
+      }
+    }
+  },
+  "negative_checks_per_package": {
+    "missing_calls": 3,
+    "missing_response_column": 2,
+    "unknown_omission": 2
+  },
+  "scope": "One prespecified binary carrier indicator per gene and mask. GLM sensitivity only. No replacement of BOLT-LMM discovery or reproduction of private cohort estimates."
+}
