@@ -1,0 +1,94 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 10,
+  "previous": "20261225-r9",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "ec9f3723e47b0e3a83195cb681d8df5c22b229b12f20f281b1f8f7bf43335ff1",
+    "implementation-status.tsv": "ae4418bc3139e5955fb0b6f1a6eee7d83d3bcb272951e3fdc24c73c6c8ab78d5",
+    "version-evidence.tsv": "17f695005ee2e6b076912710c9684de240c5798dd2f2aa661da571261cdfe799",
+    "../public-source-backlog-20261225-r9.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "paralleldist",
+      "tool": "parallelDist",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/ParallelDistCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P054",
+      "tool_id": "paralleldist",
+      "version": "0.2.6",
+      "use": "Computed Bray-Curtis dissimilarities between Hellinger-transformed genus profiles with parDist for distance decay analysis and spatial thinning.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Spatial thinning / body paragraph 69",
+      "source_file": "P054.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823411.1/PMC12823411.1.xml",
+      "source_sha256": "273bc543d947cea576060534baa5705c21d8c7b193d0f44cd555f68f938257a5"
+    },
+    {
+      "paper_id": "P054",
+      "tool_id": "paralleldist",
+      "version": "0.2.6",
+      "use": "Used parDist for Jaccard dissimilarities between eukaryotic communities in the 18S data for beta diversity analysis.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Diversity metrics / body paragraph 77",
+      "source_file": "P054.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823411.1/PMC12823411.1.xml",
+      "source_sha256": "273bc543d947cea576060534baa5705c21d8c7b193d0f44cd555f68f938257a5"
+    },
+    {
+      "paper_id": "P054",
+      "tool_id": "paralleldist",
+      "version": "0.2.6",
+      "use": "Calculated Bray-Curtis dissimilarities with parDist on Hellinger-transformed nitrifier clade abundances before principal coordinates analysis.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Gene-centric investigation of short-read metagenomes / body paragraph 92",
+      "source_file": "P054.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823411.1/PMC12823411.1.xml",
+      "source_sha256": "273bc543d947cea576060534baa5705c21d8c7b193d0f44cd555f68f938257a5"
+    },
+    {
+      "paper_id": "P156",
+      "tool_id": "paralleldist",
+      "version": "",
+      "use": "Computed Euclidean distances with parDist between molecule profiles after smoothing binary methylation calls with a 40-bp sliding average, before k-medoids clustering.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Detection and quantification of footprints / body paragraph 52",
+      "source_file": "P156.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447113.1/PMC13447113.1.xml",
+      "source_sha256": "08f524f7e73b977ff71718dc1b8539e0284fb02c653c7a28d8378f6dde5f74ac"
+    }
+  ],
+  "paralleldist_reporting_forms": [
+    {
+      "paper_id": "P054",
+      "source_file": "41586_2025_9794_MOESM2_ESM.pdf",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823411.1/41586_2025_9794_MOESM2_ESM.pdf#page=1",
+      "sha256": "4240290bd5903a2466352130f40b91e8528bca6b015a89349a0c20124941b900",
+      "release_anchor": "parallelDist v0.2.6",
+      "observation_rows": [
+        4394,
+        4395,
+        4396
+      ]
+    },
+    {
+      "paper_id": "P156",
+      "source_file": "41588_2026_2703_MOESM2_ESM.pdf",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447113.1/41588_2026_2703_MOESM2_ESM.pdf#page=1",
+      "sha256": "0ea8416f439bf383d87eaef619d7844444c7d4b8ee901ec2026f4ccdbc228de1",
+      "release_anchor": "",
+      "observation_rows": []
+    }
+  ]
+}

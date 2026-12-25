@@ -381,6 +381,23 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("P054", "paralleldist"): {
+        "Methods / Spatial thinning / body paragraph 69": (
+            "distance decay", {69: ("distance decay", "genus level", "Hellinger-transformed",
+                                    "Bray–Curtis dissimilarity", "parallelDist109 v.0.2.6 (function parDist)")}),
+        "Methods / Diversity metrics / body paragraph 77": (
+            "Jaccard", {77: ("eukaryotic communities", "Jaccard dissimilarity", "18S rRNA",
+                             "parallelDist109 v.0.2.6 (function parDist)")}),
+        "Methods / Gene-centric investigation of short-read metagenomes / body paragraph 92": (
+            "nitrifier clade", {92: ("individual clades", "nitrifier distributions", "Hellinger-transformed",
+                                    "Bray–Curtis dissimilarity", "parallelDist109 v.0.2.6 (function parDist)",
+                                    "principal coordinate decomposition")}),
+    },
+    ("P156", "paralleldist"): {
+        "Methods / Detection and quantification of footprints / body paragraph 52": (
+            "Euclidean", {52: ("binary methylation values", "sliding average", "40 bp",
+                               "Euclidean distances across molecules", "‘parDist’", "‘parallelDist’", "k-medoids")}),
+    },
     ("R024", "bacon"): {
         "Results / Variance-control strategy to correct for inflation / body paragraph 82": (
             "polygenic null", {82: ("variance-control approach against BACON", "7,131 genes", "580 metabolites",
@@ -697,6 +714,40 @@ def verify_p130_script(data):
     require(len(re.findall(r'"[^"]+"', " ".join(lines[15:18]))) == 11, "Changed P130 trait labels")
 
 
+def verify_paralleldist_review(manifest, retained, uses, citations, sources):
+    """Keep the Methods release separate from the older bibliography entry and R versions."""
+    forms = manifest.get("paralleldist_reporting_forms")
+    if edition_id(manifest) != "20261225-r10":
+        require(forms is None, "Unexpected parallelDist forms for this edition")
+        return
+    require(digest(json.dumps(forms, sort_keys=True, separators=(",", ":")).encode()) ==
+            "f9dc8c78741f70ab0a72dec262c45152919c94ef8790bb6ebb8fae9610f12b3b", "Missing or changed parallelDist reporting forms")
+    items = manifest["additional_uses"]
+    require(len(items) == 4, "Expected four parallelDist roles")
+    expected = [("P054", "0.2.6", "Bray-Curtis", 69), ("P054", "0.2.6", "Jaccard", 77),
+                ("P054", "0.2.6", "Bray-Curtis", 92), ("P156", "", "40-bp", 52)]
+    for item, (paper, release, term, paragraph) in zip(items, expected):
+        pmc = retained[paper]["pmcid"] + ".1"
+        require(item["paper_id"] == paper and item["tool_id"] == "paralleldist" and
+                item["version"] == release and term in item["use"] and "parDist" in item["use"] and
+                item["evidence_kind"] == "article" and item["source_file"] == paper + ".xml" and
+                item["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmc}/{pmc}.xml" and
+                list(article_anchors(item)) == [paragraph], f"Wrong parallelDist role at {paper}/{paragraph}")
+    for form in forms:
+        if sources is not None:
+            data = (sources / form["source_file"]).read_bytes()
+            require(digest(data) == form["sha256"], "Changed reporting form for " + form["paper_id"])
+        # Only P054 gives the package release. Its form corroborates each of the three primary uses.
+        for row in form["observation_rows"]:
+            obs = uses[row - 1]
+            require(obs["paper_id"] == form["paper_id"] and obs["tool_id"] == "paralleldist"
+                    and form["release_anchor"] == "parallelDist v" + obs["version"],
+                    f"Mislinked parallelDist reporting form at row {row}")
+            citations.append(dict(paper_id=obs["paper_id"], tool_id=obs["tool_id"], tool=obs["tool"],
+                                  observation_row=str(row), version=obs["version"],
+                                  evidence_type="pdf-visual", source_url=form["source_url"]))
+
+
 def verify_psych_review(manifest, retained, uses, citations, sources):
     """Attach the reporting forms to their primary observations without extra rows."""
     script = manifest.get("p130_script")
@@ -799,6 +850,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     release_review(previous, manifest, retained, kept, citations, release_sources)
     kept.extend(additional_uses(manifest, retained, tools, kept, sources))
     verify_psych_review(manifest, retained, kept, citations, sources)
+    verify_paralleldist_review(manifest, retained, kept, citations, sources)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -827,7 +879,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r9")
+    parser.add_argument("--edition", default="20261225-r10")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -853,6 +905,8 @@ def main():
               "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
+    if args.sources and manifest.get("paralleldist_reporting_forms"):
+        print("Verified P054 and P156 reporting form hashes. Check software fields visually on page 1.")
     if args.sources and manifest.get("psych_reporting_forms"):
         print("Verified P130 script and both reporting form hashes. Check PDF anchors visually.")
     if args.sources and manifest.get("additional_uses"):

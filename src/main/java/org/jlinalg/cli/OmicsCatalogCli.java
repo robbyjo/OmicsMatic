@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -297,6 +297,11 @@ final class OmicsCatalogCli {
                     + "For P042 Figures 2g and 2i use study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
             case "dplyr" -> "Check the native table subset. For P042 Figures 2g and 2i use "
                     + "study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
+            case "paralleldist" -> "Use parallel-dist --input table.tsv --method bray --transform hellinger --out NEW "
+                    + "for P054 abundance data or --method jaccard --transform presence for the 18S comparison. "
+                    + "Apply each transformation once. For P156 use --method euclidean on the smoothed profiles. "
+                    + "P054 Methods and the reporting form specify 0.2.6. Reference 109 cites 0.2.4. "
+                    + "See docs/literature/parallel-dist.md.";
             case "gamlss" -> "Use gamlss nbi for the Fig. 4b script and gamlss poisson for a sensitivity "
                     + "analysis based on the caption. Use gamlss logno-rc for the Fig. 4c survival model. "
                     + "See docs/literature/gamlss.md for supported inputs and contrasts.";

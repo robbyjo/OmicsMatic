@@ -12,6 +12,71 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionTenTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r10"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r9"
+
+    def test_parallel_dist_adds_four_roles_and_three_matching_versions(self):
+        self.assertEqual("20261225-r10", edition_id(self.review))
+        self.assertEqual(self.previous.name, "catalog-" + self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r9.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r10.tsv"])
+        self.assertEqual((self.previous / "papers.tsv").read_bytes(), current["papers.tsv"])
+
+        def rows(name):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+            return list(csv.DictReader(io.StringIO(current[name].decode()), delimiter="\t"))
+
+        uses = rows("tool-uses.tsv")
+        self.assertEqual(4397, len(uses))
+        self.assertEqual(3972, len({(u["paper_id"], u["tool_id"]) for u in uses}))
+        self.assertEqual([("P054", "0.2.6")] * 3 + [("P156", "")],
+                         [(u["paper_id"], u["version"]) for u in uses[-4:]])
+        self.assertEqual([69, 77, 92, 52], [int(u["evidence_section"].split()[-1]) for u in uses[-4:]])
+        citations = rows("version-evidence.tsv")
+        self.assertEqual(163, len(citations))
+        self.assertEqual(["4394", "4395", "4396"], [c["observation_row"] for c in citations[-3:]])
+        for citation in citations[-3:]:
+            self.assertEqual(("P054", "paralleldist", "0.2.6", "pdf-visual"),
+                             tuple(citation[k] for k in ("paper_id", "tool_id", "version", "evidence_type")))
+            self.assertTrue(citation["source_url"].endswith("/41586_2025_9794_MOESM2_ESM.pdf#page=1"))
+        tools = rows("implementation-status.tsv")
+        self.assertEqual(1059, len(tools))
+        self.assertEqual(542, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        self.assertEqual(("paralleldist", "parallelDist", "2", "4", "native-subset-validated", "published"),
+                         tuple(tools[-1][k] for k in ("tool_id", "tool", "papers", "observations",
+                                                    "project_status", "source_publication")))
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/ParallelDistCli.java"))
+
+    def test_parallel_dist_keeps_roles_and_reported_runtime_distinct(self):
+        items = self.review["additional_uses"]
+        for i, field, value in [(0, "version", "0.2.4"), (1, "use", "Jaccard by another tool"),
+                                (2, "evidence_section", items[0]["evidence_section"]), (3, "version", "4.2.2")]:
+            with self.subTest(i=i, field=field), patch.dict(items[i], {field: value}):
+                with self.assertRaises(ValueError):
+                    build(self.previous, self.review)
+        with self.assertRaises(ValueError):
+            build(self.previous, dict(self.review, additional_uses=items[:-1]))
+        form = self.review["paralleldist_reporting_forms"][0]
+        with patch.dict(form, observation_rows=[4394, 4395, 4397]), self.assertRaises(ValueError):
+            build(self.previous, self.review)
+
+    def test_parallel_dist_source_checks_reject_other_methods(self):
+        for item in self.review["additional_uses"]:
+            n = int(item["evidence_section"].split()[-1])
+            data = ("<article><body>" + "<p/>" * (n - 1) + "<p>parallelDist</p></body></article>").encode()
+            with self.subTest(n=n), self.assertRaisesRegex(ValueError, "Missing evidence"):
+                verify_article_anchors(data, item)
+
+
 class December25RevisionNineTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r9"
