@@ -16,8 +16,11 @@ final class ArtmsCli {
             artms spectral-counts --evidence evidence.txt --keys keys.txt --out NEW
               Summarize MS/MS counts by protein and experimental condition.
             artms quantify-native --evidence evidence.txt --keys keys.txt --contrasts contrasts.txt --out NEW
-              [--modification AB|PH]  One A-B contrast, independent subjects, one light run per subject.
-              Java label-free preparation, equalized medians, TMP, fixed effects, QC and design tables.
+              [--modification AB|PH] [--design independent|paired] One fraction and one light run per cell.
+              Default is one independent A-B contrast. Explicit design accepts multiple A-B lines or
+              MSstats TSV weights (Label then conditions). Fit selected groups jointly. Pair by BioReplicate
+              only with verified identities and one run in every selected condition for each subject.
+              Review results/paired-support.tsv. Only one independent pair produces planning tables.
               Use results/finite-tests.tsv for review. Check WARNINGS.md for omitted or unconverged fits.
               Exit 3 skips missing files. Exit 2 fails invalid or unreportable analyses.
             artms quantify --evidence evidence.txt --keys keys.txt --contrasts contrasts.txt --out NEW

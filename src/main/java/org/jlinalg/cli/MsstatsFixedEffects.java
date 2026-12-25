@@ -19,7 +19,7 @@ final class MsstatsFixedEffects {
     private static final CSVFormat TSV = CSVFormat.TDF.builder().setQuote(null).setHeader().setSkipHeaderRecord(true)
             .setIgnoreSurroundingSpaces(false).setTrim(false).setIgnoreEmptyLines(false).get();
 
-    private record Weights(String label, double[] values) {}
+    record Weights(String label, double[] values) {}
     private static final class Group {
         int n;
         double mean, sumSquares;
@@ -182,7 +182,7 @@ final class MsstatsFixedEffects {
         }
     }
 
-    private static List<Weights> readContrasts(Path path, List<String> groups) throws IOException {
+    static List<Weights> readContrasts(Path path, List<String> groups) throws IOException {
         try (var reader = FollowupSupport.textReader(path); CSVParser table = TSV.parse(reader)) {
             var header = columns(table,List.of("Label"));
             if (!header.get(0).equals("Label") || header.size() != groups.size()+1 ||

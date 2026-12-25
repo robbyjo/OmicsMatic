@@ -1,0 +1,328 @@
+{
+  "method": "Joint paired and independent label-free protein contrasts",
+  "studies": [
+    "P032"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P032",
+      "tool_id": "msstats",
+      "tool": "MSstats",
+      "version": "4.8.7",
+      "use_summary": "The authors used MSstats within the artMS R package to quantify changes in protein interactions between resting and stimulated T cells by label-free mass spectrometry.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Mass spectrometry analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/"
+    },
+    {
+      "paper_id": "P032",
+      "tool_id": "artms",
+      "tool": "artMS",
+      "version": "1.18.0",
+      "use_summary": "Provided the MSstats interface for comparing protein interactions in resting and stimulated T cells.",
+      "evidence_kind": "primary-jats",
+      "evidence_section": "Methods / Mass spectrometry analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/"
+    }
+  ],
+  "tests_per_package": 1207,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "5216e4c38624fd123429972cb7715f63ae03244a2fda8dbb64d32aa7755e1f3f",
+    "public": "a6b613163e5866f960859b151133eefc19c6800ef766cd3a1f86e06425575547"
+  },
+  "reference_checks": {
+    "versions": {
+      "MSstats": "4.8.7",
+      "MSstatsConvert": "1.10.5",
+      "artMS_source": "1.18.0",
+      "reference_R": "R version 4.6.2 (2026-10-29)",
+      "linear_models_R": "R version 4.6.1 (2026-06-24 ucrt)",
+      "lme4": "2.0.6",
+      "python": "3.15.3"
+    },
+    "scripts": {
+      "tools/literature/artms_native/verify_design.py": "fa3bd8fad706dd905fd92baa54ea86831c03ae41215257e282f5ba2d95009ac1",
+      "tools/literature/artms_native/design.R": "455ee4191e55b85e7482069bb5120d63597b48cfa35bd078d12566592383e5fa",
+      "tools/literature/artms_native/profile.R": "68dbf282e016a1e7430d6c5696060d95ae2529f688368c16023a4bdf87b7515e"
+    },
+    "pins": {
+      "src/main/java/org/jlinalg/cli/AnalysisFileSupport.java": "6027bbe97e590dcd12be24fc7c4bab2fd580a05eb98ef882dea8b0172295efd1",
+      "src/main/java/org/jlinalg/cli/VariantScoreAnalysis.java": "567f47b746eb84ae32c7ac0ad3d301e3153c9a67f13109d3cfddec65a7394726",
+      "src/main/java/org/jlinalg/cli/FollowupSupport.java": "db4fab32db9e5a33c1dd0f1bbf957a004a5bbd5398b7fa3c759cc6796df46c8a",
+      "src/main/java/org/jlinalg/cli/ArtmsNativeTable.java": "e901183ac9ba85574b5677a0b045e0c4efb099b2454dcfe420cdb843a62c9723",
+      "src/main/java/org/jlinalg/cli/ArtmsPlanning.java": "0015713fbfae7dcf3f227906805e518e3c28adaed38d2dd79c2d379b86be4b45",
+      "src/main/java/org/jlinalg/cli/MsstatsSummary.java": "5651eef43318dd752086d6361665cbc377b074f3c4438d915331cbf117486040",
+      "src/main/java/org/jlinalg/cli/MsstatsDdaData.java": "7baa60457b7dbbee7578aadfa8a79b3a1acf8b152402ba5023d9eff8690fae64",
+      "src/main/java/org/jlinalg/cli/MsstatsPolish.java": "3fd39074703fb2bc4e7229c972ff250bbc332c5f90a119e0ce1cb652d57a1d81",
+      "src/main/java/org/jlinalg/cli/MsstatsAft.java": "02702aaef1a57ffe0201c051617cb53390f129a13d676ab9d56a472064b56cb4",
+      "src/main/java/org/jlinalg/cli/MsstatsRepeated.java": "9af4b34002a43dc3419f36249c10f4d1da4736909384c7b77513d656017f5c53",
+      "src/main/java/org/jlinalg/cli/ArtmsDesign.java": "f98c625ecf4ddd4fd8359c18dec4fcc1e256aae9872b29271fa585d02cc52e7c",
+      "src/main/java/org/jlinalg/cli/ArtmsNative.java": "7e3d240bd98a8c3d6f61a904dafd916a5f3b4ac8626267f0e81e7e62e4925b5d",
+      "src/main/java/org/jlinalg/cli/ArtmsCli.java": "cc558515b78cc7506b02b00040d6baf1d6b723b7d8536a58d218b13c2b8f759c",
+      "src/main/java/org/jlinalg/cli/ArtmsQuantification.java": "e96db25fd6155434f32251478b0e50038690e23207829b893f0aa5e577a45906",
+      "src/main/java/org/jlinalg/cli/MsstatsFixedEffects.java": "f288f06c4a27d8dd3a9928be66382964559d0d3f6f81eda4d7972f5dcceab728"
+    },
+    "articles": {
+      "P032": {
+        "article": {
+          "paper_id": "P032",
+          "pmcid": "PMC11754113",
+          "doi": "10.1038/s41586-024-08314-y",
+          "pmid": "39663454",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/PMC11754113.1.xml",
+          "bytes": 262498,
+          "md5": "ee763a16b05d66cbee3fc7c9f52552c3",
+          "sha256": "44df1e91dbc025680203535757e487d29cfe251baab78512eeda7d08aa9c018a",
+          "paragraphs": 92,
+          "verified": true
+        },
+        "anchors": [
+          {
+            "index": 58,
+            "sha256": "e15129379a3f3f678fbcb3f94d2837fdf507518538a30f66f765f05dfed3fa9b"
+          },
+          {
+            "index": 59,
+            "sha256": "c611ed663da6512cd72637c8ddd52040d20f48ad6291a46c56efb2593c2402a0"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "benchmark": {
+        "dataset": "PXD002370",
+        "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/11/PXD002370/Ratio2_txt.zip",
+        "sha256": "4ba737fe62d3c2b8f1990cf03b733c2cb15baa491a56615a30c185fd6dba14ed",
+        "bytes": 198873441,
+        "release": "MaxQuant 1.5.1.2",
+        "all_peaks_sha256": "352940588a10fbd028456c8d1d59fea1be5afb955d725adb921d5faa83700f8d",
+        "evidence_sha256": "96dc192f3da4be6ac4bc3edd505e8d00c3655294a78f643fdc660f826a25a56e",
+        "output_definitions": "https://cox-labs.github.io/coxdocs/output_tables.html"
+      },
+      "artMS": {
+        "url": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.17/bioc/src/contrib/artMS_1.18.0.tar.gz",
+        "sha256": "79917c85fd7dab02d01539f11b430ade25fa85ff4f71679fd94251c0061cd9c8",
+        "anchors": [
+          "R/main.R 426-443",
+          "R/MSstats_functions.R 423-476,754-829",
+          "R/runMSstats.R 154,210"
+        ]
+      },
+      "deposit": {
+        "audit": "docs/literature/msstats/P032-SOURCES.json",
+        "sha256": "c3d2a69f759b964a02b97c216264af3a4a86e727e9923ed6ff569af064f5501b",
+        "donor_identity_confirmed": false
+      }
+    },
+    "repeat_identical_files": 58,
+    "implementation": "Java preparation and joint MSstats modeling. Native pair naming follows artMS. Custom weights use the MSstats convention.",
+    "controls": "Independent additive R fits and original MSstats from synthetic features. Public Ratio2 evidence with technical blocks, closed-form balanced contrasts and separate lme4 REML fits on Java run summaries.",
+    "warnings": [
+      "Verify subject identity. Blocked controls do not imply paired biological samples.",
+      "Check competing optima, incomplete blocks, variance boundaries, and censored regression convergence. The original contrast family includes the unconverged fit.",
+      "P032 feature tables, pairing and settings unavailable. Original MaxQuant execution remains pending."
+    ]
+  },
+  "verifier_sha256": "fa3bd8fad706dd905fd92baa54ea86831c03ae41215257e282f5ba2d95009ac1",
+  "matched_between_packages": true,
+  "comparisons": {
+    "invalid": 2,
+    "lmer": {
+      "changed_at_005": [],
+      "counts": {
+        "convergence_warnings": 0,
+        "fitted": 2078,
+        "native_below_005": 0,
+        "reference_below_005": 0,
+        "reviewed": 2077,
+        "singular": 965
+      },
+      "differences_over_1e_5": [
+        {
+          "native": {
+            "SE": 0.1827981697969251,
+            "adj.pvalue": 0.5020664724887003,
+            "log2FC": -0.9032852417795496,
+            "pvalue": 0.1271162385763136
+          },
+          "protein": "P38164",
+          "reference": {
+            "SE": 0.328818509970183,
+            "adj.pvalue": 0.626889028415478,
+            "log2FC": -0.713764921736632,
+            "pvalue": 0.274829598116699
+          },
+          "status": "competingZero"
+        },
+        {
+          "native": {
+            "SE": 0.1412725646040414,
+            "adj.pvalue": 0.7966396182415564,
+            "log2FC": -0.1281399775101768,
+            "pvalue": 0.531007659089477
+          },
+          "protein": "Q04213",
+          "reference": {
+            "SE": 0.0990260514922883,
+            "adj.pvalue": 0.648400220847112,
+            "log2FC": -0.192411747417708,
+            "pvalue": 0.302588135591518
+          },
+          "status": "boundary"
+        }
+      ],
+      "max_absolute_errors": {
+        "SE": 0.14602034017325793,
+        "adj.pvalue": 0.14823939739444436,
+        "log2FC": 0.18952032004291763,
+        "pvalue": 0.22841952349795902
+      }
+    },
+    "missing": 3,
+    "public": {
+      "archive": "PXD002370 Ratio2",
+      "boundary_balanced": 898,
+      "checked_balanced": 1924,
+      "comparisons": 2212,
+      "complete_block_counts": [
+        24,
+        110,
+        153,
+        1925
+      ],
+      "evidence_sha256": "96dc192f3da4be6ac4bc3edd505e8d00c3655294a78f643fdc660f826a25a56e",
+      "finite_blocked": 2077,
+      "finite_independent": 2206,
+      "iteration_limit_excluded": 1,
+      "max_effect_error": 2.4424906541753444e-15,
+      "max_se_error": 3.3632377438586047e-09,
+      "model_status": {
+        "boundary": 965,
+        "competingZero": 7,
+        "noTestDF": 110,
+        "ok": 1106,
+        "oneGroup": 5,
+        "unidentifiable": 19
+      },
+      "protein_run_rows": 12764
+    },
+    "synthetic": {
+      "independent-pairs": {
+        "MSstats_4.8.7": {
+          "max_absolute_errors": {
+            "DF": 0.0,
+            "SE": 1.1102230246251565e-15,
+            "Tvalue": 2.7644553313166398e-14,
+            "adj.pvalue": 1.865174681370263e-14,
+            "log2FC": 1.1102230246251565e-14,
+            "pvalue": 2.1316282072803006e-14
+          },
+          "rows": 32
+        },
+        "max_absolute_errors": {
+          "DF": 0.0,
+          "SE": 9.992007221626409e-16,
+          "Tvalue": 3.0531133177191805e-14,
+          "adj.pvalue": 1.7985612998927536e-14,
+          "ci95_lower": 1.3766765505351941e-14,
+          "ci95_upper": 1.4765966227514582e-14,
+          "log2FC": 1.4210854715202004e-14,
+          "pvalue": 1.6542323066914832e-14
+        },
+        "rows": 32
+      },
+      "independent-weights": {
+        "MSstats_4.8.7": {
+          "max_absolute_errors": {
+            "DF": 0.0,
+            "SE": 1.4432899320127035e-15,
+            "Tvalue": 3.2529534621517087e-14,
+            "adj.pvalue": 1.865174681370263e-14,
+            "log2FC": 1.482147737874584e-14,
+            "pvalue": 2.1316282072803006e-14
+          },
+          "rows": 80
+        },
+        "max_absolute_errors": {
+          "DF": 0.0,
+          "SE": 1.3322676295501878e-15,
+          "Tvalue": 3.064215547965432e-14,
+          "adj.pvalue": 4.796163466380676e-14,
+          "ci95_lower": 1.3766765505351941e-14,
+          "ci95_upper": 1.4765966227514582e-14,
+          "log2FC": 1.4210854715202004e-14,
+          "pvalue": 1.8540724511240114e-14
+        },
+        "rows": 80
+      },
+      "paired-pairs": {
+        "MSstats_4.8.7": {
+          "max_absolute_errors": {
+            "DF": 0.0,
+            "SE": 5.696831441304173e-08,
+            "Tvalue": 3.603670040597251e-06,
+            "adj.pvalue": 3.9067733703657126e-07,
+            "log2FC": 2.403632848313464e-14,
+            "pvalue": 2.9300800274967287e-07
+          },
+          "rows": 32
+        },
+        "max_absolute_errors": {
+          "DF": 0.0,
+          "SE": 1.1074491323981306e-09,
+          "Tvalue": 3.0925193073017e-08,
+          "adj.pvalue": 4.669714281924087e-09,
+          "ci95_lower": 2.3604754817441176e-09,
+          "ci95_upper": 2.36046837631676e-09,
+          "log2FC": 1.0658141036401503e-14,
+          "pvalue": 3.2104285896394913e-09
+        },
+        "rows": 32
+      },
+      "paired-weights": {
+        "MSstats_4.8.7": {
+          "max_absolute_errors": {
+            "DF": 0.0,
+            "SE": 8.056536288103544e-08,
+            "Tvalue": 3.603670040597251e-06,
+            "adj.pvalue": 3.9067733703657126e-07,
+            "log2FC": 2.403632848313464e-14,
+            "pvalue": 2.9300800274967287e-07
+          },
+          "rows": 80
+        },
+        "max_absolute_errors": {
+          "DF": 0.0,
+          "SE": 1.5661696384228208e-09,
+          "Tvalue": 3.0925193073017e-08,
+          "adj.pvalue": 4.669714281924087e-09,
+          "ci95_lower": 3.3382115960378655e-09,
+          "ci95_upper": 3.3382115960378655e-09,
+          "log2FC": 1.0658141036401503e-14,
+          "pvalue": 3.2104285896394913e-09
+        },
+        "rows": 80
+      }
+    },
+    "restricted_deviance": [
+      {
+        "Protein": "P38164",
+        "dense_best": "-4.57139908166774",
+        "at_zero": "-4.33477179151944",
+        "at_native": "-4.57139908166774",
+        "at_lme4": "-4.33477179151944"
+      },
+      {
+        "Protein": "Q04213",
+        "dense_best": "-9.40366089422021",
+        "at_zero": "-9.40366089422021",
+        "at_native": "-9.40366089422021",
+        "at_lme4": "-9.40089323243874"
+      }
+    ]
+  },
+  "scope": "Existing measured evidence and explicit subject keys. Synthetic design tests and separate public technical standard. No whole-study replay."
+}

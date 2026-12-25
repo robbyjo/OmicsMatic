@@ -4,7 +4,7 @@ Use MaxQuant evidence with artMS run keys to prepare feature intensities in Java
 
 ## Compare protein abundance in Java
 
-[Run artms quantify-native](literature/msstats/artms-native.md) for one label-free contrast between independent groups. Supply evidence, run keys and a contrast. Check WARNINGS.md and results/finite-tests.tsv before interpreting any change. A missing condition can produce an infinite change with adjusted P equal to zero.
+[Run artms quantify-native](literature/msstats/artms-native.md) for a label-free comparison between independent groups, or specify [a paired or multi-condition design](literature/msstats/artms-design.md). Supply evidence, run keys and a contrast. Check WARNINGS.md and results/finite-tests.tsv before interpreting any change. A missing condition can produce an infinite change with adjusted P equal to zero.
 
 ## Prepare feature intensities in Java
 

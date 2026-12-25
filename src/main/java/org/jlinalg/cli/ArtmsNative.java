@@ -58,12 +58,22 @@ final class ArtmsNative {
 
     static void run(String op, Map<String,String> options, Path dir, Map<String,Object> manifest, List<String> warnings)
             throws Exception {
+        process(op,options,dir,manifest,warnings,null);
+    }
+
+    static void quantify(Map<String,String> options, Path dir, Map<String,Object> manifest, List<String> warnings,
+                         ArtmsDesign design) throws Exception {
+        process("prepare",options,dir,manifest,warnings,design);
+    }
+
+    private static void process(String op, Map<String,String> options, Path dir, Map<String,Object> manifest,
+                                List<String> warnings, ArtmsDesign design) throws Exception {
         Path evidence = GgdistData.file(options, "evidence", manifest);
         Keys keys = readKeys(GgdistData.file(options, "keys", manifest), warnings);
         manifest.put("artMS_source_version", "1.18.0");
         manifest.put("key_rows", keys.size);
         if (op.equals("spectral-counts")) spectralCounts(evidence, keys, dir, manifest, warnings);
-        else if (op.equals("prepare")) prepare(evidence, keys, options, dir, manifest, warnings);
+        else if (op.equals("prepare")) prepare(evidence, keys, options, dir, manifest, warnings, design);
         else throw new IOException("Unknown native artMS operation " + op);
     }
 
@@ -91,18 +101,16 @@ final class ArtmsNative {
         return keys;
     }
 
-    static void validateDesign(Path path, Set<String> selected) throws IOException {
-        Keys keys = readKeys(path, new ArrayList<>());
-        Set<String> runs = new HashSet<>(), subjects = new HashSet<>();
-        for (var group : keys.byRaw.values()) {
-            for (var key : group) {
-                if (!selected.contains(key.condition())) continue;
-                if (!key.isotope().equals("L") || group.size() != 1 || !runs.add(key.run())
-                        || !subjects.add(key.replicate()))
-                    throw new IOException("Use one distinct light raw file and run per independent subject. "
-                            + "For repeated measurements use the original artms quantify workflow");
-            }
+    private static Set<String> selectedKeys(Keys keys, ArtmsDesign design, Map<String,Object> manifest) throws IOException {
+        Set<String> selected = Set.copyOf(design.groups);
+        for (var group : keys.byRaw.values()) for (var key : group) {
+            if (!selected.contains(key.condition())) continue;
+            if (!key.isotope().equals("L") || group.size()!=1)
+                throw new IOException("Use one distinct light raw file per run. Check isotope labels and duplicate keys");
+            design.addRun(key.run(),key.condition(),key.replicate());
         }
+        design.validate(manifest);
+        return selected;
     }
 
     private static boolean flag(Map<String,String> opts, String name) throws IOException {
@@ -138,7 +146,7 @@ final class ArtmsNative {
     }
 
     private static void prepare(Path evidence, Keys keys, Map<String,String> opts, Path dir,
-                                Map<String,Object> manifest, List<String> warnings) throws Exception {
+                                Map<String,Object> manifest, List<String> warnings, ArtmsDesign design) throws Exception {
         boolean filters = flag(opts,"filters"), contaminants = filters && flag(opts,"contaminants");
         String groups = opts.getOrDefault("protein-groups","remove");
         if (!Set.of("keep","remove").contains(groups)) throw new IOException("Use remove or keep for --protein-groups");
@@ -150,7 +158,7 @@ final class ArtmsNative {
             case "AC" -> "Acetyl";
             default -> throw new IOException("Use AB, APMS, PH, UB or AC for --modification");
         };
-        Set<String> selected = opts.containsKey("contrasts")
+        Set<String> selected = design!=null ? selectedKeys(keys,design,manifest) : opts.containsKey("contrasts")
                 ? contrastConditions(GgdistData.file(opts,"contrasts",manifest),keys.conditions) : keys.conditions;
 
         // The upstream keyed inner join sorts by raw file and isotope, with stable within-key observation order.

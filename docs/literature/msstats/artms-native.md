@@ -1,6 +1,6 @@
 # From label-free evidence to protein comparisons in Java
 
-Use `artms quantify-native` when you already have a MaxQuant evidence table and want one comparison of independent samples. The command runs in Java without R or MaxQuant. It reads the evidence, builds the feature-by-run table, normalizes log₂ intensities, summarizes proteins and fits the requested difference. For the original R workflow and configurations see [artMS](../../artms.md).
+Use `artms quantify-native` when you already have a MaxQuant evidence table and want protein comparisons. For [paired subjects and multiple contrasts](artms-design.md), specify the design explicitly. The command runs in Java without R or MaxQuant. It reads the evidence, builds the feature-by-run table, normalizes log₂ intensities, summarizes proteins and fits the requested difference. For the original R workflow and configurations see [artMS](../../artms.md).
 
 **Start with `WARNINGS.md` and `results/finite-tests.tsv`.** Review missing values and imputation before drawing conclusions. A signed infinite change with adjusted P equal to zero means one side was missing. Exclude that row. An `AFT_ITERATION_LIMIT` row retains an unconverged estimate for comparison with the original software. Exclude it too. Both are absent from the finite table. It keeps the original adjusted P values and testing family, including any influence of unconverged estimates.
 
@@ -11,7 +11,7 @@ java -Xmx2g -jar omicsmatic-0.4.1.jar artms quantify-native --evidence evidence.
 java -Xmx2g -jar omicsmatic-0.4.1.jar artms quantify-native --evidence evidence.tsv --keys keys.tsv --contrasts contrast.tsv --modification AB --out ab-test --no-config --no-log
 ```
 
-Use a fresh output path. Supply a tab-delimited [evidence file and keys](../../artms.md) with one light label, one fraction, one run per independent subject and unique run and subject identifiers. The keys columns are `RawFile`, `IsotopeLabelType` (L), `Condition`, `BioReplicate` and `Run`. The contrast file contains one line such as `Cal33-HSC6`, without a header. The first group has weight +1 and the second −1. Group names allow letters, digits and underscores. Use the original workflow for paired subjects, repeated runs, multiple fractions or additional contrasts.
+Use a fresh output path. Supply a tab-delimited [evidence file and keys](../../artms.md) with one light label, one fraction, one run per independent subject and unique run and subject identifiers. The keys columns are `RawFile`, `IsotopeLabelType` (L), `Condition`, `BioReplicate` and `Run`. The contrast file contains one line such as `Cal33-HSC6`, without a header. The first group has weight +1 and the second −1. Group names allow letters, digits and underscores. Use [explicit subject keys and contrast weights](artms-design.md) for paired subjects or multiple contrasts. For repeated technical runs or multiple fractions use the original workflow.
 
 The default AB profile estimates protein abundance. PH selects phosphopeptides. Both apply the preparation filters, remove protein groups using the leading razor protein and equalize run medians. The command writes `msstats-input.tsv` and `contrast-weights.tsv` alongside its manifest. For the censoring cutoff, Gaussian regression and median polish see [native MSstats summaries](native-summary.md).
 
