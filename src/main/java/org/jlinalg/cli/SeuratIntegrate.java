@@ -119,7 +119,7 @@ final class SeuratIntegrate {
         write(dir,ref,q,space,anchors,ranked,result);
     }
 
-    private static int[] selected(Pin pin, List<String> header) throws IOException {
+    static int[] selected(Pin pin, List<String> header) throws IOException {
         if (pin==null) return java.util.stream.IntStream.range(0,header.size()-1).toArray();
         var index = new HashMap<String,Integer>();
         for (int i=1;i<header.size();i++) index.put(header.get(i),i-1);
@@ -168,7 +168,7 @@ final class SeuratIntegrate {
         }
     }
 
-    private static Object[] row(String cell, double[] data) {
+    static Object[] row(String cell, double[] data) {
         Object[] fields = new Object[data.length+1];
         fields[0] = cell;
         for (int j=0;j<data.length;j++) fields[j+1] = data[j];

@@ -527,6 +527,8 @@ final class OmicsCatalogCli {
                     + "Read docs/literature/seurat-groups/features.md. "
                     + "Use seurat-groups integrate for pairwise reciprocal PCA and expression correction "
                     + "(P051, P073). See docs/literature/seurat-integration.md. "
+                    + "Use seurat-groups integrate-many for multi-sample RPCA, merge trees and joint PCA weights. "
+                    + "See docs/literature/seurat-multi.md. "
                     + "Use seurat-module --expression DATA.tsv --modules MODULES.tsv --out NEW "
                     + "for native AddModuleScore on one normalized layer. Check gene names and control sizes. "
                     + "See docs/literature/seurat-module/README.md. "

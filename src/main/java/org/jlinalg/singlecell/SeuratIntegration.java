@@ -45,7 +45,7 @@ public final class SeuratIntegration {
         return new Discovery(anchors,b.scores,kept);
     }
 
-    private static boolean varies(double[][] data, int j) {
+    static boolean varies(double[][] data, int j) {
         for (int i=1;i<data.length;i++) if (data[i][j]!=data[0][j]) return true;
         return false;
     }
@@ -70,7 +70,14 @@ public final class SeuratIntegration {
         return scaled;
     }
 
+    record Pca(double[][] scores, double[][] loadings) {}
+
     private static Basis pca(double[][] self, double[][] other, int dims) {
+        Pca basis = decompose(self,dims);
+        return new Basis(basis.scores,project(other,basis.loadings));
+    }
+
+    static Pca decompose(double[][] self, int dims) {
         // prcomp centers again after clipping. ProjectSVD uses the other
         // object's scale.data as supplied, without this second centering.
         double[][] centered = new double[self.length][self[0].length];
@@ -87,10 +94,10 @@ public final class SeuratIntegration {
         if (dims<s.length && s[dims-1]-s[dims] <= Math.ulp(s[0])*Math.max(self.length,self[0].length))
             throw new IllegalArgumentException("PCA cutoff splits tied components. Choose a different --dims");
         double[][] loadings = svd.getV().getSubMatrix(0,self[0].length-1,0,dims-1).getData();
-        return new Basis(project(centered,loadings),project(other,loadings));
+        return new Pca(project(centered,loadings),loadings);
     }
 
-    private static double[][] project(double[][] x, double[][] v) {
+    static double[][] project(double[][] x, double[][] v) {
         double[][] z = new double[x.length][v[0].length];
         for (int i=0;i<x.length;i++)
             for (int j=0;j<v.length;j++)
@@ -101,7 +108,14 @@ public final class SeuratIntegration {
     /** Subtract the sparse weighted sum of anchor differences. Never clip corrected expression. */
     public static Result integrate(double[][] reference, double[][] query, Anchor[] anchors,
                                    Neighbor[][] neighbors, double sdWeight) {
-        int width = check(reference,query);
+        check(reference,query);
+        return correct(reference,query,anchors,neighbors,sdWeight);
+    }
+
+    // A previously integrated branch can contain negative expression.
+    static Result correct(double[][] reference, double[][] query, Anchor[] anchors,
+                          Neighbor[][] neighbors, double sdWeight) {
+        int width = reference[0].length;
         if (neighbors==null || neighbors.length!=query.length)
             throw new IllegalArgumentException("Supply one neighbor list for every query cell");
         Weights w = SeuratTransferWeights.weights(reference.length,anchors,neighbors,sdWeight);

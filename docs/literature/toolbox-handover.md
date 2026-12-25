@@ -76,6 +76,8 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Fit count models and compare nested designs](deseq2-fit.md) with `deseq2-tools fit`. Supply dispersions or configure the original DESeq2 package for estimation and optimizer retries. Review missing values and Cook’s exclusions before interpreting results. [Count replacement and refitting](deseq2-fit.md#replace-influential-counts-and-refit-affected-genes) require an explicit threshold such as `--min-replicates-for-replace 7` and estimated dispersions.
 
+[Integrate multiple LogNormalize datasets in Java](seurat-multi.md) with `seurat-groups integrate-many`. Review the merge tree, joint PCA features and weights. Supply the executed tree and original neighbor ranks to replay Seurat's search.
+
 [Integrate two LogNormalize expression matrices in Java](seurat-integration.md) with `seurat-groups integrate`. Check the anchor feature list and the query weighting space. Supply exported pairs and ranks to retain the original neighbor search.
 
 [Transfer reference labels and numeric features in Java](seurat-transfer.md) with `seurat-groups transfer`. Find scored anchors from shared coordinates or replay an existing search. Review tied scores and missing label weight before accepting predictions.

@@ -146,6 +146,10 @@ public final class SeuratAnchors {
      * to break distance ties, and float distances as in Seurat's Annoy weighting step.
      * Approximate search may choose different candidates. */
     public static Neighbor[][] neighbors(double[][] query, Anchor[] anchors, int kWeight) {
+        return neighbors(query,anchors,kWeight,true);
+    }
+
+    static Neighbor[][] neighbors(double[][] query, Anchor[] anchors, int kWeight, boolean single) {
         check(query);
         var cells = new LinkedHashSet<Integer>();
         for (Anchor a : anchors) {
@@ -160,9 +164,10 @@ public final class SeuratAnchors {
         for (int i=0;i<ids.length;i++) endpoints[i] = query[ids[i]];
         var result = new Neighbor[query.length][kWeight];
         for (int i=0;i<query.length;i++) {
-            Hit[] hits = nearest(query[i],endpoints,kWeight,true);
+            Hit[] hits = nearest(query[i],endpoints,kWeight,single);
             for (int r=0;r<kWeight;r++)
-                result[i][r] = new Neighbor(ids[hits[r].index],(float)Math.sqrt(hits[r].squared));
+                result[i][r] = new Neighbor(ids[hits[r].index],single
+                        ? (float)Math.sqrt(hits[r].squared) : Math.sqrt(hits[r].squared));
         }
         return result;
     }
