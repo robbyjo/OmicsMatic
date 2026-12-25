@@ -78,10 +78,14 @@ public final class SeuratIntegration {
     }
 
     static Pca decompose(double[][] self, int dims) {
+        return decompose(self,dims,true,null);
+    }
+
+    static Pca decompose(double[][] self, int dims, boolean center, int[] selected) {
         // prcomp centers again after clipping. ProjectSVD uses the other
         // object's scale.data as supplied, without this second centering.
-        double[][] centered = new double[self.length][self[0].length];
-        for (int j=0;j<self[0].length;j++) {
+        double[][] centered = center ? new double[self.length][self[0].length] : self;
+        if (center) for (int j=0;j<self[0].length;j++) {
             double sum = 0;
             for (double[] row : self) sum += row[j];
             double mean = sum/self.length;
@@ -91,8 +95,13 @@ public final class SeuratIntegration {
         if (dims>svd.getRank())
             throw new IllegalArgumentException("Reduce --dims to the numerical rank ("+svd.getRank()+") or lower");
         double[] s = svd.getSingularValues();
-        if (dims<s.length && s[dims-1]-s[dims] <= Math.ulp(s[0])*Math.max(self.length,self[0].length))
-            throw new IllegalArgumentException("PCA cutoff splits tied components. Choose a different --dims");
+        boolean[] include = new boolean[s.length];
+        if (selected == null) java.util.Arrays.fill(include, 0, dims, true);
+        else for (int d : selected) include[d-1] = true;
+        double tolerance = Math.ulp(s[0])*Math.max(self.length,self[0].length);
+        for (int i=1; i<s.length; i++)
+            if (include[i-1] != include[i] && s[i-1]-s[i] <= tolerance)
+                throw new IllegalArgumentException("PCA cutoff splits tied components. Select the entire tied block or omit it");
         double[][] loadings = svd.getV().getSubMatrix(0,self[0].length-1,0,dims-1).getData();
         return new Pca(project(centered,loadings),loadings);
     }

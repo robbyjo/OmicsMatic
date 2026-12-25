@@ -24,7 +24,8 @@ final class SeuratTransfer {
 
     static int run(String[] args, PrintStream out, PrintStream err) {
         var opts = FollowupSupport.options(args,Set.of("query","labels","values","reference","anchors",
-                "neighbors","k-anchor","k-score","l2","k-weight","sd-weight","minimum-score","comparison","out"));
+                "neighbors","k-anchor","k-score","l2","k-weight","sd-weight","minimum-score","comparison","out",
+                "projection","pca","dims","components","features","sct-model","depths","reference-pcs","loadings"));
         return VariantScoreAnalysis.execute("seurat-groups","transfer",opts,out,err,
                 (dir,manifest,warnings) -> analyze(opts,dir,manifest,warnings));
     }
@@ -45,17 +46,22 @@ final class SeuratTransfer {
         double sd = FollowupSupport.number(opts,"sd-weight",1);
         var pins = new LinkedHashMap<String,Pin>();
         var hashes = new LinkedHashMap<String,String>();
-        for (String key : List.of("query","labels","reference","anchors","neighbors","values")) {
+        boolean project = opts.containsKey("projection");
+        SeuratTransferProjectionCli.validate(opts,discover);
+        for (String key : List.of("query","labels","reference","anchors","neighbors","values",
+                                 "features","sct-model","depths","reference-pcs","loadings")) {
+            if (project && (key.equals("query") || key.equals("reference"))) continue;
             if (!opts.containsKey(key) && !key.equals("query") && !key.equals("labels")) continue;
             Pin p = input(opts,key);
             for (Pin prev : pins.values()) if (Files.isSameFile(prev.path(),p.path()))
                 throw new IOException("Supply a separate file for --"+key);
             pins.put(key,p);
-            hashes.put(key,p.sha256());
         }
-        manifest.put("input_sha256",hashes);
         Labels labels = readLabels(pins.get("labels"));
-        Matrix q = matrix(pins.get("query"));
+        var projection = project ? SeuratTransferProjectionCli.run(opts,dir,pins,manifest,warnings) : null;
+        pins.forEach((key,pin) -> hashes.put(key,pin.sha256()));
+        Matrix q = project ? projection.query() : matrix(pins.get("query"));
+        manifest.put("input_sha256",hashes);
         Matrix values = null;
         if (pins.containsKey("values")) {
             values = matrix(pins.get("values"));
@@ -66,7 +72,7 @@ final class SeuratTransfer {
         if ((long)n*k>Integer.MAX_VALUE-8L) throw new IOException("Neighbor count exceeds array capacity");
         Anchor[] anchors;
         if (discover) {
-            Matrix ref = matrix(pins.get("reference"));
+            Matrix ref = project ? projection.reference() : matrix(pins.get("reference"));
             if (!labels.ids.equals(ref.ids)) throw new IOException("Match --reference rows to --labels in reference order");
             if (!ref.header.equals(q.header)) throw new IOException("Match ordered coordinate columns in --reference and --query");
             int max = Math.min(ref.ids.size(),n)-1;
@@ -128,16 +134,19 @@ final class SeuratTransfer {
         return cell;
     }
 
-    static Matrix matrix(Pin pin) throws IOException {
+    static Matrix matrix(Pin pin) throws IOException { return matrix(pin, "cell"); }
+
+    static Matrix matrix(Pin pin, String axis) throws IOException {
         var cells = new LinkedHashSet<String>();
         var data = new ArrayList<double[]>();
-        try (var table = open(pin.path(),TSV,"cell")) {
+        try (var table = open(pin.path(),TSV,axis)) {
             List<String> names = table.getHeaderNames();
-            if (!names.get(0).equals("cell") || names.size()<2)
-                throw new IOException("Start a numeric matrix with cell and one or more named columns");
+            if (!names.get(0).equals(axis) || names.size()<2)
+                throw new IOException("Start a numeric matrix with "+axis+" and one or more named columns");
             for (String name : names) text(name);
             for (var row : table) {
-                id(row,cells);
+                String key = text(field(row,axis));
+                if (!cells.add(key)) throw new IOException("Duplicate "+axis+" "+key);
                 double[] v = new double[names.size()-1];
                 for (int j=0;j<v.length;j++) v[j] = number(row.get(j+1),names.get(j+1));
                 data.add(v);

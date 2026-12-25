@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Project expression for Seurat label transfer](seurat-transfer.md#project-expression-before-transfer) for P165 and six related studies. Check the expression layer, reference loadings and query depths. Preserve original ranks for comparison with approximate search.
+
 [Check MR-Egger sensitivity to exposure measurement error](egger-simex.md). Compare both I²GX definitions for P125. The published table leaves the SIMEX instrument counts and selection statistic unresolved. Review the audit before interpreting results.
 
 [Integrate prepared SCT residuals](seurat-multi.md#integrate-prepared-sct-residuals) with a fixed reference or a merge tree. P096 uses the first dataset as reference. Verify the gene panel, fit and residual layer. Replay the original ranks for comparisons with approximate searches.

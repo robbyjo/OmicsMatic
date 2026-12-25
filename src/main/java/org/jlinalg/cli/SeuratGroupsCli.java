@@ -41,6 +41,10 @@ final class SeuratGroupsCli {
               Use --reference REF.tsv [--k-anchor 5] [--k-score 30] [--l2 true] for mutual anchors
               or --anchors ANCHORS.tsv for scored reference_cell, query_cell, score rows.
               Supply cell then shared coordinates for each embedding, and cell then label for labels.
+              To project expression instead use --reference REF --query Q --features PANEL.tsv
+              --projection sct|log [--dims 30 | --components 1,2,4] [--pca gram|exact|saved].
+              SCT accepts signed residuals. For query UMI counts add --sct-model MODEL.tsv --depths TOTALS.tsv.
+              Saved PCA needs --reference-pcs PCS.tsv --loadings LOADINGS.tsv. Use matching feature order.
               [--neighbors RANKS.tsv] [--values VALUES.tsv] [--k-weight 50] [--sd-weight 1]
               [--minimum-score P --comparison ge|gt] writes separate score decisions.
               See docs/literature/seurat-transfer.md for reference order, distances and tie handling.

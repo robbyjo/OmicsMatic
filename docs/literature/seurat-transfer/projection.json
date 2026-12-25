@@ -1,0 +1,948 @@
+{
+  "method": "Seurat PCA reference projection and transfer",
+  "studies": [
+    "P165",
+    "P087",
+    "P051",
+    "P096",
+    "P093",
+    "P160",
+    "R016"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P051",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "4.0.5",
+      "use_summary": "Constructs NeuMap using Seurat integration/clusters/markers and reference projection; uses multiple Seurat editions for RNA/ATAC/spatial processing, RPCA, AddModuleScore, label transfer, LR markers and SCT/PCA/Leiden/UMAP analyses.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Single-cell transcriptomics on mouse neutrophils / Construction of NeuMap and projection of external data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/"
+    },
+    {
+      "paper_id": "P087",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "5.0.0",
+      "use_summary": "Uses sketch-based atlas integration/projection, RNA preprocessing/clustering, Wilcoxon and MAST markers, reference label transfer and visualization; separately processes CLR-normalized spatial protein intensities with RPCA and reference mapping.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / scRNA-seq analysis / Human data processing, QC and integration",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/"
+    },
+    {
+      "paper_id": "P093",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "",
+      "use_summary": "Compared popV with a Seurat workflow that selected variable genes, integrated reference and query data, and transferred cell-type labels.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Model parameters / Seurat label transfer",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/"
+    },
+    {
+      "paper_id": "P096",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "v.2.0",
+      "use_summary": "Reports Read10X/QC, per-sample SCT with mitochondrial regression, SCT-anchor integration, clustering, reference TransferData annotation and Seurat plots.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / snRNA-seq quality control",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/"
+    },
+    {
+      "paper_id": "P160",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "",
+      "use_summary": "Uses spatial SCT/PCA/SNN/UMAP and Wilcoxon FindAllMarkers; scales/regresses single-cell RNA, clusters Harmony embeddings, computes AverageExpression and AddModuleScore, and transfers labels to a comparison dataset.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Supplementary information",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12597827/supplementaryFiles"
+    },
+    {
+      "paper_id": "P165",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "",
+      "use_summary": "Processes spatial RNA with SCT and Harmony, identifies cluster markers, transfers reference cluster labels using SCT/FindTransferAnchors/TransferData, and computes cluster averages for cross-model matching.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Spatial transcriptomics",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/"
+    },
+    {
+      "paper_id": "R016",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "5.3.0",
+      "use_summary": "Transferred cell-type labels between mouse and human datasets using 20 principal components.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Comparing mouse and human scRNA-seq datasets",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13364720/"
+    }
+  ],
+  "tests_per_package": 1263,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "3ed50d0e7d04645b1b3b0252c7fab5645d651d0ef9dee2ad6455237e05ed904e",
+    "public": "2479c0042d5698ded7e7b1db550f21035ddf35026dea8ff1521f27a5e5226ec0"
+  },
+  "reference_checks": {
+    "versions": {
+      "R": "4.6.1",
+      "Seurat": "5.6.0",
+      "SeuratObject": "5.4.0",
+      "sctransform": "0.4.3",
+      "packages_verified": 135,
+      "revision": "75dfa8603befe31505e6287d32dc86c607732bd6",
+      "source_sha256": {
+        "R/dimensional_reduction.R": "cc921445cca8104aff10e5136ca024fdddd3defe605f9db66977d4242f91f3b6",
+        "R/preprocessing.R": "dde23669d04606bbed79c01054b3e463d24ee680a53d26d507beb8edac0a09ae",
+        "src/data_manipulation.cpp": "97b9684dcf4786d69184290c34807014557ab80156000962fad158cb75e8565c",
+        "R/integration.R": "abe335ce39a40c9f550dde8dea4088242bdf465614a45f1a7cb974db13748cbd",
+        "DESCRIPTION": "8994a449418763b4d0d254fd800172477e637b504720b1317b169478ac2bb537",
+        "R/clustering.R": "60116be6fea96a37984db1482b32f4d7949f97dfeb38785d5ca08219fa1a0e82",
+        "src/integration.cpp": "f69bec4ad9c77cde8ed4ad27bc4d0bbf2576ac2f30ab3e2ee598829aca86ea63"
+      }
+    },
+    "scripts": {
+      "tools/literature/seurat_transfer/check_projection.py": "8eee0f48b5a4e26cae0e1702dfddddb5556a03ee545edabf4159edc3c966a261",
+      "tools/literature/seurat_transfer/project.R": "a288cf557487b95c4bdba3dfeb4a20170457b7db54b6f9b93e75f65eadafe768",
+      "tools/literature/seurat_transfer/export_projection.R": "934e8830b2d4b1837b0832975fcdd5f73f18b1bffdee7c24cead43b9546f5a50",
+      "tools/literature/seurat_transfer/export.R": "e386642694382914694b1cf4969d4b92f8d535983303f47159bf29bbea57dd63"
+    },
+    "pins": {
+      "src/main/java/org/jlinalg/cli/SeuratSctMatrix.java": "ed10cf444d338f9f7b65cc2d78840b671efd6069fde10da2e2b589f885c025be",
+      "src/main/java/org/jlinalg/cli/SeuratIntegrate.java": "d1d13ec40c7b017af9354ef90d0ee12519bd497a84420d5c19bdb2e1a895ac10",
+      "src/main/java/org/jlinalg/cli/AnalysisFileSupport.java": "6027bbe97e590dcd12be24fc7c4bab2fd580a05eb98ef882dea8b0172295efd1",
+      "src/main/java/org/jlinalg/cli/VariantScoreAnalysis.java": "567f47b746eb84ae32c7ac0ad3d301e3153c9a67f13109d3cfddec65a7394726",
+      "src/main/java/org/jlinalg/singlecell/SeuratSctIntegration.java": "ec01aad408168972a58104823012a6c37e4a56a23cafc264e2208f65f5a2a8bf",
+      "src/main/java/org/jlinalg/singlecell/SeuratTransferWeights.java": "b0e9646426874cc94b119eb5261df86348239bcbb0246d38274d2d9b3aae6153",
+      "src/main/java/org/jlinalg/singlecell/SeuratAnchors.java": "1a2597b4ed25b97fc5dc45f4e43289767971f3213bf4dba159c70a3944a4b48d"
+    },
+    "articles": {
+      "P165": {
+        "article": {
+          "paper_id": "P165",
+          "pmcid": "PMC13447109",
+          "doi": "10.1038/s41588-026-02673-0",
+          "pmid": "42521760",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13447109.1/PMC13447109.1.xml",
+          "bytes": 253054,
+          "md5": "c973854122f18f046d0683446ead3422",
+          "sha256": "2edbb05d34566158c092290c10bb0cdecd477bd5689c6fb68e87b122289db251",
+          "paragraphs": 80,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447109/",
+        "anchors": [
+          {
+            "index": 62,
+            "sha256": "8508422b291e0baa49756cfbb3c8ae4e4a4852cb4fa35705d9bd4994224a96d9"
+          },
+          {
+            "index": 63,
+            "sha256": "fef45197f677996de783649e14c8ab9619a3ed75480aff6c1d8ddbea56b5e2c4"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "P051": {
+        "article": {
+          "paper_id": "P051",
+          "pmcid": "PMC12823425",
+          "doi": "10.1038/s41586-025-09807-0",
+          "pmid": "41339555",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823425.1/PMC12823425.1.xml",
+          "bytes": 370323,
+          "md5": "5d2aec38cdb38d45fa0c5ecae0df5854",
+          "sha256": "2a6e5c91486015ebdbe1f0f237908c33e0123242a7744a88509de35143e6a1e9",
+          "paragraphs": 175,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823425/",
+        "anchors": [
+          {
+            "index": 104,
+            "sha256": "6021d6aaccc2b924c66ca6996b37090e0cbe5baa6f4314318cf5c18d3d54759a"
+          },
+          {
+            "index": 105,
+            "sha256": "8db3a1e53f3673256f15d541d329c6a5d259a658d191c1fd35876aaba3a26946"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "P087": {
+        "article": {
+          "paper_id": "P087",
+          "pmcid": "PMC13649586",
+          "doi": "10.1038/s41588-026-02774-w",
+          "pmid": "42806145",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649586.1/PMC13649586.1.xml",
+          "bytes": 296422,
+          "md5": "d37ad0346a5f622bdd5e481752c21f5f",
+          "sha256": "ad689cc22b754f0e5012a66ea6df117a87aea8dbdfc1bae79667732d952caafe",
+          "paragraphs": 90,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649586/",
+        "anchors": [
+          {
+            "index": 71,
+            "sha256": "599fad93cc6ccafabe60173ecabc2302ba72a9d2230b7e59664a1939fc28fb47"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "P093": {
+        "article": {
+          "paper_id": "P093",
+          "pmcid": "PMC11631762",
+          "doi": "10.1038/s41588-024-01993-3",
+          "pmid": "39567746",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631762.1/PMC11631762.1.xml",
+          "bytes": 132541,
+          "md5": "4250d347b19febd108407f94b6238bbe",
+          "sha256": "37130a443e1833164a36bb6611403327b264d1787dff85beac9aa06e8450b9c3",
+          "paragraphs": 71,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631762/",
+        "anchors": [
+          {
+            "index": 57,
+            "sha256": "926273c2cf1907722683cfc3d2277b24f32b5c4c5be70877bd66cf0df549c446"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "P096": {
+        "article": {
+          "paper_id": "P096",
+          "pmcid": "PMC11631765",
+          "doi": "10.1038/s41588-024-01990-6",
+          "pmid": "39567748",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631765.1/PMC11631765.1.xml",
+          "bytes": 228897,
+          "md5": "98b0951dcd6621d75291c219e127ea18",
+          "sha256": "e16128f393592bb55ac3b086fa232d9fde09335c51b00ce363af3e9a7867463e",
+          "paragraphs": 85,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631765/",
+        "anchors": [
+          {
+            "index": 49,
+            "sha256": "e1d4f34267b0d6a9c90247c45589f42dd8bad64a615d7fb065e5bcbd31cc3d8b"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8.",
+        "author_code": {
+          "archive": "docs/literature/gsea-catalog-sources/P096-author-code.zip",
+          "sha256": "804b687951f7900b5f5c705b46e70c115f37510f70145dab02f4bcee2c6084e8",
+          "scripts": [
+            {
+              "script": "scripts/Script_11.R",
+              "sha256": "4139f4009e8bb6652997a785411db2303a625158660e0d1f069d4af6813c4d57",
+              "lines": [
+                67,
+                78
+              ],
+              "lf_joined_sha256": "98efc5d0bd306acdd4aad23461aada34f70d3e82d808c42dbe448b3a336df8ac"
+            }
+          ]
+        }
+      },
+      "R016": {
+        "article": {
+          "paper_id": "R016",
+          "pmcid": "PMC13364720",
+          "doi": "10.1038/s41588-026-02640-9",
+          "pmid": "42432248",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13364720.1/PMC13364720.1.xml",
+          "bytes": 283514,
+          "md5": "9e4ac42adc33c0ef9affc0665c9e99ed",
+          "sha256": "414e967fc7b32451b343385aa8ffa1e1c5b606ab76a388fc3bc39f8e02be48de",
+          "paragraphs": 115,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13364720/",
+        "anchors": [
+          {
+            "index": 66,
+            "sha256": "4631750ac2c9a3b456448d044430cdce8d3622199531c8784979566ca7026fb6"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "P160": {
+        "article": {
+          "paper_id": "P160",
+          "pmcid": "PMC12597827",
+          "doi": "10.1038/s41588-025-02352-6",
+          "pmid": "41162788",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597827.1/PMC12597827.1.xml",
+          "bytes": 232637,
+          "md5": "63f6a77238a461c968f0a3c92922b128",
+          "sha256": "4f4d5a54d7023784056f06c8ad3058871dcd42607d43745f841db06d8725374d",
+          "paragraphs": 77,
+          "verified": true
+        },
+        "record": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597827/",
+        "anchors": [],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8.",
+        "pdf": {
+          "bytes": 52222963,
+          "sha256": "d3137b3a674deedd915f68664e777ac610be0a72c11a85a8163e66ca95fcb18b"
+        },
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597827.1/41588_2025_2352_MOESM1_ESM.pdf",
+        "prior_page": {
+          "pdf_page": 55,
+          "characters": 3025,
+          "bytes": 3027,
+          "sha256": "b701fefa3672e9388369d64875d91bfde45a2ad7113e3bd7e572cf7bc5873870",
+          "Seurat_mentions": 1
+        }
+      }
+    },
+    "repeat_identical_files": 98,
+    "controls_sha256": "13a978d9dba2ada47e09b720612c9561bb4e1b922857f4406ba5bfedd232cd22",
+    "implementation": "Seurat 5.6.0 FindTransferAnchors with PCA projection and RANN discovery. Compare exhaustive RANN + FindWeightsC separately from original TransferData and exported Annoy ranks.",
+    "data": "pbmc_small and synthetic counts. SCT uses explicit v1. No study cohort replay.",
+    "warnings": [
+      "SeuratObject reported the R 4.6.0 build under R 4.6.1.",
+      "Seurat coerced dense matrices to dgCMatrix. Recompute queries initially had counts only and emitted missing-layer warnings. Both runs completed."
+    ]
+  },
+  "verifier_sha256": "8eee0f48b5a4e26cae0e1702dfddddb5556a03ee545edabf4159edc3c966a261",
+  "matched_between_packages": true,
+  "comparisons": {
+    "log": {
+      "tag": "log",
+      "reference": 115,
+      "query": 78,
+      "features": 94,
+      "method": "log",
+      "pca": "gram",
+      "dims": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1.6,
+      "l2": false,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 136,
+      "pca_max_abs": {
+        "loadings": 2.2254420528611263e-13,
+        "reference": 4.408917675391422e-12,
+        "query": 4.312772361458883e-12
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 6.013753797162735e-07,
+          "weights": 6.157324444755474e-08,
+          "scores": 7.171672378181171e-08,
+          "values": 2.924649287194825e-07,
+          "maximum": 7.171672378181171e-08,
+          "missing": 4.1551421178787074e-08
+        },
+        "passed": 22,
+        "sparse_entries": 1068
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 0.0,
+          "scores": 0.0,
+          "values": 0.0,
+          "maximum": 0.0,
+          "missing": 5.551115123125783e-17
+        },
+        "passed": 22,
+        "sparse_entries": 1068
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 43,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 0.08959833825380803
+      }
+    },
+    "log-saved": {
+      "tag": "log-saved",
+      "reference": 115,
+      "query": 78,
+      "features": 94,
+      "method": "log",
+      "pca": "saved",
+      "dims": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1,
+      "l2": true,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 208,
+      "pca_max_abs": {
+        "loadings": 0.0,
+        "reference": 0.0,
+        "query": 1.1102230246251565e-15
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 5.384436381206115e-07,
+          "weights": 6.985702882822409e-08,
+          "scores": 6.94587267702218e-08,
+          "values": 3.358271016828951e-07,
+          "maximum": 6.94587267702218e-08,
+          "missing": 3.801489079080511e-08
+        },
+        "passed": 24,
+        "sparse_entries": 1083
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 1.249000902703301e-16,
+          "scores": 1.1102230246251565e-16,
+          "values": 1.7763568394002505e-15,
+          "maximum": 1.1102230246251565e-16,
+          "missing": 5.551115123125783e-17
+        },
+        "passed": 24,
+        "sparse_entries": 1083
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 14,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 0.00465267299152361
+      }
+    },
+    "pbmc": {
+      "tag": "pbmc",
+      "reference": 48,
+      "query": 32,
+      "features": 203,
+      "method": "log",
+      "pca": "exact",
+      "dims": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ka": 5,
+      "ks": 10,
+      "kw": 10,
+      "sd": 1,
+      "l2": true,
+      "cmp": "ge",
+      "cut": 0.7,
+      "anchors": 132,
+      "pca_max_abs": {
+        "loadings": 7.771561172376096e-16,
+        "reference": 3.9190872769268026e-14,
+        "query": 4.1744385725905886e-14
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 1.0213159367111757e-06,
+          "weights": 3.042575050238305e-08,
+          "scores": 3.283084859528884e-09,
+          "values": 7.187013917331342e-08,
+          "maximum": 3.283084804017733e-09,
+          "missing": 0.0
+        },
+        "passed": 30,
+        "sparse_entries": 313
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 0.0,
+          "scores": 0.0,
+          "values": 0.0,
+          "maximum": 0.0,
+          "missing": 0.0
+        },
+        "passed": 30,
+        "sparse_entries": 313
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 3,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 3.283084859528884e-09
+      }
+    },
+    "recompute": {
+      "tag": "recompute",
+      "reference": 115,
+      "query": 78,
+      "features": 94,
+      "method": "model",
+      "pca": "gram",
+      "dims": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1,
+      "l2": true,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 210,
+      "pca_max_abs": {
+        "loadings": 1.6266155089539325e-13,
+        "reference": 2.5055513219740533e-12,
+        "query": 1.2648354585920174e-12
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 3.7060983393288893e-07,
+          "weights": 8.881426327711495e-08,
+          "scores": 7.44346659586892e-08,
+          "values": 1.0633729496944966e-07,
+          "maximum": 6.2820417368048e-08,
+          "missing": 6.308900685203511e-08
+        },
+        "passed": 20,
+        "sparse_entries": 1042
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 0.0,
+          "scores": 0.0,
+          "values": 0.0,
+          "maximum": 0.0,
+          "missing": 5.551115123125783e-17
+        },
+        "passed": 20,
+        "sparse_entries": 1042
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 1,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 0.008635297034264355
+      }
+    },
+    "recompute-exact": {
+      "tag": "recompute-exact",
+      "reference": 115,
+      "query": 78,
+      "features": 94,
+      "method": "model",
+      "pca": "exact",
+      "dims": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1.6,
+      "l2": true,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 210,
+      "pca_max_abs": {
+        "loadings": 1.5237811012980274e-14,
+        "reference": 2.0827783941967937e-13,
+        "query": 1.6253665080512292e-13
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 3.7060979796166293e-07,
+          "weights": 8.564224671103737e-08,
+          "scores": 7.398040663408878e-08,
+          "values": 1.0583654619367167e-07,
+          "maximum": 6.141295166850469e-08,
+          "missing": 6.443429845237603e-08
+        },
+        "passed": 16,
+        "sparse_entries": 1042
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 5.551115123125783e-17,
+          "scores": 1.1102230246251565e-16,
+          "values": 8.881784197001252e-16,
+          "maximum": 1.1102230246251565e-16,
+          "missing": 5.551115123125783e-17
+        },
+        "passed": 16,
+        "sparse_entries": 1042
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 1,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 0.008110509209904582
+      }
+    },
+    "sct-exact": {
+      "tag": "sct-exact",
+      "reference": 115,
+      "query": 78,
+      "features": 94,
+      "method": "sct",
+      "pca": "exact",
+      "dims": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1,
+      "l2": false,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 174,
+      "pca_max_abs": {
+        "loadings": 4.188697999563118e-13,
+        "reference": 5.9402482932569e-12,
+        "query": 3.0973001940992617e-12
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 4.0236599696541475e-07,
+          "weights": 9.829800479144168e-08,
+          "scores": 7.347228653253879e-08,
+          "values": 1.3126502729221556e-07,
+          "maximum": 7.347228653253879e-08,
+          "missing": 4.9033011734200826e-08
+        },
+        "passed": 29,
+        "sparse_entries": 1070
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 2.3592239273284576e-16,
+          "scores": 1.249000902703301e-16,
+          "values": 4.440892098500626e-16,
+          "maximum": 1.1102230246251565e-16,
+          "missing": 5.551115123125783e-17
+        },
+        "passed": 29,
+        "sparse_entries": 1070
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 5,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 0.0009023362657212403
+      }
+    },
+    "sct-saved": {
+      "tag": "sct-saved",
+      "reference": 115,
+      "query": 78,
+      "features": 94,
+      "method": "sct",
+      "pca": "saved",
+      "dims": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1,
+      "l2": true,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 258,
+      "pca_max_abs": {
+        "loadings": 0.0,
+        "reference": 0.0,
+        "query": 0.0
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 4.0236599696541475e-07,
+          "weights": 8.265773288052003e-08,
+          "scores": 6.022049625631354e-08,
+          "values": 1.096288202440121e-07,
+          "maximum": 6.022049625631354e-08,
+          "missing": 3.784696339659277e-08
+        },
+        "passed": 23,
+        "sparse_entries": 1073
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 1.6653345369377348e-16,
+          "scores": 1.6653345369377348e-16,
+          "values": 4.440892098500626e-16,
+          "maximum": 1.6653345369377348e-16,
+          "missing": 5.551115123125783e-17
+        },
+        "passed": 23,
+        "sparse_entries": 1073
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 4,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 0.002793062492081333
+      }
+    },
+    "split": {
+      "tag": "split",
+      "reference": 115,
+      "query": 78,
+      "features": 94,
+      "method": "sct",
+      "pca": "gram",
+      "dims": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1,
+      "l2": true,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 220,
+      "pca_max_abs": {
+        "loadings": 3.0003777240494856e-14,
+        "reference": 4.121147867408581e-13,
+        "query": 2.970956813896919e-13
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 8.024970972186907e-07,
+          "weights": 1.2863310161481678e-07,
+          "scores": 2.1751895606936245e-07,
+          "values": 2.2993383219649388e-07,
+          "maximum": 1.3520155417445778e-07,
+          "missing": 5.256162022293509e-08
+        },
+        "passed": 30,
+        "sparse_entries": 1073
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 2.220446049250313e-16,
+          "scores": 2.220446049250313e-16,
+          "values": 4.440892098500626e-16,
+          "maximum": 1.1102230246251565e-16,
+          "missing": 1.1102230246251565e-16
+        },
+        "passed": 30,
+        "sparse_entries": 1073
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 0,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 2.1751895606936245e-07
+      }
+    },
+    "split-second": {
+      "tag": "split-second",
+      "reference": 115,
+      "query": 68,
+      "features": 94,
+      "method": "sct",
+      "pca": "gram",
+      "dims": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "ka": 4,
+      "ks": 12,
+      "kw": 14,
+      "sd": 1,
+      "l2": true,
+      "cmp": "gt",
+      "cut": 0.5,
+      "anchors": 212,
+      "pca_max_abs": {
+        "loadings": 3.0003777240494856e-14,
+        "reference": 4.121147867408581e-13,
+        "query": 2.4424906541753444e-13
+      },
+      "exact": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 7.140195883437173e-07,
+          "weights": 1.3859372199886977e-07,
+          "scores": 1.1532437566019738e-07,
+          "values": 1.8995584372127894e-07,
+          "maximum": 1.1103378633192662e-07,
+          "missing": 1.1537644672987568e-07
+        },
+        "passed": 19,
+        "sparse_entries": 939
+      },
+      "replay": {
+        "max_abs": {
+          "anchors": 0.0,
+          "distances": 0.0,
+          "weights": 2.0122792321330962e-16,
+          "scores": 2.0122792321330962e-16,
+          "values": 2.220446049250313e-16,
+          "maximum": 1.1102230246251565e-16,
+          "missing": 1.1102230246251565e-16
+        },
+        "passed": 19,
+        "sparse_entries": 939
+      },
+      "exact_vs_annoy": {
+        "different_ranks": 0,
+        "different_predictions": 0,
+        "different_decisions": 0,
+        "max_score_difference": 1.1532437566019738e-07
+      }
+    }
+  },
+  "summary": {
+    "queries_per_mode": 646,
+    "anchors": 1760,
+    "neighbor_positions_per_mode": 8916,
+    "changed_ranks_exact_vs_annoy": 71,
+    "changed_labels": 0,
+    "changed_decisions": 0,
+    "positive_runs_per_package": 18,
+    "negative_exits_per_package": {
+      "missing_model": 3,
+      "fractional_count": 2,
+      "invalid_depth": 2,
+      "repeated_component": 2,
+      "mismatched_saved_basis": 2
+    }
+  },
+  "scope": "Prepared log or SCT layers and single log-depth reference model only. Distinct exhaustive and saved-rank controls. PC signs aligned for newly fitted axes. No transfer of study cohorts, Harmony, SCT training or LoupeR export."
+}
