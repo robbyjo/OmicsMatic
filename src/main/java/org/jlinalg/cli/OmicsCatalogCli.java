@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -604,8 +604,13 @@ final class OmicsCatalogCli {
             case "genomicsem" -> "Use genomicsem-prep or genomicsem-tools with qualified R inputs. "
                     + "For genetic parallel analysis use study-stats genetic-parallel with S_Stand and V_Stand. "
                     + "P150 used factor spectra. Skip FA without psych and Matrix. See genetic-parallel.md.";
+            case "pwr" -> "Use pwr for sample-size planning with a specified design and effect size. "
+                    + "P075 reports prior or pilot data for mouse experiments. Its function, target power and "
+                    + "package release are unspecified. See docs/literature/proportion-power.md.";
             case "review-r-stats" -> "Use r-stats cor for native Pearson and Spearman tests by group. "
                     + "P087 used --method spearman --exact false. See r-correlation.md. "
+                    + "Use r-stats prop-test for the P011 and P036 proportion tests. P036 names prop.test "
+                    + "despite the binomial wording. See docs/literature/proportion-power.md. "
                     + "Use r-stats --help for supported original workflows. "
                     + "For R010 joint Gaussian models see study-stats joint-leads and joint-leads.md. "
                     + "For exact aggregate count tests use study-stats binomial. See binomial-enrichment.md "

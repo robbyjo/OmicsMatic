@@ -12,6 +12,73 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionElevenTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r11"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r10"
+
+    def test_proportions_and_power_add_three_paper_tool_pairs_and_one_label(self):
+        self.assertEqual("20261225-r11", edition_id(self.review))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r10.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r11.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        self.assertTrue(current["tool-uses.tsv"].startswith((self.previous / "tool-uses.tsv").read_bytes()))
+
+        def rows(data):
+            return list(csv.DictReader(io.StringIO(data.decode()), delimiter="\t"))
+
+        uses = rows(current["tool-uses.tsv"])
+        self.assertEqual(4400, len(uses))
+        self.assertEqual(3975, len({(u["paper_id"], u["tool_id"]) for u in uses}))
+        self.assertEqual([("P011", "review-r-stats", "4.3.2"), ("P036", "review-r-stats", ""), ("P075", "pwr", "")],
+                         [(u["paper_id"], u["tool_id"], u["version"]) for u in uses[-3:]])
+        forms = self.review["proportion_power_reporting_forms"]
+        self.assertEqual(4400, forms[-1]["role_observation_row"])
+        self.assertEqual([2, 3], forms[-1]["role_pages"])
+        self.assertFalse(any(f["release_anchor"] or f["observation_rows"] for f in forms))
+        tools = rows(current["implementation-status.tsv"])
+        self.assertEqual(1060, len(tools))
+        self.assertEqual(543, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        previous = rows((self.previous / "implementation-status.tsv").read_bytes())
+        stats = next(t for t in previous if t["tool_id"] == "review-r-stats")
+        stats.update(papers="41", observations="63")
+        self.assertEqual(previous, tools[:-1])
+        self.assertEqual(("pwr", "pwr", "1", "1", "native-subset-validated", "published"),
+                         tuple(tools[-1][k] for k in ("tool_id", "tool", "papers", "observations",
+                                                    "project_status", "source_publication")))
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/PwrCli.java"))
+
+    def test_reject_guessed_releases_swapped_roles_and_unlinked_power_form(self):
+        items = self.review["additional_uses"]
+        for i, field, value in [(0, "version", ""), (1, "version", "4.3.2"), (2, "version", "1.3-0"),
+                                (1, "evidence_section", items[0]["evidence_section"]),
+                                (1, "use", items[1]["use"].replace("prop.test", "binom.test")),
+                                (2, "use", "A power calculation estimated sample sizes.")]:
+            with self.subTest(i=i, field=field), patch.dict(items[i], {field: value}):
+                with self.assertRaises(ValueError):
+                    build(self.previous, self.review)
+        with self.assertRaises(ValueError):
+            build(self.previous, dict(self.review, additional_uses=items[:-1]))
+        form = self.review["proportion_power_reporting_forms"][-1]
+        with patch.dict(form, role_observation_row=4399), self.assertRaises(ValueError):
+            build(self.previous, self.review)
+
+    def test_package_name_alone_is_insufficient(self):
+        for item in self.review["additional_uses"]:
+            n = int(item["evidence_section"].split()[-1])
+            data = ("<article><body>" + "<p/>" * (n - 1) + "<p>R pwr prop.test</p></body></article>").encode()
+            with self.subTest(paper=item["paper_id"]), self.assertRaisesRegex(ValueError, "Missing evidence"):
+                verify_article_anchors(data, item)
+
+
 class December25RevisionTenTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r10"

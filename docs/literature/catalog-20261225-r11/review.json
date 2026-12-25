@@ -1,0 +1,93 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 11,
+  "previous": "20261225-r10",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "13a0d519df308e7d01984fbc774328462030c765c8ae719515e5f1c676030d8f",
+    "implementation-status.tsv": "97b14c6c81042b8b530d3474f58b0093d82f6059935b1793ca618066f6ff2ce4",
+    "version-evidence.tsv": "a76e3426cf7ec0377b8ac3e3a6c02058f47f00c4e6cff886167f895adc2fa6ff",
+    "../public-source-backlog-20261225-r10.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "pwr",
+      "tool": "pwr",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/PwrCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P011",
+      "tool_id": "review-r-stats",
+      "version": "4.3.2",
+      "use": "Compared the fractions of junctions overlapping TA repeats in ecDNA and other focal amplifications using a two-sided Pearson chi-squared test with R prop.test.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Sequence analysis of the breakpoint of rearrangement junctions in human tumours / body paragraph 70",
+      "source_file": "P011.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13645644.1/PMC13645644.1.xml",
+      "source_sha256": "23633216ee9914be77d80a098235fc1d51ef658c64c033b0c34acd8a29b08240"
+    },
+    {
+      "paper_id": "P036",
+      "tool_id": "review-r-stats",
+      "version": "",
+      "use": "Used two-sided R prop.test to screen for allelic imbalance and counted the fractions of SNPs deviating from 0.5 and from the median across samples.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Identification of somatic copy number alterations and potential tumour contamination in individual samples / body paragraph 70",
+      "source_file": "P036.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13190248.1/PMC13190248.1.xml",
+      "source_sha256": "70e9be85ff70d1996f5900afb2538916c81725d26fb6212e08413d75adcf6157"
+    },
+    {
+      "paper_id": "P075",
+      "tool_id": "pwr",
+      "version": "",
+      "use": "Used R pwr to plan sample sizes for mouse experiments in advance using data from previous studies or pilots.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistics and reproducibility / body paragraph 83",
+      "source_file": "P075.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649568.1/PMC13649568.1.xml",
+      "source_sha256": "c19d5ab80d16772677b534ee35f7972b7c742ddc6236560489827326b939fcd3"
+    }
+  ],
+  "proportion_power_reporting_forms": [
+    {
+      "paper_id": "P011",
+      "source_file": "41586_2026_11048_MOESM2_ESM.pdf",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13645644.1/41586_2026_11048_MOESM2_ESM.pdf#page=1",
+      "sha256": "9d827b939db06668e384cb8111be0797e85ab0b2f23fc54e8b9e0c0e91b0e174",
+      "release_anchor": "",
+      "observation_rows": []
+    },
+    {
+      "paper_id": "P036",
+      "source_file": "41586_2025_9792_MOESM2_ESM.pdf",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13190248.1/41586_2025_9792_MOESM2_ESM.pdf#page=1",
+      "sha256": "64cdca22868781e8ac5b72e88a5407a157c8792f7ad8983055dce7fd2ab361c6",
+      "release_anchor": "",
+      "observation_rows": []
+    },
+    {
+      "paper_id": "P075",
+      "source_file": "41588_2026_2776_MOESM2_ESM.pdf",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649568.1/41588_2026_2776_MOESM2_ESM.pdf#page=2",
+      "sha256": "274604bf92ee8117138533539719efa37a0fb5b2c2114fce00d23926dc0ee321",
+      "release_anchor": "",
+      "observation_rows": [],
+      "role_pages": [
+        2,
+        3
+      ],
+      "role_observation_row": 4400,
+      "role_summary": "Page 2 attributes power calculations to R pwr. The sample-size field continues on page 3 and links mouse experiments to planning from prior or pilot data."
+    }
+  ]
+}

@@ -381,6 +381,21 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("P011", "review-r-stats"): {
+        "Methods / Sequence analysis of the breakpoint of rearrangement junctions in human tumours / body paragraph 70": (
+            "TA repeats", {70: ("two-sided Pearson", "prop.test v4.3.2", "TA repeats", "ecDNA",
+                                "other focal amplification types")}),
+    },
+    ("P036", "review-r-stats"): {
+        "Methods / Identification of somatic copy number alterations and potential tumour contamination in individual samples / body paragraph 70": (
+            "median across samples", {70: ("two-sided binomial test", "prop.test function",
+                                          "SNPs that deviated from 0.5", "median proportion across samples")}),
+    },
+    ("P075", "pwr"): {
+        "Methods / Statistics and reproducibility / body paragraph 83": (
+            "sample sizes", {83: ("Sample size was calculated in advance", "R pwr package",
+                                  "previous studies or pilots")}),
+    },
     ("P054", "paralleldist"): {
         "Methods / Spatial thinning / body paragraph 69": (
             "distance decay", {69: ("distance decay", "genus level", "Hellinger-transformed",
@@ -714,6 +729,35 @@ def verify_p130_script(data):
     require(len(re.findall(r'"[^"]+"', " ".join(lines[15:18]))) == 11, "Changed P130 trait labels")
 
 
+def verify_proportion_power_review(manifest, retained, uses, sources):
+    """P011 specifies a release in Methods. P075's form corroborates the role only."""
+    forms = manifest.get("proportion_power_reporting_forms")
+    if edition_id(manifest) != "20261225-r11":
+        require(forms is None, "Unexpected proportion and power forms for this edition")
+        return
+    require(digest(json.dumps(forms, sort_keys=True, separators=(",", ":")).encode()) ==
+            "019b14944ff9a41b8407b3aff8a08cebde15d97bb0946e9dc5941892ae7013ea", "Missing or changed proportion and power reporting forms")
+    items = manifest["additional_uses"]
+    expected = [("P011", "review-r-stats", "4.3.2", 70, ("prop.test", "two-sided", "ecDNA")),
+                ("P036", "review-r-stats", "", 70, ("prop.test", "two-sided", "0.5")),
+                ("P075", "pwr", "", 83, ("R pwr", "mouse experiments", "previous studies or pilots"))]
+    require(len(items) == len(expected), "Expected two proportion tests and one power calculation")
+    for item, form, (paper, tool, release, paragraph, terms) in zip(items, forms, expected):
+        pmc = retained[paper]["pmcid"] + ".1"
+        require(item["paper_id"] == paper and item["tool_id"] == tool and item["version"] == release and
+                all(term in item["use"] for term in terms) and item["evidence_kind"] == "article" and
+                item["source_file"] == paper + ".xml" and
+                item["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmc}/{pmc}.xml" and
+                list(article_anchors(item)) == [paragraph], f"Wrong role or release at {paper}/{paragraph}")
+        if "role_observation_row" in form:
+            row = form["role_observation_row"]
+            require(row <= len(uses) and uses[row - 1]["paper_id"] == paper and uses[row - 1]["tool_id"] == tool,
+                    f"Mislinked power calculation at row {row}")
+        if sources is not None:
+            data = (sources / form["source_file"]).read_bytes()
+            require(digest(data) == form["sha256"], "Changed reporting form for " + paper)
+
+
 def verify_paralleldist_review(manifest, retained, uses, citations, sources):
     """Keep the Methods release separate from the older bibliography entry and R versions."""
     forms = manifest.get("paralleldist_reporting_forms")
@@ -851,6 +895,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     kept.extend(additional_uses(manifest, retained, tools, kept, sources))
     verify_psych_review(manifest, retained, kept, citations, sources)
     verify_paralleldist_review(manifest, retained, kept, citations, sources)
+    verify_proportion_power_review(manifest, retained, kept, sources)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -879,7 +924,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r10")
+    parser.add_argument("--edition", default="20261225-r11")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -905,6 +950,8 @@ def main():
               "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
+    if args.sources and manifest.get("proportion_power_reporting_forms"):
+        print("Verified three reporting form hashes. Review P011 and P036 page 1 and P075 pages 2–3 visually.")
     if args.sources and manifest.get("paralleldist_reporting_forms"):
         print("Verified P054 and P156 reporting form hashes. Check software fields visually on page 1.")
     if args.sources and manifest.get("psych_reporting_forms"):
