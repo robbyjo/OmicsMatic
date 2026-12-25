@@ -143,6 +143,63 @@ class CausalReplayTest {
         assertThrows(IOException.class,() -> verify(WEIGHTS,terms(.1)));
     }
 
+    // The reverse edge carries .002 of flow in both cases. NumPy default_rng(0)
+    // after one node draw gives these two noise sums for the nine augmented edges.
+    private void circulation(int reverse) throws IOException {
+        graph.put(List.of("C","B"),-1);
+        Files.writeString(dir.resolve("edges.tsv"), EDGES.replace("_s\t_pert", "C\tB\t-1\n_s\t_pert"));
+        if (reverse != 0) {
+            Files.writeString(dir.resolve("fits.tsv"), FITS.replace("_s\tunmeasured\t0\t1\t_pert",
+                    "C\tunmeasured\t0\t-1\tB\tunmeasured\t0\t1\t-1\t1\t0\n_s\tunmeasured\t0\t1\t_pert"));
+        }
+        try (var out = stream("states")) {
+            out.writeInt(0); out.writeInt(7); out.writeInt(9);
+            for (int v : new int[]{1,1,-1,1,1,1,0}) pair(out,v);
+            for (int i=0; i<9; i++) {
+                out.writeDouble(1);
+                out.writeDouble(i == 1 ? .004 : .002);
+            }
+        }
+        try (var out = stream("signals")) {
+            out.writeInt(1); out.writeInt(0); out.writeInt(9);
+            for (int s : new int[]{1,-1,reverse,1,1,1,0,1,0}) pair(out,s);
+        }
+        double noise = reverse == 0 ? .09187046821410662 : .1020357445693919;
+        CausalSignals.verify(dir,new double[]{noise},new double[]{9},7,9);
+        verify(WEIGHTS,new Terms(1.9+JITTER+noise,0,9,.1+JITTER,noise));
+    }
+
+    @Test void balancedInhibitoryCycleFailsDespiteCorrectCosts() {
+        var failure = assertThrows(IOException.class, () -> circulation(1));
+        assertTrue(failure.getMessage().contains("cycle") && failure.getMessage().contains("seed 0"),
+                failure::getMessage);
+    }
+
+    @Test void balancedSilentReturnFlowIsLegal() throws IOException {
+        circulation(0);
+        assertTrue(Files.readAllLines(dir.resolve("objective-checks.tsv")).get(1).endsWith("\t1\t3\t6"));
+    }
+
+    private void uniformFlow(double amount) throws IOException {
+        double indicator = 1.000005;
+        try (var out = stream("states")) {
+            out.writeInt(0); out.writeInt(7); out.writeInt(8);
+            for (int v : new int[]{1,1,-1,1,1,1,0}) pair(out,v);
+            for (int i=0; i<8; i++) {
+                out.writeDouble(indicator);
+                out.writeDouble(amount);
+            }
+        }
+        double count = 8*indicator;
+        verify(WEIGHTS,new Terms(.2*count+.1+JITTER+NOISE,0,count,.1+JITTER,NOISE));
+    }
+
+    @Test void indicatorResidualCannotRaiseFlowCapacity() throws IOException {
+        uniformFlow(10.000005);
+        var failure = assertThrows(IOException.class, () -> uniformFlow(10.00004));
+        assertTrue(failure.getMessage().contains("flow"),failure::getMessage);
+    }
+
     @Test void wrongEndpointWithSameSign() throws IOException {
         rejectFit("B\tunmeasured\t0\t1\tC","_s\tunmeasured\t0\t1\tC");
     }

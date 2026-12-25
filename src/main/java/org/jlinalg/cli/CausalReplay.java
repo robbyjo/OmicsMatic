@@ -24,6 +24,7 @@ final class CausalReplay {
              var states = stream(dir.resolve("states.bin.gz"));
              var fits = open(dir.resolve("fits.tsv"), "source","source_type","source_weight","source_pred_val",
                      "target","target_type","target_weight","target_pred_val","edge_type","edge_pred_val","seed");
+             var layers = CausalLayers.output(dir);
              var report = Files.newBufferedWriter(dir.resolve("objective-checks.tsv"))) {
             var rows = fits.iterator();
             report.write("seed\treplayed_loss\treplayed_edge\treplayed_node\treplayed_noise\treplayed_total"
@@ -33,6 +34,7 @@ final class CausalReplay {
                 if (states.readInt() != seed || states.readInt() != n || states.readInt() != m
                         || signals.readInt() != seed || signals.readInt() != m)
                     throw error(seed, "Wrong seed or solver dimensions");
+                var selectedGraph = new CausalLayers(seed);
                 var rng = new AltAnalyzePcg64(seed);
                 double[] state = new double[n], balance = new double[n];
                 boolean[] positive = new boolean[n], negative = new boolean[n];
@@ -71,6 +73,7 @@ final class CausalReplay {
                     boolean selected = Math.abs(a - b) > 0.5;
                     // The pinned backend uses positive flow indicators, a 0.001 lower bound and capacity 10.
                     if (!binary(indicator) || !Double.isFinite(flow)
+                            || flow < -RESIDUAL || flow > 10 + RESIDUAL
                             || flow < 0.001 * indicator - RESIDUAL || flow > 10 * indicator + RESIDUAL
                             || (e.to() < 0 && flow < 0.00101 - RESIDUAL)
                             || (selected && indicator < 0.5))
@@ -96,6 +99,7 @@ final class CausalReplay {
                         throw error(seed, "Inconsistent signal or interaction sign");
                     endpoint(row, seed, graph, state, e.from(), "source", "input", inputs);
                     endpoint(row, seed, graph, state, e.to(), "target", "output", outputs);
+                    selectedGraph.add(row);
                     exported++;
                 }
                 for (int i = 0; i < n; i++) {
@@ -103,6 +107,7 @@ final class CausalReplay {
                     if ((state[i] > 0.5 && !positive[i]) || (state[i] < -0.5 && !negative[i]))
                         throw error(seed, "Missing incoming signal at vertex " + i);
                 }
+                selectedGraph.write(layers);
                 double total = loss.sum + 0.2 * edge.sum + node.sum + noise.sum;
                 Terms t = terms[seed];
                 compare(seed, "loss", loss.sum, t.loss());

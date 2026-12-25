@@ -74,7 +74,7 @@ final class CausalSignals {
         return Math.abs(x) <= RESIDUAL || Math.abs(x - 1) <= RESIDUAL;
     }
 
-    private static void verifyRow(CSVRecord row, int seed, double signal, Set<List<String>> pairs) throws IOException {
+    static void verifyRow(CSVRecord row, int seed, double signal, Set<List<String>> pairs) throws IOException {
         if (!field(row,"seed").equals(Integer.toString(seed))
                 || Math.abs(number(field(row,"edge_pred_val"),"edge_pred_val") - signal) > 1e-12)
             throw error(seed, "Fitted signal differs from solver output");

@@ -1,0 +1,247 @@
+{
+  "versions": {
+    "liana": "1.0.4",
+    "corneto": "0.9.1a5",
+    "cvxpy": "1.3.1",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "pandas": "2.0.3",
+    "networkx": "3.1"
+  },
+  "upstream": {
+    "crossing": {
+      "seeds": 100,
+      "branches": {
+        "C_only": 49,
+        "D_only": 0,
+        "both": 51
+      },
+      "nonzero_loss_seeds": 49,
+      "prior_order": [
+        "AB",
+        "BC",
+        "BD"
+      ],
+      "flows_without_signal_per_seed": 2,
+      "min_gap": 3.2647921654138656e-05,
+      "max_errors": {
+        "loss": 0.0,
+        "edge": 0.0,
+        "node": 0.0,
+        "noise": 2.7755575615628914e-17,
+        "total": 4.440892098500626e-16
+      }
+    },
+    "replay_errors": {
+      "loss": 0.0,
+      "edge": 0.0,
+      "node": 0.0,
+      "noise": 2.7755575615628914e-17,
+      "total": 4.440892098500626e-16
+    },
+    "replayed_seeds": 100,
+    "enumeration_sha256": "700211952bcb48c59bbdfae29b497734efef7550adb2f3525919066cda86b07d",
+    "verifier_sha256": "9672641d5b4274406522c0cb8b643fc056fc3fdd8fb3b662b843981a82f03a73",
+    "prepared_sha256": {
+      "inputs.tsv": "b0d8a07e69fc9a871320e3758eb98bb5d966ad4133aaad5c2913644ac239ec1d",
+      "measurements.tsv": "7edae0f1d87108c883ac6e2a087c51aedf44bb44c52e14efad343029b746d502",
+      "network.tsv": "26b061456c27a51f6a2071fbc5071b2b38d4cdf56fd2560f5dc8e11f0c532c50",
+      "nodes.tsv": "5f2e196b3fd5c4689e8ab374d39586959edeaabe2f8f51e926319fabf9202321",
+      "outputs.tsv": "c11b40d8e6cb295b47bb366e7e6f8d87ecac069048928290c7444b8723936787",
+      "retained.tsv": "26b061456c27a51f6a2071fbc5071b2b38d4cdf56fd2560f5dc8e11f0c532c50",
+      "summary.tsv": "6c3759470d1eb71b4554b3bfd7f98f4a725a5b2626979bf5084b71a9c6478a2a",
+      "weights.tsv": "1a3a8bdfc977426dc4041350bba175b321dac7c1618f7b9a340fd988add4a870"
+    },
+    "replayed_perturbations": 100,
+    "model_edges": 15,
+    "unmeasured_nodes": 4,
+    "selected_per_seed": 9,
+    "flow_counts": [
+      11.0
+    ],
+    "max_signal_error": 2.7755575615628914e-17,
+    "direct_rows": 900,
+    "matched_objective_components": 400,
+    "optimal": 100,
+    "solver_confirmed": "SCIPY",
+    "runtime": [
+      {
+        "package": "python",
+        "version": "3.11.8"
+      },
+      {
+        "package": "liana",
+        "version": "1.0.4"
+      },
+      {
+        "package": "corneto",
+        "version": "0.9.1a5"
+      },
+      {
+        "package": "cvxpy",
+        "version": "1.3.1"
+      },
+      {
+        "package": "numpy",
+        "version": "1.24.4"
+      },
+      {
+        "package": "scipy",
+        "version": "1.10.1"
+      },
+      {
+        "package": "pandas",
+        "version": "2.0.3"
+      }
+    ],
+    "branches": {
+      "B": 100,
+      "C": 47,
+      "F": 53
+    },
+    "displayed": 6,
+    "missing_license_exit": 3,
+    "gurobi_executed": false,
+    "study_data": false
+  },
+  "controls": [
+    {
+      "dag": true,
+      "reverse_signal": 1,
+      "reverse_flow": 0.002,
+      "status": "infeasible"
+    },
+    {
+      "dag": false,
+      "reverse_signal": 1,
+      "reverse_flow": 0.002,
+      "status": "optimal"
+    },
+    {
+      "dag": true,
+      "reverse_signal": 0,
+      "reverse_flow": 0.002,
+      "status": "optimal"
+    }
+  ],
+  "series": {
+    "branches": {
+      "seeds": 100,
+      "nodes": 800,
+      "rows": 900,
+      "max_layer_frequencies": {
+        "5": 100
+      },
+      "layers_sha256": "be6a6beb44c35c0cd6f3e60aa2babf702a3e853d6ee1c41ee3b09b8863f3e4a3",
+      "signals_sha256": "229ad1e5a97734bc2ac5a7892e4b392a184889e499e6c9f5a68abe5fe36b690d"
+    },
+    "crossing": {
+      "seeds": 100,
+      "nodes": 651,
+      "rows": 702,
+      "max_layer_frequencies": {
+        "5": 100
+      },
+      "layers_sha256": "d6220f11fe5c689a71e68aa19cd132fc9aa33c99e9a18e28baab61e85cd917de",
+      "signals_sha256": "077c2fb64c8d1cb4fbb34c81892c9bc062a586a05203640a1960a448c995d9c0"
+    },
+    "cyclic_prior": {
+      "seeds": 100,
+      "nodes": 600,
+      "rows": 600,
+      "max_layer_frequencies": {
+        "5": 100
+      },
+      "layers_sha256": "931ddf33eed5cc9767080ad65d54501c8923a504b625c5c733e1701440ab629a",
+      "signals_sha256": "ebbe29591a6dfcf6c3e608fb2895e71a2ac337875547bf8f32ab34cedca086d2"
+    }
+  },
+  "bad_seed": 99,
+  "bad_exit": 2,
+  "missing_exit": 3,
+  "gurobi_executed": false,
+  "original_fits_recovered": false,
+  "sources": {
+    "requirements.txt": "088f88509300164d2d14e2dd6e0034f5913a2dd582ba5a711ee92503b82e6d72",
+    "REPLAY.json": "22bd3f7abb873116ef8d05e610bc70a678fb50a8563b6675beb1b957757f87ce",
+    "verify.py": "9672641d5b4274406522c0cb8b643fc056fc3fdd8fb3b662b843981a82f03a73",
+    "exhaustive.py": "700211952bcb48c59bbdfae29b497734efef7550adb2f3525919066cda86b07d",
+    "verify_layers.py": "4b7c2dea6414e63dc576981afaeec2bb184fb8892f48a4193c991665cf6107b2"
+  },
+  "study": "R046",
+  "doi": "10.1038/s41586-024-07571-1",
+  "scope": "Three synthetic series using SciPy. R046 graph and saved notebook observations checked separately. Original fitted network tables and weights unavailable.",
+  "jars": {
+    "public": "de8d80bd9ca2f6624f087746f5aa0d4be07c0fe9ae14adad86159927467fad03",
+    "cumulative": "2e139ce49531aa125c2885e3de5b510e0638c4993df5cc764037696100391823"
+  },
+  "tests_per_package": 574,
+  "matched_between_packages": true,
+  "verifier_sha256": "4b7c2dea6414e63dc576981afaeec2bb184fb8892f48a4193c991665cf6107b2",
+  "source_files": {
+    "liana/method/fun/_causalnet.py": {
+      "source": "https://raw.githubusercontent.com/scverse/liana/1543d165a7d6b682f8b2b2557216089a75450c98/liana/method/fun/_causalnet.py",
+      "sha256": "156ae8ba004087607ee58bb38ca2a45756e148a0ceb78317c9830709f15470bc",
+      "lines": 220,
+      "runtime_sha256": "156ae8ba004087607ee58bb38ca2a45756e148a0ceb78317c9830709f15470bc"
+    },
+    "corneto/methods/carnival.py": {
+      "source": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/carnival.py",
+      "sha256": "20f0e3adf83ab4802731102851679ba298f88d624dc910195b05ca11a675fdad",
+      "lines": 202,
+      "runtime_sha256": "edfe88e2aa6baf27ad8fadced2db33575838736b134e5047095a541d10bd5a7e"
+    },
+    "corneto/methods/signflow.py": {
+      "source": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/signflow.py",
+      "sha256": "69a0ed4e9bae33bf271a215b2d3be78a884d098e0d700b92452e39502f3652ec",
+      "lines": 364,
+      "runtime_sha256": "36d661c9965fb4b8dd14158504405f0f621208f06664a804f0ca940d4b41228f"
+    },
+    "corneto/backend/_base.py": {
+      "source": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/backend/_base.py",
+      "sha256": "72dd032653eae45d6cac5140b3174a0a767c58be7fc65bf8534efe637dd39096",
+      "lines": 775,
+      "runtime_sha256": "dd1dc74933ad108bea5ee51e057842ff145d4e40a1e1e2cf75a8ae87acf0bc10"
+    },
+    "corneto/backend/_cvxpy_backend.py": {
+      "source": "https://raw.githubusercontent.com/saezlab/corneto/816423f166089b8fe2931d15724301a06af4c945/corneto/backend/_cvxpy_backend.py",
+      "sha256": "358f050627b9d8c0d1c892719f2ca5754d1bbeed543c46f508b3df91c8ba148f",
+      "lines": 146,
+      "runtime_sha256": "3e5ff3b15a96f04d00895901873f6e7217ae023a7679380fa4fc202336e588bb"
+    }
+  },
+  "public_prior": {
+    "source_sha256": {
+      "3.CausalPaths.ipynb": "d4c610033d2708582ad457aee6d911daf29b2fa36e5218c625974f653238ec9c",
+      "data/ppis.csv": "73e89d024034d8bab3ec7a6f58f6bc290c11f63d5b50d9122dcbe41e20abe16c",
+      "scripts/utils.py": "3b3b5c7260779ae6104dcb48ba6e6d03c0943bc21681ef7c7d2b12341b02546c"
+    },
+    "counts": {
+      "added_rows": 2,
+      "duplicates": 54,
+      "forward": 2082,
+      "inputs": 1,
+      "network_rows": 8931,
+      "outputs": 11,
+      "present_inputs": 1,
+      "present_outputs": 10,
+      "prior_edges": 8879,
+      "prior_nodes": 4026,
+      "retained_edges": 3103,
+      "retained_inputs": 1,
+      "retained_nodes": 746,
+      "retained_outputs": 8,
+      "reverse": 1572,
+      "self_links": 0,
+      "weight_rows": 0
+    },
+    "verifier_sha256": {
+      "atlas_reference.py": "f199942b95a443904de08ea1348eb0f82e5ae199e40d744cd9cc1c215657b7dd",
+      "verify_atlas.py": "17173aaa0e6fcb1aa760933da991bb738c18e3006811511e375ef0edf474ff4d"
+    },
+    "displayed_links": 39,
+    "synthetic_penalty_checks": 746,
+    "study_fitted": false,
+    "direct_order_verified": true
+  }
+}

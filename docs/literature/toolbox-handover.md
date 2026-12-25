@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Check the layers of a saved LIANA+ fit in Java](causal-fit.md#check-saved-fits-in-java) with `causal-fit layers --fits fitted/fits.tsv --out NEW`. Keep all 100 seeds and the artificial endpoints. A selected signal cycle fails the check. Refit with the original inputs to verify private flows and costs.
+
 [Measure the effect of missing MS/MS links in P144](maxquant-tmt.md#check-the-effect-of-evidence-without-msms-ids) with `maxquant-tmt aggregate --evidence-policy all` and `linked`. Both use the original assignments. Check `group-evidence.tsv` and compare the same proteins before interpreting changed test decisions.
 
 [Compute Popcorn scores in Java](../popcorn-tools.md) with `popcorn-tools --example native` and `popcorn-tools --engine native --request scores.json --out NEW`. Review `SENSITIVITY.tsv` for adjusted cross scores affected by exact zero products. Verify the panels, weighting and source runtime before fitting.

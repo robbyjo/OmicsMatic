@@ -4,6 +4,67 @@
 
 **Original R046 fits remain skipped.** The [released analysis](https://github.com/Teichlab/PanGIAtlas/tree/55e0f463eafb240c5b65f49c89c028c5de9b3287/notebooks/5_disease_analysis/9_Cell_cell_Communication_analysis/3_LIANA%2B) supplies the prior and printed scores. We could not locate the exact sampled expression matrix, full weights or 100 fitted tables. Check `WARNINGS.md` and `measurements.tsv` even when preparation succeeds.
 
+## Check saved fits in Java
+
+**Use the full `fits.tsv` before plotting or combining seeds.** If you have a
+saved export, you can check its selected signals without installing Python,
+LIANA+ or a solver. Recheck older runs that lack `signal-layers.tsv`.
+
+```sh
+java -jar omicsmatic.jar causal-fit layers --fits fitted/fits.tsv --out checked
+```
+
+Keep the original tab-separated headers. The command reads `seed`, `source`,
+`target`, `source_pred_val`, `target_pred_val`, `edge_type` and `edge_pred_val`.
+Include all 100 consecutive seed blocks from 0 through 99. Keep internal
+links, the empty source on the incoming boundary and any empty target on
+the outgoing boundary. A plot, filtered network or occurrence table has
+already lost information needed for this check.
+
+For each seed, Java checks that a directed link is selected at most once,
+that each node has a consistent signed state and that an active node has
+an incoming signal of its sign. A selected internal link carries the source
+state times its interaction sign. A target can receive signals of both signs.
+The interaction sign for a given ordered pair must agree across fits. A node
+cannot be both a perturbation target and a measured output.
+
+The [pinned CORNETO model](https://github.com/saezlab/corneto/blob/816423f166089b8fe2931d15724301a06af4c945/corneto/methods/signflow.py#L178-L236)
+requires every selected internal signal to advance at least one layer,
+including inhibitory links. The Java check removes vertices with no remaining
+predecessor and propagates the largest predecessor depth plus one. If vertices
+remain, the selected signals contain a directed cycle. A cycle in the original
+prior, in flows that carry no signal or in a union of different fits is allowed.
+
+Both `layers` and new `run` analyses write `signal-layers.tsv` and set
+`signal_layers_verified` on success. Each row represents one named endpoint
+of a selected signal in one seed. The output uses first appearance order.
+
+| Column | Meaning |
+| --- | --- |
+| `seed`, `node` | Fit index and original identifier. |
+| `state` | Signed node state rounded to −1, 0 or 1 after the residual checks. |
+| `layer` | Longest selected path ending here, in links. A root has depth zero. |
+| `incoming`, `outgoing` | Selected links with two named endpoints. Open boundaries add no depth or degree. |
+| `artificial` | True for the model's internal source, perturbation, measurement and sink nodes. |
+
+The depths describe one possible ordering. Avoid interpreting them as time,
+as the continuous values assigned by a particular solver or as biological
+evidence. An absent row may indicate a node with no selected link. The saved
+export check cannot detect every missing edge or verify private flow values,
+the original prior, scores, costs or solver optimality. It reports this limit in
+`WARNINGS.md`.
+
+**FAIL2** means the export failed validation. Check the indicated seed against
+the unfiltered table and the pinned solver profile. Correct the source and
+rerun in a fresh directory. No partial layer table is released. **SKIP3**
+means a required file is missing. Restore the file and retry.
+
+For a full `run`, Java also checks each private flow against its independent
+[0 to 10 variable bounds](https://github.com/saezlab/corneto/blob/816423f166089b8fe2931d15724301a06af4c945/corneto/backend/_base.py#L575-L585)
+and its indicator bounds. Both use a residual tolerance of `1e-5`. Only a
+successful full replay sets `flow_bounds_verified`. Rerun with matched inputs
+if an earlier run lacks this evidence.
+
 ## Before using a solver result
 
 **FAIL2 means the run produced no usable tables.** Resolve contradictory signs for a directed pair in your source, keeping an audit of the decision. The direct run rejects self-links, repeated directed pairs and competing signs before it starts a solver. The reverse direction is a separate pair. Never choose a sign just because it occurs first.
@@ -115,3 +176,26 @@ Use the pinned Python interpreter with public network access for the independent
 ```
 
 The verifier checks three pinned file hashes and parses the saved notebook without executing its cells. It compares every signed link and node, checks order against [LIANA+](https://pypi.org/project/liana/1.0.4/) and [CORNETO](https://pypi.org/project/corneto/0.9.1a5/) with Python hash seed zero, tests the penalties with synthetic weights and compares all five printed rows through the CORNETO study display. It cannot recover unprinted frequencies. Original hash seed, solver choices and ordering across environments remain potential sources of differences.
+
+### Verify the layer checks
+
+Use the same pinned open-source environment as above. The
+[layer verifier](causal-fit/verify_layers.py) also runs the direct and exhaustive
+comparisons described above.
+
+```sh
+/path/to/python -s -B docs/literature/causal-fit/verify_layers.py \
+  --java /path/to/java --jar omicsmatic.jar --out layers.json
+```
+
+Across three synthetic networks, NetworkX independently confirmed the layer,
+state and degree checks on 2,051 node rows from 300 fits. The two Java entry
+points produced byte-identical layer tables for each network. An inserted
+cycle in seed 99 caused exit 2 and left only diagnostics.
+
+A second control fixes the return flow at 0.002. The upstream model rejects
+the selected feedback cycle under its default layer constraint. It accepts
+the same signals when that constraint is disabled for the control, and accepts
+the same flow without the return signal under the default constraint. See the
+[comparison results](causal-fit/LAYERS.json) for the three solver outcomes,
+software versions and study-data limits.

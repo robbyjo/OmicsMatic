@@ -18,6 +18,10 @@ final class CausalFitCli {
               --cells cells.tsv [--target Monocyte]. No solver runs during preparation.
               Use network.tsv (full ordered prior) with the surviving inputs.tsv and outputs.tsv for fitting.
               See measurements.tsv, retained.tsv and WARNINGS.md for omitted nodes and paths.
+            causal-fit layers --fits fits.tsv --out NEW
+              Java only. Supply the full, ordered export for seeds 0 to 99 with artificial links.
+              signal-layers.tsv gives per-seed node layers for selected signals. Cycles fail.
+              No private flow, objective or optimality checks on exported rows alone.
             causal-fit run --network PKN.tsv --inputs IN.tsv --outputs OUT.tsv --weights W.tsv
               --solver scipy|gurobi --python PYTHON_EXE --out NEW [--timeout 3600]
               PKN: source, mor (+1/-1), target. Inputs and outputs: node, score.
@@ -37,7 +41,8 @@ final class CausalFitCli {
         }
         try {
             if (args[0].equals("prepare")) return CausalPrior.run(args, out, err);
-            if (!args[0].equals("run")) throw new IOException("Choose prepare or run");
+            if (args[0].equals("layers")) return CausalLayers.run(args, out, err);
+            if (!args[0].equals("run")) throw new IOException("Choose prepare, layers or run");
             var opts = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length),
                     Set.of("network","inputs","outputs","weights","solver","python","timeout","out"));
             return VariantScoreAnalysis.execute("causal-fit", "run", opts, out, err,
@@ -156,13 +161,16 @@ final class CausalFitCli {
         var terms = verify(scratch, solver, nodes.size(), (long)edges.size() + measured.size() + 4);
         var graph = CausalTopology.read(scratch, edges, inputs, outputs);
         CausalReplay.verify(scratch, graph, inputs, outputs, weights, terms);
-        for (String f : List.of("fits.tsv","objectives.tsv","runtime.tsv","signal-checks.tsv","objective-checks.tsv"))
+        for (String f : List.of("fits.tsv","objectives.tsv","runtime.tsv","signal-checks.tsv","objective-checks.tsv",
+                "signal-layers.tsv"))
             Files.move(scratch.resolve(f), dir.resolve(f));
         FollowupSupport.removeTree(scratch);
         manifest.put("seeds",100);
         manifest.put("solver_and_objectives_verified",true);
         manifest.put("signal_noise_replayed",true);
         manifest.put("objective_components_replayed",true);
+        manifest.put("signal_layers_verified",true);
+        manifest.put("flow_bounds_verified",true);
         if (!gurobi) warnings.add("SciPy HiGHS run. The R046 notebook used Gurobi with IntegralityFocus=1. "
                 + "Keep these results separate from licensed runs.");
     }
