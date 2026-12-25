@@ -15,7 +15,7 @@ final class StudyMultinom {
     private static final double Z95=1.959963984540054;
     private record Sample(String id,String site,String group,double[] numeric) {}
     private record State(double logLikelihood,double[] score,double[][] information) {}
-    private record Fit(double[] beta,RealMatrix covariance,double ll,int iterations) {}
+    record Fit(double[] beta,RealMatrix covariance,double ll,int iterations) {}
 
     private record Test(String tumor,String gene,String site,String group,double p) {}
 
@@ -177,7 +177,7 @@ final class StudyMultinom {
         writer.printRecord(row.toArray());
     }
 
-    private static Fit fit(double[][] x,int[] y,int k,int maxiter) throws IOException {
+    static Fit fit(double[][] x,int[] y,int k,int maxiter) throws IOException {
         double[] b=new double[x[0].length*k];
         for (int step=0;step<=maxiter;step++) {
             State state=evaluate(x,y,b,k,true);
@@ -213,7 +213,7 @@ final class StudyMultinom {
     }
 
     /** Returns the observed log probability without taking the log of a rounded zero. */
-    private static double probabilities(double[] b,double[] x,double[] prob,int y) {
+    static double probabilities(double[] b,double[] x,double[] prob,int y) {
         prob[0]=0;
         double max=0;
         for (int s=1;s<prob.length;s++) {

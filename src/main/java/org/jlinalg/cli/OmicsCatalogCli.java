@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -604,6 +604,13 @@ final class OmicsCatalogCli {
             case "genomicsem" -> "Use genomicsem-prep or genomicsem-tools with qualified R inputs. "
                     + "For genetic parallel analysis use study-stats genetic-parallel with S_Stand and V_Stand. "
                     + "P150 used factor spectra. Skip FA without psych and Matrix. See genetic-parallel.md.";
+            case "vgam" -> "Use study-regression vgam for a reference-category multinomial fit. "
+                    + "For P128 average predicted AT probabilities across participants at each PRS value. "
+                    + "Check the baseline category and covariates. See docs/literature/study-regression.md.";
+            case "betareg" -> "Use study-regression betareg for proportional burden in P137. "
+                    + "Choose the FF-WGS or FFPE-PS covariates and check the patient reference level. "
+                    + "The paper uses lm for immune dN/dS. R 4.4.2 is the runtime. The betareg release "
+                    + "is unspecified. See docs/literature/study-regression.md.";
             case "pwr" -> "Use pwr for sample-size planning with a specified design and effect size. "
                     + "P075 reports prior or pilot data for mouse experiments. Its function, target power and "
                     + "package release are unspecified. See docs/literature/proportion-power.md.";

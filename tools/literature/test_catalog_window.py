@@ -12,6 +12,79 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionTwelveTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r12"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r11"
+
+    def test_native_regression_roles_and_version_link(self):
+        self.assertEqual("20261225-r12", edition_id(self.review))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r11.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r12.tsv"])
+        self.assertEqual((self.previous / "papers.tsv").read_bytes(), current["papers.tsv"])
+
+        def rows(name):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+            return list(csv.DictReader(io.StringIO(current[name].decode()), delimiter="\t"))
+
+        uses = rows("tool-uses.tsv")
+        self.assertEqual(4402, len(uses))
+        self.assertEqual(3977, len({(u["paper_id"], u["tool_id"]) for u in uses}))
+        self.assertEqual([("P128", "vgam", "1.1-6"), ("P137", "betareg", "")],
+                         [(u["paper_id"], u["tool_id"], u["version"]) for u in uses[-2:]])
+        self.assertEqual([56, 84], [int(u["evidence_section"].split()[-1]) for u in uses[-2:]])
+        citations = rows("version-evidence.tsv")
+        self.assertEqual(164, len(citations))
+        self.assertEqual(("P128", "vgam", "4401", "1.1-6", "pdf-visual"),
+                         tuple(citations[-1][k] for k in ("paper_id", "tool_id", "observation_row",
+                                                         "version", "evidence_type")))
+        self.assertTrue(citations[-1]["source_url"].endswith("/41588_2026_2722_MOESM2_ESM.pdf#page=1"))
+        tools = rows("implementation-status.tsv")
+        self.assertEqual(1062, len(tools))
+        self.assertEqual(545, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        for tool, label in zip(tools[-2:], ("VGAM", "betareg")):
+            self.assertEqual((label.lower(), label, "1", "1", "native-subset-validated", "published"),
+                             tuple(tool[k] for k in ("tool_id", "tool", "papers", "observations",
+                                                     "project_status", "source_publication")))
+            self.assertTrue(tool["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/StudyRegressionCli.java"))
+
+    def test_regression_provenance_disallows_runtime_substitution_and_wrong_model(self):
+        items = self.review["additional_uses"]
+        for i, field, value in [(0, "version", ""), (1, "version", "4.4.2"),
+                                (1, "evidence_section", items[0]["evidence_section"]),
+                                (1, "use", items[1]["use"].replace("proportional burden", "immune dN/dS")),
+                                (0, "use", items[0]["use"].replace("multinomial logistic", "ordinal"))]:
+            with self.subTest(i=i, field=field), patch.dict(items[i], {field: value}):
+                with self.assertRaises(ValueError):
+                    build(self.previous, self.review)
+        with self.assertRaises(ValueError):
+            build(self.previous, dict(self.review, additional_uses=items[:1]))
+        with patch.dict(self.review["p137_regression_script"], observation_row=4401), self.assertRaises(ValueError):
+            build(self.previous, self.review)
+        form = self.review["study_regression_reporting_forms"][1]
+        with patch.dict(form, observation_rows=[4402]), self.assertRaises(ValueError):
+            build(self.previous, self.review)
+
+    def test_regression_models_and_extrema_bound_to_their_sources(self):
+        from roll_catalog import verify_p137_regression_calls
+        for item in self.review["additional_uses"]:
+            n = int(item["evidence_section"].split()[-1])
+            data = ("<article><body>" + "<p/>" * (n - 1) + "<p>VGAM betareg</p></body></article>").encode()
+            with self.subTest(paper=item["paper_id"]), self.assertRaisesRegex(ValueError, "Missing evidence"):
+                verify_article_anchors(data, item)
+        with self.assertRaisesRegex(ValueError, "Truncated"):
+            verify_p137_regression_calls(b"betareg()")
+        with self.assertRaisesRegex(ValueError, "burden models"):
+            verify_p137_regression_calls(b"betareg()\n" * 454)
+
+
 class December25RevisionElevenTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r11"

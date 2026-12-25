@@ -381,6 +381,19 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("P128", "vgam"): {
+        "Methods / Statistical analysis / body paragraph 56": (
+            "four AT classes", {56: ("AT classification (A−T−, A+T−, A−T+ and A+T+)",
+                                     "multinomial logistic regression in the VGAM R package (v1.1-6)",
+                                     "continuous AD PRS", "ten principal components",
+                                     "averaged over the study population")}),
+    },
+    ("P137", "betareg"): {
+        "Methods / Statistical analysis / Multivariable regression / body paragraph 84": (
+            "proportional burden", {84: ("betareg (for proportional burden)", "lm (for immune dNdS)",
+                                         "categorical variables", "purity as a continuous variable",
+                                         "smallest and largest patient-associated coefficients")}),
+    },
     ("P011", "review-r-stats"): {
         "Methods / Sequence analysis of the breakpoint of rearrangement junctions in human tumours / body paragraph 70": (
             "TA repeats", {70: ("two-sided Pearson", "prop.test v4.3.2", "TA repeats", "ecDNA",
@@ -729,6 +742,59 @@ def verify_p130_script(data):
     require(len(re.findall(r'"[^"]+"', " ".join(lines[15:18]))) == 11, "Changed P130 trait labels")
 
 
+def verify_p137_regression_calls(data):
+    """Check the distinct model formulas and the patient contrasts used to summarize each fit."""
+    lines = data.decode("utf8").splitlines()
+    require(len(lines) >= 454, "Truncated P137 regression script")
+    full = "all.test.mv <- betareg(PropBurden ~ SampleType + Tissue + Patient + Escape + Purity, data=burden.df)"
+    reduced = "all.test.mv <- betareg(PropBurden ~ SampleType + Patient + Purity, data=ip.burden.df)"
+    require(lines[13].strip() == lines[453].strip() == full and lines[57].strip() == reduced,
+            "Changed P137 burden models")
+    for start in (21, 66):
+        for offset, fn in enumerate(("which.min", "which.max")):
+            require(lines[start - 1 + offset].strip() == fn + "(all.test.mv$coefficients$mean[startsWith("
+                    "names(all.test.mv$coefficients$mean), 'Patient')])", "Changed P137 patient contrasts")
+
+
+def verify_study_regression_review(manifest, retained, uses, citations, sources):
+    """P128 corroborates the package release. P137 records the R runtime only."""
+    forms = manifest.get("study_regression_reporting_forms")
+    script = manifest.get("p137_regression_script")
+    if edition_id(manifest) != "20261225-r12":
+        require(forms is None and script is None, "Unexpected regression sources for this edition")
+        return
+    require(digest(json.dumps([forms, script], sort_keys=True, separators=(",", ":")).encode()) ==
+            "ab47609b7e9e8f6293e6817d2cafbd8b651242cb5ec7069322e41da7dd2499a2", "Missing or changed regression sources")
+    items = manifest["additional_uses"]
+    expected = [("P128", "vgam", "1.1-6", 56, ("multinomial logistic", "AD PRS", "predicted probabilities")),
+                ("P137", "betareg", "", 84, ("beta regression", "FF-WGS", "FFPE-PS", "patient coefficients"))]
+    require(len(items) == len(expected), "Expected one regression observation per paper")
+    for item, (paper, tool, release, paragraph, terms) in zip(items, expected):
+        pmc = retained[paper]["pmcid"] + ".1"
+        require(item["paper_id"] == paper and item["tool_id"] == tool and item["version"] == release and
+                all(term in item["use"] for term in terms) and item["evidence_kind"] == "article" and
+                item["source_file"] == paper + ".xml" and
+                item["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmc}/{pmc}.xml" and
+                list(article_anchors(item)) == [paragraph], f"Wrong regression role or release at {paper}/{paragraph}")
+    if sources is not None:
+        for entry in [*forms, script]:
+            data = (sources / entry["source_file"]).read_bytes()
+            require(digest(data) == entry["sha256"], "Changed regression source " + entry["source_file"])
+            if entry is script:
+                verify_p137_regression_calls(data)
+    row = script["observation_row"]
+    require(row <= len(uses) and uses[row - 1]["paper_id"] == script["paper_id"] and
+            uses[row - 1]["tool_id"] == script["tool_id"], "Mislinked P137 script")
+    form = forms[0]
+    row, = form["observation_rows"]
+    obs = uses[row - 1]
+    require(obs["paper_id"] == form["paper_id"] and obs["tool_id"] == "vgam" and
+            form["release_anchor"] == "VGAM R v" + obs["version"], "Mislinked VGAM reporting form")
+    citations.append(dict(paper_id=obs["paper_id"], tool_id=obs["tool_id"], tool=obs["tool"],
+                          observation_row=str(row), version=obs["version"],
+                          evidence_type="pdf-visual", source_url=form["source_url"]))
+
+
 def verify_proportion_power_review(manifest, retained, uses, sources):
     """P011 specifies a release in Methods. P075's form corroborates the role only."""
     forms = manifest.get("proportion_power_reporting_forms")
@@ -896,6 +962,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     verify_psych_review(manifest, retained, kept, citations, sources)
     verify_paralleldist_review(manifest, retained, kept, citations, sources)
     verify_proportion_power_review(manifest, retained, kept, sources)
+    verify_study_regression_review(manifest, retained, kept, citations, sources)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -924,7 +991,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r11")
+    parser.add_argument("--edition", default="20261225-r12")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -950,6 +1017,8 @@ def main():
               "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
+    if args.sources and manifest.get("study_regression_reporting_forms"):
+        print("Verified P137 model calls and both reporting form hashes. Check page 1 of each form visually.")
     if args.sources and manifest.get("proportion_power_reporting_forms"):
         print("Verified three reporting form hashes. Review P011 and P036 page 1 and P075 pages 2–3 visually.")
     if args.sources and manifest.get("paralleldist_reporting_forms"):

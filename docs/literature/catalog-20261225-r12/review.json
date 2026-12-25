@@ -1,0 +1,95 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 12,
+  "previous": "20261225-r11",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "0ad465c9da6a11bd64b69f307fe87dfda36e3a5a26353df04b4234fc67a2ae7f",
+    "implementation-status.tsv": "93c93b0ecd76dd3b3ecd4e915c7bbb07b85f73ef4f4d789820ba634841b0c92d",
+    "version-evidence.tsv": "a76e3426cf7ec0377b8ac3e3a6c02058f47f00c4e6cff886167f895adc2fa6ff",
+    "../public-source-backlog-20261225-r11.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "vgam",
+      "tool": "VGAM",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/StudyRegressionCli.java"
+    },
+    {
+      "tool_id": "betareg",
+      "tool": "betareg",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/StudyRegressionCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P128",
+      "tool_id": "vgam",
+      "version": "1.1-6",
+      "use": "Fit a multinomial logistic model for four AT classes using continuous AD PRS, adjusting for age, sex, education, APOE dosages, ancestry and ten principal components. Averaged predicted probabilities across participants at each PRS value.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / body paragraph 56",
+      "source_file": "P128.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553296.1/PMC13553296.1.xml",
+      "source_sha256": "c3652af7340956299b010c23821c8fc1b9fd5a9a48dc80b1954f92a3908f2f5b"
+    },
+    {
+      "paper_id": "P137",
+      "tool_id": "betareg",
+      "version": "",
+      "use": "Fit beta regression models for proportional burden with categorical sample type and patient effects and continuous purity. FF-WGS included tissue type and immune escape as well, while FFPE-PS used the smaller model. Figure 5 highlights the minimum and maximum patient coefficients.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / Multivariable regression / body paragraph 84",
+      "source_file": "P137.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/PMC12695633.1.xml",
+      "source_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc"
+    }
+  ],
+  "study_regression_reporting_forms": [
+    {
+      "paper_id": "P128",
+      "source_file": "41588_2026_2722_MOESM2_ESM.pdf",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553296.1/41588_2026_2722_MOESM2_ESM.pdf#page=1",
+      "sha256": "8f23708f2644956cc12e33ba35f8e2b54ecd6d52573c4b713342a082d1e29b87",
+      "release_anchor": "VGAM R v1.1-6",
+      "observation_rows": [
+        4401
+      ]
+    },
+    {
+      "paper_id": "P137",
+      "source_file": "41588_2025_2349_MOESM2_ESM.pdf",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695633.1/41588_2025_2349_MOESM2_ESM.pdf#page=1",
+      "sha256": "bf566dbc786ba8b4fe8596beda4e0eaabe1273480b2803982deff779cb8baa87",
+      "release_anchor": "",
+      "observation_rows": [],
+      "runtime_anchor": "R (v4.4.2)"
+    }
+  ],
+  "p137_regression_script": {
+    "paper_id": "P137",
+    "tool_id": "betareg",
+    "observation_row": 4402,
+    "source_file": "5.fig.intra-tumour_differences.R",
+    "source_url": "https://raw.githubusercontent.com/elakatos/EPICC_immune_analysis/1d5bfff4f311dec7d08b5456e2bb6b29ea93e13e/5.fig.intra-tumour_differences.R",
+    "sha256": "4d511fadec9cea0ec2acef45b4f2a0f7e128f3211f0198bb9219822ae2a980ff",
+    "lines": [
+      14,
+      21,
+      22,
+      58,
+      66,
+      67,
+      454
+    ]
+  }
+}
