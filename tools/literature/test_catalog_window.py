@@ -11,6 +11,63 @@ import zipfile
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionThreeTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r3"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r2"
+
+    def test_pubchem_appends_two_roles_for_one_paper_tool_pair(self):
+        self.assertEqual("20261225-r3", edition_id(self.review))
+        self.assertEqual("20261225-r2", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r2.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r3.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        for name in ("tool-uses.tsv", "implementation-status.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4366, len(uses))
+        self.assertEqual(3952, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P014", "pubchem", "")] * 2,
+                         [(r["paper_id"], r["tool_id"], r["version"]) for r in uses[-2:]])
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1049, len(tools))
+        self.assertEqual(532, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        self.assertEqual("pubchem", tools[-1]["tool_id"])
+        self.assertEqual("native-subset-validated", tools[-1]["project_status"])
+        self.assertEqual("published", tools[-1]["source_publication"])
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/PubChemCli.java"))
+
+    def test_each_pubchem_role_requires_its_own_paragraph_and_terms(self):
+        first, second = self.review["additional_uses"]
+        for name in ("source_file", "source_url", "source_sha256"):
+            self.assertEqual(first[name], second[name])
+        self.assertEqual("f882ef9d720a22791ba62c2084360a2f7881b9cb9ad8643f9db19020a52444a6", first["source_sha256"])
+        data = (b"<article><body>" + b"<p/>" * 70 +
+                b"<p>quality control PubChem formula, mass and compound name</p>" + b"<p/>" * 6 +
+                b"<p>candidate sources Taxonomy section of PubChem PubChem ID 7470</p></body></article>")
+        for item, other, term in ((first, second, b"formula"), (second, first, b"Taxonomy")):
+            verify_article_anchors(data, item)
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data.replace(term, b""), item)
+            self.assertRaisesRegex(ValueError, "Incorrect article role", verify_article_anchors, data,
+                                   dict(item, evidence_section=other["evidence_section"]))
+            self.assertRaisesRegex(ValueError, "Incorrect article location", verify_article_anchors, data,
+                                   dict(item, evidence_section="Methods / body paragraph 1"))
+
+    def test_pubchem_cannot_duplicate_a_role_by_rewording_its_summary(self):
+        first, _ = self.review["additional_uses"]
+        duplicate = dict(first, use=first["use"] + " Another check.")
+        self.assertRaisesRegex(ValueError, "Repeated article role", build, self.previous,
+                               dict(self.review, additional_uses=[first, duplicate]))
+
+
 class December25RevisionTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r2"

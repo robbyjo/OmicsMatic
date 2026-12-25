@@ -1071,6 +1071,8 @@ public final class JLinAlgCli {
             return FlaggerCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("mitohpc"))
             return MitoHpcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("pubchem"))
+            return PubChemCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("genefu"))
             return GenefuCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ic10"))
@@ -2340,6 +2342,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar mutect --help
               java -jar omicsmatic-<version>.jar flagger --help
               java -jar omicsmatic-<version>.jar mitohpc --help
+              java -jar omicsmatic-<version>.jar pubchem --help
               java -jar omicsmatic-<version>.jar genefu --help
               java -jar omicsmatic-<version>.jar ic10 --help
               java -jar omicsmatic-<version>.jar omics-catalog --help

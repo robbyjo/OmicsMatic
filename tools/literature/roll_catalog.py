@@ -237,9 +237,32 @@ ARTICLE_ANCHORS = {
 }
 
 
+# Some papers use the same tool for distinct operations with different source paragraphs.
+# Bind each operation to its own section, distinguishing summary term and XML anchors.
+ARTICLE_ROLES = {
+    ("P014", "pubchem"): {
+        "Methods / Metabolomics analysis / body paragraph 71": (
+            "formula", {71: ("quality control", "PubChem", "formula, mass and compound name")}),
+        "Methods / Analysis of exogenous metabolites / body paragraph 78": (
+            "Taxonomy", {78: ("candidate sources", "Taxonomy section of PubChem", "PubChem ID 7470")}),
+    }
+}
+
+
+def article_anchors(item):
+    key = item["paper_id"], item["tool_id"]
+    if key not in ARTICLE_ROLES:
+        return ARTICLE_ANCHORS[key]
+    section = item["evidence_section"]
+    require(section in ARTICLE_ROLES[key], "Incorrect article location " + "/".join(key))
+    term, anchors = ARTICLE_ROLES[key][section]
+    require(term in item["use"], "Incorrect article role " + "/".join(key))
+    return anchors
+
+
 def verify_article_anchors(data, item):
     key = item["paper_id"], item["tool_id"]
-    anchors = ARTICLE_ANCHORS[key]
+    anchors = article_anchors(item)
     paragraphs = ET.fromstring(data).findall("./body//p")
     numbers = list(map(str, anchors))
     label = ("paragraph " + numbers[0] if len(numbers) == 1 else
@@ -262,6 +285,7 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
 
     seen = {identity(r["paper_id"], r["tool_id"], r["use_summary"]) for r in uses}
     files, urls, rows, script_tools = {}, {}, [], []
+    role_locations = set()
     for item in items:
         require(isinstance(item, dict) and item.keys() == ADDITIONAL_FIELDS, "Invalid additional use fields")
         require(all(isinstance(v, str) and v.isprintable() and v == v.strip() and (v or k == "version")
@@ -272,6 +296,11 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
         key = identity(paper, tool, summary)
         require(key not in seen, "Duplicate additional use " + paper + "/" + tool)
         seen.add(key)
+        if (paper, tool) in ARTICLE_ROLES:
+            article_anchors(item)
+            location = paper, tool, item["evidence_section"]
+            require(location not in role_locations, "Repeated article role " + paper + "/" + tool)
+            role_locations.add(location)
 
         name, checksum, url = item["source_file"], item["source_sha256"], item["source_url"]
         if name == P032_ZIP or url == P032_URL or checksum == P032_SHA256:
@@ -313,7 +342,8 @@ def additional_uses(manifest, retained, tools, uses, sources=None):
             if name == P032_ZIP:
                 verify_p032_scripts(data)
             for item in items:
-                if item["source_file"] == name and (item["paper_id"], item["tool_id"]) in ARTICLE_ANCHORS:
+                key = item["paper_id"], item["tool_id"]
+                if item["source_file"] == name and (key in ARTICLE_ANCHORS or key in ARTICLE_ROLES):
                     verify_article_anchors(data, item)
     return rows
 
@@ -595,7 +625,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r2")
+    parser.add_argument("--edition", default="20261225-r3")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")

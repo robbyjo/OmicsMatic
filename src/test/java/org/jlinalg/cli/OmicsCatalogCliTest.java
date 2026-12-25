@@ -13,9 +13,9 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class OmicsCatalogCliTest {
-    private static final Set<String> SINCE_DECEMBER_21 = Set.of("20261221","20261223","20261224","20261224-r2","20261225","20261225-r2");
-    private static final Set<String> SINCE_DECEMBER_23 = Set.of("20261223","20261224","20261224-r2","20261225","20261225-r2");
-    private static final Set<String> SINCE_DECEMBER_24 = Set.of("20261224","20261224-r2","20261225","20261225-r2");
+    private static final Set<String> SINCE_DECEMBER_21 = Set.of("20261221","20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3");
+    private static final Set<String> SINCE_DECEMBER_23 = Set.of("20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3");
+    private static final Set<String> SINCE_DECEMBER_24 = Set.of("20261224","20261224-r2","20261225","20261225-r2","20261225-r3");
     @TempDir Path tmp;
     private Path target;
     private String run(int code, String... filters) throws IOException {
@@ -30,7 +30,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,0", "20261220,0", "20261221,1", "20261223,1", "20261224,1", "20261224-r2,1", "20261225,1", "20261225-r2,1"})
+    @CsvSource({"20261215,0", "20261220,0", "20261221,1", "20261223,1", "20261224,1", "20261224-r2,1", "20261225,1", "20261225-r2,1", "20261225-r3,1"})
     void p144MgatkIsADistinctPrimaryObservation(String snapshot, int expected) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","P144","--id","mgatk","--release","0.7.0");
         assertEquals(expected,totals().get("observations"));
@@ -102,7 +102,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2"})
+    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3"})
     void p195SeparatesFusionFromVisualization(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","P195");
         String tools = read("tools.tsv");
@@ -123,7 +123,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2"})
+    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3"})
     void p032KeepsPathfindRSeparateFromClusterProfiler(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","P032");
         String tools = read("tools.tsv");
@@ -207,9 +207,9 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"sift,20261215", "sift,20261220", "sift,20261221", "sift,20261223", "sift,20261224", "sift,20261224-r2", "sift,20261225", "sift,20261225-r2",
-            "polyphen,20261215", "polyphen,20261220", "polyphen,20261221", "polyphen,20261223", "polyphen,20261224", "polyphen,20261224-r2", "polyphen,20261225", "polyphen,20261225-r2",
-            "alphamissense,20261215", "alphamissense,20261220", "alphamissense,20261221", "alphamissense,20261223", "alphamissense,20261224", "alphamissense,20261224-r2", "alphamissense,20261225", "alphamissense,20261225-r2"})
+    @CsvSource({"sift,20261215", "sift,20261220", "sift,20261221", "sift,20261223", "sift,20261224", "sift,20261224-r2", "sift,20261225", "sift,20261225-r2", "sift,20261225-r3",
+            "polyphen,20261215", "polyphen,20261220", "polyphen,20261221", "polyphen,20261223", "polyphen,20261224", "polyphen,20261224-r2", "polyphen,20261225", "polyphen,20261225-r2", "polyphen,20261225-r3",
+            "alphamissense,20261215", "alphamissense,20261220", "alphamissense,20261221", "alphamissense,20261223", "alphamissense,20261224", "alphamissense,20261224-r2", "alphamissense,20261225", "alphamissense,20261225-r2", "alphamissense,20261225-r3"})
     void precomputedPredictionVotesRespectEdition(String id, String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--id",id);
         boolean current = SINCE_DECEMBER_21.contains(snapshot);
@@ -222,7 +222,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215", "20261220", "20261221", "20261223", "20261224","20261224-r2","20261225","20261225-r2"})
+    @ValueSource(strings={"20261215", "20261220", "20261221", "20261223", "20261224","20261224-r2","20261225","20261225-r2","20261225-r3"})
     void cytoscapeTermsAreAnEditionSpecificOperation(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--id","cytoscape");
         boolean current = SINCE_DECEMBER_21.contains(snapshot);
@@ -236,7 +236,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,15", "20261220,16", "20261221,16", "20261223,15", "20261224,15", "20261224-r2,15", "20261225,15", "20261225-r2,15"})
+    @CsvSource({"20261215,15", "20261220,16", "20261221,16", "20261223,15", "20261224,15", "20261224-r2,15", "20261225,15", "20261225-r2,15", "20261225-r3,15"})
     void revelOperationsAreAnEditionSpecificOperation(String snapshot, int papers) throws IOException {
         run(0,"--snapshot",snapshot,"--id","revel");
         boolean current = SINCE_DECEMBER_21.contains(snapshot);
@@ -250,7 +250,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215", "20261220", "20261221", "20261223", "20261224","20261224-r2","20261225","20261225-r2"})
+    @ValueSource(strings={"20261215", "20261220", "20261221", "20261223", "20261224","20261224-r2","20261225","20261225-r2","20261225-r3"})
     void refGeneCommandDependsOnEdition(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--id","annovar");
         boolean current = SINCE_DECEMBER_21.contains(snapshot);
@@ -264,7 +264,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215", "20261220", "20261221", "20261223", "20261224","20261224-r2","20261225","20261225-r2"})
+    @ValueSource(strings={"20261215", "20261220", "20261221", "20261223", "20261224","20261224-r2","20261225","20261225-r2","20261225-r3"})
     void italkIsEditionSpecific(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--id","italk");
         boolean current = SINCE_DECEMBER_21.contains(snapshot);
@@ -278,7 +278,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,4,false", "20261220,5,false", "20261221,7,true", "20261223,7,true", "20261224,7,true", "20261224-r2,7,true", "20261225,7,true", "20261225-r2,7,true"})
+    @CsvSource({"20261215,4,false", "20261220,5,false", "20261221,7,true", "20261223,7,true", "20261224,7,true", "20261224-r2,7,true", "20261225,7,true", "20261225-r2,7,true", "20261225-r3,7,true"})
     void gwasCatalogQualificationRespectsSnapshot(String snapshot, int papers, boolean qualified) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-gwas-catalog");
         assertEquals(papers,totals().get("observations"));
@@ -294,7 +294,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,false", "20261220,false", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true"})
+    @CsvSource({"20261215,false", "20261220,false", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true", "20261225-r3,true"})
     void emptyDropsQualificationRespectsSnapshot(String snapshot, boolean qualified) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-emptydrops");
         assertEquals(1,totals().get("observations"));
@@ -308,7 +308,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,false", "20261220,true", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true"})
+    @CsvSource({"20261215,false", "20261220,true", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true", "20261225-r3,true"})
     void pgeWorkflowRespectsSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","pge-dlpfc-h5ad");
         assertEquals(2,totals().get("observations"));
@@ -321,7 +321,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,false", "20261220,true", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true"})
+    @CsvSource({"20261215,false", "20261220,true", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true", "20261225-r3,true"})
     void hecaWorkflowRespectsSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-fgwas-endo-workflow");
         assertEquals(1,totals().get("observations"));
@@ -334,7 +334,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,false", "20261220,true", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true"})
+    @CsvSource({"20261215,false", "20261220,true", "20261221,true", "20261223,true", "20261224,true", "20261224-r2,true", "20261225,true", "20261225-r2,true", "20261225-r3,true"})
     void pandasProfilesRespectSnapshot(String snapshot, boolean available) throws IOException {
         run(0,"--snapshot",snapshot,"--id","review-pandas");
         assertEquals(3,totals().get("observations"));
@@ -348,7 +348,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,0", "20261220,1", "20261221,1", "20261223,1", "20261224,1", "20261224-r2,1", "20261225,1", "20261225-r2,1"})
+    @CsvSource({"20261215,0", "20261220,1", "20261221,1", "20261223,1", "20261224,1", "20261224-r2,1", "20261225,1", "20261225-r2,1", "20261225-r3,1"})
     void ukbCollapsingUsesAggregateStrataSinceDecember20(String snapshot, int expected) throws IOException {
         run(0,"--snapshot",snapshot,"--id","ukb-collapse-meta");
         assertEquals(expected,totals().get("observations"));
@@ -606,8 +606,8 @@ class OmicsCatalogCliTest {
             "20261221,2837,--edition,3.46", "20261221,2837,--edition,3.63.13",
             "20261223,2826,--release,3.46", "20261223,2826,--release,3.63.13",
             "20261223,2826,--edition,3.46", "20261223,2826,--edition,3.63.13",
-            "20261224,2826,--release,3.46", "20261224-r2,2826,--release,3.46", "20261225,2826,--release,3.46", "20261225-r2,2826,--release,3.46", "20261224,2826,--release,3.63.13", "20261224-r2,2826,--release,3.63.13", "20261225,2826,--release,3.63.13", "20261225-r2,2826,--release,3.63.13",
-            "20261224,2826,--edition,3.46", "20261224-r2,2826,--edition,3.46", "20261225,2826,--edition,3.46", "20261225-r2,2826,--edition,3.46", "20261224,2826,--edition,3.63.13", "20261224-r2,2826,--edition,3.63.13", "20261225,2826,--edition,3.63.13", "20261225-r2,2826,--edition,3.63.13"})
+            "20261224,2826,--release,3.46", "20261224-r2,2826,--release,3.46", "20261225,2826,--release,3.46", "20261225-r2,2826,--release,3.46", "20261225-r3,2826,--release,3.46", "20261224,2826,--release,3.63.13", "20261224-r2,2826,--release,3.63.13", "20261225,2826,--release,3.63.13", "20261225-r2,2826,--release,3.63.13", "20261225-r3,2826,--release,3.63.13",
+            "20261224,2826,--edition,3.46", "20261224-r2,2826,--edition,3.46", "20261225,2826,--edition,3.46", "20261225-r2,2826,--edition,3.46", "20261225-r3,2826,--edition,3.46", "20261224,2826,--edition,3.63.13", "20261224-r2,2826,--edition,3.63.13", "20261225,2826,--edition,3.63.13", "20261225-r2,2826,--edition,3.63.13", "20261225-r3,2826,--edition,3.63.13"})
     void limmaMethodsAndFigureIdentifyOneUse(String snapshot, int number, String option, String version) throws IOException {
         String message = run(0,"--snapshot",snapshot,"--paper","R015","--id","limma",option,version);
         assertEquals(1,totals().get("observations"));
@@ -892,7 +892,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261223","20261221","20261220","20261215"})
+    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261223","20261221","20261220","20261215"})
     void p054GraftmKeepsThePublishedUseSeparateFromThePreparedInputCommand(String edition) throws IOException {
         if (edition.equals("default")) run(0,"--paper","P054","--id","graftm","--release","0.14");
         else run(0,"--snapshot",edition,"--paper","P054","--id","graftm","--release","0.14");
@@ -1412,9 +1412,9 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261223","20261221","20261220"})
+    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261223","20261221","20261220"})
     void rollingSnapshot(String selection) throws Exception {
-        String stamp = selection.equals("default") ? "20261225-r2" : selection;
+        String stamp = selection.equals("default") ? "20261225-r3" : selection;
         if (selection.equals("default")) run(0);
         else run(0,"--snapshot",stamp);
         String manifest = read("manifest.yaml");
@@ -1455,7 +1455,10 @@ class OmicsCatalogCliTest {
         assertEquals(sinceDecember23,ids.contains("R053"));
         if (sinceDecember23) {
             boolean december24 = SINCE_DECEMBER_24.contains(stamp);
-            if (stamp.equals("20261225-r2")) {
+            if (stamp.equals("20261225-r3")) {
+                assertEquals(Map.of("papers",250,"labels",1049,"paper_tool_pairs",3952,"observations",4366,
+                        "supplementary_citations",158,"different_versions",8,"skip_labels",20),totals);
+            } else if (stamp.equals("20261225-r2")) {
                 assertEquals(Map.of("papers",250,"labels",1048,"paper_tool_pairs",3951,"observations",4364,
                         "supplementary_citations",158,"different_versions",8,"skip_labels",20),totals);
             } else if (stamp.equals("20261225")) {
@@ -1483,8 +1486,9 @@ class OmicsCatalogCliTest {
                 assertTrue(retained.add("aouprs"));
                 assertTrue(retained.add("siri"));
                 assertTrue(retained.add("maxentscan"));
-                if (Set.of("20261225","20261225-r2").contains(stamp)) assertTrue(retained.add("ic10"));
-                if (stamp.equals("20261225-r2")) assertTrue(retained.add("genefu"));
+                if (Set.of("20261225","20261225-r2","20261225-r3").contains(stamp)) assertTrue(retained.add("ic10"));
+                if (Set.of("20261225-r2","20261225-r3").contains(stamp)) assertTrue(retained.add("genefu"));
+                if (stamp.equals("20261225-r3")) assertTrue(retained.add("pubchem"));
             }
             var current = new HashSet<String>();
             read("tools.tsv").lines().skip(1).forEach(s -> current.add(s.split("\t",2)[0]));
@@ -1493,7 +1497,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2"})
+    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3"})
     void snapshotAndSoftwareVersion(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","R038","--id","plink2","--edition","2.00a6LM");
         assertTrue(read("manifest.yaml").contains("bundled-" + snapshot));
@@ -1503,7 +1507,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"20261215,11", "20261220,11", "20261221,11", "20261223,0", "20261224,0", "20261224-r2,0", "20261225,0", "20261225-r2,0"})
+    @CsvSource({"20261215,11", "20261220,11", "20261221,11", "20261223,0", "20261224,0", "20261224-r2,0", "20261225,0", "20261225-r2,0", "20261225-r3,0"})
     void p172RetiresWithAllOfItsUses(String snapshot, int uses) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","P172");
         var totals = totals();
@@ -1517,7 +1521,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2"})
+    @ValueSource(strings={"20261215","20261220","20261221","20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3"})
     void r053PreservesDistinctUsesAndUnresolvedTools(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","10.1016/j.ajhg.2025.06.001");
         var totals = totals();
@@ -1951,12 +1955,12 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261223","20261221","20261220","20261215"})
+    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261223","20261221","20261220","20261215"})
     void p191AoUprsNamesScoringAndCalibrationSeparately(String edition) throws IOException {
         boolean useDefault=edition.equals("default");
         if (useDefault) run(0,"--paper","P191","--id","aouprs");
         else run(0,"--snapshot",edition,"--paper","P191","--id","aouprs");
-        String stamp=useDefault ? "20261225-r2" : edition;
+        String stamp=useDefault ? "20261225-r3" : edition;
         assertTrue(read("manifest.yaml").contains("bundled-"+stamp));
         int count=SINCE_DECEMBER_24.contains(stamp) ? 1 : 0;
         assertEquals(Map.of("papers",count,"labels",count,"paper_tool_pairs",count,"observations",count,
@@ -1978,7 +1982,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261223","20261221","20261220","20261215"})
+    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261223","20261221","20261220","20261215"})
     void p193SiriDistinguishesIntronMeasurementFromStarAlignment(String edition) throws IOException {
         if (edition.equals("default")) run(0,"--paper","P193","--id","siri");
         else run(0,"--snapshot",edition,"--paper","P193","--id","siri");
@@ -2002,7 +2006,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261223","20261221","20261220","20261215"})
+    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261223","20261221","20261220","20261215"})
     void p006VinaPreservesReportedVersionAndSeparatesTheSoftwareCheck(String edition) throws IOException {
         if (edition.equals("default")) run(0,"--paper","P006","--id","autodock","--release","1.1.2");
         else run(0,"--snapshot",edition,"--paper","P006","--id","autodock","--release","1.1.2");
@@ -2030,7 +2034,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261223","20261221","20261220","20261215"})
+    @ValueSource(strings={"default","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261223","20261221","20261220","20261215"})
     void maxEntScanHasThreeDirectUsesOnlyInCurrentEdition(String edition) throws IOException {
         if (edition.equals("default")) run(0,"--id","maxentscan");
         else run(0,"--snapshot",edition,"--id","maxentscan");
@@ -2097,7 +2101,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261225-r2","20261225","20261224-r2"})
+    @ValueSource(strings={"default","20261225-r3","20261225-r2","20261225","20261224-r2"})
     void p042CopyNumberSubtypingHasAnIndependentRole(String edition) throws IOException {
         if (edition.equals("default")) run(0,"--id","ic10","--paper","P042");
         else run(0,"--snapshot",edition,"--tool","iC10","--paper","PMC12851938");
@@ -2122,7 +2126,7 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261225-r2","20261225"})
+    @ValueSource(strings={"default","20261225-r3","20261225-r2","20261225"})
     void p042ExpressionSubtypingIsDistinctFromCopyNumber(String edition) throws IOException {
         if (edition.equals("default")) run(0,"--id","genefu","--paper","P042");
         else run(0,"--snapshot",edition,"--paper","PMC12851938","--search","PAM50");
@@ -2144,6 +2148,45 @@ class OmicsCatalogCliTest {
         assertTrue(tool.contains("genefu --expression DATA.tsv --model genefu_2.46.0.tar.gz --out NEW"),tool);
         assertTrue(tool.contains("docs/literature/genefu.md"),tool);
         assertFalse(tool.contains("ic10"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"default","20261225-r3","20261225-r2"})
+    void p014PubChemRecordsTwoRolesForOnePair(String edition) throws IOException {
+        if (edition.equals("default")) run(0,"--id","pubchem","--paper","P014");
+        else run(0,"--snapshot",edition,"--tool","PubChem","--paper","PMC12851940");
+        int count=edition.equals("20261225-r2") ? 0 : 1;
+        assertEquals(Map.of("papers",count,"labels",count,"paper_tool_pairs",count,"observations",2*count,
+                "supplementary_citations",0,"different_versions",0,"skip_labels",0),totals());
+        if (count==0) {
+            assertTrue(read("WARNINGS.md").contains("No matches"));
+            return;
+        }
+        var rows=read("observations.tsv").lines().skip(1).toList();
+        assertEquals(2,rows.size());
+        for (int i=0;i<2;i++) {
+            String row=rows.get(i);
+            assertTrue(row.startsWith((4365+i)+"\tP014\tpubchem\tPubChem\t\t"),row);
+            assertTrue(row.contains("PMC12851940.1/PMC12851940.1.xml"),row);
+        }
+        assertTrue(rows.get(0).contains("Metabolomics analysis / body paragraph 71"));
+        assertTrue(rows.get(1).contains("Analysis of exogenous metabolites / body paragraph 78"));
+        String tool=read("tools.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(tool.startsWith("pubchem\tPubChem\tnative-subset-validated\t1\t2\tpublished\t"
+                +"https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/PubChemCli.java\t"),tool);
+        for (String part : List.of("pubchem --input DATA.tsv --reference RECORDS --mass monoisotopic --ppm 5 --out NEW",
+                "--reference live","--taxonomy true","cannot establish fossil origin","docs/literature/pubchem.md"))
+            assertTrue(tool.contains(part),tool);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"molecular formula,4365","Taxonomy,4366"})
+    void pubChemRolesCanBeSearchedSeparately(String phrase, int id) throws IOException {
+        run(0,"--id","pubchem","--search",phrase);
+        assertEquals(1,totals().get("observations"));
+        String row=read("observations.tsv").lines().skip(1).findFirst().orElseThrow();
+        assertTrue(row.startsWith(id+"\tP014\tpubchem\t"),row);
+        assertTrue(row.contains(phrase),row);
     }
 
     @ParameterizedTest
