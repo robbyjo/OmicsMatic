@@ -1,0 +1,392 @@
+{
+  "downstream": {
+    "profile_components": {
+      "1": 9128,
+      "2": 12,
+      "0": 4276
+    },
+    "protein_count": 2236,
+    "multiple_components": 5
+  },
+  "method": "Match between runs using measured feature tables and a hierarchical retention-time alignment",
+  "studies": [
+    "P032"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P032",
+      "tool_id": "maxquant",
+      "tool": "MaxQuant",
+      "version": "2.4.7",
+      "use_summary": "Searched human mass spectra and quantified protein abundance for interaction scoring and label-free statistical comparisons.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Mass spectrometry",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/"
+    }
+  ],
+  "tests_per_package": 1225,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "7db1dcbb62835a8ef6cbece33dc439481213fca9fa4ef927142ab43da8698a5a",
+    "public": "056e9c4431d1a0e3c49f4ba795d95616c9c04feee34722496bd86072478ec8bd"
+  },
+  "reference_checks": {
+    "versions": {
+      "study_MaxQuant": "2.4.7",
+      "benchmark_MaxQuant": "1.5.1.2",
+      "python": "3.15.3"
+    },
+    "scripts": {
+      "tools/literature/mqprofile/check_matching.py": "a0620cb630c84c449433a97a2d78f58cb42a769345552e4a55b0b21d8116375f",
+      "tools/literature/mqprofile/reference.py": "22ed45fcbb8b0cb56707dadd91791e7eb7ae4f83d85b0a64a7875131d7fa1adf",
+      "tools/literature/mqprofile/prepare.py": "67e8ce409f89310cea0db998586a2d8ffa0cb6e160d5d60fe65de48a28de74c0"
+    },
+    "pins": {
+      "src/main/java/org/jlinalg/cli/AnalysisFileSupport.java": "6027bbe97e590dcd12be24fc7c4bab2fd580a05eb98ef882dea8b0172295efd1",
+      "src/main/java/org/jlinalg/cli/VariantScoreAnalysis.java": "567f47b746eb84ae32c7ac0ad3d301e3153c9a67f13109d3cfddec65a7394726",
+      "src/main/java/org/jlinalg/cli/FollowupSupport.java": "db4fab32db9e5a33c1dd0f1bbf957a004a5bbd5398b7fa3c759cc6796df46c8a",
+      "src/main/java/org/jlinalg/cli/MaxLfqProfile.java": "da5aebba9e1e11a85bc6c5b31b8afa69b6c2e7e108b240370924d2e06032d53b",
+      "src/main/java/org/jlinalg/cli/MaxLfqNormalization.java": "57f81635ddf0762a1b6295ed08d01dc6b330e4443fb0c5c8ee8c6a4571f5c978",
+      "src/main/java/org/jlinalg/cli/MaxLfqInputs.java": "90cb283df2f5d19920558d7511c27a1f80ce0d1129500423cb11262e9a7e57ce",
+      "src/main/java/org/jlinalg/cli/MatchRunAlignment.java": "c15a2e6f42facea605fcb51dd8bac45a5cb0312edc95c905bf9f4253b71665c2",
+      "src/main/java/org/jlinalg/cli/MatchRunTransfer.java": "37bc31521a9ff9cff8c558d9d3918e7d0677fdf7c6136c74f88099acc91d2577",
+      "src/main/java/org/jlinalg/cli/MaxLfqCli.java": "731293f79c95818af404a3267833d2e431b8e9ec58576d0fdcedda99ba3a2eb3",
+      "src/main/java/org/jlinalg/cli/MatchRunCli.java": "77740b579d500038337ae7869b8deb984eb609f3cbb42951a1a6c923d70a8fbf"
+    },
+    "articles": {
+      "P032": {
+        "article": {
+          "paper_id": "P032",
+          "pmcid": "PMC11754113",
+          "doi": "10.1038/s41586-024-08314-y",
+          "pmid": "39663454",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11754113.1/PMC11754113.1.xml",
+          "bytes": 262498,
+          "md5": "ee763a16b05d66cbee3fc7c9f52552c3",
+          "sha256": "44df1e91dbc025680203535757e487d29cfe251baab78512eeda7d08aa9c018a",
+          "paragraphs": 92,
+          "verified": true
+        },
+        "anchors": [
+          {
+            "index": 58,
+            "sha256": "e15129379a3f3f678fbcb3f94d2837fdf507518538a30f66f765f05dfed3fa9b"
+          },
+          {
+            "index": 59,
+            "sha256": "c611ed663da6512cd72637c8ddd52040d20f48ad6291a46c56efb2593c2402a0"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "algorithm": {
+        "article": {
+          "pmcid": "PMC4159666",
+          "pmid": "24942700",
+          "doi": "10.1074/mcp.M113.031591",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4159666.1/PMC4159666.1.xml",
+          "sha256": "7fe178ee96893c38032282bdd7160a6c6ab46341e67d6818c9dcb5ffe345500c",
+          "md5": "db50d140cf06a597e015fb78a2eade2c",
+          "bytes": 164517,
+          "version": 1
+        },
+        "anchors": [
+          {
+            "index": 10,
+            "sha256": "203d259c2634d72233ae29a791906a422cebca3c764dcfcd3f0315c30f94a221"
+          },
+          {
+            "index": 12,
+            "sha256": "c234217868fe4af5f8a260f8a839758e0c38d33e5ae2237703705f4e0f658824"
+          },
+          {
+            "index": 17,
+            "sha256": "1b4fce0d99540585a96a29f64c324fdec60d3f1d51689e9d6c6bffc4219d4f04"
+          }
+        ],
+        "anchor_rule": "Zero-based XML .//p, SHA-256 of concatenated itertext with collapsed whitespace in UTF-8."
+      },
+      "benchmark": {
+        "dataset": "PXD002370",
+        "source": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2015/11/PXD002370/Ratio2_txt.zip",
+        "sha256": "4ba737fe62d3c2b8f1990cf03b733c2cb15baa491a56615a30c185fd6dba14ed",
+        "bytes": 198873441,
+        "release": "MaxQuant 1.5.1.2",
+        "all_peaks_sha256": "352940588a10fbd028456c8d1d59fea1be5afb955d725adb921d5faa83700f8d",
+        "evidence_sha256": "96dc192f3da4be6ac4bc3edd505e8d00c3655294a78f643fdc660f826a25a56e",
+        "output_definitions": "https://cox-labs.github.io/coxdocs/output_tables.html"
+      }
+    },
+    "repeat_identical_files": 58,
+    "implementation": "Independent brute-force landmark and decision search, Gaussian kernel smoothing, calibrated tree and held-out identities.",
+    "data": "Independent six-run PXD002370 Ratio2 measured peaks. Whole-run masking, each peak retained. Default 5 ppm inclusive and 0.5 min exclusive, alignment 20 minutes, 10 minimum landmarks.",
+    "warnings": [
+      "No match FDR control. Historical transfers cannot establish correctness. Unverified transfers must be reviewed separately.",
+      "No licensed execution. The full input tables for P032 were unavailable."
+    ]
+  },
+  "verifier_sha256": "a0620cb630c84c449433a97a2d78f58cb42a769345552e4a55b0b21d8116375f",
+  "matched_between_packages": true,
+  "comparisons": {
+    "counts": {
+      "DIRECT": 237,
+      "NO_MATCH": 36,
+      "TRANSFER": 122
+    },
+    "duplicate": 2,
+    "features": 395,
+    "max_time_error": 3.552713678800501e-15,
+    "missing": 3,
+    "reverse_identical": true
+  },
+  "benchmark": {
+    "archive_sha256": "4ba737fe62d3c2b8f1990cf03b733c2cb15baa491a56615a30c185fd6dba14ed",
+    "downstream_profile_rows": 13416,
+    "evidence_exclusions": {
+      "MULTI-MSMS_unresolved": 172,
+      "not_eligible": 20294
+    },
+    "evidence_sha256": "96dc192f3da4be6ac4bc3edd505e8d00c3655294a78f643fdc660f826a25a56e",
+    "folds": [
+      {
+        "counts": {
+          "agree": 990,
+          "correct": 8935,
+          "direct": 10481,
+          "disagree": 1,
+          "historical": 1843,
+          "incorrect": 4,
+          "recoverable": 10091,
+          "unverified": 712,
+          "incorrect_recoverable": 2
+        },
+        "held": "QEx2_000088",
+        "states": {
+          "AMBIGUOUS": 56,
+          "COMPETING": 2040,
+          "NO_MATCH": 57815,
+          "TRANSFER": 10642
+        }
+      },
+      {
+        "counts": {
+          "agree": 1039,
+          "correct": 8709,
+          "direct": 10138,
+          "historical": 2085,
+          "incorrect": 5,
+          "recoverable": 9876,
+          "unverified": 769,
+          "incorrect_recoverable": 1
+        },
+        "held": "QEx2_000089",
+        "states": {
+          "AMBIGUOUS": 56,
+          "COMPETING": 2063,
+          "NO_MATCH": 57433,
+          "TRANSFER": 10522
+        }
+      },
+      {
+        "counts": {
+          "agree": 969,
+          "correct": 8999,
+          "direct": 10450,
+          "historical": 1970,
+          "incorrect": 5,
+          "recoverable": 10125,
+          "unverified": 713,
+          "incorrect_recoverable": 2
+        },
+        "held": "QEx2_000097",
+        "states": {
+          "AMBIGUOUS": 59,
+          "COMPETING": 2006,
+          "NO_MATCH": 59230,
+          "TRANSFER": 10686
+        }
+      },
+      {
+        "counts": {
+          "agree": 1069,
+          "correct": 8802,
+          "direct": 10216,
+          "disagree": 2,
+          "historical": 2072,
+          "incorrect": 4,
+          "recoverable": 9957,
+          "unverified": 730,
+          "incorrect_recoverable": 2
+        },
+        "held": "QEx2_000098",
+        "states": {
+          "AMBIGUOUS": 50,
+          "COMPETING": 2070,
+          "NO_MATCH": 58112,
+          "TRANSFER": 10607
+        }
+      },
+      {
+        "counts": {
+          "agree": 965,
+          "correct": 9025,
+          "direct": 10461,
+          "disagree": 1,
+          "historical": 1916,
+          "incorrect": 1,
+          "recoverable": 10101,
+          "unverified": 687,
+          "incorrect_recoverable": 0
+        },
+        "held": "QEx2_000109",
+        "states": {
+          "AMBIGUOUS": 67,
+          "COMPETING": 1927,
+          "NO_MATCH": 59949,
+          "TRANSFER": 10679
+        }
+      },
+      {
+        "counts": {
+          "agree": 914,
+          "correct": 8656,
+          "direct": 10274,
+          "historical": 1932,
+          "incorrect": 1,
+          "recoverable": 9858,
+          "unverified": 746,
+          "incorrect_recoverable": 0
+        },
+        "held": "QEx2_000110",
+        "states": {
+          "AMBIGUOUS": 62,
+          "COMPETING": 1806,
+          "NO_MATCH": 59380,
+          "TRANSFER": 10317
+        }
+      }
+    ],
+    "licensed_execution": false,
+    "peaks_sha256": "352940588a10fbd028456c8d1d59fea1be5afb955d725adb921d5faa83700f8d",
+    "total_peaks": 427634,
+    "totals": {
+      "agree": 5946,
+      "correct": 53126,
+      "direct": 62020,
+      "disagree": 4,
+      "historical": 11818,
+      "incorrect": 20,
+      "recoverable": 60008,
+      "unverified": 4357,
+      "incorrect_recoverable": 7
+    }
+  },
+  "complete": {
+    "runs": [
+      {
+        "run": "QEx2_000088",
+        "sample": "E-R1",
+        "set": "Ratio2",
+        "fraction": "1",
+        "component": "1",
+        "direct": "10481",
+        "transfers": "1699",
+        "unmatched": "57348",
+        "ambiguous": "13",
+        "present": "721",
+        "competing": "291"
+      },
+      {
+        "run": "QEx2_000089",
+        "sample": "D-R1",
+        "set": "Ratio2",
+        "fraction": "1",
+        "component": "1",
+        "direct": "10138",
+        "transfers": "1807",
+        "unmatched": "57086",
+        "ambiguous": "13",
+        "present": "739",
+        "competing": "291"
+      },
+      {
+        "run": "QEx2_000097",
+        "sample": "E-R2",
+        "set": "Ratio2",
+        "fraction": "1",
+        "component": "1",
+        "direct": "10450",
+        "transfers": "1678",
+        "unmatched": "58859",
+        "ambiguous": "16",
+        "present": "711",
+        "competing": "267"
+      },
+      {
+        "run": "QEx2_000098",
+        "sample": "D-R2",
+        "set": "Ratio2",
+        "fraction": "1",
+        "component": "1",
+        "direct": "10216",
+        "transfers": "1799",
+        "unmatched": "57781",
+        "ambiguous": "7",
+        "present": "761",
+        "competing": "275"
+      },
+      {
+        "run": "QEx2_000109",
+        "sample": "E-R3",
+        "set": "Ratio2",
+        "fraction": "1",
+        "component": "1",
+        "direct": "10461",
+        "transfers": "1649",
+        "unmatched": "59540",
+        "ambiguous": "16",
+        "present": "719",
+        "competing": "237"
+      },
+      {
+        "run": "QEx2_000110",
+        "sample": "D-R3",
+        "set": "Ratio2",
+        "fraction": "1",
+        "component": "1",
+        "direct": "10274",
+        "transfers": "1654",
+        "unmatched": "58723",
+        "ambiguous": "20",
+        "present": "678",
+        "competing": "216"
+      }
+    ],
+    "counts": {
+      "direct": 62020,
+      "transfers": 10286,
+      "unmatched": 349337,
+      "ambiguous": 85,
+      "present": 4329,
+      "competing": 1577
+    }
+  },
+  "imports": {
+    "import-cum-fixed": {
+      "rows": 427634,
+      "direct": 62020,
+      "features_sha256": "d8dc02b1f354f49897a0cf3abb84724685ca8ca6e225ce94e9ecc40fd223484a"
+    },
+    "import-public": {
+      "rows": 427634,
+      "direct": 62020,
+      "features_sha256": "d8dc02b1f354f49897a0cf3abb84724685ca8ca6e225ce94e9ecc40fd223484a"
+    },
+    "missing-design": 3,
+    "repeated-design": 2
+  },
+  "scope": "Native transfer on measured features. The public benchmark is independent of P032. Licensed MaxQuant and the full study fit remain pending."
+}

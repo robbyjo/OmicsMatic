@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Match measured features between runs](match-between-runs.md) for the matching step reported in P032. Check held-out recovery, incorrect transfers and unverified assignments. Keep licensed MaxQuant execution pending.
+
 [Fit single and joint carrier likelihoods](wilcox.md#fit-carrier-likelihoods) for R052. Use unselected genes for fitting. Check the CHEK2 threshold difference and the MSH6 effect discrepancy before interpreting the selected public panels.
 
 [Refit a carrier burden after omitting each variant](lovo.md) for R009. Compare participant exclusion with fixed-cohort recoding. Verify callability, carrier overlap and each model's sample count.

@@ -23,7 +23,7 @@ final class MaxLfqCli {
             Use linear intensities, zero for absence. Multiple runs per sample are summed fractions.
             evidence accepts unique-group exports. Duplicate positive intensities within a run are
             summed by default on evidence and rejected by default on quantify.
-            No identification, match-between-runs, FDR filtering or licensed search.
+            Quantify and evidence skip feature matching. See maxlfq match for that step.
             SKIP3. Restore permitted inputs. FAIL2. Check the design, labels and intensities.
             NO_RESULT. Check overlaps. Never compare separate components as one profile.
             Inspect WARNINGS.md, analysis-status.json and docs/literature/maxlfq.md.
@@ -40,11 +40,17 @@ final class MaxLfqCli {
     static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Arrays.asList(args).contains("--help")) {
             out.print(HELP);
+            out.print(MatchRunCli.HELP);
             return 0;
         }
         try {
             String mode = args[0];
-            if (!mode.equals("quantify") && !mode.equals("evidence")) throw new IOException("Choose quantify or evidence");
+            if (mode.equals("match")) {
+                var opts=options(Arrays.copyOfRange(args,1,args.length),MatchRunCli.OPTIONS);
+                return VariantScoreAnalysis.execute("maxlfq",mode,Map.of("out",required(opts,"out")),out,err,
+                        (dir,meta,warnings)->MatchRunCli.run(opts,dir,meta,warnings));
+            }
+            if (!mode.equals("quantify") && !mode.equals("evidence")) throw new IOException("Choose quantify, evidence or match");
             boolean export = mode.equals("evidence");
             Set<String> keys = new HashSet<>(List.of("input","out","normalization","min-ratios",
                     "stabilize","duplicates","msms"));

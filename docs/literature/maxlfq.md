@@ -1,5 +1,7 @@
 # MaxLFQ from peptide measurements
 
+For measured features with missing identities, [align runs and transfer direct identifications](match-between-runs.md) first. Inspect conflicts and the absence of match FDR control. Feed the resulting `measurements.tsv` to `maxlfq quantify`.
+
 Use `maxlfq` for label-free protein abundance profiles when you already have identified peptide species and **linear intensities**. It runs in Java without a MaxQuant installation. For normalized log₂ matrices and the P168 workflow, use the separate [iq implementation](IQ_MAXLFQ_WORKFLOWS.md).
 
 **Licensed MaxQuant execution remains skipped.** This calculation does not identify spectra, control FDR, match features between runs, select allowed modifications, infer groups or assign shared peptides. Check those choices upstream. Keep each output directory new and private.
