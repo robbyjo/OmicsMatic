@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -297,6 +297,10 @@ final class OmicsCatalogCli {
                     + "For P042 Figures 2g and 2i use study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
             case "dplyr" -> "Check the native table subset. For P042 Figures 2g and 2i use "
                     + "study-stats genotype-compare for proportional plots and ranked bins. See genotype-comparison.md.";
+            case "kinship2" -> "Use family-fit --help for autosomal kinship from maternal and paternal IDs. "
+                    + "P173 used twice kinship for the relationship matrix. See docs/literature/family-fit.md.";
+            case "coxme" -> "Use family-fit --help for Gaussian lmekin models and conditional residuals. "
+                    + "Check the age formula in the P173 script and Methods. See docs/literature/family-fit.md.";
             case "ipa" -> "Use ipa --input PATHWAYS.tsv --out NEW for independent analysis of supplied pathway "
                     + "enrichment summary tables only. No QIAGEN software, knowledge base or original enrichment run "
                     + "is included. See docs/literature/ipa.md.";

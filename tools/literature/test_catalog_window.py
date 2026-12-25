@@ -11,6 +11,59 @@ import zipfile
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionFiveTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r5"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r4"
+
+    def test_p173_appends_the_pedigree_and_mixed_model_roles(self):
+        self.assertEqual("20261225-r5", edition_id(self.review))
+        self.assertEqual("20261225-r4", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r4.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r5.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        for name in ("tool-uses.tsv", "implementation-status.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4374, len(uses))
+        self.assertEqual(3959, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P173", "kinship2", "1.9.6"), ("P173", "coxme", "2.2.18.1")],
+                         [(r["paper_id"], r["tool_id"], r["version"]) for r in uses[-2:]])
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1052, len(tools))
+        self.assertEqual(535, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        self.assertEqual(["kinship2", "coxme"], [t["tool_id"] for t in tools[-2:]])
+        for tool in tools[-2:]:
+            self.assertEqual("native-subset-validated", tool["project_status"])
+            self.assertEqual("published", tool["source_publication"])
+            self.assertTrue(tool["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/FamilyFitCli.java"))
+
+    def test_p173_roles_require_the_correct_release_and_evidence(self):
+        kinship, coxme = self.review["additional_uses"]
+        for name in ("source_file", "source_url", "source_sha256"):
+            self.assertEqual(kinship[name], coxme[name])
+        xml = (b"<article><body>" + b"<p/>" * 11 +
+               b"<p>six metabolic traits age, age<sup>2</sup>, sex, and family structure "
+               b"lmekin function coxme package [v.2.2.18.1 random effect kinship matrix kinship2 (v.1.9.6 "
+               b"maternal and paternal identifiers 0.5 parent-offspring or sibling pairs "
+               b"Residuals from the regression models</p></body></article>")
+        for item, other, terms in [(kinship, coxme, (b"1.9.6", b"maternal", b"0.5")),
+                                   (coxme, kinship, (b"2.2.18.1", b"lmekin", b"Residuals"))]:
+            verify_article_anchors(xml, item)
+            for term in terms:
+                changed = xml.replace(term, b"")
+                self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, changed, item)
+                verify_article_anchors(changed, other)
+
+
 class December25RevisionFourTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r4"

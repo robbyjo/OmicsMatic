@@ -1,0 +1,57 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 5,
+  "previous": "20261225-r4",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "90b7a9c99943444bb35766059b6885ced0e0d8beaa47af783621435b7e086589",
+    "implementation-status.tsv": "0033e891485884d80b812fdbbab194ba651475de9e3b1a4507bf9ea8fd94913d",
+    "version-evidence.tsv": "0600938ec9611327b4325681ee1631561491df5d8a89708e8bc97602739a402c",
+    "../public-source-backlog-20261225-r4.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "kinship2",
+      "tool": "kinship2",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/FamilyFitCli.java"
+    },
+    {
+      "tool_id": "coxme",
+      "tool": "coxme",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/FamilyFitCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P173",
+      "tool_id": "kinship2",
+      "version": "1.9.6",
+      "use": "Constructed the pedigree kinship matrix from maternal and paternal identifiers to model family relatedness in Generation Scotland.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / EWASs of six metabolic traits in GS / body paragraph 12",
+      "source_file": "P173.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739919.1/PMC11739919.1.xml",
+      "source_sha256": "fa145d3b344b684c588ec8af03d8ed38bd3053adf797835566d0301559449c24"
+    },
+    {
+      "paper_id": "P173",
+      "tool_id": "coxme",
+      "version": "2.2.18.1",
+      "use": "Fitted lmekin mixed models for six metabolic traits in Generation Scotland, adjusting for age, sex and family relatedness before using residuals in epigenome-wide association tests.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / EWASs of six metabolic traits in GS / body paragraph 12",
+      "source_file": "P173.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739919.1/PMC11739919.1.xml",
+      "source_sha256": "fa145d3b344b684c588ec8af03d8ed38bd3053adf797835566d0301559449c24"
+    }
+  ]
+}

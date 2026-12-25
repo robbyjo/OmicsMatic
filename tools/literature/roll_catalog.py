@@ -221,6 +221,11 @@ def verify_p032_scripts(data):
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("P173", "kinship2"): {12: ("kinship matrix", "kinship2 (v.1.9.6", "maternal and paternal identifiers",
+                                "0.5", "parent-offspring or sibling pairs")},
+    ("P173", "coxme"): {12: ("six metabolic traits", "age, age2, sex, and family structure",
+                             "lmekin function", "coxme package [v.2.2.18.1", "random effect",
+                             "Residuals from the regression models")},
     ("P014", "ipa"): {74: ("IPA (QIAGEN)", "mammalian endogenous metabolites", "canonical pathways",
                            "biological functions and gene networks", "mouse, rat, and human")},
     ("P215", "ipa"): {26: ("Ingenuity-Pathway Analysis Suite", "IPA"),
@@ -642,7 +647,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r4")
+    parser.add_argument("--edition", default="20261225-r5")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")

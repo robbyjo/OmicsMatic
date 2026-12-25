@@ -1,0 +1,211 @@
+{
+  "studies": [
+    "P173"
+  ],
+  "doi": "10.1016/j.ajhg.2024.11.012",
+  "author_script": "https://raw.githubusercontent.com/marioni-group/Metabolic_trait/bc694f9d813a461791debf852a8978178430ceb3/01_EWAS/01_Phenotype_investigation.R",
+  "author_script_sha256": "c533e1803cd99b0982f592f2bb802c05824a478e45d283734a6eb1def598c913",
+  "original_study_refitted": false,
+  "comparisons": {
+    "archives": {
+      "coxme_2.2-18.1.tar.gz": "aef691d74ee75095c43d7b6ab27e01641382cfb349a8eefad972c745ac0531f5",
+      "kinship2_1.9.6.tar.gz": "0150bd5974c2a19885f6ff2e99f3c1f6361054a0910dcfc9dd26a8e0cd73bbf6"
+    },
+    "controls": {
+      "exclude.tsv": "18e6092fcd8f1e85ab0e575b2593fd07124de79496d588a0950f11d8ffb1a2d2",
+      "fits.tsv": "5e42faf5232f36ac23dc083f16fc7ac9ca41dfd38a83a27f4222dc138ef06c92",
+      "kinship.tsv": "971a4d2d83799ed34f022593e2cc5092308433ab23260fc2ee8583c80a5be535",
+      "pedigree.tsv": "7b6e37d7e418369a88d4d66709225ecf25f5ce771c7add073d033d9a8348f450",
+      "phenotypes.tsv": "50bec4494028c72e8d121bf10b827fad21b14e9c81b3cdc12a990d85521a1d4b",
+      "residuals.tsv": "f00056f2e08f74cdf7a35d7c2e6ff7422ccaa49929e126529616d28b917e14f1"
+    },
+    "limits": {
+      "BFGS": {
+        "estimate": 0.0005,
+        "loglik": 1e-05,
+        "random": 0.002,
+        "residual": 0.002,
+        "se": 5e-05,
+        "variance": 0.0005,
+        "z": 0.002
+      },
+      "Brent": {
+        "estimate": 1e-06,
+        "loglik": 1e-08,
+        "random": 2e-06,
+        "residual": 2e-06,
+        "se": 1e-06,
+        "variance": 2e-06,
+        "z": 2e-06
+      }
+    },
+    "native_fits": 12,
+    "ordered_kinship_pairs": 2088,
+    "pedigree_members": 312,
+    "phenotyped": 264,
+    "r_fits": 24,
+    "reference_sha256": "047b7c02377a41b8b3199bd33b8a50700829637ec5c518ba1cfee12be0c4705a",
+    "reports": {
+      "ML": {
+        "estimates": 18,
+        "max_abs_difference": {
+          "BFGS": {
+            "estimate": 3.4961686967704964e-07,
+            "loglik": 2.4660096187290037e-09,
+            "random": 2.4195028557549847e-05,
+            "residual": 2.4016787259162342e-05,
+            "se": 6.178984579552349e-08,
+            "variance": 6.4920807378299195e-06,
+            "z": 2.6507114404550336e-05
+          },
+          "Brent": {
+            "estimate": 3.0220768110211793e-09,
+            "loglik": 2.2737367544323206e-13,
+            "random": 3.292236456786668e-07,
+            "residual": 3.299348776408806e-07,
+            "se": 4.707968459527478e-10,
+            "variance": 2.553379738756689e-07,
+            "z": 1.3149814437340979e-07
+          }
+        },
+        "output_sha256": {
+          "Glucose_res.phen": "2f744e7dfa7def0fb775653b390430cbcfce4d1123ed22f673be622240645a68",
+          "HDL_cholesterol_res.phen": "96aea9318738c6c6df0137709dea8f3a4ce3f9ef7adf8f556d0959d13198e451",
+          "Total_cholesterol_res.phen": "e83eb8fd45a106b8e299e2ac8c6ec00ed26772e9c0d287aefe3b6d6bb8c37e98",
+          "bmi_res.phen": "840fb6ecc03ad24d0af86acddefb1311b7448faa61b0d28f1147a363147db017",
+          "body_fat_res.phen": "661076262b50b299c31870bd34d925d8b311372ec43574d492de1fb210eac5c7",
+          "coefficients.tsv": "30d1737f4b5cbaa4cad6963a11a17743eb7b62b483b1662b4e74e3969295ab45",
+          "kinship.tsv": "d6cede206c1ae8f21b9305bbbbb5b03f52495b24fb52ddf8a36896ecffcfbd2b",
+          "residuals.tsv": "7809cb0c1be21e505ee7d2c2906c807e633fedf3b474725813c7ed60ea1aa595",
+          "screening.tsv": "ad944a90a0c9d41df1604d9b80f3622209465afe4bcc269ea487f575e72342a4",
+          "summary.tsv": "1574c77dc357d5f41e067c0b462bb6d13468d02d8d307e924bcf8ffd580f6f4e",
+          "whr_res.phen": "b7e811138967fefabab303a7471dfd926749c06678f0c2c6fe58d747bc34566c"
+        },
+        "residuals": 1542,
+        "retained": {
+          "Glucose": 262,
+          "HDL_cholesterol": 262,
+          "Total_cholesterol": 262,
+          "bmi": 252,
+          "body_fat": 252,
+          "whr": 252
+        }
+      },
+      "REML": {
+        "estimates": 24,
+        "max_abs_difference": {
+          "BFGS": {
+            "estimate": 0.00026665951135163013,
+            "loglik": 4.010861800907151e-06,
+            "random": 0.0010702268227495981,
+            "residual": 0.001080408125296306,
+            "se": 1.967786945322736e-05,
+            "variance": 0.00030806347943135304,
+            "z": 0.0010911137291107487
+          },
+          "Brent": {
+            "estimate": 1.3058561787460121e-08,
+            "loglik": 4.547473508864641e-13,
+            "random": 3.0571744424889857e-07,
+            "residual": 3.0628265434984314e-07,
+            "se": 2.6412640963258127e-09,
+            "variance": 2.4082964955596253e-07,
+            "z": 7.12450267670306e-08
+          }
+        },
+        "output_sha256": {
+          "Glucose_res.phen": "72ed8c10a05bf8c8117d86866e8c7afb12bab3f2c68fc4936db94bcf312d7bc2",
+          "HDL_cholesterol_res.phen": "2491b5ba9503b775a25e27de26ca4884718a9a0e6ef88d2435c9c91a3a3563ec",
+          "Total_cholesterol_res.phen": "98be8d5bd4da68d118df1c8e70c857fcb8fc18f5ce142113f98f1ef0adf9c439",
+          "bmi_res.phen": "e0f61089c59059b2bc6249747acdd7058ef704d38a9d27b12af9e7dd7abdbc51",
+          "body_fat_res.phen": "32b0e5f779f89a18c42fe2797be08c9ccedcd68adbdeb7a8d549b4e350a386eb",
+          "coefficients.tsv": "07cfd1cf2b53dbe83877e6acc7ec865d0e766f3263bf369895459d2342375caa",
+          "kinship.tsv": "d6cede206c1ae8f21b9305bbbbb5b03f52495b24fb52ddf8a36896ecffcfbd2b",
+          "residuals.tsv": "74fb938aa0f62f61b5104e93827f9c57657cbe3d037593047df8e7e92fe2b8e9",
+          "screening.tsv": "ad944a90a0c9d41df1604d9b80f3622209465afe4bcc269ea487f575e72342a4",
+          "summary.tsv": "6aff5aac36c667e6c1fddd7dbd09af7fe25d2ca41695689c15326e9a6667b01b",
+          "whr_res.phen": "0a7dc0fc402ce1ca0a20f39f8f5aa7d44eaa913e9be7b64504dadb499ae00864"
+        },
+        "residuals": 1542,
+        "retained": {
+          "Glucose": 262,
+          "HDL_cholesterol": 262,
+          "Total_cholesterol": 262,
+          "bmi": 252,
+          "body_fat": 252,
+          "whr": 252
+        }
+      }
+    },
+    "status": "PASS",
+    "synthetic_families": 48
+  },
+  "reported_counts": {
+    "url": "https://zenodo.org/api/records/13998835/files/hannah_smith_metabolic_traits.zip/content",
+    "publisher_checksum": "md5:08cfe61bbbbd5fc9d3148a5158f243c0",
+    "publisher_size": 426161992,
+    "whole_archive_verified": false,
+    "rows_checked": 592,
+    "summaries": {
+      "Glucose": {
+        "member": "Hannah_Smith_Glucose_OSCA_EWAS.csv",
+        "range_inclusive": "0-4095",
+        "prefix_sha256": "d58cd9f2c14fd94e165c44efa12d24391943e0e45cc3c300d2af94211476d1cc",
+        "complete_rows": 99,
+        "reported_n": 17908
+      },
+      "HDL_cholesterol": {
+        "member": "Hannah_Smith_HDL_cholesterol_OSCA_EWAS.csv",
+        "range_inclusive": "70720397-70724492",
+        "prefix_sha256": "8f95f5f3577778154c842cc850f0bc9a8bbb21a36822ce435b4f209805bc8e6b",
+        "complete_rows": 99,
+        "reported_n": 18225
+      },
+      "Total_cholesterol": {
+        "member": "Hannah_Smith_Total_cholesterol_OSCA_EWAS.csv",
+        "range_inclusive": "141896707-141900802",
+        "prefix_sha256": "c97ee44325f7d47f00955ad143b139d9dce7d8eb7a8988a6380cb404d9be06cc",
+        "complete_rows": 99,
+        "reported_n": 18270
+      },
+      "bmi": {
+        "member": "Hannah_Smith_bmi_OSCA_EWAS.csv",
+        "range_inclusive": "212732376-212736471",
+        "prefix_sha256": "3c2b4bf26f9476e09bc9eff3c7f085ca1890e43ac0f05729fe8c72ec728b39ad",
+        "complete_rows": 98,
+        "reported_n": 17304
+      },
+      "body_fat": {
+        "member": "Hannah_Smith_body_fat_OSCA_EWAS.csv",
+        "range_inclusive": "284031523-284035618",
+        "prefix_sha256": "1babe9bdeee2333f07006c191a115071ecee9fbfb7ad464e28beed2638461915",
+        "complete_rows": 98,
+        "reported_n": 17304
+      },
+      "whr": {
+        "member": "Hannah_Smith_whr_OSCA_EWAS.csv",
+        "range_inclusive": "355098394-355102489",
+        "prefix_sha256": "e24312bef1309cf160a29279413dac8b81fdb11361f38c2963180f546605a565",
+        "complete_rows": 99,
+        "reported_n": 17304
+      }
+    }
+  },
+  "tests_per_package": 698,
+  "python_tests_per_checkout": 78,
+  "matched_between_packages": true,
+  "jars": {
+    "public": "968fabadcd3ae5293ede3d130f9f2e36816d4f80c0e034eed9e6fa5dd1e8c27b",
+    "cumulative": "50a6cc55f92e5c253601b783f9153d205e3dc1fcfc94e482ef13df9934bb7e5e"
+  },
+  "verifier_sha256": "8e5cf1d440c6b64ee7c216b1f2ea76425e5cff99aaa0d7fcc8660cc10c922e1c",
+  "public_check_sha256": "b7fcbb05a167462d7b681c6281385108f7c8752f7aa004ca285e58fa3fa70297",
+  "runtime": [
+    "R version 4.6.1 (2026-06-24 ucrt)",
+    "Matrix 1.7.5",
+    "bdsmatrix 1.3.7",
+    "survival 3.8.6",
+    "nlme 3.1.169"
+  ],
+  "scope": "Synthetic autosomal pedigrees and family-adjusted Gaussian traits using the original CRAN R functions. Source ML formula and quadratic REML sensitivity. Public sample-count checks only. No participant data or EWAS replication."
+}
