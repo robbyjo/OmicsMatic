@@ -572,6 +572,9 @@ final class OmicsCatalogCli {
             case "twosamplemr" -> "Use twosamplemr-tools --help for qualified original workflows. "
                     + "For R053 use study-stats mr-replication on prepared instruments or the workbook. "
                     + "Check the stage-specific allele choices in mr-replication.md.";
+            case "gcta" -> "For additive LD scores use gcta-tools --request with engine native and LD_SCORE "
+                    + "or LD_SCORE_REGION. Check ancestry, window and adjustment in docs/literature/gcta-ld-score.md. "
+                    + "Use gcta-tools --help for PCA, GRM, COJO and models requiring an original runtime.";
             case "coloc" -> "For multiple signals use coloc-signals --method susie --engine native with signed LD. "
                     + "See docs/literature/coloc-susie.md. For P097 use coloc-signals mspa with all five hypotheses and peptide detection counts. "
                     + "See docs/literature/coloc-mspa.md for the published workbook and separate replication rule. "

@@ -1,5 +1,7 @@
 # Principal components from a GCTA relationship matrix
 
+For per-marker or regional LD from a genotype panel, use the [native GCTA LD workflow](gcta-ld-score.md).
+
 Use `gcta-tools` with `model: PCA` and `engine: native` for principal component analysis of one prepared genetic relationship matrix (GRM). The Java path requires no GCTA installation. [GCTA 1.94.1 source](https://github.com/JianYang-Lab/GCTA/blob/6da64e9d8be838d01c34efb974e69c72e861f4c2/main/grm.cpp#L669-L697) and [PCA documentation](https://yanglab.westlake.edu.cn/software/gcta/static/gcta_doc_latest.pdf#page=94)
 
 **Check the GRM, sample order and population before fitting.** Reassigning a row to the wrong person can yield an apparently valid eigensystem. Verify marker selection, relatedness exclusions, allele frequencies and missing-data conventions when constructing the GRM. The PCA command takes the matrix as supplied.

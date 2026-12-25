@@ -154,6 +154,7 @@ final class GctaWorkflowRuntime {
     }
 
     private static void nativeRun(Path root,Map<String,Object> r,GctaWorkflowFiles.Prepared prepared,Map<String,Object> manifest) throws Exception {
+        if(text(r,"model").startsWith("LD_SCORE")){GctaNativeLd.run(root,r,prepared,manifest);return;}
         if(text(r,"model").equals("PCA")){GctaNativePca.run(root,r,prepared,manifest);return;}
         if(text(r,"model").equals("SPARSE_GRM")){nativeSparse(root,r,prepared,manifest);return;}
         long pairs=GctaWorkflowFiles.pairs(prepared.samples().size());

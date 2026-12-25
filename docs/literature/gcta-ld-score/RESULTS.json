@@ -1,0 +1,359 @@
+{
+  "precision_warning": "The prior original adapter rejected the raw file with 40 printed max_rsq values of 1.00001. Both revised adapters accepted that same file with a visible warning. Its SHA-256 matched direct GCTA. Keep the original precision caveat when interpreting perfect LD.",
+  "profile": "GCTA-1.94.1",
+  "scope": "Additive native marker and regional LD on prepared autosomal PLINK genotypes. No study refit. Archived Linux and Windows controls plus new Windows fits.",
+  "comparison": "Exact IDs, coordinates, order and counts. Absolute numeric differences at most 1e-5 times max(1, absolute original). Native VERIFY repeated for each fit. Full scores retain more precision than the upstream export.",
+  "per_package": {
+    "archived_runs": 8,
+    "additional_windows_edge_runs": 4,
+    "public_panel": 1,
+    "marker_rows": 41262
+  },
+  "eur_panel": [
+    {
+      "path": "toy/g1000_eur_hm3_chr21to22.bim",
+      "bytes": 975101,
+      "sha256": "b2564d3c70220d4050820c94b9b1b0f3426047d2c0ced1ad9c9d5afebc83fb46",
+      "source": "https://raw.githubusercontent.com/precimed/gsa-mixer/ab28c098d5394b1c95c0f3494915da4e825e0d3e/precimed/mixer-test/data/g1000_eur_hm3_chr21to22.bim"
+    },
+    {
+      "path": "toy/g1000_eur_hm3_chr21to22.bed",
+      "bytes": 4404711,
+      "sha256": "318d3e26736d9e4672cdbcfeeb22386137db0217f7686ce3cee576109e9cd0ed",
+      "source": "https://raw.githubusercontent.com/precimed/gsa-mixer/ab28c098d5394b1c95c0f3494915da4e825e0d3e/precimed/mixer-test/data/g1000_eur_hm3_chr21to22.bed"
+    },
+    {
+      "path": "toy/g1000_eur_hm3_chr21to22.fam",
+      "bytes": 12575,
+      "sha256": "79dee21226fd04b5a889cbbeacd08079e1740e7d63b0a4dea115527e8fea4dae",
+      "source": "https://raw.githubusercontent.com/precimed/gsa-mixer/ab28c098d5394b1c95c0f3494915da4e825e0d3e/precimed/mixer-test/data/g1000_eur_hm3_chr21to22.fam"
+    }
+  ],
+  "eur_comparison": {
+    "max_absolute_error_over_max_of_one_and_absolute_original_score": 6.3108584675257426e-06,
+    "upstream_max_rsq_above_one": 40,
+    "max_original_max_rsq": 1.00001,
+    "max_native_max_rsq": 1.0
+  },
+  "upstream": {
+    "url": "https://raw.githubusercontent.com/jianyangqt/gcta/6da64e9d8be838d01c34efb974e69c72e861f4c2/main/",
+    "sha256": {
+      "ld.cpp": "58a53e1d1d14d196e5ac2f785ce124802eea8118bab22f0ba609c9b9c2201907",
+      "option.cpp": "70ec9dcbd4303b66634aeace98ae77672373805d82552f5c12e62e59c731c94c",
+      "data.cpp": "5fadbfe7f13c98581e63a081bb446c5105aebe089cda9bab5cde38d720a8bbb6",
+      "gcta.h": "9b2c8657b55c76c11c73d23a5ea5822662fdc4a28016052ad26c4bd5372d035a"
+    },
+    "windows_archive": "https://yanglab.westlake.edu.cn/software/gcta/bin/gcta-1.94.1-Win-x86_64.zip",
+    "archive_sha256": "a0a9db460e5476a3f1e2c036ae16508eca248177f071c34493eadc9afe0673ef",
+    "windows_runtime": {
+      "gcta64.exe": "2529bccb2f685332f115726c3cb2bf8cab91f12ae3344a991e3a52d751bdb07e",
+      "libomp.dll": "ee9ce7570217bbccf87d569eb06e71fe9ec246899d2b2fe4fd918215e29e1c79"
+    },
+    "captures_sha256": "1e0a42aaa913df376ed20ff1e6b62cab3d88eaa076c7ca35d9a34cd822e97360"
+  },
+  "independent_checks": {
+    "edge-False-0": {
+      "max_absolute_errors": {
+        "MAF": 4.6153846156027356e-07,
+        "ldscore": 5.022052743219874e-06,
+        "max_rsq": 4.7378063203207255e-07,
+        "mean_rsq": 3.07935985655039e-07
+      },
+      "metrics": {
+        "cross_chromosome_regions": 0,
+        "mean_segment_markers": 0,
+        "missing_calls": 23,
+        "near_cutoff_pairs": 0,
+        "negative_means": 3,
+        "region_bp": 0,
+        "visited_pairs": 144,
+        "window_bp": 15500,
+        "without_neighbors": 0,
+        "zero_norm_markers": 2
+      },
+      "native_sha256": "d5e6b25dd734d960c550ead868d9a73841fcf4f1077a6a993b0bd9f4749a4433",
+      "negative_means": 3,
+      "reference_sha256": "0b3bf28ba81b6fe19bd5c1b859f43410adeece61d95905ce241efd8e097a4314",
+      "rows": 40,
+      "settings": {
+        "adjusted": true,
+        "cutoff": 0,
+        "regional": false,
+        "window_kb": 15.5
+      }
+    },
+    "edge-False-0.17": {
+      "max_absolute_errors": {
+        "MAF": 4.6153846156027356e-07,
+        "ldscore": 5.046913840178746e-06,
+        "max_rsq": 4.7378063203207255e-07,
+        "mean_rsq": 5.165814486729481e-07
+      },
+      "metrics": {
+        "cross_chromosome_regions": 0,
+        "mean_segment_markers": 0,
+        "missing_calls": 23,
+        "near_cutoff_pairs": 0,
+        "negative_means": 0,
+        "region_bp": 0,
+        "visited_pairs": 144,
+        "window_bp": 15500,
+        "without_neighbors": 3,
+        "zero_norm_markers": 2
+      },
+      "native_sha256": "5b04cca107d0cb28b796cacb8b1f04e51bac6910c55b78f917a1f4f220c6aa52",
+      "negative_means": 0,
+      "reference_sha256": "01ac04370256a0c83962cc899ace3a17e488764a574f4abee03e463b5fbd9b91",
+      "rows": 40,
+      "settings": {
+        "adjusted": true,
+        "cutoff": 0.17,
+        "regional": false,
+        "window_kb": 15.5
+      }
+    },
+    "edge-True-0": {
+      "max_absolute_errors": {
+        "freq": 4.6153846156027356e-07,
+        "ldscore_SNP": 5.025100707989338e-06,
+        "ldscore_region": 4.1732958742102255e-06,
+        "max_rsq": 4.7378063203207255e-07,
+        "mean_rsq": 3.14539909368472e-07
+      },
+      "metrics": {
+        "cross_chromosome_regions": 0,
+        "mean_segment_markers": 20,
+        "missing_calls": 23,
+        "near_cutoff_pairs": 0,
+        "negative_means": 3,
+        "region_bp": 200000,
+        "visited_pairs": 144,
+        "window_bp": 15500,
+        "without_neighbors": 0,
+        "zero_norm_markers": 2
+      },
+      "native_sha256": "27f9cccefa24a4be49bcf8a3b56ce49219bc262987f5cd36cb7b69de3c798714",
+      "negative_means": 3,
+      "reference_sha256": "54fa1a07e6663223cf70d9487098982067b61bc40ae648f9b61267556f6905c4",
+      "rows": 40,
+      "settings": {
+        "adjusted": true,
+        "cutoff": 0,
+        "regional": true,
+        "window_kb": 15.5
+      }
+    },
+    "edge-True-0.17": {
+      "max_absolute_errors": {
+        "freq": 4.6153846156027356e-07,
+        "ldscore_SNP": 4.931411742958858e-06,
+        "ldscore_region": 3.68579262177704e-06,
+        "max_rsq": 4.7378063203207255e-07,
+        "mean_rsq": 5.138721466124707e-07
+      },
+      "metrics": {
+        "cross_chromosome_regions": 0,
+        "mean_segment_markers": 20,
+        "missing_calls": 23,
+        "near_cutoff_pairs": 0,
+        "negative_means": 0,
+        "region_bp": 200000,
+        "visited_pairs": 144,
+        "window_bp": 15500,
+        "without_neighbors": 3,
+        "zero_norm_markers": 2
+      },
+      "native_sha256": "5dc02c045d54fbba871c34d3d6a65e8180f896e3b60862fab31ae889a39a6c79",
+      "negative_means": 0,
+      "reference_sha256": "bad5a10677cd5bb08c9e4d50f42deb61c53bded001031dae856dd5e8a8ad25e0",
+      "rows": 40,
+      "settings": {
+        "adjusted": true,
+        "cutoff": 0.17,
+        "regional": true,
+        "window_kb": 15.5
+      }
+    },
+    "eur21-22": {
+      "max_absolute_errors": {
+        "MAF": 4.990059642162592e-07,
+        "ldscore": 0.0004955056446078743,
+        "max_rsq": 1.0000000000065512e-05,
+        "mean_rsq": 6.344206766872862e-07
+      },
+      "metrics": {
+        "cross_chromosome_regions": 0,
+        "mean_segment_markers": 0,
+        "missing_calls": 0,
+        "near_cutoff_pairs": 0,
+        "negative_means": 45,
+        "region_bp": 0,
+        "visited_pairs": 14409105,
+        "window_bp": 1000000,
+        "without_neighbors": 1,
+        "zero_norm_markers": 0
+      },
+      "native_sha256": "d283b9fefe4752bf6b4e84d7c132ed2db175fbf2d5bf9e51994245d1f4cc80bb",
+      "negative_means": 45,
+      "original_adapter": {
+        "preserved_bytes": true,
+        "verified": true,
+        "warned_rows": 40
+      },
+      "reference_sha256": "d4597fb374216ef93459e68be980ed1ca1fe16c6ff67f9b4aed80150ef840cbc",
+      "rows": 34958,
+      "settings": {
+        "adjusted": true,
+        "cutoff": 0,
+        "regional": false,
+        "window_kb": 1000
+      }
+    },
+    "linux21/ld-False-False": {
+      "max_absolute_errors": {
+        "MAF": 5.000000000143778e-07,
+        "ldscore": 5.6963454140301906e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 5.696345413939985e-08
+      },
+      "native_sha256": "8562f34e41ff57b773aa0d97700e5cecb7381a93c3688a145dde9540646c0ec0",
+      "negative_means": 0,
+      "reference_sha256": "d1284ec83320e26ce684be0009582bf4c9e6a58d671fcd19ea2bf3addc77c1d9",
+      "rows": 768
+    },
+    "linux21/ld-False-True": {
+      "max_absolute_errors": {
+        "MAF": 5.000000000143778e-07,
+        "ldscore": 5.2860817625344225e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 1.8842209155781053e-08
+      },
+      "native_sha256": "00769925c4047c8e16eb20c6fd7fe906f2c3b4a7c5b7bf40dd6122465c7aac82",
+      "negative_means": 423,
+      "reference_sha256": "ace468fbac656411345b3d64bd7247727b6a6602baa6b0071378afac6451583c",
+      "rows": 768
+    },
+    "linux21/ld-True-False": {
+      "max_absolute_errors": {
+        "freq": 5.000000000143778e-07,
+        "ldscore_SNP": 5.747604370220927e-06,
+        "ldscore_region": 4.721593856560347e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 5.7252526284093386e-08
+      },
+      "native_sha256": "608ae8b099e5668a01937956b01b0a9a147c8b0d4bcf29f3cc149fc53608c0c8",
+      "negative_means": 0,
+      "reference_sha256": "a6450b502ff06ff5c32b517607d9aee3ebcee0c96c4a14db8b5c36fff630ace1",
+      "rows": 768
+    },
+    "linux21/ld-True-True": {
+      "max_absolute_errors": {
+        "freq": 5.000000000143778e-07,
+        "ldscore_SNP": 5.270767212017802e-06,
+        "ldscore_region": 4.936242103514843e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 1.8828897475897666e-08
+      },
+      "native_sha256": "69b074e5e3eb1857284ccb9bf915e11d8463686e8cdb83c82de267287dafa554",
+      "negative_means": 423,
+      "reference_sha256": "537abbccf39b183345776fd4704e2d615782f56e175310ae4021ee2f09bb3fe2",
+      "rows": 768
+    },
+    "windows21/ld-False-False": {
+      "max_absolute_errors": {
+        "MAF": 5.000000000143778e-07,
+        "ldscore": 5.6963454140301906e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 5.696345413939985e-08
+      },
+      "native_sha256": "8562f34e41ff57b773aa0d97700e5cecb7381a93c3688a145dde9540646c0ec0",
+      "negative_means": 0,
+      "reference_sha256": "cf53c8f20290e537c5dbbe5023d4031c8933f2dd29ac64542f47232509c2fee7",
+      "rows": 768
+    },
+    "windows21/ld-False-True": {
+      "max_absolute_errors": {
+        "MAF": 5.000000000143778e-07,
+        "ldscore": 5.2860817625344225e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 1.8842209155781053e-08
+      },
+      "native_sha256": "00769925c4047c8e16eb20c6fd7fe906f2c3b4a7c5b7bf40dd6122465c7aac82",
+      "negative_means": 423,
+      "reference_sha256": "6086cb81b8a2bb2c08af2b353fa95d472711ee90d846a212af8d8bb8281383fb",
+      "rows": 768
+    },
+    "windows21/ld-True-False": {
+      "max_absolute_errors": {
+        "freq": 5.000000000143778e-07,
+        "ldscore_SNP": 5.747604370220927e-06,
+        "ldscore_region": 4.721593856560347e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 5.7252526284093386e-08
+      },
+      "native_sha256": "608ae8b099e5668a01937956b01b0a9a147c8b0d4bcf29f3cc149fc53608c0c8",
+      "negative_means": 0,
+      "reference_sha256": "f2e4356beed05d591a35c6c0a7df08d604900e482061aefdd20ab6838b1e966e",
+      "rows": 768
+    },
+    "windows21/ld-True-True": {
+      "max_absolute_errors": {
+        "freq": 5.000000000143778e-07,
+        "ldscore_SNP": 5.270767212017802e-06,
+        "ldscore_region": 4.936242103514843e-06,
+        "max_rsq": 2.011867523243893e-06,
+        "mean_rsq": 1.8828897475897666e-08
+      },
+      "native_sha256": "69b074e5e3eb1857284ccb9bf915e11d8463686e8cdb83c82de267287dafa554",
+      "negative_means": 423,
+      "reference_sha256": "dcedad8b8ccab5c3eac7f6c05bb10537b6978fd1d466cf70692f4eb568657e61",
+      "rows": 768
+    }
+  },
+  "tests_per_package": 572,
+  "suites": 19,
+  "jars": {
+    "public": "854d9cedf98a773b09a2b9d8f39d7d1c8d1e9668a9354d2dd89a75543555020e",
+    "cumulative": "8de61084857dabba4510dcf40f25ea118473125a3c59fad7893b655a526c4429"
+  },
+  "matched_between_packages": true,
+  "checker_sha256": "a3f18e99c243a346ec0b45d1c5289c6c53c8021be01075a63e7aef6e386bfbd7",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "f48f15a05d3148f43a4592a89c0bd9b307db557d7cdc3fa7cb8ee6ae39ff6d27",
+    "src/main/java/org/jlinalg/cli/GctaWorkflowCli.java": "3f589e1d5f08f25cb5500567c03121f0a6cea881add0ff1fc5535cc9cd428df4",
+    "src/main/java/org/jlinalg/cli/GctaWorkflowRuntime.java": "1abcbd70a785c062fc14fe25e649b5790f23ee7c3cffe16e7286bc2feaf1e6c0",
+    "src/main/java/org/jlinalg/cli/GctaWorkflowAudit.java": "eb5f685e56f61166291ed002e9ddedff9733b06c58abdf36e88680116a310e81",
+    "src/main/java/org/jlinalg/cli/GctaWorkflowContracts.java": "d7375127ee3d55ef6956f79113846c63cc8a667096759d0360d3d84b10bef5df",
+    "src/main/java/org/jlinalg/cli/GctaNativeLd.java": "32542a80cb300143971438a61fd23400b9404ed4d23c10f002c743c114863fa1",
+    "src/main/java/org/jlinalg/genetics/GctaLdScores.java": "ec394d84c929cbae77c4828e7f1c557b48236e2847b7a39d64af12f766720739",
+    "src/test/java/org/jlinalg/cli/GctaNativeLdTest.java": "f5e8c789e25bd8d255bf92b3624165a7ae94ad1cdd6bb85515cbdae6eceb3bbb",
+    "tools/literature/gcta_ld_score/compare.py": "a3f18e99c243a346ec0b45d1c5289c6c53c8021be01075a63e7aef6e386bfbd7",
+    "src/main/java/org/jlinalg/cli/GctaWorkflowFiles.java": "4d8a3f53cf1deef10976ead02b282cf761d9c92e57249310911824854b23c9a0"
+  },
+  "studies": [
+    {
+      "paper_id": "P245",
+      "doi": "10.1016/j.ajhg.2024.05.015",
+      "pmcid": "PMC11267529",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11267529.1/PMC11267529.1.xml",
+      "sha256": "bc6c7eacdaae4b209f162b1cb2204207d34192fe1148ebc120efb7b7a391e76a",
+      "body_paragraph_1_based": {
+        "index": 23,
+        "sha256": "25817831195d9e3956ad1dfbab300db2518c43509de7714073ae367f1af6d4b1"
+      },
+      "role": "UK Biobank in-sample LD quartiles crossed with two MAF bins. Exact scoring flags unconfirmed."
+    },
+    {
+      "paper_id": "R023",
+      "doi": "10.1038/s41586-026-11039-9",
+      "pmcid": "PMC7619614",
+      "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7619614.1/PMC7619614.1.xml",
+      "sha256": "8500a61fdf74352604dc1aee15e49fbe567305f6281aece6449677779bcd0605",
+      "body_paragraph_1_based": {
+        "index": 47,
+        "sha256": "632d4595b57fec17866c4a09c0f2a0e5462e782d67455baf6b510840a0474a57"
+      },
+      "role": "Selection analysis. 503 European 1000 Genomes samples, --ld-score --ld-score-adj and 1000 kb. Exact study variant panel unconfirmed."
+    }
+  ]
+}

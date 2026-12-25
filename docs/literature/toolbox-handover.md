@@ -36,6 +36,8 @@
 
 [Rank single-cell markers in Java](scanpy-wilcoxon.md) with `scanpy-tools wilcoxon`. Use the intended expression layer and check the tie, group size and donor replication warnings.
 
+[Calculate GCTA LD scores from PLINK hard calls](gcta-ld-score.md) with `gcta-tools`. Use the correct population, window and sample-size adjustment. Check regional results for chromosome boundaries.
+
 [Calculate GCTA principal components from a relationship matrix](gcta-pca.md) with `gcta-tools`. Review the sample order, negative eigenvalues and tied components before interpreting the coordinates.
 
 [Compare paired protein abundances in Java](msstats/repeated.md) with `msstats compare-native`. Check subject IDs across conditions. Inspect `competingZero` in `results/models.tsv` before interpreting adjusted P values.

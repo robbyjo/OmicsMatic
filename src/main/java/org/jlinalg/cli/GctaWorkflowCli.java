@@ -23,7 +23,7 @@ public final class GctaWorkflowCli {
             return GctaCojoCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         try {
             if(args.length==1&&args[0].equals("--help")) {
-                out.println(GctaCojoCli.HELP + "GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion/PCA or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. Native PCA uses one prepared GRM and returns all signed eigenvalues. See docs/literature/gcta-pca.md. FASTGWA_MLM and FASTGWA_LINEAR require an explicit maf and quantitative phenotype. See docs/literature/fastgwa-quantitative.md. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
+                out.println(GctaCojoCli.HELP + "GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion/PCA/LD_SCORE/LD_SCORE_REGION (docs/literature/gcta-ld-score.md) or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. Native PCA uses one prepared GRM and returns all signed eigenvalues. See docs/literature/gcta-pca.md. FASTGWA_MLM and FASTGWA_LINEAR require an explicit maf and quantitative phenotype. See docs/literature/fastgwa-quantitative.md. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
             }
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));out.println("Verified saved GCTA capture. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");
@@ -174,7 +174,7 @@ public final class GctaWorkflowCli {
         var state=new LinkedHashMap<String,Object>();state.put("schema_version",1);state.put("status",status);state.put("results_admitted",admitted);state.put("result_kind",kind);state.put("required_action",ACTION);if(error!=null)state.put("error",error);return state;
     }
     private static String warnings(Path root,String status,String error) {
-        String precision="",mtcojo="",quantitative="",pca="";
+        String precision="",mtcojo="",quantitative="",pca="",ld="";
         try {
             if(Files.isRegularFile(root.resolve("model-objects.json"),LinkOption.NOFOLLOW_LINKS)
                     &&Boolean.TRUE.equals(read(root.resolve("model-objects.json")).get("rounded_zero_variance_total")))
@@ -190,6 +190,11 @@ public final class GctaWorkflowCli {
                 quantitative="**WARNING. Variance or heritability outside the usual range. Review the fit and sparse GRM before interpretation.**\n\n"+quantitative;
             if (Files.isRegularFile(root.resolve("model-objects.json"),LinkOption.NOFOLLOW_LINKS)) {
                 var fit=read(root.resolve("model-objects.json"));
+                ld=GctaNativeLd.warnings(fit);
+                if (fit.containsKey("original_max_rsq_above_one"))
+                    ld+="**WARNING. Original GCTA printed max_rsq of 1.00001 on "
+                            +fit.get("original_max_rsq_above_one")+" rows.** The raw export is retained. "
+                            +"Check float precision and the underlying genotypes before interpreting perfect LD or applying a cutoff.\n\n";
                 if ("PCA".equals(fit.get("model")) && fit.containsKey("requested_components")) {
                     if (!Objects.equals(fit.get("requested_components"),fit.get("components")))
                         pca+="**PCA component count reduced to the sample count.** See requested_components and components in model-objects.json.\n\n";
@@ -204,7 +209,7 @@ public final class GctaWorkflowCli {
             }
         }catch(IOException unavailable){precision="The optional precision note could not be read; retain diagnostics and inspect model-objects.json directly.\n\n";}
         return "# GCTA warnings and required actions\n\nStatus: "+status+"\n\n"+(error==null?"":error+"\n\n")+ACTION+"\n\n"
-            +pca+precision+mtcojo+quantitative
+            +ld+pca+precision+mtcojo+quantitative
             +"Original Windows/Linux runtime flavors can yield different stochastic calibration at the same seed. Cross-flavor replay requires explicit approval in the request, and all differences remain retained.\n\n"
             +"Source and native GRM zero/N=0 placeholders are not complete estimates. Valid converged unconstrained variance/heritability estimates are not clamped to 0..1.\n\n"
             +"COJO effective n is an original positive real, not a bounded integer; adjusted LD scores may be negative. Model internal state that the original program does not export is not invented.\n\n"

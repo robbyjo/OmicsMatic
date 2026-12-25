@@ -29,7 +29,14 @@ final class GctaWorkflowAudit {
             }
             case "COJO_SELECT","COJO_JOINT","COJO_CONDITION" -> cojo(root,r,input,report);
             case "REML" -> reml(root,r,input,report);
-            case "LD_SCORE","LD_SCORE_REGION" -> ld(root,r,input,report);
+            case "LD_SCORE","LD_SCORE_REGION" -> {
+                if (nativeEngine) {
+                    if (verify) GctaNativeLd.calculate(root,r,input,true);
+                    report.put("native_ld",read(root.resolve(GctaNativeLd.METRICS)));
+                    report.put("verification_scope","Recompute every native LD score and diagnostic from the captured panel.");
+                }
+                ld(root,r,input,report);
+            }
             case "SPARSE_GRM" -> sparse(root,r,input,report);
             case "FASTGWA_MLM", "FASTGWA_LINEAR" -> GctaQuantitative.outputs(root,r,input,report);
             case "FASTGWA_BINARY" -> binary(root,r,input,report,verify);
@@ -266,7 +273,16 @@ final class GctaWorkflowAudit {
         return BigDecimal.ONE.scaleByPowerOfTen(-places).multiply(new BigDecimal("0.5000001"))
             .add(BigDecimal.valueOf(Math.ulp(value)).multiply(BigDecimal.valueOf(4)));
     }
+    // The original Windows build can print 1.00001 after float matrix multiplication.
+    // Keep this exact source spelling. Do not enlarge the native bound or clip data.
+    static boolean validLdMaximum(double maximum, String field, boolean original) {
+        return maximum>=0 && (maximum<=1.000001
+                || (original && maximum==1.00001 && field.equals("1.00001")));
+    }
+
     private static void ld(Path root,Map<String,Object> r,Prepared input,Map<String,Object> report) throws Exception {
+        boolean original="original".equals(r.get("engine"));
+        int[] overshoots={0};
         Path path=Path.of(result(root,r)+".score.ld");boolean region=text(r,"model").equals("LD_SCORE_REGION");
         String[] header=region?new String[]{"SNP","chr","bp","freq","mean_rsq","snp_num","max_rsq","ldscore_SNP","ldscore_region"}:new String[]{"SNP","chr","bp","MAF","mean_rsq","snp_num","max_rsq","ldscore"};
         var known=new HashMap<String,Variant>();for(var v:input.variants())known.put(v.id(),v);var seen=new HashSet<String>();boolean[] first={true};
@@ -274,11 +290,13 @@ final class GctaWorkflowAudit {
             if(first[0]){if(!Arrays.equals(f,header))throw new IOException("LD score schema differs");first[0]=false;return;}
             width(f,header.length,"LD score");var v=known.get(f[0]);if(v==null||!seen.add(v.id())||Integer.parseInt(f[1])!=v.chromosome()||Long.parseLong(f[2])!=v.position())throw new IOException("LD marker metadata differs");
             for(int i=3;i<f.length;i++)finite(f[i],"LD score field");double frequency=Double.parseDouble(f[3]),max=Double.parseDouble(f[6]);
-            if(frequency<0||frequency>1||max<0||max>1.000001||longInteger(f[5],0,Integer.MAX_VALUE,"LD neighbor count")>input.variants().size())throw new IOException("Invalid LD frequency/correlation/count");
+            if(frequency<0||frequency>1||!validLdMaximum(max,f[6],original)||longInteger(f[5],0,Integer.MAX_VALUE,"LD neighbor count")>input.variants().size())throw new IOException("Invalid LD frequency/correlation/count");
+            if (original && max>1.000001) overshoots[0]++;
             if(!Boolean.TRUE.equals(r.get("ld_adjusted"))&&Double.parseDouble(f[4])<0)throw new IOException("Negative unadjusted mean r-squared");
         });
         if(first[0]||seen.isEmpty())throw new IOException("No complete LD score table");report.put("rows",seen.size());
         report.put("source_absent_markers",input.variants().stream().map(Variant::id).filter(id->!seen.contains(id)).toList());
+        if (overshoots[0]>0) report.put("original_max_rsq_above_one",overshoots[0]);
         report.put("adjusted",r.get("ld_adjusted"));report.put("negative_adjusted_values_preserved",true);report.put("source_columns",List.of(header));
     }
     private static void binary(Path root,Map<String,Object> r,Prepared input,Map<String,Object> report,boolean verify) throws Exception {
@@ -333,6 +351,10 @@ final class GctaWorkflowAudit {
                     || !GctaNativePca.SOLVER.equals(manifest.get("native_solver"))
                     || !GctaNativePca.SOLVER.equals(objects.get("native_solver")))
                 throw new IOException("Manifest native PCA solver or profile differs");
+        }else if(text(r,"model").startsWith("LD_SCORE")) {
+            if (!GctaNativeLd.PROFILE.equals(manifest.get("native_source_profile"))
+                    || !GctaWorkflowRuntime.SOURCE.equals(manifest.get("upstream_source_commit")))
+                throw new IOException("Manifest native LD profile or source differs");
         }else if(!"GCTA1.94.1-float-threshold-sparse-GRM".equals(manifest.get("native_source_profile"))||!same(objects.get("source_float32_cutoff"),manifest.get("source_effective_float32_cutoff"))||!same(objects.get("sparse_entries"),manifest.get("sparse_entries")))throw new IOException("Manifest native sparse model/source records differ");
     }
 }
