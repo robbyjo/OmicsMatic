@@ -1,0 +1,1237 @@
+{
+  "scope": "Synthetic REGENIE 4.1.3 examples. Separate binary outcomes in one autosomal BED pass with matched LOCO predictions. No participant data or paper-level replication.",
+  "warning": "483 statistics exceed the single-outcome bounds against default REGENIE, including 481 approximate Firth. Use the original version for exact or borderline results. Additional regression bounds were chosen after seeing these data.",
+  "summary": {
+    "rows": 6976,
+    "excluded": 24,
+    "corrected": 590,
+    "affected_rows": 483,
+    "max_error": {
+      "A1FREQ": 4.987834549829984e-07,
+      "BETA": 0.00018682428069760615,
+      "SE": 0.00015627031970166794,
+      "CHISQ": 0.00047918273515357157,
+      "LOG10P": 0.00010277675840120182
+    },
+    "beyond_single_trait_bounds": {
+      "A1FREQ": 0,
+      "BETA": 0,
+      "SE": 0,
+      "CHISQ": 483,
+      "LOG10P": 392
+    },
+    "beyond_printing": {
+      "A1FREQ": 0,
+      "BETA": 570,
+      "SE": 524,
+      "CHISQ": 542,
+      "LOG10P": 540
+    },
+    "max_estimate_error": 9.27153687158e-10,
+    "max_score_logp_error": 7.32747196253e-15,
+    "carriers": 7.0
+  },
+  "independent_checks": {
+    "full": {
+      "comparisons": {
+        "Y1": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 0,
+          "cases": 121,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 379,
+          "max_error": {
+            "A1FREQ": 0.0,
+            "BETA": 3.200076554410458e-06,
+            "SE": 4.994066265529007e-07,
+            "CHISQ": 4.9968150399593014e-06,
+            "LOG10P": 4.92997697065789e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        },
+        "Y2": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 0,
+          "cases": 115,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 2,
+            "LOG10P": 0
+          },
+          "affected_rows": 2,
+          "controls": 385,
+          "max_error": {
+            "A1FREQ": 0.0,
+            "BETA": 1.8329394864124993e-06,
+            "SE": 4.979185955766852e-07,
+            "CHISQ": 5.03843731136655e-06,
+            "LOG10P": 4.9707883431615585e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 2,
+            "LOG10P": 0
+          }
+        }
+      },
+      "base_R": [
+        "full Y1 n=500 cases=121 controls=379 tests=500 corrected=0 carriers=0 max_score_logp_error=5.88418203051e-15 max_estimate_error=1.7763568394e-14",
+        "full Y2 n=500 cases=115 controls=385 tests=500 corrected=0 carriers=0 max_score_logp_error=5.21804821574e-15 max_estimate_error=1.86517468137e-14"
+      ]
+    },
+    "strict": {
+      "comparisons": {
+        "Y1": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 0,
+          "cases": 94,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 279,
+          "max_error": {
+            "A1FREQ": 4.959785522840043e-07,
+            "BETA": 2.0697603886343785e-06,
+            "SE": 4.999874691491435e-07,
+            "CHISQ": 1.1806818099202587e-05,
+            "LOG10P": 4.993605213110541e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        },
+        "Y2": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 0,
+          "cases": 85,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 288,
+          "max_error": {
+            "A1FREQ": 4.959785522840043e-07,
+            "BETA": 2.6016553638097406e-06,
+            "SE": 4.98237038848437e-07,
+            "CHISQ": 4.992379216250953e-06,
+            "LOG10P": 4.92160985188228e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        }
+      },
+      "base_R": [
+        "strict Y1 n=373 cases=94 controls=279 tests=500 corrected=0 carriers=0 max_score_logp_error=4.66293670343e-15 max_estimate_error=1.11022302463e-14",
+        "strict Y2 n=373 cases=85 controls=288 tests=500 corrected=0 carriers=0 max_score_logp_error=6.43929354283e-15 max_estimate_error=2.04281036531e-14"
+      ]
+    },
+    "per_trait": {
+      "comparisons": {
+        "Y1": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 0,
+          "cases": 101,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 310,
+          "max_error": {
+            "A1FREQ": 4.987834549829984e-07,
+            "BETA": 4.103815279155043e-06,
+            "SE": 4.98402506821094e-07,
+            "CHISQ": 4.928587072683399e-06,
+            "LOG10P": 4.903516658050222e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        },
+        "Y2": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 0,
+          "cases": 99,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 336,
+          "max_error": {
+            "A1FREQ": 4.942528735729645e-07,
+            "BETA": 4.860245934823482e-06,
+            "SE": 5.002593133907052e-07,
+            "CHISQ": 4.9783422115812215e-06,
+            "LOG10P": 4.947466751392682e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        }
+      },
+      "base_R": [
+        "per_trait Y1 n=411 cases=101 controls=310 tests=500 corrected=0 carriers=0 max_score_logp_error=6.66133814775e-15 max_estimate_error=2.84217094304e-14",
+        "per_trait Y2 n=435 cases=99 controls=336 tests=500 corrected=0 carriers=0 max_score_logp_error=6.43929354283e-15 max_estimate_error=2.30926389122e-14"
+      ]
+    },
+    "masked": {
+      "comparisons": {
+        "Y1": {
+          "rows": 487,
+          "excluded": 13,
+          "corrected": 0,
+          "cases": 101,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 310,
+          "max_error": {
+            "A1FREQ": 4.973544973640998e-07,
+            "BETA": 3.38843676361833e-06,
+            "SE": 4.990626897849459e-07,
+            "CHISQ": 4.901546049485006e-06,
+            "LOG10P": 4.890797132617308e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        },
+        "Y2": {
+          "rows": 489,
+          "excluded": 11,
+          "corrected": 0,
+          "cases": 99,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 336,
+          "max_error": {
+            "A1FREQ": 4.975124378026052e-07,
+            "BETA": 2.534301460910271e-06,
+            "SE": 4.990284812045331e-07,
+            "CHISQ": 4.968225977286522e-06,
+            "LOG10P": 4.88106476836947e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        }
+      },
+      "base_R": [
+        "masked Y1 n=411 cases=101 controls=310 tests=487 corrected=0 carriers=0 max_score_logp_error=6.66133814775e-15 max_estimate_error=2.84217094304e-14",
+        "masked Y2 n=435 cases=99 controls=336 tests=489 corrected=0 carriers=0 max_score_logp_error=7.32747196253e-15 max_estimate_error=2.75335310107e-14"
+      ]
+    },
+    "firth": {
+      "comparisons": {
+        "Y1": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 24,
+          "cases": 101,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 310,
+          "max_error": {
+            "A1FREQ": 4.987834549829984e-07,
+            "BETA": 3.849266377042859e-05,
+            "SE": 6.655677410039029e-07,
+            "CHISQ": 7.5247942543654744e-06,
+            "LOG10P": 4.800677832816902e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 22,
+            "SE": 2,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        },
+        "Y2": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 26,
+          "cases": 99,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 0,
+            "LOG10P": 0
+          },
+          "affected_rows": 0,
+          "controls": 336,
+          "max_error": {
+            "A1FREQ": 4.942528735729645e-07,
+            "BETA": 1.6274905435653686e-05,
+            "SE": 8.232384530737491e-07,
+            "CHISQ": 4.9783422115812215e-06,
+            "LOG10P": 4.902420954966402e-06
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 17,
+            "SE": 2,
+            "CHISQ": 0,
+            "LOG10P": 0
+          }
+        }
+      },
+      "base_R": [
+        "firth Y1 n=411 cases=101 controls=310 tests=500 corrected=24 carriers=0 max_score_logp_error=6.66133814775e-15 max_estimate_error=2.08030259685e-10",
+        "firth Y2 n=435 cases=99 controls=336 tests=500 corrected=26 carriers=0 max_score_logp_error=6.43929354283e-15 max_estimate_error=7.48408002238e-11"
+      ]
+    },
+    "approx": {
+      "comparisons": {
+        "Y1": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 24,
+          "cases": 101,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 24,
+            "LOG10P": 24
+          },
+          "affected_rows": 24,
+          "controls": 310,
+          "max_error": {
+            "A1FREQ": 4.987834549829984e-07,
+            "BETA": 4.1977229752632184e-05,
+            "SE": 8.027335650473422e-06,
+            "CHISQ": 0.00047918273515357157,
+            "LOG10P": 0.00010277675840120182
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 24,
+            "SE": 23,
+            "CHISQ": 24,
+            "LOG10P": 24
+          }
+        },
+        "Y2": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 26,
+          "cases": 99,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 26,
+            "LOG10P": 26
+          },
+          "affected_rows": 26,
+          "controls": 336,
+          "max_error": {
+            "A1FREQ": 4.942528735729645e-07,
+            "BETA": 3.876369288668968e-05,
+            "SE": 1.0525186918186602e-05,
+            "CHISQ": 0.0003012054668012354,
+            "LOG10P": 7.358941953627962e-05
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 26,
+            "SE": 25,
+            "CHISQ": 26,
+            "LOG10P": 26
+          }
+        }
+      },
+      "base_R": [
+        "approx Y1 n=411 cases=101 controls=310 tests=500 corrected=24 carriers=0 max_score_logp_error=6.66133814775e-15 max_estimate_error=3.38048256054e-10",
+        "approx Y2 n=435 cases=99 controls=336 tests=500 corrected=26 carriers=0 max_score_logp_error=6.43929354283e-15 max_estimate_error=4.66248040176e-10"
+      ]
+    },
+    "carriers": {
+      "comparisons": {
+        "Y1": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 253,
+          "cases": 101,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 238,
+            "LOG10P": 189
+          },
+          "affected_rows": 238,
+          "controls": 310,
+          "max_error": {
+            "A1FREQ": 4.987834549829984e-07,
+            "BETA": 0.00018682428069760615,
+            "SE": 0.00015627031970166794,
+            "CHISQ": 0.00047918273515357157,
+            "LOG10P": 0.00010277675840120182
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 252,
+            "SE": 242,
+            "CHISQ": 253,
+            "LOG10P": 253
+          }
+        },
+        "Y2": {
+          "rows": 500,
+          "excluded": 0,
+          "corrected": 237,
+          "cases": 99,
+          "beyond_single_trait_bounds": {
+            "A1FREQ": 0,
+            "BETA": 0,
+            "SE": 0,
+            "CHISQ": 193,
+            "LOG10P": 153
+          },
+          "affected_rows": 193,
+          "controls": 336,
+          "max_error": {
+            "A1FREQ": 4.942528735729645e-07,
+            "BETA": 0.00017351120761177619,
+            "SE": 0.0001215886569997382,
+            "CHISQ": 0.0003012054668012354,
+            "LOG10P": 7.358941953627962e-05
+          },
+          "beyond_printing": {
+            "A1FREQ": 0,
+            "BETA": 229,
+            "SE": 230,
+            "CHISQ": 237,
+            "LOG10P": 237
+          }
+        }
+      },
+      "base_R": [
+        "carriers Y1 n=411 cases=101 controls=310 tests=500 corrected=253 carriers=4 max_score_logp_error=6.66133814775e-15 max_estimate_error=7.16151971059e-10",
+        "carriers Y2 n=435 cases=99 controls=336 tests=500 corrected=237 carriers=3 max_score_logp_error=6.43929354283e-15 max_estimate_error=9.27153687158e-10"
+      ]
+    }
+  },
+  "matched_between_packages": true,
+  "matched_verified_fit_and_prediction_list_rows": 1000,
+  "tests_passed_per_package": 694,
+  "jars": {
+    "public": "f275dcd90c71f52f7be81c472367f0ad56e214dd4dfe473479f959fa773c7dfa",
+    "cumulative": "d86bdc1f37546b67e44fb70a2eaaa8b76d00dab4934bb8a63f8f9df86f09aa78"
+  },
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/RegenieQt.java": "65c3c3774b41ac8deb2b7692b49aec53371d78ed1d741dfa8a73403a4e799b1a",
+    "src/main/java/org/jlinalg/cli/RegenieMulti.java": "2cac8cd2714878c3d99906df91e8ea1a0a353573bd4e09bd6532a44f62cbffb7",
+    "src/main/java/org/jlinalg/cli/RegenieMultiData.java": "4dad2754807f647c649b697824b338cfa96551d487cde93261c5bdbe379e15b5",
+    "src/main/java/org/jlinalg/cli/RegenieBt.java": "41639a41dd8587008d627c0d5753689b5c627033f55cffe67ded286953f5b3d1",
+    "src/main/java/org/jlinalg/cli/RegenieQtData.java": "e933124d78d79d1c50ebe437676f6966736c826783736958d31cd83c3039bfe6",
+    "src/main/java/org/jlinalg/cli/RegenieToolsCli.java": "dc4548184e4b6936da162e2cdcb5e8cc3157c39c1c4482633f07a520e47c47a6",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "ff67a00634cb93cb09b9f96266939971058d874bbcfd0a656d9708fc6e5c3589",
+    "src/main/java/org/jlinalg/cli/RegenieMultiBt.java": "630de7ecfec3866078030cec49a7c8f58d145280c5af324b594196e6aa65ffd9",
+    "src/main/java/org/jlinalg/cli/RegenieFirth.java": "9a764d6dec6af84d72c31072173bd41e8cfb6a6124f57a2181430d8b2f691dca"
+  },
+  "test_source_sha256": "04038a42eaf194a5e71c217559a7ade3f088e2151c59be538004ccad9143cd5c",
+  "checker_sha256": "f0785b01d13dc94f15f6701805fe400fb245bb0e9491ff2afe76fb5a7f0aa231",
+  "native_table_sha256": {
+    "full/results.tsv": "20aaee3df15c54b001cb5449be8c953f6fd8ce527725e3f275da3d2ca6053104",
+    "full/traits.tsv": "37395b784b3d2c361cf83a41e3b71e78f319cff36962d8ce11b0e821cb3f1fac",
+    "full/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+    "strict/results.tsv": "ed6cd4757cfd4d69af78261fd5fbe2967f98beb80bd6eeb6877ac5c385362116",
+    "strict/traits.tsv": "ac6d3c83e607f009c8111610a5b2ba81f46abbc6eed5e6d3a445f7702712e5cd",
+    "strict/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+    "per_trait/results.tsv": "a71f5abef2e95cbada3ae3bbfdd3915ee4ae2de612e8141890bd96af31796e94",
+    "per_trait/traits.tsv": "e96b238be4a095135103e881291782a1b4a5d4cd55c103a4f5a69d3884e760e6",
+    "per_trait/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+    "masked/results.tsv": "faf086d66d46de51817df8593b2ee2559c0d408871d124745d0ae444458a4fc7",
+    "masked/traits.tsv": "54c76a35fbbef8e386d60a816ae43ab9cf6a8beb87801fd69dc4a81864572c1e",
+    "masked/excluded.tsv": "eac50e7cd198d31e107d458d35237de3f91b881bf5cc5660844369271117ef4b",
+    "firth/results.tsv": "9a3bcb628a4c4f8142a233db632aa90120415280ca10289b6f9f2b00403be31a",
+    "firth/traits.tsv": "40f4c8b2ca9f1e5408776e41a5c5d5af7e81f78c3266bad3f02ae0b1d674e43d",
+    "firth/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+    "approx/results.tsv": "e8579db35fe50c1898c4f4a60e691ab3951f4d6fe63649df14ad26b3e0b6c481",
+    "approx/traits.tsv": "40f4c8b2ca9f1e5408776e41a5c5d5af7e81f78c3266bad3f02ae0b1d674e43d",
+    "approx/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3",
+    "carriers/results.tsv": "f9256ab1c7823fcc75b09cc07477dfee95ee9089edf9d18624158b8a131ed793",
+    "carriers/traits.tsv": "4a24d458cefd757591273b72f50556ec39431fad85c63b6ac76733aeb496f04b",
+    "carriers/excluded.tsv": "2e82d1287215dcbbef476edc48953ee31e10f10ae87f108e00b755f2ba6fafd3"
+  },
+  "reference": {
+    "executable_sha256": "f5436f32547184fbfbd80e1b2bb484003ab37208442e6a0c9c8ddc848cd92b76",
+    "profile": "cygwin",
+    "sources": {
+      "url": "https://codeload.github.com/rgcgithub/regenie/tar.gz/refs/tags/v4.1.3",
+      "bytes": 10013825,
+      "sha256": "5a8ea6ce8a89693cbd272dd64290d361285e0aa858376d25c29284dc58a57b0d"
+    },
+    "fixtures": {
+      "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+      "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+      "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+      "phenotype_bin.txt": "1f5878159e0d83290c01ed6d1da7f32dd244585111f1794e75d36ec41cdc3415",
+      "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749"
+    },
+    "source_sha256": {
+      "Step1_Models.cpp": "ac69ef3879737952f45784ad38c64f8ea105b3db21ea6d32cc4293922a6e5804",
+      "Step2_Models.cpp": "bcba1f3f763d53412d426d3c91448f428f9ea234ced777842c8112f5232d006f",
+      "Pheno.cpp": "3b8a80929be48e8fe94c3f88d513817bda319d06952e46c653b8db8c2f73ee99",
+      "Geno.cpp": "bb1844f5dfa82aa95a9e3e754c916945870b2924bcc1da0034dcc50a34346dca"
+    },
+    "base_R": "4.6.1",
+    "rscript_sha256": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+    "original_repeated": true,
+    "controls": [
+      {
+        "name": "full",
+        "missing": "per-trait",
+        "allele_order": "last",
+        "min_mac": 1,
+        "correction": "none",
+        "threshold": null,
+        "back": false,
+        "carriers": false,
+        "commands": [
+          [
+            "--step",
+            "1",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--cv",
+            "5",
+            "--lowmem",
+            "--lowmem-prefix",
+            "lowmem",
+            "--use-relative-path",
+            "--out",
+            "fit"
+          ],
+          [
+            "--step",
+            "2",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--pred",
+            "predictions.list",
+            "--minMAC",
+            "1",
+            "--out",
+            "assoc"
+          ]
+        ],
+        "sha256": {
+          "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+          "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+          "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+          "phenotype_bin.txt": "1f5878159e0d83290c01ed6d1da7f32dd244585111f1794e75d36ec41cdc3415",
+          "covariates.txt": "0d588a0cb4e335f50ace51734128232d5c24e49416182dee446bfaceea2d9749",
+          "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+          "Y1.loco": "af34ff167c8b5f9ebe0fa90c1163ada00743f21de540fa8d43b949e19199323b",
+          "Y2.loco": "5e4d4bc1abb4540196ce195c05949bef75b77565d2e94a244294a61a5a118c7b",
+          "assoc_Y1.regenie": "c4bf0a0d1fbde9335ad5fe67617fc9fe67f06ac40c9f768a6c63599bf5a4bdd1",
+          "assoc_Y2.regenie": "4141f27c7bff4a9704c1366818a4c3cfcf1b770026ccad8b5b37b4a005ff2db8"
+        }
+      },
+      {
+        "name": "strict",
+        "missing": "complete",
+        "allele_order": "last",
+        "min_mac": 1,
+        "correction": "none",
+        "threshold": null,
+        "back": false,
+        "carriers": false,
+        "commands": [
+          [
+            "--step",
+            "1",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--strict",
+            "--cv",
+            "5",
+            "--lowmem",
+            "--lowmem-prefix",
+            "lowmem",
+            "--use-relative-path",
+            "--out",
+            "fit"
+          ],
+          [
+            "--step",
+            "2",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--strict",
+            "--pred",
+            "predictions.list",
+            "--minMAC",
+            "1",
+            "--out",
+            "assoc"
+          ]
+        ],
+        "sha256": {
+          "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+          "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+          "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+          "phenotype_bin.txt": "fda75122c7f7cb3af458522b74869aa904236d3f3f9a2279aa38adea34fd0337",
+          "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+          "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+          "Y1.loco": "f0176634f58abac9f39b22ea91aeb84f79f59995866aea70d6be00d914e302d9",
+          "Y2.loco": "f14d894aef263e2a71a3b76cce863ec49e552ad5ef0354b48812d7ef56319418",
+          "assoc_Y1.regenie": "539e12c8e8cbc0814c0898558e1d55338a8e2f832dd02ca98d16f17b1fd12d64",
+          "assoc_Y2.regenie": "1ab51a28a22a451e418ace5578a15d57e82f967de34e1a1456c6979ff9d0e054"
+        }
+      },
+      {
+        "name": "per_trait",
+        "missing": "per-trait",
+        "allele_order": "last",
+        "min_mac": 1,
+        "correction": "none",
+        "threshold": null,
+        "back": false,
+        "carriers": false,
+        "commands": [
+          [
+            "--step",
+            "1",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--cv",
+            "5",
+            "--lowmem",
+            "--lowmem-prefix",
+            "lowmem",
+            "--use-relative-path",
+            "--out",
+            "fit"
+          ],
+          [
+            "--step",
+            "2",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--pred",
+            "predictions.list",
+            "--minMAC",
+            "1",
+            "--out",
+            "assoc"
+          ]
+        ],
+        "sha256": {
+          "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+          "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+          "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+          "phenotype_bin.txt": "fda75122c7f7cb3af458522b74869aa904236d3f3f9a2279aa38adea34fd0337",
+          "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+          "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+          "Y1.loco": "63333bf73e51c8b51108302dc665b26bd23f00378fc0dc2f300d3608fb8f9e3f",
+          "Y2.loco": "a42b33f242cd4779a8cfd410e3f210a4996b8e786b6e3299f0ebc23242f32ce5",
+          "assoc_Y1.regenie": "7e688ccc9f4c72882669142180d9ef99c2657df64a23426bae068fe7d225759d",
+          "assoc_Y2.regenie": "bfc4b62107a777726a95a6c182d8936c785b7ebf201ca36615890e6e5ca16b89"
+        }
+      },
+      {
+        "name": "masked",
+        "missing": "per-trait",
+        "allele_order": "first",
+        "min_mac": 50,
+        "correction": "none",
+        "threshold": null,
+        "back": false,
+        "carriers": false,
+        "commands": [
+          [
+            "--step",
+            "1",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--ref-first",
+            "--cv",
+            "5",
+            "--lowmem",
+            "--lowmem-prefix",
+            "lowmem",
+            "--use-relative-path",
+            "--out",
+            "fit"
+          ],
+          [
+            "--step",
+            "2",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--ref-first",
+            "--pred",
+            "predictions.list",
+            "--minMAC",
+            "50",
+            "--out",
+            "assoc"
+          ]
+        ],
+        "sha256": {
+          "example_3chr.bed": "3c2f74d55d2680fb5e99db64eef7c8d651d3ed9a59aae1ecc34724579ea013b4",
+          "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+          "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+          "phenotype_bin.txt": "fda75122c7f7cb3af458522b74869aa904236d3f3f9a2279aa38adea34fd0337",
+          "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+          "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+          "Y1.loco": "63333bf73e51c8b51108302dc665b26bd23f00378fc0dc2f300d3608fb8f9e3f",
+          "Y2.loco": "a42b33f242cd4779a8cfd410e3f210a4996b8e786b6e3299f0ebc23242f32ce5",
+          "assoc_Y1.regenie": "5d0e15ef2d8fb37f6c07f60a91b965103705ef1accb6d049030efdd544371ad3",
+          "assoc_Y2.regenie": "625cbf88dfbd6792e6691799cac3c8d5120e31cf7d093613b59ed8c5c6964671"
+        }
+      },
+      {
+        "name": "firth",
+        "missing": "per-trait",
+        "allele_order": "last",
+        "min_mac": 1,
+        "correction": "firth",
+        "threshold": 0.05,
+        "back": false,
+        "carriers": false,
+        "commands": [
+          [
+            "--step",
+            "1",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--cv",
+            "5",
+            "--lowmem",
+            "--lowmem-prefix",
+            "lowmem",
+            "--use-relative-path",
+            "--out",
+            "fit"
+          ],
+          [
+            "--step",
+            "2",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--pred",
+            "predictions.list",
+            "--minMAC",
+            "1",
+            "--out",
+            "assoc",
+            "--firth",
+            "--pThresh",
+            "0.05"
+          ]
+        ],
+        "sha256": {
+          "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+          "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+          "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+          "phenotype_bin.txt": "fda75122c7f7cb3af458522b74869aa904236d3f3f9a2279aa38adea34fd0337",
+          "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+          "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+          "Y1.loco": "63333bf73e51c8b51108302dc665b26bd23f00378fc0dc2f300d3608fb8f9e3f",
+          "Y2.loco": "a42b33f242cd4779a8cfd410e3f210a4996b8e786b6e3299f0ebc23242f32ce5",
+          "assoc_Y1.regenie": "b4c60185246d418fa6c85d0c4728a4d0b64167feca71016b42df52132f8f829e",
+          "assoc_Y2.regenie": "c46fb8345bd7913703167cd9bb9d18a8c7fd845d06f779d40648265e3a59fb7d"
+        }
+      },
+      {
+        "name": "approx",
+        "missing": "per-trait",
+        "allele_order": "last",
+        "min_mac": 1,
+        "correction": "firth-approx",
+        "threshold": 0.05,
+        "back": true,
+        "carriers": false,
+        "commands": [
+          [
+            "--step",
+            "1",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--cv",
+            "5",
+            "--lowmem",
+            "--lowmem-prefix",
+            "lowmem",
+            "--use-relative-path",
+            "--out",
+            "fit"
+          ],
+          [
+            "--step",
+            "2",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--pred",
+            "predictions.list",
+            "--minMAC",
+            "1",
+            "--out",
+            "assoc",
+            "--firth",
+            "--pThresh",
+            "0.05",
+            "--approx",
+            "--firth-se",
+            "--skip-fast-firth"
+          ]
+        ],
+        "sha256": {
+          "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+          "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+          "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+          "phenotype_bin.txt": "fda75122c7f7cb3af458522b74869aa904236d3f3f9a2279aa38adea34fd0337",
+          "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+          "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+          "Y1.loco": "63333bf73e51c8b51108302dc665b26bd23f00378fc0dc2f300d3608fb8f9e3f",
+          "Y2.loco": "a42b33f242cd4779a8cfd410e3f210a4996b8e786b6e3299f0ebc23242f32ce5",
+          "assoc_Y1.regenie": "efacf041e0fc4a5fbcf2d3f73d33bc4d9d146a3153a95c6b487024a891113e5e",
+          "assoc_Y2.regenie": "c4e82eb6f7fcdca78b5561e7fcd7fcc35ad91b02147f51b7e9991b72b1d5aa19"
+        }
+      },
+      {
+        "name": "carriers",
+        "missing": "per-trait",
+        "allele_order": "last",
+        "min_mac": 1,
+        "correction": "firth-approx",
+        "threshold": 0.5,
+        "back": true,
+        "carriers": true,
+        "commands": [
+          [
+            "--step",
+            "1",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--cv",
+            "5",
+            "--lowmem",
+            "--lowmem-prefix",
+            "lowmem",
+            "--use-relative-path",
+            "--out",
+            "fit"
+          ],
+          [
+            "--step",
+            "2",
+            "--bt",
+            "--phenoFile",
+            "phenotype_bin.txt",
+            "--phenoColList",
+            "Y1,Y2",
+            "--covarFile",
+            "covariates.txt",
+            "--covarColList",
+            "V1,V2,V3",
+            "--bsize",
+            "100",
+            "--threads",
+            "1",
+            "--seed",
+            "17",
+            "--bed",
+            "example_3chr",
+            "--pred",
+            "predictions.list",
+            "--minMAC",
+            "1",
+            "--out",
+            "assoc",
+            "--firth",
+            "--pThresh",
+            "0.5",
+            "--approx",
+            "--firth-se"
+          ]
+        ],
+        "sha256": {
+          "example_3chr.bed": "04e77d32c4c499b2dd5cf8f7845553cb122df13abc874581fdbc037301a090b9",
+          "example_3chr.bim": "c583f94b51855dde94c9b99a1a44673c564f3dbe5f7f51940a5e80c890138fe2",
+          "example_3chr.fam": "ecce9445d618baf1469c83fcc828cad6212891ddf897f98d354c625696532a33",
+          "phenotype_bin.txt": "fda75122c7f7cb3af458522b74869aa904236d3f3f9a2279aa38adea34fd0337",
+          "covariates.txt": "b391e9352d60eb935e52ba9b9edeb5597786ac999eee5c6ce876c8c5d474b32d",
+          "predictions.list": "d67a4d5f9c9b656936c15d81c71dbd4a6a4d0b18b1c3fd2e0c0065be1e6212bb",
+          "Y1.loco": "63333bf73e51c8b51108302dc665b26bd23f00378fc0dc2f300d3608fb8f9e3f",
+          "Y2.loco": "a42b33f242cd4779a8cfd410e3f210a4996b8e786b6e3299f0ebc23242f32ce5",
+          "assoc_Y1.regenie": "962cab8d77cbc6019ac5a904f330ab8086aa7dcc4c1d7ef3800088353399c3a4",
+          "assoc_Y2.regenie": "278f4630ec4dd3da4db0d9d08ee890e66d251676c5bfb671951d5176e958c230"
+        }
+      }
+    ],
+    "checker_sha256": "f0785b01d13dc94f15f6701805fe400fb245bb0e9491ff2afe76fb5a7f0aa231",
+    "base_R_script_sha256": "1a908a199a8779e51afcc158915329e0af9127f5f79283ccbe6a8f134932cd2f"
+  },
+  "diagnostic_only": {
+    "method": "Repeat the step 2 command adding --write-null-firth --use-relative-path. Use --use-null-firth with the previous list on each of 24 further runs. Compare Java against the first and last printed results. Primary comparisons retain the defaults.",
+    "max_absolute_difference": {
+      "approx": {
+        "Y1_repeat0": {
+          "BETA": 4.1977229752632184e-05,
+          "SE": 8.027335650473422e-06,
+          "CHISQ": 0.00047918273515357157,
+          "LOG10P": 0.00010277675840120182
+        },
+        "Y1_repeat24": {
+          "BETA": 1.7345144754821185e-05,
+          "SE": 8.27546983950267e-06,
+          "CHISQ": 7.918273515272745e-05,
+          "LOG10P": 1.2776758401500388e-05
+        },
+        "Y2_repeat0": {
+          "BETA": 3.876369288668968e-05,
+          "SE": 1.0525186918186602e-05,
+          "CHISQ": 0.0003012054668012354,
+          "LOG10P": 7.358941953627962e-05
+        },
+        "Y2_repeat24": {
+          "BETA": 1.5044319894852443e-05,
+          "SE": 6.952217452116383e-06,
+          "CHISQ": 2.120546680117741e-05,
+          "LOG10P": 7.417660051523001e-06
+        }
+      },
+      "carriers": {
+        "Y1_repeat0": {
+          "BETA": 0.00018682428069760615,
+          "SE": 0.00015627031970166794,
+          "CHISQ": 0.00047918273515357157,
+          "LOG10P": 0.00010277675840120182
+        },
+        "Y1_repeat24": {
+          "BETA": 0.00019174322378567865,
+          "SE": 0.0001452703197016847,
+          "CHISQ": 7.918273515272745e-05,
+          "LOG10P": 1.2776758401500388e-05
+        },
+        "Y2_repeat0": {
+          "BETA": 0.00017351120761177619,
+          "SE": 0.0001215886569997382,
+          "CHISQ": 0.0003012054668012354,
+          "LOG10P": 7.358941953627962e-05
+        },
+        "Y2_repeat24": {
+          "BETA": 0.00022351120761165966,
+          "SE": 0.0001395886569997007,
+          "CHISQ": 2.120546680117741e-05,
+          "LOG10P": 7.417660051523001e-06
+        }
+      }
+    }
+  },
+  "studies": [
+    {
+      "paper": "P088",
+      "pmcid": "PMC11631763",
+      "doi": "10.1038/s41588-024-01975-5",
+      "xml_sha256": "eca555c862aaec7bb1047da71824b51aa744f6bebf8361a3f1f598c6c8db5827"
+    },
+    {
+      "paper": "P125",
+      "pmcid": "PMC12695632",
+      "doi": "10.1038/s41588-025-02396-8",
+      "xml_sha256": "de3e59462cf22b3d65cc08b2a1a99bc6d4df47a9da9a5849ca84e732ef935aa3"
+    },
+    {
+      "paper": "P152",
+      "pmcid": "PMC11549045",
+      "doi": "10.1038/s41588-024-01930-4",
+      "xml_sha256": "bc965eaa9a8c4d6ba8de635070df632a6a1ce9b16a64513884cb8f926518427a"
+    },
+    {
+      "paper": "P250",
+      "pmcid": "PMC11390475",
+      "doi": "10.1038/s41588-024-01898-1",
+      "xml_sha256": "eb9935faa515e738af21fb78f2131f9be0ded5b408354b2cd9481a7d55e08a2a"
+    },
+    {
+      "paper": "R048",
+      "pmcid": "PMC11179256",
+      "doi": "10.1016/j.ajhg.2024.04.009",
+      "xml_sha256": "78af92565097a7e1418799956235c28f67c6412c234515ef388e3f0810bfdaf2"
+    }
+  ]
+}

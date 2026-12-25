@@ -756,6 +756,8 @@ final class OmicsCatalogCli {
                     + "LOCO predictions. Check allele orientation and mask membership. See regenie-burden.md "
                     + "and regenie-vc.md for SKAT, SKAT-O and ACAT-V. "
                     + "Use rgc-java for quantitative SBAT and GENE_P. Review partial results in WARNINGS.md. "
+                    + "For separate binary outcomes in one BED scan use bt-java --phenotype-columns Y1,Y2 "
+                    + "with matched predictions. See docs/literature/regenie-multi-bt.md. "
                     + "Use bt-burden-java for case-control burdens. Verify Firth settings and case counts. "
                     + "For chromosome X use qt-java or bt-java with --genome-build b37 or b38 and LOCO row 23. "
                     + "For imputed probabilities check --format bgen, --sample and --min-info in docs/literature/regenie-bgen.md. "

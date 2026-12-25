@@ -1,5 +1,7 @@
 # Case-control GWAS with REGENIE predictions in Java
 
+[Test multiple binary outcomes in one BED scan](regenie-multi-bt.md) with matched predictions and explicit missingness.
+
 [Fit binary predictions in Java](regenie-bt-fit.md) with `regenie-tools --method bt-fit-java` on an autosomal BED panel. Check coding and fold membership before using `--model FIT` in step 2.
 
 [Test dominant and recessive inheritance](regenie-nonadditive.md) with REGENIE step-2 predictions. Check ALLELE1, expected homozygote counts and sparse Firth diagnostics.

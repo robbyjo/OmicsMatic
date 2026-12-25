@@ -27,7 +27,7 @@ final class RegenieFirth {
             }
         }
 
-        double[] direction(double[] y, double[][] x, int free, boolean penalized) {
+        double[] direction(double[] y, double[][] x, int free, boolean penalized, Fit solver) {
             double[] step = new double[free], row = new double[x.length];
             for (int i = 0; i < y.length; i++) {
                 double r = y[i] - probability[i];
@@ -44,13 +44,18 @@ final class RegenieFirth {
                 }
                 for (int j = 0; j < free; j++) step[j] += x[j][i] * r;
             }
-            solve(step);
+            solver.solve(step);
             return step;
         }
     }
 
     static Fit evaluate(double[] y, double[][] x, double[] offset, double[] beta, boolean penalized)
             throws IOException {
+        return evaluate(y, x, offset, beta, penalized, null);
+    }
+
+    private static Fit evaluate(double[] y, double[][] x, double[] offset, double[] beta, boolean penalized,
+                                double[][] fixedInfo) throws IOException {
         double[] eta = offset.clone(), p = new double[y.length], w = new double[y.length];
         double[][] l = new double[x.length][x.length];
         double logL = 0;
@@ -66,6 +71,7 @@ final class RegenieFirth {
             for (int k = 0; k <= j; k++) {
                 double sum = 0;
                 for (int i = 0; i < y.length; i++) sum += x[j][i] * w[i] * x[k][i];
+                if (fixedInfo != null) sum += fixedInfo[j][k];
                 double diagonalScale = sum;
                 for (int h = 0; h < k; h++) sum -= l[j][h] * l[k][h];
                 if (j == k) {
@@ -87,9 +93,22 @@ final class RegenieFirth {
 
     static Fit fit(double[] y, double[][] x, double[] offset, double[] start, int free,
                    boolean penalized, double tolerance) throws IOException {
-        Fit at = evaluate(y, x, offset, Arrays.copyOf(start, x.length), penalized);
+        return fit(y, x, offset, start, free, penalized, tolerance, null);
+    }
+
+    static Fit penalized(double[] y, double[][] x, double[] offset, double[] start, int free, double[][] fixedInfo)
+            throws IOException {
+        return fit(y, x, offset, start, free, true, 1e-9, fixedInfo);
+    }
+
+    private static Fit fit(double[] y, double[][] x, double[] offset, double[] start, int free,
+                           boolean penalized, double tolerance, double[][] fixedInfo) throws IOException {
+        Fit at = evaluate(y, x, offset, Arrays.copyOf(start, x.length), penalized, fixedInfo);
         for (int iter = 0; iter < 250; iter++) {
-            double[] step = at.direction(y, x, free, penalized);
+            // The determinant and leverages use the augmented information. The
+            // working logistic step still uses only rows with observed outcomes.
+            Fit solver = fixedInfo == null ? at : evaluate(y, x, offset, at.beta, false);
+            double[] step = at.direction(y, x, free, penalized, solver);
             double max = 0;
             for (int i = 0; i < y.length; i++) {
                 double move = 0;
@@ -107,7 +126,7 @@ final class RegenieFirth {
             for (int search = 0; search < 30; search++, scale *= .5) {
                 double[] proposal = at.beta.clone();
                 for (int j = 0; j < free; j++) proposal[j] += scale * step[j];
-                Fit trial = evaluate(y, x, offset, proposal, penalized);
+                Fit trial = evaluate(y, x, offset, proposal, penalized, fixedInfo);
                 double slack = 1e-12 * (1 + Math.abs(at.likelihood));
                 if (trial.likelihood >= at.likelihood - slack) {
                     next = trial;

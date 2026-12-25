@@ -55,7 +55,8 @@ final class RegenieQt {
             manifest.put("genotype_format", format);
             manifest.put("reference_allele", order);
             manifest.put("min_mac", mac);
-            if ("qt-java".equals(o.get("method")) && required(o, "phenotype-columns").contains(",")) {
+            if (("qt-java".equals(o.get("method")) || "bt-java".equals(o.get("method")))
+                    && required(o, "phenotype-columns").contains(",")) {
                 RegenieMulti.run(o, bed, order.equals("first"), mac, dir, hashes, manifest, warnings);
             } else {
                 var trait = joint ? RegenieGene.traitOptions(o) : vc ? RegenieVc.traitOptions(o)

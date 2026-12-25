@@ -23,13 +23,20 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
         var traits = names(required(o, "phenotype-columns"));
         var allowed = new HashSet<>(Set.of("method", "phenotype-columns", "genotypes", "out", "format",
                 "min-mac", "allele-order", "sex-specific", "test", "genome-build"));
+        boolean binary = RegenieQtData.binary(o);
+        String type = binary ? "binary" : "quantitative";
         boolean sealed = o.containsKey("model");
+        if (binary) {
+            allowed.addAll(Set.of("correction", "p-threshold", "firth-se", "approx-carriers"));
+            if (!sealed) allowed.add("binary-coding");
+        }
         allowed.addAll(sealed ? Set.of("model") : Set.of("phenotypes", "covariates", "covariate-columns",
                 "categorical", "missing", "rint", "pred-list"));
+        if (binary) allowed.remove("rint");
         for (String key : o.keySet()) if (!allowed.contains(key))
-            throw new IOException("--" + key + " does not apply to these multi-trait qt-java inputs");
+            throw new IOException("--" + key + " does not apply to these multi-trait " + o.get("method") + " inputs");
         if (!bed.format().equals("bed") || !o.getOrDefault("test", "additive").equals("additive"))
-            throw new IOException("Multi-trait qt-java requires additive autosomal BED. Use upstream test for other inputs");
+            throw new IOException("Multi-trait " + o.get("method") + " requires additive autosomal BED. Use upstream test for other inputs");
         if ((sealed || o.containsKey("genome-build")) && !Set.of("b37", "b38").contains(required(o, "genome-build")))
             throw new IOException("Specify --genome-build b37 or b38");
         if (o.containsKey("genome-build")) manifest.put("genome_build", o.get("genome-build"));
@@ -41,8 +48,8 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
             Path fit = Files.createDirectory(dir.resolve("fit"));
             try {
                 var model = RegenieToolsCli.loadModel(o, fit, hashes);
-                if (!"quantitative".equals(model.get("trait")) || !traits.equals(strings(model.get("phenotype_columns"))))
-                    throw new IOException("Supply all quantitative --phenotype-columns in fitted order");
+                if (!type.equals(model.get("trait")) || !traits.equals(strings(model.get("phenotype_columns"))))
+                    throw new IOException("Supply all " + type + " --phenotype-columns in fitted order");
                 var columns = strings(model.get("covariate_columns"));
                 var files = new HashSet<>(List.of("phenotypes.tsv", "predictions.list"));
                 if (!columns.isEmpty()) files.add("covariates.tsv");
@@ -52,7 +59,7 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
                 return align(bed, sex, traits, fit.resolve("phenotypes.tsv"), fit.resolve("covariates.tsv"),
                         columns, strings(model.get("categorical")), (boolean)model.get("rint"),
                         (String)model.get("missing"), predictions(fit.resolve("predictions.list"), traits, null),
-                        manifest, warnings);
+                        RegenieQtData.kind(binary, String.valueOf(model.get("binary_coding"))), manifest, warnings);
             } finally {
                 removeTree(fit);
             }
@@ -69,7 +76,8 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
         return align(bed, sex, traits, pin(o, "phenotypes", hashes),
                 columns.isEmpty() ? null : pin(o, "covariates", hashes), columns,
                 o.containsKey("categorical") ? names(o.get("categorical")) : List.of(), bool(o, "rint", false),
-                missing, predictions(pin(o, "pred-list", hashes), traits, hashes), manifest, warnings);
+                missing, predictions(pin(o, "pred-list", hashes), traits, hashes),
+                RegenieQtData.kind(binary, o.getOrDefault("binary-coding", "0/1")), manifest, warnings);
     }
 
     private static Map<String,Path> predictions(Path list, List<String> traits, Map<Path,String> hashes)
@@ -102,11 +110,15 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
 
     private static RegenieMultiData align(RegenieInputs.Genotypes bed, String sex, List<String> traits,
             Path phenotype, Path covariates, List<String> columns, List<String> categorical, boolean rint,
-            String missing, Map<String,Path> paths, Map<String,Object> manifest, List<String> warnings) throws IOException {
+            String missing, Map<String,Path> paths, Kind kind, Map<String,Object> manifest,
+            List<String> warnings) throws IOException {
         if (!columns.containsAll(categorical) || new HashSet<>(categorical).size() != categorical.size()
                 || !Collections.disjoint(traits, columns))
             throw new IOException("Select distinct traits and covariates and unique categorical columns from the design");
-        var y = RegenieQtData.index(RegenieTables.read(phenotype, traits, Set.of(), Kind.QUANTITATIVE));
+        var y = RegenieQtData.index(RegenieTables.read(phenotype, traits, Set.of(), kind));
+        int shift = kind == Kind.BINARY_ONE_TWO ? 1 : 0;
+        int[] cases = kind == Kind.QUANTITATIVE ? null : new int[traits.size()];
+        if (cases != null) manifest.put("binary_coding", shift == 1 ? "1/2" : "0/1");
         var x = columns.isEmpty() ? Map.<String,Row>of()
                 : RegenieQtData.index(RegenieTables.read(covariates, columns, Set.copyOf(categorical), Kind.COVARIATES));
         var phenos = new ArrayList<Row>();
@@ -128,6 +140,13 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
                     if (!f[4].equals(sex.equals("male") ? "1" : "2")) continue;
                 }
                 selected++;
+                // REGENIE screens matched cases before complete-case or covariate filtering.
+                if (cases != null && ph != null) {
+                    for (int j = 0; j < cases.length; j++) {
+                        String cell = ph.cells().get(j);
+                        if (!cell.equals("NA") && Double.parseDouble(cell) == 1 + shift) cases[j]++;
+                    }
+                }
                 if (ph == null || (strict ? ph.cells().contains("NA") : ph.cells().stream().allMatch("NA"::equals))) {
                     missingY++;
                     continue;
@@ -139,6 +158,11 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
                 indices[phenos.size()] = i;
                 phenos.add(ph);
             }
+        }
+        if (cases != null) {
+            for (int j = 0; j < cases.length; j++)
+                if (cases[j] < 10) throw new IOException("Require at least 10 matched cases for " + traits.get(j)
+                        + " before complete-case filtering. Check binary coding and the selected traits");
         }
         int n = phenos.size();
         if (n < indices.length || !y.isEmpty() || !sex.equals("pooled"))
@@ -157,7 +181,7 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
                 String value = row.cells().get(j);
                 if (value.equals("NA")) continue;
                 observed[keys.size()] = i;
-                values[keys.size()] = Double.parseDouble(value);
+                values[keys.size()] = Double.parseDouble(value) - shift;
                 keys.add(row.sample().upstreamKey());
             }
             int count = keys.size();
@@ -166,7 +190,9 @@ record RegenieMultiData(int[] indices, int stratumSize, List<double[]> basis, Li
                     RegenieLoco.read(paths.get(name), keys)));
         }
         if (data.stream().anyMatch(t -> t.y.length < n))
-            warnings.add("PER-TRAIT MISSINGNESS. Covariate projection and genotype imputation use the sample union. "
+            warnings.add("PER-TRAIT MISSINGNESS. " + (kind == Kind.QUANTITATIVE
+                    ? "Covariate projection and genotype imputation use the sample union. "
+                    : "Genotype imputation uses the union. Logistic fits use each trait's observed samples. ")
                     + "Review phenotype counts in traits.tsv and observed genotype N in results.tsv before comparing estimates.");
         manifest.put("missing_policy", missing);
         manifest.put("rint", rint);

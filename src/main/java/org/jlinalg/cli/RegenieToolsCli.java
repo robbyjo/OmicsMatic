@@ -266,6 +266,15 @@ final class RegenieToolsCli {
           Check case and control counts, carried singletons, failures and the family size in bh.tsv.
           See docs/literature/regenie-bt-burden.md for threshold and correction choices.
 
+        regenie-tools --method bt-java --genotypes BED_PREFIX --phenotype-columns NAME1,NAME2,...
+          --allele-order first|last --min-mac N --out NEW [--sex-specific male|female]
+          --model BINARY_FIT --genome-build b37|b38
+          OR --phenotypes FILE --pred-list FILE --missing complete|per-trait [--binary-coding 0/1|1/2]
+             [--covariates FILE --covariate-columns LIST [--categorical LIST]]
+          Separate logistic tests in one autosomal BED scan. Use the same correction options as below.
+          Supply ten or more matched cases per trait before filtering. Check traits.tsv and excluded.tsv.
+          See docs/literature/regenie-multi-bt.md for shared imputation and phenotype-specific N.
+
         regenie-tools --method bt-java --genotypes BED_PREFIX --phenotype-columns NAME
           --allele-order first|last --min-mac COUNT --out NEW_DIR
           --model SINGLE_BINARY_FIT --genome-build b37|b38

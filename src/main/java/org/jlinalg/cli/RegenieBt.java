@@ -29,9 +29,14 @@ final class RegenieBt {
 
     RegenieBt(Map<String,String> options, RegenieQtData data, List<double[]> basis,
               Map<String,Object> manifest, List<String> warnings) throws IOException {
+        this(options, data.y(), basis, manifest, warnings);
+    }
+
+    RegenieBt(Map<String,String> options, double[] response, List<double[]> basis,
+              Map<String,Object> manifest, List<String> warnings) throws IOException {
         preciseProjection = "bgen".equals(options.get("format"))
                 || "bt-java".equals(options.get("method")) && !"additive".equals(options.getOrDefault("test", "additive"));
-        y = data.y();
+        y = response;
         x = basis.toArray(double[][]::new);
         int cases = 0;
         for (double value : y) {
@@ -84,6 +89,13 @@ final class RegenieBt {
 
     // Non-PAR male heterozygotes contribute one half to the allele count.
     Result test(int chr, double[] prediction, double[] g, double mac, boolean flip) throws IOException {
+        return test(chr, prediction, g, mac, flip, null, null);
+    }
+
+    // In a batch REGENIE decides sparsity on the union before applying trait masks.
+    Result test(int chr, double[] prediction, double[] g, double mac, boolean flip, Boolean unionSparse,
+                RegenieMultiBt.Missing missing)
+            throws IOException {
         if (chromosome != chr) {
             // Tighten the unpenalized null fit for low-variance imputed dosages.
             nullFit = RegenieFirth.fit(y, x, prediction, new double[x.length], x.length, false,
@@ -102,7 +114,7 @@ final class RegenieBt {
             for (int j = 0; j < x.length; j++) coef[j] += weighted * x[j][i];
         }
         nullFit.solve(coef);
-        boolean sparse = nonzero <= y.length / 2;
+        boolean sparse = unionSparse == null ? nonzero <= y.length / 2 : unionSparse;
         boolean restrict = carriers && sparse && mac < 50;
         double score = 0, info = 0;
         for (int i = 0; i < y.length; i++) {
@@ -124,7 +136,8 @@ final class RegenieBt {
 
         boolean approximate = correction.equals("firth-approx");
         if (approximate && fixed == null)
-            fixed = RegenieFirth.fit(y, x, prediction, nullFit.beta(), x.length, true).eta();
+            fixed = RegenieFirth.penalized(y, x, prediction, nullFit.beta(), x.length,
+                    missing == null ? null : missing.covariates()).eta();
         if (restrict) restricted++;
         try {
             Fit reduced, alternative;
@@ -137,8 +150,9 @@ final class RegenieBt {
             } else {
                 double[][] full = Arrays.copyOf(x, x.length + 1);
                 full[x.length] = g;
-                reduced = RegenieFirth.fit(y, full, prediction, nullFit.beta(), x.length, true);
-                alternative = RegenieFirth.fit(y, full, prediction, reduced.beta(), full.length, true);
+                double[][] extra = missing == null ? null : missing.withMarker(flip);
+                reduced = RegenieFirth.penalized(y, full, prediction, nullFit.beta(), x.length, extra);
+                alternative = RegenieFirth.penalized(y, full, prediction, reduced.beta(), full.length, extra);
             }
             double chi = 2 * (alternative.likelihood() - reduced.likelihood());
             if (chi < -1e-9) throw new IOException("Negative likelihood ratio");

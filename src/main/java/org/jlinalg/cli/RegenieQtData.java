@@ -107,7 +107,7 @@ record RegenieQtData(int[] indices, double[] y, List<double[]> covariates,
                 stratum == 2 && profile.equals("2.2.4"), warnings, panel);
     }
 
-    private static Kind kind(boolean binary, String coding) throws IOException {
+    static Kind kind(boolean binary, String coding) throws IOException {
         if (!binary) return Kind.QUANTITATIVE;
         return switch (coding) {
             case "0/1" -> Kind.BINARY_ZERO_ONE;

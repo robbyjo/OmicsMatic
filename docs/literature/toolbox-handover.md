@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Test multiple binary traits in Java](regenie-multi-bt.md) with `regenie-tools --method bt-java --phenotype-columns Y1,Y2`. Supply matched LOCO predictions, review per-trait case counts and verify borderline Firth results against the requested upstream version.
+
 [Fit DESeq2 variance-stabilizing trends in Java](deseq2-trend.md) from raw counts with `deseq2-normalize vst --engine native --fit parametric`. Include a group table for a one-factor design. Local smoothing requires the original package or a compatible supplied grid.
 
 [Filter human exome genotypes across shards](bcftools-exome-qc.md) with `bcftools-study --method exome-qc --version 1.10.2`. Choose the paper or release policy explicitly. Verify the withdrawal list and use VCFs containing GT, DP and AD before any GT-only projection.
