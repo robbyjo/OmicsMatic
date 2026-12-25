@@ -4,6 +4,7 @@ LTPI estimates a research phenotype from correlated health records. The original
 
 | Command | Inputs and output |
 | --- | --- |
+| [`ltpi covariance`](covariance.md) | Build genetic and environmental matrices in Java from LDSC reports. Review pair coverage and eigenvalues before scoring. |
 | `ltpi binary-original` | Binary traits, prevalences and genetic covariance. Writes scores and a configuration summary for the next fit. |
 | `ltpi quantitative` | Native Java refinement of binary liabilities with quantitative traits and labelled covariance. |
 | `ltpi quantitative-original` | Quantitative refinement through the authors’ Python release. |
