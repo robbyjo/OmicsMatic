@@ -96,6 +96,10 @@ final class ColocGroups {
             pin.getValue().check();
             manifest.put(pin.getKey().name().toLowerCase(Locale.ROOT) + "_sha256",pin.getValue().sha256());
         }
+        diagnostics(manifest,warnings);
+    }
+
+    private void diagnostics(Map<String,Object> manifest, List<String> warnings) {
         manifest.put("tissues",List.copyOf(tissues.keySet()));
         manifest.put("at_cutoff",atCutoff);
         manifest.put("inconsistent_mass",inconsistentMass);
@@ -105,6 +109,26 @@ final class ColocGroups {
                 + "before interpreting probabilities. No normalization was applied.");
         if (tissues.values().stream().noneMatch(g -> g.acceptedPairs + g.acceptedComparisons > 0))
             warnings.add("No edge passed the H4 criterion. Check the input tables and threshold.");
+    }
+
+    @FunctionalInterface
+    interface VariantConsumer {
+        void add(String tissue, Node set, String variant, double pip) throws IOException;
+    }
+
+    private VariantConsumer onVariant;
+
+    // The QTL-only graph includes singletons. No GWAS edge may connect two of its components.
+    static Map<String,Collection<List<Node>>> qtlOnly(Path sets, Path pairs, String tissue,
+            VariantConsumer consumer, Map<String,Object> manifest, List<String> warnings) throws IOException {
+        var job = new ColocGroups(true,0.75,false);
+        job.onVariant = consumer;
+        job.load(Input.SUSIE,sets,tissue);
+        job.load(Input.PAIRS,pairs,tissue);
+        job.diagnostics(manifest,warnings);
+        var result = new TreeMap<String,Collection<List<Node>>>();
+        job.tissues.forEach((name,graph) -> result.put(name,graph.qtlComponents()));
+        return result;
     }
 
     private void load(Input type, Path file, String tissue) throws IOException {
@@ -158,7 +182,10 @@ final class ColocGroups {
                         String expected = n.kind() == ColocGroupGraph.Kind.E ? "eqtl" : "pcqtl";
                         if (!field(row,"cluster_id").equals(n.cluster()) || !field(row,"qtl_type").equals(expected))
                             throw new IOException("Phenotype, cluster and QTL type disagree");
-                        graph.variant(n,field(row,"variant_id"),probability(field(row,"pip"),"pip"));
+                        String variant = field(row,"variant_id");
+                        double pip = probability(field(row,"pip"),"pip");
+                        graph.variant(n,variant,pip);
+                        if (onVariant != null) onVariant.add(name,n,variant,pip);
                     } else {
                         double h4 = probability(field(row,"PP.H4"),"PP.H4");
                         if (h4 == cutoff) atCutoff++;

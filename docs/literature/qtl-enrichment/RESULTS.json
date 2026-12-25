@@ -1,0 +1,430 @@
+{
+  "catalog": "20261225-r15",
+  "studies": [
+    "P234"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "73fdb7106c1fb604a91914d43d214e4e104d1ce6edcaabf2d86fd0e0bcdeac21",
+    "cumulative": "de08c145bf07a61411c02a6f0828dc2588c5257800c89f666f81686681fa3ece"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1229,
+  "catalog_python_tests_per_checkout": 109,
+  "invocations_per_package": 2,
+  "identical_tables": {
+    "audit/credible-sets.tsv": "b664988f283fb12e3af8b3f39677a341064168bd97ca6aef4e1bf1134f0a3269",
+    "fit/credible-sets.tsv": "f571f0c420ac07115f7b10d2870dc5d024adc4fed228b6b33b988906d57ebf41",
+    "fit/enrichment.tsv": "841e0e83b2b9dd5aa56fbe69dd615152b73c3d329b8930a264fc51ef9abaa474",
+    "fit/gene-effects.tsv": "ce524cb859911e81be2f6b4515fae4ded0b3cef2e82bf22f8f1a124618cea5e9",
+    "fit/observations.tsv": "323ef71e480c87d31deaa75a192135339f42c2ed72c97c45a0e88f22db38b54a",
+    "synthetic.tsv": "373fdabcdce1732e0c4cbf3ed8159f2466efa66c1248eee85375707e2840a2c8"
+  },
+  "reference_checks": {
+    "scripts": {
+      "tools/literature/qtl_enrichment/verify.py": "f2df3a5897cba07b6cb7b501935e792c2b840dd95d81c36952988e7c38eead41",
+      "tools/literature/qtl_enrichment/control.py": "4c3cabbb03009b5f70dafb55b66292b8390a559402f9b522049686b4f6b92b19"
+    },
+    "pins": {
+      "susie.tar.gz": "e23ae0d00d52a046680d4285034d63b092ea3b42d48512dd1b8270c57613e8a1",
+      "pair_colocalizations.tar.gz": "5509494b6de3a8e20ac4f31dbbb6949dfd6e2c945c47368dac58d855c1ee05d2",
+      "workflow/scripts/utils.py": "41cf190a3cff1f2fe6ed0655785dbf4d1c12e7c556c930107e52232618cbf350",
+      "workflow/supplemental_figures/figure_s12.ipynb": "0d6ec8209277d6fce567e266ee17861d1295232fb161f54f65da7b8bed981992",
+      "workflow/supplemental_figures/figures/figure_s12.pdf": "c65888abb3aaefc32810ed743a276a46eb0e063705a6a9c8e6824627be9c1954"
+    },
+    "versions": {
+      "python": "3.11.9",
+      "pandas": "2.0.3",
+      "numpy": "1.24.4",
+      "scipy": "1.10.1",
+      "statsmodels": "0.14.1"
+    },
+    "paper": "https://doi.org/10.1016/j.ajhg.2026.02.022",
+    "deposit": "https://zenodo.org/records/18320563",
+    "repository": "https://github.com/kal26/pcqtls/tree/60f0d295d11b58bdf4035b4bbf8493828d09dd7f"
+  },
+  "verifier_sha256": "f2df3a5897cba07b6cb7b501935e792c2b840dd95d81c36952988e7c38eead41",
+  "comparisons": {
+    "commit": "60f0d295d11b58bdf4035b4bbf8493828d09dd7f",
+    "inputs": {
+      "susie.tar.gz": "e23ae0d00d52a046680d4285034d63b092ea3b42d48512dd1b8270c57613e8a1",
+      "pair_colocalizations.tar.gz": "5509494b6de3a8e20ac4f31dbbb6949dfd6e2c945c47368dac58d855c1ee05d2",
+      "workflow/scripts/utils.py": "41cf190a3cff1f2fe6ed0655785dbf4d1c12e7c556c930107e52232618cbf350",
+      "workflow/supplemental_figures/figure_s12.ipynb": "0d6ec8209277d6fce567e266ee17861d1295232fb161f54f65da7b8bed981992",
+      "workflow/supplemental_figures/figures/figure_s12.pdf": "c65888abb3aaefc32810ed743a276a46eb0e063705a6a9c8e6824627be9c1954"
+    },
+    "audit": {
+      "tissues": 13,
+      "sets": 37315,
+      "signals": 20888,
+      "variants": 899228,
+      "by_tissue": {
+        "Cells_Cultured_fibroblasts": {
+          "sets": 3123,
+          "signals": 1738,
+          "variants": 62593,
+          "max_pip_sum_delta": 2.930988785010413e-14
+        },
+        "Adipose_Visceral_Omentum": {
+          "sets": 1877,
+          "signals": 1061,
+          "variants": 51301,
+          "max_pip_sum_delta": 5.1958437552457326e-14
+        },
+        "Skin_Sun_Exposed_Lower_leg": {
+          "sets": 3362,
+          "signals": 1910,
+          "variants": 82695,
+          "max_pip_sum_delta": 3.6637359812630166e-14
+        },
+        "Esophagus_Muscularis": {
+          "sets": 2137,
+          "signals": 1192,
+          "variants": 57864,
+          "max_pip_sum_delta": 3.2529534621517087e-14
+        },
+        "Esophagus_Mucosa": {
+          "sets": 2649,
+          "signals": 1480,
+          "variants": 78111,
+          "max_pip_sum_delta": 5.1736392947532295e-14
+        },
+        "Lung": {
+          "sets": 2191,
+          "signals": 1241,
+          "variants": 57478,
+          "max_pip_sum_delta": 3.352873534367973e-14
+        },
+        "Muscle_Skeletal": {
+          "sets": 2998,
+          "signals": 1693,
+          "variants": 69391,
+          "max_pip_sum_delta": 6.039613253960852e-14
+        },
+        "Thyroid": {
+          "sets": 4066,
+          "signals": 2311,
+          "variants": 88740,
+          "max_pip_sum_delta": 5.040412531798211e-14
+        },
+        "Nerve_Tibial": {
+          "sets": 3310,
+          "signals": 1823,
+          "variants": 75470,
+          "max_pip_sum_delta": 3.4861002973229915e-14
+        },
+        "Artery_Tibial": {
+          "sets": 3029,
+          "signals": 1693,
+          "variants": 78369,
+          "max_pip_sum_delta": 5.5289106626332796e-14
+        },
+        "Skin_Not_Sun_Exposed_Suprapubic": {
+          "sets": 2471,
+          "signals": 1376,
+          "variants": 62101,
+          "max_pip_sum_delta": 4.4297898682543746e-14
+        },
+        "Adipose_Subcutaneous": {
+          "sets": 2879,
+          "signals": 1630,
+          "variants": 66865,
+          "max_pip_sum_delta": 5.218048215738236e-14
+        },
+        "Whole_Blood": {
+          "sets": 3223,
+          "signals": 1740,
+          "variants": 68250,
+          "max_pip_sum_delta": 1.0347278589506459e-13
+        }
+      },
+      "max_pip_sum_delta": 1.0347278589506459e-13,
+      "pip_mass_above_one": 2485
+    },
+    "synthetic": {
+      "tissue": "Whole_Blood",
+      "sets": 3223,
+      "variants": 39255,
+      "susie_rows": 68250,
+      "rows": 209911,
+      "genes": 8048,
+      "observations": 3223,
+      "high": 1609,
+      "low": 1614,
+      "models": 8,
+      "max_absolute_error": {
+        "gene_effects": {
+          "any_effect": 3.0531133177191805e-14,
+          "splice": 1.9984014443252818e-14,
+          "nmd": 1.965094753586527e-14,
+          "tad": 2.836619827917275e-14,
+          "ctcf": 2.930988785010413e-14,
+          "enhancer": 2.942091015256665e-14,
+          "promoter": 2.90878432451791e-14,
+          "signed_afc": 1.6819878823071122e-14,
+          "abs_afc": 1.6819878823071122e-14,
+          "pip_sum": 1.0347278589506459e-13
+        },
+        "observations": {
+          "vep_multi_gene": 0.0,
+          "vep_single_gene": 0.0,
+          "vep_promoter": 2.90878432451791e-14,
+          "enhancer": 2.942091015256665e-14,
+          "tad": 2.836619827917275e-14,
+          "ctcf": 2.930988785010413e-14,
+          "splice": 1.9984014443252818e-14,
+          "nmd": 1.965094753586527e-14,
+          "num_genes": 0.0,
+          "cv_afc": 2.502886786714953e-12,
+          "signal_cv": 2.502886786714953e-12,
+          "median_cv": 7.105427357601002e-15,
+          "high": 0.0
+        },
+        "estimates": {
+          "odds_ratio": 2.886579864025407e-15,
+          "ci_lower": 3.3306690738754696e-15,
+          "ci_upper": 5.329070518200751e-15,
+          "p_value": 3.219646771412954e-15
+        }
+      },
+      "synthetic_estimates": [
+        {
+          "annotation": "vep_multi_gene",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 1403,
+          "high_neg": 206,
+          "low_pos": 1296,
+          "low_neg": 318,
+          "min_expected": 261.59354638535524,
+          "beta": 0.4220280038706705,
+          "se": 0.098831407950982,
+          "odds_ratio": 1.5250512314227502,
+          "ci_lower": 1.2564898547381058,
+          "ci_upper": 1.8510147532777472,
+          "p_value": 1.9531436487887948e-05
+        },
+        {
+          "annotation": "vep_single_gene",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 159,
+          "high_neg": 1450,
+          "low_pos": 243,
+          "low_neg": 1371,
+          "min_expected": 200.68817871548248,
+          "beta": -0.3917675339546215,
+          "se": 0.1098932024698096,
+          "odds_ratio": 0.6758612104829407,
+          "ci_lower": 0.5448993104032591,
+          "ci_upper": 0.8382986858570516,
+          "p_value": 0.0003638780645962975
+        },
+        {
+          "annotation": "vep_promoter",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 182,
+          "high_neg": 181,
+          "low_pos": 253,
+          "low_neg": 257,
+          "min_expected": 217.1625814458579,
+          "beta": 0.0062884022530803,
+          "se": 0.0709410408863648,
+          "odds_ratio": 1.0063082157645322,
+          "ci_lower": 0.8756809358191822,
+          "ci_upper": 1.156421458653632,
+          "p_value": 0.9293659072515548
+        },
+        {
+          "annotation": "enhancer",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 184,
+          "high_neg": 197,
+          "low_pos": 248,
+          "low_neg": 260,
+          "min_expected": 215.66490847036923,
+          "beta": 0.0189220417650904,
+          "se": 0.0709537594894141,
+          "odds_ratio": 1.0191021981119803,
+          "ci_lower": 0.8867920452961067,
+          "ci_upper": 1.171153142053596,
+          "p_value": 0.7897145428314669
+        },
+        {
+          "annotation": "tad",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 195,
+          "high_neg": 204,
+          "low_pos": 273,
+          "low_neg": 238,
+          "min_expected": 220.65715172199813,
+          "beta": -0.0462768690054415,
+          "se": 0.0709465950135253,
+          "odds_ratio": 0.9547775772741712,
+          "ci_lower": 0.8308303637380434,
+          "ci_upper": 1.0972158238946588,
+          "p_value": 0.5142221596514093
+        },
+        {
+          "annotation": "ctcf",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 176,
+          "high_neg": 203,
+          "low_pos": 226,
+          "low_neg": 298,
+          "min_expected": 200.68817871548248,
+          "beta": 0.0275461667117809,
+          "se": 0.0710446050778127,
+          "odds_ratio": 1.0279290701169346,
+          "ci_lower": 0.8943136731407507,
+          "ci_upper": 1.1815073445994022,
+          "p_value": 0.6982154150278979
+        },
+        {
+          "annotation": "splice",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 206,
+          "high_neg": 121,
+          "low_pos": 286,
+          "low_neg": 190,
+          "min_expected": 155.25876512565932,
+          "beta": -0.103264277890974,
+          "se": 0.071345442570033,
+          "odds_ratio": 0.9018885927683375,
+          "ci_lower": 0.7841940505595587,
+          "ci_upper": 1.037247136962148,
+          "p_value": 0.1477893030402413
+        },
+        {
+          "annotation": "nmd",
+          "reason": "success",
+          "high": 1609,
+          "low": 1614,
+          "high_pos": 186,
+          "high_neg": 143,
+          "low_pos": 269,
+          "low_neg": 224,
+          "min_expected": 183.21532733478125,
+          "beta": -0.0716524052163169,
+          "se": 0.0714503754677373,
+          "odds_ratio": 0.9308543997175236,
+          "ci_lower": 0.8092134375844885,
+          "ci_upper": 1.0707804310071192,
+          "p_value": 0.3159440721644165
+        }
+      ]
+    },
+    "digitized_odds_and_intervals": {
+      "vep_multi_gene": [
+        0.939531,
+        0.900958,
+        0.979755
+      ],
+      "vep_single_gene": [
+        1.225459,
+        1.175779,
+        1.277238
+      ],
+      "vep_promoter": [
+        1.07401,
+        0.989349,
+        1.165915
+      ],
+      "enhancer": [
+        0.926109,
+        0.866526,
+        0.989789
+      ],
+      "tad": [
+        0.952288,
+        0.848648,
+        1.068584
+      ],
+      "ctcf": [
+        1.132745,
+        0.784781,
+        1.634992
+      ],
+      "splice": [
+        1.423585,
+        1.203661,
+        1.683693
+      ]
+    },
+    "versions": {
+      "python": "3.11.9",
+      "pandas": "2.0.3",
+      "numpy": "1.24.4",
+      "scipy": "1.10.1",
+      "statsmodels": "0.14.1"
+    },
+    "outputs": {
+      "audit/credible-sets.tsv": "b664988f283fb12e3af8b3f39677a341064168bd97ca6aef4e1bf1134f0a3269",
+      "fit/credible-sets.tsv": "f571f0c420ac07115f7b10d2870dc5d024adc4fed228b6b33b988906d57ebf41",
+      "fit/enrichment.tsv": "841e0e83b2b9dd5aa56fbe69dd615152b73c3d329b8930a264fc51ef9abaa474",
+      "fit/gene-effects.tsv": "ce524cb859911e81be2f6b4515fae4ded0b3cef2e82bf22f8f1a124618cea5e9",
+      "fit/observations.tsv": "323ef71e480c87d31deaa75a192135339f42c2ed72c97c45a0e88f22db38b54a",
+      "synthetic.tsv": "373fdabcdce1732e0c4cbf3ed8159f2466efa66c1248eee85375707e2840a2c8"
+    }
+  },
+  "study_uses": [
+    {
+      "paper_id": "P234",
+      "tool_id": "coloc",
+      "tool": "coloc",
+      "version": "v.5",
+      "use_summary": "Compared principal-component QTL, single-gene expression QTL and GWAS credible sets by colocalization within each tissue and grouped connected sets.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Colocalization of pcQTL, eQTL, and GWAS hits",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13087463/"
+    },
+    {
+      "paper_id": "P234",
+      "tool_id": "susie",
+      "tool": "SuSiE",
+      "version": "0.12.35",
+      "use_summary": "The authors used susieR with individual-level genotypes to fine-map expression and principal-component phenotypes, repeated the analysis after genotype shuffling and used the credible sets for colocalization.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Discovery and fine-mapping of pcQTLs and eQTLs",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13087463/"
+    },
+    {
+      "paper_id": "P234",
+      "tool_id": "tensorqtl",
+      "tool": "tensorQTL",
+      "version": "",
+      "use_summary": "Used tensorQTL cis permutation mode to obtain empirical p-values/q-values and phenotype-level 5-percent FDR, and cis_nominal mode for complete variant-phenotype statistics used in allelic-fold-change and PIP-weighted summaries.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Phenotype-level permutation-based FDR",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13087463/"
+    },
+    {
+      "paper_id": "P234",
+      "tool_id": "vep",
+      "tool": "Ensembl VEP",
+      "version": "",
+      "use_summary": "VEP114 consequence indicators were combined with posterior inclusion probabilities across credible sets for annotation probabilities and logistic enrichment analyses.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / PIP-weighted variant annotations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13087463/"
+    }
+  ],
+  "warnings": [
+    "Audit includes published PIPs and pair colocalizations only. Signals use strict PP.H4 > 0.75 and include singletons.",
+    "All fitted annotations, TAD flags and allelic effects are synthetic controls on the deposited whole-blood membership.",
+    "The published enrichment fit is pending the original matched VEP 114, TAD and signed aFC panel. No raw participant analysis or original runtime claim.",
+    "The seven digitized odds ratios and confidence limits are separate approximate targets from the authors’ vector plot. They are excluded from synthetic comparisons."
+  ]
+}

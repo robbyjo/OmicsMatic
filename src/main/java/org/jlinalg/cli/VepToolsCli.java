@@ -17,8 +17,10 @@ public final class VepToolsCli {
     static int run(String[] args,PrintStream out,PrintStream err) {
         Path root=null;boolean owned=false;var execution=new LinkedHashMap<String,Object>();
         try {
+            if (args.length > 0 && args[0].equals("qtl-enrichment"))
+                return QtlEnrichment.run(Arrays.copyOfRange(args,1,args.length),out,err);
             if (args.length > 0 && args[0].equals("--select")) return VepSelect.run(args,out,err);
-            if(args.length==1&&args[0].equals("--help")){out.println(VepPick.HELP+VepSelect.HELP+"\nvep-tools --request UTF8_JSON | --verify BUNDLE\nRUN: NATIVE complete literal CSQ ledgers or ORIGINAL VEP105 with explicit reference and analysis options. See docs/vep-tools.md.\n"+ACTION);return 0;}
+            if(args.length==1&&args[0].equals("--help")){out.println(VepPick.HELP+VepSelect.HELP+QtlEnrichment.HELP+"\nvep-tools --request UTF8_JSON | --verify BUNDLE\nRUN: NATIVE complete literal CSQ ledgers or ORIGINAL VEP105 with explicit reference and analysis options. See docs/vep-tools.md.\n"+ACTION);return 0;}
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));out.println("Verified saved VEP capture and recomputed every native ledger. "+ACTION);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --select POLICY, --request JSON, --verify BUNDLE or --help");
             Path source=Path.of(args[1]).toAbsolutePath().normalize();byte[] original=NextflowFiles.bytes(source,2000000);var raw=object(SimpleJson.parse(StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(original)).toString()),"request");var r=VepToolsRequest.validate(raw);root=resolve(source.getParent(),text(r,"out"));Files.createDirectories(root.getParent());Files.createDirectory(root);owned=true;

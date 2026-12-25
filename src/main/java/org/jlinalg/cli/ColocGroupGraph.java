@@ -128,10 +128,12 @@ final class ColocGroupGraph {
         }
     }
 
+    Collection<List<Node>> qtlComponents() { return qtl.groups(); }
+
     void write(TableWriter groups, TableWriter qtls, TableWriter audit) throws IOException {
         var components = joint.groups();
         for (List<Node> members : components) writeGroup(groups,members,false);
-        var qtlComponents = qtl.groups();
+        var qtlComponents = qtlComponents();
         for (List<Node> members : qtlComponents) writeGroup(qtls,members,true);
         audit.printRecord(tissue,comparisons,acceptedComparisons,pairs,acceptedPairs,components.size(),
                 withVariants ? variants : "NA",withVariants ? sets.size() : "NA",

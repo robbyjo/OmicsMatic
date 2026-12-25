@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Audit QTL signals and fit annotation enrichment](qtl-enrichment.md) for P234. Both public archives are sufficient for the 13-tissue audit. A study fit requires aligned VEP 114 annotations, TAD flags and signed log2 aFC. The eight tested fits use synthetic annotations.
+
 [Check TMT precision](tmt-precision.md) before using the P144 permutation selections. Review RANBP6 and MRPL47, plus 15 other unresolved groups. The licensed search remains pending.
 
 [Predict marginal effects and test contrasts](gcta-fixed-contrast.md) with GCTA fixed-effect covariance, a supplied model or Java generalized least squares. For R023, 42 of 45 published panels support only a point check. Review the T2D sensitivity to rounded standard errors.
