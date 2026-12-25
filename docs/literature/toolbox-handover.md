@@ -1,4 +1,6 @@
-# Omics toolbox handover, 24 December 2026 (UTC)
+# Omics toolbox handover, 25 December 2026 (UTC)
+
+[Compute Popcorn scores in Java](../popcorn-tools.md) with `popcorn-tools --example native` and `popcorn-tools --engine native --request scores.json --out NEW`. Review `SENSITIVITY.tsv` for adjusted cross scores affected by exact zero products. Verify the panels, weighting and source runtime before fitting.
 
 [Test multiple binary traits in Java](regenie-multi-bt.md) with `regenie-tools --method bt-java --phenotype-columns Y1,Y2`. Supply matched LOCO predictions, review per-trait case counts and verify borderline Firth results against the requested upstream version.
 

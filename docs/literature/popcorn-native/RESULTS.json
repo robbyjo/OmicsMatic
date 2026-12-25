@@ -1,0 +1,292 @@
+{
+  "releases": {
+    "Popcorn-1.0-3c21c41f": "d66eda2ba688013445151a2873b674f20c3d5a70d3f2073101b8ff8fb4c8e460",
+    "Popcorn-1.1-20a29e8c": "0f3f9690405b5117ab6caa952e9c0d969f7bc9d62b4ecaf91f2a741f0f3c6590"
+  },
+  "checker_sha256": "49943fbb4752b08e72aa76d003ad750c6d8a2a03c1f562a18c4c0ebbc55c9436",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "f01c2777260a60cd1e5231393892f15094140202789b956a46fa7bf790dd726f",
+    "src/main/java/org/jlinalg/cli/PopcornToolsCli.java": "6bf8d73f79ff564ed7cac3904ae96cfe4df42396f4241d6ac7922aa878060e17",
+    "src/main/java/org/jlinalg/cli/PopcornNative.java": "77674cecc3a7741b11be36464d284b734247fc9a7bd1aacbb03da984e810d0f9",
+    "src/main/java/org/jlinalg/genetics/PopcornLdScores.java": "853cd72cef7eecc65bfb4de74c431aa7cf79d5c98595c7b2b872462614c78a77",
+    "src/main/java/org/jlinalg/genetics/PopcornPanel.java": "daa77b5280b631de6313a9fb7ba62899b71e8a5f6134a0c5d917542d58911fe1"
+  },
+  "tests_per_package": 511,
+  "software_controls_only": true,
+  "paper_cohorts_refit": false,
+  "panels": {
+    "test/EAS_ref.bed": {
+      "url": "https://raw.githubusercontent.com/brielin/Popcorn/20a29e8cb9c43fe88de8e903537eb874d52f38b3/test/EAS_ref.bed",
+      "bytes": 6250003,
+      "sha256": "a2710d46af10ff1a91336012da6471d48ae861fd2e034ce1d8c4689d2ec41239",
+      "blob": "032ad188bdd3c4bb3f74d28aab940bcdec13cf0b"
+    },
+    "test/EAS_ref.bim": {
+      "url": "https://raw.githubusercontent.com/brielin/Popcorn/20a29e8cb9c43fe88de8e903537eb874d52f38b3/test/EAS_ref.bim",
+      "bytes": 1366213,
+      "sha256": "33f106b1398be9706e7575dae8fccc6d53827efa0554b0bb2ae471879099d316",
+      "blob": "a63dda33816e677cf61015107231afd6e9d17c23"
+    },
+    "test/EAS_ref.fam": {
+      "url": "https://raw.githubusercontent.com/brielin/Popcorn/20a29e8cb9c43fe88de8e903537eb874d52f38b3/test/EAS_ref.fam",
+      "bytes": 14126,
+      "sha256": "32abd368b58b2ee6d52118e1303dafd6b89bf90402214e41c48c3c7111e23f2d",
+      "blob": "db63c2a09f97e19fcfdcda6a13ebf6cc23e9bd28"
+    },
+    "test/EUR_ref.bed": {
+      "url": "https://raw.githubusercontent.com/brielin/Popcorn/20a29e8cb9c43fe88de8e903537eb874d52f38b3/test/EUR_ref.bed",
+      "bytes": 6250003,
+      "sha256": "2d98bfad387a4a0fc26fd8e9e24adcd30c9e387a484134dd453ee1a8fc6f171e",
+      "blob": "3e4e1b66a734d0057ed04feacbf3c8d641fb9c57"
+    },
+    "test/EUR_ref.bim": {
+      "url": "https://raw.githubusercontent.com/brielin/Popcorn/20a29e8cb9c43fe88de8e903537eb874d52f38b3/test/EUR_ref.bim",
+      "bytes": 1366213,
+      "sha256": "aba30b8ea6ce3241d515f0ddf5200712a8a143a40034c3a1a2fed03d05544269",
+      "blob": "11f0ae399a93a0be46cfb85b87a56e91ae030cc0"
+    },
+    "test/EUR_ref.fam": {
+      "url": "https://raw.githubusercontent.com/brielin/Popcorn/20a29e8cb9c43fe88de8e903537eb874d52f38b3/test/EUR_ref.fam",
+      "bytes": 14142,
+      "sha256": "93dec1b71e0869d594d9287a36adee04a25543e08582c4aab98cb58c1b6a4440",
+      "blob": "da381173187cda8b3c5f024c2736baf8ccb333a3"
+    }
+  },
+  "numerical_stack": {
+    "numpy": "1.23.5",
+    "scipy": "1.10.1",
+    "pandas": "2.1.4",
+    "statsmodels": "0.14.1",
+    "pysnptools": "0.5.13",
+    "bottleneck": "1.3.7",
+    "bed-reader": "1.0.6",
+    "h5py": "3.8.0"
+  },
+  "additional_import": "six==1.17.0",
+  "python": "3.11.9 Windows x86_64",
+  "jars": {
+    "public": "96d95de8821d002826b6efb291d29e55492fd06565219b98f39a1faedbc1f353",
+    "cumulative": "5ecf665213b10ad0562b37fe5a07f5a1319bf711cadc56617597a9e7bd6dda24"
+  },
+  "cases_per_jar": 12,
+  "rows_per_jar": 183344,
+  "absolute_tolerance": 1e-09,
+  "columns": [
+    "af1",
+    "af2",
+    "score1",
+    "score2",
+    "scoreX"
+  ],
+  "all_identifiers_positions_alleles_matched": true,
+  "full_replays_per_jar": 12,
+  "matched_between_packages": true,
+  "cross_differences_above_tolerance": 14421,
+  "all_cross_discrepancies_inside_per_marker_zero_sign_bounds": true,
+  "comparisons": {
+    "Popcorn-1.0-3c21c41f-impact": {
+      "rows": 1233,
+      "pairs": 11620,
+      "zero_pairs": 12,
+      "rows_with_nonzero_bound": 21,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        4.218847493575595e-15,
+        1.7763568394002505e-15,
+        0.017299976536922834
+      ],
+      "max_abs_cross_outside_ties": 1.887379141862766e-15,
+      "cross_differences_above_tolerance": 18,
+      "native_sha256": "748a99d323eab11c47507adc2406db547c7190fca250fe2b797465457b85b4ea",
+      "original_sha256": "f917074f4c1d36ead1ab4c4e1b1333193e2a7fd7ab019f98188cffc9780b149e"
+    },
+    "Popcorn-1.0-3c21c41f-effect": {
+      "rows": 1233,
+      "pairs": 8603,
+      "zero_pairs": 10,
+      "rows_with_nonzero_bound": 18,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        4.440892098500626e-15,
+        3.774758283725532e-15,
+        0.011586590275596165
+      ],
+      "max_abs_cross_outside_ties": 2.4424906541753444e-15,
+      "cross_differences_above_tolerance": 15,
+      "native_sha256": "f7df175318261e84e79493b453e9431252467330789f9a175750db1ec4e7111d",
+      "original_sha256": "ca784549b2a4ddcfa0d8df2054226860adc1b771bf82c9d3ed2dd1bb4a2b9e52"
+    },
+    "Popcorn-1.0-3c21c41f-weights": {
+      "rows": 1095,
+      "pairs": 3653,
+      "zero_pairs": 4,
+      "rows_with_nonzero_bound": 0,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        3.219646771412954e-15,
+        2.4424906541753444e-15,
+        1.7763568394002505e-15
+      ],
+      "max_abs_cross_outside_ties": 1.7763568394002505e-15,
+      "cross_differences_above_tolerance": 0,
+      "native_sha256": "08e412d470fd4485528eda7bddfeea1851675e7ffa0372a712dad24726952ed9",
+      "original_sha256": "8dc8cfd5af223e5620e663b362cc4938c7ea3abf266bf832ff5972616dc9031d"
+    },
+    "Popcorn-1.0-3c21c41f-range": {
+      "rows": 315,
+      "pairs": 725,
+      "zero_pairs": 0,
+      "rows_with_nonzero_bound": 0,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        6.661338147750939e-15,
+        2.220446049250313e-15,
+        3.552713678800501e-15
+      ],
+      "max_abs_cross_outside_ties": 3.552713678800501e-15,
+      "cross_differences_above_tolerance": 0,
+      "native_sha256": "0921050d52b8e1df13157db87932abb071851f8e579f3497d5bf9bdc7efb8727",
+      "original_sha256": "dbda6d404648bbfee76f80babedbeceb0c218ca7252dfbbaff2da9d30cd4f480"
+    },
+    "Popcorn-1.0-3c21c41f-authors-raw": {
+      "rows": 43898,
+      "pairs": 15743905,
+      "zero_pairs": 9268,
+      "rows_with_nonzero_bound": 0,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        2.8137492336099967e-12,
+        2.7284841053187847e-12,
+        2.2737367544323206e-13
+      ],
+      "max_abs_cross_outside_ties": 2.2737367544323206e-13,
+      "cross_differences_above_tolerance": 0,
+      "native_sha256": "4c2a9bd34c29ff54cc906971ccec447ad8bcac971cdc5a635faa9e90ade66077",
+      "original_sha256": "197d422c0e494dc5d5c040a3e044d50237994471953c874b8597a9762238a91e"
+    },
+    "Popcorn-1.0-3c21c41f-authors-adjusted": {
+      "rows": 43898,
+      "pairs": 15743905,
+      "zero_pairs": 9268,
+      "rows_with_nonzero_bound": 7849,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        2.9274360713316128e-12,
+        2.5295321393059567e-12,
+        0.028773066304782713
+      ],
+      "max_abs_cross_outside_ties": 1.8474111129762605e-13,
+      "cross_differences_above_tolerance": 7461,
+      "native_sha256": "c8a86dfc0e6dea0db965fbc032e9a2abe6f55c432db358c33676aa2136e8ac08",
+      "original_sha256": "9f1888f1ceab0e0198b442e0ac8e1387ab79e3433070855403aec36811e66cef"
+    },
+    "Popcorn-1.1-20a29e8c-impact": {
+      "rows": 1233,
+      "pairs": 11620,
+      "zero_pairs": 12,
+      "rows_with_nonzero_bound": 21,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        4.218847493575595e-15,
+        1.7763568394002505e-15,
+        0.017299976536922834
+      ],
+      "max_abs_cross_outside_ties": 1.887379141862766e-15,
+      "cross_differences_above_tolerance": 18,
+      "native_sha256": "748a99d323eab11c47507adc2406db547c7190fca250fe2b797465457b85b4ea",
+      "original_sha256": "f917074f4c1d36ead1ab4c4e1b1333193e2a7fd7ab019f98188cffc9780b149e"
+    },
+    "Popcorn-1.1-20a29e8c-effect": {
+      "rows": 1233,
+      "pairs": 8603,
+      "zero_pairs": 10,
+      "rows_with_nonzero_bound": 18,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        4.440892098500626e-15,
+        3.774758283725532e-15,
+        0.011586590275596165
+      ],
+      "max_abs_cross_outside_ties": 2.4424906541753444e-15,
+      "cross_differences_above_tolerance": 15,
+      "native_sha256": "f7df175318261e84e79493b453e9431252467330789f9a175750db1ec4e7111d",
+      "original_sha256": "ca784549b2a4ddcfa0d8df2054226860adc1b771bf82c9d3ed2dd1bb4a2b9e52"
+    },
+    "Popcorn-1.1-20a29e8c-weights": {
+      "rows": 1095,
+      "pairs": 3653,
+      "zero_pairs": 4,
+      "rows_with_nonzero_bound": 0,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        3.219646771412954e-15,
+        2.4424906541753444e-15,
+        1.7763568394002505e-15
+      ],
+      "max_abs_cross_outside_ties": 1.7763568394002505e-15,
+      "cross_differences_above_tolerance": 0,
+      "native_sha256": "08e412d470fd4485528eda7bddfeea1851675e7ffa0372a712dad24726952ed9",
+      "original_sha256": "8dc8cfd5af223e5620e663b362cc4938c7ea3abf266bf832ff5972616dc9031d"
+    },
+    "Popcorn-1.1-20a29e8c-range": {
+      "rows": 315,
+      "pairs": 725,
+      "zero_pairs": 0,
+      "rows_with_nonzero_bound": 0,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        6.661338147750939e-15,
+        2.220446049250313e-15,
+        3.552713678800501e-15
+      ],
+      "max_abs_cross_outside_ties": 3.552713678800501e-15,
+      "cross_differences_above_tolerance": 0,
+      "native_sha256": "0921050d52b8e1df13157db87932abb071851f8e579f3497d5bf9bdc7efb8727",
+      "original_sha256": "dbda6d404648bbfee76f80babedbeceb0c218ca7252dfbbaff2da9d30cd4f480"
+    },
+    "Popcorn-1.1-20a29e8c-authors-raw": {
+      "rows": 43898,
+      "pairs": 15743905,
+      "zero_pairs": 9268,
+      "rows_with_nonzero_bound": 0,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        2.8421709430404007e-13,
+        2.4158453015843406e-13,
+        2.3447910280083306e-13
+      ],
+      "max_abs_cross_outside_ties": 2.3447910280083306e-13,
+      "cross_differences_above_tolerance": 0,
+      "native_sha256": "4ba065dfa1360531d94877ce297da0f8496ff23a0da510b4644359ab4e0472f3",
+      "original_sha256": "adbba41ab21ed45db82b19268756988154f2add0c5af30cf1789925f16bee5a0"
+    },
+    "Popcorn-1.1-20a29e8c-authors-adjusted": {
+      "rows": 43898,
+      "pairs": 15743905,
+      "zero_pairs": 9268,
+      "rows_with_nonzero_bound": 7849,
+      "max_abs_by_column": [
+        0.0,
+        0.0,
+        2.5579538487363607e-13,
+        4.547473508864641e-13,
+        0.030120481927711662
+      ],
+      "max_abs_cross_outside_ties": 2.2026824808563106e-13,
+      "cross_differences_above_tolerance": 6894,
+      "native_sha256": "f4378d752f7a29835de0bf27c409b8a666da1971cc01af8bea03b7d26b979b28",
+      "original_sha256": "2181715076ed89da8585be9b97ebcc8c1ca4bdb5a21768900eccb07971a435da"
+    }
+  }
+}

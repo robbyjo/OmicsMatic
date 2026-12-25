@@ -11,7 +11,9 @@ public final class PopcornToolsCli {
     private PopcornToolsCli() { }
     public static int run(String[] args,PrintStream out,PrintStream err) {
         try {
-            if(args.length==0||Arrays.equals(args,new String[]{"--help"})){emit(out,"popcorn-tools --profiles\n--example binding|compute|fit|compute-fit\n--bind RUNTIME_REQUEST.json --out NEW_BINDING\n--request ANALYSIS_REQUEST.json --out NEW_CAPTURE\n--verify CAPTURE --scratch NEW_DIRECTORY\n\nOriginal Popcorn1.0/1.1 two-population score computation and fitting, explicit genetic-effect/genetic-impact correlation, original regression or MLE, optional source block jackknife and native Java complete aligned-row WLS checks. Linux x86_64 Java required for upstream execution; Windows can use WSL. Native numerical API: org.jlinalg.genetics.PopcornRegression. Commands install nothing. See docs/popcorn-tools.md.\n\n"+PopcornRuntime.ACTION);return 0;}
+            if (args.length >= 2 && args[0].equals("--engine") && args[1].equals("native"))
+                return PopcornNative.run(args, out, err);
+            if(args.length==0||Arrays.equals(args,new String[]{"--help"})){emit(out,"popcorn-tools --profiles\n--example native|binding|compute|fit|compute-fit\n--engine native --request SCORES.json --out NEW_DIRECTORY\n--engine native --verify NATIVE_DIRECTORY --scratch NEW_DIRECTORY\n--bind RUNTIME_REQUEST.json --out NEW_BINDING\n--request ANALYSIS_REQUEST.json --out NEW_CAPTURE\n--verify CAPTURE --scratch NEW_DIRECTORY\n\nOriginal Popcorn1.0/1.1 two-population score computation and fitting, explicit genetic-effect/genetic-impact correlation, original regression or MLE, optional source block jackknife and native Java complete aligned-row WLS checks. Use --engine native to compute two-population LD scores from PLINK panels on Windows or Linux without Python. Use Linux x86_64 Java for upstream execution. Native numerical API: org.jlinalg.genetics.PopcornRegression. Commands install nothing. See docs/popcorn-tools.md.\n\n"+PopcornRuntime.ACTION);return 0;}
             if(Arrays.equals(args,new String[]{"--profiles"})){emit(out,NextflowJson.json(PopcornRuntime.profiles()));return 0;}
             if(args.length==2&&args[0].equals("--example")){emit(out,NextflowJson.json(example(args[1])));return 0;}
             if(args.length==4&&args[0].equals("--bind")&&args[2].equals("--out")){Path root=PopcornRuntime.bind(Path.of(args[1]).toAbsolutePath().normalize(),Path.of(args[3]),()->{});emit(err,PopcornRuntime.ACTION);emit(out,"COMPLETE_POPCORN_RUNTIME_BINDING_ONLY "+root);return 0;}
@@ -23,6 +25,7 @@ public final class PopcornToolsCli {
     }
     private static void warnings(Path root,PrintStream err)throws IOException {var audit=NextflowFiles.object(NextflowFiles.json(root.resolve("OUTPUT-AUDIT.json"),16777216));for(String warning:NextflowFiles.strings(audit.get("warnings")))emit(err,"WARNING POPCORN: "+warning);emit(err,PopcornRuntime.ACTION);}
     static Object example(String mode)throws IOException {
+        if (mode.equals("native")) return PopcornNative.example();
         String profile="Popcorn-1.0-3c21c41f";
         if(mode.equals("binding"))return map("schema_version",1,"profile",profile,"source","/absolute/unmodified/Popcorn-1.0-source-view","python","/absolute/private/venv/bin/python","library_path","","roots",List.of("/absolute/private/venv"));
         if(!Set.of("compute","fit","compute-fit").contains(mode))throw new IOException("Choose binding, compute, fit or compute-fit");boolean compute=!mode.equals("fit"),fit=!mode.equals("compute");
