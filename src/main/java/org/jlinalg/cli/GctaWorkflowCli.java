@@ -19,11 +19,13 @@ public final class GctaWorkflowCli {
 
     public static void main(String[] args){int code=run(args,System.out,System.err);if(code!=0)System.exit(code);}
     static int run(String[] args,PrintStream out,PrintStream err) {
+        if (args.length > 0 && args[0].equals("fixed-contrast"))
+            return GctaFixedContrast.run(Arrays.copyOfRange(args,1,args.length),out,err);
         if (args.length > 0 && args[0].equals("cojo"))
             return GctaCojoCli.run(Arrays.copyOfRange(args,1,args.length),out,err);
         try {
             if(args.length==1&&args[0].equals("--help")) {
-                out.println(GctaCojoCli.HELP + "GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion/PCA/LD_SCORE/LD_SCORE_REGION (docs/literature/gcta-ld-score.md) or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. Native PCA uses one prepared GRM and returns all signed eigenvalues. See docs/literature/gcta-pca.md. FASTGWA_MLM and FASTGWA_LINEAR require an explicit maf and quantitative phenotype. See docs/literature/fastgwa-quantitative.md. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
+                out.println(GctaCojoCli.HELP + GctaFixedContrast.HELP + "GctaWorkflowCli --request UTF8_JSON | --verify COMPLETE_BUNDLE\nRUN: explicit native GRM/sparse conversion/PCA/LD_SCORE/LD_SCORE_REGION (docs/literature/gcta-ld-score.md) or original GRM/PCA/COJO/REML/LD-score/sparse/binary-fastGWA/MTCOJO. Native PCA uses one prepared GRM and returns all signed eigenvalues. See docs/literature/gcta-pca.md. FASTGWA_MLM and FASTGWA_LINEAR require an explicit maf and quantitative phenotype. See docs/literature/fastgwa-quantitative.md. MTCOJO requires declared traits, reference/weight LD shards and GSMR/supplied causal-effect mode; effects stay as supplied. VERIFY: offline captured-input/export checks. REPLAY: NEW output, preserving parent capture.\n"+ACTION);return 0;
             }
             if(args.length==2&&args[0].equals("--verify")){verify(Path.of(args[1]));out.println("Verified saved GCTA capture. "+SCOPE);return 0;}
             if(args.length!=2||!args[0].equals("--request"))throw new IOException("Require --request JSON, --verify BUNDLE or --help");

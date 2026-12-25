@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Predict marginal effects and test contrasts](gcta-fixed-contrast.md) with GCTA fixed-effect covariance, a supplied model or Java generalized least squares. For R023, 42 of 45 published panels support only a point check. Review the T2D sensitivity to rounded standard errors.
+
 [Compare gland densities](gland-density.md) using per-gland Welch tests or paired image means. Inspect skipped panels and verify the sampling unit before interpreting the R046 comparisons.
 
 [Fit a UMAT layout](umat.md) from component scores or saved adjacent-stage neighbours. Check the stage order and overlapping graph blocks before use. P104 cites P021 for this method.
