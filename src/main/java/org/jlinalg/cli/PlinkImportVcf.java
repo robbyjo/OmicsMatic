@@ -38,10 +38,10 @@ final class PlinkImportVcf {
                 && s.chars().allMatch(c->c>=33 && c<=126);
     }
 
-    private void roster(String[] ids) throws IOException {
+    boolean[] roster(String[] ids,List<PlinkGlmInputs.Id> oxford) throws IOException {
         if (header!=null) {
             if (!Arrays.equals(ids,header)) throw new IOException("Match all sample IDs and their order across shards");
-            return;
+            return selected;
         }
         if (ids.length>1_000_000) throw new IOException("Too many sample columns for this BED profile");
         var seen=new HashSet<String>();
@@ -55,22 +55,25 @@ final class PlinkImportVcf {
             for (int i=0;i<ids.length;i++) {
                 String id=ids[i];
                 if (!validId(id) || id.equals("0") || !seen.add(id))
-                    throw new IOException("Invalid or repeated VCF IID in sample column "+(i+1));
+                    throw new IOException("Invalid or repeated IID in sample column "+(i+1));
                 if (keep!=null && !keep.contains(id)) continue;
                 count++;
                 selected[i]=true;
-                String row=(cfg.doubleId()?id:"0")+"\t"+id;
+                String fid=oxford==null?(cfg.doubleId()?id:"0"):oxford.get(i).fid();
+                if (!validId(fid)) throw new IOException("Invalid FID in sample column "+(i+1));
+                String row=fid+"\t"+id;
                 fam.write(row+"\t0\t0\t0\t-9\n");
                 qc.write(row+"\tyes\tunassigned\n");
                 pca.write(row+"\tyes\tyes\n");
             }
         }
-        if (keep!=null && count!=keep.size()) throw new IOException("Unknown IID in --keep. Check the VCF header");
-        if (count==0) throw new IOException("Supply at least one VCF sample");
+        if (keep!=null && count!=keep.size()) throw new IOException("Unknown IID in --keep. Check the input sample IDs");
+        if (count==0) throw new IOException("Supply at least one sample");
         packed=new byte[(count+3)/4];
+        return selected;
     }
 
-    private void metadata(String s) throws IOException {
+    void metadata(String s) throws IOException {
         if (s.startsWith("##reference=") || s.startsWith("##contig=")) {
             String lower=s.toLowerCase(Locale.ROOT);
             boolean mismatch=cfg.build().equals("GRCh37")
@@ -107,7 +110,7 @@ final class PlinkImportVcf {
             }
             if (!gt || s==null || !s.startsWith(HEADER))
                 throw new IOException("Declare FORMAT/GT and supply a tab-separated VCF header with samples");
-            roster(s.substring(HEADER.length()).split("\t",-1));
+            roster(s.substring(HEADER.length()).split("\t",-1),null);
             while ((s=in.readLine())!=null) {
                 line++;
                 row(s,shard,line,panel);
@@ -139,6 +142,13 @@ final class PlinkImportVcf {
         return null;
     }
 
+    void position(int chr,int pos) throws IOException {
+        if (chr<lastChr || chr==lastChr && pos<lastPos) throw new IOException("Sort input by autosome and position");
+        if (pos>lengths.getOrDefault(Integer.toString(chr),Integer.MAX_VALUE)) throw new IOException("Site exceeds contig length");
+        lastChr=chr;
+        lastPos=pos;
+    }
+
     private void row(String s,int shard,long line,PlinkImportPanel panel) throws IOException {
         String[] f=s.split("\t",10);
         if (f.length!=10) throw new IOException("Expected nine fixed columns followed by samples");
@@ -149,12 +159,7 @@ final class PlinkImportVcf {
         int pos=Integer.parseInt(f[1]);
         if (pos<=0 || pos>Integer.MAX_VALUE-1 || !Integer.toString(pos).equals(f[1]))
             throw new IOException("Use positive canonical VCF positions");
-        if (chr>0) {
-            if (chr<lastChr || chr==lastChr && pos<lastPos) throw new IOException("Sort shards by autosome and position");
-            if (pos>lengths.getOrDefault(m.group(1),Integer.MAX_VALUE)) throw new IOException("Site exceeds contig length");
-            lastChr=chr;
-            lastPos=pos;
-        }
+        if (chr>0) position(chr,pos);
         String reason=exclusion(f,chr);
         String id=f[2];
         PlinkImportCalls calls=cfg.calls();

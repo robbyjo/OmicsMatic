@@ -2,7 +2,7 @@
 
 `plink-tools --task make-bed` writes a variant-major BED fileset for the existing [native QC](plink-native-qc.md), [PCA](plink-genetic-pca.md) and [LD](plink-ld.md) commands. This Java path needs no PLINK installation. Use [VCF export](plink-vcf.md) for the opposite direction.
 
-**Keep the files private.** The output contains genotypes and sample IDs. BED loses phase, phase sets, dosage, genotype probabilities, genotype quality and pedigree information. Use [dosage analysis](plink-dosage-native.md) for DS or GP. Never label a dosage-only dataset as hard calls. The command requires explicit GT and does not choose a hard-call threshold.
+**Keep the files private.** The output contains genotypes and sample IDs. BED loses phase, phase sets, dosage, genotype probabilities, genotype quality and pedigree information. Use [dosage analysis](plink-dosage-native.md) for DS or GP. This GT profile requires explicit genotypes. For the separate dosage conversion, [review BGEN and VCF hard calls](plink-hard-calls.md) and select the field or allele order explicitly.
 
 ## Start with one file
 

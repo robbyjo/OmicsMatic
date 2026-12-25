@@ -1,0 +1,410 @@
+{
+  "scope": "Native Java PLINK 2 autosomal dosage conversion. Synthetic genotype panels and a downstream Java COJO check. No cohort refit or new original GCTA execution.",
+  "warning": "Confirm allele order before calling dosages. The first COJO control exported REF last but declared it first and reversed homozygotes. The verified control explicitly uses ref-first at both steps. Only the two FAM identity columns are compared. Symbolic D/d in example_3chr.bgen falls outside the supported DNA profile.",
+  "reference": {
+    "url": "https://s3.amazonaws.com/plink2-assets/beta1/plink2_win64_20261024.zip",
+    "bytes": 11461459,
+    "archive_sha256": "0106823deecdca211be386a3225a6984b289471a89617b2a9ec664e1f650367c",
+    "sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "version": "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)"
+  },
+  "tests_per_package": 555,
+  "suites": 14,
+  "jars": {
+    "public": "7aeb89a964310742809c4d82572eadfe3ed8c62f6e058a2b5195d57d578236f8",
+    "cumulative": "5c5bfe6bfc28bb8b5a9279e5bada7db6db6041198bcccbf8da03e261326532aa"
+  },
+  "matched_between_packages": true,
+  "independent_checks": {
+    "cases": {
+      "DS-0": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 55,
+        "output_sha256": {
+          "bed": "d9ea13ca32bf5795fe32f9e5ec93ed7e35ff3f9f5e491723852ac128a49884ac",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "DS",
+        "subset": false,
+        "threshold": "0",
+        "variants": 4
+      },
+      "DS-0.2": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 33,
+        "output_sha256": {
+          "bed": "a4fb2a68dfae6658cd01cb212956108e673c1e27baea9d52b9aa840eb3a5fac6",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "DS",
+        "subset": false,
+        "threshold": "0.2",
+        "variants": 4
+      },
+      "DS-0.49999": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 27,
+        "output_sha256": {
+          "bed": "227a8f6b4e9523c65866163a44460456ab024435fa31573abb757128f503e507",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "DS",
+        "subset": false,
+        "threshold": "0.49999",
+        "variants": 4
+      },
+      "DS-default": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 43,
+        "output_sha256": {
+          "bed": "9563c637df6a70b65f6b5c6cb0e57c12628ebdbb76713090c536fe72ac2db71d",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "DS",
+        "subset": false,
+        "threshold": "default",
+        "variants": 4
+      },
+      "DS-keep": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 24,
+        "fam_ids_identical": true,
+        "missing": 13,
+        "output_sha256": {
+          "bed": "8c29e77043a7d16d88bcbebbdc728c24d805e12400aef9f7fd7764d586b321f3",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "d71106d04e0fa825b87485c69ebefabb2895bd8906ac0e7a2124d3c9bdf93805"
+        },
+        "samples": 6,
+        "source": "DS",
+        "subset": true,
+        "threshold": "default",
+        "variants": 4
+      },
+      "GP-0": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 55,
+        "output_sha256": {
+          "bed": "d9ea13ca32bf5795fe32f9e5ec93ed7e35ff3f9f5e491723852ac128a49884ac",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "GP",
+        "subset": false,
+        "threshold": "0",
+        "variants": 4
+      },
+      "GP-0.2": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 33,
+        "output_sha256": {
+          "bed": "a4fb2a68dfae6658cd01cb212956108e673c1e27baea9d52b9aa840eb3a5fac6",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "GP",
+        "subset": false,
+        "threshold": "0.2",
+        "variants": 4
+      },
+      "GP-0.49999": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 27,
+        "output_sha256": {
+          "bed": "227a8f6b4e9523c65866163a44460456ab024435fa31573abb757128f503e507",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "GP",
+        "subset": false,
+        "threshold": "0.49999",
+        "variants": 4
+      },
+      "GP-default": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 43,
+        "output_sha256": {
+          "bed": "9563c637df6a70b65f6b5c6cb0e57c12628ebdbb76713090c536fe72ac2db71d",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "GP",
+        "subset": false,
+        "threshold": "default",
+        "variants": 4
+      },
+      "bgen16": {
+        "bed_bytes_identical": true,
+        "bed_sha256": "56895ea2c22d54dab086fde8da8f0a010c90738daf8cf0b828f01e1d7d6a0c7d",
+        "bim_tokens_identical": true,
+        "cells": 98431,
+        "fam_ids_identical": true,
+        "samples": 257,
+        "variants": 383
+      },
+      "bgen8": {
+        "bed_bytes_identical": true,
+        "bed_sha256": "56895ea2c22d54dab086fde8da8f0a010c90738daf8cf0b828f01e1d7d6a0c7d",
+        "bim_tokens_identical": true,
+        "cells": 98431,
+        "fam_ids_identical": true,
+        "samples": 257,
+        "variants": 383
+      },
+      "ds": {
+        "bed_bytes_identical": true,
+        "bed_sha256": "56895ea2c22d54dab086fde8da8f0a010c90738daf8cf0b828f01e1d7d6a0c7d",
+        "bim_tokens_identical": true,
+        "cells": 98431,
+        "fam_ids_identical": true,
+        "samples": 257,
+        "variants": 383
+      },
+      "ref-first-0": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 55,
+        "output_sha256": {
+          "bed": "b5cc5355142b11282caf64afe8beded7424df9a2f3691384f22d22a75eaf8b12",
+          "bim": "d10096efd1663a35567011ab286e559fb5ce528818a8e9938fd718e77ac72dd5",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-first",
+        "subset": false,
+        "threshold": "0",
+        "variants": 4
+      },
+      "ref-first-0.2": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 33,
+        "output_sha256": {
+          "bed": "2ced6ada11ae3d65135c4eaf98fe69fef4075897a508923972ce28a256dc832d",
+          "bim": "d10096efd1663a35567011ab286e559fb5ce528818a8e9938fd718e77ac72dd5",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-first",
+        "subset": false,
+        "threshold": "0.2",
+        "variants": 4
+      },
+      "ref-first-0.49999": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 27,
+        "output_sha256": {
+          "bed": "50bfb6bd6034ea4bb043324129731112f4297908aa90604ba9b2376c438d3f79",
+          "bim": "d10096efd1663a35567011ab286e559fb5ce528818a8e9938fd718e77ac72dd5",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-first",
+        "subset": false,
+        "threshold": "0.49999",
+        "variants": 4
+      },
+      "ref-first-default": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 43,
+        "output_sha256": {
+          "bed": "f306d67cf230e225cab70f62178f269f99bce8a791080556f960b4184be493e0",
+          "bim": "d10096efd1663a35567011ab286e559fb5ce528818a8e9938fd718e77ac72dd5",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-first",
+        "subset": false,
+        "threshold": "default",
+        "variants": 4
+      },
+      "ref-last-0": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 55,
+        "output_sha256": {
+          "bed": "d9ea13ca32bf5795fe32f9e5ec93ed7e35ff3f9f5e491723852ac128a49884ac",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-last",
+        "subset": false,
+        "threshold": "0",
+        "variants": 4
+      },
+      "ref-last-0.2": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 33,
+        "output_sha256": {
+          "bed": "a4fb2a68dfae6658cd01cb212956108e673c1e27baea9d52b9aa840eb3a5fac6",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-last",
+        "subset": false,
+        "threshold": "0.2",
+        "variants": 4
+      },
+      "ref-last-0.49999": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 27,
+        "output_sha256": {
+          "bed": "227a8f6b4e9523c65866163a44460456ab024435fa31573abb757128f503e507",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-last",
+        "subset": false,
+        "threshold": "0.49999",
+        "variants": 4
+      },
+      "ref-last-default": {
+        "bed_bytes_identical": true,
+        "bim_tokens_identical": true,
+        "cells": 76,
+        "fam_ids_identical": true,
+        "missing": 43,
+        "output_sha256": {
+          "bed": "9563c637df6a70b65f6b5c6cb0e57c12628ebdbb76713090c536fe72ac2db71d",
+          "bim": "12c8b8c535a9710584f7a75e3ad68b7fd0e78050dd6d8676ed5c067fb4e0a704",
+          "fam": "c0386d492d200ecab82d49b6707722cf5c826e5226abf43585a179dbd81ebfda"
+        },
+        "samples": 19,
+        "source": "ref-last",
+        "subset": false,
+        "threshold": "default",
+        "variants": 4
+      }
+    },
+    "cells": 296533,
+    "cojo": {
+      "bed_identical": true,
+      "bgen": "1.2, 16-bit, ref-first",
+      "engine": "native Java COJO",
+      "fixture": "gcta_cojo.verify.backward_case",
+      "identical_table_rows": {
+        "conditional": 2,
+        "excluded": 0,
+        "joint": 2,
+        "ld": 2,
+        "selection": 4
+      },
+      "joint_effects": {
+        "s1": 0.077,
+        "s2": 0.07599999999999998
+      },
+      "mode": "select",
+      "p": 0.001,
+      "samples": 8,
+      "selection": [
+        "LEAD",
+        "ENTER",
+        "ENTER",
+        "REMOVE"
+      ],
+      "synthetic": true,
+      "variants": 5
+    },
+    "comparisons": 20,
+    "plink_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+    "status": "PASS",
+    "synthetic": true
+  },
+  "cojo_tables_sha256": {
+    "conditional.tsv": "4cb4a7ad2c8db1102d043631248791dc55d84abbcd27e22084ed4cf524da4131",
+    "excluded.tsv": "b8d08a9e2637a369e408690f081d794420b9d991d54cf464d0a470a0070e215f",
+    "joint.tsv": "fd5ad31a0c12ef3a3c5e7ff79e13cadd533d47ea2539d6cb8682f570193f803b",
+    "ld.tsv": "bd4e38cbd32a8a83d3b55a5d779f580c9f700d1e44ba30d66ff1acd6e17f9928",
+    "selection.tsv": "ea61c9949a723315b4f9598e3072d9a84271fb1cad44989fedbeea79cfc4ae03"
+  },
+  "checker_sha256": "75770dce28fe3dd6734164377c470135273cf419dfb99164f0f0ca9d25bde5cc",
+  "cojo_checker_sha256": "b93ac79509fc2e9689e92d22993e0a48c3fa15fb4ce7c805af5c93503099bc07",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/PlinkMakeBed.java": "4f768e6ad365bd878032a119c666a60431a85b767cc08da0952d5bf8527c9932",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "99eeb9d39a787c27b88c2a27ed998e04cdda8020e3f8f875ba73dc8953bded0d",
+    "src/main/java/org/jlinalg/cli/PlinkHardCalls.java": "1b30b39456b90b70b5cf90ccd1645f508af234dfdbaeffbdebdd94aab93edeb2",
+    "src/main/java/org/jlinalg/cli/PlinkImportVcf.java": "93fc958bfffa2175625e45aaeed6f6b50407931101ad59b9baa1539d493e6e5c",
+    "src/main/java/org/jlinalg/cli/PlinkToolsCli.java": "a275be607ee873d6a624f006dd719756165325c30521bdb2a43f7164a3e50209",
+    "src/test/java/org/jlinalg/cli/PlinkHardCallsTest.java": "77862293aaa84fe8c2461448b94e3b64d1ad1000c5256375fe6d3521c9f52e81",
+    "tools/literature/plink_dosage/check_hard_calls.py": "75770dce28fe3dd6734164377c470135273cf419dfb99164f0f0ca9d25bde5cc",
+    "tools/literature/plink_dosage/cojo_roundtrip.py": "b93ac79509fc2e9689e92d22993e0a48c3fa15fb4ce7c805af5c93503099bc07",
+    "tools/literature/plink-runtime-lock.json": "58b05d2d20d9c277436db1dc5a5beddfb43acbe452c175fb51aa396f71c1d421",
+    "tools/literature/plink_dosage/check_glm.py": "fc81deec76f61dfb7af8070c0bd3cbdc064a5ee679e307df70cb7aa5190f4d96",
+    "tools/literature/gcta_cojo/verify.py": "9afa7e76eeacee704a4c6c0b85dbfd0b10e5b0811e27a4f028ea389c2d606bf8",
+    "src/main/java/org/jlinalg/cli/PlinkDsBgen.java": "afae6ce5e8f8b966b7c62238230506760db94ab5a13b2633f71d57ac07fa653d",
+    "src/main/java/org/jlinalg/cli/PlinkDsVcf.java": "ed2cb4e3bd251c3587a2915664a1274cc21c2fc506a4ee0f2541fdb0c89af4db",
+    "src/main/java/org/jlinalg/cli/PlinkImportPanel.java": "aaedc2767e8783c468127f551d0d8a369c2dcc268decb1cef3f60fd5e2b10e1a"
+  },
+  "studies": [
+    {
+      "paper": "R003",
+      "doi": "10.1038/s41588-024-01884-7",
+      "pmcid": "PMC11387196",
+      "xml_sha256": "281833d70e9c7877966363638a994356e6cc37581d265ab9d1a63f592ec83e5f",
+      "paragraphs": [
+        {
+          "index": 56,
+          "sha256": "31df0e551c160b1a881d79964bd3e79470e10466db721e2549da6cc56a128a7e"
+        }
+      ]
+    }
+  ]
+}

@@ -602,7 +602,9 @@ final class OmicsCatalogCli {
             case "hail" -> "For eligible inputs, check the Hail runtime and supported operations. See docs/literature/HAIL_WORKFLOWS.md. "
                     + "For P191 after liftover and external raw scoring, use prs-validation calibrate with separate "
                     + "AoUPRS sums and supplied ancestry PCs. See docs/literature/prs-calibration.md.";
-            case "plink2" -> ADC + "For P097 use plink-tools --task make-bed to import VCF hard calls before QC. "
+            case "plink2" -> ADC + "For R003 use plink-tools --task make-bed --bgen FILE --ref-mode ref-first or ref-last "
+                    + "for autosomal LD reference hard calls before COJO. Confirm the allele order and review missing calls. "
+                    + "For P097 use plink-tools --task make-bed to import VCF hard calls before QC. "
                     + "See docs/literature/plink-make-bed.md. "
                     + "For exact hard-call PCA use plink-tools --task pca --engine native --pca-weights plink2. "
                     + "For P249 review the chromosome 1 panel. For P191 use --algorithm approx --components 20 "

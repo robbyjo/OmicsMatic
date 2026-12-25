@@ -8,22 +8,29 @@ import org.jlinalg.cli.AnalysisFileSupport.Pin;
 import org.jlinalg.genetics.PlinkBedDataset;
 import static org.jlinalg.cli.FollowupSupport.*;
 
-/** Native PLINK 2 --vcf --make-bed profile for autosomal GT calls. */
+/** Native PLINK 2 --make-bed for autosomal GT or explicitly selected dosages. */
 final class PlinkMakeBed {
     private PlinkMakeBed() {}
 
     static final Set<String> ALLOWED = Set.of("task","engine","vcf","vcfs","genome-build","out","options-file",
             "keep","sample-id","variant-id","half-call","min-dp","max-dp","min-gq","sites","pass-only",
-            "duplicate-ids","duplicate-positions");
+            "duplicate-ids","duplicate-positions","dosage","hard-call-threshold","bgen","sample","ref-mode");
     static final String HELP = """
         plink-tools --task make-bed --vcf FILE --genome-build GRCh37|GRCh38 --out NEW
-          Or use --vcfs PATHS.txt for sorted VCF shards with identical sample order.
+          Or use --vcfs PATHS.txt for sorted GT shards with identical sample order.
+          For dosages, choose --vcf FILE --dosage DS|GP or replace --vcf FILE with
+          --bgen FILE --ref-mode ref-first|ref-last [--sample OXFORD.sample].
+          [--hard-call-threshold 0.1] Distance from nearest integer in [0,0.5).
+          Dosage imports keep named diploid biallelic autosomal sites in sorted order.
+          They support --keep and --duplicate-positions. Oxford IDs are preserved.
+          BED loses uncertainty and phase. Review docs/literature/plink-hard-calls.md.
+          The remaining filters apply to GT import only.
           [--engine native] [--keep IIDS.txt] [--sample-id iid|double-id]
           [--variant-id keep|missing|all] [--half-call error|missing|reference|haploid]
           [--min-dp N] [--max-dp N] [--min-gq N] [--pass-only true|false]
           [--sites strict|biallelic|snps|nonpalindromic]
           [--duplicate-ids error|exclude-all] [--duplicate-positions keep|exclude-all]
-        Import sorted human autosomal biallelic diploid GT. No DS/GP inference.
+        Default VCF mode imports sorted human autosomal biallelic diploid GT. No DS/GP inference.
         Default strict rejects unsupported sites. Other site modes filter explicitly.
         Use panel.bed/bim/fam with --bfile NEW/panel. Check sites.tsv.gz, the sample
         rosters and WARNINGS.md. Keep private. See docs/literature/plink-make-bed.md.
@@ -89,7 +96,14 @@ final class PlinkMakeBed {
             Settings cfg=settings(opts);
             if (parsed.recipeSha256()!=null) meta.put("options_file_sha256",parsed.recipeSha256());
             var pins=new LinkedHashMap<String,Pin>();
-            List<Pin> inputs=inputs(opts,pins);
+            boolean dosage=PlinkHardCalls.validate(opts);
+            List<Pin> inputs;
+            if (opts.containsKey("bgen")) {
+                Pin bgen=AnalysisFileSupport.input(opts,"bgen");
+                pins.put("bgen",bgen);
+                if (opts.containsKey("sample")) pins.put("sample",AnalysisFileSupport.input(opts,"sample"));
+                inputs=List.of(bgen);
+            } else inputs=inputs(opts,pins);
             Set<String> keep=null;
             if (opts.containsKey("keep")) {
                 Pin p=AnalysisFileSupport.input(opts,"keep");
@@ -107,9 +121,9 @@ final class PlinkMakeBed {
             meta.put("input_sha256",hashes);
             meta.put("engine","native");
             meta.put("genome_build",cfg.build());
-            meta.put("sites",cfg.sites());
+            meta.put("sites",dosage?"named-autosomal-biallelic":cfg.sites());
             meta.put("variant_id",cfg.ids());
-            meta.put("sample_id",cfg.doubleId()?"double-id":"iid");
+            meta.put("sample_id",pins.containsKey("sample")?"oxford":cfg.doubleId()?"double-id":"iid");
             meta.put("half_call",opts.getOrDefault("half-call","error"));
             meta.put("pass_only",cfg.passOnly());
             meta.put("duplicate_ids",opts.getOrDefault("duplicate-ids","error"));
@@ -119,7 +133,8 @@ final class PlinkMakeBed {
 
             var vcf=new PlinkImportVcf(cfg,dir,keep);
             try (var panel=new PlinkImportPanel(dir,cfg)) {
-                for (int i=0;i<inputs.size();i++) vcf.read(inputs.get(i).path(),i+1,panel);
+                if (dosage) PlinkHardCalls.read(opts,pins,vcf,panel,meta,warnings);
+                else for (int i=0;i<inputs.size();i++) vcf.read(inputs.get(i).path(),i+1,panel);
                 panel.finish(vcf.samples(),meta,warnings);
             }
             for (Pin p:pins.values()) p.check();
@@ -128,8 +143,8 @@ final class PlinkMakeBed {
                     throw new IOException("Output dimensions disagree with the admitted panel");
                 bed.readPackedRow(bed.variantCount()-1);
             }
-            vcf.report(meta,warnings);
-            warnings.add("Keep these genotypes and identifiers private. Only GT is retained. BIM A1 is ALT and A2 is REF."
+            if (!dosage) vcf.report(meta,warnings);
+            warnings.add("Keep these genotypes and identifiers private. Only hard calls are retained. BIM A1 is ALT and A2 is REF."
                     +" Verify the build and allele orientation before combining panels.");
             warnings.add("FAM uses unknown parents, sex and phenotype. All samples are treated as founders."
                     +" Check the QC and PCA rosters before using them. Confirm ancestry and relatedness separately.");
