@@ -194,6 +194,8 @@ final class OmicsCatalogCli {
             case "deseq2" -> "Use deseq2-tools wald --input fitted.tsv --out NEW for unshrunken Wald coefficients. "
                     + "See docs/literature/deseq2-wald.md. For count models see deseq2-tools fit --help and "
                     + "docs/literature/deseq2-fit.md. Count replacement is opt-in with --min-replicates-for-replace 7. "
+                    + "Use deseq2-normalize vst --counts counts.tsv --fit parametric --engine native --out NEW "
+                    + "for variance stabilization. See docs/literature/deseq2-trend.md. "
                     + "Use deseq2-normalize rlog --counts counts.tsv --dispersions dispersions.tsv --out NEW "
                     + "for exploratory regularized log expression. See docs/literature/deseq2-rlog.md. "
                     + "Use deseq2-normalize pca --matrix transformed.tsv --metadata samples.tsv --out NEW "

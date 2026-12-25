@@ -12,10 +12,11 @@ import static org.jlinalg.cli.AnalysisFileSupport.*;
 /** Native variance stabilization with an optional original-package dispersion fit. */
 final class Deseq2VstCli {
     private Deseq2VstCli() {}
-    private static final Set<String> FIT_OPTIONS = Set.of("rscript","libraries","groups","nsub","timeout");
+    private static final Set<String> FIT_OPTIONS = Set.of("engine","rscript","libraries","groups","nsub","timeout");
     private static final String HELP = """
             deseq2-normalize vst --counts counts.tsv --out NEW --trend trend.tsv
-            deseq2-normalize vst --counts counts.tsv --out NEW --fit parametric|mean|local --rscript PATH
+            deseq2-normalize vst --counts counts.tsv --out NEW --fit parametric|mean --engine native
+            deseq2-normalize vst --counts counts.tsv --out NEW --fit parametric|mean|local [--engine original] --rscript PATH
               Optional for either mode: --type ratio|poscounts OR --factors factors.tsv
               Additional fitting options: --groups groups.tsv, --nsub N, --libraries PATH_LIST, --timeout SECONDS
             Supply gene followed by sample IDs as the counts header and nonnegative integer counts.
@@ -23,7 +24,10 @@ final class Deseq2VstCli {
             Native Java uses a supplied trend with columns fit, parameter, value. Use mean with
             parameter mean or parametric with asymptDisp and extraPois. Reuse local grids only
             on the matching data. See docs/literature/deseq2-vst.md for the local grid format.
-            With --fit, R 4.6.1 and DESeq2 1.52.0 estimate the dispersion trend. The default design
+            With --fit, the default engine uses R 4.6.1 and DESeq2 1.52.0. Use --engine native
+            for Java fitting without R. Omit --libraries, --rscript and --timeout in this mode.
+            Native fitting skips a failed parametric fit with guidance for local regression.
+            See docs/literature/deseq2-trend.md for gene-dispersions.tsv. The default design
             is intercept only. --groups requests a single factor. --nsub selects the fast vst subset.
             Read vst.tsv, WARNINGS.md and analysis-status.json. Use transformed counts for exploration.
             SKIP3 means restore the prerequisite. FAIL2 means correct inputs and retry in a new directory.
@@ -88,7 +92,13 @@ final class Deseq2VstCli {
             Files.copy(pins.get("trend").path(),trend);
             warnings.add("Confirm that the supplied dispersion trend and size factors are appropriate for these samples. No model was fitted.");
         } else {
-            Deseq2TrendFit.run(opts,dir,data,sf,means,maximum,groups,meta,warnings);
+            String engine = opts.getOrDefault("engine","original");
+            meta.put("fit_engine",engine);
+            switch (engine) {
+                case "native" -> Deseq2NativeTrend.run(opts,dir,data,sf,groups,meta,warnings);
+                case "original" -> Deseq2TrendFit.run(opts,dir,data,sf,means,maximum,groups,meta,warnings);
+                default -> throw new IOException("Use --engine native or original with --fit");
+            }
         }
         var transform = readTrend(trend,means,sf,maximum,meta);
         if (!frozen && !opts.get("fit").equals(meta.get("actual_fit")))

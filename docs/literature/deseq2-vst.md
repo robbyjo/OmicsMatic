@@ -45,7 +45,11 @@ Both samples have transformed values of 1 for A and 2 for B. With no `--factors`
 java -jar omicsmatic.jar deseq2-normalize vst --counts counts.tsv --type ratio --trend trend.tsv --out estimated --no-log --no-config
 ```
 
-## Estimate a trend from counts
+## Estimate a trend in Java
+
+Use `deseq2-normalize vst --counts raw.tsv --engine native --fit parametric --out fitted` to estimate a new dispersion trend without R. The [native fitting guide](deseq2-trend.md) covers mean fits, group designs, fast subsets, per-gene estimates and recovery if a local fit is needed. Keep the original counts for differential testing.
+
+## Estimate a trend with the original package
 
 Use a sufficiently large count table with biological replication. Install the [original DESeq2 runtime](DESEQ2_TOOLS.md) only where permitted. The optional fitting bridge requires R 4.6.1 and DESeq2 1.52.0. Provide the full path to Rscript and, if necessary, a list of existing package directories with the platform's path separator. Keep the input directory private.
 

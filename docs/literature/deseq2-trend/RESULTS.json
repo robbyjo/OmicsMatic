@@ -1,0 +1,219 @@
+{
+  "scope": "Native DESeq2 1.52.0 unweighted gene-wise and VST trend estimation for intercept and one factor. Fresh public EPICC trend-only check. No original paper model or cohort replication.",
+  "comparison_runtime": "R 4.6.1 with DESeq2 1.52.0. matrixStats was built with R 4.6.2 and loaded successfully.",
+  "alert": "Four EPICC dispersion estimates exceeded the initial 1e-5 absolute threshold. The adjusted log likelihood comparison was added after observing those deviations. Use the original package for exact intermediate estimates. Iteration counts can differ.",
+  "matrix_absolute_tolerance": 1e-08,
+  "epicc_commit": "ca98c2362073d66297a9d2d552ba8c6b06440fb0",
+  "epicc_files": {
+    "All_EPICC_counts.allgenes.txt.gz": "db39679bdb812e8f17aef2320f953cdc1ea82b6ddcf019806e32daa2bfe6dd1b",
+    "compiledGeneInfo.txt.gz": "bc1eaeee5500fda9951c9e46d09b904bd3f7560579849922904b75c0e40667b4",
+    "ribosomal_genes_hsa03010.txt": "ec303b95671d99197e7c9509a5452979a3ddc6b0f1a9c419158641876387b1db",
+    "ListRNAPass.EPICC.txt": "ab98586517872db2fcdf455bf828b6fb4e21699bfd15436c7277a5cf0a256b9a",
+    "2.gene_expression_normalisation_and_filtering.Rmd": "8785518d225d0ee659615cfedaccb8cde9a5b05450d1e10c48f63573a715e3e5"
+  },
+  "epicc_dimensions": {
+    "genes": "19671",
+    "samples": "297",
+    "groups": "28",
+    "normal": "18",
+    "zeros": "967",
+    "total": "6972084888",
+    "fit": "parametric",
+    "reference": "trend-only",
+    "replaced": "NA"
+  },
+  "deseq2_source_sha256": "8c91699286336350e66eec132ce6fdf5bb4af78e2a4d015a5a61224f62a95984",
+  "modules": {
+    "src/DESeq2.cpp": "5ab1b09544566649a5c0909b16900f3f09d61d93aea000eee18c51bfb2dad895",
+    "R/core.R": "1aa7f02de40d176c6930e0990697f1db59ab5b49b8a4bd730bc9de8660042aec"
+  },
+  "studies": [
+    {
+      "paper": "P032",
+      "pmcid": "PMC11754113",
+      "doi": "10.1038/s41586-024-08314-y",
+      "xml_sha256": "44df1e91dbc025680203535757e487d29cfe251baab78512eeda7d08aa9c018a",
+      "matching_paragraphs": 5
+    },
+    {
+      "paper": "P086",
+      "pmcid": "PMC12807868",
+      "doi": "10.1038/s41588-025-02419-4",
+      "xml_sha256": "e86d82649ded7514aeefc415766183634f634fcadb6bf176194b7fdaa4b400a1",
+      "matching_paragraphs": 8
+    },
+    {
+      "paper": "P092",
+      "pmcid": "PMC13649587",
+      "doi": "10.1038/s41588-026-02755-z",
+      "xml_sha256": "fc014a5aa8da660c539697a0420623b1288783da0719eb32c7d0b637989eeae2",
+      "matching_paragraphs": 3
+    },
+    {
+      "paper": "P098",
+      "pmcid": "PMC13649585",
+      "doi": "10.1038/s41588-026-02745-1",
+      "xml_sha256": "ba9e42bab5724fa432d1ebca231aee315fb21f8925fda26a7236a176ca94b9ed",
+      "matching_paragraphs": 5
+    },
+    {
+      "paper": "P137",
+      "pmcid": "PMC12695633",
+      "doi": "10.1038/s41588-025-02349-1",
+      "xml_sha256": "7624e120d8d8c4dedd44a2c9747667ca0122063cd2a0795b72c14cb845420ddc",
+      "matching_paragraphs": 2
+    }
+  ],
+  "deseq2_catalog_papers": 42,
+  "deseq2_catalog_uses": 44,
+  "reference_script_sha256": "56c7ea6ebf098089aec538f7a212b87999764425779e6b75fb55d4dc41ed0b53",
+  "checker_sha256": "04987fd6360c59d9e6a70b47366d6b69f99560e227610ac665c0b70f0421b1c1",
+  "original_r_scripts": {
+    "control.R": "dfd5e7668039bb3c7da31ea35d53029c3d75bdd0962d9e87e53257cc0915cead",
+    "reference.R": "9feedb9d3dd5f3a49fe271e1b782f8a0bf8f9a54ec4182d25de62aa08a84111a"
+  },
+  "source_sha256": {
+    "src/main/java/org/jlinalg/cli/Deseq2VstCli.java": "c75f43835a59541b49fcd1c7be03f87d9b557f95bc061a1a96c8e1dc0545eae9",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "deb9b919455e00285ea743de961e0730c3762633cd70cd27a05410b691026b5d",
+    "src/main/java/org/jlinalg/cli/Deseq2NativeTrend.java": "b5fbead5c538e92d1f5b1804ea21ab7c0be9f78776fd89e0463a1882994455c0",
+    "src/main/java/org/jlinalg/sequence/Deseq2DispersionTrend.java": "582257fcbb683d67f0ca0949e6bdb9086e2147ed0e994e4ef7b95720a4c92d07"
+  },
+  "test_source_sha256": {
+    "src/test/java/org/jlinalg/sequence/Deseq2DispersionTrendTest.java": "bac1bb1b31193e7647525065d1ef98d81bd4cbb19fcbe6466dd80a5afd3dd8cb",
+    "src/test/java/org/jlinalg/cli/Deseq2NativeTrendTest.java": "a0892f84a5f912b8a36b094c9a9e817809467efe714953ef57b6fa2f7e6ca1f4",
+    "src/test/java/org/jlinalg/cli/Deseq2ContrastCliTest.java": "c91e3a1a466cdcefa2e004a592398bf95167eab81aa19869e716beeb9515791c",
+    "src/test/java/org/jlinalg/cli/Deseq2FitCliTest.java": "a49a5729b5a218f01b7a970c015ebbcdf991c3947fef44d1b07dd8dfe7b7645b",
+    "src/test/java/org/jlinalg/cli/Deseq2InferenceContractsTest.java": "80800e70ecc136ab25efe7947e795dc1eee8a36915a339d3248c527b179c4b9c",
+    "src/test/java/org/jlinalg/cli/Deseq2NormalizationCliTest.java": "67474dbc06e79617a785cd80d491a5d55e8e84a6ab95ccc3ed878a95d623c971",
+    "src/test/java/org/jlinalg/cli/Deseq2PcaCliTest.java": "39261816c27453e586af969ba20c75ea04f20dedd80ff477594bbc2d9bdbb467",
+    "src/test/java/org/jlinalg/cli/Deseq2RefitCliTest.java": "ffe5829d72bc2a2edc55f75df146d4f1d84e02990b9dea32ab865b0b564825f3",
+    "src/test/java/org/jlinalg/cli/Deseq2RlogCliTest.java": "3ac8a2e1a22e34d305fadeef6c59f670ac82a94a255d0294cca9aa5271a32ff2",
+    "src/test/java/org/jlinalg/cli/Deseq2SizeFactorsOriginalTest.java": "d3d62c9524e51f94b1fef13209aa9f3f9b99f8746383815f0577e549d6757e04",
+    "src/test/java/org/jlinalg/cli/Deseq2VstTest.java": "e8ff62e37cc873c7b3740dab4d41b5e7b535cba42a99914b46537426e382b374",
+    "src/test/java/org/jlinalg/cli/Deseq2WaldCliTest.java": "f7ce7dabf7b4393e6e42c080fef5a79074d1c325715da768c2d5db96740d20ee",
+    "src/test/java/org/jlinalg/sequence/Deseq2ContrastTest.java": "60cf8b586bd5d78a078f753ffb89def01582f993bed23a889d10f16e1b0c8e59",
+    "src/test/java/org/jlinalg/sequence/Deseq2CooksTest.java": "36ca62521602342d142529a39655d1c41bc779c5788aeaba650c452ac4187333",
+    "src/test/java/org/jlinalg/sequence/Deseq2FitTest.java": "de1a399c848a234826087583cfa8d288bd96f5d067bdccacb7d73701aae202bf",
+    "src/test/java/org/jlinalg/sequence/Deseq2IndependentFilteringOriginalTest.java": "ee895d678eb52e823b8de6d66394c416c52deb2024b541d3f8919d22310f691c",
+    "src/test/java/org/jlinalg/sequence/Deseq2PcaTest.java": "67808d5630df0be5a8e92bd5e369cc79e49a9b691157e403241db3975ffbc9d4",
+    "src/test/java/org/jlinalg/sequence/Deseq2ReplacementTest.java": "630402013e7ea2d5254558cd53e3b4faf9b73194c9c82f9cc85ebc0b3111005b",
+    "src/test/java/org/jlinalg/sequence/Deseq2RlogTest.java": "67a9efc21c6d2a7f420bb68be9fb73002a9e742decfa4f4c6231803574d5acf1",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogCliTest.java": "56575b7baac4eb413ce4afcecc12a42a7f7ba2f32dca504daf3fa33122ad3e5f",
+    "src/test/java/org/jlinalg/cli/OmicsCatalogFamiliesTest.java": "cf931098e95dfeca04f46497d7b76511956680ec516a6577db987ac093a741f2",
+    "src/test/java/org/jlinalg/cli/JLinAlgCliTest.java": "8dcb7274581164c59f2a8c09a1e1ece64be2e79da4076499e8d9d096e36f5b89"
+  },
+  "tests_passed_per_package": 773,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "jars": {
+    "public": "5524c0c6f15f25506f72cfd789a051f2b3852b616841cd574d0ff53b23ecd082",
+    "cumulative": "f61137868e361765ddc0b7589f5b90cc1c31557a177aefc4b844a5980ad3cfb3"
+  },
+  "matched_between_packages": true,
+  "identical_native_tables": 30,
+  "independent_checks": {
+    "mean": {
+      "rows": 2000,
+      "columns": 8,
+      "values": 16000,
+      "max_error": 1.0473087674878201e-11,
+      "genes": 2000,
+      "zero": 1,
+      "max_mean_error": 5.002220859751105e-12,
+      "max_dispersion_error": 3.4642838875331705e-09,
+      "iteration_differences": 2,
+      "max_factor_error": 0.0,
+      "max_coefficient_error": 1.7884860259442803e-12,
+      "all_dispersions_within_1e_5": true
+    },
+    "parametric": {
+      "rows": 2000,
+      "columns": 8,
+      "values": 16000,
+      "max_error": 2.7783109146639617e-11,
+      "genes": 2000,
+      "zero": 1,
+      "max_mean_error": 5.002220859751105e-12,
+      "max_dispersion_error": 3.4642838875331705e-09,
+      "iteration_differences": 2,
+      "max_factor_error": 0.0,
+      "max_coefficient_error": 5.706990435783155e-12,
+      "all_dispersions_within_1e_5": true
+    },
+    "grouped": {
+      "rows": 2000,
+      "columns": 8,
+      "values": 16000,
+      "max_error": 1.2575591262775632e-10,
+      "genes": 2000,
+      "zero": 1,
+      "max_mean_error": 5.002220859751105e-12,
+      "max_dispersion_error": 4.039471914255022e-08,
+      "iteration_differences": 2,
+      "max_factor_error": 0.0,
+      "all_dispersions_within_1e_5": true
+    },
+    "fast": {
+      "rows": 2000,
+      "columns": 8,
+      "values": 16000,
+      "max_error": 5.1514348342607263e-14,
+      "genes": 400,
+      "zero": 0,
+      "max_mean_error": 5.002220859751105e-12,
+      "max_dispersion_error": 5.551115123125783e-15,
+      "iteration_differences": 0,
+      "max_factor_error": 0.0,
+      "all_dispersions_within_1e_5": true
+    },
+    "positive": {
+      "rows": 2000,
+      "columns": 8,
+      "values": 16000,
+      "max_error": 5.3290705182007514e-14,
+      "genes": 2000,
+      "zero": 1,
+      "max_mean_error": 5.4569682106375694e-12,
+      "max_dispersion_error": 6.927791673660977e-14,
+      "iteration_differences": 0,
+      "max_factor_error": 1.1102230246251565e-16,
+      "all_dispersions_within_1e_5": true
+    },
+    "epicc": {
+      "rows": 19671,
+      "columns": 297,
+      "values": 5842287,
+      "max_error": 1.1377325748185285e-09,
+      "genes": 19671,
+      "zero": 967,
+      "max_mean_error": 4.0745362639427185e-09,
+      "max_dispersion_error": 0.0001396600582239671,
+      "iteration_differences": 115,
+      "max_factor_error": 1.7763568394002505e-14,
+      "max_coefficient_error": 4.0203326534538064e-07,
+      "all_dispersions_within_1e_5": false,
+      "dispersion_exceptions": [
+        {
+          "absolute": 0.0001396600582239671,
+          "relative": 1.7226435282906786e-06,
+          "adjusted_log_likelihood": 6.921817286009713e-12
+        },
+        {
+          "absolute": 3.658743738554904e-05,
+          "relative": 8.661358833993018e-07,
+          "adjusted_log_likelihood": 2.618891215000474e-12
+        },
+        {
+          "absolute": 3.335538575299779e-05,
+          "relative": 4.356590465418516e-07,
+          "adjusted_log_likelihood": 1.794495108065064e-12
+        },
+        {
+          "absolute": 1.0904940941469654e-05,
+          "relative": 1.1069952038412039e-05,
+          "adjusted_log_likelihood": 9.62689666265254e-09
+        }
+      ]
+    }
+  }
+}

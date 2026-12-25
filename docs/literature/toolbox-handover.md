@@ -1,5 +1,7 @@
 # Omics toolbox handover, 24 December 2026 (UTC)
 
+[Fit DESeq2 variance-stabilizing trends in Java](deseq2-trend.md) from raw counts with `deseq2-normalize vst --engine native --fit parametric`. Include a group table for a one-factor design. Local smoothing requires the original package or a compatible supplied grid.
+
 [Filter human exome genotypes across shards](bcftools-exome-qc.md) with `bcftools-study --method exome-qc --version 1.10.2`. Choose the paper or release policy explicitly. Verify the withdrawal list and use VCFs containing GT, DP and AD before any GT-only projection.
 
 [Merge human cohort genotypes and summarize calls in Java](bcftools-native-merge.md) with `bcftools-study --method merge --engine native --version 1.9` or `--method summarize --version 1.9`. Confirm the build and use the original engine when non-GT fields are required.
