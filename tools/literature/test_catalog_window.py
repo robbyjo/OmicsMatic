@@ -11,6 +11,78 @@ import zipfile
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionSixTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r6"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r5"
+
+    def test_epismoker_and_bacon_preserve_previous_rows_and_reported_versions(self):
+        self.assertEqual("20261225-r6", edition_id(self.review))
+        self.assertEqual("20261225-r5", self.review["previous"])
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r5.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r6.tsv"])
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        for name in ("tool-uses.tsv", "implementation-status.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+        uses = list(csv.DictReader(io.StringIO(current["tool-uses.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(4380, len(uses))
+        self.assertEqual(3963, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([("P173", "epismoker", ""), ("P173", "bacon", "1.18.0"),
+                          ("P238", "bacon", "")] + [("R024", "bacon", "")] * 3,
+                         [(r["paper_id"], r["tool_id"], r["version"]) for r in uses[-6:]])
+        tools = list(csv.DictReader(io.StringIO(current["implementation-status.tsv"].decode()), delimiter="\t"))
+        self.assertEqual(1054, len(tools))
+        self.assertEqual(537, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(404, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        for tool, row in zip(tools[-2:], [("epismoker", "1", "1", "EpismokerCli"),
+                                          ("bacon", "3", "5", "BaconCli")]):
+            self.assertEqual(row[:3], (tool["tool_id"], tool["papers"], tool["observations"]))
+            self.assertEqual("native-subset-validated", tool["project_status"])
+            self.assertEqual("published", tool["source_publication"])
+            self.assertTrue(tool["public_source_url"].endswith("/src/main/java/org/jlinalg/cli/" + row[3] + ".java"))
+
+    def test_p173_and_p238_distinguish_scores_correction_and_comparison(self):
+        smoke, correction, comparison = self.review["additional_uses"][:3]
+        data = (b"<article><body>" + b"<p/>" * 11 +
+                b"<p>EpiSmokEr R package smoking score (SSc) 187 CpG sites summed for each individual "
+                b"fixed-effect covariates OSCA analysis six metabolic traits first 20 methylation-based "
+                b"principal components inflation and bias DNAm-PC-adjusted models bacon package (v.1.18.0)</p>"
+                b"</body></article>")
+        for item, other, term in [(smoke, correction, b"SSc"), (correction, smoke, b"1.18.0")]:
+            verify_article_anchors(data, item)
+            changed = data.replace(term, b"")
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, changed, item)
+            verify_article_anchors(changed, other)
+        data = (b"<article><body>" + b"<p/>" * 34 +
+                b"<p>BrainGVEX SpliTWAS and TWAS similar inflation values lambdaGC and bacon Figure 3A</p>"
+                b"</body></article>")
+        verify_article_anchors(data, comparison)
+        self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors,
+                               data.replace(b"lambdaGC", b""), comparison)
+
+    def test_r024_maps_each_comparison_to_its_own_paragraph(self):
+        roles = self.review["additional_uses"][3:]
+        data = (b"<article><body>" + b"<p/>" * 81 +
+                b"<p>variance-control approach against BACON 7,131 genes 580 metabolites 471 brain features "
+                b"polygenic null target trait</p>" + b"<p/>" * 4 +
+                b"<p>variance control BACON correction precision recall causal genes simulations</p>" + b"<p/>" * 4 +
+                b"<p>real data variance control BACON adjustment TWAS results 110 traits</p></body></article>")
+        for i, term in enumerate((b"polygenic null", b"recall", b"110 traits")):
+            item = roles[i]
+            verify_article_anchors(data, item)
+            self.assertRaisesRegex(ValueError, "Missing evidence", verify_article_anchors, data.replace(term, b""), item)
+            other = roles[(i + 1) % 3]
+            self.assertRaisesRegex(ValueError, "Incorrect article role", verify_article_anchors, data,
+                                   dict(item, evidence_section=other["evidence_section"]))
+
+
 class December25RevisionFiveTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r5"

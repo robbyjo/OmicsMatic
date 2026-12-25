@@ -1,0 +1,101 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 6,
+  "previous": "20261225-r5",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "ab12606d631c1d81d727a8c2beae169281746e28326dc6e6fa12e739f0247c96",
+    "implementation-status.tsv": "3332bf29aa614904872c313f86c47fc77d5bf7247467b5f2f3760bf71534719b",
+    "version-evidence.tsv": "0600938ec9611327b4325681ee1631561491df5d8a89708e8bc97602739a402c",
+    "../public-source-backlog-20261225-r5.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "epismoker",
+      "tool": "EpiSmokEr",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/EpismokerCli.java"
+    },
+    {
+      "tool_id": "bacon",
+      "tool": "bacon",
+      "project_status": "native-subset-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/BaconCli.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P173",
+      "tool_id": "epismoker",
+      "version": "",
+      "use": "Summed methylation values for 187 CpG sites with the SSc weights and used each participant's smoking score as a fixed covariate in OSCA.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / EWASs of six metabolic traits in GS / body paragraph 12",
+      "source_file": "P173.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739919.1/PMC11739919.1.xml",
+      "source_sha256": "fa145d3b344b684c588ec8af03d8ed38bd3053adf797835566d0301559449c24"
+    },
+    {
+      "paper_id": "P173",
+      "tool_id": "bacon",
+      "version": "1.18.0",
+      "use": "Corrected bias and inflation in each metabolic trait's EWAS results after adjustment for the first 20 DNA methylation principal components.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / EWASs of six metabolic traits in GS / body paragraph 12",
+      "source_file": "P173.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739919.1/PMC11739919.1.xml",
+      "source_sha256": "fa145d3b344b684c588ec8af03d8ed38bd3053adf797835566d0301559449c24"
+    },
+    {
+      "paper_id": "P238",
+      "tool_id": "bacon",
+      "version": "",
+      "use": "Compared test statistic inflation for SpliTWAS and TWAS in BrainGVEX using bacon and genomic control estimates.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / SpliTWAS uncovered more biologically plausible associations than TWAS / body paragraph 35",
+      "source_file": "P238.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339621.1/PMC11339621.1.xml",
+      "source_sha256": "080781347362161bd6784421b20be83c6eb3c4f060d49a8f2642c9cac3aed120"
+    },
+    {
+      "paper_id": "R024",
+      "tool_id": "bacon",
+      "version": "",
+      "use": "Benchmarked BACON against variance control for gene, metabolite and brain feature associations with a simulated polygenic null trait.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Variance-control strategy to correct for inflation / body paragraph 82",
+      "source_file": "R024.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/PMC13087401.1.xml",
+      "source_sha256": "ba3a7587bdcc50af25ce82b04bb45df047ba75e94b73f73e2a469d7933f167f8"
+    },
+    {
+      "paper_id": "R024",
+      "tool_id": "bacon",
+      "version": "",
+      "use": "Compared precision and recall after BACON and variance control in simulations with causal genes.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Variance control yields higher precision under the alternative hypothesis / body paragraph 87",
+      "source_file": "R024.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/PMC13087401.1.xml",
+      "source_sha256": "ba3a7587bdcc50af25ce82b04bb45df047ba75e94b73f73e2a469d7933f167f8"
+    },
+    {
+      "paper_id": "R024",
+      "tool_id": "bacon",
+      "version": "",
+      "use": "Applied BACON and variance control to TWAS results for 110 real traits to compare corrections on observed data.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Inflation correction in real TWAS applications using GWAS summary statistics / body paragraph 92",
+      "source_file": "R024.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/PMC13087401.1.xml",
+      "source_sha256": "ba3a7587bdcc50af25ce82b04bb45df047ba75e94b73f73e2a469d7933f167f8"
+    }
+  ]
+}

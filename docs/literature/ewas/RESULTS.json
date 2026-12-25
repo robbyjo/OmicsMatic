@@ -1,0 +1,921 @@
+{
+  "studies": [
+    "P173",
+    "P238",
+    "R024"
+  ],
+  "paper_uses": [
+    {
+      "paper_id": "P173",
+      "tool_id": "epismoker",
+      "tool": "EpiSmokEr",
+      "version": "",
+      "use_summary": "Summed methylation values for 187 CpG sites with the SSc weights and used each participant's smoking score as a fixed covariate in OSCA.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / EWASs of six metabolic traits in GS / body paragraph 12",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739919.1/PMC11739919.1.xml"
+    },
+    {
+      "paper_id": "P173",
+      "tool_id": "bacon",
+      "tool": "bacon",
+      "version": "1.18.0",
+      "use_summary": "Corrected bias and inflation in each metabolic trait's EWAS results after adjustment for the first 20 DNA methylation principal components.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / EWASs of six metabolic traits in GS / body paragraph 12",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11739919.1/PMC11739919.1.xml"
+    },
+    {
+      "paper_id": "P238",
+      "tool_id": "bacon",
+      "tool": "bacon",
+      "version": "",
+      "use_summary": "Compared test statistic inflation for SpliTWAS and TWAS in BrainGVEX using bacon and genomic control estimates.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / SpliTWAS uncovered more biologically plausible associations than TWAS / body paragraph 35",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339621.1/PMC11339621.1.xml"
+    },
+    {
+      "paper_id": "R024",
+      "tool_id": "bacon",
+      "tool": "bacon",
+      "version": "",
+      "use_summary": "Benchmarked BACON against variance control for gene, metabolite and brain feature associations with a simulated polygenic null trait.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Variance-control strategy to correct for inflation / body paragraph 82",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/PMC13087401.1.xml"
+    },
+    {
+      "paper_id": "R024",
+      "tool_id": "bacon",
+      "tool": "bacon",
+      "version": "",
+      "use_summary": "Compared precision and recall after BACON and variance control in simulations with causal genes.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Variance control yields higher precision under the alternative hypothesis / body paragraph 87",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/PMC13087401.1.xml"
+    },
+    {
+      "paper_id": "R024",
+      "tool_id": "bacon",
+      "tool": "bacon",
+      "version": "",
+      "use_summary": "Applied BACON and variance control to TWAS results for 110 real traits to compare corrections on observed data.",
+      "evidence_kind": "article",
+      "evidence_section": "Results / Inflation correction in real TWAS applications using GWAS summary statistics / body paragraph 92",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13087401.1/PMC13087401.1.xml"
+    }
+  ],
+  "original_script": "https://github.com/marioni-group/Metabolic_trait/blob/bc694f9d813a461791debf852a8978178430ceb3/01_EWAS/08_BACON_analysis.R",
+  "author_script_sha256": "97f8e15ea47308b504a2d5783edd5709b27613c58a3bf71287fe61341f4dc493",
+  "p173_public_tables": {
+    "source": {
+      "record": "https://zenodo.org/api/records/13998835",
+      "doi": "10.5281/zenodo.13998835",
+      "url": "https://zenodo.org/api/records/13998835/files/hannah_smith_metabolic_traits.zip/content",
+      "name": "hannah_smith_metabolic_traits.zip",
+      "bytes": 426161992,
+      "publisher_checksum": "md5:08cfe61bbbbd5fc9d3148a5158f243c0",
+      "sha256": "e00757561beea34cb5479d8d21fb3f6b531e709ff72c2ecdf2e449fc786fb1bc",
+      "whole_archive_verified": true
+    },
+    "members": {
+      "Glucose": {
+        "name": "Hannah_Smith_Glucose_OSCA_EWAS_20methPCs.csv",
+        "bytes": 107897452,
+        "sha256": "a90e0009b211b8a04e359f633bfc4eaa4244827610c8ecc3d7770ae0a792250a",
+        "crc32": "eb780896",
+        "compressed_bytes": 45588254,
+        "fields": [
+          "",
+          "Chr",
+          "Probe",
+          "bp",
+          "Gene",
+          "Orientation",
+          "b",
+          "se",
+          "p",
+          "NMISS",
+          "beta_INF",
+          "P_INF",
+          "se_INF"
+        ],
+        "rows": 752722,
+        "complete_rows": 752722,
+        "omitted_rows": 0,
+        "missing_by_field": {
+          "b": 0,
+          "se": 0,
+          "p": 0,
+          "NMISS": 0,
+          "beta_INF": 0,
+          "P_INF": 0,
+          "se_INF": 0
+        },
+        "n_min": 17908,
+        "n_max": 17908,
+        "bias": 0.005847230244824774,
+        "inflation": 1.0756305060879565,
+        "max_bias_deviation": 2.4927976349786718e-14,
+        "max_inflation_deviation": 5.329070518200751e-15,
+        "max_adjusted_p_deviation": 4.9404924595819466e-15,
+        "raw_significant": 316,
+        "significant": 206,
+        "zero_p": 0,
+        "zero_adjusted_p": 0
+      },
+      "HDL_cholesterol": {
+        "name": "Hannah_Smith_HDL_cholesterol_OSCA_EWAS_20methPCs.csv",
+        "bytes": 107996435,
+        "sha256": "7effbbae4872cfbef856aa364a4e8a3d97430c11d392158ab308b4072e6e2cca",
+        "crc32": "9a443258",
+        "compressed_bytes": 45745834,
+        "fields": [
+          "",
+          "Chr",
+          "Probe",
+          "bp",
+          "Gene",
+          "Orientation",
+          "b",
+          "se",
+          "p",
+          "NMISS",
+          "beta_INF",
+          "P_INF",
+          "se_INF"
+        ],
+        "rows": 752722,
+        "complete_rows": 752722,
+        "omitted_rows": 0,
+        "missing_by_field": {
+          "b": 0,
+          "se": 0,
+          "p": 0,
+          "NMISS": 0,
+          "beta_INF": 0,
+          "P_INF": 0,
+          "se_INF": 0
+        },
+        "n_min": 18225,
+        "n_max": 18225,
+        "bias": -0.08999820554907384,
+        "inflation": 1.1755147972470978,
+        "max_bias_deviation": 9.404976797355857e-14,
+        "max_inflation_deviation": 5.773159728050814e-15,
+        "max_adjusted_p_deviation": 3.9968028886505635e-15,
+        "raw_significant": 7674,
+        "significant": 4390,
+        "zero_p": 0,
+        "zero_adjusted_p": 0
+      },
+      "Total_cholesterol": {
+        "name": "Hannah_Smith_Total_cholesterol_OSCA_EWAS_20methPCs.csv",
+        "bytes": 107937193,
+        "sha256": "54418118d3f4de11a1b1e3e9ab44df4947b5e0682ee13310c995500da2890be7",
+        "crc32": "7f867105",
+        "compressed_bytes": 45666168,
+        "fields": [
+          "",
+          "Chr",
+          "Probe",
+          "bp",
+          "Gene",
+          "Orientation",
+          "b",
+          "se",
+          "p",
+          "NMISS",
+          "beta_INF",
+          "P_INF",
+          "se_INF"
+        ],
+        "rows": 752722,
+        "complete_rows": 752722,
+        "omitted_rows": 0,
+        "missing_by_field": {
+          "b": 0,
+          "se": 0,
+          "p": 0,
+          "NMISS": 0,
+          "beta_INF": 0,
+          "P_INF": 0,
+          "se_INF": 0
+        },
+        "n_min": 18270,
+        "n_max": 18270,
+        "bias": 0.006318437976017388,
+        "inflation": 1.1387534426044876,
+        "max_bias_deviation": 2.640509338958097e-14,
+        "max_inflation_deviation": 5.551115123125783e-15,
+        "max_adjusted_p_deviation": 4.9960036108132044e-15,
+        "raw_significant": 1740,
+        "significant": 877,
+        "zero_p": 0,
+        "zero_adjusted_p": 0
+      },
+      "bmi": {
+        "name": "Hannah_Smith_bmi_OSCA_EWAS_20methPCs.csv",
+        "bytes": 107981086,
+        "sha256": "8d0dc0f5d146ef7933baf6dc3c0ed8ecbf47cfb146d728284436262887a467c5",
+        "crc32": "b81eb669",
+        "compressed_bytes": 45825423,
+        "fields": [
+          "",
+          "Chr",
+          "Probe",
+          "bp",
+          "Gene",
+          "Orientation",
+          "b",
+          "se",
+          "p",
+          "NMISS",
+          "beta_INF",
+          "P_INF",
+          "se_INF"
+        ],
+        "rows": 752722,
+        "complete_rows": 752722,
+        "omitted_rows": 0,
+        "missing_by_field": {
+          "b": 0,
+          "se": 0,
+          "p": 0,
+          "NMISS": 0,
+          "beta_INF": 0,
+          "P_INF": 0,
+          "se_INF": 0
+        },
+        "n_min": 17304,
+        "n_max": 17304,
+        "bias": -0.12034827728438406,
+        "inflation": 1.3811288735420009,
+        "max_bias_deviation": 8.056055822436292e-14,
+        "max_inflation_deviation": 6.8833827526759706e-15,
+        "max_adjusted_p_deviation": 4.551914400963142e-15,
+        "raw_significant": 12033,
+        "significant": 3710,
+        "zero_p": 0,
+        "zero_adjusted_p": 0
+      },
+      "body_fat": {
+        "name": "Hannah_Smith_body_fat_OSCA_EWAS_20methPCs.csv",
+        "bytes": 107971211,
+        "sha256": "05794065ad910888e1fb704b2260c4cb9d2beb532bb496c7b59938768ee7bbe3",
+        "crc32": "94779aef",
+        "compressed_bytes": 45679893,
+        "fields": [
+          "",
+          "Chr",
+          "Probe",
+          "bp",
+          "Gene",
+          "Orientation",
+          "b",
+          "se",
+          "p",
+          "NMISS",
+          "beta_INF",
+          "P_INF",
+          "se_INF"
+        ],
+        "rows": 752722,
+        "complete_rows": 752722,
+        "omitted_rows": 0,
+        "missing_by_field": {
+          "b": 0,
+          "se": 0,
+          "p": 0,
+          "NMISS": 0,
+          "beta_INF": 0,
+          "P_INF": 0,
+          "se_INF": 0
+        },
+        "n_min": 17304,
+        "n_max": 17304,
+        "bias": -9.45016362120934e-05,
+        "inflation": 1.2411937257485435,
+        "max_bias_deviation": 9.99117103070088e-14,
+        "max_inflation_deviation": 6.217248937900877e-15,
+        "max_adjusted_p_deviation": 4.551914400963142e-15,
+        "raw_significant": 8592,
+        "significant": 4003,
+        "zero_p": 0,
+        "zero_adjusted_p": 0
+      },
+      "whr": {
+        "name": "Hannah_Smith_whr_OSCA_EWAS_20methPCs.csv",
+        "bytes": 107912630,
+        "sha256": "6714893a72c5b4ee7d6c25e0c62d5933ae4580b39b6e0151c4a794f14a8d6b4b",
+        "crc32": "fdaa63d4",
+        "compressed_bytes": 45723137,
+        "fields": [
+          "",
+          "Chr",
+          "Probe",
+          "bp",
+          "Gene",
+          "Orientation",
+          "b",
+          "se",
+          "p",
+          "NMISS",
+          "beta_INF",
+          "P_INF",
+          "se_INF"
+        ],
+        "rows": 752722,
+        "complete_rows": 752722,
+        "omitted_rows": 0,
+        "missing_by_field": {
+          "b": 0,
+          "se": 0,
+          "p": 0,
+          "NMISS": 0,
+          "beta_INF": 0,
+          "P_INF": 0,
+          "se_INF": 0
+        },
+        "n_min": 17304,
+        "n_max": 17304,
+        "bias": -0.03485156897598376,
+        "inflation": 1.300244569772354,
+        "max_bias_deviation": 3.287647931671245e-14,
+        "max_inflation_deviation": 6.439293542825908e-15,
+        "max_adjusted_p_deviation": 4.6074255521944e-15,
+        "raw_significant": 4411,
+        "significant": 1421,
+        "zero_p": 0,
+        "zero_adjusted_p": 0
+      }
+    },
+    "threshold": 3.6e-08,
+    "strict_less_than": true,
+    "parameter_method": "Medians of (b-beta_INF)/se and se_INF/se over complete rows. Parameters inferred from the published correction, not fitted anew.",
+    "rows": 4516332,
+    "omitted_rows": 0
+  },
+  "original_study_refitted": false,
+  "comparisons": {
+    "status": "PASS",
+    "sources": {
+      "bacon.dll": "3a279bf99d9eda23e17f3fa1ddb5034b5864eecc1d85e84c1deb1483b4af681a",
+      "bacon/R/BaconClass.R": "3ed0d6fa96ef6717f7cda7441e066aae48eea8a9a124f1665f1b1fa231e7dd6d",
+      "bacon/R/BaconMethods.R": "1b6e1af417f4aed58e5c013f55ec8f09eca2c07a33c365aac37c985d68a978e7",
+      "bacon/R/bacon.R": "9c3307544d0b241a8fea679dac82058012f43eacd061d333e761905768fedd28",
+      "smoke/R/SSc.R": "1e5d9c094b815a29c08ce34e6ea3787b35096526252149bcc5f2c94c01a8658c",
+      "smoke/R/epismoker.R": "d0142873709911b41d037962c3e5b9a6402a2cdcce869bedf72cc99392c442d0",
+      "smoke/inst/extdata/Illig_data.tsv": "69cf8bfc5e73cc531b0e18cb45c832eb2e2c564ab581ba5bf842abfbc1c84760",
+      "smoke/data/Illig_data.RData": "8eb1f00dc7318515f1c2e319c477348316ce0e95d1321be03a9529cff7b49deb",
+      "smoke/data/dummyBetaData.rda": "140d5b01073b8900e990a3e04b644f9dad2db5100a6fc4e70e48e35a5cc20c97"
+    },
+    "reference_sha256": "85815f532867fbcc3560248783f9b5e7e2a285fd49c8e96cbdc02bc690e77994",
+    "controls": {
+      "binned": {
+        "trace": {
+          "rows": 5000,
+          "max_absolute_difference": {
+            "p.0": 0,
+            "p.1": 0,
+            "p.2": 0,
+            "mu.0": 0,
+            "mu.1": 0,
+            "mu.2": 0,
+            "sigma.0": 0,
+            "sigma.1": 0,
+            "sigma.2": 0
+          },
+          "reference_sha256": "d042689000422f98dbbfce108567b75acb7e92ef2b17080ad866be34288af984",
+          "java_sha256": "cf310bd22d7607306aab1e1b54cfb7287618b3ad7737b66601051f1bc4fef2e9"
+        },
+        "fit": {
+          "rows": 1,
+          "max_absolute_difference": {
+            "bias": 0,
+            "inflation": 0
+          },
+          "reference_sha256": "26b7a144f42a4a4556335fa8ffbb9b1c9d1e5e123e80986a7604e7bcddd4665a",
+          "java_sha256": "442a89948e24705b37087952814de99e11e75b02d9cd65b77c84cf31f046027d"
+        },
+        "adjusted": {
+          "rows": 4000,
+          "max_absolute_difference": {
+            "z": 0,
+            "z_INF": 0,
+            "beta_INF": 0,
+            "se_INF": 0,
+            "P_INF": 2.7755575615628914e-17
+          },
+          "reference_sha256": "f7d6bc664b183a8e6459534c69b43df5cec02741bdffd0ffa0fd0aaae49b28c3",
+          "java_sha256": "0d007a9fcab3db96e3f7acb2d651eef77113eb24428727720649f735699cf47e"
+        }
+      },
+      "unbinned": {
+        "trace": {
+          "rows": 100,
+          "max_absolute_difference": {
+            "p.0": 0,
+            "p.1": 0,
+            "p.2": 0,
+            "mu.0": 0,
+            "mu.1": 0,
+            "mu.2": 0,
+            "sigma.0": 0,
+            "sigma.1": 0,
+            "sigma.2": 0
+          },
+          "reference_sha256": "8074a6f590ce6589e5594df7718e2e4371fced2c5b7aed28153aa4863aebba59",
+          "java_sha256": "5f1878b24b350ad9db152825f60b462bdb897dc1ae934ca870187918ebdfc722"
+        },
+        "fit": {
+          "rows": 1,
+          "max_absolute_difference": {
+            "bias": 0,
+            "inflation": 0
+          },
+          "reference_sha256": "f71e057148348740af9dfb2e8fcc5426ea923f10b5baaa0bf3d17828783a04ba",
+          "java_sha256": "925feeadfde6f4e66e0c49d53d1cb0bf76ac0a7419f0a954ff29f8308ac576e3"
+        },
+        "adjusted": {
+          "rows": 150,
+          "max_absolute_difference": {
+            "z": 0,
+            "z_INF": 0,
+            "beta_INF": 0,
+            "se_INF": 0,
+            "P_INF": 0
+          },
+          "reference_sha256": "73d7b6b6d99df64e301df38df1142cdaf45a1b1900eee2990a8a46e9bb4bd26a",
+          "java_sha256": "fbaef2f6df0918ee25da28e29e3eae410aac3300578416023d6a3ea9d25a4131"
+        }
+      },
+      "dummy": {
+        "scores": {
+          "rows": 6,
+          "max_absolute_difference": {
+            "smokingScore": 6.217248937900877e-15
+          },
+          "reference_sha256": "e9c4286f3443136cf34a02e3b4f5d75631f83c5801d8186ac72eb7a67ad9bf99",
+          "java_sha256": "f64531c884dfc4ccd5c2c8935ad8ea51f4c395de8b575d8a8e014ce127b69c73"
+        }
+      },
+      "full": {
+        "scores": {
+          "rows": 3,
+          "max_absolute_difference": {
+            "smokingScore": 5.329070518200751e-15
+          },
+          "reference_sha256": "54d0f2422a01db253862cc7a60dcea50a5edd4236bdc7fef63dce9b2fe124238",
+          "java_sha256": "a220838a481f4eef4243433c088c10c4ab9ae6d3dbf2ec252ed010592ffa4f58"
+        }
+      },
+      "partial": {
+        "scores": {
+          "rows": 3,
+          "max_absolute_difference": {
+            "smokingScore": 7.105427357601002e-15
+          },
+          "reference_sha256": "26a164503c946f2bc9688ad443cf1420d35c8151cf60aacdde1a512337862932",
+          "java_sha256": "e079a5c35df3b1dab1d80b91806ce20b08d139a253e44059b9af17a4b1dd473e"
+        }
+      }
+    },
+    "reference_tables": {
+      "binned/adjusted.tsv": "f7d6bc664b183a8e6459534c69b43df5cec02741bdffd0ffa0fd0aaae49b28c3",
+      "binned/fit.tsv": "26b7a144f42a4a4556335fa8ffbb9b1c9d1e5e123e80986a7604e7bcddd4665a",
+      "binned/input.tsv": "7f736124bad5623bb4fd1b324ccdef7d73d0ebf5281e3fc49a85bf093dfed261",
+      "binned/trace.tsv": "d042689000422f98dbbfce108567b75acb7e92ef2b17080ad866be34288af984",
+      "dummy/beta.tsv": "0fc19a823e6efb51713838e39bc0c0d8cfca56491eeb52cdaedeefcb677b342c",
+      "dummy/scores.tsv": "e9c4286f3443136cf34a02e3b4f5d75631f83c5801d8186ac72eb7a67ad9bf99",
+      "full/beta.tsv": "87520d37617c12957448b2d6fb907aae202dff75afc1c81676a91cd9072ffc2f",
+      "full/scores.tsv": "54d0f2422a01db253862cc7a60dcea50a5edd4236bdc7fef63dce9b2fe124238",
+      "partial/beta.tsv": "002ba60576c05f2721d848f816277e34c532754cbc3abd88c00fe697461f694f",
+      "partial/scores.tsv": "26a164503c946f2bc9688ad443cf1420d35c8151cf60aacdde1a512337862932",
+      "unbinned/adjusted.tsv": "73d7b6b6d99df64e301df38df1142cdaf45a1b1900eee2990a8a46e9bb4bd26a",
+      "unbinned/fit.tsv": "f71e057148348740af9dfb2e8fcc5426ea923f10b5baaa0bf3d17828783a04ba",
+      "unbinned/input.tsv": "e5ce4173f4c391bcab9b8ea703aaadef29a8116dd5533ea34a7a6ef55227d0db",
+      "unbinned/trace.tsv": "8074a6f590ce6589e5594df7718e2e4371fced2c5b7aed28153aa4863aebba59"
+    }
+  },
+  "study_checks": {
+    "status": "PASS",
+    "inputs": {
+      "metadata_sha256": "8994b1a7dca7ee39919dded9faf1d84810b2af2bd3554a8b2104d7bf5f5784a8",
+      "source_sha256": "e00757561beea34cb5479d8d21fb3f6b531e709ff72c2ecdf2e449fc786fb1bc",
+      "compare_sha256": "97f3f8e96d494a18a5fcdaddb2ad8695c7b4ccdd61aff7781e65c5d2afbfa199",
+      "study_sha256": "770073c3a0876c8b2744104c2171856f75ea976c8e3393e4c7e3aa739ad1018f"
+    },
+    "rows": 4516332,
+    "threshold": 3.6e-08,
+    "seed": 173,
+    "strict_less_than": true,
+    "fixed": {
+      "rows": 4516332,
+      "published_significant": 14607,
+      "significant": 14607,
+      "overlap": 14607,
+      "lost": 0,
+      "gained": 0,
+      "max_abs": {
+        "beta_INF": 4.884981308350689e-15,
+        "se_INF": 4.996003610813204e-16,
+        "P_INF": 8.326672684688674e-16
+      },
+      "max_p_relative": 1.4053039227238745e-14
+    },
+    "fresh": {
+      "rows": 4516332,
+      "published_significant": 14607,
+      "significant": 14545,
+      "overlap": 14528,
+      "lost": 79,
+      "gained": 17,
+      "max_abs": {
+        "beta_INF": 0.0002843693524541835,
+        "se_INF": 0.0004906419065082712,
+        "P_INF": 0.002406539835109023
+      },
+      "max_p_relative": 3.4752020445473146
+    },
+    "traits": {
+      "Glucose": {
+        "input_sha256": "a90e0009b211b8a04e359f633bfc4eaa4244827610c8ecc3d7770ae0a792250a",
+        "fixed": {
+          "mode": "fixed",
+          "bias": 0.005847230244824774,
+          "inflation": 1.0756305060879565,
+          "n": 752722,
+          "used": 752722,
+          "significant": 206,
+          "rows": 752722,
+          "published_significant": 206,
+          "overlap": 206,
+          "lost": 0,
+          "gained": 0,
+          "max_p_relative": 5.124386388429172e-15,
+          "max_abs": {
+            "beta_INF": 4.996003610813204e-16,
+            "se_INF": 4.996003610813204e-16,
+            "P_INF": 6.661338147750939e-16
+          },
+          "fit_sha256": "aa68598c59eebe3b9d846b43975dac9bda6c772d78b85ddf3b978984b59dd1c9",
+          "adjusted_sha256": "4c73acd2068063321dcde80cf605f84a0359ade8630ee70ceae68364a5870de0"
+        },
+        "fresh": {
+          "mode": "estimated",
+          "bias": 0.0058074719080388635,
+          "inflation": 1.0753102485206258,
+          "n": 752722,
+          "used": 752722,
+          "significant": 206,
+          "rows": 752722,
+          "published_significant": 206,
+          "overlap": 206,
+          "lost": 0,
+          "gained": 0,
+          "max_p_relative": 0.09564252221046331,
+          "max_abs": {
+            "beta_INF": 4.736609452993257e-06,
+            "se_INF": 3.815388528424779e-05,
+            "P_INF": 0.00016254382486380337
+          },
+          "fit_sha256": "ebe48315fb6bd85aeec0d10abaf7a4ea7e1016f6aecd190673c37718e69983c1",
+          "adjusted_sha256": "58ebe93ed6dc4edbcc35154b1f103eb9b6685e8c55cd5058b9cd19ed1149367e"
+        }
+      },
+      "HDL_cholesterol": {
+        "input_sha256": "7effbbae4872cfbef856aa364a4e8a3d97430c11d392158ab308b4072e6e2cca",
+        "fixed": {
+          "mode": "fixed",
+          "bias": -0.08999820554907384,
+          "inflation": 1.1755147972470978,
+          "n": 752722,
+          "used": 752722,
+          "significant": 4390,
+          "rows": 752722,
+          "published_significant": 4390,
+          "overlap": 4390,
+          "lost": 0,
+          "gained": 0,
+          "max_p_relative": 6.6153895109122345e-15,
+          "max_abs": {
+            "beta_INF": 4.218847493575595e-15,
+            "se_INF": 4.996003610813204e-16,
+            "P_INF": 8.326672684688674e-16
+          },
+          "fit_sha256": "b38f709c741c4b58481cd1e1fb25d73c5f1ff84cefce97f3edb1080acb3c6f50",
+          "adjusted_sha256": "127fb1838d91dad52056730820d800a9477f691d38816d00b2171b5105c8255a"
+        },
+        "fresh": {
+          "mode": "estimated",
+          "bias": -0.09005855790354954,
+          "inflation": 1.1759002331904063,
+          "n": 752722,
+          "used": 752722,
+          "significant": 4386,
+          "rows": 752722,
+          "published_significant": 4390,
+          "overlap": 4386,
+          "lost": 4,
+          "gained": 0,
+          "max_p_relative": 0.3232723945728932,
+          "max_abs": {
+            "beta_INF": 6.9943550651818676e-06,
+            "se_INF": 4.46689423415636e-05,
+            "P_INF": 0.0001844403202728162
+          },
+          "fit_sha256": "1ae671c1eff7f5ff00a3392aed6931f91d1ea300d73c0bee2ad4dba4a3040f8e",
+          "adjusted_sha256": "ba70c435bde1994a9025400a9cdf8c1032923497c606b9f3fdd63d951a031e27"
+        }
+      },
+      "Total_cholesterol": {
+        "input_sha256": "54418118d3f4de11a1b1e3e9ab44df4947b5e0682ee13310c995500da2890be7",
+        "fixed": {
+          "mode": "fixed",
+          "bias": 0.006318437976017388,
+          "inflation": 1.1387534426044876,
+          "n": 752722,
+          "used": 752722,
+          "significant": 877,
+          "rows": 752722,
+          "published_significant": 877,
+          "overlap": 877,
+          "lost": 0,
+          "gained": 0,
+          "max_p_relative": 5.021853596194437e-15,
+          "max_abs": {
+            "beta_INF": 5.551115123125783e-16,
+            "se_INF": 4.996003610813204e-16,
+            "P_INF": 7.771561172376096e-16
+          },
+          "fit_sha256": "904d1c9ef7beb6ff68c9420e348b1a98edd64241810ec8bd0f34e674986d5eda",
+          "adjusted_sha256": "49914b3b0b3884808273363e9578e40a4abc00c24edc611c9075c59aac054126"
+        },
+        "fresh": {
+          "mode": "estimated",
+          "bias": 0.006101410420892536,
+          "inflation": 1.139715630535743,
+          "n": 752722,
+          "used": 752722,
+          "significant": 875,
+          "rows": 752722,
+          "published_significant": 877,
+          "overlap": 875,
+          "lost": 2,
+          "gained": 0,
+          "max_p_relative": 0.4442031985401703,
+          "max_abs": {
+            "beta_INF": 2.5241606826372637e-05,
+            "se_INF": 0.0001119082295321372,
+            "P_INF": 0.0005059189470207892
+          },
+          "fit_sha256": "164e7813b7197f9a06f1cc34fc029289051464669f06c9cbdfc1d3aa05f1c747",
+          "adjusted_sha256": "7cc779726ef3540150a34a766f4876f83226d867ec140860949ccb5c9ccd57b3"
+        }
+      },
+      "bmi": {
+        "input_sha256": "8d0dc0f5d146ef7933baf6dc3c0ed8ecbf47cfb146d728284436262887a467c5",
+        "fixed": {
+          "mode": "fixed",
+          "bias": -0.12034827728438406,
+          "inflation": 1.3811288735420009,
+          "n": 752722,
+          "used": 752722,
+          "significant": 3710,
+          "rows": 752722,
+          "published_significant": 3710,
+          "overlap": 3710,
+          "lost": 0,
+          "gained": 0,
+          "max_p_relative": 7.784561669497485e-15,
+          "max_abs": {
+            "beta_INF": 4.884981308350689e-15,
+            "se_INF": 4.996003610813204e-16,
+            "P_INF": 6.106226635438361e-16
+          },
+          "fit_sha256": "91f44d77b29742e624ac8887074f8db0829c56a21711d9fd26eb224232e8cb43",
+          "adjusted_sha256": "076cdf3ef89056367f5a8a1f6da78813a53b44444c67e51d5497b7f1a9589f33"
+        },
+        "fresh": {
+          "mode": "estimated",
+          "bias": -0.11793900046342838,
+          "inflation": 1.3852857637361733,
+          "n": 752722,
+          "used": 752722,
+          "significant": 3653,
+          "rows": 752722,
+          "published_significant": 3710,
+          "overlap": 3653,
+          "lost": 57,
+          "gained": 0,
+          "max_p_relative": 3.4752020445473146,
+          "max_abs": {
+            "beta_INF": 0.0002843693524541835,
+            "se_INF": 0.0004906419065082712,
+            "P_INF": 0.002406539835109023
+          },
+          "fit_sha256": "56e42b65b88c11b9ff7c8c4768b811785fae146bb556b6af422b1a49f4dbc742",
+          "adjusted_sha256": "be647ae953877c0126ec2d18fd265578584ec7b87c21e0428003a0a54eb4976b"
+        }
+      },
+      "body_fat": {
+        "input_sha256": "05794065ad910888e1fb704b2260c4cb9d2beb532bb496c7b59938768ee7bbe3",
+        "fixed": {
+          "mode": "fixed",
+          "bias": -9.45016362120934e-05,
+          "inflation": 1.2411937257485435,
+          "n": 752722,
+          "used": 752722,
+          "significant": 4003,
+          "rows": 752722,
+          "published_significant": 4003,
+          "overlap": 4003,
+          "lost": 0,
+          "gained": 0,
+          "max_p_relative": 7.881437010839277e-15,
+          "max_abs": {
+            "beta_INF": 4.884981308350689e-15,
+            "se_INF": 4.996003610813204e-16,
+            "P_INF": 6.661338147750939e-16
+          },
+          "fit_sha256": "cad5be583c7e38eea770a85007e82ef6e8394873f42ae5d94d3909ab79714a02",
+          "adjusted_sha256": "4875bbd7cd78b55157b18069f08d426484329ced0fab4beef88afa0875855f95"
+        },
+        "fresh": {
+          "mode": "estimated",
+          "bias": -0.00024371052954491783,
+          "inflation": 1.2395626794369692,
+          "n": 752722,
+          "used": 752722,
+          "significant": 4020,
+          "rows": 752722,
+          "published_significant": 4003,
+          "overlap": 4003,
+          "lost": 0,
+          "gained": 17,
+          "max_p_relative": 0.4926014800083898,
+          "max_abs": {
+            "beta_INF": 1.7725419692369085e-05,
+            "se_INF": 0.0001937617776298084,
+            "P_INF": 0.0006958885356873057
+          },
+          "fit_sha256": "799aa85bc735ce6a4d0c9cc8d52e8793861e3456726c8f48587ceacc03eac359",
+          "adjusted_sha256": "80e60606cd4bc0e6511e73622880d98ffe42888180ae533290fb8fa5709a1f50"
+        }
+      },
+      "whr": {
+        "input_sha256": "6714893a72c5b4ee7d6c25e0c62d5933ae4580b39b6e0151c4a794f14a8d6b4b",
+        "fixed": {
+          "mode": "fixed",
+          "bias": -0.03485156897598376,
+          "inflation": 1.300244569772354,
+          "n": 752722,
+          "used": 752722,
+          "significant": 1421,
+          "rows": 752722,
+          "published_significant": 1421,
+          "overlap": 1421,
+          "lost": 0,
+          "gained": 0,
+          "max_p_relative": 1.4053039227238745e-14,
+          "max_abs": {
+            "beta_INF": 1.5543122344752192e-15,
+            "se_INF": 4.996003610813204e-16,
+            "P_INF": 7.216449660063518e-16
+          },
+          "fit_sha256": "0c3a63a9cc01a5f800199586b068907992f1fc4d072db4140d3f2eeb99dfe513",
+          "adjusted_sha256": "3ac818da7680f37121ee22411f8eb4f634579874563260055567aea506af2e5e"
+        },
+        "fresh": {
+          "mode": "estimated",
+          "bias": -0.03301774069350087,
+          "inflation": 1.303431932374658,
+          "n": 752722,
+          "used": 752722,
+          "significant": 1405,
+          "rows": 752722,
+          "published_significant": 1421,
+          "overlap": 1405,
+          "lost": 16,
+          "gained": 0,
+          "max_p_relative": 1.6095497485372359,
+          "max_abs": {
+            "beta_INF": 0.0002170500816859322,
+            "se_INF": 0.0003772530502461624,
+            "P_INF": 0.001954341145405436
+          },
+          "fit_sha256": "2931f51c6f033efc5caff70a0eb9afc9117ecb9ddacbe922b31c5d1b0d12ded0",
+          "adjusted_sha256": "194c274c866e6bf6c7ca6291bb54612ae5ae5e2ba45cda1ed20ea06a6294da44"
+        }
+      }
+    },
+    "tolerances": {
+      "abs": 1e-12,
+      "rel": 1e-11,
+      "p_relative": 1e-08
+    },
+    "scope": "Fixed runs replay parameters inferred from published columns. Fresh fits are independent estimates. Counts measure probe and trait pairs."
+  },
+  "new_seed_r_fits": {
+    "Glucose": {
+      "bias": 0.0058074719080388635,
+      "inflation": 1.0753102485206258,
+      "significant": 206,
+      "java_significant": 206,
+      "absolute_bias_difference": 0.0,
+      "absolute_inflation_difference": 0.0,
+      "max_trace_difference": 0.0,
+      "first_difference_above_1e_10": null,
+      "java_trace_sha256": "6ef733b3f286b58337c4f60f374e9437b95bdc9f9875ff6144faf387265f8758",
+      "r_trace_sha256": "a393b744bdfb01292261de76bfa0369c5a8be99795bae8fae8fc7e6f2d6821a8"
+    },
+    "HDL_cholesterol": {
+      "bias": -0.09005855790354952,
+      "inflation": 1.1759002331904065,
+      "significant": 4386,
+      "java_significant": 4386,
+      "absolute_bias_difference": 1.3877787807814457e-17,
+      "absolute_inflation_difference": 2.220446049250313e-16,
+      "max_trace_difference": 0.0,
+      "first_difference_above_1e_10": null,
+      "java_trace_sha256": "620e539a89d5e05de6a9eff6d6ce661e89480ab831137b9e8fd9a9a19f0fd593",
+      "r_trace_sha256": "ae07d17b484ce16d05422d53bcc23bafa5265f8eb2ad8101c7185c89d861f8d5"
+    },
+    "Total_cholesterol": {
+      "bias": 0.006101410420892536,
+      "inflation": 1.139715630535743,
+      "significant": 875,
+      "java_significant": 875,
+      "absolute_bias_difference": 0.0,
+      "absolute_inflation_difference": 0.0,
+      "max_trace_difference": 0.0,
+      "first_difference_above_1e_10": null,
+      "java_trace_sha256": "df693e8c4fd5e72e3f578dadc00a581a3fa23c64db12033a682382f4f8ec6d95",
+      "r_trace_sha256": "38e5de5b5d8d2c8651e209a227a83f7f62c94a11541aec5e53133fa93cc35599"
+    },
+    "bmi": {
+      "bias": -0.11793900046342838,
+      "inflation": 1.3852857637361733,
+      "significant": 3653,
+      "java_significant": 3653,
+      "absolute_bias_difference": 0.0,
+      "absolute_inflation_difference": 0.0,
+      "max_trace_difference": 8.881784197001252e-16,
+      "first_difference_above_1e_10": null,
+      "java_trace_sha256": "02f27cda92c56af49cebcaaa8d35e8e821218a6402aa736a8008a50d0b87db8d",
+      "r_trace_sha256": "ca8609845d147ebbc038da33a77a9d425775b29358074b05fd25da56bb00d669"
+    },
+    "body_fat": {
+      "bias": -0.00024371052954491783,
+      "inflation": 1.2395626794369692,
+      "significant": 4020,
+      "java_significant": 4020,
+      "absolute_bias_difference": 0.0,
+      "absolute_inflation_difference": 0.0,
+      "max_trace_difference": 0.0,
+      "first_difference_above_1e_10": null,
+      "java_trace_sha256": "d012b4ecabdf2f20eeb328d63bfb2d48d2c9ace29eac39d466254d94fc111735",
+      "r_trace_sha256": "66b5c390cb38b73bc7e6baef279c10d60a40cee0f8e138caaf7ce703df971860"
+    },
+    "whr": {
+      "bias": -0.03301774069350087,
+      "inflation": 1.303431932374658,
+      "significant": 1405,
+      "java_significant": 1405,
+      "absolute_bias_difference": 0.0,
+      "absolute_inflation_difference": 0.0,
+      "max_trace_difference": 0.0,
+      "first_difference_above_1e_10": null,
+      "java_trace_sha256": "edce9c88fccbd0935aa8ea1e3760129a2305a290b94d23b5f7805e7aa039fb66",
+      "r_trace_sha256": "4092726b474038a7dc096ac1ae9caf74f29e1b0011659fd5d219c0314c537967"
+    }
+  },
+  "tests_per_package": 763,
+  "python_tests_per_checkout": 81,
+  "matched_between_packages": true,
+  "jars": {
+    "public": "1e163bc6736c7ff61a8792e96573539760b8e01a427f24450b1b1fce384a8b14",
+    "cumulative": "ad2b49b11e28b6beb33ac608b4307a98c6c7985e0e7ee73f0fc4af76c7310600"
+  },
+  "verifier_sha256": "8a5e06ebd88c053f19d5e982ed993ae0fc149220ca72d947a3084c32f514bc0b",
+  "study_fits_sha256": "de5108b3cd465c5ec04231c08fa2067ed236a55689274c88c6d41fbca493a925",
+  "runtime": [
+    "R version 4.6.1 (2026-06-24 ucrt)",
+    "Windows x64",
+    "bacon 1.18.0",
+    "EpiSmokEr 0.1.0 54291eadbc6ee3c514f54bf82621bf82efa096f5"
+  ],
+  "bacon_source": {
+    "url": "https://bioconductor.org/packages/3.12/bioc/src/contrib/bacon_1.18.0.tar.gz",
+    "sha256": "87f04ebfadb595f03d7692d33ca2a7613912762119f2f60a43bf960334fc6433",
+    "bytes": 1828431
+  },
+  "bacon_binary": {
+    "url": "https://bioconductor.org/packages/3.12/bioc/bin/windows/contrib/4.0/bacon_1.18.0.zip",
+    "sha256": "ca0495d3b6a195ed352aa7f79dac50d928431adf8a7a5c8930f347c4f929b077",
+    "bytes": 753245
+  },
+  "scope": "SSc controls use example and synthetic inputs. Six public P173 summary tables checked by fixed replay and independent seed-173 fits. No participant-level EWAS or P238/R024 rerun."
+}

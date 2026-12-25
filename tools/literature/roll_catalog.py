@@ -221,6 +221,12 @@ def verify_p032_scripts(data):
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("P173", "epismoker"): {12: ("EpiSmokEr R package", "smoking score (SSc)", "187 CpG sites",
+                                 "summed for each individual", "fixed-effect covariates", "OSCA analysis")},
+    ("P173", "bacon"): {12: ("six metabolic traits", "first 20 methylation-based principal components",
+                             "inflation and bias", "DNAm-PC-adjusted models", "bacon package (v.1.18.0)")},
+    ("P238", "bacon"): {35: ("BrainGVEX", "SpliTWAS and TWAS", "similar inflation values",
+                             "lambdaGC and bacon", "Figure 3A")},
     ("P173", "kinship2"): {12: ("kinship matrix", "kinship2 (v.1.9.6", "maternal and paternal identifiers",
                                 "0.5", "parent-offspring or sibling pairs")},
     ("P173", "coxme"): {12: ("six metabolic traits", "age, age2, sex, and family structure",
@@ -254,6 +260,17 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("R024", "bacon"): {
+        "Results / Variance-control strategy to correct for inflation / body paragraph 82": (
+            "polygenic null", {82: ("variance-control approach against BACON", "7,131 genes", "580 metabolites",
+                                    "471 brain features", "polygenic null target trait")}),
+        "Results / Variance control yields higher precision under the alternative hypothesis / body paragraph 87": (
+            "precision and recall", {87: ("variance control", "BACON correction", "precision", "recall",
+                                          "causal genes", "simulations")}),
+        "Results / Inflation correction in real TWAS applications using GWAS summary statistics / body paragraph 92": (
+            "110 real traits", {92: ("real data", "variance control", "BACON adjustment",
+                                     "TWAS results", "110 traits")}),
+    },
     ("P007", "ipa"): {
         "GAG metabolism is an evolutionary hotspot / body paragraph 17": (
             "MPRA", {17: ("ingenuity pathway analysis (IPA)", "MPRA differentially active cCREs",
@@ -647,7 +664,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r5")
+    parser.add_argument("--edition", default="20261225-r6")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
