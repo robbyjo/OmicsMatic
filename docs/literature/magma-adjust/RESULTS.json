@@ -1,0 +1,275 @@
+{
+  "studies": [
+    "P072",
+    "P077",
+    "P150"
+  ],
+  "original_study_refitted": false,
+  "comparisons": {
+    "fixtures": {
+      "R": {
+        "tests": 1616,
+        "max_abs_difference": 2.220446049250313e-16,
+        "decision_changes": 0
+      }
+    },
+    "P150": {
+      "R": {
+        "tests": 195,
+        "max_abs_difference": 1.1102230246251565e-16,
+        "decision_changes": 0
+      },
+      "paper": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM4_ESM.xlsx",
+        "sha256": "da262037585d3247156b02c3fe2205b00a121c4002bf8f53669b670d0a46b506",
+        "unique_tests": 65,
+        "checks": {
+          "P150_GTEx_bh": {
+            "sheet": "ST.25",
+            "tests": 54,
+            "genes_per_test": 16312,
+            "alpha": 0.05,
+            "significant": 11,
+            "flags_matched": 54,
+            "max_abs_adjusted_error": 4.440892098500626e-16
+          },
+          "P150_GTEx_bonferroni": {
+            "sheet": "ST.25",
+            "tests": 54,
+            "genes_per_test": 16312,
+            "alpha": 0.05,
+            "significant": 8,
+            "flags_matched": 54,
+            "max_abs_adjusted_error": 3.469446951953614e-18
+          },
+          "P150_GTEx_fixed": {
+            "sheet": "ST.25",
+            "tests": 54,
+            "genes_per_test": 16312,
+            "alpha": 0.000926,
+            "significant": 8,
+            "flags_matched": 54,
+            "max_abs_adjusted_error": null
+          },
+          "P150_BrainSpan_bh": {
+            "sheet": "ST.26",
+            "tests": 11,
+            "genes_per_test": 13021,
+            "alpha": 0.05,
+            "significant": 3,
+            "flags_matched": 11,
+            "max_abs_adjusted_error": 1.1102230246251565e-16
+          },
+          "P150_BrainSpan_bonferroni": {
+            "sheet": "ST.26",
+            "tests": 11,
+            "genes_per_test": 13021,
+            "alpha": 0.05,
+            "significant": 3,
+            "flags_matched": 11,
+            "max_abs_adjusted_error": 0.0
+          },
+          "P150_BrainSpan_fixed": {
+            "sheet": "ST.26",
+            "tests": 11,
+            "genes_per_test": 13021,
+            "alpha": 0.005,
+            "significant": 3,
+            "flags_matched": 11,
+            "max_abs_adjusted_error": null
+          }
+        }
+      }
+    },
+    "P072": {
+      "R": {
+        "tests": 16992,
+        "max_abs_difference": 2.220446049250313e-16,
+        "decision_changes": 0
+      },
+      "paper": {
+        "sha256": "5fab8e371bca73367f6cbfb850f310ae812639a4a618ffac6921d832871ea18b",
+        "tested": 16992,
+        "bh_significant": 43,
+        "max_error_vs_printed_fdr": 5.3241999999995016e-05,
+        "differences_above_5e_10": 36,
+        "author_discard_notes": 3,
+        "retained_after_author_notes": 40,
+        "conditional_regression_refitted": false,
+        "european_subset_retested": false
+      }
+    },
+    "P077": {
+      "R": {
+        "tests": 260704,
+        "max_abs_difference": 2.220446049250313e-16,
+        "decision_changes": 0
+      },
+      "paper": {
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807864.1/41588_2025_2397_MOESM4_ESM.xlsx",
+        "sha256": "39e20abc93cea66a99cf2eab548179f02d5dddb81aa68fda3cf8111b03785a3e",
+        "sheet": "ST 15 - MAGMA geneset analysis",
+        "published_rows": 130352,
+        "interpretation": "Separate BH by trait within rows 2–1329 and 1330–130353 reproduces the reported values. This split is inferred from the workbook. Pooling both blocks per trait changes 389 decisions at adjusted P < 0.05.",
+        "shared_names_per_trait": 25,
+        "absolute_tolerance": 1e-12,
+        "families": {
+          "P077_1_tissue_cell": {
+            "trait": "resint_AVACM2",
+            "block": "tissue_cell",
+            "n_tests": 332,
+            "reported_significant": 108,
+            "significant": 108,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 7.771561172376096e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_1_gene_set": {
+            "trait": "resint_AVACM2",
+            "block": "gene_set",
+            "n_tests": 32256,
+            "reported_significant": 186,
+            "significant": 186,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 7.771561172376096e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_1_pooled": {
+            "trait": "resint_AVACM2",
+            "block": "pooled",
+            "n_tests": 32588,
+            "reported_significant": 294,
+            "significant": 309,
+            "decision_changes": 107,
+            "maximum_error_vs_published": 0.2779584552845524,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_2_tissue_cell": {
+            "trait": "as_metal",
+            "block": "tissue_cell",
+            "n_tests": 332,
+            "reported_significant": 123,
+            "significant": 123,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 6.661338147750939e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_2_gene_set": {
+            "trait": "as_metal",
+            "block": "gene_set",
+            "n_tests": 32256,
+            "reported_significant": 424,
+            "significant": 424,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 7.771561172376096e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_2_pooled": {
+            "trait": "as_metal",
+            "block": "pooled",
+            "n_tests": 32588,
+            "reported_significant": 547,
+            "significant": 557,
+            "decision_changes": 90,
+            "maximum_error_vs_published": 0.283842176817541,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_3_tissue_cell": {
+            "trait": "resint_peak_velocity_aa",
+            "block": "tissue_cell",
+            "n_tests": 332,
+            "reported_significant": 123,
+            "significant": 123,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 7.771561172376096e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_3_gene_set": {
+            "trait": "resint_peak_velocity_aa",
+            "block": "gene_set",
+            "n_tests": 32256,
+            "reported_significant": 301,
+            "significant": 301,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 7.771561172376096e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_3_pooled": {
+            "trait": "resint_peak_velocity_aa",
+            "block": "pooled",
+            "n_tests": 32588,
+            "reported_significant": 424,
+            "significant": 411,
+            "decision_changes": 95,
+            "maximum_error_vs_published": 0.2962987375163923,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_4_tissue_cell": {
+            "trait": "resint_systole_pos_MeanPeakGradientMMHg_aa",
+            "block": "tissue_cell",
+            "n_tests": 332,
+            "reported_significant": 123,
+            "significant": 123,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 6.661338147750939e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_4_gene_set": {
+            "trait": "resint_systole_pos_MeanPeakGradientMMHg_aa",
+            "block": "gene_set",
+            "n_tests": 32256,
+            "reported_significant": 288,
+            "significant": 288,
+            "decision_changes": 0,
+            "maximum_error_vs_published": 7.771561172376096e-16,
+            "maximum_error_vs_bh": 0.0
+          },
+          "P077_4_pooled": {
+            "trait": "resint_systole_pos_MeanPeakGradientMMHg_aa",
+            "block": "pooled",
+            "n_tests": 32588,
+            "reported_significant": 411,
+            "significant": 388,
+            "decision_changes": 97,
+            "maximum_error_vs_published": 0.29904256680170255,
+            "maximum_error_vs_bh": 0.0
+          }
+        }
+      }
+    }
+  },
+  "workbooks": {
+    "P077": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807864.1/41588_2025_2397_MOESM4_ESM.xlsx",
+      "bytes": 9958428,
+      "sha256": "39e20abc93cea66a99cf2eab548179f02d5dddb81aa68fda3cf8111b03785a3e"
+    },
+    "P150": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549047.1/41588_2024_1933_MOESM4_ESM.xlsx",
+      "bytes": 4480900,
+      "sha256": "da262037585d3247156b02c3fe2205b00a121c4002bf8f53669b670d0a46b506"
+    },
+    "P072": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10786718.1/41588_2023_1584_MOESM4_ESM.xlsx",
+      "bytes": 1373316,
+      "sha256": "5fab8e371bca73367f6cbfb850f310ae812639a4a618ffac6921d832871ea18b"
+    }
+  },
+  "unique_published_tests": 147409,
+  "checks_per_package": 279507,
+  "tests_per_package": 589,
+  "matched_between_packages": true,
+  "jars": {
+    "public": "2c76ac542f9a6ea8a0cf0c14ee0dd1f08df4b9b4315851ad0b47f253e101c145",
+    "cumulative": "e0ab23b28c7e9ed0c409024f356c35386842c2232e1ab8f41778210bbc7dbe47"
+  },
+  "verifier_sha256": "3b9ef86052ae968a0ae3d409377832fd150319612073019e8e3ada5d20240308",
+  "reference_sha256": "2e731ae11ce4d04596f7fb97edc021405ce54e5cd2dbe78335eb627276271aa7",
+  "worker_sha256": "c486fd547b5a0d910238c5ebc59111017814e4d3a81d64af25204c1666ca0afa",
+  "control_scripts": {
+    "tools/literature/magma-adjust/p077.py": "dd920a1d446029cf3c50519249b91aa217aa95de211ab848fdaa3dc461006b93",
+    "tools/literature/magma-adjust/p150.py": "806c232ae89823006b17ddcce2ae0483d73ab3c903016e974d4e9ff08eff3fdd"
+  },
+  "r_version": "4.6.1",
+  "scope": "Native adjustment of supplied MAGMA probabilities. Includes alternative grouping and fixed threshold checks on the same rows, plus repository fixtures. P077 groups inferred. P072 conditional discard decisions read from the authors. No new MAGMA or GWAS fits."
+}

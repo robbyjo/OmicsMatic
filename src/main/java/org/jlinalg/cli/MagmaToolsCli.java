@@ -22,7 +22,12 @@ final class MagmaToolsCli {
     static int run(String[] args,PrintStream output,PrintStream error){
         if(Arrays.asList(args).contains("--help")){output.println(help());return 0;}
         try{
-            var allowed=new HashSet<>(BASE);for(var s:List.of(RUNTIME,ANNOTATE,GENE,GSA))allowed.addAll(s);var o=options(args,allowed);String method=required(o,"method");if(!Set.of("annotate-native","annotate","gene","sets","properties","gsa").contains(method))throw new IllegalArgumentException("Unknown magma-tools method");String build=required(o,"build");if(!build.matches("[A-Za-z0-9_.-]{1,80}"))throw new IllegalArgumentException("Provide an explicit build identifier; no build inference/liftover");
+            var allowed=new HashSet<>(BASE);for(var s:List.of(RUNTIME,ANNOTATE,GENE,GSA))allowed.addAll(s);allowed.addAll(Set.of("families", "comparison"));
+            var o=options(args,allowed);
+            String method=required(o,"method");
+            if ("adjust".equals(method)) return MagmaAdjust.run(o,output,error);
+            if (o.containsKey("families") || o.containsKey("comparison")) throw new IllegalArgumentException("--families and --comparison require --method adjust");
+            if(!Set.of("annotate-native","annotate","gene","sets","properties","gsa").contains(method))throw new IllegalArgumentException("Unknown magma-tools method");String build=required(o,"build");if(!build.matches("[A-Za-z0-9_.-]{1,80}"))throw new IllegalArgumentException("Provide an explicit build identifier; no build inference/liftover");
             boolean annotation=method.startsWith("annotate"),nativeOnly=method.equals("annotate-native");var applicable=new HashSet<>(BASE);applicable.addAll(annotation?ANNOTATE:method.equals("gene")?GENE:GSA);if(!nativeOnly)applicable.addAll(RUNTIME);for(String k:o.keySet())if(!applicable.contains(k))throw new IllegalArgumentException("--"+k+" does not apply to "+method);validate(o,method);
             int[] code={0};externalTransaction(o,"magma-"+method,(dir,manifest)->{
                 var session=new LinkedHashMap<String,Object>();var warnings=new ArrayList<String>();var source=new LinkedHashMap<Path,String>();session.put("scope","Native positional mapping or unmodified current MAGMA statistical methods; explicit build/LD ancestry, unsigned GWAS P and source/model contracts. No FUMA web, MAGMA.Celltyping, PoPS, scDRS, orthologue conversion or historical/full-paper parity.");
@@ -117,6 +122,9 @@ final class MagmaToolsCli {
         long absent=universe.stream().filter(g->!seen.contains(g)).count();if(absent>0&&o.getOrDefault("missing-genes","error").equals("error"))throw new IOException("Properties omit "+absent+" tested genes; provide exact rows or explicitly choose --missing-genes drop");if(absent>0||extra>0||missing>0)warnings.add("PROPERTY UNIVERSE/MISSINGNESS: "+absent+" tested genes absent, "+extra+" extra input genes, "+missing+" NA cells. Explicit missing policies may alter the gene universe; inspect NGENES and original properties.");return new MagmaTables.Table(columns,rows);
     }
     static String help(){return """
+        magma-tools --method adjust --families MANIFEST.tsv [--comparison lt|le] --out NEW_DIR
+          Native Java on existing results. Declare complete BH groups, Bonferroni denominators
+          or fixed raw thresholds. See docs/literature/magma-adjust.md. No MAGMA runtime needed.
         magma-tools --method annotate-native|annotate|gene|sets|properties|gsa --build ID --out NEW_DIR
         annotate-native: native Java mapping; no runtime. --genes gene_id/chromosome/start/end/strand
           headered TSV --snps variant_id/chromosome/position TSV --variant-format tsv|bim

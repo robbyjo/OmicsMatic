@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Adjust MAGMA results in Java](magma-adjust.md) with `magma-tools --method adjust --families manifest.tsv --out NEW`. Supply the complete family for BH. Check your declared denominator and review missing tests. Pooling the two P077 worksheet blocks changes 389 significance decisions.
+
 [Run PAM50 subtyping in Java](genefu.md) with `genefu --expression DATA.tsv --model genefu_2.46.0.tar.gz --out NEW`. Review probe coverage and use `subtype` only for rows marked `OK`. The original P042 expression data and processing details are still required to verify the study calls.
 
 [Classify breast tumour profiles with iC10](ic10.md) or review the published P042 calls with `ic10 --published P042.xlsx --out NEW`. Confirm the input modalities, genome build and installed R packages before classification. The published labels alone cannot reproduce the fits.
