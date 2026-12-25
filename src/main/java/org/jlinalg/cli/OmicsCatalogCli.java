@@ -239,6 +239,8 @@ final class OmicsCatalogCli {
                     + "For R046 use scanpy-tools wilcoxon --filter-markers cutoffs --min-fold-change 0.25 "
                     + "--max-p 0.05 and specify --p-column adjusted or raw. Confirm the P column before use. "
                     + "See docs/literature/scanpy-marker-filter.md. "
+                    + "For P048 use scanpy-tools embedding-density --h5ad CELLS.h5ad --basis umap --out NEW. "
+                    + "Confirm coordinates, population and --groupby before interpreting. See docs/literature/scanpy-density.md. "
                     + "For the upstream workflow see scanpy-tools --help. Skip unavailable external steps.";
             case "leiden" -> "Use cell-embed --method leiden --engine java --nodes NODES --graph GRAPH "
                     + "--resolution VALUE --out NEW with each undirected edge once. R043 used lineage-specific values. "

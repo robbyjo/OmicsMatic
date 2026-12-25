@@ -1,0 +1,608 @@
+{
+  "study": "P048",
+  "study_check": {
+    "paper_id": "P048",
+    "doi": "10.1038/s41586-024-08290-3",
+    "pmcid": "PMC11779626",
+    "article_sha256": "ccc50293e3d8a50e8aec58390136f297bc09dc4382be2ccc3c5d139a081337ed",
+    "methods": [
+      "Sec10",
+      "Sec19"
+    ],
+    "files": [
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11779626.1/41586_2024_8290_MOESM2_ESM.xlsx",
+        "sha256": "230afb5b622ce068271bf2bb833f496e2fa636c7809c77002fcbbd71c718d07c",
+        "bytes": 25955
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11779626.1/41586_2024_8290_MOESM1_ESM.pdf",
+        "sha256": "f42b5dc37fb7454abbbef2a1aa6cedb86522f03161d8bb8b88f23325e4bb76f8",
+        "bytes": 118466
+      },
+      {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE274nnn/GSE274229/suppl/filelist.txt",
+        "sha256": "241947629600536b6e17b894d9faa32da991e90171a0d204461cb176f017752e",
+        "bytes": 10991
+      },
+      {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE274nnn/GSE274229/matrix/GSE274229-GPL24676_series_matrix.txt.gz",
+        "sha256": "d59b0c8a2310b119997a14b8defc03362ad5844a6afdf9977d3c93a7b3b4749d",
+        "bytes": 6995
+      }
+    ],
+    "source_workbook_sheets": {
+      "Figure 2": "A1:Q32",
+      "Figure 3": "A1:V61",
+      "Figure 4": "A1:AB33",
+      "Figure 5": "A1:AC53"
+    },
+    "human_biopsy_libraries": 44,
+    "original_coordinates_verified": false,
+    "original_density_values_verified": false,
+    "figure1_patient_samples": [
+      13,
+      24,
+      6
+    ],
+    "geo_library_titles": [
+      13,
+      25,
+      6
+    ],
+    "strata": [
+      "localized",
+      "hormone_sensitive",
+      "castration_resistant"
+    ],
+    "sample_map_resolved": false
+  },
+  "source_wheels": {
+    "1.10.4": {
+      "wheel": "scanpy-1.10.4-py3-none-any.whl",
+      "wheel_sha256": "d93256d0e8e6e34639ff9bf20bdde0162b5162c6f18f151d90b3eb9ea54ff03a",
+      "file_sha256": "6d9b96fba377a034444ea95d28386ac5d1e50ea27e63676c38d7750b89e31df3",
+      "source": "https://files.pythonhosted.org/packages/d1/b4/c408bac643afd670d2009219dbbb2076290e23fb1986937825c9a0d839c5/scanpy-1.10.4-py3-none-any.whl"
+    },
+    "1.13.0": {
+      "wheel": "scanpy-1.13.0-py3-none-any.whl",
+      "wheel_sha256": "1a93f9d2136f1441ae5dfd3fcdbc3d809f6f15cc6581ab7863cd17c5c4cdd22d",
+      "file_sha256": "3f2b7ce24c04b2f231d17a9a2b99a15b1b27c9c6af17633cacef2aa268f6bbb6",
+      "source": "https://files.pythonhosted.org/packages/27/61/4312a11e9036d8bfe392db95cb77399bbd659207934d1a95352b0158fb99/scanpy-1.13.0-py3-none-any.whl"
+    }
+  },
+  "reference_runs": {
+    "1.10.4": {
+      "python": "3.12.14",
+      "versions": {
+        "scanpy": "1.10.4",
+        "numpy": "1.26.4",
+        "scipy": "1.14.1",
+        "pandas": "2.2.3",
+        "anndata": "0.10.9",
+        "h5py": "3.12.1"
+      },
+      "source_sha256": "6d9b96fba377a034444ea95d28386ac5d1e50ea27e63676c38d7750b89e31df3",
+      "source_example_sha256": "e71d41e737c941559b7c57c9243bdb3d2c889c2adfdf00e3422ac6b46783676f",
+      "atol": 1e-10,
+      "cases": [
+        {
+          "name": "pbmc-umap",
+          "cells": 700,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 6.071532165918825e-18,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 8.881784197001252e-16,
+          "finite_scaled": 700
+        },
+        {
+          "name": "pbmc-umap-label",
+          "cells": 700,
+          "options": {
+            "basis": "umap",
+            "groupby": "bulk_labels"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 1.554312234475219e-14,
+          "groups": 10,
+          "statuses": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 3.9968028886505635e-15,
+          "finite_scaled": 700
+        },
+        {
+          "name": "pbmc-pca-cycle",
+          "cells": 700,
+          "options": {
+            "basis": "pca",
+            "groupby": "phase",
+            "components": "10,3",
+            "key_added": "cycle"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 1.3877787807814457e-17,
+          "groups": 3,
+          "statuses": [
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 4.440892098500626e-16,
+          "finite_scaled": 700
+        },
+        {
+          "name": "key-precedence",
+          "cells": 193,
+          "options": {
+            "basis": "umap",
+            "groupby": "batch"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 8.326672684688674e-17,
+          "groups": 3,
+          "statuses": [
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 4.440892098500626e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "diffmap",
+          "cells": 193,
+          "options": {
+            "basis": "diffmap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 8.326672684688674e-17,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 5.551115123125783e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "negative-index",
+          "cells": 193,
+          "options": {
+            "basis": "umap",
+            "components": "-1,0"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 8.326672684688674e-17,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 5.551115123125783e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "fa",
+          "cells": 193,
+          "options": {
+            "basis": "fa"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 8.326672684688674e-17,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 4.440892098500626e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "small-unused",
+          "cells": 9,
+          "options": {
+            "basis": "umap",
+            "groupby": "batch"
+          },
+          "java_exit": 2,
+          "upstream_error": "LinAlgError"
+        },
+        {
+          "name": "rank-one",
+          "cells": 5,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 2,
+          "upstream_error": "LinAlgError"
+        },
+        {
+          "name": "constant-axis",
+          "cells": 12,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 2,
+          "upstream_error": "LinAlgError"
+        },
+        {
+          "name": "too-small",
+          "cells": 1,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 2,
+          "upstream_error": "ValueError"
+        },
+        {
+          "name": "triangle",
+          "cells": 3,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 0.0,
+          "groups": 1,
+          "statuses": [
+            "UNSTABLE_RANGE"
+          ],
+          "nan_count": 0,
+          "java_scaled": [
+            "1.0",
+            "1.0",
+            "0.0"
+          ],
+          "scanpy_scaled": [
+            "1.0",
+            "1.0",
+            "0.0"
+          ]
+        },
+        {
+          "name": "square",
+          "cells": 4,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 0.0,
+          "groups": 1,
+          "statuses": [
+            "UNSTABLE_RANGE"
+          ],
+          "nan_count": 0,
+          "java_scaled": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "0.0"
+          ],
+          "scanpy_scaled": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "0.0"
+          ]
+        }
+      ]
+    },
+    "1.13.0": {
+      "python": "3.14.10",
+      "versions": {
+        "scanpy": "1.13.0",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "pandas": "3.1.1",
+        "anndata": "0.13.4",
+        "h5py": "3.16.0"
+      },
+      "source_sha256": "3f2b7ce24c04b2f231d17a9a2b99a15b1b27c9c6af17633cacef2aa268f6bbb6",
+      "source_example_sha256": "e71d41e737c941559b7c57c9243bdb3d2c889c2adfdf00e3422ac6b46783676f",
+      "atol": 1e-10,
+      "cases": [
+        {
+          "name": "pbmc-umap",
+          "cells": 700,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 5.204170427930421e-18,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 6.661338147750939e-16,
+          "finite_scaled": 700
+        },
+        {
+          "name": "pbmc-umap-label",
+          "cells": 700,
+          "options": {
+            "basis": "umap",
+            "groupby": "bulk_labels"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 1.554312234475219e-14,
+          "groups": 10,
+          "statuses": [
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 3.9968028886505635e-15,
+          "finite_scaled": 700
+        },
+        {
+          "name": "pbmc-pca-cycle",
+          "cells": 700,
+          "options": {
+            "basis": "pca",
+            "groupby": "phase",
+            "components": "10,3",
+            "key_added": "cycle"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 1.3877787807814457e-17,
+          "groups": 3,
+          "statuses": [
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 4.440892098500626e-16,
+          "finite_scaled": 700
+        },
+        {
+          "name": "key-precedence",
+          "cells": 193,
+          "options": {
+            "basis": "umap",
+            "groupby": "batch"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 5.551115123125783e-17,
+          "groups": 3,
+          "statuses": [
+            "OK",
+            "OK",
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 4.440892098500626e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "diffmap",
+          "cells": 193,
+          "options": {
+            "basis": "diffmap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 8.326672684688674e-17,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 5.551115123125783e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "negative-index",
+          "cells": 193,
+          "options": {
+            "basis": "umap",
+            "components": "-1,0"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 5.551115123125783e-17,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 3.3306690738754696e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "fa",
+          "cells": 193,
+          "options": {
+            "basis": "fa"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 8.326672684688674e-17,
+          "groups": 1,
+          "statuses": [
+            "OK"
+          ],
+          "nan_count": 0,
+          "max_abs_scaled": 4.440892098500626e-16,
+          "finite_scaled": 193
+        },
+        {
+          "name": "small-unused",
+          "cells": 9,
+          "options": {
+            "basis": "umap",
+            "groupby": "batch"
+          },
+          "java_exit": 0,
+          "density_warnings": 2,
+          "max_abs_raw": 8.326672684688674e-17,
+          "groups": 3,
+          "statuses": [
+            "OK",
+            "TOO_FEW",
+            "TOO_FEW"
+          ],
+          "nan_count": 2,
+          "max_abs_scaled": 4.440892098500626e-16,
+          "finite_scaled": 7
+        },
+        {
+          "name": "rank-one",
+          "cells": 5,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 1,
+          "max_abs_raw": 0.0,
+          "groups": 1,
+          "statuses": [
+            "SINGULAR"
+          ],
+          "nan_count": 5,
+          "max_abs_scaled": 0.0,
+          "finite_scaled": 0
+        },
+        {
+          "name": "constant-axis",
+          "cells": 12,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 1,
+          "max_abs_raw": 0.0,
+          "groups": 1,
+          "statuses": [
+            "SINGULAR"
+          ],
+          "nan_count": 12,
+          "max_abs_scaled": 0.0,
+          "finite_scaled": 0
+        },
+        {
+          "name": "too-small",
+          "cells": 1,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 1,
+          "max_abs_raw": 0.0,
+          "groups": 1,
+          "statuses": [
+            "TOO_FEW"
+          ],
+          "nan_count": 1,
+          "max_abs_scaled": 0.0,
+          "finite_scaled": 0
+        },
+        {
+          "name": "triangle",
+          "cells": 3,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 0.0,
+          "groups": 1,
+          "statuses": [
+            "UNSTABLE_RANGE"
+          ],
+          "nan_count": 0,
+          "java_scaled": [
+            "1.0",
+            "1.0",
+            "0.0"
+          ],
+          "scanpy_scaled": [
+            "1.0",
+            "1.0",
+            "0.0"
+          ]
+        },
+        {
+          "name": "square",
+          "cells": 4,
+          "options": {
+            "basis": "umap"
+          },
+          "java_exit": 0,
+          "density_warnings": 0,
+          "max_abs_raw": 0.0,
+          "groups": 1,
+          "statuses": [
+            "UNSTABLE_RANGE"
+          ],
+          "nan_count": 0,
+          "java_scaled": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "0.0"
+          ],
+          "scanpy_scaled": [
+            "1.0",
+            "0.0",
+            "0.0",
+            "0.0"
+          ]
+        }
+      ]
+    }
+  },
+  "tests_per_package": 525,
+  "jars": {
+    "public": "7f988cc93067064d9cd5fe0f3ab85ec380cb03d36a6d3206ee4160765e068fca",
+    "cumulative": "cba5211642e94825bd2107e17f42632834ab004c7254519d146c48fd1780f7f6"
+  },
+  "verifier_sha256": "3b2dc3ebe4f855b197c6d2a4b4e5335be8877523c741f91b6fc0ebe2584eb7e7",
+  "matched_between_packages": true,
+  "maximum_absolute_difference": {
+    "scaled_stable": 3.9968028886505635e-15,
+    "raw": 1.554312234475219e-14
+  },
+  "comparison_scope": "Two profiles, 13 cases each. PBMC observations are from an unrelated real example. Near-tie rankings are reported separately. Legacy failures admit no result tables."
+}

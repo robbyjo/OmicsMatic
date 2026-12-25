@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Estimate cell density on an existing embedding in Java](scanpy-density.md) with `scanpy-tools embedding-density --h5ad cells.h5ad --basis umap --out NEW`. For P048, recover the exact cells, coordinates, grouping and sample map before attempting replication. Read `groups.tsv` and any warnings before using scaled values.
+
 [Check the layers of a saved LIANA+ fit in Java](causal-fit.md#check-saved-fits-in-java) with `causal-fit layers --fits fitted/fits.tsv --out NEW`. Keep all 100 seeds and the artificial endpoints. A selected signal cycle fails the check. Refit with the original inputs to verify private flows and costs.
 
 [Measure the effect of missing MS/MS links in P144](maxquant-tmt.md#check-the-effect-of-evidence-without-msms-ids) with `maxquant-tmt aggregate --evidence-policy all` and `linked`. Both use the original assignments. Check `group-evidence.tsv` and compare the same proteins before interpreting changed test decisions.
