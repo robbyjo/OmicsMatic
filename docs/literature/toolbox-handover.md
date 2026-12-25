@@ -1,5 +1,7 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Measure the effect of missing MS/MS links in P144](maxquant-tmt.md#check-the-effect-of-evidence-without-msms-ids) with `maxquant-tmt aggregate --evidence-policy all` and `linked`. Both use the original assignments. Check `group-evidence.tsv` and compare the same proteins before interpreting changed test decisions.
+
 [Compute Popcorn scores in Java](../popcorn-tools.md) with `popcorn-tools --example native` and `popcorn-tools --engine native --request scores.json --out NEW`. Review `SENSITIVITY.tsv` for adjusted cross scores affected by exact zero products. Verify the panels, weighting and source runtime before fitting.
 
 [Test multiple binary traits in Java](regenie-multi-bt.md) with `regenie-tools --method bt-java --phenotype-columns Y1,Y2`. Supply matched LOCO predictions, review per-trait case counts and verify borderline Firth results against the requested upstream version.

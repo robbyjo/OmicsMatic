@@ -15,7 +15,9 @@ public final class MaxQuantTmtCli {
               Check possible memberships, unresolved ties and WARNINGS.md. See maxquant-inference.md.
             maxquant-tmt aggregate --peptides peptides.txt --groups proteinGroups.txt --peptides-used unique|razor
               [--evidence evidence.txt [--msms msms.txt --mqpar mqpar.xml]] --out NEW
-              With all three files, recompute directly linked features and retain unlinked measurements.
+              [--evidence-policy all|linked] requires --evidence. Default all retains unlinked signals.
+              linked uses only rows with MS/MS IDs. Review evidence-types.tsv and group-evidence.tsv.
+              With --msms and --mqpar, recompute linked features before peptide selection.
             maxquant-tmt figure --groups proteinGroups.txt --figure plot.xlsx|plot.tsv --out NEW
               Compare the P144 Figure 3r worksheet or literal Name, logp1, logFC1 columns.
               Optional --effect-tolerance 0.0000024 --logp-tolerance 0.005. Inspect figure.tsv and panel.tsv.
@@ -70,12 +72,12 @@ public final class MaxQuantTmtCli {
             if (action.equals("infer")) allowed.add("reporters");
             if (action.equals("figure")) allowed.addAll(List.of("effect-tolerance","logp-tolerance"));
             if (action.equals("effects")) allowed.addAll(List.of("permutations","t-seed","anova-seed"));
-            if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar"));
+            if (action.equals("aggregate")) allowed.addAll(List.of("peptides-used","evidence","msms","mqpar","evidence-policy"));
             if (action.equals("fragments")) allowed.add("all-ions");
             var options = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
             if (action.equals("aggregate") && (options.containsKey("msms") || options.containsKey("mqpar")))
                 inputs.addAll(List.of("evidence","msms","mqpar"));
-            else if (options.containsKey("evidence")) inputs.add("evidence");
+            else if (options.containsKey("evidence") || options.containsKey("evidence-policy")) inputs.add("evidence");
             FollowupSupport.Job job=(root,manifest)->{
                 manifest.put("reference",action.equals("score")?"doi:10.1021/pr101065j.s002":
                         action.equals("correct")?"doi:10.1021/acs.jproteome.4c00869":
@@ -112,13 +114,17 @@ public final class MaxQuantTmtCli {
                         case "aggregate" -> {
                             String method = FollowupSupport.required(options,"peptides-used");
                             manifest.put("peptides_used",method);
+                            String policyName = options.getOrDefault("evidence-policy","all");
+                            var policy = MaxQuantEvidence.Policy.parse(policyName);
+                            if (files.containsKey("evidence")) manifest.put("evidence_policy",policyName);
                             Map<Integer,MaxQuantSpectra.Linked> links = null;
                             if (files.containsKey("msms")) {
                                 links = new LinkedHashMap<>();
                                 totals.putAll(MaxQuantSpectra.calculate(files,output,warnings,manifest,links));
-                                manifest.put("measurements","MS2 reporters plus unlinked evidence");
+                                manifest.put("measurements",policy==MaxQuantEvidence.Policy.ALL
+                                        ? "MS2 reporters plus unlinked evidence" : "linked MS2 reporters only");
                             } else manifest.put("measurements",files.containsKey("evidence")?"evidence":"peptides");
-                            totals.putAll(MaxQuantRollup.aggregate(files,method,output,warnings,links));
+                            totals.putAll(MaxQuantRollup.aggregate(files,method,output,warnings,links,policy));
                             warnings.add("No normalization or identification filters applied. Review flags before downstream analysis.");
                         }
                         case "score" -> AndromedaScores.score(files.get("ranks"),output,totals,warnings);

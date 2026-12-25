@@ -746,7 +746,7 @@ final class OmicsCatalogCli {
                     + "For independent label-free measurements use maxlfq evidence with existing unique-group "
                     + "exports or maxlfq quantify with a linear intensity table. See maxlfq.md. "
                     + "Use maxquant-tmt infer for observed peptide mappings. Inspect unresolved ties and possible memberships. "
-                    + "Use maxquant-tmt aggregate for exported P144 reporters and spectra for the P144 MS2 profile. Compare peptide policies with maxquant-tmt effects. Check assigned P144 ions with maxquant-tmt fragments. See maxquant-tmt.md and tmt-effects.md. "
+                    + "Use maxquant-tmt aggregate for P144. With --evidence, compare --evidence-policy all and linked. Inspect group-evidence.tsv. Use spectra for MS2. Compare peptide policies with maxquant-tmt effects. Check assigned P144 ions with maxquant-tmt fragments. See maxquant-tmt.md and tmt-effects.md. "
                     +"Use human-psm count to compare separate P032 interact reports to published counts. See human-psm.md.";
             case "andromeda" -> "Use maxquant-tmt score for the published 2011 score from supplied rank counts. "
                     + "Use maxquant-tmt fragments on P144 assignments. Skip the licensed search. "

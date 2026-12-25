@@ -4,6 +4,8 @@ package org.jlinalg.cli;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
+import org.jlinalg.cli.MaxQuantEvidence.Parts;
+import org.jlinalg.cli.MaxQuantEvidence.Policy;
 
 /** P144. Sum already assigned, exported TMT10 reporter measurements without normalization. */
 final class MaxQuantRollup {
@@ -48,10 +50,12 @@ final class MaxQuantRollup {
         final boolean unique;
         final Set<Integer> groups = new HashSet<>();
         final Signal signal;
+        final Parts parts;
         boolean assigned;
 
-        Peptide(MaxQuantTable table, Signal signal) throws IOException {
+        Peptide(MaxQuantTable table, Signal signal, Parts parts) throws IOException {
             this.signal = signal;
+            this.parts = parts;
             String flag = table.get("Unique (Groups)");
             table.require(flag.equals("yes") || flag.equals("no"),"Expected yes or no in Unique (Groups)");
             unique = flag.equals("yes");
@@ -65,10 +69,11 @@ final class MaxQuantRollup {
     }
 
 
-    private record Evidence(int peptideId, Signal signal) {}
+    private record Evidence(int peptideId, Signal signal, boolean linked) {}
 
     private static Map<Integer,Evidence> evidence(Path path, Map<String,Long> totals,
-                                                     Map<Integer,MaxQuantSpectra.Linked> spectra) throws IOException {
+                                                     Map<Integer,MaxQuantSpectra.Linked> spectra,
+                                                     MaxQuantEvidence.Types types) throws IOException {
         var result = new HashMap<Integer,Evidence>();
         var matchIds = new HashSet<Integer>();
         try (var table = new MaxQuantTable(path)) {
@@ -91,7 +96,9 @@ final class MaxQuantRollup {
                 } else {
                     signal = Signal.read(table);
                 }
-                table.require(result.putIfAbsent(id,new Evidence(peptide,signal))==null,
+                String type = table.get("Type");
+                types.add(type,links.length>0,signal);
+                table.require(result.putIfAbsent(id,new Evidence(peptide,signal,links.length>0))==null,
                         "Duplicate evidence id "+id);
                 for (int match : links)
                     table.require(matchIds.add(match),"Duplicate spectrum match id "+match);
@@ -99,7 +106,7 @@ final class MaxQuantRollup {
                 if (links.length==0) {
                     count(totals,"evidence_without_msms");
                     if (!signal.empty()) {
-                        table.require(table.token("Type").contains("MATCH"),"Unlinked signal without a match type");
+                        table.require(Arrays.asList(table.token("Type").split("-", -1)).contains("MATCH"),"Unlinked signal without a match type");
                         count(totals,"unlinked_with_signal");
                     }
                 }
@@ -110,13 +117,14 @@ final class MaxQuantRollup {
         return result;
     }
 
-    private static Signal fromEvidence(MaxQuantTable table, Map<Integer,Evidence> remaining, int peptide)
-            throws IOException {
+    private static Signal fromEvidence(MaxQuantTable table, Map<Integer,Evidence> remaining, int peptide,
+                                       Policy policy, Parts parts) throws IOException {
         Signal signal = new Signal();
         for (int id : table.ids("Evidence IDs")) {
             Evidence row = remaining.remove(id);
             table.require(row!=null && row.peptideId()==peptide,"Broken or repeated evidence link "+id);
-            signal.add(row.signal());
+            parts.add(row.linked(),row.signal());
+            if (policy.includes(row.linked())) signal.add(row.signal());
         }
         return signal;
     }
@@ -128,6 +136,14 @@ final class MaxQuantRollup {
 
     static Map<String,Long> aggregate(Map<String,Path> inputs, String selection, Path output,
                                       List<String> warnings, Map<Integer,MaxQuantSpectra.Linked> spectra) throws IOException {
+        return aggregate(inputs,selection,output,warnings,spectra,Policy.ALL);
+    }
+
+    static Map<String,Long> aggregate(Map<String,Path> inputs, String selection, Path output,
+                                      List<String> warnings, Map<Integer,MaxQuantSpectra.Linked> spectra,
+                                      Policy policy) throws IOException {
+        if (policy==Policy.LINKED && !inputs.containsKey("evidence"))
+            throw new IllegalArgumentException("Supply --evidence for linked-only measurement selection");
         if (spectra!=null && !inputs.containsKey("evidence"))
             throw new IllegalArgumentException("Supply --evidence when reconstructing MS/MS features");
         if (!Set.of("unique","razor").contains(selection))
@@ -138,7 +154,12 @@ final class MaxQuantRollup {
         // The deposited unique flag is authoritative. Even one surviving group need not imply uniqueness.
         var peptides = new HashMap<Integer,Peptide>();
         boolean fromEvidence=inputs.containsKey("evidence");
-        var remaining=fromEvidence ? evidence(inputs.get("evidence"),totals,spectra) : null;
+        var types = new MaxQuantEvidence.Types();
+        if (fromEvidence) {
+            for (String key : List.of("evidence","evidence_without_msms","unlinked_with_signal",
+                    "groups_with_unlinked_signal","groups_with_only_unlinked_signal")) totals.put(key,0L);
+        }
+        var remaining=fromEvidence ? evidence(inputs.get("evidence"),totals,spectra,types) : null;
         try (var t = new MaxQuantTable(inputs.get("peptides"));
              var export = Files.newBufferedWriter(output.resolve("peptides.tsv"))) {
             t.need("id","Unique (Groups)","Protein group IDs");
@@ -147,7 +168,8 @@ final class MaxQuantRollup {
             export.write("id\t"+String.join("\t",NAMES)+"\n");
             while (t.next()) {
                 int id = t.id("id");
-                var peptide = new Peptide(t,fromEvidence ? fromEvidence(t,remaining,id) : Signal.read(t));
+                Parts parts = fromEvidence ? new Parts() : null;
+                var peptide = new Peptide(t,fromEvidence ? fromEvidence(t,remaining,id,policy,parts) : Signal.read(t),parts);
                 export.write(Integer.toString(id));
                 peptide.signal.write(export);
                 t.require(peptides.putIfAbsent(id,peptide)==null,"Duplicate peptide id "+id);
@@ -160,12 +182,16 @@ final class MaxQuantRollup {
             }
         }
         if (fromEvidence && !remaining.isEmpty()) throw new IOException("Evidence rows without peptide links");
-        if (totals.getOrDefault("unlinked_with_signal",0L)>0)
-            warnings.add("WARNING. Preserved "+totals.get("unlinked_with_signal")+" matched evidence signals without MS/MS IDs.");
+        if (fromEvidence) {
+            policy.warn(warnings,totals.get("unlinked_with_signal"));
+            types.write(output,policy);
+        }
         var groups = new HashSet<Integer>();
         try (var table = new MaxQuantTable(inputs.get("groups"));
              var result = Files.newBufferedWriter(output.resolve("protein-groups.tsv"));
-             var audit = Files.newBufferedWriter(output.resolve("assignments.tsv"))) {
+             var audit = Files.newBufferedWriter(output.resolve("assignments.tsv"));
+             var sources = fromEvidence ? Files.newBufferedWriter(output.resolve("group-evidence.tsv")) : null) {
+            if (fromEvidence) MaxQuantEvidence.header(sources,"group_id");
             table.need("id","Protein IDs","Peptide IDs","Peptide is razor","Unique peptides","Razor + unique peptides");
             table.need(FLAGS);
             result.write("id\tProtein IDs\tReverse\tPotential contaminant\tOnly identified by site\tUnique peptides"+
@@ -184,6 +210,7 @@ final class MaxQuantRollup {
                 String[] razor = table.get("Peptide is razor").split(";",-1);
                 table.require(refs.length>0 && refs.length==razor.length,"Mismatched peptide links and razor flags");
                 var sum = new Signal();
+                Parts groupParts = fromEvidence ? new Parts() : null;
                 int unique = 0, assigned = 0, selected = 0;
                 for (int i=0;i<refs.length;i++) {
                     Peptide peptide = peptides.get(refs[i]);
@@ -201,6 +228,7 @@ final class MaxQuantRollup {
                     boolean use = selection.equals("unique") ? peptide.unique : owner;
                     if (use) {
                         sum.add(peptide.signal);
+                        if (fromEvidence) groupParts.add(peptide.parts);
                         selected++;
                         count(totals,"selected");
                         if (peptide.signal.empty()) count(totals,"selected_without_signal");
@@ -213,6 +241,7 @@ final class MaxQuantRollup {
                 if (!sum.empty()) count(totals,"groups_with_signal");
                 result.write(gid+"\t"+proteins+"\t"+String.join("\t",flags)+"\t"+unique+"\t"+assigned+"\t"+selected);
                 sum.write(result);
+                if (fromEvidence) groupParts.write(sources,gid,policy,totals);
             }
         }
         for (var e : peptides.entrySet()) {

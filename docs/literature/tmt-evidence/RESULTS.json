@@ -1,0 +1,731 @@
+{
+  "study": "P144",
+  "source": "PXD057390",
+  "licensed_search": false,
+  "verifier_sha256": "39867cc7692e4572ad8ec4f106379a338b8575230ffd13d147d58c57ccc599c9",
+  "figure_sha256": "e7afeb97a60d0f052a597a9837d357d22ec248bfe7993dce72c5a31bec82560e",
+  "evidence_rows": 221513,
+  "spectra": 335307,
+  "peptides": 99225,
+  "protein_groups": 9280,
+  "profiles": {
+    "features": {
+      "policy": "all",
+      "peptide_selection": "unique",
+      "source": "features",
+      "groups_affected": 1218,
+      "groups_only_unlinked": 1,
+      "groups_only_unlinked_ids": [
+        7358
+      ],
+      "unlinked_corrected": 423530631.18799996,
+      "linked_corrected": 37417840816.226105,
+      "all_corrected": 37841371447.4141,
+      "selected_corrected": 37841371447.4141,
+      "channels_lost_if_linked_only": 10,
+      "groups_sha256": "73848fc12667cb4fb3ef49864188ba75434d04665f8b791d4af3182315837a94"
+    },
+    "linked": {
+      "policy": "linked",
+      "peptide_selection": "unique",
+      "source": "features",
+      "groups_affected": 1218,
+      "groups_only_unlinked": 1,
+      "groups_only_unlinked_ids": [
+        7358
+      ],
+      "unlinked_corrected": 423530631.18799996,
+      "linked_corrected": 37417840816.226105,
+      "all_corrected": 37841371447.4141,
+      "selected_corrected": 37417840816.226105,
+      "channels_lost_if_linked_only": 10,
+      "groups_sha256": "6184ecd8fe7d210daff21510d3d18a8e23cf3a163d621464602c8ccb4f96ac87"
+    },
+    "razor": {
+      "policy": "all",
+      "peptide_selection": "razor",
+      "source": "features",
+      "groups_affected": 1340,
+      "groups_only_unlinked": 1,
+      "groups_only_unlinked_ids": [
+        7358
+      ],
+      "unlinked_corrected": 475000691.813,
+      "linked_corrected": 45312668027.15109,
+      "all_corrected": 45787668718.96409,
+      "selected_corrected": 45787668718.96409,
+      "channels_lost_if_linked_only": 10,
+      "groups_sha256": "448683889856afbd66bd215853c1718abc9a342cfc52587bc2f12c44f7cbee1c"
+    },
+    "razor_linked": {
+      "policy": "linked",
+      "peptide_selection": "razor",
+      "source": "features",
+      "groups_affected": 1340,
+      "groups_only_unlinked": 1,
+      "groups_only_unlinked_ids": [
+        7358
+      ],
+      "unlinked_corrected": 475000691.813,
+      "linked_corrected": 45312668027.15109,
+      "all_corrected": 45787668718.96409,
+      "selected_corrected": 45312668027.15109,
+      "channels_lost_if_linked_only": 10,
+      "groups_sha256": "30de8acd8bd916f45ce2cddbad589a600a3b9d2642e2eebc24acc11c9ab648af"
+    },
+    "combined": {
+      "policy": "all",
+      "peptide_selection": "unique",
+      "source": "ms2",
+      "groups_affected": 1218,
+      "groups_only_unlinked": 1,
+      "groups_only_unlinked_ids": [
+        7358
+      ],
+      "unlinked_corrected": 423530631.18799996,
+      "linked_corrected": 37417838205.82893,
+      "all_corrected": 37841368837.01693,
+      "selected_corrected": 37841368837.01694,
+      "channels_lost_if_linked_only": 10,
+      "groups_sha256": "ef6be87090205886e8a7ecfdabb7300339dbc3584da67e37ca61694ad8874a5e"
+    },
+    "combined_linked": {
+      "policy": "linked",
+      "peptide_selection": "unique",
+      "source": "ms2",
+      "groups_affected": 1218,
+      "groups_only_unlinked": 1,
+      "groups_only_unlinked_ids": [
+        7358
+      ],
+      "unlinked_corrected": 423530631.18799996,
+      "linked_corrected": 37417838205.82893,
+      "all_corrected": 37841368837.01693,
+      "selected_corrected": 37417838205.82893,
+      "channels_lost_if_linked_only": 10,
+      "groups_sha256": "4f047454ca6052d873f460465fa40b78ce9a7b9605aa3d72982565ad87878a6d"
+    }
+  },
+  "downstream": {
+    "masks": {
+      "published": {
+        "eligible": 8815,
+        "complete_group": 8558,
+        "full": 8558
+      },
+      "features": {
+        "eligible": 8815,
+        "complete_group": 8558,
+        "full": 8558
+      },
+      "linked": {
+        "eligible": 8815,
+        "complete_group": 8557,
+        "full": 8557
+      },
+      "razor": {
+        "eligible": 8815,
+        "complete_group": 8572,
+        "full": 8572
+      },
+      "razor_linked": {
+        "eligible": 8815,
+        "complete_group": 8571,
+        "full": 8571
+      },
+      "combined": {
+        "eligible": 8815,
+        "complete_group": 8558,
+        "full": 8558
+      },
+      "combined_linked": {
+        "eligible": 8815,
+        "complete_group": 8557,
+        "full": 8557
+      },
+      "peptides": {
+        "eligible": 8815,
+        "complete_group": 8558,
+        "full": 8558
+      }
+    },
+    "panels": {
+      "own": {
+        "published": {
+          "tested": 8558,
+          "t_pass": 55,
+          "anova_pass": 120
+        },
+        "features": {
+          "tested": 8558,
+          "t_pass": 55,
+          "anova_pass": 120,
+          "paired": 8558,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 0,
+          "paired_t_lost": 0,
+          "paired_anova_gained": 0,
+          "paired_anova_lost": 0
+        },
+        "linked": {
+          "tested": 8557,
+          "t_pass": 56,
+          "anova_pass": 124,
+          "paired": 8557,
+          "added": 0,
+          "removed": 1,
+          "paired_t_gained": 6,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8
+        },
+        "razor": {
+          "tested": 8572,
+          "t_pass": 49,
+          "anova_pass": 131,
+          "paired": 8558,
+          "added": 14,
+          "removed": 0,
+          "paired_t_gained": 5,
+          "paired_t_lost": 11,
+          "paired_anova_gained": 24,
+          "paired_anova_lost": 13
+        },
+        "razor_linked": {
+          "tested": 8571,
+          "t_pass": 85,
+          "anova_pass": 126,
+          "paired": 8557,
+          "added": 14,
+          "removed": 1,
+          "paired_t_gained": 35,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 24,
+          "paired_anova_lost": 18
+        },
+        "combined": {
+          "tested": 8558,
+          "t_pass": 55,
+          "anova_pass": 120,
+          "paired": 8558,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 0,
+          "paired_t_lost": 0,
+          "paired_anova_gained": 0,
+          "paired_anova_lost": 0
+        },
+        "combined_linked": {
+          "tested": 8557,
+          "t_pass": 56,
+          "anova_pass": 124,
+          "paired": 8557,
+          "added": 0,
+          "removed": 1,
+          "paired_t_gained": 6,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8
+        },
+        "peptides": {
+          "tested": 8558,
+          "t_pass": 55,
+          "anova_pass": 120,
+          "paired": 8558,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 0,
+          "paired_t_lost": 0,
+          "paired_anova_gained": 0,
+          "paired_anova_lost": 0
+        },
+        "razor_vs_peptides": {
+          "paired": 8558,
+          "added": 14,
+          "removed": 0,
+          "paired_t_gained": 5,
+          "paired_t_lost": 11,
+          "paired_anova_gained": 24,
+          "paired_anova_lost": 13
+        },
+        "linked_vs_all": {
+          "paired": 8557,
+          "added": 0,
+          "removed": 1,
+          "paired_t_gained": 6,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8,
+          "t_pass_changed_ids": [
+            309,
+            1521,
+            1856,
+            2137,
+            3411,
+            4084,
+            4250,
+            4580,
+            5619,
+            7687,
+            8854
+          ],
+          "anova_pass_changed_ids": [
+            232,
+            309,
+            555,
+            994,
+            1273,
+            1889,
+            1929,
+            2188,
+            2980,
+            3411,
+            4055,
+            4321,
+            4410,
+            4580,
+            4604,
+            4822,
+            5343,
+            5619,
+            8727,
+            8854
+          ]
+        },
+        "razor_linked_vs_all": {
+          "paired": 8571,
+          "added": 0,
+          "removed": 1,
+          "paired_t_gained": 37,
+          "paired_t_lost": 1,
+          "paired_anova_gained": 9,
+          "paired_anova_lost": 14,
+          "t_pass_changed_ids": [
+            278,
+            309,
+            459,
+            714,
+            1069,
+            1141,
+            1282,
+            1321,
+            1604,
+            1749,
+            1794,
+            1840,
+            1947,
+            2137,
+            2344,
+            2454,
+            2466,
+            2980,
+            3411,
+            3447,
+            3760,
+            4084,
+            4226,
+            4250,
+            4580,
+            4640,
+            5042,
+            5235,
+            5619,
+            5909,
+            6137,
+            6649,
+            6760,
+            7469,
+            8218,
+            8556,
+            8854,
+            8889
+          ],
+          "anova_pass_changed_ids": [
+            309,
+            555,
+            994,
+            1067,
+            1827,
+            1889,
+            1977,
+            2059,
+            2222,
+            3254,
+            3278,
+            3411,
+            3820,
+            3966,
+            4410,
+            4580,
+            4822,
+            5343,
+            5524,
+            5639,
+            6240,
+            7382,
+            8854
+          ]
+        },
+        "combined_linked_vs_all": {
+          "paired": 8557,
+          "added": 0,
+          "removed": 1,
+          "paired_t_gained": 6,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8,
+          "t_pass_changed_ids": [
+            309,
+            1521,
+            1856,
+            2137,
+            3411,
+            4084,
+            4250,
+            4580,
+            5619,
+            7687,
+            8854
+          ],
+          "anova_pass_changed_ids": [
+            232,
+            309,
+            555,
+            994,
+            1273,
+            1889,
+            1929,
+            2188,
+            2980,
+            3411,
+            4055,
+            4321,
+            4410,
+            4580,
+            4604,
+            4822,
+            5343,
+            5619,
+            8727,
+            8854
+          ]
+        }
+      },
+      "common": {
+        "published": {
+          "tested": 8557,
+          "t_pass": 54,
+          "anova_pass": 120
+        },
+        "features": {
+          "tested": 8557,
+          "t_pass": 54,
+          "anova_pass": 120,
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 0,
+          "paired_t_lost": 0,
+          "paired_anova_gained": 0,
+          "paired_anova_lost": 0
+        },
+        "linked": {
+          "tested": 8557,
+          "t_pass": 56,
+          "anova_pass": 124,
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 7,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8
+        },
+        "razor": {
+          "tested": 8557,
+          "t_pass": 58,
+          "anova_pass": 131,
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 11,
+          "paired_t_lost": 7,
+          "paired_anova_gained": 23,
+          "paired_anova_lost": 12
+        },
+        "razor_linked": {
+          "tested": 8557,
+          "t_pass": 85,
+          "anova_pass": 128,
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 36,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 25,
+          "paired_anova_lost": 17
+        },
+        "combined": {
+          "tested": 8557,
+          "t_pass": 54,
+          "anova_pass": 120,
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 0,
+          "paired_t_lost": 0,
+          "paired_anova_gained": 0,
+          "paired_anova_lost": 0
+        },
+        "combined_linked": {
+          "tested": 8557,
+          "t_pass": 56,
+          "anova_pass": 124,
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 7,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8
+        },
+        "peptides": {
+          "tested": 8557,
+          "t_pass": 54,
+          "anova_pass": 120,
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 0,
+          "paired_t_lost": 0,
+          "paired_anova_gained": 0,
+          "paired_anova_lost": 0
+        },
+        "razor_vs_peptides": {
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 11,
+          "paired_t_lost": 7,
+          "paired_anova_gained": 23,
+          "paired_anova_lost": 12
+        },
+        "linked_vs_all": {
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 7,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8,
+          "t_pass_changed_ids": [
+            309,
+            714,
+            1521,
+            1856,
+            2137,
+            3411,
+            4084,
+            4250,
+            4580,
+            5619,
+            7687,
+            8854
+          ],
+          "anova_pass_changed_ids": [
+            232,
+            309,
+            555,
+            994,
+            1273,
+            1889,
+            1929,
+            2188,
+            2980,
+            3411,
+            4055,
+            4321,
+            4410,
+            4580,
+            4604,
+            4822,
+            5343,
+            5619,
+            8727,
+            8854
+          ]
+        },
+        "razor_linked_vs_all": {
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 29,
+          "paired_t_lost": 2,
+          "paired_anova_gained": 8,
+          "paired_anova_lost": 11,
+          "t_pass_changed_ids": [
+            309,
+            459,
+            1069,
+            1141,
+            1321,
+            1604,
+            1749,
+            1794,
+            1840,
+            1947,
+            2052,
+            2454,
+            2980,
+            3411,
+            3447,
+            3760,
+            4084,
+            4226,
+            4250,
+            4580,
+            4640,
+            5042,
+            5235,
+            5619,
+            6137,
+            6649,
+            6760,
+            7469,
+            8556,
+            8854,
+            8889
+          ],
+          "anova_pass_changed_ids": [
+            309,
+            555,
+            994,
+            1889,
+            2059,
+            2222,
+            3254,
+            3278,
+            3411,
+            3820,
+            3966,
+            4410,
+            4580,
+            4822,
+            5343,
+            5524,
+            6240,
+            7382,
+            8854
+          ]
+        },
+        "combined_linked_vs_all": {
+          "paired": 8557,
+          "added": 0,
+          "removed": 0,
+          "paired_t_gained": 7,
+          "paired_t_lost": 5,
+          "paired_anova_gained": 12,
+          "paired_anova_lost": 8,
+          "t_pass_changed_ids": [
+            309,
+            714,
+            1521,
+            1856,
+            2137,
+            3411,
+            4084,
+            4250,
+            4580,
+            5619,
+            7687,
+            8854
+          ],
+          "anova_pass_changed_ids": [
+            232,
+            309,
+            555,
+            994,
+            1273,
+            1889,
+            1929,
+            2188,
+            2980,
+            3411,
+            4055,
+            4321,
+            4410,
+            4580,
+            4604,
+            4822,
+            5343,
+            5619,
+            8727,
+            8854
+          ]
+        }
+      }
+    },
+    "errors": {
+      "difference": 7.105427357601002e-15,
+      "t_p": 2.752242878045763e-13,
+      "t_q": 0,
+      "anova_p": 1.5853984791647235e-13,
+      "anova_q": 0
+    },
+    "figure": {
+      "unique_matches": 8223,
+      "omitted": 335,
+      "max_effect_error": 2.3555184433497744e-06,
+      "max_logp_error": 0.005017419682410762,
+      "outside_logp_rounding": 1,
+      "name": "BCAT2",
+      "id": 488,
+      "observed": [
+        0.07793185427405369,
+        0.8250174196824107
+      ],
+      "figure": [
+        0.077931086,
+        0.82
+      ],
+      "channel5": 58256.0,
+      "hypothetical_only": {
+        "channel5": 58255.90693139662,
+        "effect": 0.07793108599999954,
+        "logp": 0.8249970704626501
+      }
+    },
+    "tested": 136945,
+    "compared": 119833,
+    "distinct_matrices": 14
+  },
+  "outputs": {
+    "comparison.tsv": "8ac3e7f50393d9308940efe155f5cf61563fb249e047fca637b71e425303a791",
+    "eligibility.tsv": "960c5cc07410d06126954f9df2836d44600f8e95065375bada0bef4f25d3f54e",
+    "medians.tsv": "3bac0d10f5c54aba6e9dff3758a57c4a48e514480302210873e54d4eef7fac01",
+    "selections.tsv": "40c2cf3b79113efac3cd07efd9ba652952324822c7a11f2493fb1511d2b68628",
+    "summary.tsv": "b914a5f76817641aa9536fa62423d249f4351fb3d0db0542ed4b9252da2c6ac5"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scipy": "1.16.3",
+    "openpyxl": "3.1.5"
+  },
+  "jars": {
+    "public": "484bc34afee90d7e40b1d8108e6a251f62005447075d93689e9428fc2ceb6f8c",
+    "cumulative": "46368783209255bb648922b55d38b7b4e810f840fbcafe1b90e2d754456c87ad"
+  },
+  "tests_per_package": 597,
+  "matched_between_packages": true,
+  "input_manifest_sha256": "8c369dbf15028c4626421b311a6ab149d3eca456f27e9f924211aacd82dcf4d8",
+  "controls_sha256": {
+    "maxquant-tmt/verify.py": "25f50798e02ef91bef0c819af160be27efe6003e2acd73546b0696bc4618de2b",
+    "tmt-effects/verify.py": "b88b5216f29a47482add5b9eef9c4176b5c66594f1cc3206d167b70cbe55f4dc",
+    "perseus/verify.py": "9c30ec0d21b5d2572da80c9809dcced8711772bac900c9c2677ed42162d2ffa7",
+    "perseus/draws.ps1": "d178e7ee65c63bbc82ddad7482cb4660dc299fc88f262b25d6b5936a3fa02097"
+  },
+  "draws_sha256": "c9eba2def64fd221bedc98b7f409b27220442fece444444cc6338ff6a8bb42ce"
+}

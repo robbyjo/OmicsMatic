@@ -36,11 +36,11 @@ The program takes the following steps.
 
 1. Read the ten raw `Reporter intensity 1` through `Reporter intensity 10` measurements from each match. Preserve the observed sample numbering. Ignore printed corrected values. The exported signals have already undergone peak measurement. No further injection-time multiplication is applied.
 2. Apply the P144 correction below, then filter by the match's precursor ion fraction (`PIF`). A blank or literal `NaN` becomes MISSING_PIF. Values below the configured threshold become LOW_PIF. The inclusive cutoff in this implementation is 0.75 for P144. A channel count increments only for positive corrected signal.
-3. Check the recorded MS/MS assignments in both directions. Sum accepted matches once per evidence row. Replace the linked feature intensities and counts. Keep measured match-between-runs features without MS/MS IDs exactly once and report how many contributed. The absence of direct spectra does not imply the feature has zero signal.
+3. Check the recorded MS/MS assignments in both directions. Sum accepted matches once per evidence row. Replace the linked feature intensities and counts. By default keep measured features without MS/MS IDs exactly once and report how many contributed. Use `--evidence-policy linked` to exclude these measurements. The absence of direct spectra does not imply the feature has zero signal.
 4. Sum evidence by peptide using reciprocal IDs. Sum selected peptide measurements by protein group. Check unique and razor counts, group membership and the parallel `Peptide IDs` and `Peptide is razor` lists. Each peptide must have exactly one razor owner. No quantities are read from the protein report. Its IDs, membership and filtering flags supply the identification context.
-5. Write `spectra.tsv`, `response.tsv`, `linked-evidence.tsv`, `peptides.tsv`, `assignments.tsv`, `protein-groups.tsv` and `summary.tsv`. The linked-evidence report is restricted to directly linked matches. The peptide and protein results also include measured unlinked evidence. Keep the reverse, contaminant and site-only flags for the separate [protein-groups](protein-groups.md) and [Perseus](perseus.md) analysis.
+5. Write `spectra.tsv`, `response.tsv`, `linked-evidence.tsv`, `peptides.tsv`, `assignments.tsv`, `protein-groups.tsv` and `summary.tsv`. The linked-evidence report is restricted to directly linked matches. By default the peptide and protein results also include measured unlinked evidence. Keep the reverse, contaminant and site-only flags for the separate [protein-groups](protein-groups.md) and [Perseus](perseus.md) analysis.
 
-Two starting points use the study's own corrected measurements. Supplying `--evidence` without `--msms` uses the exported evidence signals for every row. Omitting evidence uses peptide measurements directly. Both sum the raw, corrected and count columns separately and retain zero rows.
+Two starting points use the study's own corrected measurements. Supplying `--evidence` without `--msms` uses the exported evidence signals for every row selected by the evidence policy. Omitting evidence uses peptide measurements directly. Both sum the raw, corrected and count columns separately and retain zero rows.
 
 ```sh
 java -jar "$JAR" maxquant-tmt aggregate --peptides-used unique \
@@ -51,6 +51,110 @@ java -jar "$JAR" maxquant-tmt aggregate --peptides-used unique \
 ```
 
 For `unique`, the authoritative field is `Unique (Groups)` in peptides.txt. In P144, 777 nonunique peptides link to one surviving group. Counting links would misclassify them. For a separate sensitivity check, `--peptides-used razor` selects the designated owner, including shared peptides. This changes reporter counts in 1,208 groups. See the [Cox lab’s table definitions](https://github.com/cox-labs/coxdocs/blob/main/output_tables.qmd).
+
+## Check the effect of evidence without MS/MS IDs
+
+**Keep `--evidence-policy all` for the reported P144 reconstruction.** It is
+the default. To test sensitivity to the link field, use `linked` on a
+second run. Both policies require `--evidence` when specified explicitly.
+Peptide-only input has no evidence-level links.
+
+```sh
+for policy in all linked
+do
+  java -Xmx2g -jar "$JAR" maxquant-tmt aggregate \
+    --evidence inputs/evidence.txt --peptides inputs/peptides.txt \
+    --groups inputs/proteinGroups.txt --peptides-used unique \
+    --evidence-policy "$policy" --out "evidence-$policy" || exit $?
+done
+```
+
+An evidence row is linked if it lists at least one valid integer in
+`MS/MS IDs`. ID zero is valid. A row with several IDs contributes once.
+The criterion is independent of the text in `Type`, the number of observed
+reporter channels and any MS/MS count. With `--msms` and `--mqpar`, the
+program checks reciprocal assignments and uses reconstructed MS2 values
+after correction and PIF filtering. Without those files it relies on the
+listed IDs and the deposited evidence intensities. The latter cannot check
+those IDs against the underlying spectra.
+
+The linked policy removes the measurements of unlinked rows from the sums
+and keeps the original peptide identities, assignment rules, selection counts
+and group flags. The command checks excluded measurements and links too.
+A nonempty unlinked row must have a `MATCH` token in its hyphen-separated
+type. A nonempty measurement has a positive raw value, corrected value or
+reporter count. An empty result retains its audit tables and carries a
+`NO_RESULT` warning. A malformed excluded row fails the run.
+
+| File | How to read it |
+| --- | --- |
+| `evidence-types.tsv` | All evidence before peptide selection, grouped by literal type and presence of MS/MS IDs. |
+| `group-evidence.tsv` | Two rows per protein group, including zeros, after unique or razor selection. Each selected peptide contributes once. |
+| `protein-groups.tsv` | The chosen policy's final group sums. Use this table in [effects](tmt-effects.md). |
+
+The two audit tables show row counts, nonempty counts and all 30 raw,
+corrected and count totals. They retain the excluded contributions.
+For each group sum only rows where `included` is true. Small differences
+in the final digits can arise from the order of floating-point addition.
+See `manifest.yaml` for the selected policy and input hashes.
+
+**Interpretation limit.** Excluding a reporter measurement from fixed
+identifications does not re-run a search with matching disabled. Avoid
+using an absent link to infer how a peptide was identified. In the
+[public study archive](https://www.ebi.ac.uk/pride/archive/projects/PXD057390),
+all 1,907 nonempty unlinked rows carry the type `MULTI-MATCH-MSMS`. The
+`MSMS` suffix alone would have misclassified those rows. The paper's
+search remains subject to the [licensed runtime requirements](maxquant-workflows.md).
+
+### Compare downstream decisions
+
+Save the following as `profiles.tsv` alongside the two new directories.
+Use the [three-group design and effects command](tmt-effects.md#run-the-comparison).
+Check results on each profile's own panel and on their shared set separately.
+
+```tsv
+profile	policy	file
+all	unique	evidence-all/protein-groups.tsv
+linked	unique	evidence-linked/protein-groups.tsv
+```
+
+In P144, excluding unlinked measurements changed corrected intensities for
+1,218 of 9,280 groups under the unique-peptide policy. One group (7358,
+Q9H2K2) lost all ten corrected signals. It no longer met the complete-panel
+requirement. These are sensitivity results using the study's exported
+assignments. They do not establish whether any specific measurement was
+correct or an association is biological.
+
+On the same 8,557 proteins, excluding unlinked measurements added 7
+t-test selections and removed 5. ANOVA added 12 and removed 8. These
+counts use the specified design, thresholds and permutation draws.
+See the [checked results and group IDs](tmt-evidence/RESULTS.json)
+for separate results with each profile's own panel, razor peptides and
+reconstructed MS2 measurements.
+
+**Figure 3r has one discrepancy.** The original protein report and the
+figure have 8,223 unique name matches. The remaining 335 points have no
+one-to-one name comparison. BCAT2 has a calculated negative log10 p-value
+of 0.8250174 and a plotted value of 0.82. This exceeds the 0.005 rounding
+tolerance. The [figure check](tmt-effects.md) retains the original values.
+
+### Reproduce the comparison
+
+Use the eight files from `prepare.py` below and the original
+[Figure 3r workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/41588_2025_2374_MOESM4_ESM.xlsx).
+The [checker](tmt-evidence/verify.py) uses NumPy to reconstruct assigned
+MS2 measurements, then sums from child rows independently of Java. It checks
+all peptide and group values, both audit tables, counts and zero patterns.
+The statistical comparison uses the existing [Perseus controls](tmt-effects/verify.py)
+and .NET permutation draws with a 1e-7 absolute tolerance for numeric test
+outputs. Decisions and membership must match exactly. The checker requires
+Python 3.11 or later, NumPy, pandas, SciPy, openpyxl, PowerShell and the
+built JAR. Use a new private output path and inspect `results.json`.
+
+```sh
+python -B docs/literature/tmt-evidence/verify.py --inputs inputs --figure Figure3r.xlsx \
+  --jar "$JAR" --java /path/to/java --out private-comparison
+```
 
 ## Historical and later correction models
 
