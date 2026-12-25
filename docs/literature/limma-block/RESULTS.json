@@ -1,0 +1,433 @@
+{
+  "scope": "Complete data with one subject factor. Native limma duplicateCorrelation, block GLS, moderated tests and optional TREAT. No original study refit.",
+  "reference": {
+    "packages": {
+      "statmod": {
+        "url": "https://cloud.r-project.org/bin/windows/contrib/4.6/statmod_1.5.3.zip",
+        "version": "1.5.3",
+        "sha256": "9920a9d39e9faf558ada16774fb3cc45d62bb5e30c0b1a333910a40c6373f68b",
+        "bytes": 332624
+      },
+      "limma": {
+        "url": "https://bioconductor.org/packages/3.23/bioc/bin/windows/contrib/4.6/limma_3.68.5.zip",
+        "version": "3.68.5",
+        "sha256": "8feaaf7819b8d9fc88375f8dc07bff5d7160249260644e9f283a1c22f345f4e9",
+        "bytes": 2963554
+      }
+    },
+    "R": "4.6.1",
+    "rscript": "d829bcf7e9fa1d7e3e828c565c3cdbb1ed416f551f4fa6fd4dfcdf231e33e5e8",
+    "restore": "Restore the listed official Windows binaries in a private R library and set R_LIBS. These packages are needed only to repeat the validation."
+  },
+  "study_check": "P182 body paragraph 21 uses individual blocks and a 1.2-fold threshold. The paired_grade controls apply log2(1.2) to synthetic measurements. P034 and P021 provide scope checks only.",
+  "measured_control": "ChickWeight trajectories reshaped for numerical testing only.",
+  "independent_checks": {
+    "cases": {
+      "fixed_negative": {
+        "correlation": -0.22,
+        "joint_selected": 71,
+        "max_abs_correlation_error": 0.0,
+        "max_scaled_error": 2.6173507805538065e-14,
+        "mode": "fixed",
+        "results_selected": 101,
+        "rows": {
+          "block": 1,
+          "joint": 160,
+          "results": 320,
+          "variance": 160
+        },
+        "source": "synthetic",
+        "values": 4484
+      },
+      "fixed_positive": {
+        "correlation": 0.48,
+        "joint_selected": 46,
+        "max_abs_correlation_error": 0.0,
+        "max_scaled_error": 2.1760371282653068e-14,
+        "mode": "fixed",
+        "results_selected": 48,
+        "rows": {
+          "block": 1,
+          "joint": 160,
+          "results": 320,
+          "variance": 160
+        },
+        "source": "synthetic",
+        "values": 4484
+      },
+      "measured": {
+        "correlation": 0.482762210662163,
+        "estimation_status": {
+          "OK": 8
+        },
+        "joint_selected": 8,
+        "max_abs_correlation_error": 1.9876461587742256e-14,
+        "max_scaled_error": 3.0144764535376185e-14,
+        "mode": "estimated",
+        "results_selected": 8,
+        "rows": {
+          "block": 1,
+          "correlations": 8,
+          "joint": 8,
+          "results": 8,
+          "variance": 8
+        },
+        "source": "ChickWeight_reshaped",
+        "values": 180
+      },
+      "paired_grade": {
+        "correlation": 0.587919390869694,
+        "estimation_status": {
+          "OK": 240
+        },
+        "joint_selected": 0,
+        "max_abs_correlation_error": 4.025880434577189e-09,
+        "max_scaled_error": 4.098330119717275e-09,
+        "mode": "estimated",
+        "results_selected": 105,
+        "rows": {
+          "block": 1,
+          "correlations": 240,
+          "results": 240,
+          "variance": 240
+        },
+        "source": "synthetic_voom",
+        "values": 4084
+      },
+      "paired_grade_from_counts": {
+        "correlation": 0.587919390869694,
+        "estimation_status": {
+          "OK": 240
+        },
+        "joint_selected": 0,
+        "max_abs_correlation_error": 2.4537146758873973e-09,
+        "max_scaled_error": 2.4786726005032733e-09,
+        "mode": "estimated",
+        "results_selected": 105,
+        "rows": {
+          "block": 1,
+          "correlations": 240,
+          "results": 240,
+          "variance": 240
+        },
+        "source": "synthetic_voom",
+        "values": 4084
+      },
+      "paired_treat": {
+        "correlation": 0.587919390869694,
+        "estimation_status": {
+          "OK": 240
+        },
+        "joint_selected": 0,
+        "max_abs_correlation_error": 4.025880434577189e-09,
+        "max_scaled_error": 4.098330119717275e-09,
+        "mode": "estimated",
+        "results_selected": 88,
+        "rows": {
+          "block": 1,
+          "correlations": 240,
+          "results": 240,
+          "variance": 240
+        },
+        "source": "synthetic_voom",
+        "values": 4084
+      },
+      "paired_treat_from_counts": {
+        "correlation": 0.587919390869694,
+        "estimation_status": {
+          "OK": 240
+        },
+        "joint_selected": 0,
+        "max_abs_correlation_error": 2.4537146758873973e-09,
+        "max_scaled_error": 2.4786726005032733e-09,
+        "mode": "estimated",
+        "results_selected": 88,
+        "rows": {
+          "block": 1,
+          "correlations": 240,
+          "results": 240,
+          "variance": 240
+        },
+        "source": "synthetic_voom",
+        "values": 4084
+      },
+      "paired_voom": {
+        "correlation": 0.587919390869694,
+        "estimation_status": {
+          "OK": 240
+        },
+        "joint_selected": 158,
+        "max_abs_correlation_error": 4.025880434577189e-09,
+        "max_scaled_error": 4.098330119717275e-09,
+        "mode": "estimated",
+        "results_selected": 158,
+        "rows": {
+          "block": 1,
+          "correlations": 240,
+          "joint": 240,
+          "results": 240,
+          "variance": 240
+        },
+        "source": "synthetic_voom",
+        "values": 5284
+      },
+      "paired_voom_from_counts": {
+        "correlation": 0.587919390869694,
+        "estimation_status": {
+          "OK": 240
+        },
+        "joint_selected": 158,
+        "max_abs_correlation_error": 2.4537146758873973e-09,
+        "max_scaled_error": 2.4786726005032733e-09,
+        "mode": "estimated",
+        "results_selected": 158,
+        "rows": {
+          "block": 1,
+          "correlations": 240,
+          "joint": 240,
+          "results": 240,
+          "variance": 240
+        },
+        "source": "synthetic_voom",
+        "values": 5284
+      },
+      "singletons": {
+        "correlation": 0.0,
+        "estimation_status": {
+          "SINGLETON": 160
+        },
+        "joint_selected": 56,
+        "max_abs_correlation_error": 0.0,
+        "max_scaled_error": 2.4730217873525362e-14,
+        "mode": "estimated",
+        "results_selected": 83,
+        "rows": {
+          "block": 1,
+          "correlations": 160,
+          "joint": 160,
+          "results": 320,
+          "variance": 160
+        },
+        "source": "synthetic",
+        "values": 4804
+      },
+      "subjects": {
+        "correlation": 0.0,
+        "estimation_status": {
+          "IN_DESIGN": 240
+        },
+        "joint_selected": 160,
+        "max_abs_correlation_error": 0.0,
+        "max_scaled_error": 6.995515278163111e-13,
+        "mode": "estimated",
+        "results_selected": 160,
+        "rows": {
+          "block": 1,
+          "correlations": 240,
+          "joint": 240,
+          "results": 240,
+          "variance": 240
+        },
+        "source": "synthetic_voom",
+        "values": 5284
+      },
+      "trim25": {
+        "correlation": 0.279135250668747,
+        "estimation_status": {
+          "ITERATION_LIMIT": 1,
+          "ITERATION_LIMIT_CLIPPED": 1,
+          "OK": 154,
+          "OK_CLIPPED": 4
+        },
+        "joint_selected": 159,
+        "max_abs_correlation_error": 4.2396641752873165e-14,
+        "max_scaled_error": 4.2549297418759124e-14,
+        "mode": "estimated",
+        "results_selected": 209,
+        "rows": {
+          "block": 1,
+          "correlations": 160,
+          "joint": 160,
+          "results": 640,
+          "variance": 160
+        },
+        "source": "synthetic",
+        "values": 7364
+      },
+      "unbalanced": {
+        "correlation": 0.283644602898746,
+        "estimation_status": {
+          "ITERATION_LIMIT": 1,
+          "ITERATION_LIMIT_CLIPPED": 1,
+          "OK": 154,
+          "OK_CLIPPED": 4
+        },
+        "joint_selected": 159,
+        "max_abs_correlation_error": 4.2396641752873165e-14,
+        "max_scaled_error": 4.2549297418759124e-14,
+        "mode": "estimated",
+        "results_selected": 209,
+        "rows": {
+          "block": 1,
+          "correlations": 160,
+          "joint": 160,
+          "results": 640,
+          "variance": 160
+        },
+        "source": "synthetic",
+        "values": 7364
+      },
+      "weighted": {
+        "correlation": 0.278718433482925,
+        "estimation_status": {
+          "ITERATION_LIMIT": 2,
+          "OK": 152,
+          "OK_CLIPPED": 6
+        },
+        "joint_selected": 53,
+        "max_abs_correlation_error": 5.052902540825244e-14,
+        "max_scaled_error": 5.104250355714157e-14,
+        "mode": "estimated",
+        "results_selected": 72,
+        "rows": {
+          "block": 1,
+          "correlations": 160,
+          "joint": 160,
+          "results": 320,
+          "variance": 160
+        },
+        "source": "synthetic",
+        "values": 4804
+      }
+    },
+    "status": "verified",
+    "tolerance": 1e-06
+  },
+  "checked_fields": 65672,
+  "rows_of_effects": 4248,
+  "bh_decisions_changed": 0,
+  "max_scaled_error": 4.098330119717275e-09,
+  "max_abs_correlation_error": 4.025880434577189e-09,
+  "tests_per_package": 926,
+  "suites": 15,
+  "jars": {
+    "public": "b0ec59085a3a5760aee228bc0867935443671afdfc1563a2408b52b899488ff8",
+    "cumulative": "2edf6b026f47b7085a582c098453d75b9da133518f317ccba0e64db875d09b54"
+  },
+  "matched_between_packages": true,
+  "checker_sha256": "07ebc5e14f32a9a4c4282dabaa5ecc9297ed8410d331bada75be82def7a25de0",
+  "control_sha256": "68349f0bb37c34e9d34fb65e359947ab71f810fc86e3336eff9157a4fa94f595",
+  "sources": {
+    "src/main/java/org/jlinalg/cli/LimmaFitCli.java": "15b04cf21b4aa18d366030e9f223faa90f3f11013ad9a48d23991c1d7b1d2faf",
+    "src/main/java/org/jlinalg/cli/OmicsCatalogCli.java": "91d99b8a47e5268c5d5a8b7e96c3a38cea8fb09b61ae3f10dc265bc74e8ac63c",
+    "src/main/java/org/jlinalg/differential/LimmaBlock.java": "3658608a1396c3d2f581d6555fb64a9d634e4d5d4bc05fe8efea94a76603bb79",
+    "src/main/java/org/jlinalg/differential/LimmaDuplicateCorrelation.java": "97f246eaa23eaba6b1d3fe2625be12756e2417b37778f99f4b2fed98886b2470",
+    "src/main/java/org/jlinalg/differential/LimmaLinearFit.java": "138bd407f6deedf61153ecefdbc3b78b4699d101782eae57a829662956478194",
+    "src/main/java/org/jlinalg/differential/LimmaEmpiricalBayes.java": "bdd02013121cd1077f6e87f2072c5ae1586d11fc6aa8b6b908b70dbfaf24e7b8",
+    "src/main/java/org/jlinalg/cli/LimmaWorkflowCli.java": "16bef0cd675fec1d8855a8e2928fc04fae183b912467c6f7037d32bc88b21626",
+    "src/test/java/org/jlinalg/cli/LimmaBlockTest.java": "ff175cf114e8e651a1501b403ffe9c86fbc4ea4498846f00443ccd40a2fc07a9",
+    "src/test/java/org/jlinalg/differential/LimmaBlockTest.java": "d2ea90f6d8317d8ac48e7cb3f363282acaa55073eed9ae2ada7500ab40f6aca8",
+    "tools/literature/limma_block/verify.py": "07ebc5e14f32a9a4c4282dabaa5ecc9297ed8410d331bada75be82def7a25de0",
+    "tools/literature/limma_block/reference.R": "68349f0bb37c34e9d34fb65e359947ab71f810fc86e3336eff9157a4fa94f595"
+  },
+  "studies": [
+    {
+      "paper": "P021",
+      "doi": "10.1038/s41586-026-10271-7",
+      "pmcid": "PMC13600939",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13600939.1/PMC13600939.1.xml",
+      "xml_sha256": "73aa91ceb1d3622d7ef1c749acbea43c919f300812de3f23d2cf56b28c80cbf9",
+      "paragraphs": [
+        {
+          "index": 10,
+          "sha256": "7886c2214836bac5aeac54f0777ba8dc788be0c84943bd449e225fbe00c1d7ee"
+        },
+        {
+          "index": 79,
+          "sha256": "a0909e336a45a19577eae9dd73e5c2d6956d2802ca2d5eabaab197d9266e453f"
+        },
+        {
+          "index": 82,
+          "sha256": "3c3363cc237b907f994d39d6713455c6372632789f72e90e7ec531d8fb6636e2"
+        },
+        {
+          "index": 95,
+          "sha256": "c9201a28539226842497e3b245482869048c4e533e7a779d23a86c8b1ae1eb06"
+        },
+        {
+          "index": 98,
+          "sha256": "f8a9e3fc669c8bdf5246b24b0f2039de88459f6e374305cfc1fe19fa49e5c8a2"
+        },
+        {
+          "index": 99,
+          "sha256": "d597f667b761d4fc7bdc42b47dec00c2745c7b16a681a9498eb4d8aa0742099e"
+        },
+        {
+          "index": 103,
+          "sha256": "cc069ce4c5fdd7b2a00b122fbf01aafbcc149e058ae9b403d44687c48176e219"
+        },
+        {
+          "index": 104,
+          "sha256": "e845c70ccab1ff333686a444c9c17952d14568f282f5c3088c830bdd7d5740c4"
+        },
+        {
+          "index": 109,
+          "sha256": "f1d2f3c8c50f7f237fdd159e3e2c5ae71bd9887fcc536efa975b35b8f28122b4"
+        },
+        {
+          "index": 110,
+          "sha256": "a1c377b220c8d327c988fa7505e1c00f997b916e381903c5d851344821e6ac46"
+        },
+        {
+          "index": 113,
+          "sha256": "74a1ea941d148ddf5e103ae0f47c603c04247b03b9f647a72fa0269ba787e686"
+        }
+      ],
+      "use": "Fitted precision-weighted mixed models to pseudobulk expression measurements to test associations with age."
+    },
+    {
+      "paper": "P034",
+      "doi": "10.1038/s41586-024-08305-z",
+      "pmcid": "PMC11779642",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11779642.1/PMC11779642.1.xml",
+      "xml_sha256": "ce58c361321ed45059e31a4c5727f765dfbfe69005dfd88cfb131b16b19c073d",
+      "paragraphs": [
+        {
+          "index": 21,
+          "sha256": "05996529f1df782487ec005f1867066958aab897e33277a97c97849ff0041e61"
+        },
+        {
+          "index": 22,
+          "sha256": "69c243cff7c246e572f7500c33bd324835fd5565fe000449296c290253bb615a"
+        },
+        {
+          "index": 69,
+          "sha256": "b1b04f291259ba3dc3853933aeffac0e1555a803fb44ac684ee66a6b7560daf2"
+        }
+      ],
+      "use": "Applied paired moderated t-tests to log2 normalized NanoString expression, comparing treatment day 14 with baseline separately in immune-influx groups. Between-group Wilcoxon testing and pathway Fisher tests are separate analyses."
+    },
+    {
+      "paper": "P182",
+      "doi": "10.1016/j.ajhg.2024.10.019",
+      "pmcid": "PMC11639091",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11639091.1/PMC11639091.1.xml",
+      "xml_sha256": "b589ed5447b0ff4c20b6247ebdecffb9cddca11626b5617e15ab6ef05a1b2f05",
+      "paragraphs": [
+        {
+          "index": 20,
+          "sha256": "d374c4fccefc2f913143d1c8008023dac2bf770f5488c56495a44a5606778e0e"
+        },
+        {
+          "index": 21,
+          "sha256": "f69b4a219bbeaf6187fd04d2cc7746e6e332b42d5d41c9ccd5cd295eebe48ea4"
+        },
+        {
+          "index": 26,
+          "sha256": "9d5cff85b9ae0647ea41575c50d63a79bc0bd125276711ff475a56ad5ae37699"
+        }
+      ],
+      "use": "Used limma-voom in power simulations and fitted individual-blocked expression models for cartilage tissue."
+    }
+  ]
+}

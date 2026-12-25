@@ -202,7 +202,9 @@ final class OmicsCatalogCli {
                     + "for sample PCA. See docs/literature/deseq2-pca.md and "
                     + "docs/literature/DESEQ2_TOOLS.md for the original inference workflow.";
             case "limma" -> "Use limma-tools remove-batch --matrix log.tsv --batch batch.tsv --design design.tsv --out NEW "
-                    + "for exploratory adjustment. See docs/literature/limma-batch.md and docs/literature/LIMMA_WORKFLOWS.md.";
+                    + "for exploratory adjustment. For P182 see limma-tools fit --block subjects.tsv "
+                    + "--test treat --lfc NUMBER and docs/literature/limma-block.md. "
+                    + "See docs/literature/limma-batch.md and docs/literature/LIMMA_WORKFLOWS.md.";
             case "edger" -> "Use edger-normalize filter --counts counts.tsv --rule filterByExpr --out NEW. "
                     + "Choose published count or CPM thresholds explicitly. Use sum-tech-reps for mapped replicates. "
                     + "See docs/literature/edger-filter.md and docs/literature/EDGER_MODELS.md.";

@@ -31,9 +31,15 @@ public final class LimmaEmpiricalBayes {
      */
     public static Result fit(double[][] expression, double[][] design, double[][] weights,
                              double[][] contrasts, boolean trend, Double threshold) {
+        return fit(expression, design, weights, contrasts, trend, threshold, null);
+    }
+
+    /** Fit and moderate a common exchangeable block model, or independent errors for null. */
+    public static Result fit(double[][] expression, double[][] design, double[][] weights,
+                             double[][] contrasts, boolean trend, Double threshold, LimmaBlock block) {
         if (threshold != null && (!Double.isFinite(threshold) || threshold < 0))
             throw new IllegalArgumentException("TREAT requires a finite nonnegative threshold");
-        var fit = LimmaLinearFit.fit(expression, design, weights, contrasts);
+        var fit = LimmaLinearFit.fit(expression, design, weights, contrasts, block);
         int n = expression.length;
         int m = fit.coefficients()[0].length;
         double df = fit.residualDf();

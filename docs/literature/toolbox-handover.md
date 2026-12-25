@@ -80,7 +80,7 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Compare two genetic predictors](genetic-conditional.md) with `genomicsem-tools conditional`. Supply full sampling covariance for inference. The R022 residual correlations remain unresolved.
 
-[Fit moderated expression models in Java](limma-fit.md) with `limma-tools fit`. Supply paired terms explicitly and keep the full family. Use `limma-tools decide` to check signed decisions from complete P and effect matrices.
+[Fit moderated expression models in Java](limma-fit.md) with `limma-tools fit`. For repeated measurements, use [within-subject correlation](limma-block.md) or specify fixed subject terms in the design. Keep the full feature family. Use `limma-tools decide` to check signed decisions from complete P and effect matrices.
 
 [Fit repeated measurements with missing visits](factorial-mixed.md) using `factorial mixed`. Check blocking IDs and choose between model-based and observed-group comparisons. The P020 source check preserves 12 adjusted P discrepancies.
 

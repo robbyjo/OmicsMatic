@@ -24,6 +24,12 @@ public final class LimmaLinearFit {
      */
     public static Result fit(double[][] expression, double[][] design,
                              double[][] weights, double[][] contrasts) {
+        return fit(expression, design, weights, contrasts, null);
+    }
+
+    /** Apply the specified subject correlation after precision weighting. */
+    public static Result fit(double[][] expression, double[][] design,
+                             double[][] weights, double[][] contrasts, LimmaBlock block) {
         int n = width(expression, "expression");
         int p = width(design, "design");
         int genes = expression.length;
@@ -35,7 +41,12 @@ public final class LimmaLinearFit {
                 || new ExpressionQr(contrasts, false).rank() != contrasts[0].length))
             throw new IllegalArgumentException("Supply one contrast row per coefficient and independent columns");
 
-        ExpressionQr common = new ExpressionQr(design, false);
+        double[][] commonDesign = design;
+        if (block != null) {
+            commonDesign = Arrays.stream(design).map(double[]::clone).toArray(double[][]::new);
+            block.whiten(commonDesign);
+        }
+        ExpressionQr common = new ExpressionQr(commonDesign, false);
         if (common.rank() != p) throw new IllegalArgumentException("Design must have full column rank");
         // With B = R^-1, B B' is cov.coefficients. The rows of C' B
         // therefore factor the contrast covariance without forming X' X.
@@ -65,14 +76,21 @@ public final class LimmaLinearFit {
             average[g] = finite(Arrays.stream(y).average().orElseThrow());
             ExpressionQr qr = common;
             if (weights == null) {
+                if (block != null) block.whiten(y);
                 se[g] = errors.clone();
             } else {
                 for (int i = 0; i < n; i++) {
                     if (!(weights[g][i] > 0))
                         throw new IllegalArgumentException("Require positive weights at feature " + (g + 1));
+                    if (block != null && weights[g][i] < 1e-15)
+                        throw new IllegalArgumentException("Blocked fits need weights of at least 1e-15");
                     double root = Math.sqrt(weights[g][i]);
                     y[i] = finite(y[i] * root);
                     for (int j = 0; j < p; j++) scaled[i][j] = finite(design[i][j] * root);
+                }
+                if (block != null) {
+                    block.whiten(y);
+                    block.whiten(scaled);
                 }
                 qr = new ExpressionQr(scaled, false);
                 if (qr.rank() != p)
@@ -91,7 +109,7 @@ public final class LimmaLinearFit {
         return new Result(beta, se, variance, average, correlation, n - p);
     }
 
-    private static int width(double[][] data, String name) {
+    static int width(double[][] data, String name) {
         if (data == null || data.length == 0 || data[0] == null || data[0].length == 0)
             throw new IllegalArgumentException("Expected a nonempty " + name + " matrix");
         int n = data[0].length;
