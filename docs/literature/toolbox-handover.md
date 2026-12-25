@@ -1,5 +1,6 @@
 # Omics toolbox handover, 25 December 2026 (UTC)
 
+[Test weighted group effects](group-effects.md) with `r-stats group-anova` or check published coefficients with `r-stats group-summary`. See the R033 comparison before choosing sample counts.
 [Estimate two-dimensional densities](mass-kde2d.md) with native Java. For P051 choose the display or core rule and compare nearest and bilinear assignment. The public measurement check uses different coordinates from the published maps.
 [Fit ordered outcomes and longitudinal trajectories](ordered-trajectories.md) for P128. Declare the category order and choose either the reported model or the archived example. Check the prediction settings, warnings and eligibility counts.
 [Model nominal outcomes or proportions](study-regression.md) using population-averaged predictions for P128 or the two published beta regression designs for P137. Check complete rows and reference categories.

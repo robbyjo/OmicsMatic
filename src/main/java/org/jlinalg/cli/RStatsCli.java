@@ -13,6 +13,7 @@ final class RStatsCli {
             out.print(RStatsOriginal.HELP);
             out.print(RStatsNative.HELP);
             out.print(RStatsGroupAnova.HELP);
+            out.print(RStatsGroupEffects.HELP);
             out.print(RStatsEnrichment.HELP);
             out.print(RStatsExplore.HELP);
             out.print(RStatsCorrelation.HELP);
@@ -28,6 +29,7 @@ final class RStatsCli {
             case "factor" -> RStatsFactor.OPTIONS;
             case "pool-folds" -> RStatsNative.OPTIONS;
             case "group-anova" -> RStatsGroupAnova.OPTIONS;
+            case "group-summary" -> RStatsGroupEffects.OPTIONS;
             case "enrich" -> RStatsEnrichment.ENRICH;
             case "p-adjust" -> RStatsEnrichment.ADJUST;
             default -> RStatsExplore.options(operation);
@@ -47,6 +49,7 @@ final class RStatsCli {
                     case "factor" -> RStatsFactor.run(opts,dir,manifest,warnings);
                     case "pool-folds" -> RStatsNative.run(opts,dir,manifest,warnings);
                     case "group-anova" -> RStatsGroupAnova.run(opts,dir,manifest,warnings);
+                    case "group-summary" -> RStatsGroupEffects.run(opts,dir,manifest,warnings);
                     case "enrich","p-adjust" -> RStatsEnrichment.run(operation,opts,dir,manifest,warnings);
                     default -> RStatsExplore.run(operation,opts,dir,manifest,warnings);
                 }

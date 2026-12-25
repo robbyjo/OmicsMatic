@@ -1,0 +1,896 @@
+{
+  "catalog": "20261225-r14",
+  "studies": [
+    "R033"
+  ],
+  "dated": "2026-12-25",
+  "jars": {
+    "public": "9b7ce11b2c40f056391d89ecddf210325a7ffb5242b3e614bdf044d0ee675afa",
+    "cumulative": "05da3978dc2d188b85e2f1ee017220fa8bf2ee980401003f0df8409d5be31af7"
+  },
+  "matched_between_packages": true,
+  "tests_per_package": 1329,
+  "catalog_python_tests_per_checkout": 106,
+  "invocations_per_package": 9,
+  "source_checks": {
+    "scripts": {
+      "tools/literature/group-effects/study.py": "d0a9aceaf9961eac0f7c01d780742164a119b769372128a0487e33e39383fb00",
+      "tools/literature/group-effects/compare.py": "d083d9d3307eb9219f7250ab8e1e42696c4f75ed32c48d8d6e081c5d471b452e",
+      "tools/literature/group-effects/reference.R": "2ffa256037c41a48adeffc71709b84a2014c5b460f18b57e8768322ad4a92b72",
+      "tools/literature/group-effects/counts.py": "1695464a00944018fe5bb59c006d036212637f9b177adbdbc20ff5a5ba7a24bc"
+    },
+    "article_xml_sha256": "7fde5315cc8ef07975f8fce589aec2c3cd403782329f317645e0e4a388e1fdd4",
+    "public_control": {
+      "paper": "R033",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10937372.1/41586_2024_7019_MOESM3_ESM.xlsx",
+      "sha256": "dffba13427f9cec18291211e1667d13150425839451e1a64abe0a240889a26b9",
+      "bytes": 985012,
+      "sheet": "ST7",
+      "strata": 37,
+      "rows": 296,
+      "group_counts": {
+        "Beta cell +PI": 91,
+        "Beta cell -PI": 89,
+        "Residual glycaemic": 389,
+        "Body fat": 273,
+        "Metabolic syndrome": 166,
+        "Obesity": 233,
+        "Lipodystrophy": 45,
+        "Liver/lipid metabolism": 3
+      },
+      "total": 1289,
+      "tsv_sha256": "37f1dd1964a23729621ec69b9acde4d9746a597c83b6382e5eac72df4f1bac89",
+      "count_source": "ST9 A4:B11 checked against unique ST6 C5:C1293 assignments in E5:E1293",
+      "variance_check": {
+        "relative_tolerance": 1e-08,
+        "inconsistent_strata": 37
+      },
+      "warnings": [
+        "n counts all assigned index variants per cluster. Trait-specific sample sizes are unverified.",
+        "In 37/37 traits, n times SE squared varies across clusters beyond relative tolerance 1e-8. Check trait coverage and variance assumptions before using a pooled model. No published values were replaced."
+      ]
+    }
+  },
+  "verifier_sha256": "d083d9d3307eb9219f7250ab8e1e42696c4f75ed32c48d8d6e081c5d471b452e",
+  "comparisons": {
+    "tables": {
+      "unit.anova": {
+        "rows": 2,
+        "numeric_cells": 20,
+        "max_absolute_errors": {
+          "n": 0,
+          "groups": 0,
+          "null_deviance": 3.552713678800501e-15,
+          "residual_deviance": 3.552713678800501e-15,
+          "deviance_difference": 4.440892098500626e-16,
+          "df_test": 0,
+          "df_residual": 0,
+          "dispersion": 0,
+          "statistic": 1.6653345369377348e-16,
+          "p_value": 4.440892098500626e-16
+        }
+      },
+      "unit.effects": {
+        "rows": 16,
+        "numeric_cells": 144,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 1.1102230246251565e-16,
+          "standard_error": 5.551115123125783e-17,
+          "df": 0,
+          "statistic": 1.7763568394002505e-15,
+          "p_value": 3.3306690738754696e-16,
+          "neg_log10_p": 3.552713678800501e-15,
+          "lower_95": 1.6653345369377348e-16,
+          "upper_95": 2.220446049250313e-16
+        }
+      },
+      "unit.pooled": {
+        "rows": 2,
+        "numeric_cells": 18,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 1.1102230246251565e-16,
+          "standard_error": 0,
+          "df": 0,
+          "statistic": 1.7763568394002505e-15,
+          "p_value": 2.220446049250313e-16,
+          "neg_log10_p": 3.552713678800501e-15,
+          "lower_95": 1.1102230246251565e-16,
+          "upper_95": 1.1102230246251565e-16
+        }
+      },
+      "weighted.anova": {
+        "rows": 2,
+        "numeric_cells": 20,
+        "max_absolute_errors": {
+          "n": 0,
+          "groups": 0,
+          "null_deviance": 0,
+          "residual_deviance": 0,
+          "deviance_difference": 1.4210854715202004e-14,
+          "df_test": 0,
+          "df_residual": 0,
+          "dispersion": 0,
+          "statistic": 1.7763568394002505e-15,
+          "p_value": 9.020562075079397e-17
+        }
+      },
+      "weighted.effects": {
+        "rows": 16,
+        "numeric_cells": 144,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 2.220446049250313e-16,
+          "standard_error": 8.326672684688674e-17,
+          "df": 0,
+          "statistic": 1.7763568394002505e-15,
+          "p_value": 4.440892098500626e-16,
+          "neg_log10_p": 2.220446049250313e-15,
+          "lower_95": 4.440892098500626e-16,
+          "upper_95": 2.220446049250313e-16
+        }
+      },
+      "weighted.pooled": {
+        "rows": 2,
+        "numeric_cells": 18,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 5.551115123125783e-17,
+          "standard_error": 2.7755575615628914e-17,
+          "df": 0,
+          "statistic": 2.6645352591003757e-15,
+          "p_value": 5.551115123125783e-16,
+          "neg_log10_p": 6.217248937900877e-15,
+          "lower_95": 1.1102230246251565e-16,
+          "upper_95": 5.551115123125783e-17
+        }
+      },
+      "chisq.anova": {
+        "rows": 2,
+        "numeric_cells": 20,
+        "max_absolute_errors": {
+          "n": 0,
+          "groups": 0,
+          "null_deviance": 0,
+          "residual_deviance": 0,
+          "deviance_difference": 1.4210854715202004e-14,
+          "df_test": 0,
+          "df_residual": 0,
+          "dispersion": 0,
+          "statistic": 1.4210854715202004e-14,
+          "p_value": 6.938893903907228e-17
+        }
+      },
+      "chisq.effects": {
+        "rows": 16,
+        "numeric_cells": 144,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 2.220446049250313e-16,
+          "standard_error": 8.326672684688674e-17,
+          "df": 0,
+          "statistic": 1.7763568394002505e-15,
+          "p_value": 4.440892098500626e-16,
+          "neg_log10_p": 2.220446049250313e-15,
+          "lower_95": 4.440892098500626e-16,
+          "upper_95": 2.220446049250313e-16
+        }
+      },
+      "chisq.pooled": {
+        "rows": 2,
+        "numeric_cells": 18,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 5.551115123125783e-17,
+          "standard_error": 2.7755575615628914e-17,
+          "df": 0,
+          "statistic": 2.6645352591003757e-15,
+          "p_value": 5.551115123125783e-16,
+          "neg_log10_p": 6.217248937900877e-15,
+          "lower_95": 1.1102230246251565e-16,
+          "upper_95": 5.551115123125783e-17
+        }
+      },
+      "fixed.anova": {
+        "rows": 2,
+        "numeric_cells": 20,
+        "max_absolute_errors": {
+          "n": 0,
+          "groups": 0,
+          "null_deviance": 0,
+          "residual_deviance": 0,
+          "deviance_difference": 1.4210854715202004e-14,
+          "df_test": 0,
+          "df_residual": 0,
+          "dispersion": 0,
+          "statistic": 1.4210854715202004e-14,
+          "p_value": 3.158525108795067e-32
+        }
+      },
+      "fixed.effects": {
+        "rows": 16,
+        "numeric_cells": 128,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 2.220446049250313e-16,
+          "standard_error": 1.1102230246251565e-16,
+          "statistic": 1.7763568394002505e-15,
+          "p_value": 4.440892098500626e-16,
+          "neg_log10_p": 7.105427357601002e-15,
+          "lower_95": 2.220446049250313e-16,
+          "upper_95": 3.3306690738754696e-16
+        }
+      },
+      "fixed.pooled": {
+        "rows": 2,
+        "numeric_cells": 16,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 5.551115123125783e-17,
+          "standard_error": 2.7755575615628914e-17,
+          "statistic": 2.6645352591003757e-15,
+          "p_value": 1.1102230246251565e-16,
+          "neg_log10_p": 8.881784197001252e-15,
+          "lower_95": 8.326672684688674e-17,
+          "upper_95": 1.1102230246251565e-16
+        }
+      },
+      "explicit.anova": {
+        "rows": 2,
+        "numeric_cells": 20,
+        "max_absolute_errors": {
+          "n": 0,
+          "groups": 0,
+          "null_deviance": 0,
+          "residual_deviance": 0,
+          "deviance_difference": 8.881784197001252e-16,
+          "df_test": 0,
+          "df_residual": 0,
+          "dispersion": 0,
+          "statistic": 1.3322676295501878e-15,
+          "p_value": 9.020562075079397e-17
+        }
+      },
+      "explicit.effects": {
+        "rows": 16,
+        "numeric_cells": 144,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 2.220446049250313e-16,
+          "standard_error": 8.326672684688674e-17,
+          "df": 0,
+          "statistic": 1.7763568394002505e-15,
+          "p_value": 6.661338147750939e-16,
+          "neg_log10_p": 2.220446049250313e-15,
+          "lower_95": 4.440892098500626e-16,
+          "upper_95": 2.220446049250313e-16
+        }
+      },
+      "explicit.pooled": {
+        "rows": 2,
+        "numeric_cells": 18,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 1.5265566588595902e-16,
+          "standard_error": 2.7755575615628914e-17,
+          "df": 0,
+          "statistic": 2.6645352591003757e-15,
+          "p_value": 1.7763568394002505e-15,
+          "neg_log10_p": 6.217248937900877e-15,
+          "lower_95": 1.3877787807814457e-16,
+          "upper_95": 1.6653345369377348e-16
+        }
+      },
+      "full": {
+        "rows": 296,
+        "numeric_cells": 2664,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 0,
+          "standard_error": 0,
+          "df": 0,
+          "statistic": 0,
+          "p_value": 0,
+          "neg_log10_p": 1.1102230246251565e-16,
+          "lower_95": 0,
+          "upper_95": 0
+        }
+      },
+      "inferred": {
+        "rows": 296,
+        "numeric_cells": 2664,
+        "max_absolute_errors": {
+          "n": 0,
+          "estimate": 0,
+          "standard_error": 0,
+          "df": 0,
+          "statistic": 0,
+          "p_value": 2.465190328815662e-32,
+          "neg_log10_p": 2.220446049250313e-16,
+          "lower_95": 8.673617379884035e-19,
+          "upper_95": 8.673617379884035e-19
+        }
+      }
+    },
+    "study": {
+      "full": {
+        "input_sha256": "37f1dd1964a23729621ec69b9acde4d9746a597c83b6382e5eac72df4f1bac89",
+        "compared": 296,
+        "within_1e-8_log10": 0,
+        "max_abs_log10_error": 2.61178781796454,
+        "residual_df": [
+          1281
+        ]
+      },
+      "inferred": {
+        "input_sha256": "830c0a1722c6e8f23ce083fab9e3bd212381127ec9dd880c0b701c79d69f3c29",
+        "compared": 296,
+        "within_1e-8_log10": 296,
+        "max_abs_log10_error": 5.684341886080801e-13,
+        "residual_df": [
+          1145,
+          1180,
+          1186,
+          1208,
+          1218,
+          1223,
+          1237,
+          1239,
+          1240,
+          1243,
+          1245,
+          1258,
+          1268,
+          1274,
+          1276
+        ]
+      }
+    },
+    "heatmap_cells": 672,
+    "negative_controls": 2,
+    "numeric_cells": 6220,
+    "runtime": "R version 4.6.1 (2026-06-24 ucrt) 4.6.1"
+  },
+  "inferred_counts": {
+    "traits": {
+      "FGadjBMI": {
+        "counts": [
+          91,
+          89,
+          384,
+          272,
+          165,
+          233,
+          45,
+          3
+        ],
+        "df": 1274,
+        "max_rounding_error": 4.547473508864641e-13
+      },
+      "2hGadjBMI": {
+        "counts": [
+          91,
+          88,
+          382,
+          269,
+          165,
+          233,
+          45,
+          3
+        ],
+        "df": 1268,
+        "max_rounding_error": 1.0231815394945443e-12
+      },
+      "HbA1c": {
+        "counts": [
+          91,
+          89,
+          384,
+          272,
+          165,
+          233,
+          45,
+          3
+        ],
+        "df": 1274,
+        "max_rounding_error": 1.2505552149377763e-12
+      },
+      "PIadjBMI": {
+        "counts": [
+          90,
+          86,
+          349,
+          256,
+          164,
+          233,
+          45,
+          3
+        ],
+        "df": 1218,
+        "max_rounding_error": 1.6484591469634324e-12
+      },
+      "FIadjBMI": {
+        "counts": [
+          91,
+          88,
+          384,
+          273,
+          165,
+          233,
+          45,
+          3
+        ],
+        "df": 1274,
+        "max_rounding_error": 1.5347723092418164e-12
+      },
+      "ISIadjBMI": {
+        "counts": [
+          90,
+          86,
+          349,
+          256,
+          164,
+          233,
+          45,
+          3
+        ],
+        "df": 1218,
+        "max_rounding_error": 4.547473508864641e-13
+      },
+      "IFCadjBMI": {
+        "counts": [
+          90,
+          86,
+          349,
+          256,
+          164,
+          233,
+          45,
+          3
+        ],
+        "df": 1218,
+        "max_rounding_error": 1.3073986337985843e-12
+      },
+      "SBPadjBMI": {
+        "counts": [
+          87,
+          83,
+          336,
+          241,
+          160,
+          233,
+          45,
+          3
+        ],
+        "df": 1180,
+        "max_rounding_error": 1.3642420526593924e-12
+      },
+      "DBPadjBMI": {
+        "counts": [
+          87,
+          83,
+          336,
+          241,
+          160,
+          233,
+          45,
+          3
+        ],
+        "df": 1180,
+        "max_rounding_error": 1.3642420526593924e-12
+      },
+      "PPadjBMI": {
+        "counts": [
+          87,
+          83,
+          336,
+          241,
+          160,
+          233,
+          45,
+          3
+        ],
+        "df": 1180,
+        "max_rounding_error": 1.9326762412674725e-12
+      },
+      "BW": {
+        "counts": [
+          90,
+          85,
+          355,
+          259,
+          163,
+          231,
+          45,
+          3
+        ],
+        "df": 1223,
+        "max_rounding_error": 1.8189894035458565e-12
+      },
+      "BMR": {
+        "counts": [
+          90,
+          86,
+          366,
+          264,
+          165,
+          233,
+          44,
+          3
+        ],
+        "df": 1243,
+        "max_rounding_error": 1.7053025658242404e-12
+      },
+      "BMI": {
+        "counts": [
+          90,
+          86,
+          380,
+          266,
+          165,
+          232,
+          44,
+          3
+        ],
+        "df": 1258,
+        "max_rounding_error": 9.663381206337363e-13
+      },
+      "WHR": {
+        "counts": [
+          84,
+          77,
+          329,
+          244,
+          155,
+          218,
+          43,
+          3
+        ],
+        "df": 1145,
+        "max_rounding_error": 7.958078640513122e-13
+      },
+      "WC": {
+        "counts": [
+          90,
+          86,
+          366,
+          264,
+          165,
+          233,
+          44,
+          3
+        ],
+        "df": 1243,
+        "max_rounding_error": 1.1368683772161603e-12
+      },
+      "HC": {
+        "counts": [
+          90,
+          86,
+          364,
+          264,
+          164,
+          233,
+          44,
+          3
+        ],
+        "df": 1240,
+        "max_rounding_error": 9.947598300641403e-13
+      },
+      "BFP": {
+        "counts": [
+          90,
+          86,
+          364,
+          264,
+          164,
+          233,
+          44,
+          3
+        ],
+        "df": 1240,
+        "max_rounding_error": 9.663381206337363e-13
+      },
+      "TFP": {
+        "counts": [
+          90,
+          86,
+          364,
+          264,
+          164,
+          233,
+          44,
+          3
+        ],
+        "df": 1240,
+        "max_rounding_error": 2.2168933355715126e-12
+      },
+      "GFATadjBMI": {
+        "counts": [
+          90,
+          84,
+          348,
+          253,
+          162,
+          231,
+          45,
+          3
+        ],
+        "df": 1208,
+        "max_rounding_error": 2.0463630789890885e-12
+      },
+      "VATadjBMI": {
+        "counts": [
+          90,
+          84,
+          348,
+          253,
+          162,
+          231,
+          45,
+          3
+        ],
+        "df": 1208,
+        "max_rounding_error": 1.2221335055073723e-12
+      },
+      "ASATadjBMI": {
+        "counts": [
+          90,
+          84,
+          348,
+          253,
+          162,
+          231,
+          45,
+          3
+        ],
+        "df": 1208,
+        "max_rounding_error": 1.0800249583553523e-12
+      },
+      "ALP": {
+        "counts": [
+          90,
+          86,
+          380,
+          266,
+          165,
+          232,
+          44,
+          3
+        ],
+        "df": 1258,
+        "max_rounding_error": 6.821210263296962e-13
+      },
+      "GGT": {
+        "counts": [
+          90,
+          86,
+          380,
+          266,
+          165,
+          232,
+          44,
+          3
+        ],
+        "df": 1258,
+        "max_rounding_error": 1.8189894035458565e-12
+      },
+      "Tbil": {
+        "counts": [
+          90,
+          86,
+          380,
+          266,
+          165,
+          232,
+          44,
+          3
+        ],
+        "df": 1258,
+        "max_rounding_error": 2.5011104298755527e-12
+      },
+      "Dbil": {
+        "counts": [
+          90,
+          86,
+          367,
+          265,
+          165,
+          233,
+          44,
+          3
+        ],
+        "df": 1245,
+        "max_rounding_error": 1.3073986337985843e-12
+      },
+      "AST": {
+        "counts": [
+          90,
+          86,
+          380,
+          266,
+          165,
+          232,
+          44,
+          3
+        ],
+        "df": 1258,
+        "max_rounding_error": 7.958078640513122e-13
+      },
+      "ALT": {
+        "counts": [
+          90,
+          86,
+          380,
+          266,
+          165,
+          232,
+          44,
+          3
+        ],
+        "df": 1258,
+        "max_rounding_error": 2.5579538487363607e-12
+      },
+      "LiverFat": {
+        "counts": [
+          88,
+          83,
+          338,
+          245,
+          162,
+          230,
+          45,
+          3
+        ],
+        "df": 1186,
+        "max_rounding_error": 5.115907697472721e-13
+      },
+      "TG": {
+        "counts": [
+          91,
+          88,
+          388,
+          273,
+          165,
+          231,
+          45,
+          3
+        ],
+        "df": 1276,
+        "max_rounding_error": 3.467448550509289e-12
+      },
+      "LDL": {
+        "counts": [
+          91,
+          88,
+          388,
+          273,
+          165,
+          231,
+          45,
+          3
+        ],
+        "df": 1276,
+        "max_rounding_error": 3.751665644813329e-12
+      },
+      "HDL": {
+        "counts": [
+          91,
+          88,
+          388,
+          273,
+          165,
+          231,
+          45,
+          3
+        ],
+        "df": 1276,
+        "max_rounding_error": 1.7053025658242404e-12
+      },
+      "TC": {
+        "counts": [
+          91,
+          88,
+          388,
+          273,
+          165,
+          231,
+          45,
+          3
+        ],
+        "df": 1276,
+        "max_rounding_error": 2.3874235921539366e-12
+      },
+      "nonHDL": {
+        "counts": [
+          91,
+          88,
+          388,
+          273,
+          165,
+          231,
+          45,
+          3
+        ],
+        "df": 1276,
+        "max_rounding_error": 2.2168933355715126e-12
+      },
+      "APOA": {
+        "counts": [
+          90,
+          86,
+          362,
+          263,
+          164,
+          233,
+          44,
+          3
+        ],
+        "df": 1237,
+        "max_rounding_error": 1.3642420526593924e-12
+      },
+      "APOB": {
+        "counts": [
+          90,
+          86,
+          364,
+          263,
+          164,
+          233,
+          44,
+          3
+        ],
+        "df": 1239,
+        "max_rounding_error": 5.684341886080801e-13
+      },
+      "CRP": {
+        "counts": [
+          90,
+          86,
+          380,
+          266,
+          165,
+          232,
+          44,
+          3
+        ],
+        "df": 1258,
+        "max_rounding_error": 6.821210263296962e-13
+      },
+      "IGF1": {
+        "counts": [
+          90,
+          86,
+          364,
+          263,
+          164,
+          233,
+          44,
+          3
+        ],
+        "df": 1239,
+        "max_rounding_error": 1.5916157281026244e-12
+      }
+    },
+    "order": [
+      "Beta cell +PI",
+      "Beta cell -PI",
+      "Residual glycaemic",
+      "Body fat",
+      "Metabolic syndrome",
+      "Obesity",
+      "Lipodystrophy",
+      "Liver/lipid metabolism"
+    ],
+    "sha256": "830c0a1722c6e8f23ce083fab9e3bd212381127ec9dd880c0b701c79d69f3c29",
+    "assumption": "One residual variance per trait in an unweighted model of disjoint group means.",
+    "status": "Inferred counts only. Original per-trait records and missingness are unverified."
+  },
+  "individual_records_replayed": false,
+  "warnings": [
+    "Original ST7 estimates and SEs are used for the two-sided summary check. Preserve the discrepant full-count result alongside the inferred-count result.",
+    "Counts were inferred from SE ratios and ST6/ST9 bounds assuming a common variance within each trait. The original per-trait inputs and exclusions are unverified.",
+    "The inverse variance, explicit weight and pooled deviance checks use generated observations. The exact R033 omnibus test and dispersion choices are unresolved."
+  ]
+}
