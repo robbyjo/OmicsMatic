@@ -1,0 +1,97 @@
+{
+  "window": [
+    "2023-12-25",
+    "2026-12-25"
+  ],
+  "revision": 13,
+  "previous": "20261225-r12",
+  "baseline": {
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "tool-uses.tsv": "28a7c58a0ae532955e83ea6866f194d3c2f62a11bb34fee1ca9f9721e9962029",
+    "implementation-status.tsv": "ca37f8b46f407434a3dffb042db995bf56dd8efa62d9dd5235659fdbd5ab64e9",
+    "version-evidence.tsv": "c468bf231f4c5b0c7912b2c387ffe810db58a302cbe85b2ed0ec914320a8eb0f",
+    "../public-source-backlog-20261225-r12.tsv": "47752affa627708d0a8fe93c28ab959f3b917191f6066a240f7605b313811616"
+  },
+  "retired": [],
+  "new_tools": [
+    {
+      "tool_id": "gamm4",
+      "tool": "gamm4",
+      "project_status": "upstream-adapter-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/StudyTrajectory.java"
+    },
+    {
+      "tool_id": "ggeffects",
+      "tool": "ggeffects",
+      "project_status": "upstream-adapter-validated",
+      "source_publication": "published",
+      "public_source_url": "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/StudyTrajectory.java"
+    }
+  ],
+  "added": [],
+  "additional_uses": [
+    {
+      "paper_id": "P128",
+      "tool_id": "review-mass",
+      "version": "7.3-60",
+      "use": "Used MASS polr to fit proportional odds logistic regression for ordered outcomes including neuropathological staging in the Alzheimer disease polygenic risk score analysis.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / body paragraph 56",
+      "source_file": "P128.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553296.1/PMC13553296.1.xml",
+      "source_sha256": "c3652af7340956299b010c23821c8fc1b9fd5a9a48dc80b1954f92a3908f2f5b"
+    },
+    {
+      "paper_id": "P128",
+      "tool_id": "gamm4",
+      "version": "0.2-6",
+      "use": "Modeled cognitive trajectories by polygenic risk score group with a centered age spline and participant-specific random intercepts and slopes. The paper reports k=5 and ancestry adjustment. The released example uses k=4 and omits ancestry.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / body paragraph 57",
+      "source_file": "P128.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553296.1/PMC13553296.1.xml",
+      "source_sha256": "c3652af7340956299b010c23821c8fc1b9fd5a9a48dc80b1954f92a3908f2f5b"
+    },
+    {
+      "paper_id": "P128",
+      "tool_id": "ggeffects",
+      "version": "2.0.0",
+      "use": "Extracted marginal predictions and 95% confidence intervals for cognitive trajectories by polygenic risk score group. The released example uses ggpredict on the GAM component at half-year intervals from age 60 to 80.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Statistical analysis / body paragraph 57",
+      "source_file": "P128.xml",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553296.1/PMC13553296.1.xml",
+      "source_sha256": "c3652af7340956299b010c23821c8fc1b9fd5a9a48dc80b1954f92a3908f2f5b"
+    }
+  ],
+  "p128_trajectory_example": {
+    "paper_id": "P128",
+    "source_file": "README.md",
+    "source_url": "https://zenodo.org/records/20818015/files/README.md",
+    "sha256": "bc7547513c96134b24885bd6f58ba900ee0168ec4ad075076c7685b85b83bee6",
+    "observation_rows": [
+      4403,
+      4404,
+      4405
+    ],
+    "package_lines": [
+      47,
+      48,
+      49
+    ],
+    "example_lines": [
+      434,
+      435,
+      453,
+      456,
+      460,
+      464,
+      466,
+      468,
+      474,
+      475
+    ],
+    "note": "Line 48 spells the package ggeffect. The example loads ggeffects on line 434, and Methods paragraph 57 names ggeffects 2.0.0. The example has k=4 and omits ancestry. The paper has k=5 and includes ancestry."
+  }
+}

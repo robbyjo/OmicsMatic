@@ -12,6 +12,80 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionThirteenTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r13"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r12"
+
+    def test_three_new_roles_and_two_new_labels(self):
+        self.assertEqual("20261225-r13", edition_id(self.review))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r12.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r13.tsv"])
+        self.assertEqual((self.previous / "papers.tsv").read_bytes(), current["papers.tsv"])
+        for name in ("tool-uses.tsv", "version-evidence.tsv"):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+
+        def rows(name):
+            return list(csv.DictReader(io.StringIO(current[name].decode()), delimiter="\t"))
+
+        uses = rows("tool-uses.tsv")
+        self.assertEqual(4405, len(uses))
+        self.assertEqual(3980, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual([56, 57, 57], [int(r["evidence_section"].split()[-1]) for r in uses[-3:]])
+        self.assertEqual([("P128", "review-mass", "7.3-60"), ("P128", "gamm4", "0.2-6"),
+                          ("P128", "ggeffects", "2.0.0")],
+                         [(r["paper_id"], r["tool_id"], r["version"]) for r in uses[-3:]])
+        citations = rows("version-evidence.tsv")
+        self.assertEqual(167, len(citations))
+        for n, citation in enumerate(citations[-3:], 4403):
+            self.assertEqual(str(n), citation["observation_row"])
+            for key in ("tool_id", "paper_id", "tool", "version"):
+                self.assertEqual(uses[n - 1][key], citation[key])
+            self.assertEqual("author-code", citation["evidence_type"])
+            self.assertEqual("https://zenodo.org/records/20818015/files/README.md", citation["source_url"])
+        tools = rows("implementation-status.tsv")
+        self.assertEqual(1064, len(tools))
+        self.assertEqual(545, sum(t["project_status"] == "native-subset-validated" for t in tools))
+        self.assertEqual(406, sum(t["project_status"] == "upstream-adapter-validated" for t in tools))
+        mass, = [r for r in tools if r["tool_id"] == "review-mass"]
+        self.assertEqual(("3", "4"), (mass["papers"], mass["observations"]))
+        self.assertEqual(["gamm4", "ggeffects"], [r["tool_id"] for r in tools[-2:]])
+        for tool in tools[-2:]:
+            self.assertEqual("upstream-adapter-validated", tool["project_status"])
+            self.assertEqual(("1", "1"), (tool["papers"], tool["observations"]))
+            self.assertTrue(tool["public_source_url"].endswith("/StudyTrajectory.java"))
+
+    def test_article_and_example_must_remain_distinct(self):
+        item = self.review["additional_uses"][1]
+        for original, changed in (("k=5", "k=4"), ("omits ancestry", "includes ancestry")):
+            with patch.dict(item, use=item["use"].replace(original, changed)), self.assertRaises(ValueError):
+                build(self.previous, self.review)
+        for item in self.review["additional_uses"]:
+            with patch.dict(item, version="4.4.2"), self.assertRaises(ValueError):
+                build(self.previous, self.review)
+        with patch.dict(self.review["p128_trajectory_example"], observation_rows=[4404, 4403, 4405]), \
+                self.assertRaises(ValueError):
+            build(self.previous, self.review)
+
+    def test_article_and_release_need_specific_methods(self):
+        from roll_catalog import verify_p128_example
+        for item in self.review["additional_uses"]:
+            n = int(item["evidence_section"].split()[-1])
+            data = ("<article><body>" + "<p/>" * (n - 1) + "<p>MASS gamm4 ggeffects</p></body></article>").encode()
+            with self.assertRaises(ValueError):
+                verify_article_anchors(data, item)
+        with self.assertRaises(ValueError):
+            verify_p128_example(b"library(gamm4)\nlibrary(ggeffects)\n")
+        with self.assertRaises(ValueError):
+            verify_p128_example(b"library(gamm4)\n" * 475)
+
+
 class December25RevisionTwelveTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r12"

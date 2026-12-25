@@ -381,6 +381,22 @@ ARTICLE_ANCHORS = {
 # Some papers use the same tool for distinct operations with different source paragraphs.
 # Bind each operation to its own section, distinguishing summary term and XML anchors.
 ARTICLE_ROLES = {
+    ("P128", "review-mass"): {
+        "Methods / Statistical analysis / body paragraph 56": (
+            "neuropathological staging", {56: ("ordinal traits", "neuropathological staging",
+                "ordinal logistic regression", "polr function from the MASS package (v7.3-60)")}),
+    },
+    ("P128", "gamm4"): {
+        "Methods / Statistical analysis / body paragraph 57": (
+            "centered age spline", {57: ("gamm4 R version 0.2-6", "centered at the sample median",
+                "five basis functions (k = 5)", "Random intercepts and slopes", "age × PRS group",
+                "ancestry and ten principal components")}),
+    },
+    ("P128", "ggeffects"): {
+        "Methods / Statistical analysis / body paragraph 57": (
+            "marginal predictions", {57: ("Marginal predictions and 95% CIs", "ggeffects R v2.0.0",
+                                         "cognitive performance")}),
+    },
     ("P128", "vgam"): {
         "Methods / Statistical analysis / body paragraph 56": (
             "four AT classes", {56: ("AT classification (A−T−, A+T−, A−T+ and A+T+)",
@@ -756,6 +772,56 @@ def verify_p137_regression_calls(data):
                     "names(all.test.mv$coefficients$mean), 'Patient')])", "Changed P137 patient contrasts")
 
 
+def verify_p128_example(data):
+    """Check the public package list and the actual model example separately."""
+    rows = data.decode("utf8").splitlines()
+    require(len(rows) >= 475, "Incomplete P128 example")
+    packages = " ".join(line.strip() for line in rows[46:49])
+    for release in ("MASS version 7.3-60", "gamm4 version 0.2-6", "ggeffect version 2.0.0"):
+        require(release in packages, "Missing P128 release " + release)
+    anchors = {434: "library(ggeffects)", 435: "library(gamm4)", 456: "0, 0.10, 0.50, 0.90, 1",
+               460: "seq(60, 80, by = 0.5)", 464: "s( age_centered, by=prs_qtile, k=4)",
+               466: "gamm_model <- gamm4(", 468: "random = ~(1 +age_centered | IDs)",
+               474: "ggpredict(gamm_model$gam,", 475: "by=0.5]"}
+    for line, term in anchors.items():
+        require(term in rows[line - 1], f"Incorrect P128 example on line {line}")
+    require(rows[452].strip() == 'covariates<-c("sex", "education", "apoe2dos", "apoe4dos",paste0("pc_",1:10))',
+            "P128 example covariates have changed")
+
+
+def verify_ordered_trajectories(manifest, retained, uses, citations, sources):
+    example = manifest.get("p128_trajectory_example")
+    if edition_id(manifest) != "20261225-r13":
+        require(example is None, "Unexpected P128 trajectory review")
+        return
+    require(digest(json.dumps(example, sort_keys=True, separators=(",", ":")).encode()) ==
+            "29a0bfc002a58d193e79fce451fcff475733b58823a77403dfe4d9aad4ddd5c0", "Missing or changed P128 example evidence")
+    if sources is not None:
+        data = (sources / example["source_file"]).read_bytes()
+        require(digest(data) == example["sha256"], "Changed P128 example file")
+        verify_p128_example(data)
+    expectations = [
+        ("review-mass", "7.3-60", 56, ("MASS polr", "proportional odds", "neuropathological staging")),
+        ("gamm4", "0.2-6", 57, ("k=5 and ancestry adjustment", "k=4 and omits ancestry", "random intercepts and slopes")),
+        ("ggeffects", "2.0.0", 57, ("marginal predictions", "95% confidence intervals", "ggpredict", "half-year")),
+    ]
+    items = manifest["additional_uses"]
+    require(len(items) == 3, "Expected three P128 observations")
+    pmc = retained["P128"]["pmcid"] + ".1"
+    for item, row, (tool, version, paragraph, terms) in zip(items, example["observation_rows"], expectations):
+        require(item["paper_id"] == "P128" and item["tool_id"] == tool and item["version"] == version and
+                item["source_file"] == "P128.xml" and item["evidence_kind"] == "article" and
+                item["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmc}/{pmc}.xml" and
+                list(article_anchors(item)) == [paragraph] and all(term in item["use"] for term in terms),
+                "Wrong P128 role, version or specification for " + tool)
+        require(row <= len(uses) and uses[row - 1]["paper_id"] == "P128" and
+                uses[row - 1]["tool_id"] == tool and uses[row - 1]["version"] == version,
+                "Mislinked P128 release citation for " + tool)
+        citations.append(dict(paper_id="P128", tool_id=tool, tool=uses[row - 1]["tool"],
+                              observation_row=str(row), version=version,
+                              evidence_type="author-code", source_url=example["source_url"]))
+
+
 def verify_study_regression_review(manifest, retained, uses, citations, sources):
     """P128 corroborates the package release. P137 records the R runtime only."""
     forms = manifest.get("study_regression_reporting_forms")
@@ -963,6 +1029,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     verify_paralleldist_review(manifest, retained, kept, citations, sources)
     verify_proportion_power_review(manifest, retained, kept, sources)
     verify_study_regression_review(manifest, retained, kept, citations, sources)
+    verify_ordered_trajectories(manifest, retained, kept, citations, sources)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -991,7 +1058,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r12")
+    parser.add_argument("--edition", default="20261225-r13")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -1017,6 +1084,9 @@ def main():
               "R015 limma caption was not checked. Use --sources to verify the supplementary PDF.")
     if args.release_sources:
         print("Verified release sources and text anchors. PDF pages require visual review.")
+    if manifest.get("p128_trajectory_example"):
+        print("Verified P128 article and released example." if args.sources else
+              "P128 source files unchecked. Supply --sources with P128.xml and README.md.")
     if args.sources and manifest.get("study_regression_reporting_forms"):
         print("Verified P137 model calls and both reporting form hashes. Check page 1 of each form visually.")
     if args.sources and manifest.get("proportion_power_reporting_forms"):

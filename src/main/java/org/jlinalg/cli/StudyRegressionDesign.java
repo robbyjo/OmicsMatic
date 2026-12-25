@@ -27,7 +27,7 @@ final class StudyRegressionDesign {
         var names = List.of(value.split(",",-1));
         if (new HashSet<>(names).size() != names.size()
                 || names.stream().anyMatch(s -> s.isBlank() || !s.equals(s.strip()) || s.equals("(Intercept)")))
-            throw new IOException("Use unique nonempty names separated by commas. The intercept is automatic");
+            throw new IOException("Use unique nonempty names separated by commas. Do not list an intercept");
         return names;
     }
 
@@ -118,6 +118,11 @@ final class StudyRegressionDesign {
     }
 
     static Matrix design(Spec spec, List<Observation> rows, Path dir) throws IOException {
+        return design(spec,rows,dir,true);
+    }
+
+    static Matrix design(Spec spec, List<Observation> rows, Path dir, boolean intercept) throws IOException {
+        // Always test rank with a constant. For ordered outcomes the cut points absorb it.
         List<Column> columns = new ArrayList<>();
         columns.add(new Column("(Intercept)","(Intercept)",""));
         Map<String,String> refs = new HashMap<>();
@@ -141,7 +146,8 @@ final class StudyRegressionDesign {
             for (int j = 0; j < columns.size(); j++) {
                 Column c = columns.get(j);
                 if (!names.add(c.name)) throw new IOException("Ambiguous coefficient " + c.name + ". Rename overlapping terms or levels");
-                table.printRecord(j+1,c.name,spec.source(c.term),c.level,refs.getOrDefault(c.term,""));
+                if (intercept || j>0)
+                    table.printRecord(intercept ? j+1 : j,c.name,spec.source(c.term),c.level,refs.getOrDefault(c.term,""));
                 for (int i = 0; i < x.length; i++) {
                     Observation r = rows.get(i);
                     String s = r.fields.get(c.term);
@@ -153,6 +159,10 @@ final class StudyRegressionDesign {
         var svd = new SingularValueDecomposition(new Array2DRowRealMatrix(x,false));
         if (svd.getRank() != columns.size() || !Double.isFinite(svd.getConditionNumber()))
             throw new IOException("Rank-deficient model. Remove redundant predictors or check factor combinations");
+        if (!intercept) {
+            columns.remove(0);
+            for (int i=0; i<x.length; i++) x[i] = Arrays.copyOfRange(x[i],1,x[i].length);
+        }
         return new Matrix(rows,columns,x);
     }
 }
