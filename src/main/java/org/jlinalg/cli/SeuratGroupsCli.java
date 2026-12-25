@@ -12,6 +12,12 @@ final class SeuratGroupsCli {
     private SeuratGroupsCli() {}
 
     private static final String HELP = """
+            seurat-groups scale (--expression CELLS.tsv | --matrix X.mtx --genes GENES --cells CELLS) --out NEW
+              [--features GENE_LIST.tsv] [--normalize none|log] [--scale-factor 10000] [--feature-type TYPE]
+              [--metadata META.tsv --regress S.Score,G2M.Score,batch --factors batch] [--split-by group]
+              [--center true] [--scale true] [--scale-max 10|Inf] [--use-umi false]
+              ScaleData linear fit, cells in rows. Review models.tsv, statistics.tsv and WARNINGS.md.
+              See docs/literature/seurat-groups/scale.md for input layers and split alignment.
             seurat-groups integrate-many --datasets LIST.tsv --out NEW
               Integrate LogNormalize matrices listed by dataset,file. Use unique cell IDs.
               [--features FEATURES.tsv] [--dims 30] [--k-anchor 5] [--k-score 30] [--l2 true]
@@ -82,6 +88,7 @@ final class SeuratGroupsCli {
             String op = args[0];
             if (op.equals("vst") || op.equals("integration-features"))
                 return SeuratFeatures.run(op, Arrays.copyOfRange(args, 1, args.length), out, err);
+            if (op.equals("scale")) return SeuratScaleCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("integrate-many")) return SeuratMultiCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("integrate")) return SeuratIntegrate.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("transfer")) return SeuratTransfer.run(Arrays.copyOfRange(args, 1, args.length), out, err);
@@ -96,7 +103,7 @@ final class SeuratGroupsCli {
                 }
                 case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
                         "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
-                default -> throw new IllegalArgumentException("Choose vst, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
+                default -> throw new IllegalArgumentException("Choose scale, vst, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
             }
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {

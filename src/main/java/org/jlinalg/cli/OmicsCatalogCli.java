@@ -525,6 +525,8 @@ final class OmicsCatalogCli {
             case "seurat" -> "Use seurat-groups vst for variable RNA features (P010, P031, P093) and "
                     + "seurat-groups integration-features for cross-dataset ranking (P031, P096). "
                     + "Read docs/literature/seurat-groups/features.md. "
+                    + "For P046 and P182 use seurat-groups scale with --metadata and --regress for linear covariate adjustment. "
+                    + "See docs/literature/seurat-groups/scale.md for normalization and rank checks. "
                     + "Use seurat-groups integrate for pairwise reciprocal PCA and expression correction "
                     + "(P051, P073). See docs/literature/seurat-integration.md. "
                     + "Use seurat-groups integrate-many for multi-sample RPCA, merge trees and joint PCA weights. "
