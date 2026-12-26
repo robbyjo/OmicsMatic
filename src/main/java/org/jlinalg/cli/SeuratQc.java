@@ -15,7 +15,7 @@ final class SeuratQc {
     private static final Set<String> OPTIONS = Set.of("samples", "profile", "min-features", "min-counts",
             "max-counts", "max-percent-mt", "mito-prefix", "spike-ins", "out");
     private record Rules(int features, long min, long max, double mt, String prefix, boolean exclude) {}
-    private record Sample(String id, Pin matrix, Pin genes, Pin cells) {}
+    record Sample(String id, Pin matrix, Pin genes, Pin cells) {}
     private record Stats(long count, int features, double percent, String reason) {
         boolean keep() { return reason.equals("PASS"); }
         Object value() { return Double.isFinite(percent) ? percent : "NA"; }
@@ -49,7 +49,7 @@ final class SeuratQc {
         return new Rules(minFeatures, min, max, mt, prefix, policy.equals("exclude"));
     }
 
-    private static List<Sample> samples(Pin list, Map<String,Pin> pins) throws IOException {
+    static List<Sample> samples(Pin list, Map<String,Pin> pins) throws IOException {
         List<Sample> result = new ArrayList<>();
         Set<String> seen = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
         try (var reader = FollowupSupport.textReader(list.path())) {

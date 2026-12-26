@@ -1,0 +1,1056 @@
+{
+  "method": "Seurat 5.1.0 variable and integration features from individual QC count matrices",
+  "studies": [
+    "R053"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R053",
+      "tool_id": "seurat",
+      "tool": "Seurat",
+      "version": "5.1.0",
+      "use_summary": "Filtered cells from 15 carotid plaques, normalized and scaled expression, selected features and integrated samples with anchors. Used principal components for clustering and markers for annotation.",
+      "evidence_kind": "article",
+      "evidence_section": "Single-cell expression / body paragraph 19",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+    }
+  ],
+  "tests_per_package": 1319,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "043ba379e5f52a0716c711b30ab19c907a2f9923836fc2dfb82423745ed865b0",
+    "public": "c70ec319d860099bab3c1b14c33cbf864f735d7e099aad59a8a2bf52df0f0349"
+  },
+  "reference_checks": {
+    "controls": "R053 GSE260657. VST.dgCMatrix and SelectIntegrationFeatures from Seurat 5.1.0 with sparse arithmetic and object accessors implemented independently in R.",
+    "scripts": {
+      "tools/literature/seurat_qc/verify_qc.py": "a43a32481e6ed46b4e66dea9c3d709c6b2a770c775e0cb8d888c0e5689fb0381",
+      "tools/literature/seurat_qc/verify_vst.py": "9ff9e739a076b8e26b29ceca68415cf703fda00b45b5b49afbbc38318590eb48",
+      "tools/literature/seurat_qc/vst_reference.R": "357bfc54378815c3970c5ae1534fa2bf3d6946b207fbc8e84d6d7f3d1a184523",
+      "src/main/java/org/jlinalg/sequence/SeuratVariableFeatures.java": "89030391aacd1dabba6ce12fca60f38a20d838e9621c081cb0775618edcacc08",
+      "src/main/java/org/jlinalg/cli/SeuratFeatures.java": "2f8370b95ed106995ba060f9175a77e106385421f2a8db56b3b558031fc8b8ac",
+      "src/main/java/org/jlinalg/cli/SeuratGroupsCli.java": "e24656c8b4c126392d5ea621d696839b01e15a4843b60ae006488db1f3e34dcc",
+      "src/main/java/org/jlinalg/cli/SeuratVstBatch.java": "6f9b657e49ceecaa87dd498f6d38b0c89475079aeedccd57ce7b253ab8f10a67",
+      "src/main/java/org/jlinalg/cli/SeuratQc.java": "a88603159df214cd939c669849a1ebbb010c7867286015ddf0a615642d01e598",
+      "src/main/java/org/jlinalg/cli/SeuratQcMatrix.java": "3b7a5aa3d11e5da8ca664b8e4b1062f496d9f116fa17317856b3063a1fd58355",
+      "src/main/java/org/jlinalg/sequence/SeuratIntegrationFeatures.java": "d2df332133506f274102b8be91a4af0e88954bc2bc3f9461860c6d292cc6edef",
+      "src/main/java/org/jlinalg/cli/SeuratTrend.java": "6eda1cd99825522da5519128a487d3f1c031f6743a4c9d133e5021d051a11d6a",
+      "src/main/java/org/jlinalg/cli/SeuratQcSparse.java": "3ae2b938040cf9253a05abf990e7c7a2f51864f141aceec688b1e58b3beed973"
+    },
+    "articles": {
+      "R053": {
+        "article": {
+          "paper_id": "R053",
+          "pmcid": "PMC12256824",
+          "doi": "10.1016/j.ajhg.2025.06.001",
+          "pmid": "40555237",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "paragraphs": 53,
+          "verified": true,
+          "sha256": "bb8e92c8f105e151fcfd89b13ade7fc5a6184439d75a17a10fd8803874ccf9d3",
+          "bytes": 145859,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml",
+          "md5": "2c74c9acedf61801a270cfff56e46f91"
+        },
+        "paragraph": 19,
+        "tool": "Seurat 5.1.0",
+        "profile": {
+          "min_features": 300,
+          "min_counts": 50000,
+          "max_counts": 750000,
+          "max_percent_mt": 10
+        },
+        "notes": "ERCC handling, exact mitochondrial list, SeuratObject version and post-filter cell total unspecified. Check the two denominator choices separately.",
+        "paragraph_sha256": "53f00f4c54fd724ffcf39e5c423841749ce23465dcedc232a7dc4041b5e9092a",
+        "verified_pmc_metadata": true,
+        "analysis": "Variable features and shared panel before anchor integration. Choice of VST, 2,000 rows, span and clipping follow defaults as assumptions."
+      },
+      "inputs": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260657/suppl/GSE260657_RAW.tar",
+        "sha256": "a3ed99119d70c0286086857804342dd0b544f929dc1bc9341e7579d46e44a40e",
+        "bytes": 81920000,
+        "metadata_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE260nnn/GSE260657/soft/GSE260657_family.soft.gz",
+        "soft_plaintext_sha256": "a74338d3f5cae4701e7a9a6535e415cb48e8218c09c2caa4d5f33dfc3cedfda4",
+        "members": {
+          "GSM8121894_athero_human_1.txt.gz": {
+            "sha256": "0b5ac316d32f10e7b0b7fa48666ecaab49a018bcbffa20a80284193f6d6af79d",
+            "bytes": 7103937
+          },
+          "GSM8121895_athero_human_2.txt.gz": {
+            "sha256": "0c225666528a056b75c35b405cac1ed8a04347dd4f28960455460a7da66e99c4",
+            "bytes": 4604768
+          },
+          "GSM8121896_athero_human_3.txt.gz": {
+            "sha256": "c36de0ae274062fab778ae5c5017d078d25a51528994918dd837532c66b0e93a",
+            "bytes": 4767638
+          },
+          "GSM8121897_athero_human_4.txt.gz": {
+            "sha256": "fb31df63f9f8d642403d441dd2776f6434398ba2648af4b7540bccad3dab6e00",
+            "bytes": 4548216
+          },
+          "GSM8121898_athero_human_5.txt.gz": {
+            "sha256": "b693dea726fad9bb80914e67bfac4c046c3763cb6fa3cb9bddfc57e968b0ccdb",
+            "bytes": 2431151
+          },
+          "GSM8121899_athero_human_6.txt.gz": {
+            "sha256": "1394b4fd6f43994467725e75b1189b082223677e9cffbd98edd7f2b02f048eeb",
+            "bytes": 2495424
+          },
+          "GSM8121900_athero_human_7.txt.gz": {
+            "sha256": "044cdf4fad0598ecefce066a73ed19401aba1d5d53e591a47e2a1d33dc9b70b8",
+            "bytes": 6999768
+          },
+          "GSM8121901_athero_human_8.txt.gz": {
+            "sha256": "79a886d6b7303879fc9ff472c82f01c51d477ed91e3c5f5ad5fca34b47b1b29b",
+            "bytes": 2619833
+          },
+          "GSM8121902_athero_human_9.txt.gz": {
+            "sha256": "f0cc00024007706e1f450fe9edcf1310abe7db7f7e2f5e052684622ec7d7a1db",
+            "bytes": 8280364
+          },
+          "GSM8121903_athero_human_10.txt.gz": {
+            "sha256": "fc8e05606e47ab72a454f143c7e089fdc22f62188dd21155821ebb57cd97ef7b",
+            "bytes": 4921873
+          },
+          "GSM8121904_athero_human_11.txt.gz": {
+            "sha256": "59019327c5581000b96f4f3f11f9f070ab58e7e3ed3f812a4b8ee9ff8809ddd6",
+            "bytes": 6970662
+          },
+          "GSM8121905_athero_human_12.txt.gz": {
+            "sha256": "116f2b555a1dddc98b6550ab946e85f7c76729bc15f046c8b3f5115bdb29e735",
+            "bytes": 6173938
+          },
+          "GSM8121906_athero_human_13.txt.gz": {
+            "sha256": "f4c4e0bf082d9bda407fc270f16a979f9edca3bc38308cfe4f476010c9668ffb",
+            "bytes": 8797303
+          },
+          "GSM8121907_athero_human_14.txt.gz": {
+            "sha256": "b80e493bfb735b3a561e338ca384c3f723d588044d3ae095e0c0a229c95721fd",
+            "bytes": 8639334
+          },
+          "GSM8121908_athero_human_15.txt.gz": {
+            "sha256": "456f4ed63ec38337bab2055a7f6f1fdc1bebe84b5e7d85ba9f4f7ebed18252f7",
+            "bytes": 2546893
+          }
+        }
+      },
+      "upstream": {
+        "seurat.R": {
+          "url": "https://raw.githubusercontent.com/satijalab/seurat/v5.1.0/R/utilities.R",
+          "bytes": 90638,
+          "sha256": "9449b050185bbdda587f133d43f2564313c6da1046a32cf766e6064f94673b29"
+        },
+        "object.R": {
+          "url": "https://raw.githubusercontent.com/satijalab/seurat-object/v5.0.2/R/assay5.R",
+          "bytes": 87794,
+          "sha256": "dd2cc5df3e84d96852923aac868c96146d6beacccd2919e2b6b1b208c702f934"
+        }
+      },
+      "original_methods": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11122742.1/res-134-1405-s015.pdf",
+        "sha256": "41282ab654437f2e33b410409706288385bfdc6736b42cacabd7851260b7b59f",
+        "pages": [
+          2,
+          3
+        ],
+        "note": "GEO labels all 15 samples human and reports mouse GRCm38. The original methods distinguish mouse and human references. Counts alone cannot certify assembly."
+      }
+    },
+    "runtime": "Java 21 targeting 17, R 4.6.1 with Matrix 1.7-5, Python standard library",
+    "matched_output_tables": 144,
+    "unchanged_qc_tables": 96,
+    "unchanged_single_default_tables": 4,
+    "prior_sample": "GSM8121908",
+    "source_inputs": {
+      "data_manipulation.cpp": "b0a88a1b75ba0549b59126239ba4ce57502142ccd6b45b08537daa9c20b0cc82",
+      "GSE260657_RAW.tar": "a3ed99119d70c0286086857804342dd0b544f929dc1bc9341e7579d46e44a40e",
+      "integration.R": "943bccfb76353daaaa9269c63904f197f4fcec514c7eb1418f448ee7e5b43f0d",
+      "preprocessing5.R": "bea1d204ab3fb59b61d0b6d7bd2cd0b408c0d1aac158cfafe7594bfa8956d6e2"
+    },
+    "scope": "All measured feature rows and shared lists in two spike-in scenarios. Inputs are limited to already reported human measurements.",
+    "warnings": [
+      "VST, 2000 selected per sample, 2000 shared, span 0.3, clip sqrt(cells), MT- and ERCC handling are assumptions.",
+      "GEO lists human samples and a mouse genome assembly. Confirm annotation before interpretation.",
+      "Native trend has small ordering differences. No anchor or clustering reproduction."
+    ]
+  },
+  "verifier_sha256": "9ff9e739a076b8e26b29ceca68415cf703fda00b45b5b49afbbc38318590eb48",
+  "matched_between_packages": true,
+  "comparisons": {
+    "include-native": {
+      "cells": 7688,
+      "evaluated": 429855,
+      "replacements": 0,
+      "changed_positions": 44,
+      "max_scaled_error": {
+        "mean": 0.0,
+        "variance": 0.0,
+        "variance_expected": 1.7605628468597632e-13,
+        "variance_standardized": 6.534772722943671e-13
+      },
+      "panel": {
+        "shared": 2000,
+        "replacements": 0,
+        "changed_positions": 0,
+        "selected_ercc": 13
+      },
+      "samples": {
+        "GSM8121894": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.7605628468597632e-13,
+            "variance_standardized": 1.8562972643424652e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121895": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.5957353773638177e-13,
+            "variance_standardized": 3.687050664780145e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 7
+        },
+        "GSM8121896": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1450527130011178e-13,
+            "variance_standardized": 5.30065154751693e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 11
+        },
+        "GSM8121897": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.4508162131527037e-13,
+            "variance_standardized": 1.4506099325532247e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 5
+        },
+        "GSM8121898": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 8.190632759275213e-14,
+            "variance_standardized": 3.4861002973229915e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 8,
+          "selected_ercc": 8
+        },
+        "GSM8121899": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.3502263310868743e-13,
+            "variance_standardized": 4.291034109091497e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 20,
+          "selected_ercc": 8
+        },
+        "GSM8121900": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1657987990877622e-13,
+            "variance_standardized": 6.534772722943671e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121901": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1035796876022313e-13,
+            "variance_standardized": 1.0966176482471026e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 11
+        },
+        "GSM8121902": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.370179990309615e-13,
+            "variance_standardized": 1.3566977452155696e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121903": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 8.299796193163442e-14,
+            "variance_standardized": 1.9195756095768957e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 4,
+          "selected_ercc": 11
+        },
+        "GSM8121904": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 5.938451477598853e-14,
+            "variance_standardized": 1.4820358717427745e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 5
+        },
+        "GSM8121905": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 9.05186736016932e-14,
+            "variance_standardized": 2.106093077713922e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 10
+        },
+        "GSM8121906": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1666883260108586e-13,
+            "variance_standardized": 3.1175062531474396e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121907": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 7.680940010514423e-14,
+            "variance_standardized": 1.6986412276764895e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 8
+        },
+        "GSM8121908": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.4171805373528109e-13,
+            "variance_standardized": 3.087693430282944e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 6
+        }
+      }
+    },
+    "include-rtrend": {
+      "cells": 7688,
+      "evaluated": 429855,
+      "replacements": 0,
+      "changed_positions": 0,
+      "max_scaled_error": {
+        "mean": 0.0,
+        "variance": 0.0,
+        "variance_expected": 0.0,
+        "variance_standardized": 0.0
+      },
+      "panel": {
+        "shared": 2000,
+        "replacements": 0,
+        "changed_positions": 0,
+        "selected_ercc": 13
+      },
+      "samples": {
+        "GSM8121894": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121895": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 7
+        },
+        "GSM8121896": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 11
+        },
+        "GSM8121897": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 5
+        },
+        "GSM8121898": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 8
+        },
+        "GSM8121899": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 8
+        },
+        "GSM8121900": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121901": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 11
+        },
+        "GSM8121902": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121903": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 11
+        },
+        "GSM8121904": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 5
+        },
+        "GSM8121905": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121906": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 10
+        },
+        "GSM8121907": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 8
+        },
+        "GSM8121908": {
+          "features": 28657,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 6
+        }
+      }
+    },
+    "exclude-native": {
+      "cells": 7606,
+      "evaluated": 428745,
+      "replacements": 0,
+      "changed_positions": 36,
+      "max_scaled_error": {
+        "mean": 0.0,
+        "variance": 0.0,
+        "variance_expected": 1.348768080008803e-13,
+        "variance_standardized": 5.233776156406668e-13
+      },
+      "panel": {
+        "shared": 2000,
+        "replacements": 0,
+        "changed_positions": 3,
+        "selected_ercc": 0
+      },
+      "samples": {
+        "GSM8121894": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 9.309824874816537e-14,
+            "variance_standardized": 1.0443006543969217e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121895": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 8.189172532257072e-14,
+            "variance_standardized": 8.343964733858707e-14
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 4,
+          "selected_ercc": 0
+        },
+        "GSM8121896": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1359879345612527e-13,
+            "variance_standardized": 2.4202861936828413e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121897": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 9.81145730014381e-14,
+            "variance_standardized": 5.233776156406668e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121898": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 9.714552641922066e-14,
+            "variance_standardized": 3.993472219576688e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 0
+        },
+        "GSM8121899": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.348768080008803e-13,
+            "variance_standardized": 4.148184128746698e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 22,
+          "selected_ercc": 0
+        },
+        "GSM8121900": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 8.809045480388955e-14,
+            "variance_standardized": 9.839496690195854e-14
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121901": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 9.62951863735606e-14,
+            "variance_standardized": 2.5079938126282286e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 4,
+          "selected_ercc": 0
+        },
+        "GSM8121902": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1853242933878492e-13,
+            "variance_standardized": 1.801711296202835e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121903": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1866277059219982e-13,
+            "variance_standardized": 1.6224585217365788e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121904": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.2891853509452314e-13,
+            "variance_standardized": 1.5898393712632242e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121905": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 8.080132529691874e-14,
+            "variance_standardized": 2.4595774796533336e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 0
+        },
+        "GSM8121906": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 6.252845727812671e-14,
+            "variance_standardized": 2.674527266322002e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121907": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 1.1856536311117125e-13,
+            "variance_standardized": 2.3436808049837055e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121908": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 9.210186992314729e-14,
+            "variance_standardized": 1.4583934791012254e-13
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 2,
+          "selected_ercc": 0
+        }
+      }
+    },
+    "exclude-rtrend": {
+      "cells": 7606,
+      "evaluated": 428745,
+      "replacements": 0,
+      "changed_positions": 0,
+      "max_scaled_error": {
+        "mean": 0.0,
+        "variance": 0.0,
+        "variance_expected": 0.0,
+        "variance_standardized": 0.0
+      },
+      "panel": {
+        "shared": 2000,
+        "replacements": 0,
+        "changed_positions": 0,
+        "selected_ercc": 0
+      },
+      "samples": {
+        "GSM8121894": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121895": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121896": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121897": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121898": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121899": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121900": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121901": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121902": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121903": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121904": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121905": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121906": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121907": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        },
+        "GSM8121908": {
+          "features": 28583,
+          "max_scaled_error": {
+            "mean": 0.0,
+            "variance": 0.0,
+            "variance_expected": 0.0,
+            "variance_standardized": 0.0
+          },
+          "shared": 2000,
+          "replacements": 0,
+          "changed_positions": 0,
+          "selected_ercc": 0
+        }
+      }
+    },
+    "exclude_vs_include_native": {
+      "shared": 1964,
+      "replacements": 36,
+      "changed_positions": 1968,
+      "selected_ercc": 0
+    },
+    "exclude_vs_include_rtrend": {
+      "shared": 1964,
+      "replacements": 36,
+      "changed_positions": 1968,
+      "selected_ercc": 0
+    }
+  },
+  "scope": "Numerical comparison of feature selection in all 15 samples under the stated assumptions. Historical settings and author-selected IDs unverified."
+}

@@ -17,11 +17,11 @@ final class SeuratFeatures {
     static int run(String op, String[] args, PrintStream out, PrintStream err) {
         boolean vst = op.equals("vst");
         var options = FollowupSupport.options(args, vst
-                ? Set.of("matrix", "genes", "cells", "feature-type", "nfeatures", "span", "clip", "rscript", "timeout", "out")
+                ? Set.of("matrix", "genes", "cells", "feature-type", "seurat-version", "nfeatures", "span", "clip", "rscript", "timeout", "out")
                 : Set.of("datasets", "nfeatures", "out"));
         return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, meta, warnings) -> {
             int take = FollowupSupport.integer(options, "nfeatures", 2000, 1, Integer.MAX_VALUE);
-            meta.put("profile", "Seurat 5.6.0");
+            meta.put("profile", "Seurat " + options.getOrDefault("seurat-version", "5.6.0"));
             meta.put("nfeatures", take);
             if (vst) vst(options, dir, take, meta, warnings);
             else integrate(options, dir, take, meta, warnings);
@@ -30,12 +30,8 @@ final class SeuratFeatures {
 
     private static void vst(Map<String,String> options, Path dir, int take, Map<String,Object> meta,
                             List<String> warnings) throws IOException {
-        SeuratVariableFeatures.Trend trend = null;
-        if (options.containsKey("rscript")) {
-            trend = SeuratTrend.from(options, dir, meta, warnings);
-        } else if (options.containsKey("timeout")) {
-            throw new IOException("--timeout requires --rscript");
-        }
+        var profile = profile(options.getOrDefault("seurat-version","5.6.0"));
+        var trend = trend(options, dir, meta, warnings);
         Pin matrix = AnalysisFileSupport.input(options, "matrix");
         Pin genes = AnalysisFileSupport.input(options, "genes");
         Pin cells = AnalysisFileSupport.input(options, "cells");
@@ -80,12 +76,42 @@ final class SeuratFeatures {
         }
         FollowupSupport.removeTree(canonical);
         for (int j = 1; j <= n; j++) pointers[j] += pointers[j-1];
-        var result = SeuratVariableFeatures.fit(p, pointers, rows, values, take, span, clip, trend);
+        fit(dir, counts.features().stream().map(SparseCounts.Feature::id).toList(),
+                pointers, rows, values, take, span, clip, trend, profile, meta, warnings);
+        meta.put("duplicate_coordinates", counts.selectedInputEntries() - counts.outputEntries());
+        meta.put("excluded_features", counts.excludedFeatures());
+        if (type != null) meta.put("feature_type", type);
+        if (counts.selectedInputEntries() != counts.outputEntries())
+            warnings.add("Duplicate coordinates were summed. Confirm that the input was exported as additive counts.");
+        long empty = Arrays.stream(counts.detectedGenes()).filter(i -> i == 0).count();
+        if (empty > 0) warnings.add("Retained " + empty + " empty cells. Confirm cell filtering before comparing ranks.");
+    }
+
+    static SeuratVariableFeatures.Profile profile(String value) throws IOException {
+        return switch (value) {
+            case "5.1.0" -> SeuratVariableFeatures.Profile.SEURAT_5_1_0;
+            case "5.6.0" -> SeuratVariableFeatures.Profile.SEURAT_5_6_0;
+            default -> throw new IOException("Use --seurat-version 5.1.0 or 5.6.0");
+        };
+    }
+
+    static SeuratVariableFeatures.Trend trend(Map<String,String> options, Path dir,
+            Map<String,Object> meta, List<String> warnings) throws IOException {
+        if (options.containsKey("rscript")) return SeuratTrend.from(options, dir, meta, warnings);
+        if (options.containsKey("timeout")) throw new IOException("--timeout requires --rscript");
+        return null;
+    }
+
+    static SeuratVariableFeatures.Result fit(Path dir, List<String> ids, int[] pointers, int[] rows, double[] values,
+            int take, double span, double clip, SeuratVariableFeatures.Trend trend, SeuratVariableFeatures.Profile profile,
+            Map<String,Object> meta, List<String> warnings) throws IOException {
+        int p = ids.size(), n = pointers.length-1;
+        var result = SeuratVariableFeatures.fit(p, pointers, rows, values, take, span, clip, trend, profile);
         String[] selected = new String[Math.min(p, take)];
         try (var table = output(dir, "statistics.tsv", "feature", "mean", "variance", "variance_expected",
                 "variance_standardized", "rank")) {
             for (int i = 0; i < p; i++) {
-                String id = counts.features().get(i).id();
+                String id = ids.get(i);
                 var row = result.features().get(i);
                 table.printRecord(id, row.mean(), row.variance(), row.expected(), row.standardized(),
                         row.rank() == 0 ? "NA" : row.rank());
@@ -106,18 +132,12 @@ final class SeuratFeatures {
                     + " For Seurat comparisons rerun with --rscript PATH using the same R build as the reference.");
         }
         meta.put("selected", selected.length);
-        meta.put("duplicate_coordinates", counts.selectedInputEntries() - counts.outputEntries());
-        meta.put("excluded_features", counts.excludedFeatures());
-        if (type != null) meta.put("feature_type", type);
-        if (counts.selectedInputEntries() != counts.outputEntries())
-            warnings.add("Duplicate coordinates were summed. Confirm that the input was exported as additive counts.");
         if (take > result.nonconstant())
             warnings.add("Requested more features than varying rows. Inspect constant rows and reduce --nfeatures if needed.");
         if (result.singularFits() > 0)
             warnings.add("SINGULAR LOESS. " + result.singularFits() + " local fits lacked independent predictors."
                     + " R may retain unstable coefficients. Check tied means and compare the ranks with Seurat before use.");
-        long empty = Arrays.stream(counts.detectedGenes()).filter(i -> i == 0).count();
-        if (empty > 0) warnings.add("Retained " + empty + " empty cells. Confirm cell filtering before comparing ranks.");
+        return result;
     }
 
     private static void writeSelection(Path dir, List<String> features) throws IOException {
@@ -161,6 +181,13 @@ final class SeuratFeatures {
         }
         list.check();
         if (datasets.size() < 2) throw new IOException("Provide at least two datasets for integration");
+        meta.put("datasets_sha256", list.sha256());
+        meta.put("statistics_sha256", hashes);
+        panel(datasets, take, dir, meta, warnings);
+    }
+
+    static void panel(List<Map<String,Integer>> datasets, int take, Path dir, Map<String,Object> meta,
+                      List<String> warnings) throws IOException {
         var ranked = SeuratIntegrationFeatures.select(datasets, take);
         List<String> selected = new ArrayList<>();
         int excluded = 0;
@@ -174,8 +201,6 @@ final class SeuratFeatures {
             }
         }
         writeSelection(dir, selected);
-        meta.put("datasets_sha256", list.sha256());
-        meta.put("statistics_sha256", hashes);
         meta.put("datasets", datasets.size());
         meta.put("not_shared", excluded);
         meta.put("selected", selected.size());

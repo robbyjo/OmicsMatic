@@ -1,5 +1,7 @@
 # Seurat RNA count quality control
 
+After checking the retained sample list, [select variable features and a shared panel](vst-batch.md) directly from `retained.tsv`. Compare the two ERCC policies before proceeding.
+
 **Read `WARNINGS.md` before using the retained cells.** Confirm that the layer contains raw integer counts, that the mitochondrial prefix matches the annotation, and that your spike-in policy matches the study. Check `changed` in `cell-qc.tsv` before passing a matrix to normalization. This command runs locally in Java 17+ and requires no Seurat installation.
 
 ## Run a batch

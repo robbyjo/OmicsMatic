@@ -55,8 +55,13 @@ final class SeuratGroupsCli {
               [--neighbors RANKS.tsv] [--values VALUES.tsv] [--k-weight 50] [--sd-weight 1]
               [--minimum-score P --comparison ge|gt] writes separate score decisions.
               See docs/literature/seurat-transfer.md for reference order, distances and tie handling.
+            seurat-groups vst-batch --datasets retained.tsv --seurat-version 5.1.0|5.6.0 --out NEW
+              Supply sorted sparse counts from QC for at least two samples. Use --nfeatures 2000 per
+              dataset and --integration-features 2000 for the panel. Optional --span, --clip, --rscript
+              and --timeout as for vst. Review sample-summary.tsv, rankings.tsv and candidates.tsv.
+              See docs/literature/seurat-groups/vst-batch.md for version and LOESS assumptions.
             seurat-groups vst --matrix COUNTS.mtx --genes FEATURES.tsv --cells BARCODES.tsv --out NEW
-              [--nfeatures 2000] [--span 0.3] [--clip auto] [--feature-type "Gene Expression"]
+              [--seurat-version 5.6.0|5.1.0] [--nfeatures 2000] [--span 0.3] [--clip auto] [--feature-type "Gene Expression"]
               [--rscript PATH [--timeout 600]] for the R stats::loess trend instead of Java LOESS.
               Use raw sparse RNA counts and headerless feature and barcode files.
             seurat-groups integration-features --datasets LIST.tsv [--nfeatures 2000] --out NEW
@@ -103,6 +108,7 @@ final class SeuratGroupsCli {
         }
         try {
             String op = args[0];
+            if (op.equals("vst-batch")) return SeuratVstBatch.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("vst") || op.equals("integration-features"))
                 return SeuratFeatures.run(op, Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("qc")) return SeuratQc.run(Arrays.copyOfRange(args, 1, args.length), out, err);
@@ -121,7 +127,7 @@ final class SeuratGroupsCli {
                 }
                 case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
                         "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
-                default -> throw new IllegalArgumentException("Choose qc, scale, vst, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
+                default -> throw new IllegalArgumentException("Choose qc, scale, vst, vst-batch, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
             }
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {

@@ -27,6 +27,12 @@ final class SeuratQcMatrix {
 
         Column(String name) { this.name = name; }
 
+        // Flatten one retained column without exposing the mutable backing arrays.
+        void copyTo(int[] indices, double[] counts, int offset) {
+            System.arraycopy(rows, 0, indices, offset, size);
+            for (int j = 0; j < size; j++) counts[offset+j] = values[j];
+        }
+
         void append(int row, int count, Gene gene) throws IOException {
             if (size > 0 && row <= rows[size-1]) throw new IOException("Duplicate or unsorted count for " + name);
             if (size == rows.length) {

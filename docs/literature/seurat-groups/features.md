@@ -1,5 +1,7 @@
 # Choosing variable genes across RNA datasets
 
+[Run batch VST on QC exports](vst-batch.md) for version-specific Seurat 5.1.0 or 5.6.0 standardization and a shared panel. The single-layer default remains 5.6.0.
+
 Use `seurat-groups vst` on a sparse RNA count matrix to get a ranked list of genes for one dataset. Use `seurat-groups integration-features` to choose shared genes from two or more ranked datasets. Both run with Java 17 or later.
 
 **Check the cutoff before interpreting a gene list.** On one PBMC partition, tiny differences in the Java LOESS trend replaced CPSF2 with RASGEF1B at position 2,000. In the combined three-dataset list, Java retained 1,994 of 2,000 integration features. Using original ranks or the optional R trend recovered all 2,000 in the same order. To compare against Seurat, supply `--rscript PATH` with the same R build used in the reference. Java still computes the sparse moments, standardized variances, clipping and ranks. Only the trend uses R. Already have the original rankings? Supply those directly to the second command.
