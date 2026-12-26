@@ -10,6 +10,9 @@ includes a phosphoproteomics file numbered 33. Do not substitute it for the miss
 proteome measurement. The comparison below uses only the 11 available columns.
 The full historical analysis, ID mapping and WebGestalt results remain unverified.
 
+For the next step, [check ranked enrichment in Java and WebGestaltR](webgestalt.md)
+with explicit choices for gene mapping and the Hallmark release.
+
 ## Rank your measurements
 
 Use [the DIA matrix and sample design](../perseus.md#inputs-and-commands). Supply

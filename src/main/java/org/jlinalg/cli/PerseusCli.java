@@ -11,6 +11,10 @@ import static org.jlinalg.cli.VariantScoreAnalysis.output;
 final class PerseusCli {
     private PerseusCli() {}
     private static final String HELP = """
+            perseus webgestalt --input ranks.tsv --gmt sets.gmt --seed N --out NEW
+              Supply gene and score columns. Use --min-size 10 --max-size 500 --permutations 1000.
+              For WebGestaltR 1.0.1, omit --seed and supply --engine webgestaltr [--rscript PATH].
+              Review sets.tsv, results.tsv and leading.tsv. See docs/literature/perseus/webgestalt.md.
             perseus ibaq --reference GROUP [--variance pooled|welch] --input matrix.tsv --design samples.tsv --out NEW
             perseus dia --seed N [--permutations 250] --input intensities.tsv --design samples.tsv --out NEW
               Optional dia --rank-by p|p-s0 writes ranked.tsv using log2 difference times P.
@@ -37,6 +41,7 @@ final class PerseusCli {
             return 0;
         }
         try {
+            if (args[0].equals("webgestalt")) return WebGestaltCli.run(args,out,err);
             String mode=args[0];
             var allowed=new HashSet<>(List.of("input","design","out"));
             switch (mode) {
@@ -44,7 +49,7 @@ final class PerseusCli {
                 case "ttest" -> allowed.addAll(List.of("seed","s0","permutations","transform","first","second"));
                 case "anova" -> allowed.addAll(List.of("seed","s0","permutations","transform"));
                 case "dia" -> allowed.addAll(List.of("seed","permutations","first","second","rank-by","imputation-seeds"));
-                default -> throw new IllegalArgumentException("Choose ibaq, dia, ttest or anova");
+                default -> throw new IllegalArgumentException("Choose ibaq, dia, webgestalt, ttest or anova");
             }
             var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
             return VariantScoreAnalysis.execute("perseus",mode,opts,out,err,

@@ -1,0 +1,164 @@
+{
+  "method": "P020 weighted pre-ranked GSEA with WebGestalt",
+  "studies": [
+    "P020"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P020",
+      "tool_id": "gsea",
+      "tool": "GSEA",
+      "version": "",
+      "use_summary": "Used clusterProfiler for RNA pathway enrichment and paired signed-absolute-log10-P ranking; used a separate WebGestalt proteomic ranked analysis with the stated log2-fold-change-times-P statistic. Reported provider label: clusterProfiler 3.18.1.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / RNA-seq analyses",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/"
+    },
+    {
+      "paper_id": "P020",
+      "tool_id": "webgestalt",
+      "tool": "WebGestalt",
+      "version": "",
+      "use_summary": "Used the WebGestalt website for GSEA of the community-contributed Hallmarks collection. The proteomic ranking multiplied signed log2 fold change by the P value. This is the proteomics analysis also indexed under GSEA.",
+      "evidence_kind": "article",
+      "evidence_section": "Methods / Proteomics / body paragraph 46",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823405.1/PMC12823405.1.xml"
+    }
+  ],
+  "tests_per_package": 1323,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "dc44fd6ea3da6012c826a6a3fb746e1c6ca844aa3bdd59dbed401961400b8fe2",
+    "public": "ce24fa00289efbaa964ca842c3d8a91dc9f78b3da02c450a298469d06de7c2f5"
+  },
+  "reference_checks": {
+    "controls": "PRIDE PXD049477 protein matrix, sample key, human MSigDB Hallmarks and a synthetic signed ranking.",
+    "scripts": {
+      "docs/literature/perseus/verify_dia_ranks.py": "f085d8c1ba0604289c0764281f329ba25021c11b9c3c7321e9d61a3e3c132fb6",
+      "docs/literature/perseus/verify_webgestalt.py": "256cdb3941431f4424889690fa91b4a294d8a23db00484e886c888a592c91c4d",
+      "docs/literature/perseus/webgestalt_reference.R": "18227c7a685aae887a5244fcab89594c05fe9e11b6c297332f501dbc9523af77",
+      "docs/literature/perseus/verify.py": "9c30ec0d21b5d2572da80c9809dcced8711772bac900c9c2677ed42162d2ffa7",
+      "docs/literature/perseus/verify_exhaustive.py": "b9e7e5074527461b02ab7856cde4a9f3708204706ae9c7391ca7685c8a9c02df",
+      "src/main/java/org/jlinalg/cli/WebGestaltCli.java": "ba98fe87c014ccaea232dd4bcda5786d919d0e34bc06b4821a37e41ca5c283b0",
+      "src/main/java/org/jlinalg/cli/WebGestalt.java": "1d405a64cea5774cffc9a0cfa6c408eb49a1a4e1857aebd91682056b748c3ccd",
+      "src/main/java/org/jlinalg/cli/PerseusStatistics.java": "df928b92354970f04ddec29fbb6331de3d329dd26e90dcb9264c1dacd764f862",
+      "src/main/java/org/jlinalg/cli/PerseusBalanced.java": "eaf4884d58e6c972890fd0502d9808a122bbaa78c204d64e4f1bb7e50afd7bea",
+      "tools/literature/msigdbr/export_7_5_1.R": "b8cf2fd06d7207e5049197d11c7b90f928e872bca0af6f1ea70edf4bb24218bd"
+    },
+    "articles": {
+      "P020": {
+        "article": {
+          "paper_id": "P020",
+          "pmcid": "PMC12823405",
+          "doi": "10.1038/s41586-025-09869-0",
+          "pmid": "41372410",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823405.1/PMC12823405.1.xml",
+          "bytes": 195408,
+          "md5": "cd56474fa84606dc70fc840cbc48632f",
+          "sha256": "ec1da78d69853eb2820f337702ebe4536d11260d934add189827c2475d764d92",
+          "paragraphs": 57,
+          "verified": true
+        },
+        "methods_paragraphs": [
+          45,
+          46
+        ],
+        "verified_pmc_metadata": true,
+        "paragraph_sha256": {
+          "45": "be8f2c39ffe9891cb4850775d8876b744ac5d4d924b3dc24556f9c65139c916c",
+          "46": "34e02c7dbd4c65e560b44750b9fed0af0924a75b0031f1d8a4ba3d9685fa309e"
+        },
+        "sources": {
+          "p020.tsv": {
+            "source": "https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/540_proteome_report_pg_matrix.tsv",
+            "bytes": 1341586,
+            "sha256": "d4bdec011b39f21612622911d0fc82b09282cc00f7a6efd59fd328e23f1bda9a"
+          },
+          "key.gif": {
+            "source": "https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/sample_info.gif",
+            "bytes": 16654,
+            "sha256": "6aaf548094ae95d3f29397727932883b9cb7372e10928e10d421eee5f83d34b8"
+          }
+        },
+        "analysis": "WebGestalt protein ranking and gene set enrichment. The historical Hallmark release, P column and server version are unknown."
+      }
+    },
+    "runtime": "Python 3.14, Java 21 targeting 17, R 4.6.1, WebGestaltR 1.0.1",
+    "repeat_identical_files": 5,
+    "scope": "Observed ES and peaks checked against WebGestaltR. Independent R calculation at identical Java shuffles for the study and synthetic control.",
+    "warnings": [
+      "No proteome run 33. No phosphoproteome substitution.",
+      "P column, original mapping, collection and website version remain unknown.",
+      "WebGestaltR draws its own shuffles. Nominal zeros are resolution limited.",
+      "The GSEA method and WebGestalt provider describe the same proteomic analysis."
+    ]
+  },
+  "verifier_sha256": "256cdb3941431f4424889690fa91b4a294d8a23db00484e886c888a592c91c4d",
+  "matched_between_packages": true,
+  "comparisons": {
+    "absolute_tolerance": 1e-10,
+    "inputs": {
+      "H.tsv": "03730ab793d91274c9a0bf432e75ef48e9bd88298d334f23e6008539b2ee916b",
+      "key.gif": "6aaf548094ae95d3f29397727932883b9cb7372e10928e10d421eee5f83d34b8",
+      "p020.tsv": "d4bdec011b39f21612622911d0fc82b09282cc00f7a6efd59fd328e23f1bda9a"
+    },
+    "java_seed": 7,
+    "p020": {
+      "contrast": "TMX minus CTR",
+      "dia_permutations": "all",
+      "dia_seed": 7,
+      "excluded_multi": 788,
+      "excluded_unmapped": 1,
+      "fixed_draws_peak_leading_and_pass_verified": true,
+      "genes_in_any_set": 2200,
+      "genes_with_multiple_groups": 3,
+      "java_10000": {
+        "changed": 0,
+        "nominal_zeros": 3,
+        "passing": 3
+      },
+      "java_passing": 3,
+      "mapped_groups": 6236,
+      "mapping": "Single nonempty Genes field, excluding semicolon lists. Arithmetic mean of group scores per gene, ties in first DIA rank order. Exact symbol match.",
+      "max_abs_error_fixed_draws": {
+        "es": 0.0,
+        "fdr": 0.0,
+        "nes": 0.0,
+        "p": 0.0
+      },
+      "max_abs_es_error_webgestaltr": 4.996003610813204e-16,
+      "maximum_overlap": 500,
+      "minimum_overlap": 10,
+      "positive_es": 18,
+      "rank_by": "p",
+      "ranked_genes": 6231,
+      "retained_groups": 7025,
+      "sets": 50,
+      "tested_sets": 49
+    },
+    "permutations": 1000,
+    "synthetic": {
+      "fixed_draws_peak_leading_and_pass_verified": true,
+      "genes_in_any_set": 16,
+      "java_passing": 2,
+      "max_abs_error_fixed_draws": {
+        "es": 0.0,
+        "fdr": 0.0,
+        "nes": 0.0,
+        "p": 0.0
+      },
+      "max_abs_es_error_webgestaltr": 2.220446049250313e-16,
+      "maximum_overlap": 500,
+      "minimum_overlap": 3,
+      "positive_es": 3,
+      "ranked_genes": 16,
+      "sets": 6,
+      "tested_sets": 6
+    },
+    "upstream": "WebGestaltR 1.0.1 uses independent random permutations. ES is checked numerically, peaks against R running sums. Java derives leading IDs."
+  },
+  "scope": "Exploratory reconstruction on available human measurements with local Hallmarks. Historical service results remain unverified."
+}

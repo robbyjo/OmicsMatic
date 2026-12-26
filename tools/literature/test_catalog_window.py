@@ -12,6 +12,61 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December25RevisionSixteenTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261225-r16"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r15"
+
+    def test_p020_provider_adds_one_pair_without_changing_the_method_record(self):
+        self.assertEqual("20261225-r16", edition_id(self.review))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()))
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        for name in ("papers.tsv", "version-evidence.tsv"):
+            self.assertEqual((self.previous / name).read_bytes(), current[name])
+        self.assertEqual((ROOT / "public-source-backlog-20261225-r15.tsv").read_bytes(),
+                         current["../public-source-backlog-20261225-r16.tsv"])
+
+        def rows(name):
+            self.assertTrue(current[name].startswith((self.previous / name).read_bytes()))
+            return list(csv.DictReader(io.StringIO(current[name].decode()), delimiter="\t"))
+
+        uses = rows("tool-uses.tsv")
+        self.assertEqual(4409, len(uses))
+        self.assertEqual(3983, len({(r["paper_id"], r["tool_id"]) for r in uses}))
+        self.assertEqual(("P020", "webgestalt", ""), tuple(uses[-1][k] for k in ("paper_id", "tool_id", "version")))
+        self.assertEqual("Methods / Proteomics / body paragraph 46", uses[-1]["evidence_section"])
+        self.assertEqual("gsea", uses[243]["tool_id"])
+        self.assertIn("WebGestalt proteomic", uses[243]["use_summary"])
+        tools = rows("implementation-status.tsv")
+        self.assertEqual(1066, len(tools))
+        self.assertEqual(("webgestalt", "WebGestalt", "native-subset-validated", "1", "1", "published"),
+                         tuple(tools[-1][k] for k in ("tool_id", "tool", "project_status", "papers",
+                                                       "observations", "source_publication")))
+        self.assertTrue(tools[-1]["public_source_url"].endswith("/org/jlinalg/cli/WebGestalt.java"))
+
+    def test_reject_foreign_versions_altered_ranking_and_duplicate_provider(self):
+        item, = self.review["additional_uses"]
+        for fields in ({"version": "3.18.1"}, {"version": "1.0.1"}, {"source_sha256": "0" * 64},
+                       {"evidence_section": "Methods / Proteomics / body paragraph 45"},
+                       {"use": item["use"].replace("by the P value", "by minus log10 P")}):
+            with self.subTest(fields=fields), patch.dict(item, fields), self.assertRaises(ValueError):
+                build(self.previous, self.review)
+        with patch.dict(self.review, additional_uses=[item, dict(item, use=item["use"].upper())]):
+            with self.assertRaises(ValueError):
+                build(self.previous, self.review)
+
+    def test_webgestalt_needs_the_signed_product_in_the_hallmarks_paragraph(self):
+        item, = self.review["additional_uses"]
+        data = ("<article><body>" + "<p/>" * 45 + "<p>GSEA analysis on Hallmarks from the "
+                "community-contributed functional database WebGestalt</p></body></article>").encode()
+        with self.assertRaises(ValueError):
+            verify_article_anchors(data, item)
+
+
 class December25RevisionFifteenTest(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261225-r15"

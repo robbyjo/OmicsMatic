@@ -98,7 +98,7 @@
 
 [Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
 
-[Search the revised catalog](catalog-20261225-r15/README.md) with `omics-catalog search --out NEW`. Check `skipped.tsv` first. P137 adds coefficient plots with jtools. Pass `--snapshot 20261225-r14` for the previous edition.
+[Search the revised catalog](catalog-20261225-r16/README.md) with `omics-catalog search --out NEW`. Check `skipped.tsv` first. P020 now indexes [WebGestalt](perseus/webgestalt.md) as the provider for its proteomic GSEA. The method and provider describe the same analysis. Pass `--snapshot 20261225-r15` for the previous edition.
 
 [Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) details the human studies, including R043 and R045.
 
@@ -272,9 +272,9 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261225-r15/README.md) or open the [tool uses](catalog-20261225-r15/tool-uses.tsv) and [implementation status](catalog-20261225-r15/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,408 uses across 3,982 paper–tool pairs and 1,065 labels. Of those labels, 952 have tested operations, including 546 native Java subsets and 406 upstream adapters.
+[Search the current 250 papers](catalog-20261225-r16/README.md) or open the [tool uses](catalog-20261225-r16/tool-uses.tsv) and [implementation status](catalog-20261225-r16/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,409 uses across 3,983 paper–tool pairs and 1,066 labels. Of those labels, 953 have tested operations, including 547 native Java subsets and 406 upstream adapters.
 
-**[Review skipped analyses](#skipped-analyses-for-24-december-2026).** The 20 skipped labels affect 64 uses across 52 papers. Nine tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
+**[Review skipped analyses](#skipped-analyses-for-25-december-2026).** The 20 skipped labels affect 64 uses across 52 papers. Nine tools are missing, eight need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
@@ -484,9 +484,9 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 ## Skipped analyses for 25 December 2026
 
-**Skip these 20 labels when running the 25 December edition.** The [status table](catalog-20261225-r15/implementation-status.tsv) and [study records](catalog-20261225-r15/tool-uses.tsv) identify 64 uses in 52 papers. This leaves 17 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261225-r15/papers.tsv). Keep private credentials and licensed software outside Git.
+**Skip these 20 labels when running the 25 December edition.** The [status table](catalog-20261225-r16/implementation-status.tsv) and [study records](catalog-20261225-r16/tool-uses.tsv) identify 64 uses in 52 papers. This leaves 17 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261225-r16/papers.tsv). Keep private credentials and licensed software outside Git.
 
-Use the [catalog search](catalog-20261225-r15/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
+Use the [catalog search](catalog-20261225-r16/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
 ### Missing implementations
 
@@ -981,7 +981,7 @@ VCFtools now computes overlapping-window FST and nucleotide diversity in Java, a
 
 ## Priorities for new integrations
 
-The preceding full-text screen covered 311 candidate labels. The [24 December checklist](#skipped-analyses-for-24-december-2026) lists the open items. MaxQuant appears in four studies. Each other open item occurs in one. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
+The preceding full-text screen covered 311 candidate labels. The [25 December checklist](#skipped-analyses-for-25-december-2026) lists the open items. MaxQuant appears in four studies. Each other open item occurs in one. The table lists additional opportunities for validation. Paper counts exclude ordinary word matches and unrelated software with the same name.
 
 | Tool | Papers | Operation to qualify |
 | --- | ---: | --- |

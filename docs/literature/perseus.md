@@ -1,5 +1,7 @@
 # Perseus statistics on measured protein groups
 
+For ranked enrichment, [test a local GMT collection in Java or WebGestaltR](perseus/webgestalt.md). Resolve the protein-to-gene mapping first.
+
 For small designs, [compare all balanced permutations with seeded shuffles](perseus/balanced.md) using `--permutations all`. Review the seed rules before running.
 
 The native Java command compares numerical tables. It requires no Perseus or MaxQuant installation. The input should already contain measured values for the selected groups. Spectrum searches, protein identification and the original vendor programs are outside this command.

@@ -333,6 +333,8 @@ def verify_p155_calls(name, data):
 # One-based body paragraphs in the deposited article versions. A shared XML can support
 # separate observations, each with its own evidence locations.
 ARTICLE_ANCHORS = {
+    ("P020", "webgestalt"): {46: ("log2(fold change) × P value", "GSEA analysis on Hallmarks",
+                                  "community-contributed functional database", "WebGestalt")},
     ("P024", "psych"): {95: ("645 individuals", "AD contrast", "mediation (", "psych (", "cross-checked",
                              "estimated coefficients", "mediation effects")},
     ("P130", "psych"): {73: ("polychoric correlations", "NPE pairs", "hierarchical clustering",
@@ -832,6 +834,28 @@ def verify_p137_plot_calls(data):
                     "Changed P137 patient selection")
 
 
+def verify_webgestalt_review(manifest, retained, uses):
+    """The new provider record describes the existing GSEA proteomics analysis."""
+    if edition_id(manifest) != "20261225-r16":
+        return
+    require(len(manifest["additional_uses"]) == len(manifest["new_tools"]) == 1,
+            "Expected one P020 WebGestalt role and one new provider")
+    item = manifest["additional_uses"][0]
+    pmc = retained["P020"]["pmcid"] + ".1"
+    require(item["paper_id"] == "P020" and item["tool_id"] == "webgestalt" and item["version"] == "" and
+            item["source_file"] == "P020.xml" and item["evidence_kind"] == "article" and
+            item["source_sha256"] == "ec1da78d69853eb2820f337702ebe4536d11260d934add189827c2475d764d92" and
+            item["source_url"] == f"https://pmc-oa-opendata.s3.amazonaws.com/{pmc}/{pmc}.xml" and
+            item["evidence_section"] == "Methods / Proteomics / body paragraph 46" and
+            all(term in item["use"] for term in ("WebGestalt website", "community-contributed Hallmarks",
+                "multiplied signed log2 fold change by the P value", "also indexed under GSEA")),
+            "Wrong P020 WebGestalt role, release or source")
+    method = [u for u in uses if u["paper_id"] == "P020" and u["tool_id"] == "gsea"]
+    require(len(method) == 1 and "WebGestalt proteomic" in method[0]["use_summary"] and
+            sum(u["paper_id"] == "P020" and u["tool_id"] == "webgestalt" for u in uses) == 1,
+            "Expected one P020 GSEA record and one WebGestalt provider record")
+
+
 def verify_p137_plot_review(manifest, retained, uses, sources):
     script = manifest.get("p137_plot_script")
     if edition_id(manifest) != "20261225-r15":
@@ -1124,6 +1148,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     verify_ordered_trajectories(manifest, retained, kept, citations, sources)
     verify_p051_density_review(manifest, retained)
     verify_p137_plot_review(manifest, retained, kept, sources)
+    verify_webgestalt_review(manifest, retained, kept)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -1152,7 +1177,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r15")
+    parser.add_argument("--edition", default="20261225-r16")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
