@@ -21,7 +21,7 @@ final class OmicsCatalogCli {
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
-                [--family TOOL_ID] [--search TEXT] [--status STATUS] [--edition VERSION | --release VERSION]
+                [--family TOOL_ID] [--method NAME] [--search TEXT] [--status STATUS] [--edition VERSION | --release VERSION]
                 [--snapshot ID | --catalog DIRECTORY]
               With no filters, export the whole bundled index. Combine filters to narrow results.
               --paper accepts a paper ID, DOI, PMID or PMCID. --tool matches a display name.
@@ -29,7 +29,12 @@ final class OmicsCatalogCli {
               --family accepts a shared implementation ID or an alias. It includes the primary
                 label and its related labels. See families.tsv for commands and scope limits.
                 Combine with --id for an exact label. See docs/literature/catalog-families.md.
-              --search finds a phrase in a title, author, tool name, ID or use description.
+              --method selects an exact reviewed method or alias such as OncodriveFML or susie.
+                Only the bundled 20261225-r16 has the reviewed method index. See methods.tsv
+                for paper evidence, supported commands and limits. The review is partial.
+                All other filters (including version) apply to the parent observation.
+              --search finds a phrase in a title, author, tool name, ID, use description or
+                reviewed method name or alias. A matching observation is counted once.
               --status matches a project status such as missing or native-subset-validated.
               --edition matches the whole primary or supplementary software version field.
               --release matches one complete release in either field, ignoring case.
@@ -49,7 +54,7 @@ final class OmicsCatalogCli {
     private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
     private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
     private static final String VERSION = "paper_id tool_id tool observation_row version evidence_type source_url";
-    private static final Set<String> OPTIONS = Set.of("paper","tool","id","family","search","status","edition","release",
+    private static final Set<String> OPTIONS = Set.of("paper","tool","id","family","method","search","status","edition","release",
             "snapshot","catalog","out");
     private static final Pattern RELEASE = Pattern.compile("(?:[vV]\\.?)?[0-9][A-Za-z0-9]*+(?:[._+-][A-Za-z0-9]++)*+");
     private static final Pattern SEPARATOR = Pattern.compile("[,;]|(?<=\\s)and(?=\\s)", Pattern.CASE_INSENSITIVE);
@@ -73,6 +78,9 @@ final class OmicsCatalogCli {
                 require(SNAPSHOTS.contains(opts.get("snapshot")),
                         "Choose --snapshot from " + String.join(", ",SNAPSHOTS));
             }
+            if (opts.containsKey("method"))
+                require(OmicsCatalogMethods.available(opts.get("catalog"), opts.getOrDefault("snapshot",DEFAULT_SNAPSHOT)),
+                        "--method requires the bundled " + OmicsCatalogMethods.SNAPSHOT + " index. Omit --catalog and select that snapshot");
             return VariantScoreAnalysis.execute("omics-catalog","search",opts,out,err,
                     (dir,m,w) -> search(opts,dir,m,w,out));
         } catch (IllegalArgumentException e) {
@@ -85,7 +93,7 @@ final class OmicsCatalogCli {
         if (!ok) throw new IllegalArgumentException(message);
     }
 
-    private static List<CSVRecord> read(Path source, String snapshot, String file, String fields, Map<String,Object> m)
+    static List<CSVRecord> read(Path source, String snapshot, String file, String fields, Map<String,Object> m)
             throws Exception {
         byte[] bytes;
         if (source == null) {
@@ -961,7 +969,7 @@ final class OmicsCatalogCli {
         return false;
     }
 
-    private static boolean select(Map<String,String> opts, CSVRecord p, CSVRecord u, CSVRecord t, CSVRecord v) {
+    private static boolean select(Map<String,String> opts, CSVRecord p, CSVRecord u, CSVRecord t, CSVRecord v, List<CSVRecord> methods) {
         String paper = opts.get("paper");
         if (paper != null && Stream.of("paper_id","doi","pmid","pmcid").map(p::get)
                 .noneMatch(paper::equalsIgnoreCase)) return false;
@@ -977,7 +985,7 @@ final class OmicsCatalogCli {
         if (release != null && !hasRelease(u.get("version"),release)
                 && (v == null || !hasRelease(v.get("version"),release))) return false;
         String text = opts.get("search");
-        return text == null || Stream.of(p.get("title"),p.get("authors"),p.get("paper_id"),u.get("tool"),
+        return text == null || OmicsCatalogMethods.contains(methods,text) || Stream.of(p.get("title"),p.get("authors"),p.get("paper_id"),u.get("tool"),
                 u.get("tool_id"),u.get("use_summary")).anyMatch(s -> s.toLowerCase(Locale.ROOT).contains(text));
     }
 
@@ -1012,19 +1020,29 @@ final class OmicsCatalogCli {
         var versions = validate(papers,tools,uses,read(source,snapshot,"version-evidence.tsv",VERSION,m));
         var counts = new HashMap<String,Counts>();
         var reviews = new HashMap<String,String>();
+        var methods = OmicsCatalogMethods.load(options.get("catalog"),snapshot,papers,uses,m);
         var found = new HashSet<String>();
         int selected = 0, cited = 0, differences = 0;
         String columns = "observation_row " + USE + " supplementary_version supplementary_type supplementary_url"
                 + " version_evidence project_status source_publication";
-        int routed = 0;
+        int routed = 0, methodRows = 0;
         try (var f = output(dir,"observations.tsv",columns.split(" "));
+             var details = methods.isEmpty() ? null : output(dir,"methods.tsv",OmicsCatalogMethods.COLUMNS.split(" "));
              var families = output(dir,"families.tsv",OmicsCatalogFamilies.COLUMNS.split(" "))) {
             for (int i = 1; i <= uses.size(); i++) {
                 var u = uses.get(i-1);
                 String tool = u.get("tool_id"), paper = u.get("paper_id");
                 var t = tools.get(tool);
                 var v = versions.get(i);
-                if (!select(opts,papers.get(paper),u,t,v)) continue;
+                var matches = OmicsCatalogMethods.select(methods.getOrDefault(i,List.of()), opts.get("method"));
+                if (opts.containsKey("method") && matches.isEmpty()) continue;
+                if (!select(opts,papers.get(paper),u,t,v,matches)) continue;
+                for (var match : matches) {
+                    details.printRecord((Object[])match.values());
+                    if (match.get("kind").equals("unresolved"))
+                        warnings.add("SKIP " + paper + " " + match.get("method") + ". " + match.get("limits"));
+                    methodRows++;
+                }
                 found.add(paper);
                 counts.computeIfAbsent(tool,k -> new Counts()).add(u);
                 var review = REVIEWED_SKIPS.get(tool);
@@ -1117,6 +1135,13 @@ final class OmicsCatalogCli {
         totals.put("supplementary_citations",cited);
         totals.put("different_versions",differences);
         totals.put("skip_labels",hold);
+        if (!methods.isEmpty()) {
+            m.put("reviewed_method_rows",methodRows);
+            if (opts.containsKey("method"))
+                warnings.add("Method coverage is partial. See methods.tsv for evidence and limits. "
+                        + "Tool versions and implementation status refer to the parent observation. "
+                        + "Confirm method-specific versions, inputs and runtime before use.");
+        }
         m.put("family_observations",routed);
         m.put("matched",totals);
         try (var f = output(dir,"summary.tsv","metric","value")) {
@@ -1124,6 +1149,9 @@ final class OmicsCatalogCli {
         }
         out.println(String.join(", ",count(found.size(),"paper"),count(counts.size(),"label"),
                 count(pairs,"paper-tool pair"),count(selected,"observation")) + ".");
+        if (methodRows > 0)
+            out.println("Check methods.tsv for " + count(methodRows,"reviewed method record")
+                    + " with study-specific guidance. No method counts as an additional tool label.");
         if (routed > 0)
             out.println("Check families.tsv for shared implementations, commands and limits for "
                     + count(routed,"observation") + ". Verify the study method and required runtime first.");

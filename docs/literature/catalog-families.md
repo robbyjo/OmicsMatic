@@ -1,5 +1,7 @@
 # Search papers by shared implementation
 
+[Search for a method within a paper](catalog-methods.md) with `--method` for reviewed components, statistical methods and functions. Use `--family` for related software labels.
+
 Select one exact paper label with `--id`. Select its related methods and primary implementation with `--family`. This option searches the commands available in OmicsMatic while preserving each paper's name for the software. The current [250-paper catalog](catalog-20261224-r2/README.md) contains **85 observations across 54 papers** marked `validated-family-alias`. The 23 related labels lead to 18 shared implementations.
 
 ```sh
