@@ -22,7 +22,7 @@ final class IntogenCli {
         Original commands use the pinned v2023 source. Both accept --timeout-seconds N.
         Ballot columns are METHOD, SYMBOL and RANK. Supply original ranks and weights.
         Exit 3 denotes an unavailable input or runtime; exit 2 denotes an invalid or failed analysis.
-        """ + IntogenNative.HELP + IntogenRoles.HELP;
+        """ + IntogenFit.HELP + IntogenNative.HELP + IntogenRoles.HELP;
 
     static Path file(Map<String,String> opts,String key) throws IOException {
         Path path=Path.of(FollowupSupport.required(opts,key)).toAbsolutePath().normalize();
@@ -33,6 +33,10 @@ final class IntogenCli {
     private static Set<String> options(String op) {
         var keys=new HashSet<String>(Set.of("out"));
         switch (op) {
+            case "fit" -> {
+                keys.addAll(IntogenTables.METHODS);
+                keys.addAll(Set.of("cgc","top","stouffer","refine-python","rng-seed","timeout-seconds"));
+            }
             case "export-source" -> { }
             case "run-original" -> keys.addAll(Set.of("input","datasets","containers","nextflow","profile","annotations","seed","singularity","timeout-seconds"));
             case "combine-original" -> {
@@ -100,6 +104,7 @@ final class IntogenCli {
                     manifest.put("scientific_input_sha256",hashes);
                     Map<String,Object> result=switch(op) {
                         case "export-source","run-original","combine-original","ballots-original","dndscv-original" -> new IntogenOriginal(opts,manifest,stage,work,products).run(op);
+                        case "fit" -> IntogenFit.run(opts,products,new IntogenOriginal(opts,manifest,stage,work,products));
                         case "stouffer" -> IntogenStouffer.run(opts,products);
                         case "roles" -> IntogenRoles.run(opts,products);
                         case "p111-selection" -> IntogenSelection.run(opts,products);

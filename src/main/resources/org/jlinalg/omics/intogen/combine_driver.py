@@ -17,6 +17,49 @@ def sha(path):
     return h.hexdigest()
 
 
+def refine(folder, details):
+    """Run the release refinement, retaining the first grid optimum when its guard fails."""
+    import numpy as np
+    from intogen_combination import grid_optimizer as go
+    from intogen_combination.config import METHODS
+    from intogen_combination.evaluation.enrichment import Evaluation_Enrichment
+
+    def rows(name):
+        with (folder / name).open(encoding="utf8", newline="") as stream:
+            return list(csv.DictReader(stream, delimiter="\t"))
+
+    grid, = rows("grid.tsv")
+    rejected = {r["METHOD"] for r in rows("method-qc.tsv") if r["EXCLUDED"] == "true"}
+    ranking = {}
+    for vote in rows("ballots.tsv"):
+        ranking.setdefault(vote["METHOD"], {})[vote["SYMBOL"]] = int(vote["RANK"])
+    for method in METHODS:
+        if method in rejected or method not in ranking:
+            ranking[method] = {}
+    evaluator = Evaluation_Enrichment(1.0)
+
+    def objective(w):
+        return -go.calculate_objective_function(ranking, evaluator, dict(zip(METHODS, w)))
+
+    start = np.array([float(grid[m]) for m in METHODS])
+    initial = objective(start)
+    if not np.isclose(initial, float(grid["Objective_Function"]), atol=1e-12, rtol=0):
+        raise ValueError("The release and Java grid objectives disagree. Check the census and ballots.")
+    # v2023 does not pass the rejected set to optimize_with_seed. It uses it at acceptance.
+    result = go.optimize_with_seed(objective, start)
+    if not np.isfinite(result.fun) or not np.isfinite(result.x).all():
+        raise ValueError("Nonfinite SciPy refinement")
+    valid = go.satisfy_constraints(result.x, low_quality=rejected)
+    use = result.fun <= initial and valid
+    selected = result.x if use else start
+    with (folder / "weights.tsv").open("x", encoding="utf8", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow([*METHODS, "Objective_Function"])
+        writer.writerow([*selected, result.fun if use else initial])
+    details.update(grid_objective=float(initial), candidate_objective=float(result.fun),
+                   passed_release_constraints=bool(valid), selected="refinement" if use else "grid")
+
+
 def main():
     mode, source, manifest, runtime, seed, *args = sys.argv[1:]
     if mode == "ballots":
@@ -62,6 +105,11 @@ def main():
     details = dict(python=sys.version, dependency_versions=version,
                    schulze_binary_sha256=sha(Path(schulze_strongest_path_cython.__file__)),
                    verified_source_files=len(json.loads(Path(manifest).read_text())))
+    if mode == "refine":
+        details["seed"] = int(seed)
+        refine(Path(args[0]), details)
+        Path(runtime).write_text(json.dumps(details, indent=2)+"\n")
+        return
     Path(runtime).write_text(json.dumps(details,indent=2)+"\n")
     original.cli.main(args=args,prog_name="intogen-combine",standalone_mode=False)
 

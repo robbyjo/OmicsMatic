@@ -1,5 +1,7 @@
 # IntOGen tumor driver-gene analysis
 
+[Fit weights and rank genes from seven result tables](FIT.md) with `intogen fit`. The Java grid runs locally. The optional refinement needs the original v2023 combination environment.
+
 Use `intogen lookup` to query published cohort driver calls. Use the scientific commands below to analyze a cohort or combine results from seven driver-discovery methods. The breast-cancer study P042 reports running v2023. The colorectal study P169 queried the 1 February 2020 driver resource. Selecting the right data release and deciding whether to fit a new cohort or query released results changes the scientific question. [Original v2023 software](https://github.com/bbglab/intogen-plus/tree/ac28bb1326985aa49103914ef3c6b8474e063d89) · [Breast-cancer study](https://doi.org/10.1038/s41586-025-09812-3) · [Colorectal study](https://doi.org/10.1038/s41588-024-01900-w)
 
 ## Query previously published calls

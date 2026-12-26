@@ -51,6 +51,31 @@ final class IntogenOriginal {
         return path;
     }
 
+    void refine(Set<String> census) throws Exception {
+        // The release reads both reference sets at import. Only pan-cancer membership
+        // participates in this stage. Do not require or infer tumour-specific negatives.
+        long seed=Long.parseLong(opts.getOrDefault("rng-seed","1"));
+        if (seed<0 || seed>4294967295L) throw new IOException("--rng-seed must be in 0..4294967295");
+        Path python=IntogenCli.file(opts,"refine-python");
+        IntogenSource.unpack(source);
+        IntogenSource.prepareCombination(source,work);
+        try (var writer=Files.newBufferedWriter(Files.createDirectory(work.resolve("cgc")).resolve("cancer_gene_census_parsed.tsv"))) {
+            writer.write("Gene Symbol\tcancer_type\n");
+            for (String symbol:new TreeSet<>(census)) FollowupSupport.row(writer,new String[]{symbol,""});
+        }
+        Files.createFile(Files.createDirectory(work.resolve("others")).resolve("negative_gene_set.tsv"));
+        env.put("PYTHONHASHSEED",Long.toString(seed));
+        env.put("INTOGEN_DATASETS",work.toString());
+        env.put("PYTHONDONTWRITEBYTECODE","1");
+        manifest.put("source_archive_sha256",IntogenSource.HASH);
+        manifest.put("python_sha256",FollowupSupport.hash(python));
+        invoke(List.of(python.toString(),work.resolve("combine_driver.py").toString(),"refine",
+                source.toString(),work.resolve("module-hashes.json").toString(),
+                products.resolve("refinement.json").toString(),Long.toString(seed),products.toString()),"refine");
+        var fitted=IntogenTables.weights(products.resolve("weights.tsv"));
+        for (double w:fitted) if (!Double.isFinite(w)) throw new IOException("Nonfinite refined method weight");
+    }
+
     private void combination(Path data) throws Exception {
         IntogenSource.prepareCombination(source,work);
         for (String relative : List.of("cgc/cancer_gene_census_parsed.tsv","others/negative_gene_set.tsv")) {
