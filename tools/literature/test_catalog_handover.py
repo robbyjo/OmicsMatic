@@ -1,9 +1,19 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Keep the dated public action list consistent with its source tables."""
 import csv
+import io
+import sys
+from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
 import unittest
 from collections import defaultdict
 from pathlib import Path
+
+
+if __package__:
+    from . import check_pending_evidence as checks
+else:
+    import check_pending_evidence as checks
 
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
@@ -16,6 +26,31 @@ def records(name):
 
 
 class CatalogHandoverTest(unittest.TestCase):
+    def test_offline_actions_skip_exclusions_and_preserve_versions(self):
+        with patch.object(checks.urllib.request, "urlopen", side_effect=AssertionError("Unexpected network")):
+            rows = {row[0]: row for row in checks.pending()}
+        self.assertEqual(17, len(rows))
+        self.assertNotIn("cellranger", rows)
+        self.assertIn("EditCo", rows["ice-analysis"][-1])
+        self.assertIn("v0.3.2", rows["review-longread-umi"][-1])
+        self.assertNotIn("v0.3.2", rows["review-medaka"][-1])
+        self.assertEqual(5, sum(bool(row[4]) for row in rows.values()))
+
+    def check_source_problem(self, code, message, **kwargs):
+        output, errors = io.StringIO(), io.StringIO()
+        with patch.object(checks.urllib.request, "urlopen", **kwargs), \
+                patch.object(sys, "argv", ["check_pending_evidence.py", "--fetch"]), \
+                redirect_stdout(output), redirect_stderr(errors):
+            self.assertEqual(code, checks.main())
+        self.assertEqual("", output.getvalue())
+        self.assertIn(message, errors.getvalue())
+
+    def test_changed_article_withholds_entire_report(self):
+        self.check_source_problem(2, "FAIL2", return_value=io.BytesIO(b"<article/>"))
+
+    def test_unavailable_article_skips_verification(self):
+        self.check_source_problem(3, "SKIP3", side_effect=OSError("offline"))
+
     def test_search_links_and_counts(self):
         text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
         for name in ("README.md", "tool-uses.tsv", "implementation-status.tsv"):

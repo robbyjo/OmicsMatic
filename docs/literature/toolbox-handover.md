@@ -488,6 +488,10 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 Use the [catalog search](catalog-20261225-r16/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
+**Source review updated 26 December 2026.** [Five attributions from four papers](pending-source-review.json) distinguish the software named by each study from the evidence still needed for validation. The review leaves all execution statuses in place. For P054 the [public release](https://github.com/SorenKarst/longread_umi/releases/tag/v0.3.2) establishes the base version only.
+
+From the repository root, run `python tools/literature/check_pending_evidence.py` to list all 17 outstanding actions as TSV. Add `--fetch` to check the four public article snapshots against their recorded SHA-256 digests, DOIs and paragraph anchors in memory. Paragraph hashes cover the UTF-8 text of each XML paragraph with inline nodes joined in document order and outer whitespace removed. The [checker](../../tools/literature/check_pending_evidence.py) performs no study analysis. An unavailable input returns SKIP3. A mismatch returns FAIL2 and withholds the list.
+
 ### Missing implementations
 
 | Tool | Papers | Action |
@@ -499,21 +503,21 @@ Use the [catalog search](catalog-20261225-r16/README.md) to narrow the list to a
 | CancerVision | P042 | Obtain the study's execution configuration and authorized comparison data before claiming pipeline agreement. Review existing calls with [copy-number timing](cna-timing.md) or [MATH](math-score.md) where applicable. |
 | CyTOF software | P040 | Acquisition requires the original instrument and software. Use the [MCD guide](mcd.md) only for existing image files. |
 | ZEN | R053 | Image acquisition requires compatible microscopy equipment and licensed software. Seek the authors' measurement definitions and validation images. The [MR results](mr-replication.md) cover a separate analysis. |
-| DeepSTARR | P138 | Leave the analysis skipped. A citation alone cannot establish agreement with the authors' reported results. |
-| ICE Analysis | P011 | Leave the analysis skipped. Confirm the exact software identity and whether a published results report is available for review. |
+| DeepSTARR | P138 | [Study-specific adaptation of the DeepSTARR architecture](https://pmc.ncbi.nlm.nih.gov/articles/PMC13553301/#Par24). Skip the analysis. Require independent evidence for the study’s adapted model before treating a public implementation as equivalent. |
+| ICE Analysis | P011 | [EditCo ICE CRISPR Analysis v3.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645644/#Par35). Skip execution. Check a matching study report and the reported software version before comparing results. |
 
 ### Operations awaiting review
 
 | Tool | Papers | Action |
 | --- | --- | --- |
 | Churchill | R006 | Obtain the original configuration and authorized reference calls before comparing the workflow. [Recurrence](aml-recurrence.md) and [matched-site checks](gatk-hets.md) cover downstream summaries. |
-| Velsera Seven Bridges | R047 | Hosted execution requires a permitted deployment, app revisions, data access and approval of charges. Use the [offline concordance checks](sevenbridges-nrd.md) for existing reports. |
-| Seven Bridges RHEO | R047 | Confirm the account, authorized automation package and costs before any live run. [Local client checks](sevenbridges-rheo.md) cover requests only. |
+| Velsera Seven Bridges | R047 | Hosted execution requires a permitted deployment, app revisions, data access and approval of charges. Use [task file checks](sevenbridges-outputs.md) for full task exports and [offline concordance checks](sevenbridges-nrd.md) for existing reports. |
+| Seven Bridges RHEO | R047 | Confirm the account, authorized automation package and costs before any live run. Use [local checks](sevenbridges-rheo.md) and [review exported run details](sevenbridges-rheo/report.md) before using any results. |
 | NIS-Elements Basic Research | R046 | Verify instrument access and software eligibility with the imaging facility. Offline summaries cannot verify microscope acquisition. |
 | Rerio | P110 | Keep the original analysis pending until the reported model and authorized historical runtime are available for validation. A different basecaller cannot establish equivalence. |
-| AlphaFold 3 | R042 | Require an authorized evaluation and evidence for the specific reported operation. Existing structure lookups do not validate predictions. |
-| longread_umi | P054 | Keep this label pending until the software release and its role in the published study can be verified. |
-| medaka | P054 | Keep this label pending until its release and the reported operation have been reviewed separately from other tools in the paper. |
+| AlphaFold 3 | R042 | [AlphaFold 3 via AlphaFold Server](https://pmc.ncbi.nlm.nih.gov/articles/PMC13391353/#Par39). Keep execution pending. Require authorized study-specific evaluation. A database lookup cannot validate the server results. |
+| longread_umi | P054 | [Study-modified longread_umi v0.3.2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/#Par54). Keep the analysis pending. Establish the exact study revision and its provenance. A public base release alone cannot verify the changes. |
+| medaka | P054 | [medaka model named, software version unspecified in this passage](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/#Par54). Keep this review separate. Verify the software build from the authors’ environment record. A model identifier does not identify the software release. |
 
 ### Excluded by request
 
