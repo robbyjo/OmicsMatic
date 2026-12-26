@@ -1,5 +1,7 @@
 # METAL summary-statistic meta-analysis in Java
 
+[Pool signed Z scores and keep normalized forward alleles](metal-inputs.md) with `--statistic z` and `--alleles forward`. See the P077 indel checks and the unresolved P199 weights.
+
 [Pool deletion and duplication tests by gene](metal-cnv.md) with `metal-native --cnv p114`. Check the P114 summary files and the two permutation threshold calculations separately.
 
 [Run batch METAL analyses and compare cohort exclusions](metal-sensitivity.md) with `metal-native --cohorts`. Use `--exclusions` to omit named cohorts or `--leave-one-out true` to assess each cohort in turn. Check the input roster for shared participants before interpreting changes.
@@ -57,7 +59,7 @@ The effect for M1 in the second study changes sign after allele alignment. The p
 | Weighting | Inverse variance after input genomic control | Sum of signed Z scores weighted by √N, divided by √ΣN |
 
 - Align marker IDs, genome build, units, study definitions and tested alleles before pooling. Do all study-specific QC and sample exclusions upstream. Different capitalization of the same marker is rejected.
-- For variants provide two distinct single-base alleles and `+` or `-` in STRAND. Supply effect-allele frequency in [0,1] for every row or use `-` throughout. Check palindromic markers against a trusted allele map.
+- By default, for variants provide two distinct single-base alleles and `+` or `-` in STRAND. Supply effect-allele frequency in [0,1] for every row or use `-` throughout. Check palindromic markers against a trusted allele map.
 - For gene-level results use `-` in both allele columns and FREQ, and `+` for STRAND. Keep genes and allelic variants in separate runs.
 - An unused column still needs its hyphen. The command rejects nonfinite numbers, impossible weights, missing fields, duplicate markers and incompatible alleles. A rounded P of zero needs the original probability.
 - Input order determines the columns of Direction. Each marker appears once in first-seen order. Compare tables by key. The original program's hash-table output order is different.
@@ -93,7 +95,7 @@ python3 -B tools/literature/metal_native/check_overlap.py --java /path/to/java -
 python3 -B tools/literature/metal_native/check_p077.py --workbook 41588_2025_2397_MOESM4_ESM.xlsx --report p077.json
 ```
 
-The first check runs the Java command against archived original METAL results. The second independently checks arithmetic for all 92 distinct `as_metal` loci in Supplementary Table 4. It calculates Z from the published effect and standard error and compares Z² and the two-sided normal P with the supplied values. All 92 remain below 5 × 10⁻⁸. The largest absolute change on the log₁₀(P) scale is 0.01709 at rs77028842. Retain both values. Two insertions or deletions (rs10631913 and rs1555565049) are covered by the arithmetic check. The native allele alignment accepts single bases only. The workbook does not supply the four full pre-pooling tables needed to reproduce the historical overlap fit.
+The first check runs the Java command against archived original METAL results. The second independently checks arithmetic for all 92 distinct `as_metal` loci in Supplementary Table 4. It calculates Z from the published effect and standard error and compares Z² and the two-sided normal P with the supplied values. All 92 remain below 5 × 10⁻⁸. The largest absolute change on the log₁₀(P) scale is 0.01709 at rs77028842. Retain both values. Two insertions or deletions (rs10631913 and rs1555565049) are covered by the arithmetic check. The default alignment accepts single bases. The [forward-allele check](metal-inputs.md#evidence-and-limits) retains both indels in Java. The workbook does not supply the four full pre-pooling tables needed to reproduce the historical overlap fit.
 
 ## Genomic control
 

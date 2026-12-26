@@ -27,9 +27,7 @@ final class MetalInfluence {
         }
 
         String allele(int index) {
-            if (alleles.isEmpty()) return NA;
-            char base = alleles.charAt(index);
-            return String.valueOf(complement ? other(base) : base);
+            return MetalInputMode.allele(alleles,complement,index);
         }
     }
 

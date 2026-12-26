@@ -187,7 +187,8 @@ final class MetalPooling {
                 logP = Math.log(significant(Math.pow(10,lp),4));
             } else {
                 double exponent = Math.floor(lp);
-                if (exponent < -999) throw new IOException("Printed P outside the supported METAL tail for " + id);
+                if (exponent < -999) throw new IOException("Printed P outside the supported METAL tail for " + id
+                        + ". Omit --post-gc to retain primary log10P");
                 double mantissa = rounded(Math.pow(10,lp-exponent),2);
                 logP = Math.log(mantissa)+exponent*LN10;
             }
@@ -199,12 +200,8 @@ final class MetalPooling {
         boolean outsideRange() { return min<=max && reportedFrequency()<min-1e-14; }
 
         boolean write(TableWriter out, boolean stderr, boolean primary, boolean overlap) throws IOException {
-            String a1 = NA, a2 = NA;
-            if (!alleles.isEmpty()) {
-                char first = alleles.charAt(0), second = alleles.charAt(1);
-                a1 = String.valueOf(complement ? other(first) : first);
-                a2 = String.valueOf(complement ? other(second) : second);
-            }
+            String a1 = MetalInputMode.allele(alleles,complement,0);
+            String a2 = MetalInputMode.allele(alleles,complement,1);
             int df = count-1;
             // Center independent weighted residuals at the adjusted mean without losing
             // the unadjusted moments used when the next study arrives.

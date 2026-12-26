@@ -12,7 +12,7 @@ final class MetalFrequencyMap {
     private final int study;
     int matched;
 
-    MetalFrequencyMap(Map<String,String> options, int studies) throws IOException {
+    MetalFrequencyMap(Map<String,String> options, int studies, MetalInputMode mode) throws IOException {
         study = PhmTables.positive(FollowupSupport.required(options,"frequency-study"),"frequency-study");
         if (study>studies) throw new IOException("Frequency study index exceeds the number of inputs");
         pin = PhmTables.input(options,"frequency-map");
@@ -25,7 +25,7 @@ final class MetalFrequencyMap {
                 String[] r = text.split("\t",-1);
                 if (r.length!=5 || r[0].isBlank() || r[0].chars().anyMatch(c -> Character.isWhitespace(c) || Character.isISOControl(c)))
                     throw new IOException("Invalid frequency record at line " + line);
-                var orientation = MetalNative.orientation(r[1],r[2],r[4]);
+                var orientation = mode.orientation(r[1],r[2],r[4]);
                 double f = MetalNative.decimal(r[3],"reference frequency");
                 if (f<0 || f>1) throw new IOException("Reference frequency outside [0,1] for " + r[0]);
                 var entry = new Entry(orientation.alleles(),orientation.swap() ? 1-f : f);

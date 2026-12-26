@@ -1,0 +1,363 @@
+{
+  "method": "METAL sample-size pooling from signed Z and literal forward DNA in sample-size and inverse-variance fits",
+  "studies": [
+    "P077",
+    "P199"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P077",
+      "tool_id": "metal",
+      "tool": "METAL",
+      "version": "v2020-05-05",
+      "use_summary": "Combine aortic-stenosis GWAS using effective-sample-size weighting and overlap correction; supply ALFA European frequencies where one study lacks them.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / METAL aortic stenosis GWAS meta-analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12807864/"
+    },
+    {
+      "paper_id": "P199",
+      "tool_id": "metal",
+      "tool": "METAL",
+      "version": "",
+      "use_summary": "Combine biobank GWAS summary statistics after common-variant, imputation and allele QC; the source describes marginal Z scores as inputs.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Material and methods / Real data applications",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12739644/"
+    }
+  ],
+  "tests_per_package": 1428,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "7c63f98e297a08de6b2a1dfc709765c6d0c772883982449ce447bb029e05e319",
+    "public": "a3617406a7cdca69aa92ed56733a19e095fd3a6b15d23ece7bcd39aba8125ccc"
+  },
+  "reference_checks": {
+    "controls": "One aggregate input for P077 in each mode. Independent calculations for two synthetic cohorts with and without genomic control. Default modes tested against archived METAL results and R.",
+    "scripts": {
+      "tools/literature/metal_native/check_p077.py": "2eeb36f5c7aa5b58b0ffa8a70d734887f2fd3c344b392de74c6ecd9d2022de7e",
+      "tools/literature/metal_native/check_input_modes.py": "d0067e38ae3bb3de52ff8b58dffbccfbde3b4d42d23a785a6ed6f2313aae5e99",
+      "src/main/java/org/jlinalg/cli/MetalInputMode.java": "ece0d7748d56ff8114f5ef1d43456c8113b96b4f5a8a437dae56f905773d9eca",
+      "src/main/java/org/jlinalg/cli/MetalNative.java": "512e6d7216e5f555ea47f4e64a6d9fc87cdd53c9c16a5c9796606e1e50d17797",
+      "src/main/java/org/jlinalg/cli/MetalPooling.java": "8d0c186f71ccd53ae917e7d8ec98002ed5bfee4b12d2dc7f3c9e42351cedebaf",
+      "src/main/java/org/jlinalg/cli/MetalFrequencyMap.java": "7d1ccb1c664949e755f12e44cf07320b078cad6c09a195b16c3e24b0bc8349e4",
+      "src/main/java/org/jlinalg/cli/MetalSensitivity.java": "2e89f4e50b60feaba44dcd03e35e0b195d3fc31d06ef4f7cc2a687a34e81b2d0",
+      "src/main/java/org/jlinalg/cli/MetalInfluence.java": "35f8f41d553326a9f6a151bab994ef95eb02681ea5b2e782674ebf014bdcd57f",
+      "src/test/java/org/jlinalg/cli/MetalInputModesTest.java": "70fec7e193f019eca6030d535d57ddb64d65cbcc1730e823e890e2b2f8d1bf36",
+      "tools/literature/metal_native/check.py": "80648e5e0d191c5bbe93e207aaa11973dfc2eb9e097064e4aeb70070aa580b81",
+      "tools/literature/metal_native/check_overlap.py": "11313364f14dc2c031b8be7d5ce02a67715210b43d0149110dd01ef10e6c6e10",
+      "tools/literature/metal_sensitivity/verify.py": "11b0a11fd90768d514ef578e40f21e325ed0c321079caafa1ed869e04a0bfed1"
+    },
+    "articles": {
+      "P077": {
+        "article": {
+          "paper_id": "P077",
+          "pmcid": "PMC12807864",
+          "doi": "10.1038/s41588-025-02397-7",
+          "pmid": "41419685",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807864.1/PMC12807864.1.xml",
+          "bytes": 181159,
+          "md5": "ad3f49c3e6198fd42ddf401768d70122",
+          "sha256": "68ca7d0b77d5a1c671107d21528f81ce2fa1d49019ad2df6ff6cf287767d34b7",
+          "paragraphs": 77,
+          "verified": true
+        },
+        "versions": {
+          "PMC12807864.1": {
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807864.1/PMC12807864.1.xml",
+            "sha256": "68ca7d0b77d5a1c671107d21528f81ce2fa1d49019ad2df6ff6cf287767d34b7",
+            "bytes": 181159,
+            "paragraphs": 77,
+            "evidence_paragraphs": {
+              "10": "969d823c17725e393279bbead36d10bbb527730d6f79202969b0be07f32b6ab0",
+              "16": "f6dd977a474def9744b800a378a141a22d25a2662a744041516e6e154b983c5e",
+              "31": "cd081b2537cb89233e42943ea8ba60c840ec9dd6698fc57b6fa931ae53614930",
+              "32": "a0c6870801618003654976ae7aee70e9eca4cb52945fabacaa8101ab4a8e7c03",
+              "49": "17f7e0249b91867cc9e8e0a6530a9a82ba7b29c85528161afb22f34a3f9c1333",
+              "59": "5e9eba85a84ac77453dc76c2fe64c7b7f9f6ddeeb31784ebb8cd230109866221"
+            }
+          }
+        },
+        "verified_pmc_record": true,
+        "scope": "Check cohort order, effective sample sizes, the ALFA European map, overlap bins and the MVP-only downstream filter."
+      },
+      "P199": {
+        "article": {
+          "paper_id": "P199",
+          "pmcid": "PMC12739644",
+          "doi": "10.1016/j.ajhg.2025.10.001",
+          "pmid": "41135515",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12739644.1/PMC12739644.1.xml",
+          "bytes": 194070,
+          "md5": "4c056289e4f50795b5fef1a69ad890fb",
+          "sha256": "246876b2afdcb25f00f8a04f00fb57eeb5d472e9cba76fec608709f9535beac7",
+          "paragraphs": 54,
+          "verified": true
+        },
+        "versions": {
+          "PMC12739644.1": {
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12739644.1/PMC12739644.1.xml",
+            "sha256": "246876b2afdcb25f00f8a04f00fb57eeb5d472e9cba76fec608709f9535beac7",
+            "bytes": 194070,
+            "paragraphs": 54,
+            "evidence_paragraphs": {
+              "27": "b8767c22b65a00f743ea077296ead36f86d356057286ce16b138b399f7237efa"
+            }
+          },
+          "PMC12739644.2": {
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12739644.2/PMC12739644.2.xml",
+            "sha256": "313f23ca19b05a369368046ad9f3f7225344faea3d529e7f3b356f9a6dd809f3",
+            "bytes": 180242,
+            "paragraphs": 73,
+            "evidence_paragraphs": {
+              "25": "b8767c22b65a00f743ea077296ead36f86d356057286ce16b138b399f7237efa"
+            }
+          }
+        },
+        "verified_pmc_record": true,
+        "scope": "Marginal Z alone does not define the required weights. Verify study inputs."
+      }
+    },
+    "runtime": "Java 21 targeting 17, Python 3.11+ standard library and base R for legacy refits",
+    "sources": {
+      "workbook": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807864.1/41588_2025_2397_MOESM4_ESM.xlsx",
+        "sha256": "39e20abc93cea66a99cf2eab548179f02d5dddb81aa68fda3cf8111b03785a3e",
+        "bytes": 9958428
+      },
+      "upstream": {
+        "url": "https://raw.githubusercontent.com/statgen/METAL/e2253cc3901df8403a331bd725d4d9fe1edfb19f/metal/Main.cpp",
+        "bytes": 80105,
+        "sha256": "b70c0c20c8558ec7f17837e8cad8ebaf53fc19d59b72ecf714b34abe26d714cd"
+      }
+    },
+    "p199_sources": {
+      "tutorial": {
+        "url": "https://raw.githubusercontent.com/borangao/Logica_Analysis/88455b3f7f15e86f26e5972267779f38ad3d5065/analysis/QC_Pipeline.Rmd",
+        "sha256": "ab06cc56c5923d18e8165cb6d399431f8096743ccfe23104ab47d78bc65bef6f",
+        "bytes": 6758
+      },
+      "supplement": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12739644.2/mmc1.pdf",
+        "sha256": "06ebc4d3e78d61073dfc10802044916244ef2b0fd070a7f8f32735461bcba91c",
+        "bytes": 8729568,
+        "page": 39,
+        "table": "S2",
+        "PLT": 361194,
+        "WBC": 361194,
+        "LDL": 237613
+      },
+      "body_maximum": 330318,
+      "body_paragraphs": [
+        47
+      ]
+    },
+    "legacy": {
+      "historical_binary": "dc07f5b3718845c0e177a5bcd7c0f46f94b9a39b3f082e9f458fb2a8b7695a98",
+      "archive": "88e149b2db83732bf2ae65a34c08840b295eaf5bbf627440fac748dc81123c23",
+      "primary_rows": 4033,
+      "post_gc_rows": 12,
+      "overlap_rows": 4000,
+      "overlap_post_gc_rows": 2000,
+      "heterogeneity_differences": [
+        {
+          "absolute_error": 5.0003496542494474e-05,
+          "allowed_error": 5.0000000000111025e-05,
+          "case": "automatic-gc-samplesize",
+          "column": "logHetP",
+          "historical_log10_het_p": -0.5471499993306149,
+          "historical_printed": "-0.5471",
+          "independent_log10_het_p": -0.5471500034965426,
+          "independent_q": 1.1493087498053156,
+          "java": -0.5471500034965425,
+          "java_printed": "-0.5472",
+          "marker": "G845",
+          "original": "-0.5471",
+          "stage": "primary"
+        }
+      ],
+      "rho": {
+        "overlap": {
+          "absolute_error": 3.349436533683914e-09,
+          "delta": -3.349436533683914e-09,
+          "java": 0.16584998155056346,
+          "matches_printed_precision": false,
+          "optimizer_tolerance": 1e-06,
+          "original": "0.1658499849",
+          "print_tolerance": 5.000002775557562e-11
+        },
+        "overlap-post-gc": {
+          "absolute_error": 3.349436533683914e-09,
+          "delta": -3.349436533683914e-09,
+          "java": 0.16584998155056346,
+          "matches_printed_precision": false,
+          "optimizer_tolerance": 1e-06,
+          "original": "0.1658499849",
+          "print_tolerance": 5.000002775557562e-11
+        }
+      },
+      "restricted_refits": 15,
+      "independent_base_R": {
+        "stderr": {
+          "fits": 12,
+          "primary_rows": 1130,
+          "numeric_fields": 12990,
+          "omitted_only": 10,
+          "sign_changes": 136,
+          "max_abs": {
+            "Effect": 5.273559366969494e-16,
+            "StdErr": 3.7470027081099033e-16,
+            "Freq1": 5.551115123125783e-16,
+            "Zscore": 6.217248937900877e-15,
+            "log10P": 6.661338147750939e-15,
+            "HetChiSq": 5.684341886080802e-14,
+            "HetDf": 0,
+            "HetISq": 7.460698725481052e-14,
+            "DeclaredN": 0,
+            "delta_z": 9.769962616701378e-15,
+            "delta_effect": 9.71445146547012e-16,
+            "delta_log10P": 1.0658141036401503e-14
+          }
+        },
+        "samplesize": {
+          "fits": 12,
+          "primary_rows": 1130,
+          "numeric_fields": 9790,
+          "omitted_only": 10,
+          "sign_changes": 138,
+          "max_abs": {
+            "Freq1": 5.551115123125783e-16,
+            "Zscore": 6.217248937900877e-15,
+            "log10P": 6.661338147750939e-15,
+            "HetChiSq": 6.039613253960852e-14,
+            "HetDf": 0,
+            "HetISq": 1.1013412404281553e-13,
+            "DeclaredN": 0,
+            "delta_z": 1.0658141036401503e-14,
+            "delta_log10P": 9.769962616701378e-15
+          }
+        }
+      },
+      "negative_controls": {
+        "missing-later": 3,
+        "unknown": 2,
+        "empty": 2,
+        "missing-map": 3
+      }
+    },
+    "warnings": [
+      "Check normalized biallelic forward DNA, common build and supplied weights. Direct Z is a Java input option.",
+      "P077 uses published aggregate results with artificial N=1. Retain the original P values. No historical overlap fit was reproduced.",
+      "P199 Table S2 PLT and WBC sample totals exceed the East Asian maximum in the article. No per-cohort weights or METAL commands were inferred.",
+      "The default comparisons preserve one heterogeneity rounding difference and overlap correlations that agree within optimization tolerance only.",
+      "R warned about unsupported C.UTF-8 locale categories on Windows. The 24 reference fits completed and passed numeric checks."
+    ]
+  },
+  "verifier_sha256": "d0067e38ae3bb3de52ff8b58dffbccfbde3b4d42d23a785a6ed6f2313aae5e99",
+  "matched_between_packages": true,
+  "matching_tsv_files": 13,
+  "comparisons": {
+    "controls": {
+      "synthetic": {
+        "coverage": {
+          "both": 111,
+          "counts_only": 14,
+          "n_only": 20
+        },
+        "extreme_log10_p": -441.47464958161316,
+        "gc": "off",
+        "maximum_absolute_errors": {
+          "DeclaredN": 2.2737367544323206e-13,
+          "Freq1": 2.220446049250313e-16,
+          "FreqSE": 1.1102230246251565e-16,
+          "HetChiSq": 7.105427357601002e-15,
+          "HetDf": 0.0,
+          "HetISq": 7.105427357601002e-14,
+          "MaxFreq": 0.0,
+          "MinFreq": 0.0,
+          "Weight": 2.2737367544323206e-13,
+          "Zscore": 1.817990202823694e-15,
+          "log10HetP": 3.552713678800501e-15,
+          "log10P": 5.684341886080802e-14
+        },
+        "rows": 145
+      },
+      "synthetic-gc": {
+        "coverage": {
+          "both": 111,
+          "counts_only": 14,
+          "n_only": 20
+        },
+        "extreme_log10_p": -307.0357070789807,
+        "gc": [
+          1.44,
+          2.25
+        ],
+        "maximum_absolute_errors": {
+          "DeclaredN": 2.2737367544323206e-13,
+          "Freq1": 2.220446049250313e-16,
+          "FreqSE": 1.1102230246251565e-16,
+          "HetChiSq": 7.105427357601002e-15,
+          "HetDf": 0.0,
+          "HetISq": 4.263256414560601e-14,
+          "MaxFreq": 0.0,
+          "MinFreq": 0.0,
+          "Weight": 2.2737367544323206e-13,
+          "Zscore": 7.105427357601002e-15,
+          "log10HetP": 3.552713678800501e-15,
+          "log10P": 1.7053025658242404e-13
+        },
+        "rows": 145
+      }
+    },
+    "p077": {
+      "indels": {
+        "rs10631913": [
+          "G",
+          "GAC"
+        ],
+        "rs1555565049": [
+          "T",
+          "TA"
+        ]
+      },
+      "largest_abs_delta_log10_p": 0.017090420541709506,
+      "largest_abs_delta_log10_p_marker": "rs77028842",
+      "maximum_absolute_errors": {
+        "signed_z": {
+          "DeclaredN": 0.0,
+          "HetDf": 0.0,
+          "Weight": 0.0,
+          "Zscore": 0.0,
+          "log10P": 2.842170943040401e-14
+        },
+        "stderr": {
+          "DeclaredN": 0.0,
+          "Effect": 0.0,
+          "HetDf": 0.0,
+          "StdErr": 1.734723475976807e-18,
+          "Zscore": 3.552713678800501e-15,
+          "log10P": 5.684341886080802e-14
+        }
+      },
+      "recalculated_significant": 92,
+      "reported_significant": 92,
+      "rows": 92,
+      "scope": "One aggregate file per mode with synthetic N=1. No participant counts or cohort fit inferred.",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807864.1/41588_2025_2397_MOESM4_ESM.xlsx",
+      "swaps": 50,
+      "threshold_changes": [],
+      "workbook_sha256": "39e20abc93cea66a99cf2eab548179f02d5dddb81aa68fda3cf8111b03785a3e"
+    },
+    "p199": "Synthetic signed-Z controls only. Historical weighting and cohort inputs are unknown.",
+    "threshold": 5e-08,
+    "tolerance": 5e-11
+  },
+  "scope": "Aggregate arithmetic, input handling and independent synthetic checks. Neither historical cohort analysis was rerun."
+}

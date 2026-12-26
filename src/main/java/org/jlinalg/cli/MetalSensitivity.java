@@ -14,6 +14,7 @@ final class MetalSensitivity {
 
     static final String HELP = """
             metal-native --scheme stderr|samplesize --cohorts FILE --out NEW
+              [--statistic z] [--alleles forward]
               [--leave-one-out true | --exclusions FILE] [--gc off|auto|LAMBDA] [--post-gc MODE]
               [--overlap on --z-cutoff 1] [--frequency-map FILE --frequency-cohort NAME]
               [--singleton-cohort NAME]
@@ -24,7 +25,7 @@ final class MetalSensitivity {
               See docs/literature/metal-sensitivity.md for examples and comparison limits.
 
             """;
-    static final Set<String> OPTIONS = Set.of("scheme","cohorts","exclusions","leave-one-out",
+    static final Set<String> OPTIONS = Set.of("scheme","statistic","alleles","cohorts","exclusions","leave-one-out",
             "gc","post-gc","overlap","z-cutoff","frequency-map","frequency-cohort","singleton-cohort","out");
 
     private record Study(String name, Path file, String gc) {}
@@ -133,6 +134,8 @@ final class MetalSensitivity {
         for (var input : hashes.entrySet())
             if (!FollowupSupport.hash(Path.of(input.getKey())).equals(input.getValue()))
                 throw new IOException("File changed during batch. Restore " + input.getKey());
+        if (opts.containsKey("statistic")) manifest.put("input_statistic","signed_z");
+        if (opts.containsKey("alleles")) manifest.put("allele_mode","forward");
         manifest.put("batch_inputs_sha256",hashes);
         manifest.put("analysis_count",analysisNumber);
         manifest.put("restricted_fits",panelCount);
@@ -150,7 +153,7 @@ final class MetalSensitivity {
             var selected = group.studies.values().stream().filter(s -> !excluded.contains(s.name)).toList();
             var options = new LinkedHashMap<String,String>();
             options.put("scheme",required(opts,"scheme"));
-            for (String name : List.of("overlap","z-cutoff","post-gc"))
+            for (String name : List.of("overlap","z-cutoff","post-gc","statistic","alleles"))
                 if (opts.containsKey(name)) options.put(name,opts.get(name));
             if (selected.size() == 1 && baseline != null && "on".equalsIgnoreCase(options.get("overlap"))) {
                 options.remove("overlap");

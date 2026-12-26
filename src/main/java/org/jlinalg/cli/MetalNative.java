@@ -25,6 +25,8 @@ public final class MetalNative {
               For supplied cohort differences use --differences TSV with no STRATUM column instead.
               Inspect contrasts.tsv, cohorts.tsv and WARNINGS.md. See docs/literature/metal-contrast.md.
             metal-native --scheme stderr|samplesize --inputs FILE [FILE ...] --out NEW
+              --statistic z   SAMPLESIZE TSV header MARKER ALLELE1 ALLELE2 Z N FREQ STRAND
+              --alleles forward   Normalized A/C/G/T strings, STRAND=+, no complementation
               --gc off|auto|LAMBDA[,LAMBDA...]   Input GC, one value for all or one per study
               --post-gc off|auto|LAMBDA          Second pass on METAL-rounded results
               --overlap on --z-cutoff 1           Sequential sample-size correction (default off)
@@ -50,7 +52,7 @@ public final class MetalNative {
             """;
     static final String INPUT = "MARKER\tALLELE1\tALLELE2\tEFFECT\tPVALUE\tN\tSTDERR\tFREQ\tSTRAND";
     private static final Pattern NUMBER = Pattern.compile("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[Ee][+-]?[0-9]+)?");
-    private static final Set<String> FLAGS = Set.of("scheme","gc","post-gc","out",
+    private static final Set<String> FLAGS = Set.of("scheme","gc","post-gc","out","statistic","alleles",
             "overlap","z-cutoff","frequency-map","frequency-study","exclude-singletons-from",
             "qc-profile","qc-table","total-n","major-studies","qc-summary");
 
@@ -100,6 +102,8 @@ public final class MetalNative {
             }
             var opts = FollowupSupport.options(options.toArray(String[]::new),FLAGS);
             if (opts.containsKey("qc-summary")) {
+                if (opts.containsKey("statistic") || opts.containsKey("alleles"))
+                    throw new IllegalArgumentException("Input modes do not apply to --qc-summary");
                 if (!inputs.isEmpty()) throw new IllegalArgumentException("Choose --inputs or --qc-summary");
                 return VariantScoreAnalysis.execute("metal-native","qc-summary",opts,out,err,
                         (dir,manifest,warnings) -> MetalQcTable.audit(opts,dir,manifest,warnings));
@@ -149,6 +153,7 @@ public final class MetalNative {
 
     static final class Job {
         final boolean stderr;
+        final MetalInputMode mode;
         final String[] gc;
         final String post;
         final List<Impute5Original.Pin> studies = new ArrayList<>();
@@ -168,6 +173,7 @@ public final class MetalNative {
                 case "samplesize" -> false;
                 default -> throw new IOException("Choose --scheme stderr or samplesize");
             };
+            mode = MetalInputMode.of(opts,stderr);
             overlap = switch (opts.getOrDefault("overlap","off").toLowerCase(Locale.ROOT)) {
                 case "on" -> true;
                 case "off" -> false;
@@ -181,7 +187,7 @@ public final class MetalNative {
                     ? PhmTables.positive(opts.get("exclude-singletons-from"),"exclude-singletons-from") : 0;
             if (exclude>count) throw new IOException("Singleton exclusion study index exceeds the input count");
             reference = opts.containsKey("frequency-map") || opts.containsKey("frequency-study")
-                    ? new MetalFrequencyMap(opts,count) : null;
+                    ? new MetalFrequencyMap(opts,count,mode) : null;
             gc = opts.getOrDefault("gc","off").toLowerCase(Locale.ROOT).split(",",-1);
             if (gc.length!=1 && gc.length!=count) throw new IOException("Use one --gc value or one per input study");
             post = opts.getOrDefault("post-gc","off").toLowerCase(Locale.ROOT);
@@ -196,7 +202,12 @@ public final class MetalNative {
 
         Row parse(String line, int index, boolean counts, boolean submitting) throws IOException {
             String[] r = line.split("\t",-1);
-            if (counts) {
+            if (mode.signedZ()) {
+                if (r.length!=(counts ? 8 : 7))
+                    throw new IOException("Expected Z, N (or CASES and CONTROLS), FREQ and STRAND after alleles");
+                String n = counts ? Double.toString(effective(r[4],r[5])) : r[4];
+                r = new String[]{r[0],r[1],r[2],r[3],"-",n,"-",r[r.length-2],r[r.length-1]};
+            } else if (counts) {
                 if (r.length!=10) throw new IOException("Expected ten tab-separated fields including CASES and CONTROLS");
                 r[5] = Double.toString(effective(r[5],r[6]));
                 System.arraycopy(r,7,r,6,3);
@@ -206,6 +217,7 @@ public final class MetalNative {
             if (r[0].isBlank() || r[0].chars().anyMatch(c -> Character.isWhitespace(c) || Character.isISOControl(c)))
                 throw new IOException("Supply a nonempty marker ID without whitespace");
             boolean dna = !r[1].equals("-") || !r[2].equals("-");
+            if (!dna && mode.forward()) throw new IOException("--alleles forward requires DNA alleles");
             boolean fill = r[7].equals("-") && reference!=null && reference.targets(index);
             boolean freq = fill || !r[7].equals("-");
             if (paired!=null && paired!=dna) throw new IOException("Separate gene and allele-based results");
@@ -226,24 +238,29 @@ public final class MetalNative {
                 z = finite(estimate/se,"Z");
             } else {
                 if (!r[6].equals("-")) throw new IOException("SAMPLESIZE requires unused STDERR=-");
-                double sign = switch (r[3]) {
-                    case "+" -> 1;
-                    case "-" -> -1;
-                    default -> decimal(r[3],"EFFECT");
-                };
-                double p = positive(decimal(r[4],"PVALUE"),"PVALUE");
-                if (p>1) throw new IOException("PVALUE exceeds one");
-                z = signedZ(sign,Math.log(p));
+                if (mode.signedZ()) z = decimal(r[3],"Z");
+                else {
+                    double sign = switch (r[3]) {
+                        case "+" -> 1;
+                        case "-" -> -1;
+                        default -> decimal(r[3],"EFFECT");
+                    };
+                    double p = positive(decimal(r[4],"PVALUE"),"PVALUE");
+                    if (p>1) throw new IOException("PVALUE exceeds one");
+                    z = signedZ(sign,Math.log(p));
+                }
                 weight = n;
                 estimate = finite(z/Math.sqrt(n),"scaled Z");
+                if (mode.signedZ() && estimate==0 && z!=0)
+                    throw new IOException("Scaled Z underflow. Check Z and sample size");
             }
             String alleles = "";
             boolean complement = false;
             if (dna) {
-                var oriented = orientation(r[1],r[2],r[8]);
+                var oriented = mode.orientation(r[1],r[2],r[8]);
                 alleles = oriented.alleles();
                 complement = oriented.complement();
-                palindromes |= other(alleles.charAt(0))==alleles.charAt(1);
+                palindromes |= MetalInputMode.palindromic(alleles);
                 if (oriented.swap()) {
                     estimate = -estimate;
                     z = -z;
@@ -263,10 +280,11 @@ public final class MetalNative {
             int count = 0, used = 0;
             try (var reader = FollowupSupport.textReader(pin.path())) {
                 String header = reader.readLine();
-                boolean counts = INPUT.replace("\tN\t","\tCASES\tCONTROLS\t").equals(header);
+                String expected = mode.header();
+                boolean counts = expected.replace("\tN\t","\tCASES\tCONTROLS\t").equals(header);
                 if (counts && stderr) throw new IOException("CASES and CONTROLS require --scheme samplesize");
                 if (counts) countStudies.add(index+1);
-                if (!counts && !INPUT.equals(header)) throw new IOException("Use the documented input header in " + pin.path());
+                if (!counts && !expected.equals(header)) throw new IOException("Use the documented input header in " + pin.path());
                 String line;
                 while ((line=reader.readLine())!=null) {
                     count = Math.incrementExact(count);
@@ -298,6 +316,7 @@ public final class MetalNative {
 
         void run(Path dir, Map<String,Object> manifest, List<String> warnings) throws IOException {
             manifest.put("study_sha256",studies.stream().map(Impute5Original.Pin::sha256).toList());
+            mode.describe(manifest,warnings);
             manifest.put("scheme",stderr ? "STDERR" : "SAMPLESIZE");
             long rows = 0, unavailable = 0, outside = 0, excluded = 0;
             int bins = 0;
