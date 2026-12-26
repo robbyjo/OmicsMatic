@@ -39,10 +39,14 @@ public final class P042SomaticQcCli {
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
         if (args.length == 0 || Arrays.asList(args).contains("--help")) {
-            out.print(HELP + "\n" + P042CallerComparison.HELP + "\n" + P042Math.HELP);
+            out.print(HELP + "\n" + P042CallerComparison.HELP + "\n" + P042Math.HELP + "\n" + P042HrPathway.HELP + "\n" + P042Brca.HELP);
             return 0;
         }
         try {
+            if ("brca".equals(args[0]))
+                return P042Brca.run(Arrays.copyOfRange(args,1,args.length),out,err);
+            if ("hr-pathway".equals(args[0]))
+                return P042HrPathway.run(Arrays.copyOfRange(args,1,args.length),out,err);
             if ("math".equals(args[0]))
                 return P042Math.run(Arrays.copyOfRange(args,1,args.length),out,err);
             if ("compare".equals(args[0]))

@@ -1,5 +1,7 @@
 # Omics toolbox handover, 26 December 2026 (UTC)
 
+[Audit the P042 germline BRCA table and count HR pathway events](p042-hr-pathway.md) from supplied HRD scores, annotated calls and matched copy-number segments. **CancerVision calling and HRD prediction remain pending.**
+
 [Run Seurat PCA in Java](seurat-groups/pca.md) after scaling or integration. Supply the scaled layer, review omitted features, and send scores.tsv to [native UMAP](umap-native.md). The R053 paper describes this order. Its exact PC selection and UMAP settings remain unknown.
 
 [Check the P054 medaka model](medaka.md) with `medaka --archive FILE --out NEW`. To check an installed model or retrieve the archive, replace `--archive FILE` with `--installed DIR` or `--download true`. Add `--verify-only true` to verify the model without installing it. Releases v1.4.4 and v1.12.1 contain identical `r941_min_sup_g507_model.tar.gz` archives. The authors’ software build and exact model bytes remain unknown. **P054 consensus execution remains skipped.** The study used a modified longread_umi workflow.
