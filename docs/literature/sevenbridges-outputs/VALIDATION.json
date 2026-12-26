@@ -1,0 +1,253 @@
+{
+  "method": "Compare full local task exports and read-only task responses via the pinned Python SDK with isolated HTTPS.",
+  "studies": [
+    "R047"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R047",
+      "tool_id": "seven-bridges",
+      "tool": "Velsera Seven Bridges",
+      "version": "",
+      "use_summary": "Hosted the Vanguard data processing workflows on the European deployment.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, Vanguard / supplement paragraph 2251",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    },
+    {
+      "paper_id": "R047",
+      "tool_id": "sevenbridges-python",
+      "tool": "sevenbridges-python",
+      "version": "",
+      "use_summary": "Orchestrated execution programmatically through the platform API.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, Vanguard / supplement paragraph 2253",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    }
+  ],
+  "tests_per_package": 1401,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "277be6f9847c67f2906c822e8ebad6c0689ca0c0d35a3006221f586a4fa7237e",
+    "public": "f7e48dd54f34a93999c0d7632e06a8de90548774fe45e15e15131ea60807439d"
+  },
+  "reference_checks": {
+    "controls": {
+      "regular_detail": {
+        "matched_packages": true,
+        "files": {
+          "expected.json": "960d3e6db1ae03a6dd25e05de9e88a26e31c6c7019e4ded108d659c7501db975",
+          "outputs.tsv": "b6a2ca65afbfb2f3fefd6ec769198824e4859ef8f20d8eb30f0e04d57b2d7400",
+          "task.json": "c4fc62bf5cc8ee27382f39b4dec48c9ab9d428bdcf8721455dd90d603654b5e1"
+        },
+        "regular_sha256": "ba14e86f7b5e97ab1a3ad471ea69b865b08d590bffb2397ec6e17be4e5e1494a",
+        "regular_rows": 1,
+        "public_table_sha256": "c64efb8ec8f3ca1d5a8562c6fd52816226d2b11871f058341ea4db2392f87a2b",
+        "projection_only_exit": 2,
+        "missing_client_exit": 3
+      },
+      "additional_full_task_comparison": {
+        "exit_code": 0,
+        "offline_requests": 0,
+        "ports": 1,
+        "primary": 1,
+        "secondary": 0,
+        "table_sha256": "c64efb8ec8f3ca1d5a8562c6fd52816226d2b11871f058341ea4db2392f87a2b",
+        "sdk_requests": 1
+      },
+      "prior_task_checks": 22,
+      "prior_rheo_checks": 73,
+      "automation_model_sha256": "e1d0fe4d08dec03353e51049ab64ed45eebc403e6f67da89ba2b78b9a581f6cd",
+      "tutorial_url": "https://docs.sevenbridges.com/docs/deploy-and-run-automations-on-the-seven-bridges-platform",
+      "tutorial_example_sha256": "5d353340eb5db2c548af8b1730d3642e31eef8c77fb062ed09b506fff6a2c330"
+    },
+    "scripts": {
+      "docs/literature/catalog-20261220/verify_sb_task.py": "a222eac7bec3a60a0b276e74835774d9a01580acc676836882487df20001b0b7",
+      "tools/literature/sevenbridges/verify_outputs.py": "fc1a3244980da376a46d212f97cac5d5bd5b3838c0a7ffe80891b8593a1eb021",
+      "docs/literature/catalog-20261220/verify_sb_rheo.py": "f300da29ec3c5b41642d0f69f355f7ae718822e51034fdfa3e65c41c94102955",
+      "src/main/resources/org/jlinalg/sevenbridges/task.py": "c4f22f967a59a80eb7ff68ebc8c85eda3eb4d4275217b1f75f4c14cb3fbf82be",
+      "src/main/java/org/jlinalg/cli/SevenBridgesOutputs.java": "97c5d0666aa4b9f12ae3b42a2ef49536e75b3a72d52947a97c524d1ce5156572",
+      "src/main/java/org/jlinalg/cli/SevenBridgesTaskCli.java": "38fd1f59a0abc0d8621d9825ecf4ee4ea2d711bc04f48ab55be3811156e2c64d",
+      "src/main/java/org/jlinalg/cli/SevenBridgesValidation.java": "fc60ed3af5ef655a34f46142349a1a13f2789819e52df80e4f89f088eff3420f",
+      "src/test/java/org/jlinalg/cli/SevenBridgesOutputsTest.java": "5c12a4c240139249159e073c26f83ec9487f8569b40b9e18196bc2b2958ea407"
+    },
+    "articles": {
+      "R047": {
+        "article": {
+          "paper_id": "R047",
+          "pmcid": "PMC12443626",
+          "doi": "10.1038/s41586-025-09272-9",
+          "pmid": "40770095",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/PMC12443626.1.xml",
+          "bytes": 199596,
+          "md5": "48ee044ab38bae69fcfb35564f11bd1d",
+          "sha256": "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175",
+          "paragraphs": 63,
+          "verified": true
+        },
+        "supplement": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+          "bytes": 1559385,
+          "sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13"
+        },
+        "method": "Word paragraphs, one-based, including empty paragraphs. Joined w:t nodes and stripped outer spaces.",
+        "paragraph_sha256": {
+          "2251": "d2738cd332190b9a06669d6f364d61b4b0918d6416f8b087eaf524d487d00069",
+          "2253": "c25f1265c44b0d6483edbe99ab5e75808458862a228c32f6da0d2825de92b5a2",
+          "2276": "d8d42f733825541b0aabbddf961a2cc0d3eea70844124980d0ba76378ea586c3"
+        }
+      }
+    },
+    "sources": {
+      "platform": {
+        "task_details": {
+          "url": "https://docs.sevenbridges.com/reference/get-details-of-a-task.md",
+          "bytes": 18829,
+          "sha256": "989498cbc64d4fccad855372fab487cd23813735f13ec00f527017ed3b21a408"
+        },
+        "regular_sha256": "ba14e86f7b5e97ab1a3ad471ea69b865b08d590bffb2397ec6e17be4e5e1494a",
+        "quickstart": {
+          "url": "https://docs.sevenbridges.com/docs/api-quickstart",
+          "bytes": 532053,
+          "sha256": "89af5efb7c14439a0cf263de5ae9ab695a2a08998653b23e7475f284ea2efd20"
+        },
+        "projection_sha256": "4fd617c132dd2f5013416307224159cb9605fd633a04ee5e14b7cbc7ff40b4c9"
+      },
+      "client": {
+        "sdk": [
+          "certifi==2026.11.20",
+          "charset-normalizer==3.5.3",
+          "idna==3.22",
+          "requests==2.34.2",
+          "sevenbridges-python==2.11.2",
+          "urllib3==2.8.1"
+        ],
+        "python": "Python 3.12.14",
+        "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)"
+      },
+      "supplement": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+        "bytes": 1559385,
+        "sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13"
+      }
+    },
+    "warnings": [
+      "The full vendor response was checked offline and through a separate one-request SDK replay on loopback. The Quickstart output projection was wrapped in a synthetic task for offline and SDK replay.",
+      "A successful check lists file references only. Verify access, sample identity, contents and checksums separately.",
+      "Skip hosted execution without an authorized account and deployment. No hosted task or UK Biobank data was accessed."
+    ]
+  },
+  "verifier_sha256": "fc1a3244980da376a46d212f97cac5d5bd5b3838c0a7ffe80891b8593a1eb021",
+  "matched_between_packages": true,
+  "comparisons": {
+    "case_count": 17,
+    "cases": {
+      "bad_count": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 0
+      },
+      "batch_parent": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "different_project": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "different_revision": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "different_task": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "draft_with_outputs": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "duplicate_id": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "invalid_path": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "large_array": {
+        "exit_code": 0,
+        "offline_requests": 0,
+        "ports": 1,
+        "primary": 512,
+        "sdk_requests": 1,
+        "secondary": 0,
+        "table_sha256": "9d0a5084aca664110ae80c3abe90835bb2ecaa34b1e33178022a13b0ca49c63b"
+      },
+      "missing_port": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "missing_secondary": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "null_port": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "ordered_subset": {
+        "exit_code": 0,
+        "offline_requests": 0,
+        "ports": 2,
+        "primary": 3,
+        "sdk_requests": 1,
+        "secondary": 4,
+        "table_sha256": "be5cb2362a70354452cfe4ba09cb7297a0269ecec59b499ad9e6d2109dd94821"
+      },
+      "quickstart": {
+        "exit_code": 0,
+        "offline_requests": 0,
+        "ports": 8,
+        "primary": 9,
+        "sdk_requests": 1,
+        "secondary": 2,
+        "table_sha256": "e5b42cf0526c4a45057c66b31d8c6a33f8df255a8e0c212b6dbc812f9d4c46e9"
+      },
+      "short_array": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      },
+      "unversioned_app": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 0
+      },
+      "validation_errors": {
+        "exit_code": 2,
+        "offline_requests": 0,
+        "sdk_requests": 1
+      }
+    },
+    "hosted_execution": false,
+    "invocations": 34,
+    "sdk": "sevenbridges-python 2.11.2",
+    "sdk_gets": 15,
+    "status": "verified"
+  },
+  "scope": "R047 Seven Bridges platform and Python client. File references from completed tasks only. No historical deployment, file contents or full workflow reproduction verified."
+}

@@ -214,6 +214,9 @@ def validate(doc, action):
     if action in RHEO:
         return validate_automation(doc, action)
     required = {"project", "app", "name", "inputs"} if action == "draft" else {"project", "app", "task"}
+    if action == "outputs":
+        required.add("ports")
+        require(isinstance(doc.get("ports"), dict) and doc["ports"], "INPUT")
     require(doc.keys() == required, "INPUT")
     require(re.fullmatch(f"{ID}/{ID}", doc["project"]), "PROJECT")
     require(re.fullmatch(f"{ID}/{ID}/{ID}/(?:0|[1-9][0-9]*)", doc["app"]), "APP")
@@ -236,9 +239,41 @@ def snapshot(task, doc):
     return identifier, state, bool(data.get("errors"))
 
 
+def check_response(response, **kwargs):
+    # Reject ambiguous JSON before the SDK can silently collapse duplicate keys.
+    if response.status_code == 200:
+        require(len(response.content) <= 32 * 1024 * 1024, "OUTPUTS")
+        json.loads(response.content.decode("utf8"), object_pairs_hook=unique)
+
+
+def output_file(value, companion=False):
+    require(isinstance(value, dict) and value.get("class") == "File", "OUTPUTS")
+    path, links = value.get("path"), value.get("secondaryFiles", [])
+    require(isinstance(path, str) and re.fullmatch(ID, path), "OUTPUTS")
+    require(isinstance(links, list) and not (companion and links), "OUTPUTS")
+    result = {"class": "File", "path": path}
+    if links:
+        result["secondaryFiles"] = [output_file(item, True) for item in links]
+    return result
+
+
+def task_outputs(data, doc):
+    # Only project the already identified response. No lazy SDK lookups or metadata dumps.
+    require(data.get("status") == "COMPLETED" and data.get("batch", False) is False
+            and data.get("errors") in (None, {}, []), "OUTPUTS")
+    values = data.get("outputs")
+    require(isinstance(values, dict), "OUTPUTS")
+    selected = {}
+    for name in doc["ports"]:
+        value = values.get(name)
+        selected[name] = [output_file(x) for x in value] if isinstance(value, list) else output_file(value)
+    detail = {key: data[key] for key in ("project", "app", "id", "status")}
+    print(json.dumps(dict(detail, outputs=selected, ignored=len(values) - len(selected)), separators=(",", ":")))
+
+
 def main(args):
     action, source, expected, port, ca = args
-    require(action in ("draft", "start", "status") or action in RHEO, "INPUT")
+    require(action in ("draft", "start", "status", "outputs") or action in RHEO, "INPUT")
     try:
         content = Path(source).read_bytes()
         require(hashlib.sha256(content).hexdigest() == expected, "CHANGED")
@@ -283,8 +318,12 @@ def main(args):
             identifier, state, errors = snapshot(task, doc)
             require(state == "DRAFT", "STATE")
         else:
+            if action == "outputs":
+                session.hooks["response"].append(check_response)
             task = api.tasks.get(id=doc["task"])
             identifier, state, errors = snapshot(task, doc)
+            if action == "outputs":
+                return task_outputs(task._data.data, doc)
             if action == "start":
                 require(state == "DRAFT" and not errors, "DRAFT")
                 started = task.run(batch=False)

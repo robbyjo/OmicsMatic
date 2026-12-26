@@ -18,6 +18,11 @@ public final class SevenBridgesTaskCli {
               draft also requires --allow create-draft. Creates one remote DRAFT without execution.
               start also requires --allow start-task. Starts one DRAFT and can incur charges.
               status reads one task. No automatic retries or polling.
+            sb-task outputs --input expected.json (--task exported.json | --python EXE --live eu) --out NEW
+              Supply project, app, task and ports. Each port needs type File or File[] (include array count).
+              Set secondary for the exact companion count per file. Default zero. Omit --allow.
+              Use full task details offline, or read one task via the SDK. Only COMPLETED regular tasks.
+              Check outputs.tsv and WARNINGS.md. IDs only. Verify identity and file contents separately.
             sb-task rheo-report --input expected.json --runs exported.json --out NEW
               Offline Java. Use one rheo-status request and its detailed run export, or two arrays.
               Include nested automation and package objects. No network, Python or --allow.
@@ -55,10 +60,14 @@ public final class SevenBridgesTaskCli {
         try {
             String action = args[0];
             boolean report = action.equals("rheo-report");
+            boolean outputs = action.equals("outputs");
+            boolean localTask = outputs && Arrays.asList(args).contains("--task");
             boolean offline = report || action.equals("rheo-validate");
-            if (!offline && !Set.of("draft","start","status","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
-                throw new IllegalArgumentException("Choose draft, start, status or a RHEO operation");
-            var opts = options(Arrays.copyOfRange(args,1,args.length), report
+            if (!offline && !outputs && !Set.of("draft","start","status","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
+                throw new IllegalArgumentException("Choose draft, start, status, outputs or a RHEO operation");
+            var opts = options(Arrays.copyOfRange(args,1,args.length), localTask
+                    ? Set.of("input","task","out")
+                    : report
                     ? Set.of("input","runs","out")
                     : offline
                     ? Set.of("input","out","package","schema","python","allow","live","test-port","test-ca")
@@ -66,15 +75,22 @@ public final class SevenBridgesTaskCli {
                     "allow","live","test-port","test-ca"));
             int[] exit = {0};
             var warnings = new ArrayList<String>();
-            var job = offline ? Map.of("out", required(opts, "out")) : opts;
+            var job = offline || outputs ? Map.of("out", required(opts, "out")) : opts;
             transaction(job,"sb-task",(dir,manifest) -> {
                 manifest.put("action",action);
-                manifest.put("client", offline ? "local Java" : "sevenbridges-python 2.11.2");
-                if (offline) manifest.put("options", Map.of());
+                manifest.put("client", offline || localTask ? "local Java" : "sevenbridges-python 2.11.2");
+                if (offline || outputs) manifest.put("options", Map.of());
                 try {
                     if (report) RheoReport.write(opts,dir,manifest,warnings);
                     else if (offline) SevenBridgesValidation.validate(opts,dir,manifest,warnings);
-                    else execute(opts,action,dir,manifest,warnings);
+                    else {
+                        var request = outputs ? SevenBridgesOutputs.request(opts, manifest) : null;
+                        if (localTask) {
+                            warnings.add("OFFLINE. Local export only. Verify its origin and freshness.");
+                            Object task = SevenBridgesValidation.readJson(opts,"task",manifest);
+                            SevenBridgesOutputs.write(request,task,dir,warnings);
+                        } else execute(opts,action,dir,manifest,warnings,request);
+                    }
                 } catch (NoSuchFileException missing) {
                     exit[0] = 3;
                     warnings.add("SKIP3. ANALYSIS SKIPPED. " + missing.getFile());
@@ -83,10 +99,11 @@ public final class SevenBridgesTaskCli {
                     warnings.add("FAIL2. ANALYSIS FAILED. " + error.getMessage());
                 } catch (Exception error) {
                     exit[0] = 2;
-                    warnings.add(offline ? "FAIL2. Local validation failed. Check file permissions and the JSON exports."
+                    warnings.add(offline || localTask ? "FAIL2. Local validation failed. Check file permissions and the JSON exports."
                             : "FAIL2. ANALYSIS FAILED. Check the Python installation, connection and output permissions.");
                 }
                 if (exit[0] != 0) {
+                    if (outputs) Files.deleteIfExists(dir.resolve("outputs.tsv"));
                     if (report) Files.deleteIfExists(dir.resolve("run-report.tsv"));
                     Files.deleteIfExists(dir.resolve("validation.tsv"));
                     Files.deleteIfExists(dir.resolve("task.tsv"));
@@ -105,6 +122,11 @@ public final class SevenBridgesTaskCli {
             out.println("Review WARNINGS.md and analysis-status.json. Keep reports private.");
             return exit[0];
         } catch (Exception error) {
+            if (args[0].equals("outputs")) {
+                err.println("FAIL2. Supply --input and a new --out. Use --task alone for local exports or --python "
+                        + "with --live eu for a read-only request. See sb-task --help.");
+                return 2;
+            }
             if (args[0].equals("rheo-report")) {
                 err.println("FAIL2. Supply --input and --runs with a new writable --out. Omit all API options. No remote call was made.");
                 return 2;
@@ -127,7 +149,7 @@ public final class SevenBridgesTaskCli {
     }
 
     private static void execute(Map<String,String> opts, String action, Path dir, Map<String,Object> manifest,
-                                List<String> warnings) throws Exception {
+                                List<String> warnings, SevenBridgesOutputs.Request request) throws Exception {
         String permission = switch (action) {
             case "draft" -> "create-draft";
             case "start" -> "start-task";
@@ -185,7 +207,7 @@ public final class SevenBridgesTaskCli {
             } finally {
                 if (child.isAlive()) child.destroyForcibly().waitFor();
             }
-            if (Files.size(response) > 16384) throw new IOException("Unexpected response");
+            if (Files.size(response) > (request == null ? 16384 : 32 * 1024 * 1024)) throw new IOException("Unexpected response");
             String reply = Files.readString(response,StandardCharsets.UTF_8);
             if (reply.endsWith("\r\n")) reply = reply.substring(0,reply.length()-2);
             else if (reply.endsWith("\n")) reply = reply.substring(0,reply.length()-1);
@@ -193,6 +215,7 @@ public final class SevenBridgesTaskCli {
                 throw new NoSuchFileException("Use a permitted Python environment with sevenbridges-python==2.11.2"
                         + " and private credentials for live use. Skip execution if installation is prohibited.");
             if (child.exitValue() != 0) throw new IllegalArgumentException(switch (reply) {
+                case "OUTPUTS" -> "Hold results. Check task status, batch, errors, file references and complete task details.";
                 case "PACKAGE" -> "Check the RHEO automation ID, package ID, exact version and archive flag.";
                 case "RUN" -> "Check the run identity and associations in RHEO before continuing.";
                 case "ARCHIVED" -> "Choose an active package and verify its version.";
@@ -207,6 +230,10 @@ public final class SevenBridgesTaskCli {
                 case "SERVICE" -> "Check access, account, HTTPS connection and platform availability.";
                 default -> "Check JSON, task state, deployment and sb-task --help.";
             });
+            if (request != null) {
+                SevenBridgesOutputs.writeProjection(request, reply, dir, warnings);
+                return;
+            }
             if (action.startsWith("rheo-")) {
                 SevenBridgesRheo.write(action,reply,dir,warnings);
                 return;

@@ -41,12 +41,13 @@ final class SevenBridgesValidation {
     static Object readJson(Map<String,String> opts, String key, Map<String,Object> manifest) throws Exception {
         Path file = SevenBridgesTaskCli.readable(opts, key);
         byte[] bytes;
-        if (key.equals("input") || key.equals("runs")) {
+        if (key.equals("input") || key.equals("runs") || key.equals("task")) {
             int limit = key.equals("input") ? SevenBridgesTaskCli.MAX_REQUEST_BYTES : 32 * 1024 * 1024;
             try (var stream = Files.newInputStream(file)) {
                 bytes = stream.readNBytes(limit + 1);
             }
-            require(bytes.length <= limit, key.equals("runs") ? "Split exports into batches of at most 32 MiB." :
+            require(bytes.length <= limit, key.equals("task") ? "Use a task export of at most 32 MiB." :
+                    key.equals("runs") ? "Split exports into batches of at most 32 MiB." :
                     "Use a request of at most 2 MiB, as required by the API adapter.");
         } else {
             bytes = Files.readAllBytes(file);

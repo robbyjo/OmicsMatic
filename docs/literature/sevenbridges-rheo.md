@@ -1,5 +1,7 @@
 # Seven Bridges RHEO local validation and automation
 
+[Check completed task files](sevenbridges-outputs.md) with `sb-task outputs`. Use a local task export or one authorized read-only SDK request. Hosted execution remains pending.
+
 [Review saved RHEO runs](sevenbridges-rheo/report.md) in Java with `sb-task rheo-report`. Identify missing, failed and incomplete runs before using any outputs.
 
 [Compute sample NRD from bcftools reports](sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.
