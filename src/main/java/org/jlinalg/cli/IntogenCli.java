@@ -22,7 +22,7 @@ final class IntogenCli {
         Original commands use the pinned v2023 source. Both accept --timeout-seconds N.
         Ballot columns are METHOD, SYMBOL and RANK. Supply original ranks and weights.
         Exit 3 denotes an unavailable input or runtime; exit 2 denotes an invalid or failed analysis.
-        """ + IntogenMutPanning.HELP + IntogenCbase.HELP + OncodriveClustl.HELP + OncodriveFml.HELP + SmRegions.HELP + IntogenFit.HELP + IntogenNative.HELP + IntogenRoles.HELP;
+        """ + IntogenHotmaps.HELP + IntogenMutPanning.HELP + IntogenCbase.HELP + OncodriveClustl.HELP + OncodriveFml.HELP + SmRegions.HELP + IntogenFit.HELP + IntogenNative.HELP + IntogenRoles.HELP;
 
     static Path file(Map<String,String> opts,String key) throws IOException {
         Path path=Path.of(FollowupSupport.required(opts,key)).toAbsolutePath().normalize();
@@ -33,6 +33,10 @@ final class IntogenCli {
     private static Set<String> options(String op) {
         var keys=new HashSet<String>(Set.of("out"));
         switch (op) {
+            case "hotmaps-prepare" -> keys.addAll(Set.of("vep","chain"));
+            case "hotmaps-correct" -> keys.addAll(Set.of("hotspots","mupit"));
+            case "hotmaps-original" -> keys.addAll(Set.of("mutations","vep","chain","cohort","datasets","hg19",
+                    "python","signature","seed","timeout-seconds"));
             case "mutpanning-prepare" -> keys.addAll(Set.of("vep","chain"));
             case "mutpanning-filter" -> keys.addAll(Set.of("raw","filter-dir","masked","query","pslx","cohort","uniform"));
             case "cbase-prepare" -> keys.addAll(Set.of("vep","reference"));
@@ -80,7 +84,7 @@ final class IntogenCli {
         var hashes=new LinkedHashMap<String,String>();
         var names=new ArrayList<>(List.of("pvalues","weights","fml","cgc","ballots","drivers","cohorts","genes",
                 "combined","annotations","input","mutations","review","elements","regions","reference","signature","scores","vep",
-                "chain","raw","masked","query","pslx"));
+                "chain","raw","masked","query","pslx","hotspots","mupit"));
         names.addAll(IntogenTables.METHODS);
         for (String name:names) if (opts.containsKey(name)) {
             Path input=Path.of(opts.get(name)).toAbsolutePath().normalize();
@@ -117,6 +121,8 @@ final class IntogenCli {
                     manifest.put("scientific_input_sha256",hashes);
                     Map<String,Object> result=switch(op) {
                         case "export-source","run-original","combine-original","ballots-original","dndscv-original" -> new IntogenOriginal(opts,manifest,stage,work,products).run(op);
+                        case "hotmaps-prepare","hotmaps-correct","hotmaps-original" -> IntogenHotmaps.run(op,opts,manifest,
+                                work,products,new IntogenOriginal(opts,manifest,stage,work,products));
                         case "mutpanning-prepare","mutpanning-filter" -> IntogenMutPanning.run(op,opts,products);
                         case "cbase-original","cbase-prepare" -> IntogenCbase.run(op.equals("cbase-prepare"),opts,manifest,
                                 work,products,new IntogenOriginal(opts,manifest,stage,work,products));

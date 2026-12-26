@@ -1,0 +1,401 @@
+{
+  "scope": "P042 HotMaps3D. Original IntOGen v2023 stages with native Java formatting, correction and output checks on generated observations. Study inputs and component build unknown.",
+  "paper": {
+    "paper_id": "P042",
+    "article": {
+      "pmcid": "PMC12851938",
+      "doi": "10.1038/s41586-025-09812-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d"
+    },
+    "paragraph_sha256": "a49a22ebc6de76c07baffda0bc23980f6ea94a230e2ccd208e0418aa4f33ba43",
+    "body_paragraph_zero_based": 47,
+    "workflow": "IntOGen v2023",
+    "component": "HotMaps3D",
+    "installed_version": null,
+    "seed": null,
+    "replayed": false
+  },
+  "controls": {
+    "cum": {
+      "upstream": {
+        "source_sha256": "25164c0b421770e2ea618c0a6da3a0f8449ddb7c2efc864e67d9486701943166",
+        "exits": {
+          "prepared": 0,
+          "native": 0,
+          "analysis": 0,
+          "from-maf": 0,
+          "unavailable": 3,
+          "invalid": 2,
+          "missing": 3
+        },
+        "compared": {
+          "TEST.maf.mupit": "9dbe13ef2cad2861db136278c42ae75b38b7355a3d2b1bcf7bcbbd75d2c34fbc",
+          "coverage_info.txt": "52d675519e5706d9b323f1b77c00fdbff334d6ccb8443570fceec1d618584059",
+          "hotspots.tsv": "107a5f898f40a99bf749b7cf5c7c6ea23a39b8d01e1e6e47fdc64ed1d243df6c",
+          "corrected.tsv": "74299ed8e26a0d12046c44b906b0f38f248d26dc711a1486161e58c3db0bda5e",
+          "cutoffs.tsv": "312384d594035bfd91287abff312cbdb9e090ec5db57fbe9682290a2ead7bb39",
+          "regions.tsv": "f91e8f0e852404ce5c891e1adb7841737b46a57b4c9a8b1ca3da5d034c6d9ffd",
+          "TEST.out.gz": "0911735a965c644ad3cb6a09839f738042244c10281fb5ba44cad22dacfa8be5",
+          "TEST.clusters.gz": "699953f3401d6a8b48465e1da8f51bd0925c16679e3e183eba3fef2fa6184761"
+        },
+        "mapped": 26,
+        "structures": 6,
+        "simulations_per_structure": 10000,
+        "residue_groups": 11,
+        "retained": 10,
+        "genes": 5,
+        "regions": 4,
+        "omitted": "ZULU/TXZULU/58",
+        "codon_bases_checked": 30,
+        "seed": 17
+      },
+      "fit": {
+        "control": "Generated HotMAPS, MutPanning, CBaSE, OncodriveCLUSTL, OncodriveFML and SMRegions outputs with one synthetic dNdScv companion. An initial mixed census P tie in that companion triggered FAIL2. Used distinct companion values for this interface check. The HotMAPS output was unchanged. No study data or stochastic refinement.",
+        "qc": {
+          "METHOD": "hotmaps",
+          "ROWS": "5",
+          "FINITE_P": "5",
+          "NOMINATED": "3",
+          "ABSOLUTE": "2.3343424888353037",
+          "RELATIVE": "0.70637767105439",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "selection_pairs_verified": 5,
+        "hashes": {
+          "method-qc.tsv": "407b9a64bc3eefddef7c607c5e3e4e84e295232106315355397e5ba35da2cf4f",
+          "pvalues.tsv": "209cb5b43b7a22e7eb6d180a286acc3cc558945ca02ef43972b1bbaf67b2e190",
+          "ballots.tsv": "59cd093846cd822e07bda610f9a36af9ac73e42d2381ff67a5e28d17e3a6d304",
+          "ranking.tsv": "4ce056abd6d5f0fc4e4158027f72ddbfe6523e8a088181fdf9b786bf84617bd0",
+          "weights.tsv": "63b1873dfcead9f57b982df64671e80e2d461be83eead74a76986423def3e700",
+          "stouffer.tsv": "0419efb0ddafd10641154f1ac5d2c2b39cdd2e7c8e28787d41dddef6a35c50af",
+          "excluded.tsv": "d85a359bbecbd26e3f44ba106056286ed22deb5451973c0c4ddc30ed0439335f"
+        }
+      }
+    },
+    "release": {
+      "upstream": {
+        "source_sha256": "25164c0b421770e2ea618c0a6da3a0f8449ddb7c2efc864e67d9486701943166",
+        "exits": {
+          "prepared": 0,
+          "native": 0,
+          "analysis": 0,
+          "from-maf": 0,
+          "unavailable": 3,
+          "invalid": 2,
+          "missing": 3
+        },
+        "compared": {
+          "TEST.maf.mupit": "9dbe13ef2cad2861db136278c42ae75b38b7355a3d2b1bcf7bcbbd75d2c34fbc",
+          "coverage_info.txt": "52d675519e5706d9b323f1b77c00fdbff334d6ccb8443570fceec1d618584059",
+          "hotspots.tsv": "107a5f898f40a99bf749b7cf5c7c6ea23a39b8d01e1e6e47fdc64ed1d243df6c",
+          "corrected.tsv": "74299ed8e26a0d12046c44b906b0f38f248d26dc711a1486161e58c3db0bda5e",
+          "cutoffs.tsv": "312384d594035bfd91287abff312cbdb9e090ec5db57fbe9682290a2ead7bb39",
+          "regions.tsv": "f91e8f0e852404ce5c891e1adb7841737b46a57b4c9a8b1ca3da5d034c6d9ffd",
+          "TEST.out.gz": "0911735a965c644ad3cb6a09839f738042244c10281fb5ba44cad22dacfa8be5",
+          "TEST.clusters.gz": "699953f3401d6a8b48465e1da8f51bd0925c16679e3e183eba3fef2fa6184761"
+        },
+        "mapped": 26,
+        "structures": 6,
+        "simulations_per_structure": 10000,
+        "residue_groups": 11,
+        "retained": 10,
+        "genes": 5,
+        "regions": 4,
+        "omitted": "ZULU/TXZULU/58",
+        "codon_bases_checked": 30,
+        "seed": 17
+      },
+      "fit": {
+        "control": "Generated HotMAPS, MutPanning, CBaSE, OncodriveCLUSTL, OncodriveFML and SMRegions outputs with one synthetic dNdScv companion. An initial mixed census P tie in that companion triggered FAIL2. Used distinct companion values for this interface check. The HotMAPS output was unchanged. No study data or stochastic refinement.",
+        "qc": {
+          "METHOD": "hotmaps",
+          "ROWS": "5",
+          "FINITE_P": "5",
+          "NOMINATED": "3",
+          "ABSOLUTE": "2.3343424888353037",
+          "RELATIVE": "0.70637767105439",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "selection_pairs_verified": 5,
+        "hashes": {
+          "method-qc.tsv": "407b9a64bc3eefddef7c607c5e3e4e84e295232106315355397e5ba35da2cf4f",
+          "pvalues.tsv": "209cb5b43b7a22e7eb6d180a286acc3cc558945ca02ef43972b1bbaf67b2e190",
+          "ballots.tsv": "59cd093846cd822e07bda610f9a36af9ac73e42d2381ff67a5e28d17e3a6d304",
+          "ranking.tsv": "4ce056abd6d5f0fc4e4158027f72ddbfe6523e8a088181fdf9b786bf84617bd0",
+          "weights.tsv": "63b1873dfcead9f57b982df64671e80e2d461be83eead74a76986423def3e700",
+          "stouffer.tsv": "0419efb0ddafd10641154f1ac5d2c2b39cdd2e7c8e28787d41dddef6a35c50af",
+          "excluded.tsv": "d85a359bbecbd26e3f44ba106056286ed22deb5451973c0c4ddc30ed0439335f"
+        }
+      }
+    }
+  },
+  "runtime": {
+    "reference_tag": "ac28bb1326985aa49103914ef3c6b8474e063d89",
+    "source_sha256": "25164c0b421770e2ea618c0a6da3a0f8449ddb7c2efc864e67d9486701943166",
+    "sources": {
+      "Singularity": "7e38bb725c2666a0f90884fe1e02fa2b3746028bb424d60d70264b4709ee13de",
+      "hotmaps.mk": "e1c24a5b7df247ecd39104f7a5829deb9aeedd497ad4f0601d63f2caabb6eb6a",
+      "hotmaps.sh": "578b5f2ca428550f955b3f55ceb3d7110e4248b4bfb20b70b2f9a032ece04eb2",
+      "scripts/convert_maf_to_mupit.py": "8bf09f4bab09e4af2e63b590a1bc24446fa23d64daf5d5b1895472d90a4f7ce7",
+      "scripts/count_mutations.py": "0009ffca4cc80789679bbff9bbbb11cfe9d7887f36edd7c65353d5b2178eac8b",
+      "scripts/filter_hypermutated.py": "0610ca8a0210758d75f9b34afc0479efacc924224bb7a3ef2ddb577c1d7bf4b4",
+      "scripts/find_hotspot_regions_gene.py": "65ded2196e76790a70de6936d955f29ef677074d002a5f1a6f3ea70a59e7bdcf",
+      "scripts/format_mutations_table.py": "507f027ebd449048a99351df4901f195d32c251bac205be8dd4fdb0440610408",
+      "scripts/get_hotspot_residues.py": "0799e04a4470da9093302a190d090c0f0c0d19f5e91f32b4fee560a15eeadfca",
+      "scripts/hotspot.py": "a4675b415b14e216bd68f8756a586d357dc6d85647d71faf22f11b5dd147b5d8",
+      "scripts/maf_utils.py": "1a81ada0fe4264c395683b9ee508221bccc6aa7b4c6a87a7c053efb1d94c6c19",
+      "scripts/map_maf_to_structure.py": "f48f7af7ec2f6aaeea86561865322eaf2533eaccd27674ed23bae9840f0b4409",
+      "scripts/multiple_testing_correction.py": "3a3d4f853ca11d46a0c3992bf0d5c6d5b25cd60bae22a857902882ae7088d5d6",
+      "scripts/postprocess.py": "66a0ae736ae394b1787383934e31aca478522069c6f70eac9d6d60774e7fd469",
+      "scripts/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scripts/src/density.py": "0b2509b910ddefdd5d29262affeb0742810df65274a37b652ff07406efd84dfd",
+      "scripts/src/graph.py": "c5aed9567f3e0ec4504482175a72aef7fb4fde9ce67d984493839946b7a4bde6",
+      "scripts/src/mutations.py": "7e0620ff2cfbdc2ada8153a385a81591a954e0af371721ede4a36b2498451119",
+      "scripts/src/pdb_structure.py": "bb7096c6048a75ef75588c54984585a7f4b4099f827e189cecb45bb6f2840c7f",
+      "scripts/src/randomizer_aa.py": "c03c4602b9d519015fe3b4f3b13330c3ba8b82ed30f19b18b1df7afc4360494b",
+      "scripts/src/simulate_mutations_signatures.py": "4252cbd46c5921f20a580978ce9bd556477aa56455f993538903b0a6e5f22738",
+      "scripts/src/simulation_signatures.py": "2b8c2fc1d5ad4d0d89f456375062894e18f249969bfb5279902c852118558bb0",
+      "scripts/src/statistics.py": "34dd8d67e752e95bca519d1e32e62553c792aacfc0c7801c0cffa5a087e8bffe",
+      "scripts/src/utils.py": "4abf1a187a6ed67fefa67748469bf4064cf893aebc5fceac39b1691648fbac5a",
+      "core/intogen_core/formatters/hotmaps.py": "2eab3791669cc98d64aea8acde98eed828c02ff35834215e93e696e2290b5428",
+      "core/intogen_core/readers.py": "a7aed9f31c23849aa40ebdfd29eb28fb943db87d3e23d1572e5f3bd0b3f652b7",
+      "core/intogen_core/formatters/utils.py": "acda903a74f96cc73668ed3cd6b23f2c5c9820c41a681acbf929c82314cbab4c",
+      "LICENSE": "b58155b9166a1e1c0e84c38c5aadc1d9c72916be17209f91fe33b06e1052c545"
+    },
+    "workflow": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/containers/hotmaps/hotmaps.sh",
+    "reference_recipe": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/datasets/hotmaps/hotmaps.mk",
+    "tested_environment": {
+      "python": "Python Software Foundation 2.7.18 Windows x64",
+      "distribution": "https://api.nuget.org/v3-flatcontainer/python2/2.7.18/python2.2.7.18.nupkg",
+      "sha512_base64": "CoiwtlbQcWAxsvXGcv7vPkZtzHhNwrR5HgniC+bbQJdiEn3GbI/zA7Kku5NP9HYVKMO+KMZrgBnigPgsc68zyA==",
+      "wheels": {
+        "numpy": [
+          "numpy-1.16.5-cp27-cp27m-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/48/83/203c397ecec78bdd618a0fb04a47482cfa2ae5ea2c6d428ed94258fe8671/numpy-1.16.5-cp27-cp27m-win_amd64.whl",
+          "1594aec94e4896e0688f4f405481fda50fb70547000ae71f2e894299a088a661",
+          11859390
+        ],
+        "pandas": [
+          "pandas-0.24.2-cp27-cp27m-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/61/57/6c233cc63597c6aa6337e717bdeabf791e8b618e9c893922a223e4e41cf4/pandas-0.24.2-cp27-cp27m-win_amd64.whl",
+          "c9a4b7c55115eb278c19aa14b34fcf5920c8fe7797a09b7b053ddd6195ea89b3",
+          8280306
+        ],
+        "six": [
+          "six-1.16.0-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+          "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+          11053
+        ],
+        "pytz": [
+          "pytz-2021.3-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/d3/e3/d9f046b5d1c94a3aeab15f1f867aa414f8ee9d196fae6865f1d6a0ee1a0b/pytz-2021.3-py2.py3-none-any.whl",
+          "3672058bc3453457b622aab7a1c3bfd5ab0bdae451512f6cf25f64ed37f5b87c",
+          503471
+        ],
+        "python-dateutil": [
+          "python_dateutil-2.8.2-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/36/7a/87837f39d0296e723bb9b62bbb257d0355c7f6128853c78955f57342a56d/python_dateutil-2.8.2-py2.py3-none-any.whl",
+          "961d03dc3453ebbc59dbdea9e4e11c5651520a876d0f4db161e8674aae935da9",
+          247702
+        ],
+        "biopython": [
+          "biopython-1.76-cp27-cp27m-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/e3/2a/c30007411423846ff08c20aa54a082972e6b830aa37229ea9f5dfe465372/biopython-1.76-cp27-cp27m-win_amd64.whl",
+          "e09d7ae93f93639d58d9314a47ccf8ee9fde4a9e36ba810cd0843b4afd1b1ddc",
+          2266295
+        ],
+        "bgreference": [
+          "bgreference-0.7-py2-none-any.whl",
+          "https://files.pythonhosted.org/packages/c0/b1/b1906a37298d6b169c1445d088662b98faa27527aa0955d8324401252639/bgreference-0.7-py2-none-any.whl",
+          "08b4e17baf4fea5113eb23c642e70af83ccd6be5824b7f782e87bdee2b232a13",
+          3946
+        ],
+        "futures": [
+          "futures-3.3.0-py2-none-any.whl",
+          "https://files.pythonhosted.org/packages/d8/a6/f46ae3f1da0cd4361c344888f59ec2f5785e69c872e175a748ef6071cdb5/futures-3.3.0-py2-none-any.whl",
+          "49b3f5b064b6e3afc3316421a3f25f66c137ae88f068abbf72830170033c5e16",
+          16051
+        ],
+        "pyliftover": [
+          "pyliftover-0.4.tar.gz",
+          "https://files.pythonhosted.org/packages/c0/20/4386926f08410d472ed81c1f14f25069dac3d62d21e2c1c366eff7b8a035/pyliftover-0.4.tar.gz",
+          "72bcfb7de907569b0eb75e86c817840365297d63ba43a961da394187e399da41",
+          10708
+        ],
+        "bgdata": [
+          "bgdata-1.5.0.tar.gz",
+          "https://files.pythonhosted.org/packages/b7/1b/f2ea25afc541f3f6a7f4b22beef780ca2e384b06b72812deaaeae5ee220b/bgdata-1.5.0.tar.gz",
+          "3384a7d26842a644c341daef1b58ce82a40cc223f1634bab1626469b24622530",
+          6748
+        ],
+        "bgconfig": [
+          "bgconfig-0.7.0.tar.gz",
+          "https://files.pythonhosted.org/packages/6f/bf/61922f3c0a9a9ea9b1ec0cd87c9d2d5a31f441341774c9d4104a59bb3adc/bgconfig-0.7.0.tar.gz",
+          "887bd523bf4ffb4cd725761ed198f4a2aec5e3f8a146c76c334fdbe41dc9731b",
+          3325
+        ],
+        "homura": [
+          "homura-0.1.5.tar.gz",
+          "https://files.pythonhosted.org/packages/cd/e9/00b0f83afdc44c0e53a0d583419b94c55fc210eb85a77db2ca431929fe25/homura-0.1.5.tar.gz",
+          "bf1878e4fcf46d9ae33714e403712057b43bd9cbc76748225acbbcb4061d165b",
+          6477
+        ],
+        "configobj": [
+          "configobj-5.0.6.tar.gz",
+          "https://files.pythonhosted.org/packages/64/61/079eb60459c44929e684fa7d9e2fdca403f67d64dd9dbac27296be2e0fab/configobj-5.0.6.tar.gz",
+          "a2f5650770e1c87fb335af19a9b7eb73fc05ccf22144eb68db7d00cd2bcb0902",
+          33248
+        ],
+        "tqdm": [
+          "tqdm-4.48.2-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/28/7e/281edb5bc3274dfb894d90f4dbacfceaca381c2435ec6187a2c6f329aed7/tqdm-4.48.2-py2.py3-none-any.whl",
+          "1a336d2b829be50e46b84668691e0a2719f26c97c62846298dd5ae2937e4d5cf",
+          68281
+        ],
+        "click": [
+          "click-7.1.2-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/d2/3d/fa76db83bf75c4f8d338c2fd15c8d33fdd7ad23a9b5e57eb6c5de26b430e/click-7.1.2-py2.py3-none-any.whl",
+          "dacca89f4bfadd5de3d7489b7c8a566eee0d3676333fbb50030263894c38c0dc",
+          82780
+        ],
+        "colorama": [
+          "colorama-0.4.6-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+          "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+          25335
+        ],
+        "pycurl": [
+          "pycurl-7.43.0.2-cp27-cp27m-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/77/2e/2c61dd320f1714358b939121b38747b1416029a280a521d81314a3bfeb7a/pycurl-7.43.0.2-cp27-cp27m-win_amd64.whl",
+          "794bda39ea6fe434b6e1f58ab3bea9f0e6123fb43702fecd760eed6f1547b20a",
+          1466763
+        ],
+        "requests": [
+          "requests-2.27.1-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/2d/61/08076519c80041bc0ffa1a8af0cbd3bf3e2b62af10435d269a9d0f40564d/requests-2.27.1-py2.py3-none-any.whl",
+          "f22fa1e554c9ddfd16e6e41ac79759e17be9e492b3587efa038054674760e72d",
+          63133
+        ],
+        "chardet": [
+          "chardet-4.0.0-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/19/c7/fa589626997dd07bd87d9269342ccb74b1720384a4d739a1872bd84fbe68/chardet-4.0.0-py2.py3-none-any.whl",
+          "f864054d66fd9118f2e67044ac8981a54775ec5b67aed0441892edb553d21da5",
+          178743
+        ],
+        "certifi": [
+          "certifi-2021.10.8-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/37/45/946c02767aabb873146011e665728b680884cd8fe70dde973c640e45b775/certifi-2021.10.8-py2.py3-none-any.whl",
+          "d62a0163eb4c2344ac042ab2bdf75399a71a2d8c7d47eac2e2ee91b9d6339569",
+          149195
+        ],
+        "idna": [
+          "idna-2.10-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/a2/38/928ddce2273eaa564f6f50de919327bf3a00f091b5baba8dfa9460f3a8a8/idna-2.10-py2.py3-none-any.whl",
+          "b97d804b1e9b523befed77c48dacec60e6dcb0b5391d57af6a65a312a90648c0",
+          58811
+        ],
+        "urllib3": [
+          "urllib3-1.26.20-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/33/cf/8435d5a7159e2a9c83a95896ed596f68cf798005fe107cc655b5c5c14704/urllib3-1.26.20-py2.py3-none-any.whl",
+          "0ed14ccfbf1c30a9072c7ca157e4319b70d65f623e91e7b32fadb2853431016e",
+          144225
+        ],
+        "humanize": [
+          "humanize-1.0.0-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/4a/73/6c3e7fae17203610523953f35ce9fefebb61d72b5af1c5ecd1e3fd23ada7/humanize-1.0.0-py2.py3-none-any.whl",
+          "3478104dcb9e111991ad141b15c9bf9522aa00ccfc5144561d639b3372e1d064",
+          51897
+        ],
+        "future": [
+          "future-0.18.3.tar.gz",
+          "https://files.pythonhosted.org/packages/8f/2e/cf6accf7415237d6faeeebdc7832023c90e0282aa16fd3263db0eb4715ec/future-0.18.3.tar.gz",
+          "34a17436ed1e96697a86f9de3d15a3b0be01d8bc8de9c1dffd59fb8234ed5307",
+          840896
+        ]
+      }
+    },
+    "execution": "Windows x64. IntOGen v2023 original scripts with a serial worker, local bgreference cache and NumPy seed 17. The separate reference invokes the formatter and scoring worker directly and the remaining scripts as individual Python processes.",
+    "normalization": "Compared decompressed TSV content with LF line endings. Native correction and the raw script correction are checked numerically.",
+    "actual_paper_data": false,
+    "study_container_rebuilt": false,
+    "scoring_executed": true,
+    "java": "openjdk 21.0.4 2024-07-16 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)"
+  },
+  "warnings": [
+    "The source omits the last sorted MuPIT group and assumes hypermutator filtering was performed beforehand. The original MAF lacks Strand. Pinned pandas warns and writes nan for that field.",
+    "The launcher seeds NumPy explicitly on a single worker. Neither the historical numerical environment nor the original study seed was established."
+  ],
+  "whole_study_replayed": false,
+  "example": {
+    "command": "intogen hotmaps-prepare --vep example/TEST.parsed.tsv --chain example/liftover/hg38ToHg19.over.chain.gz --out prepared",
+    "correction": "intogen hotmaps-correct --hotspots example/expected/hotspots.tsv --mupit example/expected/TEST.maf.mupit --out checked",
+    "selection": "intogen hotmaps-original --mutations example/TEST.in.maf --cohort TEST --datasets example --hg19 example/hg19 --signature example/signature.json --python PRIVATE_PYTHON2 --seed 17 --out scored",
+    "files": {
+      "expected/corrected.tsv": "74299ed8e26a0d12046c44b906b0f38f248d26dc711a1486161e58c3db0bda5e",
+      "expected/coverage_info.txt": "88d9ea5060a9c05b23ef11326e13ad3a333bb2eacf831d5d85a3d2662de6cc66",
+      "expected/cutoffs.tsv": "312384d594035bfd91287abff312cbdb9e090ec5db57fbe9682290a2ead7bb39",
+      "expected/hotspots.tsv": "a83906312a94cd8d73a1fba73618594eb4075528a219ccb2e0b0a69971bf4d97",
+      "expected/native-corrected.tsv": "81c22035f7bd3812c77f636c6bafb9a69c9ea79f42c364ea966126027c794f58",
+      "expected/regions.tsv": "f91e8f0e852404ce5c891e1adb7841737b46a57b4c9a8b1ca3da5d034c6d9ffd",
+      "expected/TEST.clusters.gz": "7a9ea637203c1e834b9563b2255569e42b1c80ca058d66413db20b1b23d598c1",
+      "expected/TEST.maf.mupit": "59c559a6d702a3df19eb013bbde44abf1588f213cde705e88df5f17f5dc9764d",
+      "expected/TEST.out.gz": "9c8970028e5c56132b565f211312ca2bbb8a50644b3465087652057ebf00eec9",
+      "expected/WARNINGS.md": "c43af0dafca59f59dfa43dd8260ed66208e400e2b7816c43ca1549403693041c",
+      "hg19/chr1.txt": "b23f99e1f653e62fa5bc14cc528a9ec3b6d11be482b2ee51b519d1d6ad8c5466",
+      "hotmaps/coordinates.txt.gz": "e18afbd3cf00291524ffc42de2468bcbceb6952838e081c639c6f983213eac29",
+      "hotmaps/fully_described_pdb_info.txt": "7aea653ab566b72c4630ccf7b432aaff99ca8c17d96a721e7599dfa5f73cd0ea",
+      "hotmaps/mupit_database.db": "55454dd508e291fe85b96851211d3cd392b1322a8b22d6272cf51874ae3b74d2",
+      "hotmaps/pdb/sy01.pdb": "2c66f407f28303a764d6fac26e288006bcf85737b14bac872735c27795e76e30",
+      "hotmaps/pdb/sy02.pdb": "87168a87c00462fe02789ad829e613eb9d87056afe7cfd629a2ff1e7e8466c57",
+      "hotmaps/pdb/sy03.pdb": "56beedb38f428e9a449a22a47589d204112d6e88c4767ef71c66c548c48ce7ec",
+      "hotmaps/pdb/sy04.pdb": "44ef3d20575543d4f81d1bc9e2a8ff3ba807ad56f8f400a1eac9687439ca74e6",
+      "hotmaps/pdb/sy05.pdb": "aae526f8c4c74982a8bf13fcf5cca5823ce0f69986aa0314d238f85bd0b5c9b3",
+      "hotmaps/pdb/sy06.pdb": "19e914b182584d70f91c6f832c88971c7dc7300ec7c963f57bf51a6a55c21477",
+      "liftover/hg19ToHg38.over.chain.gz": "47cd6ae45c5fd24a94b58634a90e66a3525245bbb946d37f75c895ca39d2d283",
+      "liftover/hg38ToHg19.over.chain.gz": "5d4fb82d782c2a688e5f380db080e3034e541ef860ce9e6f7433051e79d996c8",
+      "signature.json": "067ad97d2e95320b7b0b68d30a2fceffa855157385122e63c650ba694eef572b",
+      "TEST.in.maf": "6b6d83d4a797f6263edc83533f640ab320ad5d51ac59715c9afe3581f5fb98af",
+      "TEST.parsed.tsv": "631a062fb21d800be7bd3adc3ac9230852be9e126e2f073d5a901c1268aaba55"
+    },
+    "synthetic": true
+  },
+  "java_per_build": 1403,
+  "remaining_skips_per_build": 0,
+  "python_per_checkout": 120,
+  "local_source_hashes": {
+    "src/main/java/org/jlinalg/cli/IntogenCli.java": "a5c9d9ff83195872528fb509575ca22f142dcb6c8746c8dbd68b357f2692ea18",
+    "src/main/java/org/jlinalg/cli/IntogenHotmaps.java": "ff56a0be9b679979d1302e1ba99f515c46087f05aca35636411b815652b5510d",
+    "src/main/java/org/jlinalg/cli/IntogenHotmapsResults.java": "47af8e84aa136f979a0b45867878ba715beeae5098678c826504751197ccafb1",
+    "src/main/java/org/jlinalg/cli/IntogenHotmapsCorrection.java": "d6329e20f576eecfb33e2150843e22090de9900b153100bab2069919a5bd8c55",
+    "src/main/java/org/jlinalg/cli/IntogenHotmapsInputs.java": "19851780a9534055aa200da7b7c8afdeff6925e280a33346ccc7e228de656fe1",
+    "src/test/java/org/jlinalg/cli/IntogenHotmapsTest.java": "edf5cc30cd51014160db4182edf8c2e99cdd687c97a1aefc1c35bac1a73dccb8",
+    "src/test/java/org/jlinalg/cli/IntogenHotmapsInputsTest.java": "6aabf187b0c842b8271e2a30f5ea30f14993dd353ddea3c58188821690032da8",
+    "src/test/java/org/jlinalg/cli/IntogenHotmapsResultsTest.java": "1631a343206e5f8db55f5e9614253fc83d90229753f2638a149d7f143295c9ec",
+    "src/test/java/org/jlinalg/cli/IntogenHotmapsCorrectionTest.java": "2ec4b93bc4ad6bdfd0fb9cd30ca039a8bd82f99188e1b126e4ac57b1a161f06a",
+    "tools/literature/intogen/verify_hotmaps.py": "259b45d8679abea6ec3aaa0f96d417767016c81e14ed7fb4b724770ea75f444f",
+    "tools/literature/intogen/hotmaps_fixture.py": "66dae70b1215f6a3b192cb6d7769e773fea49fb74987384b622c60d8107e105d",
+    "src/main/resources/org/jlinalg/omics/intogen/hotmaps_v2023.zip": "25164c0b421770e2ea618c0a6da3a0f8449ddb7c2efc864e67d9486701943166",
+    "src/main/resources/org/jlinalg/omics/intogen/hotmaps_driver.py": "9bacef48f4dbbd36b046eb3d271bcaf0e2fa6b8087b4d8e14ba7bf431fbdcd4d",
+    "src/main/resources/org/jlinalg/catalog-20261225-r16/methods.tsv": "cc0a4f74a8f31fb935f15e05cd27eca35c2dd9e6a99148fdf857669538b56c95",
+    "docs/literature/catalog-methods.json": "276144ecd2128d331a0de2091f86fc108bd8c5b4a9ed060371c037fb859c52f3"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "methods.tsv": "cc0a4f74a8f31fb935f15e05cd27eca35c2dd9e6a99148fdf857669538b56c95",
+    "observations.tsv": "c1cfa478d56dafad0fb9a6f0b6df1eea272e1f3aeb1bf6821461a1e45a452adf",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "7840768ccc3c9c9c770bf93726d2dcabc469cae1fa43615ae8ee339723fd366d",
+    "summary.tsv": "4c87021731b08bd5b921126eaff00fc8336190debffd1d700d05508fb73233da",
+    "tools.tsv": "3f382278e0959addb8e26a05c043de2caf872ce649a5f53ecc9a2effa0ff4258"
+  },
+  "jars": {
+    "public": "882e64ff987699766d6aaca375430f5a0983aa1a526dda5594128c183c914a8c",
+    "cumulative": "7654ef3a5ecfffea56e7c55d3e7eab8245ed959abb86433ac5d20867294a9cef"
+  }
+}

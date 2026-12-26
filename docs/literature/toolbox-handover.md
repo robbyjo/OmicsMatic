@@ -394,6 +394,8 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 [Recalculate Bakta RNA counts](bakta-counts.md) and compare P054 quality labels. The Java operation covers final report totals. Skip annotation.
 
+[Run HotMAPS spatial clustering](intogen/HOTMAPS.md) for P042 using the v2023 source. Check the omitted group, mapping coverage and native correction before fitting.
+
 [Prepare and filter MutPanning results](intogen/MUTPANNING.md) for P042. Verify alignment evidence and review rescues before combining driver calls.
 
 [Calculate CBaSE positive selection](intogen/CBASE.md) for P042 with the v2023 script. Prepare the mutation table in Java and verify the model, retained simulations and warnings before fitting.
