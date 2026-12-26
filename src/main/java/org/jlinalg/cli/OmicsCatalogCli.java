@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261226","20261225-r16","20261225-r15","20261225-r14","20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261226-r2","20261226","20261225-r16","20261225-r15","20261225-r14","20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -49,7 +49,7 @@ final class OmicsCatalogCli {
               See tools.tsv for next steps and observations.tsv for separate version evidence.
               No software installation, runtime detection or study analysis is performed.
               SKIP3 missing catalog file. FAIL2 invalid catalog or option. See WARNINGS.md.
-            """.formatted(String.join(" and ",OmicsCatalogMethods.SNAPSHOTS),String.join(", ",SNAPSHOTS),DEFAULT_SNAPSHOT);
+            """.formatted(String.join(", ",OmicsCatalogMethods.SNAPSHOTS),String.join(", ",SNAPSHOTS),DEFAULT_SNAPSHOT);
     private static final String PAPER = "paper_id first_publication_date journal title authors doi pmid pmcid article_url";
     private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
     private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
@@ -445,6 +445,12 @@ final class OmicsCatalogCli {
             case "review-dorado" -> "Use dorado 6ma --input reads.pod5 --fasta genome.fa --models DIR --executable PATH --out NEW. "
                     + "Supply Dorado 0.7.2, SUP v5.0.0 and 6mA v1 for the R10.4.1 batch. "
                     + "Check the model choice in docs/literature/catalog-20261220/README.md. Sort and index before Modkit.";
+            case "review-medaka" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "P054 model supply only. Use medaka (--archive FILE | --download true | --installed DIR) "
+                    + "[--verify-only true] --out NEW for r941_min_sup_g507. The pinned medaka 1.4.4 and 1.12.1 "
+                    + "model archives are byte-identical. The authors’ software version and exact model bytes are unknown. "
+                    + "Skip the study-modified longread_umi workflow. No consensus run. See docs/literature/medaka.md."
+                    : "";
             case "review-rerio" -> "native-subset-validated".equals(t.get("project_status"))
                     ? "P110 model only. Use rerio --archive FILE | --download true | --installed DIR "
                     + "--research-use true [--verify-only true] --out NEW for res_dna_r941_min_modbases-all-context_v001. "

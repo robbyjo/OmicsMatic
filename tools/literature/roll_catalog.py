@@ -834,6 +834,27 @@ def verify_p137_plot_calls(data):
                     "Changed P137 patient selection")
 
 
+def verify_medaka_review(manifest, retained, uses):
+    """P054 identifies a model, while the reported software release stays unknown."""
+    if edition_id(manifest) != "20261226-r2":
+        return
+    require(not any(manifest.get(k) for k in ("retired", "added", "additional_uses", "new_tools", "publish_sources")),
+            "Only an existing P054 operation may be qualified")
+    items = manifest.get("qualified_tools", [])
+    require(len(items) == 1 and items[0]["tool_id"] == "review-medaka" and
+            items[0]["project_status"] == "native-subset-validated" and
+            items[0]["implementation_source"] == "src/main/java/org/jlinalg/cli/MedakaModel.java",
+            "Expected the native medaka model operation only")
+    scope = items[0].get("scope", "")
+    require("P054" in scope and "r941_min_sup_g507" in scope, "Identify the specific P054 model in the scope")
+    roles = [u for u in uses if u["paper_id"] == "P054" and u["tool_id"] in {"review-medaka", "review-longread-umi"}]
+    require(retained["P054"]["pmcid"] == "PMC12823411" and
+            sorted((u["tool_id"], u["version"]) for u in roles) == [("review-longread-umi", "0.3.2"),
+                                                                    ("review-medaka", "")] and
+            any(u["tool_id"] == "review-medaka" and "r941_min_sup_g507" in u["use_summary"] for u in roles),
+            "Preserve the model identifier, unreported medaka release and separate longread_umi record")
+
+
 def verify_rerio_review(manifest, retained, uses):
     """Only the P110 model operation changes status. Guppy is a separate observation."""
     if edition_id(manifest) != "20261226":
@@ -1171,6 +1192,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     verify_p137_plot_review(manifest, retained, kept, sources)
     verify_webgestalt_review(manifest, retained, kept)
     verify_rerio_review(manifest, retained, kept)
+    verify_medaka_review(manifest, retained, kept)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -1199,7 +1221,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261226")
+    parser.add_argument("--edition", default="20261226-r2")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -1250,7 +1272,9 @@ def main():
                 f.write(data)
         require(path.read_bytes() == data, "Unexpected contents in " + name)
         print(name, len(data.splitlines()) - 1, digest(data))
-    if args.edition == "20261226":
+    if args.edition == "20261226-r2":
+        print("Checked the P054 model record. The medaka release is unknown and longread_umi remains skipped.")
+    elif args.edition == "20261226":
         print("Checked the existing P110 model and Guppy records. No new article observations.")
     elif not args.sources:
         print("New study and additional-use files were not checked. Use --sources for their hashes and paragraph anchors.")

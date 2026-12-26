@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
-EDITION = DOCS / "catalog-20261226"
+EDITION = DOCS / "catalog-20261226-r2"
 HEADER = ("tool_id", "tool", "status", "papers", "source_review", "action")
 PENDING = {"missing", "needs-project-review"}
 
@@ -35,7 +35,14 @@ def evidence(rows, uses, papers, fetch):
         label, paper = record["tool_id"], record["paper_id"]
         require(label not in reviewed, "Duplicate review record.")
         row = rows[label]
-        require((row["tool"], row["project_status"]) == (record["tool"], record["project_status"]),
+        expected_status = record["project_status"]
+        if label == "review-medaka":
+            # Keep the original article review and hash checks, even though the separate
+            # model operation has since qualified and is absent from the pending list.
+            require((paper, record["reported_version"], expected_status) == ("P054", "", "needs-project-review"),
+                    "Keep the original unversioned medaka attribution.")
+            expected_status = "native-subset-validated"
+        require((row["tool"], row["project_status"]) == (record["tool"], expected_status),
                 "Review is stale. Reconcile the tool name and status.")
         require(uses[label] == [(paper, record["reported_version"])], "Check paper, tool and version.")
         require(papers[paper].lower() == record["doi"].lower(), "Check the source DOI.")
@@ -69,13 +76,14 @@ def evidence(rows, uses, papers, fetch):
 
 
 def pending(fetch=False):
-    rows = {r["tool_id"]: r for r in read_table("implementation-status.tsv") if r["project_status"] in PENDING}
+    labels = {r["tool_id"]: r for r in read_table("implementation-status.tsv")}
+    rows = {key: row for key, row in labels.items() if row["project_status"] in PENDING}
     names = {r["tool"]: k for k, r in rows.items()}
     uses = defaultdict(list)
     for use in read_table("tool-uses.tsv"):
         uses[use["tool_id"]].append((use["paper_id"], use["version"]))
     papers = {r["paper_id"]: r["doi"] for r in read_table("papers.tsv")}
-    reviewed = evidence(rows, uses, papers, fetch)
+    reviewed = evidence(labels, uses, papers, fetch)
     text = (DOCS / "toolbox-handover.md").read_text(encoding="utf8")
     section = text.split("## Skipped analyses for 26 December 2026\n", 1)[1].split("### Excluded by request", 1)[0]
     found = {}
@@ -92,7 +100,7 @@ def pending(fetch=False):
         action = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", action)
         found[label] = (label, tool, rows[label]["project_status"], studies,
                         record["pmcid"] if record else "", action)
-    require(set(found) == set(rows) and len(found) == 16, "Reconcile the open items with the pinned edition.")
+    require(set(found) == set(rows) and len(found) == 15, "Reconcile the open items with the pinned edition.")
     return list(found.values())
 
 

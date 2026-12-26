@@ -74,9 +74,10 @@ def main():
         for name, digest in record["catalog_sha256"].items():
             data = archive.read("org/jlinalg/" + SNAPSHOT + "/" + name)
             check(data == (TABLES / name).read_bytes() and sha(data) == digest, name)
-        for name in ("papers.tsv", "tool-uses.tsv"):
-            current = archive.read("org/jlinalg/catalog-20261226/" + name)
-            check(current == (TABLES / name).read_bytes(), "shared method index mismatch in " + name)
+        for edition in ("20261226", "20261226-r2"):
+            for name in ("papers.tsv", "tool-uses.tsv"):
+                current = archive.read(f"org/jlinalg/catalog-{edition}/" + name)
+                check(current == (TABLES / name).read_bytes(), f"shared method index mismatch in {edition}/{name}")
     check(sha(RESOURCE.read_bytes()) == record["methods_sha256"], "method review changed")
     papers = {r["paper_id"]: r for r in table(TABLES / "papers.tsv")}
     uses = table(TABLES / "tool-uses.tsv")
@@ -109,8 +110,9 @@ def main():
 
     full = run("all")
     check(table(full / "methods.tsv") == rows, "incomplete method export")
-    previous = run("previous", "--snapshot", "20261225-r16")
-    check(table(previous / "methods.tsv") == rows, "lost r16 method export")
+    for edition in ("20261225-r16", "20261226", "20261226-r2"):
+        snapshot = run(edition, "--snapshot", edition)
+        check(table(snapshot / "methods.tsv") == rows, f"lost {edition} method export")
     baseline = table(full / "observations.tsv")
     check(len(uses) == len(baseline) == 4409, "observation count")
     for i, (u, v) in enumerate(zip(uses, baseline), 1):

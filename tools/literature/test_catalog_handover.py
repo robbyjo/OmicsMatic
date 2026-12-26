@@ -17,7 +17,7 @@ else:
 
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
-EDITION = DOCS / "catalog-20261226"
+EDITION = DOCS / "catalog-20261226-r2"
 
 
 def records(name):
@@ -29,13 +29,23 @@ class CatalogHandoverTest(unittest.TestCase):
     def test_offline_actions_skip_exclusions_and_preserve_versions(self):
         with patch.object(checks.urllib.request, "urlopen", side_effect=AssertionError("Unexpected network")):
             rows = {row[0]: row for row in checks.pending()}
-        self.assertEqual(16, len(rows))
+        self.assertEqual(15, len(rows))
         self.assertNotIn("review-rerio", rows)
         self.assertNotIn("cellranger", rows)
         self.assertIn("EditCo", rows["ice-analysis"][-1])
         self.assertIn("v0.3.2", rows["review-longread-umi"][-1])
-        self.assertNotIn("v0.3.2", rows["review-medaka"][-1])
-        self.assertEqual(5, sum(bool(row[4]) for row in rows.values()))
+        self.assertNotIn("review-medaka", rows)
+        self.assertEqual(4, sum(bool(row[4]) for row in rows.values()))
+
+    def test_medaka_attribution_still_checked_outside_pending_list(self):
+        uses = list(records("tool-uses.tsv"))
+        medaka, = (r for r in uses if r["tool_id"] == "review-medaka")
+        self.assertEqual(("P054", ""), (medaka["paper_id"], medaka["version"]))
+        medaka["version"] = "1.12.1"
+        with patch.object(checks, "read_table", side_effect=lambda name:
+                          uses if name == "tool-uses.tsv" else list(records(name))):
+            with self.assertRaisesRegex(ValueError, "paper, tool and version"):
+                checks.pending()
 
     def check_source_problem(self, code, message, **kwargs):
         output, errors = io.StringIO(), io.StringIO()
@@ -72,6 +82,8 @@ class CatalogHandoverTest(unittest.TestCase):
         text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
         self.assertIn("](rerio.md)", text)
         self.assertIn("Guppy 6.5.7 execution remains skipped", text)
+        self.assertIn("](medaka.md)", text)
+        self.assertIn("P054 consensus execution remains skipped", text)
         section = text.split("## Skipped analyses for 26 December 2026\n", 1)[1].split("\n## ", 1)[0]
         groups = {
             "Missing implementations": "missing",

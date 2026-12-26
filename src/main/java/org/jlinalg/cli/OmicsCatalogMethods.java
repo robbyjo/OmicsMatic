@@ -7,7 +7,7 @@ import org.apache.commons.csv.CSVRecord;
 /** Named methods within a particular paper observation. These are not extra software labels. */
 final class OmicsCatalogMethods {
     private static final String RESOURCE_SNAPSHOT = "20261225-r16";
-    static final List<String> SNAPSHOTS = List.of("20261226", RESOURCE_SNAPSHOT);
+    static final List<String> SNAPSHOTS = List.of("20261226-r2", "20261226", RESOURCE_SNAPSHOT);
     static final String COLUMNS = "observation_row paper_id tool_id method aliases kind reported_version"
             + " use_in_paper command limits guide xml_url body_paragraph paragraph_sha256";
     private static final String PAPERS = "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52";

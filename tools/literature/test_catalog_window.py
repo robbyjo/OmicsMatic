@@ -12,6 +12,55 @@ from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
 
 
+class December26RevisionTwoTest(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261226-r2"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261226"
+
+    def test_medaka_model_only_preserves_paper_versions_and_workflow_status(self):
+        self.assertEqual("20261226-r2", edition_id(self.review))
+        self.assertEqual("20261226", self.review["previous"])
+        unchanged = ("papers.tsv", "tool-uses.tsv", "version-evidence.tsv")
+        before = "../public-source-backlog-20261226.tsv"
+        self.assertEqual({*unchanged, "implementation-status.tsv", before}, set(self.review["baseline"]))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()), name)
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        for name in unchanged:
+            self.assertEqual((self.previous / name).read_bytes(), current[name], name)
+        self.assertEqual((self.previous / before).read_bytes(), current["../public-source-backlog-20261226-r2.tsv"])
+
+        def labels(data):
+            return {r["tool_id"]: r for r in csv.DictReader(io.StringIO(data.decode()), delimiter="\t")}
+
+        old = labels((self.previous / "implementation-status.tsv").read_bytes())
+        new = labels(current["implementation-status.tsv"])
+        self.assertEqual("needs-project-review", old["review-medaka"]["project_status"])
+        expected = dict(old["review-medaka"], project_status="native-subset-validated",
+                        source_publication="published", public_source_url="https://github.com/robbyjo/OmicsMatic/"
+                        "blob/main/src/main/java/org/jlinalg/cli/MedakaModel.java")
+        self.assertEqual({**old, "review-medaka": expected}, new)
+        self.assertEqual("needs-project-review", new["review-longread-umi"]["project_status"])
+        tested = [row for row in new.values() if row["project_status"] in
+                  {"native-subset-validated", "upstream-adapter-validated"}]
+        self.assertEqual(955, len(tested))
+        self.assertEqual(549, sum(r["project_status"] == "native-subset-validated" for r in tested))
+        self.assertEqual(406, sum(r["project_status"] == "upstream-adapter-validated" for r in tested))
+        self.assertEqual(4100, sum(int(r["observations"]) for r in tested))
+        self.assertEqual(3699, sum(int(r["papers"]) for r in tested))
+
+    def test_reject_unrelated_or_unspecified_model_qualification(self):
+        item, = self.review["qualified_tools"]
+        for change in ({"scope": "Consensus execution"}, {"tool_id": "review-longread-umi"},
+                       {"project_status": "upstream-adapter-validated"},
+                       {"implementation_source": "src/main/java/org/jlinalg/cli/Other.java"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                build(self.previous, dict(self.review, qualified_tools=[{**item, **change}]))
+
+
 class December26Test(unittest.TestCase):
     def setUp(self):
         self.folder = ROOT / "catalog-20261226"

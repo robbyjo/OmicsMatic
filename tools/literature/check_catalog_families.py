@@ -12,8 +12,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = "https://github.com/robbyjo/OmicsMatic/blob/main/"
-CURRENT = "20261226"
-EDITIONS = [CURRENT, "20261225-r16", "20261225-r15", "20261225-r14", "20261225-r13", "20261225-r12", "20261225-r11", "20261225-r10", "20261225-r9", "20261225-r8", "20261225-r7", "20261225-r6", "20261225-r5", "20261225-r4", "20261225-r3", "20261225-r2", "20261225", "20261224-r2", "20261224", "20261223", "20261221", "20261220", "20261215"]
+CURRENT = "20261226-r2"
+EDITIONS = [CURRENT, "20261226", "20261225-r16", "20261225-r15", "20261225-r14", "20261225-r13", "20261225-r12", "20261225-r11", "20261225-r10", "20261225-r9", "20261225-r8", "20261225-r7", "20261225-r6", "20261225-r5", "20261225-r4", "20261225-r3", "20261225-r2", "20261225", "20261224-r2", "20261224", "20261223", "20261221", "20261220", "20261215"]
 # Expected primary ID, command and matching Java test source, independent of the JAR.
 ROUTES = {
     "cojo": ("gcta", "gcta-tools", "GctaCojoCliTest"),
@@ -105,7 +105,9 @@ def main():
             check(set(ROUTES) == {s for s, r in labels.items() if r["project_status"] == "validated-family-alias"},
                   "Update route coverage for the current catalog")
             skipped = table(folder / "skipped.tsv")
-            check(len(skipped) == 19 and all(r["tool_id"] != "review-rerio" for r in skipped),
+            held = {r["tool_id"] for r in skipped}
+            check(len(skipped) == 18 and "review-longread-umi" in held
+                  and not held.intersection({"review-medaka", "review-rerio"}),
                   "Changed skip coverage")
             check(len(links) == 85 and len({r["paper_id"] for r in links}) == 54, "Changed link coverage")
             for row in links:

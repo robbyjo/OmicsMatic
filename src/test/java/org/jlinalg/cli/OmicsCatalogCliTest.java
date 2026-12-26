@@ -13,9 +13,9 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class OmicsCatalogCliTest {
-    private static final Set<String> SINCE_DECEMBER_21 = Set.of("20261221","20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261226");
-    private static final Set<String> SINCE_DECEMBER_23 = Set.of("20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261226");
-    private static final Set<String> SINCE_DECEMBER_24 = Set.of("20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261226");
+    private static final Set<String> SINCE_DECEMBER_21 = Set.of("20261221","20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261226","20261226-r2");
+    private static final Set<String> SINCE_DECEMBER_23 = Set.of("20261223","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261226","20261226-r2");
+    private static final Set<String> SINCE_DECEMBER_24 = Set.of("20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261226","20261226-r2");
     @TempDir Path tmp;
     private Path target;
     private String run(int code, String... filters) throws IOException {
@@ -174,10 +174,13 @@ class OmicsCatalogCliTest {
         run(0);
         var lines = read("skipped.tsv").lines().skip(1).toList();
         assertEquals(totals().get("skip_labels"),lines.size());
-        assertEquals(19,lines.size());
-        assertEquals(63,lines.stream().mapToInt(s -> Integer.parseInt(s.split("\t",-1)[5])).sum());
+        assertEquals(18,lines.size());
+        assertEquals(62,lines.stream().mapToInt(s -> Integer.parseInt(s.split("\t",-1)[5])).sum());
         assertEquals(51L,lines.stream().flatMap(s -> Arrays.stream(s.split("\t",-1)[6].split(","))).distinct().count());
         assertFalse(lines.stream().anyMatch(s -> s.startsWith("review-rerio\t")));
+        assertFalse(lines.stream().anyMatch(s -> s.startsWith("review-medaka\t")));
+        assertTrue(lines.stream().anyMatch(s -> s.startsWith("review-longread-umi\t") &&
+                s.split("\t",-1)[6].equals("P054")));
         assertTrue(lines.get(0).startsWith("cellranger\tCell Ranger\texcluded-by-user\tExcluded by user\t"));
         assertTrue(lines.get(1).contains("P014,P032,P144,P230"));
         assertTrue(lines.stream().anyMatch(s -> s.startsWith("louper\t") &&
@@ -834,11 +837,11 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261226"})
+    @ValueSource(strings={"default","20261226","20261226-r2"})
     void rerioQualifiesOnlyTheP110Model(String snapshot) throws IOException {
         String console = snapshot.equals("default") ? run(0,"--paper","P110","--id","review-rerio")
                 : run(0,"--snapshot",snapshot,"--paper","P110","--id","review-rerio");
-        assertTrue(read("manifest.yaml").contains("bundled-20261226"));
+        assertTrue(read("manifest.yaml").contains("bundled-" + (snapshot.equals("default") ? "20261226-r2" : snapshot)));
         String tools = read("tools.tsv");
         assertTrue(tools.contains("review-rerio\tRerio\tnative-subset-validated\t1\t1\tpublished\t"),tools);
         assertTrue(tools.contains("src/main/java/org/jlinalg/cli/RerioModel.java"),tools);
@@ -854,7 +857,29 @@ class OmicsCatalogCliTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"20261225-r16","20261226"})
+    @ValueSource(strings={"default","20261226-r2"})
+    void medakaQualifiesOnlyModelSupplyAndKeepsTheStudyReleaseUnknown(String snapshot) throws IOException {
+        String console = snapshot.equals("default") ? run(0,"--paper","P054","--id","review-medaka")
+                : run(0,"--snapshot",snapshot,"--paper","P054","--id","review-medaka");
+        assertTrue(read("manifest.yaml").contains("bundled-20261226-r2"));
+        String tools = read("tools.tsv");
+        assertTrue(tools.contains("review-medaka\tmedaka\tnative-subset-validated\t1\t1\tpublished\t"),tools);
+        assertTrue(tools.contains("src/main/java/org/jlinalg/cli/MedakaModel.java"),tools);
+        for (String phrase : List.of("P054 model supply only", "r941_min_sup_g507",
+                "medaka (--archive FILE | --download true | --installed DIR) [--verify-only true] --out NEW",
+                "1.4.4 and 1.12.1", "byte-identical", "software version and exact model bytes are unknown",
+                "Skip the study-modified longread_umi workflow", "No consensus run", "docs/literature/medaka.md")) {
+            assertTrue(tools.contains(phrase),phrase);
+            assertTrue(console.contains(phrase),phrase);
+        }
+        assertEquals(0,totals().get("skip_labels"));
+        assertEquals(1,read("skipped.tsv").lines().count());
+        assertEquals(1,totals().get("observations"));
+        assertTrue(read("observations.tsv").contains("\tP054\treview-medaka\tmedaka\t\t"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"20261225-r16","20261226","20261226-r2"})
     void statusOnlyUpdateReusesTheReviewedMethodIndex(String snapshot) throws IOException {
         run(0,"--snapshot",snapshot,"--paper","P032","--method","GSEA");
         assertTrue(read("manifest.yaml").contains("bundled-" + snapshot));
@@ -1448,29 +1473,42 @@ class OmicsCatalogCliTest {
         assertFalse(read("observations.tsv").contains("P180\t"));
     }
 
-    private void verifyDecember26Transition(Path current) throws IOException {
-        Path prior = current.resolveSibling("catalog-20261225-r16");
+    private void verifyDecember26Transition(Path current, boolean second) throws IOException {
+        Path prior = current.resolveSibling(second ? "catalog-20261226" : "catalog-20261225-r16");
         for (String file : List.of("papers.tsv","tool-uses.tsv","version-evidence.tsv"))
             assertEquals(-1L,Files.mismatch(prior.resolve(file),current.resolve(file)),file);
         var before = new HashSet<>(Files.readAllLines(prior.resolve("implementation-status.tsv")));
         var after = new HashSet<>(Files.readAllLines(current.resolve("implementation-status.tsv")));
-        assertTrue(before.remove("review-rerio\tRerio\tneeds-project-review\t1\t1\t\t-"));
-        assertTrue(after.remove("review-rerio\tRerio\tnative-subset-validated\t1\t1\tpublished\t"
-                + "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/RerioModel.java"));
+        String label = second ? "review-medaka\tmedaka" : "review-rerio\tRerio";
+        String source = second ? "MedakaModel.java" : "RerioModel.java";
+        assertTrue(before.remove(label + "\tneeds-project-review\t1\t1\t\t-"));
+        assertTrue(after.remove(label + "\tnative-subset-validated\t1\t1\tpublished\t"
+                + "https://github.com/robbyjo/OmicsMatic/blob/main/src/main/java/org/jlinalg/cli/" + source));
         assertEquals(before,after);
         var counts = new HashMap<String,Integer>();
-        read("tools.tsv").lines().skip(1).forEach(s -> counts.merge(s.split("\t",4)[2],1,Integer::sum));
-        assertEquals(548,counts.get("native-subset-validated"));
+        int pairs = 0, uses = 0;
+        for (String row : read("tools.tsv").lines().skip(1).toList()) {
+            String[] fields = row.split("\t",6);
+            counts.merge(fields[2],1,Integer::sum);
+            if (fields[2].equals("native-subset-validated") || fields[2].equals("upstream-adapter-validated")) {
+                pairs += Integer.parseInt(fields[3]);
+                uses += Integer.parseInt(fields[4]);
+            }
+        }
+        assertEquals(second ? 3699 : 3698,pairs);
+        assertEquals(second ? 4100 : 4099,uses);
+        assertEquals(second ? 955 : 954,counts.get("native-subset-validated") + counts.get("upstream-adapter-validated"));
+        assertEquals(second ? 549 : 548,counts.get("native-subset-validated"));
         assertEquals(406,counts.get("upstream-adapter-validated"));
         assertEquals(9,counts.get("missing"));
-        assertEquals(7,counts.get("needs-project-review"));
+        assertEquals(second ? 6 : 7,counts.get("needs-project-review"));
         assertEquals(3,counts.get("excluded-by-user"));
     }
 
     @ParameterizedTest
-    @ValueSource(strings={"default","20261226","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261223","20261221","20261220"})
+    @ValueSource(strings={"default","20261226-r2","20261226","20261224","20261224-r2","20261225","20261225-r2","20261225-r3","20261225-r4","20261225-r5","20261225-r6","20261225-r7","20261225-r8","20261225-r9","20261225-r10","20261225-r11","20261225-r12","20261225-r13","20261225-r14","20261225-r15","20261225-r16","20261223","20261221","20261220"})
     void rollingSnapshot(String selection) throws Exception {
-        String stamp = selection.equals("default") ? "20261226" : selection;
+        String stamp = selection.equals("default") ? "20261226-r2" : selection;
         if (selection.equals("default")) run(0);
         else run(0,"--snapshot",stamp);
         String manifest = read("manifest.yaml");
@@ -1509,10 +1547,11 @@ class OmicsCatalogCliTest {
         boolean sinceDecember23 = SINCE_DECEMBER_23.contains(stamp);
         assertEquals(!sinceDecember23,ids.contains("P172"));
         assertEquals(sinceDecember23,ids.contains("R053"));
-        if (stamp.equals("20261226")) {
+        boolean second = stamp.equals("20261226-r2");
+        if (second || stamp.equals("20261226")) {
             assertEquals(Map.of("papers",250,"labels",1066,"paper_tool_pairs",3983,"observations",4409,
-                    "supplementary_citations",167,"different_versions",8,"skip_labels",19),totals);
-            verifyDecember26Transition(source);
+                    "supplementary_citations",167,"different_versions",8,"skip_labels",second ? 18 : 19),totals);
+            verifyDecember26Transition(source,second);
             return;
         }
         if (sinceDecember23) {
@@ -1794,7 +1833,8 @@ class OmicsCatalogCliTest {
             "review-longread-umi,P054,exact study revision",
             "review-medaka,P054,software version is unspecified"})
     void reviewedSkipIsConsistent(String id, String study, String detail) throws IOException {
-        String console = run(0,"--id",id);
+        String console = id.equals("review-medaka") ? run(0,"--snapshot","20261226","--id",id)
+                : run(0,"--id",id);
         assertEquals(1,totals().get("skip_labels"));
         var line = read("skipped.tsv").lines().skip(1).findFirst().orElseThrow().split("\t",-1);
         assertEquals(id,line[0]);
@@ -2137,7 +2177,7 @@ class OmicsCatalogCliTest {
         boolean useDefault=edition.equals("default");
         if (useDefault) run(0,"--paper","P191","--id","aouprs");
         else run(0,"--snapshot",edition,"--paper","P191","--id","aouprs");
-        String stamp=useDefault ? "20261226" : edition;
+        String stamp=useDefault ? "20261226-r2" : edition;
         assertTrue(read("manifest.yaml").contains("bundled-"+stamp));
         int count=SINCE_DECEMBER_24.contains(stamp) ? 1 : 0;
         assertEquals(Map.of("papers",count,"labels",count,"paper_tool_pairs",count,"observations",count,

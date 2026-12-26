@@ -1,5 +1,7 @@
 # Omics toolbox handover, 26 December 2026 (UTC)
 
+[Check the P054 medaka model](medaka.md) with `medaka --archive FILE --out NEW`. To check an installed model or retrieve the archive, replace `--archive FILE` with `--installed DIR` or `--download true`. Add `--verify-only true` to verify the model without installing it. Releases v1.4.4 and v1.12.1 contain identical `r941_min_sup_g507_model.tar.gz` archives. The authors’ software build and exact model bytes remain unknown. **P054 consensus execution remains skipped.** The study used a modified longread_umi workflow.
+
 [Obtain and verify the P110 Rerio model](rerio.md) with the native `rerio` command. Choose one source with `--archive FILE`, `--download true` or `--installed DIR`. Use `--out NEW` and confirm `--research-use true` only if the model terms permit your internal research use. Add `--verify-only true` to check the model without installing it. The tested scope covers `res_dna_r941_min_modbases-all-context_v001` only. **Licensed Guppy 6.5.7 execution remains skipped.**
 
 [Match measured features between runs](match-between-runs.md) for the matching step reported in P032. Check held-out recovery, incorrect transfers and unverified assignments. Keep licensed MaxQuant execution pending.
@@ -100,7 +102,7 @@
 
 [Score VCF or BGEN dosages in Java](plink-score.md) with `plink-tools --task dosage --operation score --engine native`. Verify the effect allele and missing-call policy for P088, P114 and P150. Inspect both audits before combining chromosomes. The PLINK 2 adapter remains available for original execution.
 
-[Search the revised catalog](catalog-20261226/README.md) with `omics-catalog search --out NEW`. Check `skipped.tsv` first. P110 now lists the Rerio model operation separately from the licensed Guppy step. Pass `--snapshot 20261225-r16` for the previous edition, which added [WebGestalt](perseus/webgestalt.md) as the provider for P020’s proteomic GSEA.
+[Search the revised catalog](catalog-20261226-r2/README.md) with `omics-catalog search --out NEW`. Check `skipped.tsv` first. P054 now lists medaka model supply separately from the modified longread_umi workflow. Pass `--snapshot 20261226` for the previous edition, which qualified the P110 Rerio model operation.
 
 [Cluster weighted graphs in Java](scanpy-leiden.md) with `cell-embed --method leiden --engine java`. Check the objective, resolution and graph definition. A [23-study supplement](scanpy-leiden/paper-uses.tsv) details the human studies, including R043 and R045.
 
@@ -274,9 +276,9 @@ For quantitative REGENIE [variance and joint tests on fixed masks](regenie-five-
 
 [Native limma batch adjustment](limma-batch.md) covers the P046, P168 and P201 methods. Review the P046 donor and cell-type confounding before interpreting the combined fit.
 
-[Search the current 250 papers](catalog-20261226/README.md) or open the [tool uses](catalog-20261226/tool-uses.tsv) and [implementation status](catalog-20261226/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,409 uses across 3,983 paper–tool pairs and 1,066 labels. Of those labels, 954 have tested operations, including 548 native Java subsets and 406 upstream adapters.
+[Search the current 250 papers](catalog-20261226-r2/README.md) or open the [tool uses](catalog-20261226-r2/tool-uses.tsv) and [implementation status](catalog-20261226-r2/implementation-status.tsv). This edition includes 63 Nature, 102 Nature Genetics and 85 AJHG articles. It records 4,409 uses across 3,983 paper–tool pairs and 1,066 labels. Of those labels, 955 have tested operations, including 549 native Java subsets and 406 upstream adapters. These tested operations cover 4,100 uses across 3,699 paper–tool pairs.
 
-**[Review skipped analyses](#skipped-analyses-for-26-december-2026).** The 19 skipped labels affect 63 uses across 51 papers. Nine tools are missing, seven need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
+**[Review skipped analyses](#skipped-analyses-for-26-december-2026).** The 18 skipped labels affect 62 uses across 51 papers. Nine tools are missing, six need review and three are excluded. Check the next steps in `skipped.tsv` from `omics-catalog search`. Use your own eligible licensed runtimes for LoupeR, CIBERSORTx and Gurobi. Leave MaxQuant and MaxDIA execution pending. Cell Ranger stays excluded.
 
 [Apply DESeq2 variance stabilization in Java](deseq2-vst.md) with a supplied trend or estimate the trend in R. Review the P086 function correction and the EPICC study comparison.
 
@@ -482,25 +484,25 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 [Review GC-FID trace integration for R049](chemstation.md). Check reported denominators, overlapping peaks and class assignments before profiling. The paired instrument files are public validation examples. The original participant chromatograms are unavailable.
 
-**Pending work.** Filter with `--status missing` for 9 labels or `--status needs-project-review` for 7 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
+**Pending work.** Filter with `--status missing` for 9 labels or `--status needs-project-review` for 6 more. For R053 [check DeepPheWAS counts and exclusions](deepphewas.md). Skip cohort replication without authorized records and matching definitions. Skip ZEN image acquisition without eligible hardware and software. Read `WARNINGS.md` and the instructions in `tools.tsv` before using any results. For R052, preserve the original keys when comparing the supplement and Catalog. Skip LoupeR export until you supply your own licensed converter and eligible 10x inputs. Export validation is pending.
 
 ## Skipped analyses for 26 December 2026
 
-**Skip these 19 labels when running the 26 December edition.** The [status table](catalog-20261226/implementation-status.tsv) and [study records](catalog-20261226/tool-uses.tsv) identify 63 uses in 51 papers. This leaves 16 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261226/papers.tsv). Keep private credentials and licensed software outside Git.
+**Skip these 18 labels when running the 26 December edition.** The [status table](catalog-20261226-r2/implementation-status.tsv) and [study records](catalog-20261226-r2/tool-uses.tsv) identify 62 uses in 51 papers. This leaves 15 open items after the three exclusions. Match study IDs to the [paper list](catalog-20261226-r2/papers.tsv). Keep private credentials and licensed software outside Git.
 
-Use the [catalog search](catalog-20261226/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
+Use the [catalog search](catalog-20261226-r2/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
 **Read the next step for each skipped tool.** In a new output directory, run
 `java -jar omicsmatic.jar omics-catalog search --paper P054 --out review`.
 For up to five skipped labels the console and `WARNINGS.md` show each reason and action.
 For larger searches use the `next_step` column in `skipped.tsv`. The same advice appears in
-`tools.tsv`. The five study reviews below apply only to a single matching observation with
+`tools.tsv`. The four pending study reviews below apply only to a single matching observation with
 the reviewed paper ID, PMC ID, version field and status. A missing version stays blank.
 Catalog searches do not run the underlying analyses.
 
-**Source review updated 26 December 2026.** [Five attributions from four papers](pending-source-review.json) distinguish the software named by each study from the evidence still needed for validation. The review leaves all execution statuses in place. For P054 the [public release](https://github.com/SorenKarst/longread_umi/releases/tag/v0.3.2) establishes the base version only.
+**Source review updated 26 December 2026.** The [five historical attributions from four papers](pending-source-review.json) still undergo source checks. Four remain on the pending list. [P054](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/#Par54) identifies the medaka model but leaves the software release unspecified. The [longread_umi public release](https://github.com/SorenKarst/longread_umi/releases/tag/v0.3.2) establishes the base version only.
 
-From the repository root, run `python tools/literature/check_pending_evidence.py` to list all 16 outstanding actions as TSV. Add `--fetch` to check the four public article snapshots against their recorded SHA-256 digests, DOIs and paragraph anchors in memory. Paragraph hashes cover the UTF-8 text of each XML paragraph with inline nodes joined in document order and outer whitespace removed. The [checker](../../tools/literature/check_pending_evidence.py) performs no study analysis. An unavailable input returns SKIP3. A mismatch returns FAIL2 and withholds the list.
+From the repository root, run `python tools/literature/check_pending_evidence.py` to list all 15 outstanding actions as TSV. Add `--fetch` to check the four public article snapshots against their recorded SHA-256 digests, DOIs and paragraph anchors in memory. Paragraph hashes cover the UTF-8 text of each XML paragraph with inline nodes joined in document order and outer whitespace removed. The [checker](../../tools/literature/check_pending_evidence.py) performs no study analysis. An unavailable input returns SKIP3. A mismatch returns FAIL2 and withholds the list.
 
 ### Missing implementations
 
@@ -526,7 +528,6 @@ From the repository root, run `python tools/literature/check_pending_evidence.py
 | NIS-Elements Basic Research | R046 | Verify instrument access and software eligibility with the imaging facility. Offline summaries cannot verify microscope acquisition. |
 | AlphaFold 3 | R042 | [AlphaFold 3 via AlphaFold Server](https://pmc.ncbi.nlm.nih.gov/articles/PMC13391353/#Par39). Keep execution pending. Require authorized study-specific evaluation. A database lookup cannot validate the server results. |
 | longread_umi | P054 | [Study-modified longread_umi v0.3.2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/#Par54). Keep the analysis pending. Establish the exact study revision and its provenance. A public base release alone cannot verify the changes. |
-| medaka | P054 | [medaka model named, software version unspecified in this passage](https://pmc.ncbi.nlm.nih.gov/articles/PMC12823411/#Par54). Keep this review separate. Verify the software build from the authors’ environment record. A model identifier does not identify the software release. |
 
 ### Excluded by request
 
