@@ -4,6 +4,10 @@ Use `intogen fit` when you have seven gene-level result tables for a single coho
 
 **Read `WARNINGS.md` before interpreting the output.** A grid-only run omits the release's stochastic refinement. To request it, add `--refine-python PATH_TO_PYTHON --rng-seed 1` using the [v2023 combination environment](ORIGINAL.md). Keep the runtime, input files, census version and seed with the results. If a required input or executable is unavailable, the command reports **SKIP3**. Supply it and retry in a fresh directory. **FAIL2** means the invocation or analysis failed. Inspect stderr and any diagnostics before retrying. A failed refinement does not silently publish a native grid run.
 
+## Prepare the clustering table
+
+[Calculate OncodriveCLUSTL](ONCODRIVECLUSTL.md) with the matching mutation set, coding intervals, hg38 reference and cohort signature. Inspect `eligibility.tsv` and supply `elements_results.txt` to `--oncodriveclustl`. Only genes with analytical probabilities contribute.
+
 ## Prepare the functional impact table
 
 [Calculate OncodriveFML](ONCODRIVEFML.md) with the matching mutation set, impact scores and cohort signature. Supply the resulting `oncodrivefml.tsv.gz` to `--oncodrivefml`. Check the number of scored samples and both multiple-testing columns before combining results.

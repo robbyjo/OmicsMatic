@@ -1,0 +1,460 @@
+{
+  "scope": "P042 region-restricted mutation clustering on generated controls compared to OncodriveCLUSTL 1.1.3. The installed revision, study inputs and seed are unknown.",
+  "paper": {
+    "paper_id": "P042",
+    "article": {
+      "pmcid": "PMC12851938",
+      "doi": "10.1038/s41586-025-09812-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d"
+    },
+    "paragraph_sha256": "a49a22ebc6de76c07baffda0bc23980f6ea94a230e2ccd208e0418aa4f33ba43",
+    "body_paragraph_zero_based": 47,
+    "workflow": "IntOGen v2023",
+    "component": "OncodriveCLUSTL",
+    "installed_version": null,
+    "seed": null,
+    "replayed": false
+  },
+  "controls": {
+    "release": {
+      "release": "1.1.3",
+      "source_archive": "97f0a1e413f2f9924239bb00bf861f408eed502fd39e472a4035d65643b6896d",
+      "jar": "115cd11ebfc38b0f0b08888bb85da9b1bd4350e95c8c0fff1eed5859b3662c9a",
+      "verifier": "4a348416ad05f9c817ec4fdf6b961ee80a0b0aa9f9b4559d19e1d486f8e61747",
+      "inputs": {
+        "chr1.txt": "e179e039ffe0b7cd34c77266fa556613fb1b103d26bd9715dff08796885b3918",
+        "cohort.tsv": "74fdf56c190ee940127b0e370341f266214d6cf814e252777bf1966cd18ac495",
+        "ref.fa": "6bc8a0822a0189bd40d12c70caa5b8e628bce60d34b52e71b9f69e413e9c119a",
+        "regions.tsv": "f439d47ea64eb765cc1f1664d0a764546794b80997d6a2f95b8f320461a72f90",
+        "signature.json": "f227fd7c6ce1b012ec23bbc7478fe0ca593ca615744358b5eea4baaad1278ff6"
+      },
+      "exits": {
+        "seed-17": 0,
+        "seed-4294967294": 0,
+        "missing": 3,
+        "invalid": 2
+      },
+      "cases": {
+        "seed-17": {
+          "rows": {
+            "elements_results.txt": 9,
+            "clusters_results.tsv": 13
+          },
+          "compared_cells": 335,
+          "max_abs_difference": {
+            "SCORE": 0.0,
+            "P_EMPIRICAL": 0.0,
+            "Q_EMPIRICAL": 0.0,
+            "P_ANALYTICAL": 4.85722573273506e-17,
+            "Q_ANALYTICAL": 1.3877787807814457e-16,
+            "P_TOPCLUSTER": 5.551115123125783e-17,
+            "Q_TOPCLUSTER": 5.551115123125783e-17,
+            "FRA_UNIQ_SAMPLES": 0.0,
+            "P": 1.1102230246251565e-16
+          }
+        },
+        "seed-4294967294": {
+          "rows": {
+            "elements_results.txt": 9,
+            "clusters_results.tsv": 13
+          },
+          "compared_cells": 335,
+          "max_abs_difference": {
+            "SCORE": 0.0,
+            "P_EMPIRICAL": 0.0,
+            "Q_EMPIRICAL": 0.0,
+            "P_ANALYTICAL": 5.551115123125783e-17,
+            "Q_ANALYTICAL": 1.1102230246251565e-16,
+            "P_TOPCLUSTER": 1.3877787807814457e-17,
+            "Q_TOPCLUSTER": 4.163336342344337e-17,
+            "FRA_UNIQ_SAMPLES": 0.0,
+            "P": 1.1102230246251565e-16
+          }
+        }
+      },
+      "status": "PASS",
+      "fit": {
+        "control": "Generated OncodriveCLUSTL, OncodriveFML and SMRegions tables from separate controls and four synthetic companion tables. Interface validation only. No study cohort or stochastic weight refinement was run.",
+        "qc": {
+          "METHOD": "oncodriveclustl",
+          "ROWS": "9",
+          "FINITE_P": "6",
+          "NOMINATED": "6",
+          "ABSOLUTE": "2.4530782178713113",
+          "RELATIVE": "0.6742931448803899",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "analytical_pairs_verified": 6,
+        "untested_preserved_as_nan": 3,
+        "hashes": {
+          "method-qc.tsv": "cd859f936eedc27bbf257a9dabaf235ba827678022a3cc67d6c191f1f358fe66",
+          "pvalues.tsv": "13f9f4205e55dd306e45a3eda7344528fb5d0cf1989e7140acf53f3029644956",
+          "ballots.tsv": "ea93bc4fef6ba15aaccb44af973a8658b9cb25226f35020427cc68861e2f1346",
+          "ranking.tsv": "1e2b1e42bc0422776a8e63652b4f18cae3e919fae753d3441ac013c5d620ae9f",
+          "weights.tsv": "bcb33a547169b42db89a0cb5f28650f1b245a5e3ab027d6e4b318f45e15b271f",
+          "stouffer.tsv": "8c6073b224addc5f300aea07cd5362d493f7c6963e030221e2658dc801e4904a",
+          "excluded.tsv": "60a2fbedfbe11b5958d513adc1e645604b9b268c7e99c971b4ad505a0a24f444"
+        }
+      }
+    },
+    "cum": {
+      "release": "1.1.3",
+      "source_archive": "97f0a1e413f2f9924239bb00bf861f408eed502fd39e472a4035d65643b6896d",
+      "jar": "fa761f681bc1b18bd6d00aa22239fc2cbd2332045b23c55a19e48a0cb2d03288",
+      "verifier": "4a348416ad05f9c817ec4fdf6b961ee80a0b0aa9f9b4559d19e1d486f8e61747",
+      "inputs": {
+        "chr1.txt": "e179e039ffe0b7cd34c77266fa556613fb1b103d26bd9715dff08796885b3918",
+        "cohort.tsv": "74fdf56c190ee940127b0e370341f266214d6cf814e252777bf1966cd18ac495",
+        "ref.fa": "6bc8a0822a0189bd40d12c70caa5b8e628bce60d34b52e71b9f69e413e9c119a",
+        "regions.tsv": "f439d47ea64eb765cc1f1664d0a764546794b80997d6a2f95b8f320461a72f90",
+        "signature.json": "f227fd7c6ce1b012ec23bbc7478fe0ca593ca615744358b5eea4baaad1278ff6"
+      },
+      "exits": {
+        "seed-17": 0,
+        "seed-4294967294": 0,
+        "missing": 3,
+        "invalid": 2
+      },
+      "cases": {
+        "seed-17": {
+          "rows": {
+            "elements_results.txt": 9,
+            "clusters_results.tsv": 13
+          },
+          "compared_cells": 335,
+          "max_abs_difference": {
+            "SCORE": 0.0,
+            "P_EMPIRICAL": 0.0,
+            "Q_EMPIRICAL": 0.0,
+            "P_ANALYTICAL": 4.85722573273506e-17,
+            "Q_ANALYTICAL": 1.3877787807814457e-16,
+            "P_TOPCLUSTER": 5.551115123125783e-17,
+            "Q_TOPCLUSTER": 5.551115123125783e-17,
+            "FRA_UNIQ_SAMPLES": 0.0,
+            "P": 1.1102230246251565e-16
+          }
+        },
+        "seed-4294967294": {
+          "rows": {
+            "elements_results.txt": 9,
+            "clusters_results.tsv": 13
+          },
+          "compared_cells": 335,
+          "max_abs_difference": {
+            "SCORE": 0.0,
+            "P_EMPIRICAL": 0.0,
+            "Q_EMPIRICAL": 0.0,
+            "P_ANALYTICAL": 5.551115123125783e-17,
+            "Q_ANALYTICAL": 1.1102230246251565e-16,
+            "P_TOPCLUSTER": 1.3877787807814457e-17,
+            "Q_TOPCLUSTER": 4.163336342344337e-17,
+            "FRA_UNIQ_SAMPLES": 0.0,
+            "P": 1.1102230246251565e-16
+          }
+        }
+      },
+      "status": "PASS",
+      "fit": {
+        "control": "Generated OncodriveCLUSTL, OncodriveFML and SMRegions tables from separate controls and four synthetic companion tables. Interface validation only. No study cohort or stochastic weight refinement was run.",
+        "qc": {
+          "METHOD": "oncodriveclustl",
+          "ROWS": "9",
+          "FINITE_P": "6",
+          "NOMINATED": "6",
+          "ABSOLUTE": "2.4530782178713113",
+          "RELATIVE": "0.6742931448803899",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "analytical_pairs_verified": 6,
+        "untested_preserved_as_nan": 3,
+        "hashes": {
+          "method-qc.tsv": "cd859f936eedc27bbf257a9dabaf235ba827678022a3cc67d6c191f1f358fe66",
+          "pvalues.tsv": "13f9f4205e55dd306e45a3eda7344528fb5d0cf1989e7140acf53f3029644956",
+          "ballots.tsv": "ea93bc4fef6ba15aaccb44af973a8658b9cb25226f35020427cc68861e2f1346",
+          "ranking.tsv": "1e2b1e42bc0422776a8e63652b4f18cae3e919fae753d3441ac013c5d620ae9f",
+          "weights.tsv": "bcb33a547169b42db89a0cb5f28650f1b245a5e3ab027d6e4b318f45e15b271f",
+          "stouffer.tsv": "8c6073b224addc5f300aea07cd5362d493f7c6963e030221e2658dc801e4904a",
+          "excluded.tsv": "60a2fbedfbe11b5958d513adc1e645604b9b268c7e99c971b4ad505a0a24f444"
+        }
+      }
+    }
+  },
+  "original_output": {
+    "17": {
+      "elements_results.txt": "SYMBOL\tENSID\tCGC\tCHROMOSOME\tSTRAND\tLENGTH\tTOTAL_MUT\tCLUSTERED_MUT\tCLUSTERS\tSIM_CLUSTERS\tSCORE\tP_EMPIRICAL\tQ_EMPIRICAL\tP_ANALYTICAL\tQ_ANALYTICAL\tP_TOPCLUSTER\tQ_TOPCLUSTER\nSAME\tG1\tNon Available\t1\t+\t81\t4\t4\t1\t1075\t400.0\t0.001\t0.006\t0.0008334681725774959\t0.005000809035464976\t0.0010016020050971383\t0.00600961203058283\nJOIN\tG3\tNon Available\t1\t-\t100\t6\t5\t1\t1327\t222.0177968644245\t0.012\t0.036000000000000004\t0.04918834682485988\t0.14756504047457966\t0.018067528396471477\t0.05420258518941443\nEDGES\tG8\tNon Available\t1\t+\t113\t8\t6\t2\t1956\t148.44029010739703\t0.097\t0.1635\t0.1835182080053893\t0.2953529935316835\t0.06203364927382014\t0.12406729854764029\nSPREAD\tG2\tNon Available\t1\t+\t181\t10\t9\t3\t2307\t141.15261985689634\t0.109\t0.1635\t0.196901995687789\t0.2953529935316835\t0.1916155165559696\t0.2874232748339544\nSHORT\tG7\tNon Available\t1\t+\t16\t3\t3\t1\t1012\t171.8155324642587\t0.472\t0.5663999999999999\t0.44146269300885826\t0.5297552316106299\t0.4472088431889405\t0.4472088431889405\nDENSE\tG9\tNon Available\t1\t+\t221\t102\t102\t5\t4306\t446.79700934977546\t0.931\t0.931\t0.830744571959142\t0.830744571959142\t0.28586524583030604\t0.34303829499636723\nAPART\tG6\tNon Available\t1\t+\t101\t2\t0\t0\t\t0\t\t\t\t\t\t\nBELOW\tG4\tNon Available\t1\t+\t41\t1\t\t\t\t\t\t\t\t\t\t\nEMPTY\tG5\tNon Available\t1\t+\t51\t0\t\t\t\t\t\t\t\t\t\t\n",
+      "clusters_results.tsv": "RANK\tSYMBOL\tENSID\tCGC\tCHROMOSOME\tSTRAND\tCOORDINATES\tMAX_COORD\tWIDTH\tN_MUT\tN_SAMPLES\tFRA_UNIQ_SAMPLES\tSCORE\tP\n1\tSAME\tG1\tNon Available\t1\t+\t80,80\t80\t1\t4\t4\t1.0\t400.0\t0.0010016020050971\n2\tJOIN\tG3\tNon Available\t1\t-\t471,475;514,515\t475\t7\t5\t3\t0.6\t222.0178\t0.0180675283964714\n3\tEDGES\tG8\tNon Available\t1\t+\t1039,1040\t1040\t2\t3\t2\t0.6666666666666666\t101.5165\t0.0620336492738201\n3\tEDGES\tG8\tNon Available\t1\t+\t933,933;960,969\t960\t11\t3\t2\t0.6666666666666666\t46.9238\t0.4993619114669202\n4\tSPREAD\tG2\tNon Available\t1\t+\t287,301\t300\t15\t4\t3\t0.75\t62.0105\t0.1916155165559696\n4\tSPREAD\tG2\tNon Available\t1\t+\t211,219\t215\t9\t3\t2\t0.6666666666666666\t45.0\t0.4136402789158394\n4\tSPREAD\tG2\tNon Available\t1\t+\t376,377\t376\t2\t2\t1\t0.5\t34.1421\t0.5976075559918367\n5\tSHORT\tG7\tNon Available\t1\t+\t845,858\t845\t14\t3\t2\t0.6666666666666666\t171.8155\t0.4472088431889405\n6\tDENSE\tG9\tNon Available\t1\t+\t1176,1251\t1199\t76\t39\t34\t0.8717948717948718\t174.7084\t0.285865245830306\n6\tDENSE\tG9\tNon Available\t1\t+\t1129,1166\t1154\t38\t23\t19\t0.8260869565217391\t109.4204\t0.5151146298358794\n6\tDENSE\tG9\tNon Available\t1\t+\t1265,1295\t1282\t31\t20\t19\t0.95\t96.92\t0.5626884934325854\n6\tDENSE\tG9\tNon Available\t1\t+\t1301,1334\t1312\t34\t18\t17\t0.9444444444444444\t61.8267\t0.6920075732453848\n6\tDENSE\tG9\tNon Available\t1\t+\t1121,1121\t1121\t1\t2\t2\t1.0\t3.9216\t0.8622604968614682\n"
+    },
+    "4294967294": {
+      "elements_results.txt": "SYMBOL\tENSID\tCGC\tCHROMOSOME\tSTRAND\tLENGTH\tTOTAL_MUT\tCLUSTERED_MUT\tCLUSTERS\tSIM_CLUSTERS\tSCORE\tP_EMPIRICAL\tQ_EMPIRICAL\tP_ANALYTICAL\tQ_ANALYTICAL\tP_TOPCLUSTER\tQ_TOPCLUSTER\nSAME\tG1\tNon Available\t1\t+\t81\t4\t4\t1\t1072\t400.0\t0.001\t0.006\t0.0005644668177812134\t0.0033868009066872805\t0.0008450370070389028\t0.0050702220422334165\nJOIN\tG3\tNon Available\t1\t-\t100\t6\t5\t1\t1300\t222.0177968644245\t0.01\t0.030000000000000002\t0.05138438260852188\t0.15415314782556563\t0.02166716371455559\t0.06500149114366678\nEDGES\tG8\tNon Available\t1\t+\t113\t8\t6\t2\t1895\t148.44029010739703\t0.11\t0.1875\t0.184263258062135\t0.3030096047075465\t0.07497413326595664\t0.1499482665319133\nSPREAD\tG2\tNon Available\t1\t+\t181\t10\t9\t3\t2303\t141.15261985689634\t0.125\t0.1875\t0.20200640313836432\t0.3030096047075465\t0.18303919557326892\t0.2745587933599034\nSHORT\tG7\tNon Available\t1\t+\t16\t3\t3\t1\t1015\t171.8155324642587\t0.462\t0.5544\t0.451191282381555\t0.5414295388578659\t0.44725389839927965\t0.44725389839927965\nDENSE\tG9\tNon Available\t1\t+\t221\t102\t102\t5\t4334\t446.79700934977546\t0.95\t0.95\t0.8536273804176747\t0.8536273804176747\t0.31079212792069666\t0.37295055350483597\nAPART\tG6\tNon Available\t1\t+\t101\t2\t0\t0\t\t0\t\t\t\t\t\t\nBELOW\tG4\tNon Available\t1\t+\t41\t1\t\t\t\t\t\t\t\t\t\t\nEMPTY\tG5\tNon Available\t1\t+\t51\t0\t\t\t\t\t\t\t\t\t\t\n",
+      "clusters_results.tsv": "RANK\tSYMBOL\tENSID\tCGC\tCHROMOSOME\tSTRAND\tCOORDINATES\tMAX_COORD\tWIDTH\tN_MUT\tN_SAMPLES\tFRA_UNIQ_SAMPLES\tSCORE\tP\n1\tSAME\tG1\tNon Available\t1\t+\t80,80\t80\t1\t4\t4\t1.0\t400.0\t0.0008450370070389\n2\tJOIN\tG3\tNon Available\t1\t-\t471,475;514,515\t475\t7\t5\t3\t0.6\t222.0178\t0.0216671637145555\n3\tEDGES\tG8\tNon Available\t1\t+\t1039,1040\t1040\t2\t3\t2\t0.6666666666666666\t101.5165\t0.0749741332659566\n3\tEDGES\tG8\tNon Available\t1\t+\t933,933;960,969\t960\t11\t3\t2\t0.6666666666666666\t46.9238\t0.5140373753075549\n4\tSPREAD\tG2\tNon Available\t1\t+\t287,301\t300\t15\t4\t3\t0.75\t62.0105\t0.1830391955732689\n4\tSPREAD\tG2\tNon Available\t1\t+\t211,219\t215\t9\t3\t2\t0.6666666666666666\t45.0\t0.405742933775599\n4\tSPREAD\tG2\tNon Available\t1\t+\t376,377\t376\t2\t2\t1\t0.5\t34.1421\t0.5982578937719081\n5\tSHORT\tG7\tNon Available\t1\t+\t845,858\t845\t14\t3\t2\t0.6666666666666666\t171.8155\t0.4472538983992796\n6\tDENSE\tG9\tNon Available\t1\t+\t1176,1251\t1199\t76\t39\t34\t0.8717948717948718\t174.7084\t0.3107921279206966\n6\tDENSE\tG9\tNon Available\t1\t+\t1129,1166\t1154\t38\t23\t19\t0.8260869565217391\t109.4204\t0.5353643962008974\n6\tDENSE\tG9\tNon Available\t1\t+\t1265,1295\t1282\t31\t20\t19\t0.95\t96.92\t0.5808669771167637\n6\tDENSE\tG9\tNon Available\t1\t+\t1301,1334\t1312\t34\t18\t17\t0.9444444444444444\t61.8267\t0.7034768707772291\n6\tDENSE\tG9\tNon Available\t1\t+\t1121,1121\t1121\t1\t2\t2\t1.0\t3.9216\t0.8642585102481095\n"
+    }
+  },
+  "runtime": {
+    "source": "https://github.com/bbglab/oncodriveclustl/tree/68b3074362dfa3798a3f34b9ed0503155c1dea47",
+    "distribution": "https://pypi.org/project/oncodriveclustl/1.1.3/",
+    "workflow": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/intogen.nf",
+    "methods": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/docs/source/methods_driver_discovery.rst",
+    "container": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/containers/oncodriveclustl/Singularity",
+    "linux_python": "3.12",
+    "packages": {
+      "numpy": {
+        "version": "1.26.4",
+        "sha256": "675d61ffbfa78604709862923189bad94014bef562cc35cf61d3a07bba02a7ed",
+        "bytes": 17950613
+      },
+      "scipy": {
+        "version": "1.14.1",
+        "sha256": "8f9ea80f2e65bdaa0b7627fb00cbeb2daf163caa015e59b7516395fe3bd1e066",
+        "bytes": 40849331
+      },
+      "pandas": {
+        "version": "2.2.3",
+        "sha256": "fffb8ae78d8af97f849404f21411c95062db1496aeb3e56f146f0355c9989319",
+        "bytes": 12739445
+      },
+      "statsmodels": {
+        "version": "0.14.4",
+        "sha256": "4bbb150620b53133d6cd1c5d14c28a4f85701e6c781d9b689b53681effaa655f",
+        "bytes": 10741763
+      },
+      "pytz": {
+        "version": "2026.6",
+        "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+        "bytes": 506321
+      },
+      "python-dateutil": {
+        "version": "2.9.0.post0",
+        "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427",
+        "bytes": 229892
+      },
+      "intervaltree": {
+        "version": "3.1.0",
+        "sha256": "902b1b88936918f9b2a19e0e5eb7ccb430ae45cde4f39ea4b36932920d33952d",
+        "bytes": 32861
+      },
+      "patsy": {
+        "version": "1.0.3",
+        "sha256": "d3dbebe8fd5f46e29912d030b63c6268647b59bf788a99e2af28a30234cf357c",
+        "bytes": 233318
+      },
+      "sortedcontainers": {
+        "version": "2.4.0",
+        "sha256": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0",
+        "bytes": 29575
+      },
+      "appdirs": {
+        "version": "1.4.4",
+        "sha256": "a841dacd6b99318a741b166adb07e19ee71a274450e68237b4650ca1055ab128",
+        "bytes": 9566
+      },
+      "humanize": {
+        "version": "4.17.0",
+        "sha256": "02d0899527760efe18011944f882df4970943b4cdff7b5a0ba7fed43a576ef98",
+        "bytes": 133715
+      },
+      "dill": {
+        "version": "0.4.1",
+        "sha256": "1e1ce33e978ae97fcfcff5638477032b801c46c7c65cf717f95fbc2248f79a9d",
+        "bytes": 120019
+      },
+      "tqdm": {
+        "version": "4.70.2",
+        "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e",
+        "bytes": 80326
+      },
+      "pycurl": {
+        "version": "7.45.7",
+        "sha256": "f463a7f7c12b322b4f72af908f863b4da1f71dae344dd75f50d30c33ff0f197a",
+        "bytes": 4893965
+      },
+      "configobj": {
+        "version": "5.0.9",
+        "sha256": "1ba10c5b6ee16229c79a05047aeda2b55eb4e80d7c7d8ecf17ec1ca600c79882",
+        "bytes": 35615
+      },
+      "bgparsers": {
+        "version": "0.10",
+        "sha256": "4e361400ed7a584b99dc698840415414b0df4ac7e4961f6d7978b0956d0ef40a",
+        "bytes": 21433
+      },
+      "bgconfig": {
+        "version": "0.10",
+        "sha256": "6e54e0ba35c623a3c0563e2c78389b7ef50973cd19bbbc7174650b8d03753d06",
+        "bytes": 3572
+      },
+      "bgdata": {
+        "version": "2.0.4",
+        "sha256": "f2b535f9cc53150307875a03d7ffa5c3792ef1cd0af65879562c688964bb4f3d",
+        "bytes": 27830
+      },
+      "bgcache": {
+        "version": "0.1",
+        "sha256": "5a2d7df171e6f2a24acb8c0701a8ebc3fac9c75c899e424b919b6c2ed966f5f2",
+        "bytes": 2970
+      },
+      "bgsignature": {
+        "version": "0.2",
+        "sha256": "dc25683856e1c65d409ac288b7f8c252582c8660036373efce8728622697751d",
+        "bytes": 11729
+      },
+      "bgreference": {
+        "version": "0.6",
+        "sha256": "f75a7a2542ae1a2ea4d8f7e070849ccb2aa933cc4f1eff90f355af44d61a9321",
+        "bytes": 2971
+      },
+      "bglogs": {
+        "version": "0.6",
+        "sha256": "6b4a6e11eab0ec4a4a591cee1ce3b4e5d3f8d1de2032515e447db417c3c380ad",
+        "bytes": 4882
+      },
+      "homura": {
+        "version": "0.1.5",
+        "sha256": "bf1878e4fcf46d9ae33714e403712057b43bd9cbc76748225acbbcb4061d165b",
+        "bytes": 6477
+      },
+      "ago": {
+        "version": "0.0.93",
+        "sha256": "9d1956edd8103c266d968ae2a7eaf2f23470b6384e655aaaf54d1158408178ad",
+        "bytes": 3262
+      },
+      "six": {
+        "version": "1.17.0",
+        "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+        "bytes": 11050
+      },
+      "click": {
+        "version": "8.1.8",
+        "sha256": "63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2",
+        "bytes": 98188
+      },
+      "matplotlib": {
+        "version": "3.8.4",
+        "sha256": "f51c4c869d4b60d769f7b4406eec39596648d9d70246428745a681c327a8ad30",
+        "bytes": 11600837
+      },
+      "contourpy": {
+        "version": "1.2.1",
+        "sha256": "9ce6889abac9a42afd07a562c2d6d4b2b7134f83f18571d859b25624a331c90b",
+        "bytes": 309182
+      },
+      "cycler": {
+        "version": "0.12.1",
+        "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+        "bytes": 8321
+      },
+      "fonttools": {
+        "version": "4.53.1",
+        "sha256": "10f5e6c3510b79ea27bb1ebfcc67048cde9ec67afa87c7dd7efa5c700491ac7f",
+        "bytes": 4871141
+      },
+      "kiwisolver": {
+        "version": "1.4.7",
+        "sha256": "693902d433cf585133699972b6d7c42a8b9f8f826ebcaf0132ff55200afc599e",
+        "bytes": 1464186
+      },
+      "pillow": {
+        "version": "10.4.0",
+        "sha256": "bf2342ac639c4cf38799a44950bbc2dfcb685f052b9e262f446482afaf4bffca",
+        "bytes": 4459973
+      },
+      "packaging": {
+        "version": "24.2",
+        "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+        "bytes": 65451
+      },
+      "pyparsing": {
+        "version": "3.2.1",
+        "sha256": "506ff4f4386c4cec0590ec19e6302d3aedb992fdc02c761e90416f158dacf8e1",
+        "bytes": 107716
+      },
+      "typing-extensions": {
+        "version": "4.12.2",
+        "sha256": "04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d",
+        "bytes": 37438
+      },
+      "scikit-learn": {
+        "version": "1.5.2",
+        "sha256": "394397841449853c2290a32050382edaec3da89e35b3e03d6cc966aebc6a8ae6",
+        "bytes": 12945797
+      },
+      "daiquiri": {
+        "version": "3.4.0",
+        "sha256": "64d2d6e1cd5f03d86a3a111b2a526cf335e5e85332b7835a9199404785df0753",
+        "bytes": 19498
+      },
+      "joblib": {
+        "version": "1.4.2",
+        "sha256": "06d478d5674cbc267e7496a410ee875abd68e4340feff4490bcb7afb88060ae6",
+        "bytes": 301817
+      },
+      "threadpoolctl": {
+        "version": "3.5.0",
+        "sha256": "56c1e26c150397e58c4926da8eeee87533b1e32bef131bd4bf6a2f45f3185467",
+        "bytes": 18414
+      },
+      "python-json-logger": {
+        "version": "3.3.0",
+        "sha256": "dd980fae8cffb24c13caf6e158d3d61c0d6d22342f932cb6e9deedab3d35eec7",
+        "bytes": 15163
+      },
+      "oncodriveclustl": {
+        "version": "1.1.3",
+        "sha256": "97f0a1e413f2f9924239bb00bf861f408eed502fd39e472a4035d65643b6896d",
+        "bytes": 33209
+      }
+    },
+    "reference": "Unmodified OncodriveCLUSTL 1.1.3 on Linux with one worker. Generated sequence supplied locally through bgreference. The dedicated IntOGen v2023 methods guide names this version. The container recipe lacks a version pin. Site-specific dependencies, seed and study inputs are unknown.",
+    "linux_cleanup_verified": true,
+    "source_bundled": false
+  },
+  "whole_study_replayed": false,
+  "example": {
+    "command": "intogen clustl --mutations example/cohort.tsv --regions example/regions.tsv --reference example/ref.fa --signature example/signature.json --seed 17 --out clustered",
+    "files": {
+      "clusters_results.tsv": "b653ecdc327cbe8d10c8ff12455af856efb0f3805077409d3e8e8e71d373309b",
+      "cohort.tsv": "74fdf56c190ee940127b0e370341f266214d6cf814e252777bf1966cd18ac495",
+      "elements_results.txt": "b3dc85bf370cdf7112f67efaaff12fc018e38805997cfc4b4580582ef0aa7c34",
+      "eligibility.tsv": "b81ead9ef2414fd8446f9f3712481b3cef4ff7bb081742b81b63d0b7a5eabf62",
+      "ref.fa": "6bc8a0822a0189bd40d12c70caa5b8e628bce60d34b52e71b9f69e413e9c119a",
+      "regions.tsv": "f439d47ea64eb765cc1f1664d0a764546794b80997d6a2f95b8f320461a72f90",
+      "signature.json": "f227fd7c6ce1b012ec23bbc7478fe0ca593ca615744358b5eea4baaad1278ff6",
+      "WARNINGS.md": "3bdfd664eff1cdc4301eca66e345e6f9041684bd8f95702570c416690eb349fc"
+    },
+    "synthetic": true
+  },
+  "java_per_build": 1344,
+  "remaining_skips_per_build": 0,
+  "python_per_checkout": 120,
+  "local_source_hashes": {
+    "src/main/java/org/jlinalg/cli/IntogenCli.java": "ef0de5195b79ff6ce962f9596a08cd97690bf92f143c285f8143a1aa6dd591e3",
+    "src/main/java/org/jlinalg/cli/OncodriveClustl.java": "775b87bf06dc74a2cd51a4df4b704251e2044dbe4bef34814247ad39cc593799",
+    "src/main/java/org/jlinalg/cli/OncodriveClustlClusters.java": "0fca6a74b2a03a1aa8db3fca37f932ef730933bb4dd89313183e3332df6143b9",
+    "src/main/java/org/jlinalg/cli/OncodriveClustlKde.java": "bfaa40862822218d88d43307e5ef938e80226601d5049706e802bf351317ca05",
+    "src/main/java/org/jlinalg/cli/OncodriveClustlInputs.java": "2ce9ff669372b20aee48d9424648502e788ba8203337fb789ba872ad82792752",
+    "src/test/java/org/jlinalg/cli/OncodriveClustlTest.java": "4fe541149342f6b6bf1a2a8cd965a829ca018ee1bc8175bdb795e2c0d1078ff5",
+    "src/test/java/org/jlinalg/cli/OncodriveClustlInputsTest.java": "b430402141582bc1e7b0c42997806e75102bf86bc2b4ab28bc662ae27d05ea0b",
+    "src/test/java/org/jlinalg/cli/OncodriveClustlClustersTest.java": "cbada54cbd5a28850ca526f812da520ff7220018cb8f7fa106336aa2f22c7442",
+    "src/test/java/org/jlinalg/cli/OncodriveClustlKdeTest.java": "5c9d22a618887f5c16579fd311f00ae6ae2a4897e5ddc2d99353b6173dfcb31b",
+    "tools/literature/intogen/verify_oncodriveclustl.py": "4a348416ad05f9c817ec4fdf6b961ee80a0b0aa9f9b4559d19e1d486f8e61747",
+    "src/main/resources/org/jlinalg/catalog-20261225-r16/methods.tsv": "9dd09476bb8f9ea68d5e305706eb6558ca9721a7e39e9174b56f35b3e20042a3",
+    "docs/literature/catalog-methods.json": "2796c93745fbaa2035bbf9a749b5588a77dc0b4a06967c09c20731bee9018cf3"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "methods.tsv": "9dd09476bb8f9ea68d5e305706eb6558ca9721a7e39e9174b56f35b3e20042a3",
+    "observations.tsv": "c1cfa478d56dafad0fb9a6f0b6df1eea272e1f3aeb1bf6821461a1e45a452adf",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "7840768ccc3c9c9c770bf93726d2dcabc469cae1fa43615ae8ee339723fd366d",
+    "summary.tsv": "4c87021731b08bd5b921126eaff00fc8336190debffd1d700d05508fb73233da",
+    "tools.tsv": "3f382278e0959addb8e26a05c043de2caf872ce649a5f53ecc9a2effa0ff4258"
+  },
+  "jars": {
+    "public": "115cd11ebfc38b0f0b08888bb85da9b1bd4350e95c8c0fff1eed5859b3662c9a",
+    "cumulative": "fa761f681bc1b18bd6d00aa22239fc2cbd2332045b23c55a19e48a0cb2d03288"
+  }
+}
