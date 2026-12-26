@@ -1,6 +1,65 @@
-# Lipid effect heatmaps
+# Lipid effects across traits
 
-[R034, Methods and Extended Data Fig. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC10990933/) clusters loci by scaled lipid and apolipoprotein effects. Use one already selected variant per row. Obtain all effects from the same allele and trait scale. The caller supplies the selected SNPs and must apply any significance or locus selection before running.
+[R034, Methods and Extended Data Fig. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC10990933/) compares the effects of variants on lipid and apolipoprotein traits. Supply a tab-separated matrix with a unique SNP in the first column and one complete column of finite effects per trait. Include a nonzero ApoB effect for every SNP. Align all entries in each row to the same effect allele and use comparable units. Apply any significance criteria before running.
+
+## Compare variant profiles
+
+Run the Java command with at least two SNPs and three traits including ApoB. It accepts up to 2,000 SNPs and two million effect values. It writes one row per unordered pair, so the output grows quadratically. This step needs no R installation.
+
+`betas.tsv`
+
+```text
+SNP	ApoB	XS-VLDL-P	IDL-P	S-LDL-P
+A	1	-1	0	0
+B	-2	1	1	0
+C	1	0	-1	0
+D	1	-1	0	0
+```
+
+`regions.tsv`
+
+```text
+SNP	region	priority
+C	L1	3
+D	L2	1
+B	L1	2
+A	L1	1
+```
+
+```sh
+java -jar omicsmatic.jar lipid-heatmap profiles --input betas.tsv --regions regions.tsv --out review
+```
+
+Each row is oriented toward increasing ApoB. The command records the scaled effects and tied maxima as described below. It computes signed Pearson correlation across the traits. A positive row scale cancels in this calculation. Java subtracts a decimal offset before normalizing each profile to preserve small differences. Near the threshold it checks the original decimal products to distinguish strict inequality from equality.
+
+* Read `profiles.tsv` for the signed coefficient, trait count, similarity and region status. The `similar` flag uses **r > 0.5** even when the displayed coefficient rounds to 0.5. A negative correlation never passes. A constant profile gives `NA` and `CONSTANT`.
+* Omit `--regions` to compare every pair without selection. Supply only `SNP` and `region` to flag similar pairs in the same region for review. Include each SNP exactly once. Across regions, even identical profiles have status `DIFFERENT_REGION`.
+* Add `priority` only to select representatives. Supply distinct positive integers within each region. The command processes smaller numbers first and drops a row only if it matches a previously retained row in that region. This ordering is a user choice. Correlation above a threshold is not transitive. Review `decisions.tsv` for the first matching representative. `selected.tsv` contains retained original effects in input order. In this example A represents B, A and C have exactly r = 0.5, and D is in a separate region. A, C and D remain.
+
+**Interpretation.** This statistic describes the shape of effect profiles. It does not estimate linkage disequilibrium or establish a shared causal variant. A few traits and reporting only significant results can strongly affect correlations. Check `WARNINGS.md` before using any selections.
+
+**SKIP3** means restore the missing input or its read permission if allowed. Otherwise skip this analysis. **FAIL2** means check the diagnostic, column names, effect values, variant and region IDs and any priorities. For constant profiles, omit priority and review the data first. Retry in a new output directory.
+
+### Published data check
+
+Use Python 3.11+ and R with its standard stats package to repeat the [comparison](lipid-heatmap/PROFILES.json). Download the [original workbook](https://pmc-oa-opendata.s3.amazonaws.com/PMC10990933.1/41586_2024_7148_MOESM6_ESM.xlsx). Run the [verifier](../../tools/literature/lipid_profiles/verify.py) with its [R reference](../../tools/literature/lipid_profiles/reference.R) in the same directory.
+
+```sh
+python tools/literature/lipid_profiles/verify.py --workbook 41586_2024_7148_MOESM6_ESM.xlsx --jar omicsmatic.jar --out comparison
+```
+
+The verifier checks the workbook digest and uses complete observations for ApoB, XS-VLDL-P, IDL-P and S-LDL-P. It matches Table S8 by variant, trait, region, phenotype and alleles against the 16 complete profiles from Table S5. Inspect `alignment.tsv` for 40 direct effects, 20 sign reversals and four missing effects. No missing values were filled.
+
+| Source | Complete profiles | Pairs | r > 0.5 | Negative r |
+| --- | ---: | ---: | ---: | ---: |
+| Table S5 | 16 of 116 | 120 | 42 | 48 |
+| Table S8, UK Biobank | 15 of 16 | 105 | 35 | 43 |
+
+The maximum absolute difference from R 4.6.1 was below 4 × 10⁻¹⁵. All 225 published pairs were across regions. The same-region comparison and representative ordering were tested separately with synthetic profiles. The full study panel, original filtering and representative ordering remain unverified.
+
+## Cluster selected variants
+
+Use one already selected variant per row. The cluster command requires at least two SNPs and two traits including ApoB. If you requested selection, inspect and pass `review/selected.tsv` when at least two SNPs remain.
 
 ```text
 SNP	ApoB	IDL-P	S-LDL-P

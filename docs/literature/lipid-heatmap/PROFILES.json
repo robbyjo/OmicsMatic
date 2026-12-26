@@ -1,0 +1,284 @@
+{
+  "method": "Signed Pearson correlation of ApoB-oriented variant effects across traits",
+  "studies": [
+    "R034"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R034",
+      "tool_id": "review-gplots",
+      "tool": "gplots",
+      "version": "3.0.3",
+      "use_summary": "Drew clustered heat maps of scaled SNP effects on lipids and apolipoproteins using heatmap.2.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Metabolic effects of lipoprotein loci",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10990933.1/PMC10990933.1.xml"
+    },
+    {
+      "paper_id": "R034",
+      "tool_id": "review-r",
+      "tool": "R",
+      "version": "4.0.0",
+      "use_summary": "Calculated Pearson correlations of SNP effect profiles across metabolic traits.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Metabolic effects of lipoprotein loci",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10990933.1/PMC10990933.1.xml"
+    }
+  ],
+  "tests_per_package": 1276,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "32bb21b0befc9c2d8115ad007550d5291e92514747b3726ae8be76f1d9f55503",
+    "public": "fcc1dada0f1710860c35f27f485c3023e30a17c486c749774174ff6ed466e4ff"
+  },
+  "reference_checks": {
+    "controls": "Complete measured S5 and S8 four-trait profiles and a synthetic same-region control compared with stats::cor in R 4.6.1. A separate ordered selection example exercises nontransitive similarity and strict equality.",
+    "scripts": {
+      "docs/literature/lipid-heatmap/verify.py": "8a66a12cbecfd9c41b937129062ed4c000dafbded0251b37b0a382a39725658d",
+      "tools/literature/lipid_profiles/verify.py": "4968806eea1b0932bd3d3f15035b8dc9f16fba50818c2d7b8927689f8e6d8d49",
+      "tools/literature/lipid_profiles/reference.R": "445bb9c9b8eeb5d982ffc0837e2322ff4fa3d98a51a9b09e77d0ddff07c6cf5c",
+      "src/main/java/org/jlinalg/cli/LipidProfiles.java": "221bbe0353df7f94bc42e47d2019c3ab2acfd794c3121b20858e58b35314fc66",
+      "src/main/java/org/jlinalg/cli/LipidHeatmapCli.java": "426d33d970dc3e33bc324cc2003c84e2b25448e879295ad510e308f1073b97a0",
+      "src/test/java/org/jlinalg/cli/LipidProfilesTest.java": "682ab788ba644653ee88662d1d904a6f9fef8f5e5535ebf0610259897e2adf89",
+      "docs/literature/lipid-heatmap/reference.R": "4f857673f7161fe273e66ad8c456c5161ce866e79a687ff116d9312ab002f4c0"
+    },
+    "reference_manifest": {
+      "path": "docs/literature/locuszoom/STUDY-REFERENCES.json",
+      "git_blob_sha256": "e65b4a97df3a0301c95f26ab77bbcc75580e18e37d6e444fa9f331be2212cd3f"
+    },
+    "articles": {
+      "R034": {
+        "article": {
+          "paper_id": "R034",
+          "pmcid": "PMC10990933",
+          "doi": "10.1038/s41586-024-07148-y",
+          "pmid": "38448586",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10990933.1/PMC10990933.1.xml",
+          "bytes": 225393,
+          "md5": "8c4db620195ebdffc93eac3d27b1b6a2",
+          "sha256": "2b84aaa2489c1134fc8cefd830df1cc4dd3922e137ca759ae642d17bcdbe3489",
+          "paragraphs": 49,
+          "verified": true
+        },
+        "paragraph": 33,
+        "paragraph_sha256": "a576a8fbe14ac68855af749cbc0fd9dc553972a4563451ca1aa7612f359404d2",
+        "verified_pmc_record": true,
+        "section": "Metabolic effects of lipoprotein loci",
+        "scope": "Only measured complete effects in the supplementary tables. No reconstruction of cohort data, original full matrix, significance filters, historical version or representative ordering."
+      }
+    },
+    "runtime": "Java 21 targeting 17, Python standard library and R 4.6.1. gplots is needed only for the cluster command.",
+    "cluster": {
+      "prior": {
+        "tool": "lipid-heatmap",
+        "jar_sha256": "98f22f0cee8f83fe2b1a66d008599117ff9fe004e5c31d482464baa76c320e5d",
+        "verifier_sha256": "8a66a12cbecfd9c41b937129062ed4c000dafbded0251b37b0a382a39725658d",
+        "exits": [
+          0,
+          2,
+          3
+        ],
+        "reference_sha256": "4f857673f7161fe273e66ad8c456c5161ce866e79a687ff116d9312ab002f4c0",
+        "source_sha256": "dffebd65a1fe15a1d2733c590daa8d10d9c90001c23f3b7996bd16b180a71a4f",
+        "workbook_sha256": "c33fae880d0ccdf7fea20154cf8168b3e3b0d029e8d39dec621260198736e862",
+        "subjects": "Table S5 complete variant and allele combinations",
+        "snps": 16,
+        "traits": [
+          "ApoB",
+          "XS-VLDL-P",
+          "IDL-P",
+          "S-LDL-P"
+        ],
+        "row_order_matches": true,
+        "absolute_tolerance": 1e-13,
+        "versions": [
+          "R version 4.6.1 (2026-06-24 ucrt)",
+          "gplots 3.3.0"
+        ],
+        "archive_sha256": "d776d3ee9e284085f6ec1b7717afcd5c4addad60d2f1f4f220cda788c8ac4643"
+      },
+      "cum": {
+        "tool": "lipid-heatmap",
+        "jar_sha256": "32bb21b0befc9c2d8115ad007550d5291e92514747b3726ae8be76f1d9f55503",
+        "verifier_sha256": "8a66a12cbecfd9c41b937129062ed4c000dafbded0251b37b0a382a39725658d",
+        "exits": [
+          0,
+          2,
+          3
+        ],
+        "reference_sha256": "4f857673f7161fe273e66ad8c456c5161ce866e79a687ff116d9312ab002f4c0",
+        "source_sha256": "dffebd65a1fe15a1d2733c590daa8d10d9c90001c23f3b7996bd16b180a71a4f",
+        "workbook_sha256": "c33fae880d0ccdf7fea20154cf8168b3e3b0d029e8d39dec621260198736e862",
+        "subjects": "Table S5 complete variant and allele combinations",
+        "snps": 16,
+        "traits": [
+          "ApoB",
+          "XS-VLDL-P",
+          "IDL-P",
+          "S-LDL-P"
+        ],
+        "row_order_matches": true,
+        "absolute_tolerance": 1e-13,
+        "versions": [
+          "R version 4.6.1 (2026-06-24 ucrt)",
+          "gplots 3.3.0"
+        ],
+        "archive_sha256": "d776d3ee9e284085f6ec1b7717afcd5c4addad60d2f1f4f220cda788c8ac4643"
+      },
+      "release": {
+        "tool": "lipid-heatmap",
+        "jar_sha256": "fcc1dada0f1710860c35f27f485c3023e30a17c486c749774174ff6ed466e4ff",
+        "verifier_sha256": "8a66a12cbecfd9c41b937129062ed4c000dafbded0251b37b0a382a39725658d",
+        "exits": [
+          0,
+          2,
+          3
+        ],
+        "reference_sha256": "4f857673f7161fe273e66ad8c456c5161ce866e79a687ff116d9312ab002f4c0",
+        "source_sha256": "dffebd65a1fe15a1d2733c590daa8d10d9c90001c23f3b7996bd16b180a71a4f",
+        "workbook_sha256": "c33fae880d0ccdf7fea20154cf8168b3e3b0d029e8d39dec621260198736e862",
+        "subjects": "Table S5 complete variant and allele combinations",
+        "snps": 16,
+        "traits": [
+          "ApoB",
+          "XS-VLDL-P",
+          "IDL-P",
+          "S-LDL-P"
+        ],
+        "row_order_matches": true,
+        "absolute_tolerance": 1e-13,
+        "versions": [
+          "R version 4.6.1 (2026-06-24 ucrt)",
+          "gplots 3.3.0"
+        ],
+        "archive_sha256": "d776d3ee9e284085f6ec1b7717afcd5c4addad60d2f1f4f220cda788c8ac4643"
+      }
+    },
+    "workbook_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10990933.1/41586_2024_7148_MOESM6_ESM.xlsx",
+    "cluster_outputs_unchanged": [
+      "scaled.tsv",
+      "maxima.tsv",
+      "row-order.tsv"
+    ],
+    "warnings": [
+      "All measured complete pairs span different regions. Only synthetic inputs test selection.",
+      "Table S5 lists significant associations only. Choice of four traits and complete profiles limits interpretation. Do not infer linkage disequilibrium or causality.",
+      "Ordering is supplied by the caller. Historical SNP selection and the full 134-locus matrix were not reproduced.",
+      "The cluster comparison uses gplots 3.3.0 and the unmodified heatmap.2 function of 3.0.3. The complete archived package cannot load on this R version."
+    ]
+  },
+  "verifier_sha256": "4968806eea1b0932bd3d3f15035b8dc9f16fba50818c2d7b8927689f8e6d8d49",
+  "matched_between_packages": true,
+  "comparisons": {
+    "absolute_tolerance": 1e-12,
+    "aggregate": {
+      "above_half": 78,
+      "flipped": 17,
+      "maxima": 42,
+      "maximum_absolute_errors": {
+        "absolute_max": 0,
+        "pearson": 3.83026943495679e-15,
+        "scaled": 0
+      },
+      "negative": 94,
+      "pairs": 235,
+      "profiles": 36,
+      "within_region_pairs": 10
+    },
+    "imputed_effects": 0,
+    "panels": {
+      "s5": {
+        "above_half": 42,
+        "candidate_profiles": 116,
+        "dropped_profiles": 100,
+        "flipped": 8,
+        "maxima": 16,
+        "maximum_absolute_errors": {
+          "absolute_max": 0,
+          "pearson": 1.4432899320127035e-15,
+          "scaled": 0
+        },
+        "negative": 48,
+        "pairs": 120,
+        "profiles": 16,
+        "regions": 16,
+        "statuses": {
+          "DIFFERENT_REGION": 120
+        },
+        "within_region_pairs": 0
+      },
+      "s8": {
+        "above_half": 35,
+        "candidate_profiles": 16,
+        "direct_effects": 40,
+        "dropped_profiles": 1,
+        "flipped": 8,
+        "incompatible_effects": 0,
+        "maxima": 15,
+        "maximum_absolute_errors": {
+          "absolute_max": 0,
+          "pearson": 3.83026943495679e-15,
+          "scaled": 0
+        },
+        "missing_effects": 4,
+        "negative": 43,
+        "pairs": 105,
+        "profiles": 15,
+        "regions": 15,
+        "reversed_effects": 20,
+        "statuses": {
+          "DIFFERENT_REGION": 105
+        },
+        "within_region_pairs": 0
+      },
+      "synthetic": {
+        "above_half": 1,
+        "flipped": 1,
+        "maxima": 11,
+        "maximum_absolute_errors": {
+          "absolute_max": 0,
+          "pearson": 2.220446049250313e-16,
+          "scaled": 0
+        },
+        "negative": 3,
+        "pairs": 10,
+        "profiles": 5,
+        "regions": 1,
+        "statuses": {
+          "CONSTANT": 4,
+          "NOT_SIMILAR": 5,
+          "SIMILAR": 1
+        },
+        "within_region_pairs": 10
+      }
+    },
+    "traits": [
+      "ApoB",
+      "XS-VLDL-P",
+      "IDL-P",
+      "S-LDL-P"
+    ],
+    "workbook_sha256": "c33fae880d0ccdf7fea20154cf8168b3e3b0d029e8d39dec621260198736e862"
+  },
+  "paired_results": {
+    "measured_in_both": 105,
+    "changed_sign": 36,
+    "crossed_strict_half": 32,
+    "absent_from_s8": 15
+  },
+  "synthetic_selection": {
+    "input": 4,
+    "kept": [
+      "A",
+      "C",
+      "D"
+    ],
+    "representative_for_B": "A",
+    "positive_half_retained": true,
+    "large_common_offset_equality_retained": true
+  },
+  "scope": "R034 Methods, Metabolic effects of lipoprotein loci. Compare measured summary effects only. No inference about association or causal variants."
+}
