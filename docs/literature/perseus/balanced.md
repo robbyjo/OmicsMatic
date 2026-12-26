@@ -67,6 +67,8 @@ The [P144 reconstruction](../perseus.md#p144--permutation-t-tests-and-one-way-an
 
 For [P020](../perseus.md#p020--shifted-normal-imputation), the comparison holds all 978 imputations fixed with seed 7 and uses S0 of 0.1. The available matrix lacks planned run 33. No missing sample was created. A different imputation or design could change the outcome. The published comparisons above do not establish that either paper made erroneous selections. The upstream licensed search remains skipped.
 
+The [P020 imputation comparison](dia-ranks.md) holds these balanced paths fixed while varying the replacement draws and comparing signed protein rankings.
+
 ## Reproduce the checks
 
 Use Python 3.14 with NumPy 2.5.5, SciPy 1.18.1 and openpyxl 3.1.5, plus PowerShell 7 and Java 17 or later. Place these four original public files under `refs` and use a new output path for each step. Both verifiers run offline.

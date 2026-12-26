@@ -66,6 +66,8 @@ java -jar omicsmatic.jar perseus dia --input intensities.tsv --design groups.tsv
 
 The [PRIDE table](https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/540_proteome_report_pg_matrix.tsv) has 11 of the 12 samples in the [sample key](https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/sample_info.gif). **Run 33 is absent.** The comparison used only listed runs 19–21, 22–24, 25–27 and 30–31, with 3, 3, 3 and 2 columns. The full design retained 7,025 of 7,118 rows with 978 replacements. The selected TMX minus CTR comparison with S0 = 0.1 had zero passing rows. This is a reproducible numerical check with a specified seed and comparison. The historical random stream and complete analysis settings are unknown.
 
+Use [DIA ranking and repeated imputation](perseus/dia-ranks.md) to rank all retained groups by the signed log2 difference times P and check sensitivity across seeds. Run 33 in the phosphoproteomics file list cannot fill the proteome gap.
+
 ### P144 · Permutation t tests and one-way ANOVA
 
 The [P144 profile comparison](tmt-effects.md) repeats these tests on four reconstructed exports, measures changes on a fixed set of protein groups and investigates the BCAT2 discrepancy in Figure 3r.

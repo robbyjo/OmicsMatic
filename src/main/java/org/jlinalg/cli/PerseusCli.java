@@ -13,6 +13,10 @@ final class PerseusCli {
     private static final String HELP = """
             perseus ibaq --reference GROUP [--variance pooled|welch] --input matrix.tsv --design samples.tsv --out NEW
             perseus dia --seed N [--permutations 250] --input intensities.tsv --design samples.tsv --out NEW
+              Optional dia --rank-by p|p-s0 writes ranked.tsv using log2 difference times P.
+              With --permutations all, add --imputation-seeds N,N,... to vary only imputation.
+              This includes --seed once, defaults to --rank-by p and writes seed-tests.tsv,
+              seed-summary.tsv and seed-stability.tsv. See docs/literature/perseus/dia-ranks.md.
             perseus ttest|anova --seed N [--permutations 250] [--s0 0] --input matrix.tsv --design samples.tsv --out NEW
               For small designs, --permutations all enumerates every ordered balanced shuffle.
               In this mode omit --seed for ttest and anova. dia still needs --seed for imputation.
@@ -39,7 +43,7 @@ final class PerseusCli {
                 case "ibaq" -> allowed.addAll(List.of("reference","variance"));
                 case "ttest" -> allowed.addAll(List.of("seed","s0","permutations","transform","first","second"));
                 case "anova" -> allowed.addAll(List.of("seed","s0","permutations","transform"));
-                case "dia" -> allowed.addAll(List.of("seed","permutations","first","second"));
+                case "dia" -> allowed.addAll(List.of("seed","permutations","first","second","rank-by","imputation-seeds"));
                 default -> throw new IllegalArgumentException("Choose ibaq, dia, ttest or anova");
             }
             var opts=FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),allowed);
@@ -91,6 +95,7 @@ final class PerseusCli {
             try { seed=Integer.parseInt(FollowupSupport.required(opts,"seed")); }
             catch (NumberFormatException ex) { throw new IOException("Supply a signed 32-bit integer --seed"); }
         }
+        var ranking = dia ? PerseusDiaRanks.settings(opts,seed) : null;
         String[] header=new String[d.samples.length+1];
         header[0]="protein_id";
         System.arraycopy(d.samples,0,header,1,d.samples.length);
@@ -118,9 +123,11 @@ final class PerseusCli {
         m.put("input_rows",ids.size());
         var labels=new ArrayList<String>();
         var kept=new ArrayList<double[]>();
+        double[][] raw = dia ? source.toArray(double[][]::new) : null;
+        PerseusImputation.Result prepared = null;
         try (var exclude=output(dir,"excluded.tsv","protein_id","reason")) {
             if (dia) {
-                var prepared=PerseusImputation.prepare(source.toArray(double[][]::new),d.membership,seed);
+                prepared=PerseusImputation.prepare(raw,d.membership,seed);
                 int j=0;
                 for (int i=0;i<ids.size();i++) {
                     if (j<prepared.indices().length && prepared.indices()[j]==i) {
@@ -150,7 +157,12 @@ final class PerseusCli {
             m.put("transform",dia?"log2_shifted_normal":transform);
             Design chosen=select(d,opts);
             m.put("test_groups",List.of(chosen.groups));
-            permute(dir,opts,chosen,labels,data,m,warnings,seed,anova,dia);
+            if (ranking != null && ranking.seeds().length > 1)
+                PerseusDiaRanks.checkSize(ranking.seeds().length,data.length,
+                        PerseusBalanced.all(chosen.columns).repetitions(),raw.length,d.samples.length);
+            var report = permute(dir,opts,chosen,labels,data,m,warnings,seed,anova,dia);
+            if (ranking != null)
+                PerseusDiaRanks.write(dir,ranking,labels,raw,d.membership,prepared,chosen.columns,report,m,warnings);
         }
         file.check();
         layout.check();
@@ -249,7 +261,7 @@ final class PerseusCli {
         warnings.add("Two-sided "+variance+" contrasts on log2 measurements. The P230 threshold uses unadjusted P. Check multiplicity before interpretation.");
     }
 
-    private static void permute(Path dir,Map<String,String> opts,Design d,List<String> ids,double[][] rows,
+    private static PerseusStatistics.Report permute(Path dir,Map<String,String> opts,Design d,List<String> ids,double[][] rows,
                                 Map<String,Object> m,List<String> warnings,int seed,boolean anova,boolean dia) throws IOException {
         double s0=dia?0.1:number(opts.getOrDefault("s0","0"),"s0");
         if (s0<0) throw new IOException("Use a nonnegative --s0");
@@ -292,5 +304,6 @@ final class PerseusCli {
         m.put("selected_rows",pass);
         if (zero>0) warnings.add("Zero within-group variance in "+zero+" rows. Review those measurements. These tests return P=1.");
         warnings.add("Check the selected scale and group order. The 5% FDR cutoff uses the last qualifying threshold. Tied tails enter together.");
+        return report;
     }
 }

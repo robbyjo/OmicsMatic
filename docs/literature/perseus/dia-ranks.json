@@ -1,0 +1,458 @@
+{
+  "method": "P020 signed log2 difference times P and imputation sensitivity",
+  "studies": [
+    "P020"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P020",
+      "tool_id": "diann",
+      "tool": "DIA-NN",
+      "version": "1.8",
+      "use_summary": "Uses DIA-NN1.8 library-free search with deep learning, Robust LC high-accuracy quantification and match-between-runs, then analyzes protein-group reports in Perseus.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Proteomics",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/"
+    },
+    {
+      "paper_id": "P020",
+      "tool_id": "perseus",
+      "tool": "Perseus",
+      "version": "1.6.15.0",
+      "use_summary": "Log2 transformed DIA-NN group measurements, required complete values in at least one group, and imputed missing data from a shifted normal distribution (width 0.3, downshift 2.4). Used Student’s t test with S0 0.1 and 5% FDR.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Methods / Proteomics",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823405/"
+    }
+  ],
+  "tests_per_package": 1257,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "75c73140447129eb51a51bbeb7c7883eb3cc439e5aca5d8b79e847859ae94a2f",
+    "public": "0f588985c90b32a3812013d35a4b0d75e55b9fbd90a4d70898011e381b3b1ce9"
+  },
+  "reference_checks": {
+    "controls": "PRIDE PXD049477 protein group matrix, sample key and generated numerical controls including both selection gains and losses.",
+    "scripts": {
+      "docs/literature/perseus/verify_exhaustive.py": "b9e7e5074527461b02ab7856cde4a9f3708204706ae9c7391ca7685c8a9c02df",
+      "docs/literature/perseus/verify_dia_ranks.py": "f085d8c1ba0604289c0764281f329ba25021c11b9c3c7321e9d61a3e3c132fb6",
+      "docs/literature/perseus/imputation_draws.ps1": "485b6523d4852fc1259af9ebd9f3dd3618de9a4a93b5f3ba3ab9ee2929c5683f",
+      "docs/literature/perseus/verify.py": "9c30ec0d21b5d2572da80c9809dcced8711772bac900c9c2677ed42162d2ffa7",
+      "src/main/java/org/jlinalg/cli/PerseusImputation.java": "1a3facee0f08da1faf650e0c2b8e1a6826acf0fde399fe9db363f193ab50088d",
+      "src/main/java/org/jlinalg/cli/PerseusStatistics.java": "df928b92354970f04ddec29fbb6331de3d329dd26e90dcb9264c1dacd764f862",
+      "src/main/java/org/jlinalg/cli/PerseusBalanced.java": "eaf4884d58e6c972890fd0502d9808a122bbaa78c204d64e4f1bb7e50afd7bea"
+    },
+    "articles": {
+      "P020": {
+        "article": {
+          "paper_id": "P020",
+          "pmcid": "PMC12823405",
+          "doi": "10.1038/s41586-025-09869-0",
+          "pmid": "41372410",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12823405.1/PMC12823405.1.xml",
+          "bytes": 195408,
+          "md5": "cd56474fa84606dc70fc840cbc48632f",
+          "sha256": "ec1da78d69853eb2820f337702ebe4536d11260d934add189827c2475d764d92",
+          "paragraphs": 57,
+          "verified": true
+        },
+        "methods_paragraphs": [
+          45,
+          46
+        ],
+        "verified_pmc_metadata": true,
+        "paragraph_sha256": {
+          "45": "be8f2c39ffe9891cb4850775d8876b744ac5d4d924b3dc24556f9c65139c916c",
+          "46": "34e02c7dbd4c65e560b44750b9fed0af0924a75b0031f1d8a4ba3d9685fa309e"
+        },
+        "sources": {
+          "p020.tsv": {
+            "source": "https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/540_proteome_report_pg_matrix.tsv",
+            "bytes": 1341586,
+            "sha256": "d4bdec011b39f21612622911d0fc82b09282cc00f7a6efd59fd328e23f1bda9a"
+          },
+          "key.gif": {
+            "source": "https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/sample_info.gif",
+            "bytes": 16654,
+            "sha256": "6aaf548094ae95d3f29397727932883b9cb7372e10928e10d421eee5f83d34b8"
+          }
+        },
+        "analysis": "Rank existing protein measurements by log2 fold change times P. Compare imputation seeds on the available runs. No missing sample created."
+      }
+    },
+    "runtime": "Python 3.14 with NumPy, SciPy, PowerShell 7 and Java 21 targeting 17",
+    "repeat_identical_files": 4,
+    "scope": "Signed protein ranking and eight shifted-normal imputations on the available 11 measurements per protein, using exhaustive balanced paths.",
+    "warnings": [
+      "Run 33 is present only in the separate phosphoproteomics listing. No substitute was used.",
+      "The paper does not establish the historical seeds, P column or exact identifier mapping.",
+      "No raw spectrum search, original Perseus runtime or WebGestalt service execution."
+    ]
+  },
+  "verifier_sha256": "f085d8c1ba0604289c0764281f329ba25021c11b9c3c7321e9d61a3e3c132fb6",
+  "matched_between_packages": true,
+  "comparisons": {
+    "affected": 314,
+    "available_runs": [
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "30",
+      "31"
+    ],
+    "changed_rank": 7022,
+    "changed_rank_without_fill": 6711,
+    "changed_top_100": 83,
+    "comparison_rows": 56200,
+    "contrast": "TMX minus CTR",
+    "imputed_in_contrast": 541,
+    "imputed_per_fit": 978,
+    "input_rows": 7118,
+    "inputs": {
+      "key.gif": "6aaf548094ae95d3f29397727932883b9cb7372e10928e10d421eee5f83d34b8",
+      "p020.tsv": "d4bdec011b39f21612622911d0fc82b09282cc00f7a6efd59fd328e23f1bda9a"
+    },
+    "max_rank_span": 6950,
+    "missing_proteome_run": "33",
+    "nominal_and_modified_ranks_verified": true,
+    "numpy": "2.5.5",
+    "paths_per_fit": 72,
+    "retained": 7025,
+    "scipy": "1.18.1",
+    "seeds": [
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_null_counts": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_null_count_error": 0,
+        "max_abs_q_error": 0.0,
+        "max_matrix_error": 1.0658141036401503e-13,
+        "max_statistic_errors": {
+          "difference": 4.618527782440651e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 8.681944052568724e-14,
+          "score": 3.70536934468646e-14,
+          "se": 4.268807529683727e-14,
+          "statistic": 1.4530598946294049e-12,
+          "statistic_s0": 1.936228954946273e-13
+        },
+        "null_count_tail_tolerance": 1e-09,
+        "null_values": 505800,
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 0,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": 7,
+        "sign_changes": 0,
+        "thresholds": 7025,
+        "thresholds_with_near_nulls": 2,
+        "tied_observed_rows": 0
+      },
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "difference": 4.618527782440651e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 6.80566714095221e-14,
+          "score": 4.3895442836117127e-14,
+          "se": 4.951594689828198e-14,
+          "statistic": 1.4530598946294049e-12,
+          "statistic_s0": 2.2026824808563106e-13
+        },
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 6087,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": 1,
+        "sign_changes": 34
+      },
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "difference": 4.618527782440651e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 8.404388296412435e-14,
+          "score": 3.1530333899354446e-14,
+          "se": 5.040412531798211e-14,
+          "statistic": 1.4530598946294049e-12,
+          "statistic_s0": 1.5010215292932116e-13
+        },
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 6793,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": 13,
+        "sign_changes": 28
+      },
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "difference": 4.618527782440651e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 7.571721027943568e-14,
+          "score": 4.191091917959966e-14,
+          "se": 4.5630166312093934e-14,
+          "statistic": 2.34123831432953e-12,
+          "statistic_s0": 7.815970093361102e-13
+        },
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 6985,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": 42,
+        "sign_changes": 31
+      },
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "difference": 4.973799150320701e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 6.894484982922222e-14,
+          "score": 3.5790814756353484e-14,
+          "se": 5.084821452783217e-14,
+          "statistic": 1.4530598946294049e-12,
+          "statistic_s0": 1.8385293287792592e-13
+        },
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 7003,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": 101,
+        "sign_changes": 30
+      },
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "difference": 4.973799150320701e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 8.859579736508749e-14,
+          "score": 3.851433061363707e-14,
+          "se": 4.851674617611934e-14,
+          "statistic": 1.4530598946294049e-12,
+          "statistic_s0": 3.157474282033945e-13
+        },
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 6963,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": 2026,
+        "sign_changes": 26
+      },
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "difference": 4.973799150320701e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 6.09512440519211e-14,
+          "score": 3.3639757646142243e-14,
+          "se": 3.863576125695545e-14,
+          "statistic": 2.170708057747106e-12,
+          "statistic_s0": 8.455458555545192e-13
+        },
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 6962,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": -73,
+        "sign_changes": 36
+      },
+      {
+        "affected": 314,
+        "different_calls": 0,
+        "different_q_over_1e_10": 0,
+        "gained": 0,
+        "lost": 0,
+        "max_abs_q_error": 0.0,
+        "max_statistic_errors": {
+          "difference": 4.973799150320701e-14,
+          "p": 2.128297538206425e-13,
+          "p_s0": 7.749356711883593e-14,
+          "score": 4.182765245275277e-14,
+          "se": 4.3076653355456074e-14,
+          "statistic": 1.4530598946294049e-12,
+          "statistic_s0": 1.745270594710746e-13
+        },
+        "passing": 0,
+        "paths": 72,
+        "rank_changes": 5941,
+        "reference_passing": 0,
+        "rows": 7025,
+        "seed": 301,
+        "sign_changes": 26
+      }
+    ],
+    "sign_changes": 69,
+    "synthetic_control": {
+      "changed": 3,
+      "generated_rows": 72,
+      "seeds": [
+        {
+          "gained": 0,
+          "lost": 0,
+          "passing": 33,
+          "seed": 7
+        },
+        {
+          "gained": 0,
+          "lost": 1,
+          "passing": 32,
+          "seed": 1
+        },
+        {
+          "gained": 1,
+          "lost": 1,
+          "passing": 33,
+          "seed": 13
+        },
+        {
+          "gained": 0,
+          "lost": 1,
+          "passing": 32,
+          "seed": 42
+        },
+        {
+          "gained": 1,
+          "lost": 2,
+          "passing": 32,
+          "seed": 101
+        },
+        {
+          "gained": 1,
+          "lost": 1,
+          "passing": 33,
+          "seed": 2026
+        },
+        {
+          "gained": 0,
+          "lost": 2,
+          "passing": 31,
+          "seed": -73
+        },
+        {
+          "gained": 0,
+          "lost": 2,
+          "passing": 31,
+          "seed": 301
+        }
+      ]
+    },
+    "variable_selection": 0,
+    "rank_spans": {
+      "filled": {
+        "rows": 314,
+        "rank_span_median": 204.5,
+        "rank_span_max": 6950,
+        "changed_ranks": 311,
+        "sign_changes": 69,
+        "crossed_top_100": 81,
+        "changed_selections": 0
+      },
+      "complete": {
+        "rows": 6711,
+        "rank_span_median": 14,
+        "rank_span_max": 17,
+        "changed_ranks": 6711,
+        "sign_changes": 0,
+        "crossed_top_100": 2,
+        "changed_selections": 0
+      },
+      "all": {
+        "rows": 7025,
+        "rank_span_median": 14,
+        "rank_span_max": 6950,
+        "changed_ranks": 7022,
+        "sign_changes": 69,
+        "crossed_top_100": 83,
+        "changed_selections": 0
+      }
+    },
+    "previous_jar_default_tables_identical": 6,
+    "deposit": {
+      "source": "https://ftp.ebi.ac.uk/pride/data/archive/2025/10/PXD049477/",
+      "listing_sha256": "df4ef2ab3c09caa76a9b58d2dd7254d6f4d5dc02a02cddc9e2e4f05d8468babd",
+      "listing_date": "2026-12-26",
+      "proteome_raw_runs": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31
+      ],
+      "phospho_raw_runs": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        33
+      ],
+      "matrices": [
+        "540_proteome_report_pg_matrix.tsv"
+      ],
+      "conclusion": "Run 33 appears only in the phospho file list. Its measurements cannot replace the absent proteome run.",
+      "raw_files_downloaded": 0
+    }
+  },
+  "scope": "Numerical verification on existing measurements. The top 100 comparison is descriptive. Synthetic selection changes are reported separately."
+}
