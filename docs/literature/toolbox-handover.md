@@ -394,6 +394,8 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 [Recalculate Bakta RNA counts](bakta-counts.md) and compare P054 quality labels. The Java operation covers final report totals. Skip annotation.
 
+[Test regional mutation enrichment in Java](intogen/SMREGIONS.md) with the SMRegions calculation for P042. Keep the simulated background, selection thresholds and random seed with the results. The study configuration remains uncertain.
+
 [Review dNdScv estimates in Java](intogen/ROLES.md). Check P042 driver roles and manual review, and compare the P111 group selection rules.
 
 [Run sex-stratified GWAMA tests in Java](gwama-sex.md). Pool independent estimates and check the R035 and P074 decision rules and limitations.

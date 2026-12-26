@@ -4,6 +4,10 @@ Use `intogen fit` when you have seven gene-level result tables for a single coho
 
 **Read `WARNINGS.md` before interpreting the output.** A grid-only run omits the release's stochastic refinement. To request it, add `--refine-python PATH_TO_PYTHON --rng-seed 1` using the [v2023 combination environment](ORIGINAL.md). Keep the runtime, input files, census version and seed with the results. If a required input or executable is unavailable, the command reports **SKIP3**. Supply it and retry in a fresh directory. **FAIL2** means the invocation or analysis failed. Inspect stderr and any diagnostics before retrying. A failed refinement does not silently publish a native grid run.
 
+## Prepare the domain table
+
+[Calculate SMRegions](SMREGIONS.md) on the same cohort as the six other inputs. Pass the resulting `smregions.tsv.gz` directly to `--smregions`. Inspect its warnings and any undefined tests first.
+
 ## Run the command
 
 Supply tab-delimited files, plain or gzip compressed. The census must have a `Gene Symbol` column and must be authorized for your use. Match the symbol conventions across all files. No census data are distributed here.

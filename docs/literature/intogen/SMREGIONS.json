@@ -1,0 +1,433 @@
+{
+  "scope": "P042 SMRegions domain enrichment on generated inputs using SMRegions 0.1 as a public reference. The IntOGen v2023 recipe did not pin the component. The authors’ exact revision, seed and study results are unverified.",
+  "paper": {
+    "paper_id": "P042",
+    "article": {
+      "pmcid": "PMC12851938",
+      "doi": "10.1038/s41586-025-09812-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d"
+    },
+    "paragraph_sha256": "a49a22ebc6de76c07baffda0bc23980f6ea94a230e2ccd208e0418aa4f33ba43",
+    "body_paragraph_zero_based": 47,
+    "workflow": "IntOGen v2023",
+    "component": "smRegions",
+    "installed_version": null,
+    "seed": null,
+    "replayed": false
+  },
+  "controls": {
+    "release": {
+      "status": "PASS",
+      "source_revision": "c7f4a22cbab9b7584f43088a6b8c25c06995f783",
+      "source_hashes": {
+        "smregions/__init__.py": "aeac99b6dd5d8e6a14dafc581ac951815e136815abc4af2e7ac3ff5da8bff3e5",
+        "smregions/config.py": "e3e28f4411a8d3a64a875bc2c93989339904bb1d26d7e1f725884780092fb06d",
+        "smregions/executor.py": "f5f58294d14448826c88b2ad249181c89e7cade2de026116267aa14ab64aab05",
+        "smregions/load.py": "f58d663fed44eb02fdf3124163eea1432e567fa834acabffae0c27de76f0915f",
+        "smregions/main.py": "f8e104601db51f107867d53d8e0645a5be91e2300b852b0a703f09ec223c3b6e",
+        "smregions/reference.py": "e435c9dca57e7e81f10ef537e01f67a3d99827b1d1a303553e1ce102dc117d6d",
+        "smregions/smregions.conf.template": "8ee4e367815332e68a87fc3ea826024ba3b5322ff5f14c6d7e79c9acffa2c093",
+        "smregions/smregions.conf.template.spec": "048ce13f8553518a7f3d13b222c4b51d261688445ccfa86b319cbc86984f4079",
+        "smregions/smregions.py": "76db63a64c753dd088251133805d331933091d592ce244de3d0016d6a6b8f729",
+        "smregions/utils.py": "111e15388f442df5bcaf0462d9ccaf93458d38dee6db6a442fc7a4e2a2cd83f6",
+        "smregions/walker.py": "e01c82eaecfc5d03ea78630a01db63e656fd5d2ee222dc82096be582ed48ffd6"
+      },
+      "cases": {
+        "uniform": {
+          "rows": 15,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 4.468647674116255e-15,
+            "Q_VALUE": 5.717648576819556e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "weighted": {
+          "rows": 14,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 3.9968028886505635e-15,
+            "Q_VALUE": 5.773159728050814e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "zero": {
+          "rows": 0,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 0,
+          "infinite_u": 0
+        }
+      },
+      "exits": {
+        "uniform": 0,
+        "weighted": 0,
+        "zero": 0,
+        "missing": 3,
+        "bad": 2,
+        "partition": 2
+      },
+      "synthetic": true,
+      "jar": "18a77e4a1990acf1002c926e0a5b7215ef0ff73835ad67375a432b30cf07af7f",
+      "verifier": "576f4c1f78b0c201f32c3ef302abfcadd1caae3418488d986e6d649ef8e0fcb7",
+      "windows_int64_override": true,
+      "python": "3.12.14",
+      "scipy": "1.14.1",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "statsmodels": "0.14.4",
+      "linux_vs_java": {
+        "uniform": {
+          "rows": 15,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 2.220446049250313e-16,
+            "P_VALUE": 4.468647674116255e-15,
+            "Q_VALUE": 5.717648576819556e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "weighted": {
+          "rows": 14,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 3.9968028886505635e-15,
+            "Q_VALUE": 5.773159728050814e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "zero": {
+          "rows": 0,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 0,
+          "infinite_u": 0
+        }
+      },
+      "linux_vs_windows_reference": {
+        "uniform": {
+          "rows": 15,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 2.220446049250313e-16,
+            "P_VALUE": 3.3306690738754696e-16,
+            "Q_VALUE": 3.3306690738754696e-16
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "weighted": {
+          "rows": 14,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "zero": {
+          "rows": 0,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 0,
+          "infinite_u": 0
+        }
+      },
+      "fit": {
+        "control": "Direct uniform result and six generated tables in two groups of three with distinct rankings between groups. No companion software was executed.",
+        "qc": {
+          "METHOD": "smregions",
+          "ROWS": "15",
+          "FINITE_P": "14",
+          "NOMINATED": "5",
+          "ABSOLUTE": "4.856911427290632",
+          "RELATIVE": "0.8286338618584773",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "hashes": {
+          "method-qc.tsv": "c8d2530fb98c930b77e7eb6ba98ea480f6ddf09558266253fe5b385de55718af",
+          "pvalues.tsv": "94f5c6a13f40bebe9bbba2f15ea0d08c95f6b03493cc119605a44e6a679ecc27",
+          "ballots.tsv": "6441b79f7bf9583a3471a8ddc890ef25c627541f237bc14c2f87574e6b1dfa62",
+          "ranking.tsv": "52a9cbffecbaedb153207ce8ea109d40cf8bfe4ee271c45ba9bcbf9b90941367",
+          "weights.tsv": "b8cd23c776d97e6ff672b3c2fd94f61844903013978315605ea21770e06fc4a3"
+        },
+        "six_identical_companions": "FAIL2. Fewer than four methods passed QC."
+      }
+    },
+    "cum": {
+      "status": "PASS",
+      "source_revision": "c7f4a22cbab9b7584f43088a6b8c25c06995f783",
+      "source_hashes": {
+        "smregions/__init__.py": "aeac99b6dd5d8e6a14dafc581ac951815e136815abc4af2e7ac3ff5da8bff3e5",
+        "smregions/config.py": "e3e28f4411a8d3a64a875bc2c93989339904bb1d26d7e1f725884780092fb06d",
+        "smregions/executor.py": "f5f58294d14448826c88b2ad249181c89e7cade2de026116267aa14ab64aab05",
+        "smregions/load.py": "f58d663fed44eb02fdf3124163eea1432e567fa834acabffae0c27de76f0915f",
+        "smregions/main.py": "f8e104601db51f107867d53d8e0645a5be91e2300b852b0a703f09ec223c3b6e",
+        "smregions/reference.py": "e435c9dca57e7e81f10ef537e01f67a3d99827b1d1a303553e1ce102dc117d6d",
+        "smregions/smregions.conf.template": "8ee4e367815332e68a87fc3ea826024ba3b5322ff5f14c6d7e79c9acffa2c093",
+        "smregions/smregions.conf.template.spec": "048ce13f8553518a7f3d13b222c4b51d261688445ccfa86b319cbc86984f4079",
+        "smregions/smregions.py": "76db63a64c753dd088251133805d331933091d592ce244de3d0016d6a6b8f729",
+        "smregions/utils.py": "111e15388f442df5bcaf0462d9ccaf93458d38dee6db6a442fc7a4e2a2cd83f6",
+        "smregions/walker.py": "e01c82eaecfc5d03ea78630a01db63e656fd5d2ee222dc82096be582ed48ffd6"
+      },
+      "cases": {
+        "uniform": {
+          "rows": 15,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 4.468647674116255e-15,
+            "Q_VALUE": 5.717648576819556e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "weighted": {
+          "rows": 14,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 3.9968028886505635e-15,
+            "Q_VALUE": 5.773159728050814e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "zero": {
+          "rows": 0,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 0,
+          "infinite_u": 0
+        }
+      },
+      "exits": {
+        "uniform": 0,
+        "weighted": 0,
+        "zero": 0,
+        "missing": 3,
+        "bad": 2,
+        "partition": 2
+      },
+      "synthetic": true,
+      "jar": "18cac8e31096e2503c20a0a114660c9248b26793c7cf681188270255bcad97fc",
+      "verifier": "576f4c1f78b0c201f32c3ef302abfcadd1caae3418488d986e6d649ef8e0fcb7",
+      "windows_int64_override": true,
+      "python": "3.12.14",
+      "scipy": "1.14.1",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "statsmodels": "0.14.4",
+      "linux_vs_java": {
+        "uniform": {
+          "rows": 15,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 2.220446049250313e-16,
+            "P_VALUE": 4.468647674116255e-15,
+            "Q_VALUE": 5.717648576819556e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "weighted": {
+          "rows": 14,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 3.9968028886505635e-15,
+            "Q_VALUE": 5.773159728050814e-15
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "zero": {
+          "rows": 0,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 0,
+          "infinite_u": 0
+        }
+      },
+      "linux_vs_windows_reference": {
+        "uniform": {
+          "rows": 15,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 2.220446049250313e-16,
+            "P_VALUE": 3.3306690738754696e-16,
+            "Q_VALUE": 3.3306690738754696e-16
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "weighted": {
+          "rows": 14,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 1,
+          "infinite_u": 1
+        },
+        "zero": {
+          "rows": 0,
+          "exact_simulation_means": true,
+          "max_absolute_error": {
+            "MEAN_SIMULATED": 0.0,
+            "U": 0.0,
+            "P_VALUE": 0.0,
+            "Q_VALUE": 0.0
+          },
+          "undefined_p": 0,
+          "infinite_u": 0
+        }
+      },
+      "fit": {
+        "control": "Direct uniform result and six generated tables in two groups of three with distinct rankings between groups. No companion software was executed.",
+        "qc": {
+          "METHOD": "smregions",
+          "ROWS": "15",
+          "FINITE_P": "14",
+          "NOMINATED": "5",
+          "ABSOLUTE": "4.856911427290632",
+          "RELATIVE": "0.8286338618584773",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "hashes": {
+          "method-qc.tsv": "c8d2530fb98c930b77e7eb6ba98ea480f6ddf09558266253fe5b385de55718af",
+          "pvalues.tsv": "94f5c6a13f40bebe9bbba2f15ea0d08c95f6b03493cc119605a44e6a679ecc27",
+          "ballots.tsv": "6441b79f7bf9583a3471a8ddc890ef25c627541f237bc14c2f87574e6b1dfa62",
+          "ranking.tsv": "52a9cbffecbaedb153207ce8ea109d40cf8bfe4ee271c45ba9bcbf9b90941367",
+          "weights.tsv": "b8cd23c776d97e6ff672b3c2fd94f61844903013978315605ea21770e06fc4a3"
+        },
+        "six_identical_companions": "FAIL2. Fewer than four methods passed QC."
+      }
+    }
+  },
+  "runtime": {
+    "source": "https://github.com/bbglab/smregions/tree/c7f4a22cbab9b7584f43088a6b8c25c06995f783",
+    "release": "0.1",
+    "recipe": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/containers/smregions/Singularity#L18",
+    "source_hashes": {
+      "LICENSE": "9b7d5a1d7cce8df992b1112609b8b877c69dfc9c56098780a05978999b820df9",
+      "smregions/__init__.py": "aeac99b6dd5d8e6a14dafc581ac951815e136815abc4af2e7ac3ff5da8bff3e5",
+      "smregions/config.py": "e3e28f4411a8d3a64a875bc2c93989339904bb1d26d7e1f725884780092fb06d",
+      "smregions/executor.py": "f5f58294d14448826c88b2ad249181c89e7cade2de026116267aa14ab64aab05",
+      "smregions/load.py": "f58d663fed44eb02fdf3124163eea1432e567fa834acabffae0c27de76f0915f",
+      "smregions/main.py": "f8e104601db51f107867d53d8e0645a5be91e2300b852b0a703f09ec223c3b6e",
+      "smregions/reference.py": "e435c9dca57e7e81f10ef537e01f67a3d99827b1d1a303553e1ce102dc117d6d",
+      "smregions/smregions.conf.template": "8ee4e367815332e68a87fc3ea826024ba3b5322ff5f14c6d7e79c9acffa2c093",
+      "smregions/smregions.conf.template.spec": "048ce13f8553518a7f3d13b222c4b51d261688445ccfa86b319cbc86984f4079",
+      "smregions/smregions.py": "76db63a64c753dd088251133805d331933091d592ce244de3d0016d6a6b8f729",
+      "smregions/utils.py": "111e15388f442df5bcaf0462d9ccaf93458d38dee6db6a442fc7a4e2a2cd83f6",
+      "smregions/walker.py": "e01c82eaecfc5d03ea78630a01db63e656fd5d2ee222dc82096be582ed48ffd6"
+    },
+    "linux_python": "3.12.3",
+    "linux_dependencies": {
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "pandas": "2.2.3",
+      "statsmodels": "0.14.4"
+    },
+    "reference": "Original unmodified SMRegions source on Linux, one thread with a generated sequence and local reference reader. Windows comparison requests NumPy int64 seeds explicitly.",
+    "linux_cleanup_verified": true,
+    "source_bundled": false
+  },
+  "whole_study_replayed": false,
+  "example": {
+    "command": "intogen smregions --mutations example/variants.tsv --elements example/elements.tsv --regions example/regions.tsv --reference example/ref.fa --seed 17 --out domains",
+    "files": {
+      "elements.tsv": "5b26f1e305d2770adca0c07a8d3ffe9030db5e68e29dfaf23b53eb9eea921953",
+      "expected-elements.tsv": "28cbb56d9fa9917d77cade1b07f0d4fc0b07ef5d46ea86974d6ca594d16e00ca",
+      "ref.fa": "e9e004c3d7c97dac780584677f0be66f4df32f071bd3e2bb6b77950d31caf6c8",
+      "regions.tsv": "ab79be44fe2a515983ffdbeb2c4df045da73e85849b747b7eea144b54934b7be",
+      "smregions.tsv.gz": "de5534bc8a97a81de14d82c30debb3de185d0696fcff087ccd76722b882f4d6d",
+      "variants.tsv": "fc3a9886f769e40b3843bb6fb9622c6bac3fc1476945b23a2c4dcc2b1b59822d",
+      "WARNINGS.md": "bad45701bc18cd8ef1e49c30631a0b49eb27c9326daf0af96d0dd1da595af023",
+      "weights.json": "b45f83c55c3a86d665d2a8c475d1785c626ed216180d0f954ff2018324e68511"
+    },
+    "synthetic": true
+  },
+  "java_per_build": 1295,
+  "remaining_skips_per_build": 0,
+  "python_per_checkout": 120,
+  "local_source_hashes": {
+    "src/main/java/org/jlinalg/cli/IntogenCli.java": "7cdbe09b42b195a324a805b24640301d9dbfec7a84a81d17cfecc93ec401cfe4",
+    "src/main/java/org/jlinalg/cli/SmRegions.java": "9a0649927acbe61023a67a4cfe74e59b5217b3f76ad60f063064c7e5480d1f5f",
+    "src/main/java/org/jlinalg/cli/SmRegionsReference.java": "575dda19ec5b717d31e76df4d533a75faba1b5aa6d7ac90237c5142aaad915f4",
+    "src/main/java/org/jlinalg/cli/SmRegionsInputs.java": "090885175952b337b6a5a4571bd77c743e6e9ee69aede681817baa17e27827a2",
+    "src/test/java/org/jlinalg/cli/SmRegionsTest.java": "66b69cca2a04513174077992a8267813cc6ecdae2a87124b6e1d23173a01d874",
+    "src/test/java/org/jlinalg/cli/SmRegionsInputsTest.java": "5230e5d42a8ba4eaa5222a82ffc3816c40dd4aaf3b283ca162bd3d412fc6d777",
+    "src/test/java/org/jlinalg/cli/SmRegionsReferenceTest.java": "c7e9e8ef7ecb1256b413fb20eb530509d3cde790ca2dd75501dd805453a7dc86",
+    "tools/literature/intogen/verify_smregions.py": "576f4c1f78b0c201f32c3ef302abfcadd1caae3418488d986e6d649ef8e0fcb7",
+    "src/main/resources/org/jlinalg/catalog-20261225-r16/methods.tsv": "92d8b007ebc74ac44e281af5931940c5cfd06c1ccef61b752fe3d54f4f8314c8",
+    "docs/literature/catalog-methods.json": "7bceb409d2661b4c26321fc89e03eae70c5d72c05404537c3782eb9b322871fe"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "methods.tsv": "92d8b007ebc74ac44e281af5931940c5cfd06c1ccef61b752fe3d54f4f8314c8",
+    "observations.tsv": "c1cfa478d56dafad0fb9a6f0b6df1eea272e1f3aeb1bf6821461a1e45a452adf",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "7840768ccc3c9c9c770bf93726d2dcabc469cae1fa43615ae8ee339723fd366d",
+    "summary.tsv": "4c87021731b08bd5b921126eaff00fc8336190debffd1d700d05508fb73233da",
+    "tools.tsv": "3f382278e0959addb8e26a05c043de2caf872ce649a5f53ecc9a2effa0ff4258"
+  },
+  "jars": {
+    "public": "18a77e4a1990acf1002c926e0a5b7215ef0ff73835ad67375a432b30cf07af7f",
+    "cumulative": "18cac8e31096e2503c20a0a114660c9248b26793c7cf681188270255bcad97fc"
+  }
+}
