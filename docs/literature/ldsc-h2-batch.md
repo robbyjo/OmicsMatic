@@ -57,6 +57,77 @@ Use `--intercept-h2 NUMBER` to fix the intercept and disable the second step. Ju
 
 The existing [Java Hsq estimator](../vignettes/ldsc-heritability.md) limits a panel to two million rows and supports 2–10,000 blocks. Report unconstrained estimates honestly. Review extreme estimates, low SNP coverage and zero standard errors before interpretation. A negative attenuation ratio can arise with an intercept below one. Select [study-specific inference](ldsc-inference.md) and [inflation corrections](ldsc-calibration.md) separately.
 
+## Adjust sample sizes
+
+**Start with a baseline fit.** Use `--n-factors` only if the input N still
+needs adjustment. A second adjustment can bias the estimates. Retain the
+source and rationale for each multiplier. If those are unavailable, skip
+the adjusted fit. The command cannot identify an earlier adjustment.
+
+For a sensitivity run, append `--n-factors factors.tsv` and use a fresh
+output directory. The example factors are synthetic.
+
+```tsv
+trait	n_factor
+condition	1
+height	1.2
+```
+
+The two columns must be tab-separated. Supply one finite positive decimal
+per trait. Use 1 explicitly to leave N unchanged. Rows match the trait
+list by ID. Reordering the rows has no effect.
+
+* **SKIP3** means restore the factor file and read permissions. **FAIL2**
+  on the shared file means check the header, repeated IDs, missing or extra
+  traits, and factor values. Neither case admits any estimates.
+* For each retained SNP, the fit uses `effective N = input N × n_factor`
+  without rounding. This happens before estimation, including regression
+  weights, both fitting stages and the block jackknife. SNP membership,
+  Z and chi-square filters stay unchanged. If a product overflows or rounds
+  to zero, the affected trait fails. Check `traits.tsv` for other fits.
+* In an adjusted run, `sample-sizes.tsv` reports the retained count,
+  multiplier, and both mean sample sizes for each successful trait.
+  `estimates.tsv` uses effective N in `mean_n`. Its `factor` column still
+  describes the liability transformation. The reported uncertainty treats
+  the multiplier as fixed. The input manifest includes the factor file hash.
+* Without `--n-factors`, the fit uses the original N and omits the extra
+  table. The option applies only to `h2-batch`.
+
+### Scope of the R038 check
+
+[Supplementary Figure 10, PDF page 12](https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/41586_2025_9720_MOESM1_ESM.pdf#page=12)
+compared univariate estimates across allele-frequency ranges. The authors
+adjusted N using a ratio based on significant associations and the expected
+test statistic under linear regression. The expectation used a variance
+estimate corrected for winner's curse. The [author correction](https://doi.org/10.1038/s41586-026-11508-1)
+concerns Extended Data Figure 2b.
+
+**Do not substitute genomic inflation (`lambda_gc`) or the LDSC intercept.**
+The authors' multipliers remain unverified. The command takes them as
+inputs. Applying a single multiplier to variable per-SNP N extends the
+scalar procedure described in the caption. Check whether the same factor
+is appropriate for all retained SNPs and run different frequency panels
+separately. This workflow neither reweights by mapping probability nor
+changes GWAS standard errors, and it does not reproduce the study cohort.
+
+### Verify the adjustment offline
+
+From the repository root, run the [comparison](../../tools/literature/ldsc_h2_batch/verify_n_factors.py)
+with Python 3.10 or later, Java 17 or later, a packaged JAR and a new directory.
+
+```sh
+python -B tools/literature/ldsc_h2_batch/verify_n_factors.py --java java --jar omicsmatic.jar --out new-check
+```
+
+The [72 synthetic models](../../src/test/resources/org/jlinalg/xwas/ldsc-hsq/PROVENANCE.json)
+use frozen results from [CBIIT LDSC](https://github.com/CBIIT/ldsc/tree/6c673952cee74bd5c57aef1555a03b1c015399a0).
+Each adjusted fit has a paired fit with manually rescaled inputs.
+The [comparison record](ldsc-h2-batch/N-FACTORS.json) covers 144 fits,
+16,776 ordered SNP rows and 1,254 block deletions. The paired estimates,
+variant audits and deletion tables agreed exactly apart from trait labels.
+Against the frozen reference, the largest absolute difference in h² was
+below 1.34 × 10⁻¹⁵. Mean sample sizes agreed within 1.46 × 10⁻¹¹.
+
 ## Run a synthetic example offline
 
 In a fresh directory, save this as `example.py`. Python only generates the input files. Substitute the current executable JAR path for `omicsmatic.jar`.
@@ -89,9 +160,9 @@ All 2,200 synthetic markers were retained. The example produced observed h² of 
 
 ## Paper context and validation
 
-The [catalog](catalog-20261224/tool-uses.tsv) records 56 LDSC uses in 47 papers. The [comparison record](ldsc-h2-batch/RESULTS.json) links 22 study records reviewed for this workflow. It separates XML mention locations from supplementary evidence. Examples include [P072](https://pmc.ncbi.nlm.nih.gov/articles/PMC10786718/) for ancestry-specific heritability, [P136](https://pmc.ncbi.nlm.nih.gov/articles/PMC11525193/) for intercept and ratio diagnostics, [R022](https://pmc.ncbi.nlm.nih.gov/articles/PMC11634775/) for liability conversion and [R042](https://pmc.ncbi.nlm.nih.gov/articles/PMC13391353/) for metabolic-trait heritability. R042 Supplementary Figure 1 is on PDF page 7. R038 Supplementary Information pages 12 and 25–26 discuss comparisons and weighting. R040 pages 38–39 distinguish estimation from significance testing.
+The [catalog](catalog-20261225-r16/tool-uses.tsv) records 56 LDSC uses in 47 papers. The [comparison record](ldsc-h2-batch/RESULTS.json) links 22 study records reviewed for this workflow. It separates XML mention locations from supplementary evidence. Examples include [P072](https://pmc.ncbi.nlm.nih.gov/articles/PMC10786718/) for ancestry-specific heritability, [P136](https://pmc.ncbi.nlm.nih.gov/articles/PMC11525193/) for intercept and ratio diagnostics, [R022](https://pmc.ncbi.nlm.nih.gov/articles/PMC11634775/) for liability conversion and [R042](https://pmc.ncbi.nlm.nih.gov/articles/PMC13391353/) for metabolic-trait heritability. R042 Supplementary Figure 1 is on PDF page 7. R038 Supplementary Information pages 12 and 25–26 discuss comparisons and weighting. R040 pages 38–39 distinguish estimation from significance testing.
 
-These checks use simulated data. The command leaves custom study weights, effective-N construction, multi-annotation models, genetic correlations, original participant analyses and historical release equivalence outside its scope.
+These checks use simulated data. The command leaves custom study weights, estimation of N multipliers, multi-annotation models, genetic correlations, original participant analyses and historical release equivalence outside its scope.
 
 Run the [verifier](../../tools/literature/ldsc_h2_batch/verify.py) with the unmodified [source revision](https://github.com/CBIIT/ldsc/tree/6c673952cee74bd5c57aef1555a03b1c015399a0) and LF source files. The tested environment used Python 3.13.13, NumPy 2.4.4, pandas 2.3.3, SciPy 1.17.1 and bitarray 3.8.0. The Python reader emits invalid escape and compression warnings on this environment. The independent comparison verifies the retained IDs and order for each fit.
 

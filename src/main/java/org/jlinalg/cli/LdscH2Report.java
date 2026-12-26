@@ -38,7 +38,7 @@ final class LdscH2Report {
     }
 
     void fit(String id, LdscBatchTables.Trait data, LdscH2Reference reference,
-             LdscH2Batch.Model model, List<String> prevalence) throws IOException {
+             LdscH2Batch.Model model, List<String> prevalence, double nFactor, TableWriter sizes) throws IOException {
         var ref = reference.panel();
         int size = ref.snps().length;
         int joined = 0, kept = 0;
@@ -71,12 +71,30 @@ final class LdscH2Report {
         // estimate_h2 caps the block count before the global chi-square filter.
         int blocks = Math.min(model.blocks(), joined);
         LdscHeritability.Result fit;
+        double inputMean = 0;
         LdscLiability transform;
         LdscLiability.Estimate scaled;
         try {
             if (kept < 3 || blocks > first)
                 throw new IllegalArgumentException("Insufficient retained SNPs for the requested blocks. Check overlap, filters and --n-blocks");
             transform = scale(prevalence);
+            if (sizes != null) {
+                inputMean = java.util.Arrays.stream(n).map(x -> x / n.length).sum();
+                if (!(inputMean > 0) || !Double.isFinite(inputMean))
+                    throw new IllegalArgumentException("Mean input N exceeds numeric range. Check the retained sample sizes");
+                boolean varying = false;
+                // The estimator uses N in the regression and its weights, including delete-block fits.
+                double firstN = n[0];
+                for (int i = 0; i < n.length; i++) {
+                    varying |= n[i] != firstN;
+                    n[i] *= nFactor;
+                    if (!(n[i] > 0) || !Double.isFinite(n[i]))
+                        throw new IllegalArgumentException("Effective N exceeds numeric range at retained row "
+                                + (i + 1) + ". Check N and n_factor");
+                }
+                if (varying && nFactor != 1)
+                    warnings.add(id + ". Retained N varies. Verify a common n_factor is appropriate across SNPs.");
+            }
             fit = LdscHeritability.fit(y, ld, w, n, reference.m(), blocks, model.intercept(), model.step());
             scaled = transform.heritability(fit.h2(), fit.h2StandardError());
         } catch (IllegalArgumentException | ArithmeticException | IOException ex) {
@@ -98,6 +116,7 @@ final class LdscH2Report {
                 fit.meanChiSquare(), fit.lambdaGc(), value(fit.ratio()), value(fit.ratioStandardError()),
                 scaled.value(), scaled.standardError(), mode, transform.factor(), fit.meanSampleSize(),
                 reference.m(), fit.coefficient(), fit.coefficientStandardError());
+        if (sizes != null) sizes.printRecord(id, kept, nFactor, inputMean, fit.meanSampleSize());
         int[] bounds = fit.fullSeparators();
         double[][] values = fit.deleteValues();
         for (int i = 0; i < blocks; i++)

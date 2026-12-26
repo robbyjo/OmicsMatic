@@ -97,7 +97,7 @@ For the [study](https://www.nature.com/articles/s41586-025-09720-6), the [supple
 - ST4 compares common and rare variant h² for 34 selected traits.
 - ST7 compares common variant genetic correlations from LDSC and GREML for 86 trait pairs. Three absolute differences exceed 0.1 (CRP_HDL, CRP_DISLIP and DISLIP_LDL). The selection includes 25 negative LDSC estimates and is consistent with an absolute correlation cutoff of 0.2. A positive-only cutoff drops those rows.
 - ST7 also compares common and rare variant correlations for the same 86 pairs. Six of the authors’ Wald P values are below 0.05. These are nominal comparisons.
-- ST22 compares hg38 and T2T before and after correction. All 58 published ratios agree. This analysis does not reconstruct the effective sample sizes in Supplementary Figure 10.
+- ST22 compares hg38 and T2T before and after correction. All 58 published ratios agree. ST22 addresses a different question from Supplementary Figure 10. Use the [univariate N sensitivity check](ldsc-h2-batch.md#adjust-sample-sizes) with independently supplied multipliers for the latter. The original factors remain unknown.
 
 ### R051 · Sex-stratified heritability
 

@@ -1,0 +1,136 @@
+{
+  "method": "LDSC Hsq with per-trait N multipliers",
+  "studies": [
+    "R038"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R038",
+      "tool_id": "ldsc",
+      "tool": "LDSC",
+      "version": "",
+      "use_summary": "Estimated common-SNP genetic correlations between UK Biobank traits for comparison with WGS estimates.",
+      "evidence_kind": "current supplement",
+      "evidence_section": "Supplementary Information / Genetic correlation from WGS data",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/41586_2025_9720_MOESM1_ESM.pdf"
+    },
+    {
+      "paper_id": "R038",
+      "tool_id": "ldsc",
+      "tool": "LDSC",
+      "version": "",
+      "use_summary": "Compared LDSC and GREML heritability estimates across allele-frequency ranges, using the observed GWAS sample size multiplied by an inflation factor as the LDSC effective sample size.",
+      "evidence_kind": "current supplement",
+      "evidence_section": "Supplementary Figure 10 / Minimum allele frequency sensitivity",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/41586_2025_9720_MOESM1_ESM.pdf"
+    }
+  ],
+  "tests_per_package": 1297,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "98f22f0cee8f83fe2b1a66d008599117ff9fe004e5c31d482464baa76c320e5d",
+    "public": "d9d15829dd878765da757edcf9f2bd526df92f69abb3814ea2a27035fea19bec"
+  },
+  "reference_checks": {
+    "controls": "72 existing synthetic CBIIT LDSC Hsq models, each tested with an explicit factor and a manually scaled paired input. Paired SNP order and block boundaries verified.",
+    "scripts": {
+      "tools/literature/ldsc_h2_batch/verify.py": "438605e328f840f38c87f01252547bd89932f618454a0a94466acabd0f9bab3a",
+      "tools/literature/ldsc_h2_batch/verify_n_factors.py": "30e828fca7ab9804d6e0e3307258b8fedb4b14ca0f572741ea4ff044a3a96506",
+      "src/main/java/org/jlinalg/cli/LdscH2Batch.java": "88203531ac348c976495b2ab08aeecf966ef43761420e457febf80913e6ba81f",
+      "src/main/java/org/jlinalg/cli/LdscH2Report.java": "0d0480423c34b3e524f9a93661b7bd75afc32c485a1103f83916520d9dd60e46",
+      "src/main/java/org/jlinalg/cli/LdscBatchPlan.java": "9386cafb06b75e50f7441c5a82df904972db64e6e1dd1a0a1525078517e6c7c9",
+      "src/main/java/org/jlinalg/cli/LdscBatchTables.java": "f69b8a2c38a24796f2c5941fe479fe2cb198d7637558023b72f608ea65016490",
+      "src/main/java/org/jlinalg/cli/LdscH2Reference.java": "75eb94b6d412df299922d1852e4f0047bdc6a28f1367854d4907917176d8759a",
+      "src/main/java/org/jlinalg/xwas/LdscHeritability.java": "297bc946390d935ee8c182befef6f223494cda572da9254b453430c5005f4689",
+      "src/test/resources/org/jlinalg/xwas/ldsc-hsq/PROVENANCE.json": "7c4c81690ee2d8199f22674e6052b552324d0561740ee6b698b3e6070a2e95e2",
+      "src/test/resources/org/jlinalg/xwas/ldsc-hsq/expected.tsv": "425874b05222b4dd4f50b174caf88b7fd3e7ef994dc7c62dd4c49dcf49139db0",
+      "src/test/resources/org/jlinalg/xwas/ldsc-hsq/inputs.tsv": "93da7a84fd63453faf8338f406f37bc378a6ff2fdfea8753460adf1c089b10e9",
+      "src/test/resources/org/jlinalg/xwas/ldsc-hsq/models.tsv": "93d96ba8468fce54be8963e622d5db39fb336dc12632d7284f90e334e6d36c32"
+    },
+    "articles": {
+      "R038": {
+        "current_xml": {
+          "bytes": 368237,
+          "md5": "2a7e8570a2f168c8579ada6815f907b8",
+          "sha256": "10ea4e618dbfe20c3954127342b35d2a01a7bd327be3e394d8a5d89093af11af",
+          "pmcid_version": "PMC12851931.1",
+          "pmid": "41225014",
+          "doi": "10.1038/s41586-025-09720-6",
+          "correction_pmid": "43155133",
+          "status": "Different XML from frozen audit. The article identifiers, correction link and exact supplement were checked separately."
+        },
+        "article": {
+          "paper_id": "R038",
+          "pmcid": "PMC12851931",
+          "doi": "10.1038/s41586-025-09720-6",
+          "pmid": "41225014",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/PMC12851931.1.xml",
+          "bytes": 368212,
+          "md5": "e4cdbd2a2b89085e87ad31b9cab698c0",
+          "sha256": "0dd1c7f36bf36c0050b32ae3ee93d2e370b65f7f577503ceca74f7c1360aa96a",
+          "paragraphs": 87,
+          "verified": true
+        },
+        "figure": 10,
+        "pdf_page": 12,
+        "printed_page": 11,
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851931.1/41586_2025_9720_MOESM1_ESM.pdf",
+        "sha256": "7c5bd972bfa23bfc50b719e7e52b129c9c80e17b26556fec8f4434745b7f1456",
+        "correction": "https://doi.org/10.1038/s41586-026-11508-1",
+        "scope": "A supplied multiplier on sample size for univariate SNP heritability. The study factors were unavailable. No change to standard errors of the original GWAS or Z values. No mapping probability weights.",
+        "evidence": "Supplementary Figure 10 describes the choice of effective N for heritability estimates. The existing catalog use of LDSC is for a separate genetic correlation comparison."
+      }
+    },
+    "runtime": "Java 21 targeting 17 and Python standard library",
+    "warnings": [
+      "Use only externally justified positive factors on unadjusted N. Keep separate from the liability scale, lambda_gc, standard error corrections and mapping weights.",
+      "The R038 historical multipliers and per-SNP missingness rules remain unavailable. No historical or participant analysis.",
+      "The current article XML has a different digest from the archived audit. Identifiers and the exact supplementary file were verified separately."
+    ]
+  },
+  "verifier_sha256": "30e828fca7ab9804d6e0e3307258b8fedb4b14ca0f572741ea4ff044a3a96506",
+  "matched_between_packages": true,
+  "comparisons": {
+    "absolute_tolerance": 2e-13,
+    "checked_na": 144,
+    "checked_numbers": 21300,
+    "delete_blocks": 1254,
+    "fits": 144,
+    "fixture_sha256": {
+      "expected.tsv": "425874b05222b4dd4f50b174caf88b7fd3e7ef994dc7c62dd4c49dcf49139db0",
+      "inputs.tsv": "93da7a84fd63453faf8338f406f37bc378a6ff2fdfea8753460adf1c089b10e9",
+      "models.tsv": "93d96ba8468fce54be8963e622d5db39fb336dc12632d7284f90e334e6d36c32"
+    },
+    "maximum_absolute_error": 7.105427357601002e-15,
+    "maximum_absolute_errors": {
+      "chisq": 7.105427357601002e-15,
+      "coefficient": 6.352747104407253e-22,
+      "coefficient_se": 8.470329472543003e-22,
+      "delete_h2": 2.3314683517128287e-15,
+      "delete_intercept": 1.7763568394002505e-15,
+      "h2": 1.3322676295501878e-15,
+      "intercept": 1.5543122344752192e-15,
+      "intercept_se": 7.389922007661198e-16,
+      "lambda_gc": 8.881784197001252e-16,
+      "mean_chisq": 4.440892098500626e-16,
+      "observed_h2": 1.3322676295501878e-15,
+      "observed_se": 1.7763568394002505e-15,
+      "ratio": 4.440892098500626e-15,
+      "ratio_se": 1.672273430841642e-15,
+      "se": 1.7763568394002505e-15
+    },
+    "maximum_sample_size_error": 1.4551915228366852e-11,
+    "models": 72,
+    "relative_tolerance": 2e-09,
+    "retained_rows": 16776,
+    "source_revision": "6c673952cee74bd5c57aef1555a03b1c015399a0",
+    "step1_rows": 16584,
+    "synthetic": true
+  },
+  "manual_equivalence": true,
+  "all_defaults_identical": true,
+  "scope": "R038 Supplementary Figure 10 uses a multiplier on observed sample size. Synthetic univariate comparison only. The second catalog context, genetic correlation, uses a different estimator."
+}

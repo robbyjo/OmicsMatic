@@ -16,7 +16,7 @@ final class LdscH2Batch {
     static final String HELP = """
             ldsc-tools h2-batch --traits TRAITS.tsv --reference LD.tsv --m M --out NEW
               [--n-blocks 200] [--intercept-h2 free|NUMBER] [--two-step 30|off]
-              [--chisq-max MAX] [--audit-variants yes|no]
+              [--chisq-max MAX] [--audit-variants yes|no] [--n-factors FILE]
             Native single-trait fits. List header: trait file [sample_prevalence population_prevalence].
             Use tabs and relative or absolute file paths. Use NA NA for observed scale. Each munged
             file needs SNP Z N. Joined reference header: CHR SNP BP L2 W_L2 in genomic order.
@@ -24,13 +24,15 @@ final class LdscH2Batch {
             or --ref-ld-chr PREFIX --w-ld-chr PREFIX (all 22 autosomes, @ or append number).
             Default M uses .l2.M_5_50. Use --not-m-5-50 true for .l2.M or --m to override.
             Free intercept uses two steps by default. A fixed intercept needs a single step.
+            Optional --n-factors uses TSV header trait n_factor with one positive multiplier per
+            trait. Apply only to unadjusted N. Check sample-sizes.tsv. Z and filters stay unchanged.
             Read traits.tsv and WARNINGS.md. Only OK fits enter estimates.tsv. SKIP3 restore
             missing files. FAIL2 correct inputs or model settings. Retry in a new directory.
             See docs/literature/ldsc-h2-batch.md.
             """;
     private static final Set<String> OPTIONS = Set.of("traits", "reference", "m", "out", "ref-ld",
             "ref-ld-chr", "w-ld", "w-ld-chr", "not-m-5-50", "n-blocks", "intercept-h2", "two-step",
-            "chisq-max", "audit-variants");
+            "chisq-max", "audit-variants", "n-factors");
 
     record Model(int blocks, Double intercept, Double step, Double max, boolean audit) {
         static Model parse(Map<String,String> o) throws IOException {
@@ -125,15 +127,48 @@ final class LdscH2Batch {
         return Objects.toString(ex.getMessage(), ex.getClass().getSimpleName()).replaceAll("[\\r\\n\\t]", " ");
     }
 
+    // A typo in the factor table must never cause a silent unadjusted fit.
+    private static Map<String,Double> readFactors(Path file, Set<String> traits) throws IOException {
+        var result = new HashMap<String,Double>();
+        try (var reader = textReader(file)) {
+            if (!"trait\tn_factor".equals(reader.readLine()))
+                throw new IOException("Use the tab-separated header trait and n_factor in --n-factors");
+            String line;
+            int number = 1;
+            while ((line = reader.readLine()) != null) {
+                number++;
+                String[] fields = line.split("\t", -1);
+                if (fields.length != 2 || !traits.contains(fields[0]))
+                    throw new IOException("Supply one listed trait and n_factor on line " + number + " of --n-factors");
+                double factor = LdscBatchPlan.positive(fields[1], "n_factor for " + fields[0]);
+                if (result.putIfAbsent(fields[0], factor) != null)
+                    throw new IOException("Repeated trait in --n-factors at " + fields[0]);
+            }
+        }
+        for (String id : traits)
+            if (!result.containsKey(id))
+                throw new IOException("Missing n_factor for " + id + ". Supply an explicit 1 to keep N unchanged");
+        return result;
+    }
+
     private static LdscH2Report analyse(Path dir, Map<String,String> opts, Map<String,Object> meta,
                                         List<String> warnings) throws IOException {
         var model = Model.parse(opts);
         var list = AnalysisFileSupport.input(opts, "traits");
         var prevalence = new LinkedHashMap<String,List<String>>();
         var traits = LdscBatchPlan.readTraits(list.path(), prevalence);
+        Pin factorFile = opts.containsKey("n-factors") ? AnalysisFileSupport.input(opts, "n-factors") : null;
+        Map<String,Double> factors = factorFile == null ? Map.of() : readFactors(factorFile.path(), traits.keySet());
         var reference = LdscH2Reference.read(opts);
         var pins = new ArrayList<>(reference.pins());
         pins.add(list);
+        if (factorFile != null) {
+            pins.add(factorFile);
+            meta.put("sample_size_rule", "effective N = input N * n_factor per retained SNP");
+            warnings.add("Check sample-sizes.tsv. The supplied n_factor multiplies each retained N before fitting. "
+                    + "Do not adjust N twice or use lambda_gc as the multiplier. Z and SNP filters are unchanged. "
+                    + "Standard errors treat the factors as fixed.");
+        }
         meta.put("reference_variants_m", reference.m());
         meta.put("reference_rows_without_weights", reference.referenceOnly());
         meta.put("weights_without_reference", reference.weightsOnly());
@@ -154,6 +189,8 @@ final class LdscH2Batch {
                         "intercept", "intercept_se", "mean_chisq", "lambda_gc", "ratio", "ratio_se",
                         "h2", "se", "scale", "factor", "mean_n", "reference_m", "coefficient", "coefficient_se");
              var deletes = output(dir, "deletes.tsv", "trait", "block", "start", "end", "h2", "intercept");
+             var sizes = factorFile == null ? null : output(dir, "sample-sizes.tsv", "trait", "retained",
+                        "n_factor", "mean_input_n", "mean_effective_n");
              var variants = model.audit() ? output(dir, "variants.tsv", "trait", "snp", "status", "chisq", "stage1") : null) {
             result = new LdscH2Report(status, estimates, deletes, variants, warnings);
             for (var entry : traits.entrySet()) {
@@ -169,7 +206,8 @@ final class LdscH2Batch {
                     continue;
                 }
                 // A write error invalidates the entire staged report, not just one trait.
-                result.fit(id, values, reference, model, prevalence.get(id));
+                result.fit(id, values, reference, model, prevalence.get(id),
+                        factorFile == null ? 1.0 : factors.get(id), sizes);
             }
         }
         var hashes = new LinkedHashMap<String,String>();

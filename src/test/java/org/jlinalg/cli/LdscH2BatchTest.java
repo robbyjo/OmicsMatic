@@ -74,6 +74,11 @@ class LdscH2BatchTest {
     }
 
     private static LdscHeritability.Result expected(IntPredicate use, Double intercept, Double twoStep) {
+        return expected(use, intercept, twoStep, 1);
+    }
+
+    private static LdscHeritability.Result expected(IntPredicate use, Double intercept, Double twoStep,
+                                                    double nFactor) {
         int[] keep = IntStream.range(0, ROWS).filter(use).toArray();
         double[][] x = new double[4][keep.length];
         for (int j = 0; j < keep.length; j++) {
@@ -81,7 +86,7 @@ class LdscH2BatchTest {
             x[0][j] = z(i) * z(i);
             x[1][j] = ld(i);
             x[2][j] = weight(i);
-            x[3][j] = sampleSize(i);
+            x[3][j] = sampleSize(i) * nFactor;
         }
         return LdscHeritability.fit(x[0], x[1], x[2], x[3], M, BLOCKS, intercept, twoStep);
     }
@@ -89,9 +94,13 @@ class LdscH2BatchTest {
     private Path output(String file) { return dir.resolve("results").resolve(file); }
 
     private void run(int expectedCode, String... options) {
+        runInto(output(""), expectedCode, options);
+    }
+
+    private void runInto(Path target, int expectedCode, String... options) {
         var args = new ArrayList<>(List.of("h2-batch", "--traits", dir.resolve("study/traits.tsv").toString(),
                 "--reference", dir.resolve("ld.tsv").toString(), "--m", Integer.toString(M),
-                "--n-blocks", Integer.toString(BLOCKS), "--out", output("").toString()));
+                "--n-blocks", Integer.toString(BLOCKS), "--out", target.toString()));
         args.addAll(List.of(options));
         var bytes = new ByteArrayOutputStream();
         try (var console = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
@@ -218,5 +227,92 @@ class LdscH2BatchTest {
         Files.writeString(dir.resolve("study/invalid.tsv"), malformed + "\n", StandardOpenOption.APPEND);
         run(2);
         partialBatch("FAIL2");
+    }
+
+    private void checkSampleSize(String trait, IntPredicate retained, double nFactor,
+                                 double liabilityFactor) throws IOException {
+        var fit = expected(retained, null, 30.0, nFactor);
+        check(trait, fit, liabilityFactor);
+        double input = IntStream.range(0, ROWS).filter(retained).map(LdscH2BatchTest::sampleSize)
+                .average().orElseThrow();
+        var sizes = row("sample-sizes.tsv", trait);
+        assertEquals(fit.rows(), Integer.parseInt(sizes.get("retained")));
+        assertEquals(nFactor, Double.parseDouble(sizes.get("n_factor")));
+        assertEquals(input, Double.parseDouble(sizes.get("mean_input_n")), 1e-9);
+        assertEquals(input * nFactor, Double.parseDouble(sizes.get("mean_effective_n")), 1e-9);
+        var estimate = row("estimates.tsv", trait);
+        assertEquals(input * nFactor, Double.parseDouble(estimate.get("mean_n")), 1e-9);
+        assertEquals(liabilityFactor, Double.parseDouble(estimate.get("factor")), 1e-12);
+    }
+
+    @Test void factorsScaleEachRetainedNBeforeFittingWithoutChangingVariantAudits() throws IOException {
+        prepare("trait\tfile\tsample_prevalence\tpopulation_prevalence\n"
+                + "height\ta.tsv\tNA\tNA\ncase\tb.tsv.gz\t0.25\t0.5\n");
+        IntPredicate subset = i -> i % 3 != 0;
+        writeTrait("a.tsv", ALL);
+        writeTrait("b.tsv.gz", subset);
+        Path original = dir.resolve("unscaled");
+        runInto(original, 0, "--audit-variants", "yes", "--chisq-max", "40");
+        assertFalse(Files.exists(original.resolve("sample-sizes.tsv")));
+
+        // Reversed map order and fractional effective N expose positional lookup and rounding.
+        Path factors = Files.writeString(dir.resolve("factors.tsv"), "trait\tn_factor\ncase\t0.625\nheight\t1.25\n");
+        run(0, "--audit-variants", "yes", "--chisq-max", "40", "--n-factors", factors.toString());
+        for (String file : List.of("traits.tsv", "variants.tsv"))
+            assertEquals(-1L, Files.mismatch(original.resolve(file), output(file)), file);
+        assertEquals("trait\tretained\tn_factor\tmean_input_n\tmean_effective_n",
+                Files.readAllLines(output("sample-sizes.tsv")).get(0));
+        assertEquals(2, table("sample-sizes.tsv").size());
+        // rs74 fails the final cutoff. rs11 is retained although omitted from the intercept fit.
+        IntPredicate retained = i -> i != 73;
+        checkSampleSize("height", retained, 1.25, 1);
+        checkSampleSize("case", retained.and(subset), .625, 2 * Math.PI / 3);
+    }
+
+    @Test void factorOverflowRejectsOnlyTheAffectedTrait() throws IOException {
+        prepare(SINGLE + "other\tb.tsv\n");
+        writeTrait("a.tsv", ALL);
+        writeTrait("b.tsv", ALL);
+        Path factors = Files.writeString(dir.resolve("factors.tsv"), "trait\tn_factor\nheight\t1\nother\t1e305\n");
+        run(2, "--n-factors", factors.toString());
+        partialBatch("FAIL2");
+        assertEquals(1, table("sample-sizes.tsv").size());
+        checkSampleSize("height", ALL, 1, 1);
+    }
+
+    @Test void noScalingOfExcludedOrOffPanelRows() throws IOException {
+        prepare(SINGLE);
+        writeTrait("a.tsv", i -> i != 73);
+        Path file = dir.resolve("study/a.tsv");
+        Files.writeString(file, Files.readString(file).replace("off_panel\t8\t5000", "off_panel\t8\t1e308")
+                + "rs74\t-7\t1e308\n");
+        Path factors = Files.writeString(dir.resolve("factors.tsv"), "trait\tn_factor\nheight\t2\n");
+        run(0, "--n-factors", factors.toString(), "--chisq-max", "40");
+        checkSampleSize("height", i -> i != 73, 2, 1);
+    }
+
+    private void noFactorResults(int code, Path factors) throws IOException {
+        prepare(SINGLE + "other\tb.tsv\n");
+        writeTrait("a.tsv", ALL);
+        writeTrait("b.tsv", ALL);
+        run(code, "--n-factors", factors.toString());
+        assertTrue(Files.readString(output("WARNINGS.md")).contains(code == 3 ? "SKIP3" : "FAIL2"));
+        assertTrue(Files.readString(output("analysis-status.json")).contains("\"admitted_traits\":0"));
+        for (String file : List.of("estimates.tsv", "deletes.tsv", "sample-sizes.tsv"))
+            assertTrue(Files.notExists(output(file)) || table(file).isEmpty(), file);
+    }
+
+    @Test void missingFactorFileSkipsTheBatch() throws IOException {
+        noFactorResults(3, dir.resolve("absent.tsv"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"trait\tfactor\nheight\t1\nother\t1\n", "n_factor\ttrait\n1\theight\n1\tother\n",
+            "trait\tn_factor\nheight\t1\n", "trait\tn_factor\nheight\t1\nother\t1\nextra\t1\n",
+            "trait\tn_factor\nheight\t1\nother\t1\nother\t1\n", "trait\tn_factor\nheight\t1\nother\t0\n",
+            "trait\tn_factor\nheight\t1\nother\t-2\n", "trait\tn_factor\nheight\t1\nother\tNaN\n",
+            "trait\tn_factor\nheight\t1\nother\t1e999\n", "trait\tn_factor\nheight\t1\nother\t\n"})
+    void invalidSharedFactorFileRejectsEveryTrait(String content) throws IOException {
+        noFactorResults(2, Files.writeString(dir.resolve("factors.tsv"), content));
     }
 }
