@@ -1,5 +1,7 @@
 # Extract samples and markers from a PLINK BED panel
 
+[Merge two panels or compare shared calls](plink-merge.md) with `plink-tools --task merge`. Use `--markers shared` to keep only sites observed in both BIM files.
+
 Use `plink-tools --task subset` to write a new variant-major BED, BIM and FAM trio in Java. The input prefix must already identify three matching files. No PLINK installation is required.
 
 ## Export a pruned panel

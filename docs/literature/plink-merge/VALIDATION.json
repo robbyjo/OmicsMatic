@@ -1,0 +1,1078 @@
+{
+  "method": "Native PLINK-compatible autosomal BED merge with explicit variant and sample alignment",
+  "studies": [
+    "P073",
+    "P092"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P073",
+      "tool_id": "bcftools",
+      "tool": "BCFtools",
+      "version": "1.9",
+      "use_summary": "Merged study and reference genotypes before population structure analysis.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genotype data processing and QC",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/"
+    },
+    {
+      "paper_id": "P073",
+      "tool_id": "plink",
+      "tool": "PLINK",
+      "version": "1.9",
+      "use_summary": "Runs PCA on autosomal nonpalindromic AIDA genotypes merged with 1000 Genomes after the described imputation and variant filters.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Genotype data processing and QC",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/"
+    },
+    {
+      "paper_id": "P092",
+      "tool_id": "plink",
+      "tool": "PLINK",
+      "version": "1.9",
+      "use_summary": "Calculates LD in a merged study and European 1000 Genomes panel and treats GWAS/caQTL variants with r2 greater than 0.8 as overlapping.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Functional annotation and prioritization of fine-mapped SNPs",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649587/"
+    }
+  ],
+  "tests_per_package": 1333,
+  "catalog_python_tests_per_checkout": 115,
+  "jars": {
+    "cumulative": "7befd4f42e098ccbf2829b000d7de75f590c7b709aa2dbe474f12239306b51d8",
+    "public": "9571cd8cd5b0d38e67e970ca8e16a6600d1bacecdab45aa0cbec9d826fde3911"
+  },
+  "reference_checks": {
+    "controls": {
+      "synthetic_modes": 7,
+      "synthetic_comparisons_per_release": 19,
+      "independent_reports_per_release": 4,
+      "panel_genotypes": 30603630,
+      "r2_pairs": 8128,
+      "axes": 5
+    },
+    "scripts": {
+      "src/main/java/org/jlinalg/genetics/PlinkBedDataset.java": "590e0b20feef96e276758ae9a4e2cfa2e7535096f662a0e73a86c1c7116db18e",
+      "tools/literature/verify_plink_bmerge.py": "dfdb088174cf75ea59f2a207d6f25f4418039cf5487fb29bd9064889e60cd449",
+      "src/main/java/org/jlinalg/cli/AnalysisFileSupport.java": "6027bbe97e590dcd12be24fc7c4bab2fd580a05eb98ef882dea8b0172295efd1",
+      "tools/literature/verify_plink_merge_chr22.py": "c9ddc6a76c64abe099aa90f2d97688218c464bcacd27fea9919ffeb081d9a140",
+      "src/main/java/org/jlinalg/cli/PlinkMerge.java": "f7ab4ac2da82852c348af7e69cd5b72aeeebbaf232c9dd0f8b7a5876a3fad3de",
+      "src/main/java/org/jlinalg/cli/PlinkToolsCli.java": "72514c1db3a88f849b030025b476eae982a136c74b6a6b95ae5190887e6a6d2e",
+      "src/test/java/org/jlinalg/cli/PlinkMergeTest.java": "f56f2d0f78790464c20741bae934731f0232ae3fff5e75ce829a2df91fb34657"
+    },
+    "articles": {
+      "P073": {
+        "article": {
+          "paper_id": "P073",
+          "pmcid": "PMC11631754",
+          "doi": "10.1038/s41588-024-02019-8",
+          "pmid": "39627432",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11631754.1/PMC11631754.1.xml",
+          "bytes": 259502,
+          "md5": "ba9e036e2743b5d1c63a850d3944ceaa",
+          "sha256": "abd3a302c6c80071f0e40c7fa9c7ae4aa34f9b6ddd22f78356295aa6c96bdc1a",
+          "paragraphs": 69,
+          "verified": true
+        },
+        "paragraph": "Par36",
+        "paragraph_sha256": "10827bbf8c0b72a8fca028a38242cd0b3f1f3112404c3cc24be6a0275bb82c53",
+        "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11631754/#Par36",
+        "reported": "BCFtools 1.9 merge before PLINK 1.9 PCA."
+      },
+      "P092": {
+        "article": {
+          "paper_id": "P092",
+          "pmcid": "PMC13649587",
+          "doi": "10.1038/s41588-026-02755-z",
+          "pmid": "42791370",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649587.1/PMC13649587.1.xml",
+          "bytes": 250065,
+          "md5": "c752f0b8053c5a004df76e9f0ace488d",
+          "sha256": "fc014a5aa8da660c539697a0420623b1288783da0719eb32c7d0b637989eeae2",
+          "paragraphs": 85,
+          "verified": true
+        },
+        "paragraph": "Par65",
+        "paragraph_sha256": "53f55680586dbb5825da5aad96be220647bc49e3aa895c5873d94bdcffb12475",
+        "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649587/#Par65",
+        "reported": "PLINK 1.9 LD calculated on a combined panel. The merger was unspecified."
+      }
+    },
+    "sources": {
+      "plink_192": {
+        "url": "https://github.com/chrchang/plink-ng/releases/download/v1.9.2/plink_win64.zip",
+        "archive_sha256": "67a6882a735d6a70eab84dfb162136030e9e103e605fcc53172335eef4381df0",
+        "version": "PLINK v1.9.2 64-bit (8 Dec 2026)",
+        "exe_sha256": "6e39ff6fd81b854e650958ba1622820647acc9ba6c9813bdd5c7b7cf661a5e3a",
+        "published_utc": "2026-12-09T04:01:41Z"
+      },
+      "control": {
+        "archive": {
+          "url": "https://codeload.github.com/qtltools/qtltools/tar.gz/a9606ee736d8489e3ec54c8b8c92c32fecad3bd0",
+          "bytes": 73051779,
+          "sha256": "90e45525d8cdf57f910a38d5fcf8b405eb9067e184ae3dd3c8019d298a37b546"
+        },
+        "member": "example_files/genotypes.chr22.vcf.gz",
+        "vcf_sha256": "28ec28eede71d3bfe3ed06a5da1c818924459380ddd1ee16201f334361e345c0",
+        "bytes": 10541195,
+        "plink1_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+        "plink2_sha256": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+        "versions": [
+          "PLINK v1.9.0 64-bit (27 Sep 2026)",
+          "PLINK v2.0.0-b.1.2 64-bit (24 Oct 2026)"
+        ]
+      },
+      "manual": "https://www.cog-genomics.org/plink/1.9/data#merge"
+    },
+    "warnings": [
+      "Both upstream versions showed unexpected sample labels under --indiv-sort 0 for some report-only comparisons. The original differences are retained. Both sorted modes agreed with the independently reconstructed truth.",
+      "Check each sample, assembly and strand before combining panels. No automatic strand inference.",
+      "P073 used BCFtools to merge. P092 does not name its merge tool. Both describe a downstream PLINK analysis."
+    ]
+  },
+  "verifier_sha256": "dfdb088174cf75ea59f2a207d6f25f4418039cf5487fb29bd9064889e60cd449",
+  "matched_between_packages": true,
+  "comparisons": {
+    "190": {
+      "cases": {
+        "all_pairs": {
+          "fixture_sha256": "de5571e13b61f42535411f9ebc8a5ab2df23c82f93e526129b6068436a2e92b2",
+          "modes": {
+            "1": {
+              "decoded_sha256": "c837e0d5697ce346382542d14e61a1756801f70b38b6ee69f510ca840f4073a9",
+              "genotypes": 34,
+              "missing": 14,
+              "samples": 17,
+              "variants": 2
+            },
+            "2": {
+              "decoded_sha256": "aa8f60c7247e67ec5c2ad83ddad191707fd0f67b46848e77731fc76a9e97d62e",
+              "genotypes": 34,
+              "missing": 2,
+              "samples": 17,
+              "variants": 2
+            },
+            "3": {
+              "decoded_sha256": "0d2b8220eabd89f1ae71bddc5eb85f132ca1bcfa7946e3776875289fb6511e77",
+              "genotypes": 34,
+              "missing": 2,
+              "samples": 17,
+              "variants": 2
+            },
+            "4": {
+              "decoded_sha256": "57fe351ad3e6ec352b001cc44bb906fff3de82af7d8734fbd403b876bddbdc81",
+              "genotypes": 34,
+              "missing": 8,
+              "samples": 17,
+              "variants": 2
+            },
+            "5": {
+              "decoded_sha256": "828901573fb6b49164955fd9802c111a152dce4ada2aa4bd5ef1e29fde092ab4",
+              "genotypes": 34,
+              "missing": 8,
+              "samples": 17,
+              "variants": 2
+            },
+            "6": {
+              "ascii_matches": true,
+              "compared": 34,
+              "decoded_sha256": "799e1d939bb7aea9a2e9be75f34f3d0a578589ee39f9bf704371f317bbcf38c1",
+              "differences": 24,
+              "natural_matches": true,
+              "original_order_discrepancies": [
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I1"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/A"
+                  ]
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/A"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I4"
+                  ],
+                  "observed": [
+                    "A/A",
+                    "."
+                  ]
+                },
+                {
+                  "expected": [
+                    "A/A",
+                    "."
+                  ],
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I5"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I1"
+                  ],
+                  "observed": [
+                    ".",
+                    "A/G"
+                  ]
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/G"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": [
+                    ".",
+                    "A/G"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/G"
+                  ]
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs2",
+                    "F2",
+                    "I4"
+                  ],
+                  "observed": [
+                    "C/C",
+                    "."
+                  ]
+                },
+                {
+                  "expected": [
+                    "C/C",
+                    "."
+                  ],
+                  "key": [
+                    "rs2",
+                    "F2",
+                    "I5"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I1"
+                  ],
+                  "observed": [
+                    ".",
+                    "C/T"
+                  ]
+                },
+                {
+                  "expected": [
+                    "T/T",
+                    "C/T"
+                  ],
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": [
+                    ".",
+                    "C/T"
+                  ],
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "T/T",
+                    "C/T"
+                  ]
+                }
+              ],
+              "original_order_sha256": "8e2a68deda79a276f96e4c821d7728f29f83bad24ba7bffdcfe5c3ac392cfc02",
+              "original_order_unequal_keys": 11
+            },
+            "7": {
+              "ascii_matches": true,
+              "compared": 34,
+              "decoded_sha256": "df7a2e95c6745183f62ed65e8034b7f73d509399f6bcad3749fcab06c37873c8",
+              "differences": 12,
+              "natural_matches": true,
+              "original_order_discrepancies": [
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I1"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/A"
+                  ]
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/A"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I4"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/G"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/G"
+                  ]
+                },
+                {
+                  "expected": [
+                    "T/T",
+                    "C/T"
+                  ],
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "T/T",
+                    "C/T"
+                  ]
+                }
+              ],
+              "original_order_sha256": "450b773062b636e545f0cab9bf2a2d4521a399bc5315902fd10f459d53e1ebe0",
+              "original_order_unequal_keys": 6
+            }
+          }
+        },
+        "disjoint": {
+          "fixture_sha256": "5f64b9a5e557d60bbe48dc75ae794890bb11906dabca245995db0422893ff8e9",
+          "modes": {
+            "1": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "2": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "3": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "4": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "5": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            }
+          }
+        },
+        "partial": {
+          "fixture_sha256": "11359b15cfc9e9aa118a7abe5e7ce5d824f00aee01df793f222d4f1bf83facb8",
+          "modes": {
+            "1": {
+              "decoded_sha256": "87341022fef34046c02b1e1744619e8c4708fd6ba1d21cbb5756058ff2005b0d",
+              "genotypes": 35,
+              "missing": 12,
+              "samples": 7,
+              "variants": 5
+            },
+            "2": {
+              "decoded_sha256": "c97427cfd0f829c6fb6ae67dca35ecea2fbca72d68ecfd021380ea8461930e60",
+              "genotypes": 35,
+              "missing": 9,
+              "samples": 7,
+              "variants": 5
+            },
+            "3": {
+              "decoded_sha256": "26d1017fdca431d4b4b21be9abf06b198dfde6fa9a7e76d8ee4d7bc7cda78b21",
+              "genotypes": 35,
+              "missing": 9,
+              "samples": 7,
+              "variants": 5
+            },
+            "4": {
+              "decoded_sha256": "13b134701aeaa33174c97c622c2f814afcf052d0fe29e1862c9e3c6f76dc86ea",
+              "genotypes": 35,
+              "missing": 10,
+              "samples": 7,
+              "variants": 5
+            },
+            "5": {
+              "decoded_sha256": "1534627f4170d0bcff5a36bad75dfa4ab8d367e53aaf1880d5e673ae9afe8557",
+              "genotypes": 35,
+              "missing": 10,
+              "samples": 7,
+              "variants": 5
+            },
+            "6": {
+              "ascii_matches": true,
+              "compared": 8,
+              "decoded_sha256": "fdbba5bcf976b63c81d8fcfdd5c092fc8e456b4facbf660c3ec9f658a15c8ecc",
+              "differences": 5,
+              "natural_matches": true,
+              "original_order_discrepancies": [
+                {
+                  "expected": [
+                    "C/C",
+                    "."
+                  ],
+                  "key": [
+                    "rs30",
+                    "F1",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs30",
+                    "F3",
+                    "I3"
+                  ],
+                  "observed": [
+                    "C/C",
+                    "."
+                  ]
+                },
+                {
+                  "expected": [
+                    ".",
+                    "T/T"
+                  ],
+                  "key": [
+                    "rs50",
+                    "F1",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs50",
+                    "F3",
+                    "I3"
+                  ],
+                  "observed": [
+                    ".",
+                    "T/T"
+                  ]
+                }
+              ],
+              "original_order_sha256": "3f35ef443086e7b3d59352a652570ec01f240693cea67d7c0cb61f5c284cdb6e",
+              "original_order_unequal_keys": 4
+            },
+            "7": {
+              "ascii_matches": true,
+              "compared": 8,
+              "decoded_sha256": "e38262dc2c23841d3cc51a1018e3191da5d4db544af97f0e22e3583b900dd49f",
+              "differences": 3,
+              "natural_matches": true,
+              "original_order_discrepancies": [],
+              "original_order_sha256": "e38262dc2c23841d3cc51a1018e3191da5d4db544af97f0e22e3583b900dd49f",
+              "original_order_unequal_keys": 0
+            }
+          }
+        }
+      },
+      "comparisons": 19,
+      "discrepancies": 44,
+      "discrepancy_tables": 4,
+      "genotypes": 435,
+      "merged_panels": 15,
+      "plink_sha256": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+      "status": "verified",
+      "synthetic": true,
+      "upstream_original_order_reports_with_discrepancies": 3,
+      "version": "PLINK v1.9.0 64-bit (27 Sep 2026)"
+    },
+    "192": {
+      "cases": {
+        "all_pairs": {
+          "fixture_sha256": "de5571e13b61f42535411f9ebc8a5ab2df23c82f93e526129b6068436a2e92b2",
+          "modes": {
+            "1": {
+              "decoded_sha256": "c837e0d5697ce346382542d14e61a1756801f70b38b6ee69f510ca840f4073a9",
+              "genotypes": 34,
+              "missing": 14,
+              "samples": 17,
+              "variants": 2
+            },
+            "2": {
+              "decoded_sha256": "aa8f60c7247e67ec5c2ad83ddad191707fd0f67b46848e77731fc76a9e97d62e",
+              "genotypes": 34,
+              "missing": 2,
+              "samples": 17,
+              "variants": 2
+            },
+            "3": {
+              "decoded_sha256": "0d2b8220eabd89f1ae71bddc5eb85f132ca1bcfa7946e3776875289fb6511e77",
+              "genotypes": 34,
+              "missing": 2,
+              "samples": 17,
+              "variants": 2
+            },
+            "4": {
+              "decoded_sha256": "57fe351ad3e6ec352b001cc44bb906fff3de82af7d8734fbd403b876bddbdc81",
+              "genotypes": 34,
+              "missing": 8,
+              "samples": 17,
+              "variants": 2
+            },
+            "5": {
+              "decoded_sha256": "828901573fb6b49164955fd9802c111a152dce4ada2aa4bd5ef1e29fde092ab4",
+              "genotypes": 34,
+              "missing": 8,
+              "samples": 17,
+              "variants": 2
+            },
+            "6": {
+              "ascii_matches": true,
+              "compared": 34,
+              "decoded_sha256": "799e1d939bb7aea9a2e9be75f34f3d0a578589ee39f9bf704371f317bbcf38c1",
+              "differences": 24,
+              "natural_matches": true,
+              "original_order_discrepancies": [
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I1"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/A"
+                  ]
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/A"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I4"
+                  ],
+                  "observed": [
+                    "A/A",
+                    "."
+                  ]
+                },
+                {
+                  "expected": [
+                    "A/A",
+                    "."
+                  ],
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I5"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I1"
+                  ],
+                  "observed": [
+                    ".",
+                    "A/G"
+                  ]
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/G"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": [
+                    ".",
+                    "A/G"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/G"
+                  ]
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs2",
+                    "F2",
+                    "I4"
+                  ],
+                  "observed": [
+                    "C/C",
+                    "."
+                  ]
+                },
+                {
+                  "expected": [
+                    "C/C",
+                    "."
+                  ],
+                  "key": [
+                    "rs2",
+                    "F2",
+                    "I5"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I1"
+                  ],
+                  "observed": [
+                    ".",
+                    "C/T"
+                  ]
+                },
+                {
+                  "expected": [
+                    "T/T",
+                    "C/T"
+                  ],
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": [
+                    ".",
+                    "C/T"
+                  ],
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "T/T",
+                    "C/T"
+                  ]
+                }
+              ],
+              "original_order_sha256": "8e2a68deda79a276f96e4c821d7728f29f83bad24ba7bffdcfe5c3ac392cfc02",
+              "original_order_unequal_keys": 11
+            },
+            "7": {
+              "ascii_matches": true,
+              "compared": 34,
+              "decoded_sha256": "df7a2e95c6745183f62ed65e8034b7f73d509399f6bcad3749fcab06c37873c8",
+              "differences": 12,
+              "natural_matches": true,
+              "original_order_discrepancies": [
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I1"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/A"
+                  ]
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/A"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F2",
+                    "I4"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": [
+                    "G/G",
+                    "A/G"
+                  ],
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs1",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "G/G",
+                    "A/G"
+                  ]
+                },
+                {
+                  "expected": [
+                    "T/T",
+                    "C/T"
+                  ],
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs2",
+                    "F4",
+                    "I5"
+                  ],
+                  "observed": [
+                    "T/T",
+                    "C/T"
+                  ]
+                }
+              ],
+              "original_order_sha256": "450b773062b636e545f0cab9bf2a2d4521a399bc5315902fd10f459d53e1ebe0",
+              "original_order_unequal_keys": 6
+            }
+          }
+        },
+        "disjoint": {
+          "fixture_sha256": "5f64b9a5e557d60bbe48dc75ae794890bb11906dabca245995db0422893ff8e9",
+          "modes": {
+            "1": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "2": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "3": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "4": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            },
+            "5": {
+              "decoded_sha256": "6ebf865507ec54a85c78d3732e6115083e351328c7330f58615bd1dec28ab2a2",
+              "genotypes": 18,
+              "missing": 3,
+              "samples": 9,
+              "variants": 2
+            }
+          }
+        },
+        "partial": {
+          "fixture_sha256": "11359b15cfc9e9aa118a7abe5e7ce5d824f00aee01df793f222d4f1bf83facb8",
+          "modes": {
+            "1": {
+              "decoded_sha256": "87341022fef34046c02b1e1744619e8c4708fd6ba1d21cbb5756058ff2005b0d",
+              "genotypes": 35,
+              "missing": 12,
+              "samples": 7,
+              "variants": 5
+            },
+            "2": {
+              "decoded_sha256": "c97427cfd0f829c6fb6ae67dca35ecea2fbca72d68ecfd021380ea8461930e60",
+              "genotypes": 35,
+              "missing": 9,
+              "samples": 7,
+              "variants": 5
+            },
+            "3": {
+              "decoded_sha256": "26d1017fdca431d4b4b21be9abf06b198dfde6fa9a7e76d8ee4d7bc7cda78b21",
+              "genotypes": 35,
+              "missing": 9,
+              "samples": 7,
+              "variants": 5
+            },
+            "4": {
+              "decoded_sha256": "13b134701aeaa33174c97c622c2f814afcf052d0fe29e1862c9e3c6f76dc86ea",
+              "genotypes": 35,
+              "missing": 10,
+              "samples": 7,
+              "variants": 5
+            },
+            "5": {
+              "decoded_sha256": "1534627f4170d0bcff5a36bad75dfa4ab8d367e53aaf1880d5e673ae9afe8557",
+              "genotypes": 35,
+              "missing": 10,
+              "samples": 7,
+              "variants": 5
+            },
+            "6": {
+              "ascii_matches": true,
+              "compared": 8,
+              "decoded_sha256": "fdbba5bcf976b63c81d8fcfdd5c092fc8e456b4facbf660c3ec9f658a15c8ecc",
+              "differences": 5,
+              "natural_matches": true,
+              "original_order_discrepancies": [
+                {
+                  "expected": [
+                    "C/C",
+                    "."
+                  ],
+                  "key": [
+                    "rs30",
+                    "F1",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs30",
+                    "F3",
+                    "I3"
+                  ],
+                  "observed": [
+                    "C/C",
+                    "."
+                  ]
+                },
+                {
+                  "expected": [
+                    ".",
+                    "T/T"
+                  ],
+                  "key": [
+                    "rs50",
+                    "F1",
+                    "I2"
+                  ],
+                  "observed": null
+                },
+                {
+                  "expected": null,
+                  "key": [
+                    "rs50",
+                    "F3",
+                    "I3"
+                  ],
+                  "observed": [
+                    ".",
+                    "T/T"
+                  ]
+                }
+              ],
+              "original_order_sha256": "3f35ef443086e7b3d59352a652570ec01f240693cea67d7c0cb61f5c284cdb6e",
+              "original_order_unequal_keys": 4
+            },
+            "7": {
+              "ascii_matches": true,
+              "compared": 8,
+              "decoded_sha256": "e38262dc2c23841d3cc51a1018e3191da5d4db544af97f0e22e3583b900dd49f",
+              "differences": 3,
+              "natural_matches": true,
+              "original_order_discrepancies": [],
+              "original_order_sha256": "e38262dc2c23841d3cc51a1018e3191da5d4db544af97f0e22e3583b900dd49f",
+              "original_order_unequal_keys": 0
+            }
+          }
+        }
+      },
+      "comparisons": 19,
+      "discrepancies": 44,
+      "discrepancy_tables": 4,
+      "genotypes": 435,
+      "merged_panels": 15,
+      "plink_sha256": "6e39ff6fd81b854e650958ba1622820647acc9ba6c9813bdd5c7b7cf661a5e3a",
+      "status": "verified",
+      "synthetic": true,
+      "upstream_original_order_reports_with_discrepancies": 3,
+      "version": "PLINK v1.9.2 64-bit (8 Dec 2026)"
+    }
+  },
+  "public_control": {
+    "bed_and_padding_identical": true,
+    "bed_bytes": 7693653,
+    "bed_sha256": "8b0d00d68c906a944a95ab0f281e4e0fa57f731948d91785d5df7695bea82cd7",
+    "downstream": {
+      "ld": {
+        "before_after_identical": true,
+        "filtered": 8062,
+        "max_allowed_absolute_error": 1e-12,
+        "pairs": 8128,
+        "r2_gt_0_8": 66
+      },
+      "markers": 128,
+      "pca": {
+        "algorithm": "exact",
+        "before_after_identical": true,
+        "components": 5,
+        "orthonormality_limit": 1e-08,
+        "pca_missing": "mean",
+        "relative_residual_limit": 1e-07
+      },
+      "selection": "First complete nonpalindromic SNPs with variation and MAF >= 0.05"
+    },
+    "genotypes": 30603630,
+    "merge_audit": {
+      "discordant_nonmissing": 0,
+      "missing_output_genotypes": 0,
+      "overlapping_cells": 0,
+      "samples_first": 179,
+      "samples_second": 179,
+      "samples_shared": 0,
+      "samples_union": 358,
+      "variants_first": 85485,
+      "variants_second": 85485,
+      "variants_shared": 85485,
+      "variants_swapped": 0,
+      "variants_union": 85485,
+      "variants_written": 85485
+    },
+    "merge_mode": 1,
+    "missing": 0,
+    "pins": {
+      "plink1": "efc55270aba7216e4fcebdf781ee04e9fa556c2fe5be1f71c836ba73930a6b6b",
+      "plink2": "f498c754dd97b0010ae907fb92561f9cf5e2bca6fa15e0c527375077985f8105",
+      "vcf": "28ec28eede71d3bfe3ed06a5da1c818924459380ddd1ee16201f334361e345c0"
+    },
+    "samples": 358,
+    "scope": "Disjoint samples, identical sites. Numerical control only. No study cohort was reproduced.",
+    "six_field_bim_fam_identical": true,
+    "source": "QTLtools 1.3.1 example_files/genotypes.chr22.vcf.gz",
+    "split_bit_projection": true,
+    "split_samples": [
+      179,
+      179
+    ],
+    "status": "verified",
+    "variants": 85485
+  },
+  "scope": "Two resolved variant-major BED panels on one assembly. No study cohort, clinical claim or reproduction of historical merger settings."
+}
