@@ -394,6 +394,8 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 [Recalculate Bakta RNA counts](bakta-counts.md) and compare P054 quality labels. The Java operation covers final report totals. Skip annotation.
 
+[Calculate OncodriveFML in Java](intogen/ONCODRIVEFML.md) for P042 with cohort mutations, element definitions, impact scores and triplet weights. Review score coverage, simulation depth and sample eligibility before fitting the consensus.
+
 [Test regional mutation enrichment in Java](intogen/SMREGIONS.md) with the SMRegions calculation for P042. Keep the simulated background, selection thresholds and random seed with the results. The study configuration remains uncertain.
 
 [Review dNdScv estimates in Java](intogen/ROLES.md). Check P042 driver roles and manual review, and compare the P111 group selection rules.

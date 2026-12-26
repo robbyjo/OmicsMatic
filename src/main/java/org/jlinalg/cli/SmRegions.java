@@ -129,7 +129,12 @@ final class SmRegions {
         return (a | b | c) < 0 ? -1 : (a * 16 + b * 4 + c) * 4;
     }
 
-    private static double[] signature(Path file) throws IOException {
+    static double weight(double[] weights, String change) {
+        int ctx = context(change, 0);
+        return ctx < 0 ? 0 : weights[ctx + BASES.indexOf(change.charAt(4))];
+    }
+
+    static double[] signature(Path file) throws IOException {
         var weights = new double[256];
         Set<String> seen = new HashSet<>();
         try (var json = new JsonReader(FollowupSupport.textReader(file))) {

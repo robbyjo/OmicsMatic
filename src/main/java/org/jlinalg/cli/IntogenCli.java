@@ -22,7 +22,7 @@ final class IntogenCli {
         Original commands use the pinned v2023 source. Both accept --timeout-seconds N.
         Ballot columns are METHOD, SYMBOL and RANK. Supply original ranks and weights.
         Exit 3 denotes an unavailable input or runtime; exit 2 denotes an invalid or failed analysis.
-        """ + SmRegions.HELP + IntogenFit.HELP + IntogenNative.HELP + IntogenRoles.HELP;
+        """ + OncodriveFml.HELP + SmRegions.HELP + IntogenFit.HELP + IntogenNative.HELP + IntogenRoles.HELP;
 
     static Path file(Map<String,String> opts,String key) throws IOException {
         Path path=Path.of(FollowupSupport.required(opts,key)).toAbsolutePath().normalize();
@@ -33,6 +33,7 @@ final class IntogenCli {
     private static Set<String> options(String op) {
         var keys=new HashSet<String>(Set.of("out"));
         switch (op) {
+            case "fml" -> keys.addAll(Set.of("mutations","elements","scores","reference","signature","seed","sampling","sampling-max","min-hits","chunk-millions"));
             case "smregions" -> keys.addAll(Set.of("mutations","elements","regions","reference","signature","seed","sampling","muts-min"));
             case "fit" -> {
                 keys.addAll(IntogenTables.METHODS);
@@ -73,7 +74,7 @@ final class IntogenCli {
     private static Map<String,String> inputHashes(Map<String,String> opts) throws IOException {
         var hashes=new LinkedHashMap<String,String>();
         var names=new ArrayList<>(List.of("pvalues","weights","fml","cgc","ballots","drivers","cohorts","genes",
-                "combined","annotations","input","mutations","review","elements","regions","reference","signature"));
+                "combined","annotations","input","mutations","review","elements","regions","reference","signature","scores"));
         names.addAll(IntogenTables.METHODS);
         for (String name:names) if (opts.containsKey(name)) {
             Path input=Path.of(opts.get(name)).toAbsolutePath().normalize();
@@ -86,6 +87,10 @@ final class IntogenCli {
                 }
             } else if (Files.isRegularFile(input) && !hashes.containsKey(input.toString())) {
                 hashes.put(input.toString(),FollowupSupport.hash(input));
+                if (opts.containsKey("scores") && (name.equals("scores") || name.equals("reference"))) {
+                    Path index=Path.of(input + (name.equals("scores") ? ".tbi" : ".fai"));
+                    if (Files.isRegularFile(index)) hashes.put(index.toString(),FollowupSupport.hash(index));
+                }
             }
         }
         return hashes;
@@ -105,6 +110,7 @@ final class IntogenCli {
                     manifest.put("scientific_input_sha256",hashes);
                     Map<String,Object> result=switch(op) {
                         case "export-source","run-original","combine-original","ballots-original","dndscv-original" -> new IntogenOriginal(opts,manifest,stage,work,products).run(op);
+                        case "fml" -> OncodriveFml.run(opts,products);
                         case "smregions" -> SmRegions.run(opts,products);
                         case "fit" -> IntogenFit.run(opts,products,new IntogenOriginal(opts,manifest,stage,work,products));
                         case "stouffer" -> IntogenStouffer.run(opts,products);
