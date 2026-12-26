@@ -1,5 +1,7 @@
 # Score protein groups from peptide error probabilities
 
+To check retained peptide and spectrum-match error estimates, see [peptide-fdr](peptide-fdr.md).
+
 Use `protein-groups score` with the matching MaxQuant group and peptide exports from a single search. The Java command computes an independent multPEP score and writes a table ready for [target-decoy filtering](protein-group-fdr.md).
 
 **Keep the original scores and Q-values.** This operation uses exported posterior error probabilities (PEPs) and assignments. It cannot recover rejected candidates, perform the licensed search, or establish its original false discovery rate (FDR). When the exports are missing, skip scoring and restore the pair from the same analysis.

@@ -13,6 +13,15 @@ final class ProteinGroupsCli {
     private ProteinGroupsCli() {}
 
     private static final String HELP = """
+            protein-groups peptide-fdr --input peptides.txt [--msms msms.txt] --out NEW
+              [--contaminants include|exclude] [--fdr 0.01]
+              Compare target mean posterior error, decoy/target and plus-one estimates by PEP.
+              Optional reciprocal MS/MS links yield a separate spectrum-match curve.
+              Inspect summary.tsv, curves.tsv, links.tsv (if paired) and WARNINGS.md.
+              Existing exports only. The licensed search and original FDR remain unverified.
+              SKIP3 restore missing exports. FAIL2 check IDs, links, flags and probabilities.
+              See docs/literature/peptide-fdr.md.
+
             protein-groups score --input proteinGroups.txt --peptides peptides.txt --out NEW
               [--assignment razor|unique|all] [--divisor 1] [--cap none|double]
               Compute multPEP scores for supplied memberships. Inspect scores.tsv and WARNINGS.md.
@@ -68,6 +77,12 @@ final class ProteinGroupsCli {
         if (args.length==0 || List.of(args).contains("--help")) { out.print(HELP); return 0; }
         try {
             String mode = args[0];
+            if (mode.equals("peptide-fdr")) {
+                var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
+                        Set.of("input","msms","contaminants","fdr","out"));
+                return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,
+                        (dir,m,w) -> PeptideFdr.run(dir,opts,m,w));
+            }
             if (mode.equals("score")) {
                 var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),
                         Set.of("input","peptides","assignment","divisor","cap","out"));
@@ -90,7 +105,7 @@ final class ProteinGroupsCli {
                 case "p230" -> Set.of("input","out","mindet-q","mindet-grid");
                 case "ibaq" -> Set.of("input","design","id-column","out","reference","mindet-q","mindet-grid");
                 case "tmt" -> Set.of("input","design","id-column","out");
-                default -> throw new IllegalArgumentException("Choose audit, fdr, ibaq, p230, score or tmt");
+                default -> throw new IllegalArgumentException("Choose audit, fdr, peptide-fdr, ibaq, p230, score or tmt");
             };
             var opts = FollowupSupport.options(Arrays.copyOfRange(args,1,args.length),flags);
             return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,(dest,m,w) -> {

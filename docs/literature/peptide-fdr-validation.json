@@ -1,0 +1,345 @@
+{
+  "scope": "Native Java comparison on retained MaxQuant 1.6.14.0 rows. The licensed search was skipped. No inference of original identification, site or protein FDR.",
+  "paper": {
+    "P144": {
+      "pmcid": "PMC12597822",
+      "doi": "10.1038/s41588-025-02374-0",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/PMC12597822.1.xml",
+      "sha256": "084f83cf713abecdee19731c157de0d166428cd5dd7cd00efc1a41c335288fc0",
+      "paragraphs": {
+        "Par46": "447328d82facd71de08b22c6c4a574bcfec04d31e2a12311a8560b7e47f14485"
+      },
+      "checked_sources": [],
+      "settings": {
+        "Version": {
+          "mqpar": "maxQuantVersion",
+          "value": "1.6.14.0"
+        },
+        "Protein FDR": {
+          "mqpar": "proteinFdr",
+          "value": "0.01"
+        },
+        "PSM FDR": {
+          "mqpar": "peptideFdr",
+          "value": "0.01"
+        },
+        "Site FDR": {
+          "mqpar": "siteFdr",
+          "value": "0.01"
+        },
+        "Decoy mode": {
+          "mqpar": "decoyMode",
+          "value": "revert"
+        },
+        "Include contaminants": {
+          "mqpar": "includeContaminants",
+          "value": "True"
+        }
+      },
+      "interpretation": "Methods report 1% peptide, protein and site FDR. Preserve distinct labels across the export formats. These calculations use retained rows only."
+    }
+  },
+  "public_archive": "https://ftp.ebi.ac.uk/pride/data/archive/2025/09/PXD057390/MQ_txt.zip",
+  "sources": {
+    "peptides.txt": {
+      "sha256": "b6ee07f5177cf3414eaa16655c375c0d094ae7d29b755052e1c083396584bd22",
+      "bytes": 49513895
+    },
+    "msms.txt": {
+      "sha256": "351db904faa1477599393f151aa2183a817ce86343da2d9964c92bf05bce72ee",
+      "bytes": 798766578
+    },
+    "parameters.txt": {
+      "sha256": "b1efdb9f58bbd483c77bc3bafc0dd8ce97bef61bf6d9dbaba314fefd4fc138cb",
+      "bytes": 3569
+    },
+    "mqpar.xml": {
+      "sha256": "14f059e455ddcf78e39cf1e70780889d36266c5ab64d22410c8b51aa773b61d8",
+      "bytes": 30064
+    }
+  },
+  "whole_study_replayed": false,
+  "licensed_search_executed": false,
+  "fdr_threshold": "0.01",
+  "R_version": "Rscript (R) version 4.6.1 (2026-06-24)",
+  "python_version": "Python 3.12.14",
+  "controls": {
+    "include": {
+      "java_both_builds": {
+        "summary": [
+          {
+            "level": "PEPTIDE",
+            "rows": "99225",
+            "contaminants": "1245",
+            "targets": "99004",
+            "decoys": "221",
+            "blocks": "54837",
+            "zero_pep": "21",
+            "reportable_targets": "97759",
+            "mean_pass": "97759",
+            "decoy_pass": "97759",
+            "plus_one_pass": "97759"
+          },
+          {
+            "level": "PSM",
+            "rows": "335307",
+            "contaminants": "6874",
+            "targets": "334925",
+            "decoys": "382",
+            "blocks": "126542",
+            "zero_pep": "26",
+            "reportable_targets": "328051",
+            "mean_pass": "328051",
+            "decoy_pass": "328051",
+            "plus_one_pass": "328051"
+          }
+        ],
+        "files": {
+          "curves.tsv": "c8482094b3d7e0602edfc3c7943bc3107dcdee1b95c8fe5f9f19b8ffa98db2dc",
+          "links.tsv": "11a8018fa3f5c848b8681fb16cbda9f5a5bf9f7f19f712d216accd46be2a765f",
+          "peptides.tsv": "6a1cd3dc230478e142b37c01d48550a7d93ef1261c37cfe5d21977920f2abdd6",
+          "psms.tsv": "9e4f34e5b4989a0863cd26ac1d4133d00d5d297921b55c17a476a294d6feb91d",
+          "summary.tsv": "46acb045b2e84fa8b74e02cdac067d6af4c1de922f190b29ed83a41b7082a2a4",
+          "WARNINGS.md": "48f7e71ae56dad78843abea9c790f7ed1df0c46448cffdb52ca21c84e7592629"
+        }
+      },
+      "R": [
+        {
+          "level": "PEPTIDE",
+          "rows": "99225",
+          "blocks": "54837",
+          "targets": "99004",
+          "decoys": "221",
+          "zero_pep": "21",
+          "contaminants": "1245",
+          "scans": "",
+          "repeated_scans": "",
+          "excess_matches": "",
+          "unlinked_peptides": "53",
+          "near_cutoff": "0",
+          "max_abs_error": "3.46944695195361e-18"
+        },
+        {
+          "level": "PSM",
+          "rows": "335307",
+          "blocks": "126542",
+          "targets": "334925",
+          "decoys": "382",
+          "zero_pep": "26",
+          "contaminants": "6874",
+          "scans": "335307",
+          "repeated_scans": "0",
+          "excess_matches": "0",
+          "unlinked_peptides": "",
+          "near_cutoff": "0",
+          "max_abs_error": "3.46944695195361e-18"
+        }
+      ],
+      "python": {
+        "PEPTIDE": {
+          "counts": {
+            "blocks": 54837,
+            "contaminants": 1245,
+            "decoy_pass": 97759,
+            "decoys": 221,
+            "mean_pass": 97759,
+            "plus_one_pass": 97759,
+            "reportable_targets": 97759,
+            "rows": 99225,
+            "targets": 99004,
+            "zero_pep": 21
+          },
+          "max_abs_error": {
+            "decoy_q": 4.336808689942018e-19,
+            "mean_pep": 5.594483210025203e-17,
+            "plus_one_q": 4.336808689942018e-19
+          }
+        },
+        "PSM": {
+          "counts": {
+            "blocks": 126542,
+            "contaminants": 6874,
+            "decoy_pass": 328051,
+            "decoys": 382,
+            "mean_pass": 328051,
+            "plus_one_pass": 328051,
+            "reportable_targets": 328051,
+            "rows": 335307,
+            "targets": 334925,
+            "zero_pep": 26
+          },
+          "max_abs_error": {
+            "decoy_q": 2.168404344971009e-19,
+            "mean_pep": 3.712308238590367e-16,
+            "plus_one_q": 2.168404344971009e-19
+          }
+        },
+        "distinct_scans": 335307,
+        "engine_sha256": "e59a8db934508f795980f9e4db4f4211c6c81bdabe9906a6b08d81179f3bd8de",
+        "links": {
+          "AGREE": 99172,
+          "NO_LINKED_PSM": 53
+        },
+        "numpy": "2.3.5",
+        "pyteomics": "4.7.5",
+        "repeated_scans": 0
+      }
+    },
+    "exclude": {
+      "java_both_builds": {
+        "summary": [
+          {
+            "level": "PEPTIDE",
+            "rows": "99225",
+            "contaminants": "1245",
+            "targets": "97759",
+            "decoys": "221",
+            "blocks": "54353",
+            "zero_pep": "20",
+            "reportable_targets": "97759",
+            "mean_pass": "97759",
+            "decoy_pass": "97759",
+            "plus_one_pass": "97759"
+          },
+          {
+            "level": "PSM",
+            "rows": "335307",
+            "contaminants": "6874",
+            "targets": "328051",
+            "decoys": "382",
+            "blocks": "124760",
+            "zero_pep": "25",
+            "reportable_targets": "328051",
+            "mean_pass": "328051",
+            "decoy_pass": "328051",
+            "plus_one_pass": "328051"
+          }
+        ],
+        "files": {
+          "curves.tsv": "0b8665f7abba23111229660bfcfe3941fd91c4d41459a1338e8c37dd23a571ae",
+          "links.tsv": "11a8018fa3f5c848b8681fb16cbda9f5a5bf9f7f19f712d216accd46be2a765f",
+          "peptides.tsv": "c5bc2874c9e2874979395d01a68664c200002c362182c7502f02ffca4dbd9b55",
+          "psms.tsv": "2f60e6dbd0f4decdaf49a81f7bc061f2dab34b396d59e784af7eb6d4fb937db4",
+          "summary.tsv": "c446cc3fae24956b034f7a5819dda2f2fc3ef3cb9c7ba5ad63258aa2f463c297",
+          "WARNINGS.md": "db7faf1c848c2e3ac02333e89dd3ad2a9530b2a5388394529756d33fdcc6288c"
+        }
+      },
+      "R": [
+        {
+          "level": "PEPTIDE",
+          "rows": "97980",
+          "blocks": "54353",
+          "targets": "97759",
+          "decoys": "221",
+          "zero_pep": "20",
+          "contaminants": "0",
+          "scans": "",
+          "repeated_scans": "",
+          "excess_matches": "",
+          "unlinked_peptides": "51",
+          "near_cutoff": "0",
+          "max_abs_error": "3.46944695195361e-18"
+        },
+        {
+          "level": "PSM",
+          "rows": "328433",
+          "blocks": "124760",
+          "targets": "328051",
+          "decoys": "382",
+          "zero_pep": "25",
+          "contaminants": "0",
+          "scans": "328433",
+          "repeated_scans": "0",
+          "excess_matches": "0",
+          "unlinked_peptides": "",
+          "near_cutoff": "0",
+          "max_abs_error": "3.46944695195361e-18"
+        }
+      ],
+      "python": {
+        "PEPTIDE": {
+          "counts": {
+            "blocks": 54353,
+            "contaminants": 1245,
+            "decoy_pass": 97759,
+            "decoys": 221,
+            "mean_pass": 97759,
+            "plus_one_pass": 97759,
+            "reportable_targets": 97759,
+            "rows": 99225,
+            "targets": 97759,
+            "zero_pep": 20
+          },
+          "max_abs_error": {
+            "decoy_q": 4.336808689942018e-19,
+            "mean_pep": 5.074066167232161e-17,
+            "plus_one_q": 4.336808689942018e-19
+          }
+        },
+        "PSM": {
+          "counts": {
+            "blocks": 124760,
+            "contaminants": 6874,
+            "decoy_pass": 328051,
+            "decoys": 382,
+            "mean_pass": 328051,
+            "plus_one_pass": 328051,
+            "reportable_targets": 328051,
+            "rows": 335307,
+            "targets": 328051,
+            "zero_pep": 25
+          },
+          "max_abs_error": {
+            "decoy_q": 2.168404344971009e-19,
+            "mean_pep": 4.111294638065033e-16,
+            "plus_one_q": 2.168404344971009e-19
+          }
+        },
+        "distinct_scans": 335307,
+        "engine_sha256": "e59a8db934508f795980f9e4db4f4211c6c81bdabe9906a6b08d81179f3bd8de",
+        "links": {
+          "AGREE": 99172,
+          "NO_LINKED_PSM": 53
+        },
+        "numpy": "2.3.5",
+        "pyteomics": "4.7.5",
+        "repeated_scans": 0
+      }
+    }
+  },
+  "synthetic": {
+    "matched": true,
+    "files": {
+      "curves.tsv": "7f0fb4c55780ac4b87fa3a0c53254843b392e5c15f8dd057be885a690ac9fcfa",
+      "links.tsv": "8336acbad06da718adc5c208201ea89aa2a44502cd9ea012b044c258704c75ac",
+      "msms.txt": "a389f8ed30c3f6cbf096cd2a3cb0304ac1392003330b7e37daf3d5755fe20707",
+      "peptides.tsv": "93b31d22ea9dce21964bcfd8c691349cc497f4d4b08e2461b8b17e25b816f531",
+      "peptides.txt": "03589ca796d717923e1e9334b35dc4d9d93899f250be5c78d44ddede30637225",
+      "psms.tsv": "4bc995cb025e7000bd4e8a356c6591e3fcc5d86a5097e7dff75dc721a9e55e4b",
+      "summary.tsv": "876cdf80ba38da3c8f9ab3f12dba3ca6c85694fa6c0a6a6e4c9c0ae6730c5ef3",
+      "WARNINGS.md": "cc3e886fb7a1c7cb0c8d31899f8d49b5977c37c254be513bc1304d3c37373ad6"
+    }
+  },
+  "java_per_build": 1338,
+  "python_per_checkout": 115,
+  "local_source_hashes": {
+    "tools/literature/protein-fdr/check_peptide_fdr.py": "0deefab3c22b90690b2fc7d3667bfd24a9bb784f07f960171f9b33b22f23ca63",
+    "tools/literature/protein-fdr/peptide_reference.R": "3425a20a3de02e71e3a04de8233fb6c53e61f1aa85a4b583784f53045fb829f4",
+    "src/main/java/org/jlinalg/cli/ProteinGroupsCli.java": "b10c5834876ee1341351096830538027deb192acce2b18189ae76d74a2a736d0",
+    "src/main/java/org/jlinalg/cli/PeptideFdr.java": "a512c1632884171cb5365a5710a0fd5d739c8cadd5e70f5b47eb46022dc23139",
+    "src/test/java/org/jlinalg/cli/PeptideFdrTest.java": "2ae2f1a0c34b414d1b6cb513faf3f7b63dc8e14cee612f81ae2c2da0477c19d1",
+    "docs/literature/maxquant-tmt/sources.json": "8c369dbf15028c4626421b311a6ab149d3eca456f27e9f924211aacd82dcf4d8"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "observations.tsv": "1d06a90f460a51721c7282ab397383cfb7f97277f7c477c57b10c688f27ef4d5",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "ba726c425852fc74a326db15991f471bf1b18cd79a4d2596402eb45f37aa8d8e",
+    "summary.tsv": "f6b85b1398b64adf42180b7931e57d2e881f9df5bf4cb2ddef091740e47b5b60",
+    "tools.tsv": "294028ca6e429db7370b5e0945225683a4af37ad23baee57eac9f05bff9f9788"
+  },
+  "jars": {
+    "public": "6f5877888d3b8ff31cd20934c323169cfe1c6a32fcd68014c3661e05273c775f",
+    "cumulative": "f9c6d2e4515a33a8e7c25db25b2b7a8cd73d75fc7c19bade0cc964430870e145"
+  }
+}
