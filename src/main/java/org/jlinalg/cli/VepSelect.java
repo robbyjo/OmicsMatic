@@ -13,8 +13,10 @@ import static org.jlinalg.cli.VariantScoreAnalysis.*;
 /** Transcript selection on literal VEP records. Never infer assignment from display alleles. */
 final class VepSelect {
     static final String HELP = """
-        vep-tools --select canonical|mane|mane-canonical|brava|worst --input ANNOTATED.vcf[.gz] --out NEW
+        vep-tools --select canonical|mane|mane-canonical|mapped|brava|worst --input ANNOTATED.vcf[.gz] --out NEW
           mane-canonical requires --transcripts MAP.tsv (gene-wide MANE then GENCODE canonical).
+          mapped requires --transcripts targets.tsv with one resolved transcript per gene.
+          Use vep-tools transcript-map to derive targets from coding GENCODE GTF records.
           brava uses MANE then canonical at this allele and gene, grouping gene versions together.
           worst requires --group allele|allele-gene. All tied Ensembl API105 top ranks survive.
           Optional --original INPUT.vcf verifies rows, sample genotypes and non-CSQ INFO.
@@ -24,7 +26,7 @@ final class VepSelect {
         See docs/literature/vep-select.md for required fields, fallback and score rules.
         """;
     private static final Set<String> FLAGS = Set.of("select","input","out","transcripts","original","group","mask");
-    private static final Set<String> POLICIES = Set.of("canonical","mane","mane-canonical","brava","worst");
+    private static final Set<String> POLICIES = Set.of("canonical","mane","mane-canonical","mapped","brava","worst");
     static final VepVcf.Limits LIMITS = new VepVcf.Limits(34359738368L, 10000000L, 100000000L, 8388608);
     private static final String[] HEADER = {"input_row","CHROM","POS","ID","REF","allele_number","ALT",
             "annotation_index","Gene","Feature","Consequence","priority","minimum_rank","minimum_terms",
@@ -83,16 +85,17 @@ final class VepSelect {
         if (!POLICIES.contains(mode)) throw new IOException("Unknown transcript selection policy");
         if (mode.equals("worst") != o.containsKey("group") || !Set.of("allele","allele-gene").contains(group))
             throw new IOException("Supply --group allele|allele-gene only and always for worst");
-        if (mode.equals("mane-canonical") != o.containsKey("transcripts"))
-            throw new IOException("Supply --transcripts MAP.tsv only and always for mane-canonical");
+        boolean mapping = mode.equals("mane-canonical") || mode.equals("mapped");
+        if (mapping != o.containsKey("transcripts"))
+            throw new IOException("Supply --transcripts MAP.tsv only and always for mane-canonical or mapped");
         if (!Set.of("none","six-term","p194","p210").contains(mask))
             throw new IOException("Use --mask six-term, p194 or p210");
         if (mask.startsWith("p") && !mode.equals("mane-canonical"))
             throw new IOException("Use --select mane-canonical with a complete transcript map for " + mask);
-        targets = mode.equals("mane-canonical") ? readTargets(Path.of(o.get("transcripts"))) : Map.of();
+        targets = mapping ? readTargets(Path.of(o.get("transcripts")), mode.equals("mapped")) : Map.of();
     }
 
-    private static Map<String,Target> readTargets(Path path) throws IOException {
+    private static Map<String,Target> readTargets(Path path, boolean resolved) throws IOException {
         var mane = new HashMap<String,Target>();
         var canonical = new HashMap<String,Target>();
         try (var in = Files.newBufferedReader(path)) {
@@ -104,6 +107,13 @@ final class VepSelect {
                 String[] f = line.split("\t",-1);
                 if (f.length!=3 || !identifier(f[0]) || !identifier(f[1]))
                     throw new IOException("Invalid transcript map identifiers at line " + lineNumber);
+                if (resolved) {
+                    if (!f[2].matches("MANE_SELECT|GENCODE_CANONICAL|APPRIS_PRINCIPAL_[1-5]"))
+                        throw new IOException("Invalid mapped transcript priority at line " + lineNumber);
+                    if (canonical.putIfAbsent(f[0],new Target(f[1],f[2])) != null)
+                        throw new IOException("Supply one resolved transcript per gene. Duplicate gene at line " + lineNumber);
+                    continue;
+                }
                 var map = switch (f[2]) {
                     case "MANE_SELECT" -> mane;
                     case "GENCODE_CANONICAL" -> canonical;
@@ -146,7 +156,7 @@ final class VepSelect {
             unassessed++;
         } else if (!biotype.equals("protein_coding")) reason = "NOT_PROTEIN_CODING";
         else switch (mode) {
-            case "mane-canonical" -> {
+            case "mane-canonical", "mapped" -> {
                 Target t = targets.get(gene);
                 if (t == null) reason = "GENE_NOT_MAPPED";
                 else {
@@ -263,6 +273,8 @@ final class VepSelect {
         if (ties>0) warnings.add("MULTIPLE MATCHES. Retained " + ties + " additional records. Check transcripts and avoid counting an allele twice.");
         if (mode.equals("mane-canonical"))
             warnings.add("TRANSCRIPT MAP. Check completeness and release. A MANE assignment excludes the canonical fallback throughout the gene.");
+        if (mode.equals("mapped"))
+            warnings.add("RESOLVED MAP. Only the exact mapped gene and transcript qualify. Check genes.tsv for held or missing genes and verify ID versions.");
         if (mode.equals("brava"))
             warnings.add("BRAVA. Uses the first MANE match, then first canonical match per input allele and gene. Grouping removed version suffixes from " + collapsed + " records. Check group_gene and original Gene.");
         if (unresolved>0) warnings.add("UNRESOLVED. Restore missing evidence on " + unresolved + " selected annotations. Do not treat incomplete scores as negative.");

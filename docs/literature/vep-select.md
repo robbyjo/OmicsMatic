@@ -6,6 +6,8 @@ Use `vep-tools --select` on complete VEP annotations. The command processes one 
 
 **Check the transcript policy before using the results.** A MANE assignment for a gene may have no overlap at a particular position. A gene-wide map and a choice made only among overlapping annotations can therefore give different results.
 
+[Build a gene-wide transcript map from GENCODE](vep-transcript-map.md) for P194 and P210, or compare explicit APPRIS and Ensembl fallback choices for P152. Inspect held genes before selection. A locally overlapping transcript cannot replace an assignment elsewhere in the gene.
+
 ## Input and examples
 
 Use UTF-8 VCF, plain or gzip compressed. Require a CSQ format header with `Allele`, `Consequence`, `Gene`, `Feature_type`, `Feature`, `BIOTYPE` and `ALLELE_NUM`. Each CSQ entry needs an explicit one-based alternate-allele number, including entries for indels. Keep full transcript annotations. Input already reduced by a summary, pick or other transcript filter cannot recover discarded alternatives. The operation uses `Feature_type=Transcript` and `BIOTYPE=protein_coding` and requires nonmissing gene and transcript IDs for selection.
@@ -23,12 +25,13 @@ Add `--original unannotated.vcf` to audit the paired input. The check covers the
 | `canonical` | `CANONICAL` | Every eligible record marked `YES` |
 | `mane` | `MANE_SELECT` | Every eligible record with a MANE Select identifier |
 | `mane-canonical` | `--transcripts targets.tsv` | The exact gene and transcript pair assigned by the map. A MANE assignment takes precedence throughout the gene. |
+| `mapped` | `--transcripts targets.tsv` | Exactly one resolved assignment per gene from the [map builder](vep-transcript-map.md). MANE, GENCODE canonical and numbered APPRIS priorities are accepted. |
 | `brava` | `MANE_SELECT` and `CANONICAL` | The first MANE record or, if absent, the first canonical record per input row, alternate allele and gene before its first period |
 | `worst` | `--group allele` or `--group allele-gene` | All transcripts tied at the lowest Ensembl consequence rank, across coding genes or within each exact gene |
 
 For MANE, blank, `.` and `NA` denote missing values. Canonical flags accept `YES` or those absence markers. BRaVa grouping preserves versioned IDs in `Gene` and reports the grouping key in `group_gene`. Supply unique variant rows when comparing with the [BRaVa script](https://github.com/BRaVa-genetics/variant-annotation/blob/d3cf8d87d0c48b0ab66c11c59d5d60b5bed147c4/SAIGE_annotations/scripts/brava_create_annot.py#L207-L236), which groups on its supplied variant ID. Java keeps distinct input rows separate.
 
-Use a complete, release-matched tab-separated map in the [split-vep format](../bcftools-studies.md). This example uses artificial identifiers.
+For `mane-canonical` use a complete, release-matched tab-separated map in the [split-vep format](../bcftools-studies.md). This example uses artificial identifiers.
 
 ```tsv
 gene	transcript	priority

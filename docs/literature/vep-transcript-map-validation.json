@@ -1,0 +1,374 @@
+{
+  "scope": "Native Java transcript assignments on GENCODE v39 and downstream selection on synthetic annotations. No cohort analyses or inference of unpublished study choices.",
+  "public_reference": {
+    "gtf": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_39/gencode.v39.annotation.gtf.gz",
+    "release": "GENCODE v39 human GRCh38",
+    "bytes": 47563920,
+    "md5": "4628d5a576c06ca21dcee8f0e1fb4952"
+  },
+  "article_methods": {
+    "P127": {
+      "pmcid": "PMC12695653",
+      "doi": "10.1038/s41588-025-02390-0",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12695653.1/PMC12695653.1.xml",
+      "sha256": "356c9e8fabf76b52fa32659f8d59647c1ded6ba5acd2aebaa15192c735424fdc",
+      "paragraphs": {
+        "Par71": "cc1353522ec4faa55b571f259f7e5fc5632c5a050230b957a836c91a91eb419a"
+      },
+      "checked_sources": [],
+      "use": "VEP classified canonical protein-coding transcript effects, including six reported loss-of-function consequences. SIFT, PolyPhen HDIV/HVAR, LRT and MutationTaster contributed missense masks."
+    },
+    "P152": {
+      "pmcid": "PMC11549045",
+      "doi": "10.1038/s41588-024-01930-4",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11549045.1/PMC11549045.1.xml",
+      "sha256": "bc965eaa9a8c4d6ba8de635070df632a6a1ce9b16a64513884cb8f926518427a",
+      "paragraphs": {
+        "Par40": "7236e7815734828697af30d67f15be648b7c11b3c12bfa702cc0ebafc05c5a31"
+      },
+      "checked_sources": [],
+      "use": "VEP classified canonical protein-coding transcripts, prioritising MANE and then APPRIS/Ensembl tags, for six-term loss-of-function and dbNSFP missense masks."
+    },
+    "P194": {
+      "pmcid": "PMC13504349",
+      "doi": "10.1016/j.ajhg.2026.05.013",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13504349.1/PMC13504349.1.xml",
+      "sha256": "a9e51d0a3c95c1a59bffcf05f003532b48faa2cff0771c8445010f3ddd59e1b7",
+      "paragraphs": {
+        "p0055": "4dd2fea53a74ce8159b72f6ca742e9e59dfccc3bf76d5276e1cee4aa3f053f35"
+      },
+      "checked_sources": [],
+      "use": "VEP annotated exome variants for gene tests using loss-of-function and missense resources. The authors prioritized protein-coding MANE Select transcripts, with a canonical-transcript fallback."
+    },
+    "P210": {
+      "pmcid": "PMC13277689",
+      "doi": "10.1016/j.ajhg.2026.04.005",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13277689.1/PMC13277689.1.xml",
+      "sha256": "0b9ca78d927d1af1f5b3dd66e492b3abc8daff140cb05ef47f7746fc8f2167f5",
+      "paragraphs": {
+        "p0115": "f38f002469bdf9a96ee25a86ead4b3b2d4a8cb581358eb0df84e3e42edd5b6c4"
+      },
+      "checked_sources": [],
+      "use": "The authors used VEP with loss-of-function, missense and splice annotations for exome variants and selected MANE transcripts where available for gene-based interpretation."
+    }
+  },
+  "whole_study_replayed": false,
+  "controls": {
+    "changes_vs_mane_canonical": {
+      "mane-appris-canonical": {
+        "different_transcript": 94,
+        "lost_selection": 154,
+        "same_transcript_different_priority": 829
+      },
+      "mane-canonical-appris": {},
+      "mane-consensus": {
+        "lost_selection": 248,
+        "same_transcript_different_priority": 829
+      }
+    },
+    "policies": {
+      "mane-appris-canonical-exact": {
+        "genes": 61533,
+        "priority_counts": {
+          "APPRIS_PRINCIPAL_1": 774,
+          "APPRIS_PRINCIPAL_2": 47,
+          "APPRIS_PRINCIPAL_3": 38,
+          "APPRIS_PRINCIPAL_4": 14,
+          "APPRIS_PRINCIPAL_5": 50,
+          "GENCODE_CANONICAL": 17,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "fdb1c91bbfa93f083fb7e487660bd577e01f0b56f6211038c22d1cc5765c33e2",
+          "targets.tsv": "bfc92ca8162f029c9c69da002b7be3130a5fe30dad5ee09091a5bc3b55ecec8b"
+        },
+        "status_counts": {
+          "AMBIGUOUS": 154,
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19540
+        },
+        "targets": 19540
+      },
+      "mane-appris-canonical-stable": {
+        "genes": 61533,
+        "priority_counts": {
+          "APPRIS_PRINCIPAL_1": 774,
+          "APPRIS_PRINCIPAL_2": 47,
+          "APPRIS_PRINCIPAL_3": 38,
+          "APPRIS_PRINCIPAL_4": 14,
+          "APPRIS_PRINCIPAL_5": 50,
+          "GENCODE_CANONICAL": 17,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "15f717ebb03f0bda54b36cae5941da59290a1eceff6197f6964bc792f45a21cf",
+          "targets.tsv": "ba8742b7db38be7bf9ff63afdcf009f6425253f21b1532f756472b4fa5e98695"
+        },
+        "status_counts": {
+          "AMBIGUOUS": 154,
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19540
+        },
+        "targets": 19540
+      },
+      "mane-canonical-appris-exact": {
+        "genes": 61533,
+        "priority_counts": {
+          "GENCODE_CANONICAL": 1094,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "3d4a3fee13a7e662edc8cf8b0fa47d367dc963aa14598391d61e07a89356a18c",
+          "targets.tsv": "43d7d2f3a0dff1faa631b4bd9484a1ad78541bd81337d9771647cb06cb38e663"
+        },
+        "status_counts": {
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19694
+        },
+        "targets": 19694
+      },
+      "mane-canonical-appris-stable": {
+        "genes": 61533,
+        "priority_counts": {
+          "GENCODE_CANONICAL": 1094,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "08f0e504c58aae341afdcd77ec8ff30ec4e88d6e4edee4f7feab25f5182b94b2",
+          "targets.tsv": "2cb9d0577d2c645185c5b471131418bcc33dbb715d45708d24c44bb816f44f05"
+        },
+        "status_counts": {
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19694
+        },
+        "targets": 19694
+      },
+      "mane-canonical-exact": {
+        "genes": 61533,
+        "priority_counts": {
+          "GENCODE_CANONICAL": 1094,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "3d4a3fee13a7e662edc8cf8b0fa47d367dc963aa14598391d61e07a89356a18c",
+          "targets.tsv": "43d7d2f3a0dff1faa631b4bd9484a1ad78541bd81337d9771647cb06cb38e663"
+        },
+        "status_counts": {
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19694
+        },
+        "targets": 19694
+      },
+      "mane-canonical-stable": {
+        "genes": 61533,
+        "priority_counts": {
+          "GENCODE_CANONICAL": 1094,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "08f0e504c58aae341afdcd77ec8ff30ec4e88d6e4edee4f7feab25f5182b94b2",
+          "targets.tsv": "2cb9d0577d2c645185c5b471131418bcc33dbb715d45708d24c44bb816f44f05"
+        },
+        "status_counts": {
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19694
+        },
+        "targets": 19694
+      },
+      "mane-consensus-exact": {
+        "genes": 61533,
+        "priority_counts": {
+          "APPRIS_PRINCIPAL_1": 751,
+          "APPRIS_PRINCIPAL_2": 25,
+          "APPRIS_PRINCIPAL_3": 13,
+          "APPRIS_PRINCIPAL_4": 2,
+          "APPRIS_PRINCIPAL_5": 38,
+          "GENCODE_CANONICAL": 17,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "56b9aca3707bc79299711615da65cccb0e4dbd6afa04254560c3349071ba109b",
+          "targets.tsv": "9e94b1aa1a614d2abe76eb6c042ae6b28edfc127a735ff8b8b5f8743fea485be"
+        },
+        "status_counts": {
+          "AMBIGUOUS": 154,
+          "DISAGREEMENT": 94,
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19446
+        },
+        "targets": 19446
+      },
+      "mane-consensus-stable": {
+        "genes": 61533,
+        "priority_counts": {
+          "APPRIS_PRINCIPAL_1": 751,
+          "APPRIS_PRINCIPAL_2": 25,
+          "APPRIS_PRINCIPAL_3": 13,
+          "APPRIS_PRINCIPAL_4": 2,
+          "APPRIS_PRINCIPAL_5": 38,
+          "GENCODE_CANONICAL": 17,
+          "MANE_SELECT": 18600
+        },
+        "sha256": {
+          "genes.tsv": "9da3d8d7c2c51744625fa71d9cd78fbab1813f955e54db96b16a1f4df722a5f1",
+          "targets.tsv": "916fe5dd9213b8d5fae0245779859d465c40008a65cda955b0c017e9e00d8b0d"
+        },
+        "status_counts": {
+          "AMBIGUOUS": 154,
+          "DISAGREEMENT": 94,
+          "NO_CODING_TRANSCRIPT": 41839,
+          "SELECTED": 19446
+        },
+        "targets": 19446
+      }
+    },
+    "reference": {
+      "coding_transcripts_in_coding_genes": 87144,
+      "genes": 61533,
+      "sha256": "bcb44a66c1cf567c8ebc941a12d3fe9565710d8aee10b0833a6f5b47d63c5c3a",
+      "transcripts": 244939
+    }
+  },
+  "selection_stress": {
+    "scope": "Synthetic VCF with real transcript identifiers for all 248 conflicts or ties. Coordinates, alleles and consequences are synthetic. No patient observations.",
+    "genes": 248,
+    "annotations": 610,
+    "policies": {
+      "mane-canonical": {
+        "selected": 248,
+        "selected_sha256": "55a6b3049bdbab989b20e83e01f52ee61f3e8f729b905c1c82aea22c782fa82b",
+        "audit_sha256": "a835474f999330d7695fb4aebf2d51cfacd6b9a7f7be5344dadc031513e7d2d0"
+      },
+      "mane-appris-canonical": {
+        "selected": 94,
+        "selected_sha256": "425402682203d6f29680bdff7b654e31d443a62976fa249582bfb7d306f92b1f",
+        "audit_sha256": "76eadcdada7241e568d18c0894ab4d3d1dc381099039d201cc2da9ac9ad82bc9"
+      },
+      "mane-canonical-appris": {
+        "selected": 248,
+        "selected_sha256": "55a6b3049bdbab989b20e83e01f52ee61f3e8f729b905c1c82aea22c782fa82b",
+        "audit_sha256": "a835474f999330d7695fb4aebf2d51cfacd6b9a7f7be5344dadc031513e7d2d0"
+      },
+      "mane-consensus": {
+        "selected": 0,
+        "selected_sha256": "6c3f5fbc5cde71f34f4cb8ffcedf771259043c7a6e5f4bff38f7b0a0009147ee",
+        "audit_sha256": "f246948c5deb53090d4cd99a3fd0a0eaf09638850e87c162058a0960086806b1"
+      }
+    },
+    "vcf_sha256": "05d261f75b91cd4520d3627ae96497a46b1be703b87dbfa5bbae114d105e1c5e"
+  },
+  "synthetic": {
+    "matched": true,
+    "files": {
+      "annotated.vcf": "c966df73c7fb122e1272f3043af6c0f85411310f68d33db358b53d34d35e0b88",
+      "audit.tsv": "360203b36833f6d67563d37026f6205d5addbad6f52bc38656c7ec370f4e59fb",
+      "calls.tsv": "7b1767ba8f6a8c7c1d697ec29ff59de6fa5f279d41cadb11e61a0e2fe0790507",
+      "genes.gtf": "06c17eba2ebde9357bdb6f7b908b0930460f7dfb8ee4e2115777e7212b6973d0",
+      "genes.tsv": "715e0ef096d7a4100476e0addfa7b51d399851abc0bee686624e7323a0bc1635",
+      "rows.tsv": "17289a73029881f9b077bccbacc890ddd587cb83549d3f3df2b8b62efb2042ab",
+      "selected.tsv": "0cd13b1191cdd943132eeb0fa135aaeee7b5c25f93c1f585c7d63cbd516de2ff",
+      "targets.tsv": "98e20372dd9e83af25af453cfdfb416c18bb1f047f1c3ad5f30531650a3acd4f",
+      "WARNINGS.md": "2703088a13959712b8e3185c589e0afbae2eea80c8f1b9b0436f6ea99e6de0f6"
+    },
+    "cases": {
+      "mane-canonical-p194": {
+        "genes": "0dcb0e8dd32eca0570ea32620bf94e74cfb3b9d83b1bc52c68597b9889443a4c",
+        "targets": "6c4ff6b0cc4f663c12ea8342669d1231df51056c49f95ae8896b392a9352e6a2",
+        "selected": "cef8e366a4004229b702782965c2d7d74d7e7f7a49b947938453d9c6217e3cc9",
+        "audit": "fdc509061f1d8ed40dea5d319643cdd8858990df52b13735cb15b2b280d1b036",
+        "selected_transcripts": [
+          "T2",
+          "T3",
+          "T5",
+          "T7"
+        ],
+        "categories": [
+          "DAMAGING"
+        ]
+      },
+      "mane-canonical-p210": {
+        "genes": "0dcb0e8dd32eca0570ea32620bf94e74cfb3b9d83b1bc52c68597b9889443a4c",
+        "targets": "6c4ff6b0cc4f663c12ea8342669d1231df51056c49f95ae8896b392a9352e6a2",
+        "selected": "285a0c6bf48e98b986b727bbfcf8927f51a881dd432ec54388a87869d5726aa3",
+        "audit": "f37f29e7a3957c70b8232f705becd19b12509805260ae05307a10aadf612c88e",
+        "selected_transcripts": [
+          "T2",
+          "T3",
+          "T5",
+          "T7"
+        ],
+        "categories": [
+          "OTHER_MISSENSE"
+        ]
+      },
+      "mane-appris-canonical-six-term": {
+        "genes": "715e0ef096d7a4100476e0addfa7b51d399851abc0bee686624e7323a0bc1635",
+        "targets": "98e20372dd9e83af25af453cfdfb416c18bb1f047f1c3ad5f30531650a3acd4f",
+        "selected": "0cd13b1191cdd943132eeb0fa135aaeee7b5c25f93c1f585c7d63cbd516de2ff",
+        "audit": "360203b36833f6d67563d37026f6205d5addbad6f52bc38656c7ec370f4e59fb",
+        "selected_transcripts": [
+          "T2",
+          "T4",
+          "T7"
+        ],
+        "categories": [
+          "OUTSIDE"
+        ]
+      },
+      "mane-canonical-appris-six-term": {
+        "genes": "0dcb0e8dd32eca0570ea32620bf94e74cfb3b9d83b1bc52c68597b9889443a4c",
+        "targets": "6c4ff6b0cc4f663c12ea8342669d1231df51056c49f95ae8896b392a9352e6a2",
+        "selected": "f711e435553c90d9ac5ecf4792b0ae102dcf2a2bed9c5f1140541275abeecca8",
+        "audit": "0b92482ef709f24855c9e5fc19cc63bf29841b009bb8d95c36b5f999fc9b4317",
+        "selected_transcripts": [
+          "T2",
+          "T3",
+          "T5",
+          "T7"
+        ],
+        "categories": [
+          "OUTSIDE"
+        ]
+      },
+      "mane-consensus-six-term": {
+        "genes": "0597f650f6102c65b6a99dbc4bd849407379000358de8b1c061ad62a9b6fa562",
+        "targets": "490914e52f113f311a23f599bbaaf01a9d94ffecf980ef4e93135742e0918ff1",
+        "selected": "93aa56c0debe553ba404882306d005d496fd169fdf00a292684b1e2dde096f19",
+        "audit": "6343c04fcf119c41c53bb627e8a2ce9bce67baa67157d799ea1d8715e571b711",
+        "selected_transcripts": [
+          "T2",
+          "T7"
+        ],
+        "categories": [
+          "OUTSIDE"
+        ]
+      }
+    }
+  },
+  "negative_controls": {
+    "missing_gtf": "SKIP3",
+    "mismatched_reference": "FAIL2",
+    "mismatched_predictor_transcript": "FAIL2"
+  },
+  "java_per_build": 1278,
+  "python_per_checkout": 115,
+  "local_source_hashes": {
+    "tools/literature/vep_selection/verify_transcript_map.py": "2429856554666845a2c80b01d99a61f832dbf142154bb33fea223b78ac28c586",
+    "src/main/java/org/jlinalg/cli/VepToolsCli.java": "a175bba2ff3f7763501c2d87a6caefaf74bfe65418d30ffa3cbee2a1b06940a5",
+    "src/main/java/org/jlinalg/cli/VepSelect.java": "53abec4cae0c884c8b0d97742142241fc22867218c54cb2f0ed82f0f4fed8b37",
+    "src/main/java/org/jlinalg/cli/VepTranscriptMap.java": "14b41819817bf637dc676d7fdc08c8604a4d860ed0c6775d6491ac0eddf7cb82",
+    "src/test/java/org/jlinalg/cli/VepTranscriptMapTest.java": "468f06ba233dd3d23241e4d71e85d1648ac04e5602ebabfc0c9300b563c78c61"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "observations.tsv": "1d06a90f460a51721c7282ab397383cfb7f97277f7c477c57b10c688f27ef4d5",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "ba726c425852fc74a326db15991f471bf1b18cd79a4d2596402eb45f37aa8d8e",
+    "summary.tsv": "f6b85b1398b64adf42180b7931e57d2e881f9df5bf4cb2ddef091740e47b5b60",
+    "tools.tsv": "294028ca6e429db7370b5e0945225683a4af37ad23baee57eac9f05bff9f9788"
+  },
+  "jars": {
+    "public": "e4ee5005d3f3faba7062e05e8cf2b6f818dc92a347e75bf0ce04599ef25f1640",
+    "cumulative": "140fed2230e31f17148308c834ba26ca25dfe2de1f7be76d62da85a1e128fa80"
+  }
+}
