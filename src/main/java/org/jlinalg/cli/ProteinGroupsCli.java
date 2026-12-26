@@ -32,9 +32,16 @@ final class ProteinGroupsCli {
               See group-summary.tsv for replicate means and sample SDs on raw and log2 scales.
               The licensed MaxQuant search is skipped. See docs/literature/ibaq-sensitivity.md.
 
+            Options for p230 and ibaq only
+              --mindet-q Q sets the primary per-sample quantile in [0,1], default 0.01.
+              --mindet-grid Q1,Q2,... compares distinct quantiles and includes the primary.
+              Check mindet-quantiles.tsv. With a reference, also review mindet-contrasts.tsv,
+              mindet-summary.tsv and mindet-stability.tsv. See docs/literature/ibaq-sensitivity/mindet.md.
+              Choose settings independently of the observed test results.
+
             protein-groups ibaq|tmt --input TABLE.tsv --design DESIGN.tsv [--id-column "Protein IDs"] --out NEW
               Design columns sample and group. Each sample names an exact input intensity column.
-              ibaq   log2 positive values, >=2/3 observed in each group, per-sample MinDet q=0.01.
+              ibaq   log2 positive values, >=2/3 observed in each group, per-sample MinDet (default q=0.01).
                      group-input.tsv shows all groups before filtering, including explicit zeros.
                      group-summary.tsv reports observed raw and log2 means and sample SDs,
                      plus log2 summaries after MinDet. Check imputed and unresolved counts.
@@ -67,8 +74,8 @@ final class ProteinGroupsCli {
                         (dir,m,w) -> ProteinGroupsAudit.run(input(opts,"input"),dir,opts,m,w));
             }
             var flags = switch (mode) {
-                case "p230" -> Set.of("input","out");
-                case "ibaq" -> Set.of("input","design","id-column","out","reference");
+                case "p230" -> Set.of("input","out","mindet-q","mindet-grid");
+                case "ibaq" -> Set.of("input","design","id-column","out","reference","mindet-q","mindet-grid");
                 case "tmt" -> Set.of("input","design","id-column","out");
                 default -> throw new IllegalArgumentException("Choose audit, fdr, ibaq, p230 or tmt");
             };
@@ -76,6 +83,7 @@ final class ProteinGroupsCli {
             return VariantScoreAnalysis.execute("protein-groups",mode,opts,out,err,(dest,m,w) -> {
                 boolean p230 = mode.equals("p230"), ibaq = mode.equals("ibaq") || p230;
                 String reference = p230 ? "WT" : opts.get("reference");
+                var settings = ibaq ? IbaqMinDet.settings(opts) : null;
                 Pin data = input(opts,"input"), design;
                 if (p230) {
                     IbaqSensitivity.extract(data,dest,m,w);
@@ -90,7 +98,6 @@ final class ProteinGroupsCli {
                 m.put("design_sha256",design.sha256());
                 m.put("id_column",id);
                 m.put("scale",ibaq ? "log2_iBAQ" : "corrected_reporter_intensity");
-                if (ibaq) m.put("mindet_quantile",0.01);
                 var samples = new ArrayList<String>();
                 var groups = new LinkedHashMap<String,List<Integer>>();
                 Set<String> reserved = new HashSet<>(List.of(id,"protein_id"));
@@ -157,43 +164,7 @@ final class ProteinGroupsCli {
                 var observed = new ArrayList<BitSet>();
                 if (reference!=null)
                     for (Protein protein : kept) observed.add(IbaqSensitivity.observed(protein.values));
-                long imputed=0;
-                if (ibaq) {
-                    try (var replacements = output(dest,"imputed.tsv","protein_id","sample","log2_value");
-                         var thresholds = output(dest,"quantiles.tsv","sample","observed","q01")) {
-                        double[] column = new double[kept.size()];
-                        for (int j=0; j<samples.size(); j++) {
-                            String sample = samples.get(j);
-                            int count=0;
-                            for (Protein protein : kept) {
-                                double value = protein.values[j];
-                                if (!Double.isNaN(value)) column[count++]=value;
-                            }
-                            if (count==0) {
-                                if (reference!=null && !kept.isEmpty())
-                                    throw new IOException("Cannot compute MinDet for "+sample+". Check the design and eligible intensities");
-                                thresholds.printRecord(sample,0,"NA");
-                                if (!kept.isEmpty()) w.add("No observed values for "+sample+
-                                        ". MinDet left NA. Check sample assignment before downstream analysis.");
-                                continue;
-                            }
-                            Arrays.sort(column,0,count);
-                            // R quantile(type=7), on observed log2 values after the row filter.
-                            double index = 1 + (count-1)*0.01;
-                            int lower = (int)index-1;
-                            double h = index - Math.floor(index);
-                            double q = h==0 ? column[lower] : (1-h)*column[lower]+h*column[lower+1];
-                            thresholds.printRecord(sample,count,q);
-                            for (Protein protein : kept) {
-                                if (Double.isNaN(protein.values[j])) {
-                                    protein.values[j]=q;
-                                    replacements.printRecord(protein.id,sample,q);
-                                    imputed++;
-                                }
-                            }
-                        }
-                    }
-                }
+                var fills = ibaq ? IbaqMinDet.fill(dest,settings,samples,kept,reference!=null,m,w) : null;
                 var header = new ArrayList<>(samples);
                 header.add(0,"protein_id");
                 try (var matrix = output(dest,"matrix.tsv",header.toArray(String[]::new))) {
@@ -212,12 +183,15 @@ final class ProteinGroupsCli {
                 m.put("protein_groups",ids.size());
                 m.put("retained",kept.size());
                 m.put("excluded",ids.size()-kept.size());
-                m.put("imputed",imputed);
+                m.put("imputed",ibaq ? fills.imputed() : 0L);
                 if (ibaq) {
                     m.put("group_input_rows",(long) ids.size()*groups.size());
                     IbaqGroupSummary.write(dest,groups,kept,originals,m);
                 }
-                if (reference!=null) IbaqSensitivity.compare(dest,reference,groups,kept,observed,m,w);
+                if (reference!=null) {
+                    IbaqSensitivity.compare(dest,reference,groups,kept,observed,m,w);
+                    if (settings.grid()) IbaqMinDet.compare(dest,reference,groups,kept,observed,fills,m,w);
+                }
                 data.check();
                 design.check();
             });

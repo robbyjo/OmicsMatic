@@ -99,7 +99,22 @@ final class PerseusStatistics {
         return sum;
     }
     static Test two(double[] row,int[] a,int[] b,boolean welch,double s0) {
-        double x=mean(row,a), y=mean(row,b), diff=x-y;
+        return two(row,a,b,welch,s0,mean(row,a),mean(row,b));
+    }
+
+    // Repeated log intensities can acquire a spurious variance when sum / n rounds away from the input.
+    private static double ibaqMean(double[] row,int[] group) {
+        double first = row[group[0]];
+        for (int i : group) if (row[i] != first) return mean(row,group);
+        return first;
+    }
+
+    static Test ibaqTwo(double[] row,int[] a,int[] b,boolean welch) {
+        return two(row,a,b,welch,0,ibaqMean(row,a),ibaqMean(row,b));
+    }
+
+    private static Test two(double[] row,int[] a,int[] b,boolean welch,double s0,double x,double y) {
+        double diff=x-y;
         double vx=ss(row,a,x), vy=ss(row,b,y);
         int n=a.length,m=b.length;
         double df=n+m-2, var=(vx+vy)/df*(1.0/n+1.0/m);

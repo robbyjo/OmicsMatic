@@ -58,12 +58,14 @@ The manifest includes input hashes and counts.
 
 - **iBAQ** applies log2 to observed values, then requires at least two-thirds
   observed in **every** condition. A condition with four samples needs three
-  observations. Each missing cell in a retained row receives its sample's
+  observations. By default each missing cell in a retained row receives its sample's
   1st percentile of the retained, observed log2 values. Interpolation uses
   R quantile type 7. The paper names MinDet. The quantile of 0.01 follows
   the [imputeLCMD function default](https://github.com/cran/imputeLCMD/blob/23debc0c095e85072f9d352ec7c531e17a5c70b2/R/impMinDet.R).
   Inspect `quantiles.tsv` for observed counts and replacement values, and
   `imputed.tsv` for individual replacements.
+  Use [MinDet sensitivity checks](ibaq-sensitivity/mindet.md) to change the primary
+  quantile with `--mindet-q` or compare several with `--mindet-grid`.
 - **TMT** requires the columns `Reverse`, `Potential contaminant`,
   `Only identified by site` and `Unique peptides`. A plus sign in any flag
   excludes the row. Unflagged fields should be blank. The peptide count

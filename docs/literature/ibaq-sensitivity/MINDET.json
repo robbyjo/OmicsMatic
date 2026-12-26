@@ -1,0 +1,905 @@
+{
+  "method": "P230 iBAQ MinDet quantile sensitivity",
+  "studies": [
+    "P230"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P230",
+      "tool_id": "maxquant",
+      "tool": "MaxQuant",
+      "version": "2.2.0.0",
+      "use_summary": "Uses MaxQuant2.2.0.0 search against human SwissProt plus four HDAC3 variants and contaminants, with iBAQ label-free quantification.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Subjects and methods / Mass-spectrometry (MS) analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/"
+    },
+    {
+      "paper_id": "P230",
+      "tool_id": "perseus",
+      "tool": "Perseus",
+      "version": "2.0.11",
+      "use_summary": "Analyzed log2 iBAQ values with at least two-thirds observed per condition and MinDet imputation. Compared variants to WT with two-sample t tests, requiring a fold change of at least 1.5 and P below 0.05.",
+      "evidence_kind": "current article body",
+      "evidence_section": "Subjects and methods / Statistical analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339613/"
+    }
+  ],
+  "tests_per_package": 1316,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "2af83de1aa3b7e31f733ae5c211aa32ca80f2b27abf8adc59204a2888c84e0d1",
+    "public": "4f0cc52648ba0a75dd482995288a01ffffb0af86352935a200128efc8a375afc"
+  },
+  "reference_checks": {
+    "controls": "Published P230 worksheet plus generated numerical edge cases. R imputeLCMD against manual type 7 filling and two-sided pooled and Welch t.test.",
+    "scripts": {
+      "docs/literature/ibaq-sensitivity/verify.py": "d362dd89b97d4becc13fda7a9a9bac08b70488c29142e2068b70588970bd699b",
+      "docs/literature/ibaq-sensitivity/verify_mindet.py": "07b348e2cf9b27b079b37a06ec17c5d812a264ffcfc22db494a3068f61f2536d",
+      "docs/literature/ibaq-sensitivity/mindet.R": "635e8a8a68e837adc5888d35341df65bbf1d0c576a5e751a120b0e20794d8215",
+      "docs/literature/ibaq-sensitivity/reference.R": "83cba1f0643a567b2aa100148858d1b5690abd73d49a32bd78bf2ec18f265197"
+    },
+    "articles": {
+      "P230": {
+        "article": {
+          "paper_id": "P230",
+          "pmcid": "PMC11339613",
+          "doi": "10.1016/j.ajhg.2024.06.015",
+          "pmid": "39047730",
+          "retracted": false,
+          "license": "CC BY-NC-ND",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339613.1/PMC11339613.1.xml",
+          "bytes": 173078,
+          "md5": "09f2f3a63945b8dd56b6b70f064dbd91",
+          "sha256": "8427f146f11540d5c7a0fb3b75bcd1f0b3fe5026914a5bbb53f37ad78695baae",
+          "paragraphs": 60,
+          "verified": true
+        },
+        "methods_paragraphs": [
+          17,
+          19
+        ],
+        "verified_pmc_metadata": true,
+        "paragraph_sha256": {
+          "17": "326eeda6621186f83b811dc29ccd67d846400563bfb8f65e66d080428924b51c",
+          "19": "5db4b31691e065dd7b5c88ad5caec55c5946d15333959976f6e5726f788b1ddf"
+        },
+        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11339613.1/mmc2.xlsx",
+        "workbook_sha256": "cde68e462fdc9e2ee81917f55320f1c15d2c6411df3501d28ead1bfae1f38d65",
+        "analysis": "Compare MinDet settings on published iBAQ measurements. Quantiles and variance models are sensitivity settings. MaxQuant search skipped."
+      }
+    },
+    "runtime": "Python 3.14 with openpyxl, R 4.6.1 and Java 21 targeting 17",
+    "repeat_identical_files": 5,
+    "scope": "Imputation quantiles and nominal decision sensitivity on existing iBAQ values",
+    "function": {
+      "url": "https://raw.githubusercontent.com/cran/imputeLCMD/23debc0c095e85072f9d352ec7c531e17a5c70b2/R/impMinDet.R",
+      "sha256": "0def5605c82e8d432267d4a844b22f32a5ee9c955c524856ce644b61ea07681f",
+      "bytes": 805,
+      "version": "imputeLCMD CRAN mirror 23debc0c095e85072f9d352ec7c531e17a5c70b2"
+    },
+    "warnings": [
+      "Licensed MaxQuant search skipped. No original Perseus runtime used.",
+      "The paper gives neither a quantile nor the variance assumption.",
+      "Do not choose a quantile based on which comparisons pass."
+    ]
+  },
+  "verifier_sha256": "07b348e2cf9b27b079b37a06ec17c5d812a264ffcfc22db494a3068f61f2536d",
+  "matched_between_packages": true,
+  "comparisons": {
+    "alternate": {
+      "by_group": [
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 1,
+          "pooled_lost": 3,
+          "pooled_pass": 52,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 2,
+          "welch_lost": 1,
+          "welch_pass": 40
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 3,
+          "pooled_lost": 1,
+          "pooled_pass": 44,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 3,
+          "welch_lost": 2,
+          "welch_pass": 38
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 2,
+          "pooled_lost": 2,
+          "pooled_pass": 28,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 2,
+          "welch_pass": 22
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 13,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 1,
+          "pooled_lost": 3,
+          "pooled_pass": 52,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 2,
+          "welch_lost": 1,
+          "welch_pass": 40
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 2,
+          "pooled_lost": 1,
+          "pooled_pass": 43,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 2,
+          "welch_lost": 2,
+          "welch_pass": 37
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 2,
+          "pooled_lost": 1,
+          "pooled_pass": 29,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 0,
+          "welch_pass": 24
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 12,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 54,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 39
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 42,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 37
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 28,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 23
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 12,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 55,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 1,
+          "welch_pass": 39
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 43,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 2,
+          "welch_lost": 0,
+          "welch_pass": 39
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 0,
+          "pooled_lost": 1,
+          "pooled_pass": 27,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 23
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 13,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 0,
+          "welch_pass": 6
+        }
+      ],
+      "ordinary_tables_identical": 9,
+      "primary": 0.05,
+      "r_checks": [
+        {
+          "fields": "16",
+          "max_abs_error": "3.5527136788005e-15",
+          "rows": "168",
+          "table": "matrix"
+        },
+        {
+          "fields": "18",
+          "max_abs_error": "7.105427357601e-13",
+          "rows": "672",
+          "table": "contrasts"
+        },
+        {
+          "fields": "6",
+          "max_abs_error": "3.5527136788005e-15",
+          "rows": "60",
+          "table": "mindet-quantiles"
+        },
+        {
+          "fields": "20",
+          "max_abs_error": "7.105427357601e-13",
+          "rows": "2688",
+          "table": "mindet-contrasts"
+        },
+        {
+          "fields": "16",
+          "max_abs_error": "2.83106871279415e-14",
+          "rows": "672",
+          "table": "mindet-stability"
+        },
+        {
+          "fields": "11",
+          "max_abs_error": "0",
+          "rows": "16",
+          "table": "mindet-summary"
+        }
+      ],
+      "stability": {
+        "pooled": {
+          "ALWAYS": 130,
+          "CHANGES": 16,
+          "NEVER": 526
+        },
+        "welch": {
+          "ALWAYS": 98,
+          "CHANGES": 16,
+          "NEVER": 558
+        }
+      },
+      "totals": [
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 7,
+          "pooled_lost": 6,
+          "pooled_pass": 137,
+          "q": 0.0,
+          "welch_gained": 6,
+          "welch_lost": 5,
+          "welch_pass": 105
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 5,
+          "pooled_lost": 5,
+          "pooled_pass": 136,
+          "q": 0.01,
+          "welch_gained": 5,
+          "welch_lost": 3,
+          "welch_pass": 106
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 136,
+          "q": 0.05,
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 104
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 3,
+          "pooled_lost": 1,
+          "pooled_pass": 138,
+          "q": 0.1,
+          "welch_gained": 4,
+          "welch_lost": 1,
+          "welch_pass": 107
+        }
+      ],
+      "tsv_tables_identical": 11,
+      "workbook_tables_sha256": {
+        "contrasts.tsv": "3da508630b74192911c3dfbbe87de88d042ca5e2f760e4f921c497f24e9e72c8",
+        "design.tsv": "1356b4c59b37951e440859bdde5197500820be691e19da9c01db1ef8c015d4bd",
+        "excluded.tsv": "7116133f6fb4e7029fb45f28a48c6ac212bd4bd7f73e032517b4a8eddcbbd2fb",
+        "group-input.tsv": "ed25528e65badc0d5e63a813c1dd4bba549fa2782e6a2802fa82304ec6941f28",
+        "group-summary.tsv": "ce128df837e7c6f2ab0306bd2731d7b3e1c504d2a130ddd69c9f5b6289a609de",
+        "imputed.tsv": "095f72e06a3e8c5d2ee045bb07e8e8d0e0316c074749adfbf7b20b57d926ad2f",
+        "matrix.tsv": "8e0d49459fc6047c57d484d76f49fc161e87e649afcae0d33190ddd5bfea1565",
+        "mindet-contrasts.tsv": "04c575fe1cc49b822ba31e3d5118b3147c82878c22717a45923d8640f803aa19",
+        "mindet-quantiles.tsv": "e8d3247741be417cd1855e12e82377278d5704c99c6dbc80a77af5f9dce5e98b",
+        "mindet-stability.tsv": "3025f2a60a1becc915eae7d9a1ee8070bf91cac35becf5004f1d6127466897d0",
+        "mindet-summary.tsv": "629b467324ba1407ba234de4cf3ab318d55c624e38dde79caa1f4ff7b04a4c1e",
+        "p230.tsv": "2ed5bc68cd6a2c6851102a6f63e4f7c6402d0d42862f553f058a314b78fc6a4a",
+        "quantiles.tsv": "fcbc2c1824d413a610698d60bd46a240036eb892d8a56d5a56ce0d1f6cde68f6"
+      }
+    },
+    "default": {
+      "by_group": [
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 52,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 40
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 44,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 0,
+          "welch_pass": 38
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 0,
+          "pooled_lost": 1,
+          "pooled_pass": 28,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 2,
+          "welch_pass": 22
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 13,
+          "q": 0.0,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 52,
+          "q": 0.005,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 40
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 44,
+          "q": 0.005,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 0,
+          "welch_pass": 38
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 29,
+          "q": 0.005,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 1,
+          "welch_pass": 23
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 13,
+          "q": 0.005,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 52,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 40
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 43,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 37
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 29,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 24
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 12,
+          "q": 0.01,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 2,
+          "pooled_lost": 0,
+          "pooled_pass": 54,
+          "q": 0.02,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 1,
+          "welch_pass": 39
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 43,
+          "q": 0.02,
+          "reference": "WT",
+          "welch_gained": 2,
+          "welch_lost": 1,
+          "welch_pass": 38
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 30,
+          "q": 0.02,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 24
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 12,
+          "q": 0.02,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 3,
+          "pooled_lost": 1,
+          "pooled_pass": 54,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 2,
+          "welch_pass": 39
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 1,
+          "pooled_lost": 2,
+          "pooled_pass": 42,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 2,
+          "welch_lost": 2,
+          "welch_pass": 37
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 1,
+          "pooled_lost": 2,
+          "pooled_pass": 28,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 1,
+          "welch_pass": 23
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 12,
+          "q": 0.05,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 5
+        },
+        {
+          "affected": 31,
+          "contrasts": 168,
+          "group": "A110T",
+          "pooled_gained": 4,
+          "pooled_lost": 1,
+          "pooled_pass": 55,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 2,
+          "welch_lost": 3,
+          "welch_pass": 39
+        },
+        {
+          "affected": 41,
+          "contrasts": 168,
+          "group": "L266S",
+          "pooled_gained": 2,
+          "pooled_lost": 2,
+          "pooled_pass": 43,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 4,
+          "welch_lost": 2,
+          "welch_pass": 39
+        },
+        {
+          "affected": 30,
+          "contrasts": 168,
+          "group": "G267S",
+          "pooled_gained": 1,
+          "pooled_lost": 3,
+          "pooled_pass": 27,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 0,
+          "welch_lost": 1,
+          "welch_pass": 23
+        },
+        {
+          "affected": 32,
+          "contrasts": 168,
+          "group": "R359C",
+          "pooled_gained": 1,
+          "pooled_lost": 0,
+          "pooled_pass": 13,
+          "q": 0.1,
+          "reference": "WT",
+          "welch_gained": 1,
+          "welch_lost": 0,
+          "welch_pass": 6
+        }
+      ],
+      "ordinary_tables_identical": 9,
+      "primary": 0.01,
+      "r_checks": [
+        {
+          "fields": "16",
+          "max_abs_error": "3.5527136788005e-15",
+          "rows": "168",
+          "table": "matrix"
+        },
+        {
+          "fields": "18",
+          "max_abs_error": "7.105427357601e-13",
+          "rows": "672",
+          "table": "contrasts"
+        },
+        {
+          "fields": "6",
+          "max_abs_error": "3.5527136788005e-15",
+          "rows": "90",
+          "table": "mindet-quantiles"
+        },
+        {
+          "fields": "20",
+          "max_abs_error": "7.105427357601e-13",
+          "rows": "4032",
+          "table": "mindet-contrasts"
+        },
+        {
+          "fields": "16",
+          "max_abs_error": "2.83106871279415e-14",
+          "rows": "672",
+          "table": "mindet-stability"
+        },
+        {
+          "fields": "11",
+          "max_abs_error": "0",
+          "rows": "24",
+          "table": "mindet-summary"
+        }
+      ],
+      "stability": {
+        "pooled": {
+          "ALWAYS": 130,
+          "CHANGES": 16,
+          "NEVER": 526
+        },
+        "welch": {
+          "ALWAYS": 98,
+          "CHANGES": 16,
+          "NEVER": 558
+        }
+      },
+      "totals": [
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 2,
+          "pooled_lost": 1,
+          "pooled_pass": 137,
+          "q": 0.0,
+          "welch_gained": 1,
+          "welch_lost": 2,
+          "welch_pass": 105
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 2,
+          "pooled_lost": 0,
+          "pooled_pass": 138,
+          "q": 0.005,
+          "welch_gained": 1,
+          "welch_lost": 1,
+          "welch_pass": 106
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 0,
+          "pooled_lost": 0,
+          "pooled_pass": 136,
+          "q": 0.01,
+          "welch_gained": 0,
+          "welch_lost": 0,
+          "welch_pass": 106
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 3,
+          "pooled_lost": 0,
+          "pooled_pass": 139,
+          "q": 0.02,
+          "welch_gained": 2,
+          "welch_lost": 2,
+          "welch_pass": 106
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 5,
+          "pooled_lost": 5,
+          "pooled_pass": 136,
+          "q": 0.05,
+          "welch_gained": 3,
+          "welch_lost": 5,
+          "welch_pass": 104
+        },
+        {
+          "affected": 134,
+          "contrasts": 672,
+          "pooled_gained": 8,
+          "pooled_lost": 6,
+          "pooled_pass": 138,
+          "q": 0.1,
+          "welch_gained": 7,
+          "welch_lost": 6,
+          "welch_pass": 107
+        }
+      ],
+      "tsv_tables_identical": 11,
+      "workbook_tables_sha256": {
+        "contrasts.tsv": "d6539b9fa4b3c435a0bfc5db6679712fa24bb6c60e716776efb396391cd5792c",
+        "design.tsv": "1356b4c59b37951e440859bdde5197500820be691e19da9c01db1ef8c015d4bd",
+        "excluded.tsv": "7116133f6fb4e7029fb45f28a48c6ac212bd4bd7f73e032517b4a8eddcbbd2fb",
+        "group-input.tsv": "ed25528e65badc0d5e63a813c1dd4bba549fa2782e6a2802fa82304ec6941f28",
+        "group-summary.tsv": "b8df5e1ada28cc2445e9a453883eea0ac86d1c54c67acb4c4fcef3a668d40f47",
+        "imputed.tsv": "bf8aea6333ef8e13c9b6e86c15378e600bac5234a2799b25d25dc279a8338bb3",
+        "matrix.tsv": "32f2928c7f0e6e2c6c087bf36845dfd14550bd988a0d4e5366a384ab327ebd8b",
+        "mindet-contrasts.tsv": "aa860ac4500c379f11b7ba1302d16c93cf39cee3b196d023b8cdf0015f84f9c5",
+        "mindet-quantiles.tsv": "2826357e92d47fd8e5df02003b40d032f863a50911ceaac6a7adad40d55161b3",
+        "mindet-stability.tsv": "a39d50a4343844a42b64ef0b3f305e5f0b35527c80b6374b0eadaff0cbc22cce",
+        "mindet-summary.tsv": "74c271f3990565ad7871df93f01d4b14feb737a89b9ff4f3c6bde813d42c998f",
+        "p230.tsv": "2ed5bc68cd6a2c6851102a6f63e4f7c6402d0d42862f553f058a314b78fc6a4a",
+        "quantiles.tsv": "0aaf3ef3e823df3f6e7e7aa4960e8d4d2024e9c19b326c05423137bfdba74617"
+      }
+    },
+    "changed_default_grid": {
+      "any_model": 22,
+      "both_models": 10,
+      "distinct_protein_groups": 16,
+      "by_group": {
+        "A110T": 7,
+        "L266S": 7,
+        "G267S": 6,
+        "R359C": 2
+      }
+    },
+    "previous_jar_default_tables_identical": 9,
+    "default_verification": {
+      "contrasts": 672,
+      "excluded": 304,
+      "filled_pooled_pass": 136,
+      "filled_welch_pass": 106,
+      "imputed": 95,
+      "input": 472,
+      "matrix_cells": 2520,
+      "max_abs_error": {
+        "contrasts": 7.389644451905042e-13,
+        "excluded": 0.0,
+        "imputed": 4.973799150320701e-14,
+        "matrix": 5.3290705182007514e-14,
+        "quantiles": 4.973799150320701e-14
+      },
+      "observed_pooled_pass": 144,
+      "observed_welch_pass": 113,
+      "pooled_changed": 12,
+      "retained": 168,
+      "variance_changed": 30,
+      "welch_changed": 13
+    }
+  },
+  "scope": "Software validation on published measurements. Aggregate nominal decisions across prespecified settings."
+}

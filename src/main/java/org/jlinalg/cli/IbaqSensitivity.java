@@ -68,9 +68,7 @@ final class IbaqSensitivity {
         return Arrays.stream(group).filter(mask::get).toArray();
     }
 
-    static void compare(Path dir, String reference, Map<String,List<Integer>> groups,
-                        List<ProteinGroupsCli.Protein> proteins, List<BitSet> observed,
-                        Map<String,Object> manifest, List<String> warnings) throws IOException {
+    static Map<String,int[]> indices(Map<String,List<Integer>> groups, String reference) throws IOException {
         if (!groups.containsKey(reference) || groups.size()<2)
             throw new IOException("Choose --reference from a design with at least two groups");
         Map<String,int[]> indices = new LinkedHashMap<>();
@@ -78,6 +76,13 @@ final class IbaqSensitivity {
             if (entry.getValue().size()<2) throw new IOException("Supply replicates for group "+entry.getKey());
             indices.put(entry.getKey(),entry.getValue().stream().mapToInt(Integer::intValue).toArray());
         }
+        return indices;
+    }
+
+    static void compare(Path dir, String reference, Map<String,List<Integer>> groups,
+                        List<ProteinGroupsCli.Protein> proteins, List<BitSet> observed,
+                        Map<String,Object> manifest, List<String> warnings) throws IOException {
+        var indices = indices(groups,reference);
         int[] ref = indices.remove(reference);
         var header = new ArrayList<>(List.of("protein_id","group","reference","observed_group","observed_reference"));
         for (String model : MODELS)
@@ -97,7 +102,7 @@ final class IbaqSensitivity {
                     boolean[] pass = new boolean[MODELS.size()];
                     boolean degenerate = false;
                     for (int k=0; k<pass.length; k++) {
-                        var t = PerseusStatistics.two(x,k<2 ? sample : a,k<2 ? ref : b,k%2==1,0);
+                        var t = PerseusStatistics.ibaqTwo(x,k<2 ? sample : a,k<2 ? ref : b,k%2==1);
                         pass[k] = PerseusCli.ibaqPass(t);
                         if (pass[k]) passes[k]++;
                         if (t.se()==0) degenerate = true;

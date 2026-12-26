@@ -16,12 +16,14 @@ java -jar omicsmatic.jar protein-groups ibaq --input hdac3/p230.tsv --design hda
 For your own data use [the iBAQ input format](protein-groups.md). Provide untransformed intensities, unique IDs, exact sample names, at least two groups and at least two independent replicates per group. Choose one reference group. Omit `--reference` to prepare a matrix without testing. Matched or repeated measurements require a different model.
 
 - A blank, `NA` or zero indicates a missing intensity. Negative values fail validation. At least two thirds of the measurements must be observed in **each** group to retain a protein group.
-- Log2 transform the positive observations. For each sample use the first percentile of retained observed values, with R type 7 interpolation, to fill missing cells. Inspect `matrix.tsv`, `quantiles.tsv`, `imputed.tsv` and `excluded.tsv`.
+- Log2 transform the positive observations. By default each sample uses the first percentile of retained observed values, with R type 7 interpolation, to fill missing cells. Inspect `matrix.tsv`, `quantiles.tsv`, `imputed.tsv` and `excluded.tsv`.
 - Read `contrasts.tsv` by group in design order, then protein group in source order. Use the full `protein_id`, `group` and `reference` to match [Perseus comparisons](perseus.md), whose row order differs. Keep semicolon-delimited accessions together.
 - `observed_group` and `observed_reference` count original measurements in each arm. `filled_*` includes the MinDet values. `observed_*` omits missing measurements independently in each arm while retaining the same eligible protein groups.
 - For each version, `pooled` assumes equal variances and `welch` estimates separate variances. Read the difference in mean log2 intensities (group minus reference), standard error, degrees of freedom, t statistic, two-sided P value and decision. The nominal rule requires an absolute difference of at least log2(1.5) and P strictly below 0.05. Check zero standard errors separately. The shared test uses t = 0 and P = 1 in that case.
 
 **Check the sensitivity flags.** `variance_changed` compares the two tests on filled values. `pooled_changed` and `welch_changed` each compare filled with observed-only decisions for the same test. A row may have multiple flags. No multiple-testing adjustment is applied. Neither the observed-only analysis nor agreement across tests establishes a biological interaction.
+
+Compare other [MinDet quantiles](ibaq-sensitivity/mindet.md) with `--mindet-grid`. The first and fifth percentiles give the same pooled pass count here, yet ten individual decisions differ.
 
 ## Public workbook check
 
