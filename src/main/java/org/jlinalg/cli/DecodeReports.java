@@ -15,7 +15,7 @@ final class DecodeReports {
 
     private DecodeReports() {}
 
-    private static String value(Map<String,String> fields, String name) throws IOException {
+    static String value(Map<String,String> fields, String name) throws IOException {
         String text = fields.get(name);
         if (text == null || text.isBlank()) throw new IOException("Supply the missing " + name + " field");
         return text;
@@ -35,8 +35,8 @@ final class DecodeReports {
         return counts;
     }
 
-    private static Map<String,String> table(BufferedReader reader, int role, String[] manifest) throws IOException {
-        boolean multiple = role == 7;
+    static Map<String,String> table(BufferedReader reader, String role, String[] manifest) throws IOException {
+        boolean multiple = role.equals("concordance");
         String[] header = null;
         Map<String,String> selected = null;
         var types = new HashSet<String>();
@@ -48,7 +48,7 @@ final class DecodeReports {
                 throw new IOException("Supply one metrics table per file");
             if (text.startsWith("## HISTOGRAM")) histogram = true;
             if (histogram || text.startsWith("#") && !text.startsWith("#SEQ_ID\t")) continue;
-            var fields = role == 6 ? text.strip().split("\\s+") : text.split("\t", -1);
+            var fields = role.equals("read_haps") ? text.strip().split("\\s+") : text.split("\t", -1);
             if (header == null) {
                 header = fields;
                 var keys = new HashSet<>(Arrays.asList(fields));
@@ -88,7 +88,7 @@ final class DecodeReports {
         try {
             pin = AnalysisFileSupport.Pin.read(p);
             try (var reader = Files.newBufferedReader(p)) {
-                data = index == 3 ? stats(reader) : table(reader, index, row);
+                data = index == 3 ? stats(reader) : table(reader, role, row);
             }
             pin.check();
             if (!pin.sha256().equals(FollowupSupport.hash(p))) throw new IOException("Report changed during analysis");

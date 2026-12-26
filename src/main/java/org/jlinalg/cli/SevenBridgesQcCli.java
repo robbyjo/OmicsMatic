@@ -10,10 +10,19 @@ import static org.jlinalg.cli.FollowupSupport.*;
 /** R047 Supplementary Note 3, Sanger main phase and separate deCODE report review. Local decisions from measured metrics. */
 public final class SevenBridgesQcCli {
     private SevenBridgesQcCli() {}
-    private static final String INPUT =
+    static final String INPUT =
             "sample\tfreemix\tdouble_error_fraction\tcoverage_15x\tproper_pairs\tmin_length\tnrd";
     private static final String HELP = """
             seven-bridges-qc --input metrics.tsv --out NEW
+            seven-bridges-qc sanger --reports samples.tsv --out NEW
+            Use the exact tab-separated header
+            """ + SangerReports.HEADER + """
+
+
+            Use report paths relative to this TSV. selfsm must identify the same sample with RG ALL.
+            For read_haps supply one summary per sample or a dash for missing. Review all assignments.
+            Exact counts decide the double error test. Inspect contamination.tsv and WARNINGS.md.
+            Reuse metrics.tsv with nrd --metrics when all NRD values are dashes.
             seven-bridges-qc nrd --input reports.tsv --out NEW [--metrics metrics.tsv]
             The nrd mode combines bcftools 1.9 stats reports for the R047 parse_bcftools_stats task.
             Give a TSV with columns chromosome and report. Paths are relative to this TSV.
@@ -46,6 +55,8 @@ public final class SevenBridgesQcCli {
             return 0;
         }
         try {
+            if ("sanger".equals(args[0]))
+                return SangerReports.run(Arrays.copyOfRange(args,1,args.length),out,err);
             if ("decode".equals(args[0]))
                 return DecodeQc.run(Arrays.copyOfRange(args,1,args.length),out,err);
             if ("nrd".equals(args[0]))

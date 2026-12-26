@@ -1,0 +1,305 @@
+{
+  "negative_controls": {
+    "reused": {
+      "code": 2,
+      "partial_tables": false,
+      "warning": "74f6a3d75af511a7a925ad9224f647d8e1b6a37aeb0e560958d2ee69df993c36"
+    },
+    "missing_named": {
+      "code": 3,
+      "partial_tables": false,
+      "warning": "e674266a87f2da04e3ec9f82d2dc985bf0a93881873401f23692656034175e8d"
+    },
+    "duplicate_sample": {
+      "code": 2,
+      "partial_tables": false,
+      "warning": "dee4d7dfa207671184fc3e008d3c6203bfa1ce2fa75758b2a70f6b1fb58fb5d4"
+    },
+    "id_mismatch": {
+      "code": 2,
+      "partial_tables": false,
+      "warning": "d5b3f5fda12d2b825e3eb2bf44bc6739eba46ec07769291693270332fc23a9c1"
+    },
+    "premature_nrd": {
+      "code": 2,
+      "partial_tables": false,
+      "warning": "bd8b5f7be32d8a9e8c4d170599fd1ea20c6c17cbf7818daa5d57d0a744ddf4a8"
+    }
+  },
+  "method": "R047 main-phase QC from measured VerifyBamID and read_haps summaries",
+  "studies": [
+    "R047"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R047",
+      "tool_id": "seven-bridges-rheo",
+      "tool": "Seven Bridges RHEO",
+      "version": "",
+      "use_summary": "Automated processing in the main phase alongside the Seven Bridges Python client.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, main phase / supplement paragraph 2276",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    },
+    {
+      "paper_id": "R047",
+      "tool_id": "read-haps",
+      "tool": "read_haps",
+      "version": "g763b74e",
+      "use_summary": "Reassessed contamination in samples with intermediate FREEMIX values.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, main phase / supplement paragraph 2292",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    }
+  ],
+  "tests_per_package": 1226,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "d37713438e1d49648003d74b34c61b9d7341a87a457f22a3a845e5f5cb977321",
+    "public": "a5afed50abce944c7444905fe755e1b8b66e6405287bb5ada1ff3b540aac2248"
+  },
+  "reference_checks": {
+    "controls": "Public read_haps v0.3 experiment raw_100 selfSM and read_haps summaries, generated exact boundary measurements and guide example.",
+    "scripts": {
+      "tools/literature/cohort_qc/reference.py": "98c2fa5613441344c65473124c63c97f50d894c9512cfcd7fb76e385abc01ed1",
+      "tools/literature/cohort_qc/verify_sanger.py": "75e21be94291a1d7ab87f55a5d80f35cd71b6885335263d30663c946fffc917c",
+      "docs/literature/catalog-20261220/verify_seven_bridges_qc.py": "ad33f78660cd15388093f6ecaa188b0a0e6cb3a599f91cc81ccbc76d2b893d0e"
+    },
+    "articles": {
+      "R047": {
+        "article": {
+          "paper_id": "R047",
+          "pmcid": "PMC12443626",
+          "doi": "10.1038/s41586-025-09272-9",
+          "pmid": "40770095",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/PMC12443626.1.xml",
+          "bytes": 199596,
+          "md5": "48ee044ab38bae69fcfb35564f11bd1d",
+          "sha256": "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175",
+          "paragraphs": 63,
+          "verified": true
+        },
+        "methods_paragraphs": [
+          2276,
+          2278,
+          2292
+        ],
+        "supplement_sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13",
+        "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+        "verified_pmc_metadata": true,
+        "usage": "Sanger main-phase conditioning of the read_haps check on FREEMIX. Interpret the exact 1% boundary using the overview and flag it for review.",
+        "paragraph_sha256": {
+          "2276": "d8d42f733825541b0aabbddf961a2cc0d3eea70844124980d0ba76378ea586c3",
+          "2278": "8e2444097daa2e46f110b80cbb56472f61f9377422f2663e1e468fa88e7716f5",
+          "2292": "b33cfc238e820a28ce1faa6d5838d51542e8626b1393f8782d07f1a35e8d75d8"
+        }
+      }
+    },
+    "runtime": "Python 3.14 standard library and Java 21 targeting 17",
+    "repeat_identical_files": 8,
+    "scope": "Local Sanger main-phase report import with exact double-error count ratios and comparison against rational arithmetic.",
+    "warnings": [
+      "Hosted Seven Bridges and RHEO execution remain pending. No participant data used.",
+      "The public example has UNKNOWN_SM and requires manual assignment review. Other measurements are synthetic.",
+      "The main-phase overview includes 1% FREEMIX. The later description is strict. Review this boundary before interpreting results."
+    ]
+  },
+  "verifier_sha256": "75e21be94291a1d7ab87f55a5d80f35cd71b6885335263d30663c946fffc917c",
+  "matched_between_packages": true,
+  "comparisons": {
+    "checked_decisions_per_mode": 409,
+    "checked_source_hashes": 741,
+    "checked_warning_markers": 3,
+    "hosted_execution": false,
+    "identity": {
+      "FAIL": 32,
+      "MISSING": 17,
+      "NOT_REACHED": 344,
+      "PASS": 16
+    },
+    "intermediate_display_disagreements": 54,
+    "outputs": {
+      "decisions.tsv": "22f72e654946df00790d038e4ae24a270f03ea2231ca931ad37a82fb9e500bf0",
+      "metrics.tsv": "9b6b23a8537114ed0a80d2cc755db2ee790d9b59c5d0c14714779459f12086ab",
+      "sources.tsv": "077da9b017cf2bcd9aec14b78c07468b52a72e2b5cea483a9ececaf52508b922",
+      "summary.tsv": "81bfaa09cab5b352ffceadbe1738409b7eff5186375dde89e883d1ccde74470b"
+    },
+    "phase2": {
+      "FAIL": 318,
+      "HOLD": 18,
+      "PROCEED": 65,
+      "TOP_UP": 8
+    },
+    "public_digests": {
+      "haps": "eb7c3fabcf495a92ff58cfdf90211142d09147049dfbab0dbf3fe6443eecf7af",
+      "selfsm": "e025be816d6cf018e279f968d76990d69f8110a7ce980a52ed91192b8f14d90c"
+    },
+    "public_report_pairs": 1,
+    "replay_identical": true,
+    "samples": 409,
+    "status": "verified",
+    "synthetic_rows": 408
+  },
+  "metrics_regression": {
+    "duplicate_sample": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "extra_field": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "fractional_length": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "invalid_nrd": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "invalid_number": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "invalid_unused_error": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "missing_freemix": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "missing_input": {
+      "exit_code": 3,
+      "input_rows": 0,
+      "rows": 0,
+      "status": "skipped"
+    },
+    "negative_coverage": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "nonfinite_error": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "nrd_after_fail": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "nrd_after_hold": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "nrd_after_top_up": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "percent_instead_of_fraction": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "ratio_out_of_range": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "short_row": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    },
+    "threshold_grid": {
+      "decisions_sha256": "3a9db4cfae99ac9ea1537cf2677f515af5f9bdef612bf97e29eca6a7f66d7c23",
+      "exit_code": 0,
+      "identity": {
+        "FAIL": 324,
+        "MISSING": 109,
+        "NOT_REACHED": 3495,
+        "PASS": 217
+      },
+      "input_rows": 4145,
+      "phase2": {
+        "FAIL": 3393,
+        "HOLD": 30,
+        "PROCEED": 650,
+        "TOP_UP": 72
+      },
+      "rows": 4145,
+      "status": "completed"
+    },
+    "wrong_header": {
+      "exit_code": 2,
+      "input_rows": 1,
+      "rows": 0,
+      "status": "failed"
+    },
+    "zero_denominator": {
+      "exit_code": 2,
+      "input_rows": 2,
+      "rows": 0,
+      "status": "failed"
+    }
+  },
+  "guide_example": [
+    {
+      "sample": "A",
+      "contamination": "PASS",
+      "coverage": "PASS",
+      "pairs": "PASS",
+      "length": "PASS",
+      "phase2": "PROCEED",
+      "identity": "MISSING"
+    },
+    {
+      "sample": "B",
+      "contamination": "FAIL",
+      "coverage": "PASS",
+      "pairs": "PASS",
+      "length": "PASS",
+      "phase2": "FAIL",
+      "identity": "NOT_REACHED"
+    },
+    {
+      "sample": "C",
+      "contamination": "MISSING",
+      "coverage": "PASS",
+      "pairs": "PASS",
+      "length": "PASS",
+      "phase2": "HOLD",
+      "identity": "NOT_REACHED"
+    }
+  ],
+  "scope": "Software verification only. Rounding disagreements refer to the contamination check in selected controls, not a cohort frequency estimate."
+}

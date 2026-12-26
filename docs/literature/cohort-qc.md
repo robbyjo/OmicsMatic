@@ -4,6 +4,8 @@
 
 The [Nature study, R047](https://doi.org/10.1038/s41586-025-09272-9) gives separate protocols in [Supplementary Note 3, Table S23 and Figure S14](https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx). These Java commands read existing summaries locally. They do not call a hosted service. The catalog keeps both Seven Bridges services pending. Keep the inputs, outputs and manifests private.
 
+[Import Sanger QC reports](sevenbridges-rheo/sanger.md) directly with `seven-bridges-qc sanger --reports samples.tsv --out NEW`. Check exact read_haps counts near the 0.2% cutoff.
+
 ## Choose the applicable rule
 
 | Measurement | deCODE, Figure S14 | Sanger, main phase |
