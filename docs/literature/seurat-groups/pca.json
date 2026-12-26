@@ -1,0 +1,373 @@
+{
+  "scope": "Forward variance-weighted principal components from scaled cell matrices. The integrated assay is shared with R for the scaling and PCA comparison. R053 uses this workflow order. No claim about original feature selection, rank, software defaults or study replication.",
+  "paper": {
+    "article_sha256": "bb8e92c8f105e151fcfd89b13ade7fc5a6184439d75a17a10fd8803874ccf9d3",
+    "paragraph": 19,
+    "paragraph_sha256": "53f00f4c54fd724ffcf39e5c423841749ce23465dcedc232a7dc4041b5e9092a",
+    "uses": [
+      {
+        "paper_id": "R053",
+        "tool_id": "seurat",
+        "tool": "Seurat",
+        "version": "5.1.0",
+        "use_summary": "Filtered cells from 15 carotid plaques, normalized and scaled expression, selected features and integrated samples with anchors. Used principal components for clustering and markers for annotation.",
+        "evidence_kind": "article",
+        "evidence_section": "Single-cell expression / body paragraph 19",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/PMC12256824.1.xml"
+      },
+      {
+        "paper_id": "R053",
+        "tool_id": "umap",
+        "tool": "UMAP",
+        "version": "",
+        "use_summary": "Visualized integrated single-cell expression profiles from the 15 carotid plaque samples in two dimensions. The authors did not identify a separate UMAP release.",
+        "evidence_kind": "supplementary methods",
+        "evidence_section": "Figure S3 / supplement page 4",
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12256824.1/mmc1.pdf#page=4"
+      }
+    ],
+    "study_reported_order": "PCA by sample, integration with anchors, additional PCA and UMAP.",
+    "unknown": [
+      "assay used after integration",
+      "component selection",
+      "solver settings",
+      "UMAP backend and settings"
+    ],
+    "both_tools": [
+      "P008",
+      "P010",
+      "P018",
+      "P031",
+      "P040",
+      "P049",
+      "P051",
+      "P082",
+      "P085",
+      "P093",
+      "P094",
+      "P096",
+      "P117",
+      "P165",
+      "P166",
+      "P182",
+      "P187",
+      "P213",
+      "P228",
+      "R014",
+      "R016",
+      "R021",
+      "R025",
+      "R040",
+      "R046",
+      "R053"
+    ],
+    "seurat_papers": 46,
+    "umap_papers": 47
+  },
+  "runtime": {
+    "source": "https://raw.githubusercontent.com/satijalab/seurat/v5.1.0/R/dimensional_reduction.R",
+    "source_sha256": "a4e8bd392a3d97cf239871bed2b4b7f3af16e01453f0a34faf7461715a1d6049",
+    "source_functions": [
+      "RunPCA.default",
+      "PrepDR"
+    ],
+    "source_version": "5.1.0",
+    "execution_namespace": "Seurat 5.6.0",
+    "SeuratObject": "5.4.0",
+    "irlba": "2.4.1",
+    "R": "4.6.1",
+    "java": "openjdk 21.0.4 2024-07-16 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)",
+    "notes": [
+      "The original 5.1.0 feature-selection call stopped because SeuratObject 5.4 no longer accepts slot. The harness supplies the same layer through the renamed argument. Neither PCA nor feature selection was modified.",
+      "SeuratObject was built with R 4.6.0. The tests used R 4.6.1. This was not a complete historical package installation.",
+      "PrepDR reported the deliberately absent and constant features. Corresponding Java exclusions and duplicate handling were verified."
+    ]
+  },
+  "controls": {
+    "scale": {
+      "n": 19200,
+      "max_absolute_error": 5.329070518200751e-15
+    },
+    "fits": {
+      "clipped-exact-dims": {
+        "scores.tsv": {
+          "n": 480,
+          "max_absolute_error": 1.4175327578413999e-12
+        },
+        "loadings.tsv": {
+          "n": 120,
+          "max_absolute_error": 1.4913764667667806e-13
+        },
+        "centers.tsv": {
+          "n": 48,
+          "max_absolute_error": 1.3877787807814457e-16
+        },
+        "variance.tsv": {
+          "n": 15,
+          "max_absolute_error": 3.019806626980426e-14
+        }
+      },
+      "clipped-exact-components": {
+        "scores.tsv": {
+          "n": 288,
+          "max_absolute_error": 1.4175327578413999e-12
+        },
+        "loadings.tsv": {
+          "n": 72,
+          "max_absolute_error": 1.38222766565832e-13
+        },
+        "centers.tsv": {
+          "n": 48,
+          "max_absolute_error": 1.3877787807814457e-16
+        },
+        "variance.tsv": {
+          "n": 9,
+          "max_absolute_error": 3.019806626980426e-14
+        }
+      },
+      "clipped-uncentered-dims": {
+        "scores.tsv": {
+          "n": 480,
+          "max_absolute_error": 1.4410694859634532e-13
+        },
+        "loadings.tsv": {
+          "n": 120,
+          "max_absolute_error": 4.3798298321462426e-14
+        },
+        "centers.tsv": {
+          "n": 48,
+          "max_absolute_error": 1.3877787807814457e-16
+        },
+        "variance.tsv": {
+          "n": 15,
+          "max_absolute_error": 3.019806626980426e-14
+        }
+      },
+      "clipped-uncentered-components": {
+        "scores.tsv": {
+          "n": 288,
+          "max_absolute_error": 1.4410694859634532e-13
+        },
+        "loadings.tsv": {
+          "n": 72,
+          "max_absolute_error": 4.3798298321462426e-14
+        },
+        "centers.tsv": {
+          "n": 48,
+          "max_absolute_error": 1.3877787807814457e-16
+        },
+        "variance.tsv": {
+          "n": 9,
+          "max_absolute_error": 3.019806626980426e-14
+        }
+      },
+      "pbmc-exact-dims": {
+        "scores.tsv": {
+          "n": 400,
+          "max_absolute_error": 1.0103029524088925e-13
+        },
+        "loadings.tsv": {
+          "n": 100,
+          "max_absolute_error": 9.18709552877317e-15
+        },
+        "centers.tsv": {
+          "n": 40,
+          "max_absolute_error": 1.3371248552829232e-15
+        },
+        "variance.tsv": {
+          "n": 15,
+          "max_absolute_error": 4.6629367034256575e-15
+        }
+      },
+      "pbmc-exact-components": {
+        "scores.tsv": {
+          "n": 240,
+          "max_absolute_error": 7.061018436615996e-14
+        },
+        "loadings.tsv": {
+          "n": 60,
+          "max_absolute_error": 9.18709552877317e-15
+        },
+        "centers.tsv": {
+          "n": 40,
+          "max_absolute_error": 1.3371248552829232e-15
+        },
+        "variance.tsv": {
+          "n": 9,
+          "max_absolute_error": 3.552713678800501e-15
+        }
+      },
+      "pbmc-uncentered-dims": {
+        "scores.tsv": {
+          "n": 400,
+          "max_absolute_error": 1.6331380692236053e-13
+        },
+        "loadings.tsv": {
+          "n": 100,
+          "max_absolute_error": 1.0599854327608682e-13
+        },
+        "centers.tsv": {
+          "n": 40,
+          "max_absolute_error": 1.3371248552829232e-15
+        },
+        "variance.tsv": {
+          "n": 15,
+          "max_absolute_error": 4.6629367034256575e-15
+        }
+      },
+      "pbmc-uncentered-components": {
+        "scores.tsv": {
+          "n": 240,
+          "max_absolute_error": 1.6331380692236053e-13
+        },
+        "loadings.tsv": {
+          "n": 60,
+          "max_absolute_error": 1.0599854327608682e-13
+        },
+        "centers.tsv": {
+          "n": 40,
+          "max_absolute_error": 1.3371248552829232e-15
+        },
+        "variance.tsv": {
+          "n": 9,
+          "max_absolute_error": 3.552713678800501e-15
+        }
+      },
+      "joint-exact-dims": {
+        "scores.tsv": {
+          "n": 3000,
+          "max_absolute_error": 4.440892098500626e-14
+        },
+        "loadings.tsv": {
+          "n": 160,
+          "max_absolute_error": 3.219646771412954e-15
+        },
+        "centers.tsv": {
+          "n": 64,
+          "max_absolute_error": 3.225140062420377e-17
+        },
+        "variance.tsv": {
+          "n": 15,
+          "max_absolute_error": 4.618527782440651e-14
+        }
+      },
+      "joint-exact-components": {
+        "scores.tsv": {
+          "n": 1800,
+          "max_absolute_error": 4.1522341120980855e-14
+        },
+        "loadings.tsv": {
+          "n": 96,
+          "max_absolute_error": 3.219646771412954e-15
+        },
+        "centers.tsv": {
+          "n": 64,
+          "max_absolute_error": 3.225140062420377e-17
+        },
+        "variance.tsv": {
+          "n": 9,
+          "max_absolute_error": 4.618527782440651e-14
+        }
+      },
+      "joint-uncentered-dims": {
+        "scores.tsv": {
+          "n": 3000,
+          "max_absolute_error": 1.687538997430238e-14
+        },
+        "loadings.tsv": {
+          "n": 160,
+          "max_absolute_error": 1.970645868709653e-15
+        },
+        "centers.tsv": {
+          "n": 64,
+          "max_absolute_error": 3.225140062420377e-17
+        },
+        "variance.tsv": {
+          "n": 15,
+          "max_absolute_error": 4.618527782440651e-14
+        }
+      },
+      "joint-uncentered-components": {
+        "scores.tsv": {
+          "n": 1800,
+          "max_absolute_error": 1.509903313490213e-14
+        },
+        "loadings.tsv": {
+          "n": 96,
+          "max_absolute_error": 1.970645868709653e-15
+        },
+        "centers.tsv": {
+          "n": 64,
+          "max_absolute_error": 3.225140062420377e-17
+        },
+        "variance.tsv": {
+          "n": 9,
+          "max_absolute_error": 4.618527782440651e-14
+        }
+      }
+    },
+    "integration": {
+      "batches": 15,
+      "cells": 600,
+      "features": 32,
+      "steps": 14,
+      "graph_rows": 9921,
+      "layout_replayed": true
+    }
+  },
+  "controls_identical_in_both_builds": true,
+  "comparison": "The signs of the scores and loadings were aligned together. Both modes include PCs 1 through 5 and a second comparison in the order 5,1,3. PBMC is the SeuratObject 80-cell software example. Clipped data and all 15 batches were generated. The uncentered comparison uses IRLBA with a tighter convergence tolerance and a separate spectrum check against R SVD. Graph replay tests Java UMAP only.",
+  "pca_values_per_jar": 14384,
+  "maximum_pca_error": 1.4175327578413999e-12,
+  "whole_study_replayed": false,
+  "example": {
+    "synthetic": true,
+    "files": {
+      "integrated.tsv": "c38fa309a1b69e447ce79a3ca78b42210c89866d131bd2439d65658afa4942fd",
+      "features.tsv": "fc0d9dbaae9174041404e7950432df6deec24bd3d651e842c8c7e89b990d8f47",
+      "expected/scaled.tsv": "6bfe1aae66d591988a6ee917cae5a2717237882fa51a9b371eee7e6d58648119",
+      "expected/scores.tsv": "499dc76378d67f9bc0b54c9963f24e0f430c788d228df09fde8949c5bdd0abfe",
+      "expected/loadings.tsv": "7cd1fa818f1e63faadcc23bbb502d4d91cb6dfa122bc1c9e17518d57bebe7b5d",
+      "expected/variance.tsv": "10e759fd714cc24c8af94b9eddb331822d66e06a22000272342674472e2e00ba",
+      "expected/centers.tsv": "f3dbe75e3cfc65f50d068fe18b1ea8cebb3ceeb62a57b4cdc2654f4ceb73f80b",
+      "expected/results.tsv": "6fb0d6f7437356529f61a04c5b13160c1057bf0bcc69fa32fb563289814b2e25",
+      "expected/graph.tsv": "1110644a09bdf96205701f7bfb16ead5fe7de4e059486bdb0171be49f49d6336"
+    },
+    "commands": [
+      "seurat-groups scale --expression example/integrated.tsv --normalize none --out scaled",
+      "seurat-groups pca --scaled scaled/scaled.tsv --features example/features.tsv --dims 5 --method exact --out pca",
+      "cell-embed --method umap --engine java --matrix pca/scores.tsv --metric cosine --neighbors 30 --min-dist 0.3 --epochs 100 --init random --seed 42 --out layout"
+    ]
+  },
+  "java_per_build": 1403,
+  "initial_passes": 1398,
+  "initially_unconfigured": 5,
+  "optional_suite_passes": 9,
+  "remaining_skips_per_build": 0,
+  "python_per_checkout": 120,
+  "local_source_hashes": {
+    "src/main/java/org/jlinalg/cli/SeuratGroupsCli.java": "ee35c8fd0f54bcb988e716aeab4c367e0fd09fbd7b4f4326d6540f921482dd7a",
+    "src/main/java/org/jlinalg/cli/SeuratPcaCli.java": "2249abe97745482565b1b7dc69a4ae7da14bbf072271122ae54963e970f7c336",
+    "src/main/java/org/jlinalg/singlecell/SeuratPca.java": "cf9996e5b52b7ef36a80ce564440ba800a97fda5ca220dc4a42ff21da5fb217d",
+    "src/test/java/org/jlinalg/cli/SeuratPcaCliTest.java": "5bc3edb6d05e19354cf4514e83ee7da89a66772cf5d32f43457c461ba6fb11b1",
+    "src/test/java/org/jlinalg/singlecell/SeuratPcaTest.java": "9f94e88e3159e965413d38e558ef22412272bb4bc475a8ef4d0104907f885e4b",
+    "tools/literature/seurat_pca/reference.R": "f41ba98553fa40b16bd71fdd041e21f7f9e9d2efaee89e6e755672d48e10325b",
+    "tools/literature/seurat_pca/check.py": "2c1805f065e820b75d5c2243a247449da69ab86cf9a22180a92744b5eee93d89",
+    "docs/literature/umap-native-papers.tsv": "4acd7ac280f040eeab0534f0fdcb21f0b157f6d7cbdf5b2bc85fd4f0385df588",
+    "src/main/java/org/jlinalg/cli/SeuratTransfer.java": "3d61af8b793ba169b116705eaaf3e9c527cda693c70ccc8ff5ed2061ed8e9d75",
+    "src/main/java/org/jlinalg/singlecell/SeuratIntegration.java": "b9a64ccfaf6d03ea3bd5522a68499f49fe06a56702cdb1eae405cb5a88dd6169"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "methods.tsv": "cc0a4f74a8f31fb935f15e05cd27eca35c2dd9e6a99148fdf857669538b56c95",
+    "observations.tsv": "c1cfa478d56dafad0fb9a6f0b6df1eea272e1f3aeb1bf6821461a1e45a452adf",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "7840768ccc3c9c9c770bf93726d2dcabc469cae1fa43615ae8ee339723fd366d",
+    "summary.tsv": "4c87021731b08bd5b921126eaff00fc8336190debffd1d700d05508fb73233da",
+    "tools.tsv": "3f382278e0959addb8e26a05c043de2caf872ce649a5f53ecc9a2effa0ff4258"
+  },
+  "jars": {
+    "public": "a915d32b511340bcf438f860439b0bf4edb7ef45174fe4a70c7e43e75d3166fa",
+    "cumulative": "53db9a0e814416e0fef7d91f6df00c950a011b7bb99de7deead824dc5d4544bf"
+  }
+}

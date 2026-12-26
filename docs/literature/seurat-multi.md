@@ -1,5 +1,7 @@
 # Integrate multiple Seurat datasets with RPCA or SCT CCA
 
+[Run PCA after integration](seurat-groups/pca.md) for a joint cell embedding. For LogNormalize, scale integrated.tsv first. For SCT, use scale-data.tsv. The per-merge coordinates serve a different purpose.
+
 Use `seurat-groups integrate-many` to combine two or more normalized single-cell datasets. For signed residuals or one fixed reference, see [SCT integration](#integrate-prepared-sct-residuals). The examples in this first section use LogNormalize and a recursive merge tree. The Java implementation finds reciprocal PCA anchors across **all pairs**, chooses a merge tree, then recomputes the weighting space at each merge. The output keeps cells in the original manifest order and corrects every gene column, including genes omitted from PCA. For a fixed reference with a separate query weighting space, use [pairwise integration](seurat-integration.md).
 
 **Before running**, check that all matrices represent the same genes and LogNormalize layer. Keep the original counts for count models. Mixing batches can also remove biological differences. Check known markers and cell populations before using the integrated layer.

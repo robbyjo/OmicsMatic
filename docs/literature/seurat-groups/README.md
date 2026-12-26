@@ -1,5 +1,7 @@
 # Seurat group summaries in Java
 
+[Calculate variance-weighted PCA scores](pca.md) from scaled expression or integrated SCT residuals. Pass the selected columns directly to Java UMAP.
+
 [Check raw counts and filter cells](qc.md) per sample. Compare ERCC handling before selecting variable features.
 
 [Choose variable genes and integration features](features.md) from sparse RNA counts or supplied per-dataset ranks.

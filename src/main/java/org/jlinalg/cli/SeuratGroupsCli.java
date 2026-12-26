@@ -19,6 +19,12 @@ final class SeuratGroupsCli {
               for sorted Matrix Market with headerless feature and barcode files. Relative to LIST.tsv.
               Review WARNINGS.md, cell-qc.tsv and sample-qc.tsv. Each retained.tsv entry has raw counts.
               See docs/literature/seurat-groups/qc.md for the ERCC- sensitivity and study limitations.
+            seurat-groups pca --scaled CELLS.tsv (--dims N | --components 1,2,4) --out NEW
+              [--features PANEL.tsv] [--method exact|uncentered] for variance-weighted cell scores.
+              Use scaled.tsv or SCT scale-data.tsv with cell followed by feature columns.
+              Exact recenters the scaled layer. Uncentered uses full SVD on the supplied values.
+              Pass scores.tsv to cell-embed --method umap --engine java --matrix.
+              Review features.tsv, variance.tsv and docs/literature/seurat-groups/pca.md.
             seurat-groups scale (--expression CELLS.tsv | --matrix X.mtx --genes GENES --cells CELLS) --out NEW
               [--features GENE_LIST.tsv] [--normalize none|log] [--scale-factor 10000] [--feature-type TYPE]
               [--metadata META.tsv --regress S.Score,G2M.Score,batch --factors batch] [--split-by group]
@@ -112,6 +118,7 @@ final class SeuratGroupsCli {
             if (op.equals("vst") || op.equals("integration-features"))
                 return SeuratFeatures.run(op, Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("qc")) return SeuratQc.run(Arrays.copyOfRange(args, 1, args.length), out, err);
+            if (op.equals("pca")) return SeuratPcaCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("scale")) return SeuratScaleCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("integrate-many")) return SeuratMultiCli.run(Arrays.copyOfRange(args, 1, args.length), out, err);
             if (op.equals("integrate")) return SeuratIntegrate.run(Arrays.copyOfRange(args, 1, args.length), out, err);
@@ -127,7 +134,7 @@ final class SeuratGroupsCli {
                 }
                 case "dotplot" -> allowed.addAll(List.of("scale", "col-min", "col-max",
                         "dot-min", "dot-scale", "scale-by", "scale-min", "scale-max"));
-                default -> throw new IllegalArgumentException("Choose qc, scale, vst, vst-batch, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
+                default -> throw new IllegalArgumentException("Choose qc, scale, pca, vst, vst-batch, integration-features, aggregate, average, dotplot, heatmap, wnn, transfer, integrate or integrate-many");
             }
             var options = FollowupSupport.options(Arrays.copyOfRange(args, 1, args.length), allowed);
             return VariantScoreAnalysis.execute("seurat-groups", op, options, out, err, (dir, manifest, warnings) -> {
