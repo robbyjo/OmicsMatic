@@ -12,8 +12,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 PREFIX = "https://github.com/robbyjo/OmicsMatic/blob/main/"
-CURRENT = "20261225-r16"
-EDITIONS = [CURRENT, "20261225-r15", "20261225-r14", "20261225-r13", "20261225-r12", "20261225-r11", "20261225-r10", "20261225-r9", "20261225-r8", "20261225-r7", "20261225-r6", "20261225-r5", "20261225-r4", "20261225-r3", "20261225-r2", "20261225", "20261224-r2", "20261224", "20261223", "20261221", "20261220", "20261215"]
+CURRENT = "20261226"
+EDITIONS = [CURRENT, "20261225-r16", "20261225-r15", "20261225-r14", "20261225-r13", "20261225-r12", "20261225-r11", "20261225-r10", "20261225-r9", "20261225-r8", "20261225-r7", "20261225-r6", "20261225-r5", "20261225-r4", "20261225-r3", "20261225-r2", "20261225", "20261224-r2", "20261224", "20261223", "20261221", "20261220", "20261215"]
 # Expected primary ID, command and matching Java test source, independent of the JAR.
 ROUTES = {
     "cojo": ("gcta", "gcta-tools", "GctaCojoCliTest"),
@@ -104,7 +104,9 @@ def main():
             labels = {r["tool_id"]: r for r in table(base / "implementation-status.tsv")}
             check(set(ROUTES) == {s for s, r in labels.items() if r["project_status"] == "validated-family-alias"},
                   "Update route coverage for the current catalog")
-            check(len(table(folder / "skipped.tsv")) == 20, "Changed skip coverage")
+            skipped = table(folder / "skipped.tsv")
+            check(len(skipped) == 19 and all(r["tool_id"] != "review-rerio" for r in skipped),
+                  "Changed skip coverage")
             check(len(links) == 85 and len({r["paper_id"] for r in links}) == 54, "Changed link coverage")
             for row in links:
                 key, parent = row["tool_id"], row["family_id"]
@@ -128,7 +130,7 @@ def main():
         report["families"][parent] = {"aliases": group, "papers": len({r["paper_id"] for r in wanted}),
                                       "observations": len(wanted)}
     check(digest(jar) == original, "JAR changed")
-    report.update(status="PASS", alias_observations=85, alias_papers=54, skipped_labels=20,
+    report.update(status="PASS", alias_observations=85, alias_papers=54, skipped_labels=len(skipped),
                   filter_searches=len(ROUTES)+len(report["families"]))
     with args.out.open("x", encoding="utf8", newline="\n") as f:
         json.dump(report, f, indent=2, sort_keys=True)

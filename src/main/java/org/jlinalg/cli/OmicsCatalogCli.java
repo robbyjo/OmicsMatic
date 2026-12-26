@@ -17,7 +17,7 @@ final class OmicsCatalogCli {
             + "Never pass script-01b.txt to PLINK. See docs/literature/adc-duplicates.md. ";
 
     private OmicsCatalogCli() {}
-    private static final List<String> SNAPSHOTS = List.of("20261225-r16","20261225-r15","20261225-r14","20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
+    private static final List<String> SNAPSHOTS = List.of("20261226","20261225-r16","20261225-r15","20261225-r14","20261225-r13","20261225-r12","20261225-r11","20261225-r10","20261225-r9","20261225-r8","20261225-r7","20261225-r6","20261225-r5","20261225-r4","20261225-r3","20261225-r2","20261225","20261224-r2","20261224","20261223","20261221","20261220","20261215");
     private static final String DEFAULT_SNAPSHOT = SNAPSHOTS.get(0);
     private static final String HELP = """
             omics-catalog search --out NEW [--paper ID] [--tool NAME] [--id TOOL_ID]
@@ -30,8 +30,8 @@ final class OmicsCatalogCli {
                 label and its related labels. See families.tsv for commands and scope limits.
                 Combine with --id for an exact label. See docs/literature/catalog-families.md.
               --method selects an exact reviewed method or alias such as OncodriveFML or susie.
-                Only the bundled 20261225-r16 has the reviewed method index. See methods.tsv
-                for paper evidence, supported commands and limits. The review is partial.
+                Bundled snapshots %s share the reviewed method index.
+                See methods.tsv for paper evidence, supported commands and limits. The review is partial.
                 All other filters (including version) apply to the parent observation.
               --search finds a phrase in a title, author, tool name, ID, use description or
                 reviewed method name or alias. A matching observation is counted once.
@@ -49,7 +49,7 @@ final class OmicsCatalogCli {
               See tools.tsv for next steps and observations.tsv for separate version evidence.
               No software installation, runtime detection or study analysis is performed.
               SKIP3 missing catalog file. FAIL2 invalid catalog or option. See WARNINGS.md.
-            """.formatted(String.join(", ",SNAPSHOTS),DEFAULT_SNAPSHOT);
+            """.formatted(String.join(" and ",OmicsCatalogMethods.SNAPSHOTS),String.join(", ",SNAPSHOTS),DEFAULT_SNAPSHOT);
     private static final String PAPER = "paper_id first_publication_date journal title authors doi pmid pmcid article_url";
     private static final String TOOL = "tool_id tool project_status papers observations source_publication public_source_url";
     private static final String USE = "paper_id tool_id tool version use_summary evidence_kind evidence_section source_url";
@@ -80,7 +80,8 @@ final class OmicsCatalogCli {
             }
             if (opts.containsKey("method"))
                 require(OmicsCatalogMethods.available(opts.get("catalog"), opts.getOrDefault("snapshot",DEFAULT_SNAPSHOT)),
-                        "--method requires the bundled " + OmicsCatalogMethods.SNAPSHOT + " index. Omit --catalog and select that snapshot");
+                        "--method requires a bundled method index. Omit --catalog and select --snapshot "
+                                + String.join(" or ",OmicsCatalogMethods.SNAPSHOTS));
             return VariantScoreAnalysis.execute("omics-catalog","search",opts,out,err,
                     (dir,m,w) -> search(opts,dir,m,w,out));
         } catch (IllegalArgumentException e) {
@@ -444,7 +445,12 @@ final class OmicsCatalogCli {
             case "review-dorado" -> "Use dorado 6ma --input reads.pod5 --fasta genome.fa --models DIR --executable PATH --out NEW. "
                     + "Supply Dorado 0.7.2, SUP v5.0.0 and 6mA v1 for the R10.4.1 batch. "
                     + "Check the model choice in docs/literature/catalog-20261220/README.md. Sort and index before Modkit.";
-            case "review-rerio" -> "Skip Guppy modified-base calling without a licensed Guppy 6.5.7 runtime and Rerio "
+            case "review-rerio" -> "native-subset-validated".equals(t.get("project_status"))
+                    ? "P110 model only. Use rerio --archive FILE | --download true | --installed DIR "
+                    + "--research-use true [--verify-only true] --out NEW for res_dna_r941_min_modbases-all-context_v001. "
+                    + "Guppy execution remains skipped. Base calling requires an authorized Guppy 6.5.7 runtime. "
+                    + "Dorado covers a different R10.4.1 batch. See docs/literature/rerio.md."
+                    : "Skip Guppy modified-base calling without a licensed Guppy 6.5.7 runtime and Rerio "
                     + "res_dna_r941_min_modbases-all-context_v001. Dorado covers a different R10.4.1 batch.";
             case "review-ccs" -> "Use ccs audit --input movie.hifi_reads.bam --edition 7.0.0 --out NEW for R032 "
                     + "Revio output. Generation requires the instrument. Standalone ccs generate uses 6.4.0 for Sequel II only. "

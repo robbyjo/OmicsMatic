@@ -17,7 +17,7 @@ else:
 
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
-EDITION = DOCS / "catalog-20261225-r16"
+EDITION = DOCS / "catalog-20261226"
 
 
 def records(name):
@@ -29,7 +29,8 @@ class CatalogHandoverTest(unittest.TestCase):
     def test_offline_actions_skip_exclusions_and_preserve_versions(self):
         with patch.object(checks.urllib.request, "urlopen", side_effect=AssertionError("Unexpected network")):
             rows = {row[0]: row for row in checks.pending()}
-        self.assertEqual(17, len(rows))
+        self.assertEqual(16, len(rows))
+        self.assertNotIn("review-rerio", rows)
         self.assertNotIn("cellranger", rows)
         self.assertIn("EditCo", rows["ice-analysis"][-1])
         self.assertIn("v0.3.2", rows["review-longread-umi"][-1])
@@ -69,7 +70,9 @@ class CatalogHandoverTest(unittest.TestCase):
 
     def test_skipped_operations_and_studies(self):
         text = (DOCS / "toolbox-handover.md").read_text(encoding="utf-8")
-        section = text.split("## Skipped analyses for 25 December 2026\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("](rerio.md)", text)
+        self.assertIn("Guppy 6.5.7 execution remains skipped", text)
+        section = text.split("## Skipped analyses for 26 December 2026\n", 1)[1].split("\n## ", 1)[0]
         groups = {
             "Missing implementations": "missing",
             "Operations awaiting review": "needs-project-review",

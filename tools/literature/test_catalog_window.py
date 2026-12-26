@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Check the December 21, 23, 24 and 25 editions without downloading any literature."""
+"""Check the December 21, 23, 24, 25 and 26 editions without downloading any literature."""
 import csv
 import io
 import json
@@ -10,6 +10,50 @@ import zipfile
 
 from roll_catalog import P155_MODELS, P155_OUTCOMES, verify_p155_calls, verify_p130_script
 from roll_catalog import ROOT, P032_CALLS, P032_SCRIPTS, build, digest, edition_id, verify_article_anchors, verify_p032_scripts
+
+
+class December26Test(unittest.TestCase):
+    def setUp(self):
+        self.folder = ROOT / "catalog-20261226"
+        self.review = json.loads((self.folder / "review.json").read_bytes())
+        self.previous = ROOT / "catalog-20261225-r16"
+
+    def test_only_rerio_model_status_changes(self):
+        self.assertEqual("20261226", edition_id(self.review))
+        self.assertEqual("20261225-r16", self.review["previous"])
+        unchanged = ("papers.tsv", "tool-uses.tsv", "version-evidence.tsv")
+        before = "../public-source-backlog-20261225-r16.tsv"
+        self.assertEqual({*unchanged, "implementation-status.tsv", before}, set(self.review["baseline"]))
+        for name, sha in self.review["baseline"].items():
+            self.assertEqual(sha, digest((self.previous / name).read_bytes()), name)
+        current = build(self.previous, self.review)
+        for name, data in current.items():
+            self.assertEqual((self.folder / name).read_bytes(), data, name)
+        for name in unchanged:
+            self.assertEqual((self.previous / name).read_bytes(), current[name], name)
+        self.assertEqual((self.previous / before).read_bytes(), current["../public-source-backlog-20261226.tsv"])
+
+        def labels(data):
+            return {r["tool_id"]: r for r in csv.DictReader(io.StringIO(data.decode()), delimiter="\t")}
+
+        old = labels((self.previous / "implementation-status.tsv").read_bytes())
+        new = labels(current["implementation-status.tsv"])
+        self.assertEqual(1066, len(new))
+        self.assertEqual("needs-project-review", old["review-rerio"]["project_status"])
+        self.assertEqual("existing-adapter", old["guppy"]["project_status"])
+        expected = dict(old["review-rerio"], project_status="native-subset-validated",
+                        source_publication="published", public_source_url="https://github.com/robbyjo/OmicsMatic/"
+                        "blob/main/src/main/java/org/jlinalg/cli/RerioModel.java")
+        self.assertEqual({**old, "review-rerio": expected}, new)
+        self.assertEqual(548, sum(x["project_status"] == "native-subset-validated" for x in new.values()))
+
+    def test_reject_broader_or_unrelated_qualification(self):
+        item, = self.review["qualified_tools"]
+        for change in ({"scope": "Guppy execution"}, {"tool_id": "guppy"},
+                       {"project_status": "upstream-adapter-validated"},
+                       {"implementation_source": "src/main/java/org/jlinalg/cli/Other.java"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                build(self.previous, dict(self.review, qualified_tools=[{**item, **change}]))
 
 
 class December25RevisionSixteenTest(unittest.TestCase):

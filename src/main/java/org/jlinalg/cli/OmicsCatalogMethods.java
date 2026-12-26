@@ -6,7 +6,8 @@ import org.apache.commons.csv.CSVRecord;
 
 /** Named methods within a particular paper observation. These are not extra software labels. */
 final class OmicsCatalogMethods {
-    static final String SNAPSHOT = "20261225-r16";
+    private static final String RESOURCE_SNAPSHOT = "20261225-r16";
+    static final List<String> SNAPSHOTS = List.of("20261226", RESOURCE_SNAPSHOT);
     static final String COLUMNS = "observation_row paper_id tool_id method aliases kind reported_version"
             + " use_in_paper command limits guide xml_url body_paragraph paragraph_sha256";
     private static final String PAPERS = "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52";
@@ -15,15 +16,17 @@ final class OmicsCatalogMethods {
     private OmicsCatalogMethods() {}
 
     static boolean available(String source, String snapshot) {
-        return source == null && SNAPSHOT.equals(snapshot);
+        return source == null && SNAPSHOTS.contains(snapshot);
     }
 
     static Map<Integer,List<CSVRecord>> load(String source, String snapshot, Map<String,CSVRecord> papers,
                                               List<CSVRecord> uses, Map<String,Object> manifest) throws Exception {
         if (!available(source,snapshot)) return Map.of();
         if (!PAPERS.equals(manifest.get("papers_tsv_sha256")) || !USES.equals(manifest.get("tool-uses_tsv_sha256")))
-            throw new IllegalArgumentException("The packaged method index requires the original " + SNAPSHOT + " paper and observation tables");
-        var rows = OmicsCatalogCli.read(null,snapshot,"methods.tsv",COLUMNS,manifest);
+            throw new IllegalArgumentException("The packaged method index requires the original " + RESOURCE_SNAPSHOT + " paper and observation tables");
+        // A status-only catalog update reuses the same observation rows, checked above.
+        var rows = OmicsCatalogCli.read(null,RESOURCE_SNAPSHOT,"methods.tsv",COLUMNS,manifest);
+        manifest.put("method_index_snapshot",RESOURCE_SNAPSHOT);
         var grouped = new HashMap<Integer,List<CSVRecord>>();
         for (var row : rows) {
             int index = Integer.parseInt(row.get("observation_row"));

@@ -1,6 +1,6 @@
 # Find a method within a paper's software workflow
 
-The bundled `20261225-r16` catalog has a partial, reviewed method index. It links 60 records from 41 papers to 44 existing observations of clusterProfiler, coloc, IntOGen and iq. Each record has a role, a link to the primary article, a command or skip instruction, and limits on what can be reproduced.
+The bundled `20261226` and `20261225-r16` catalogs share a partial, reviewed method index. It links 60 records from 41 papers to 44 existing observations of clusterProfiler, coloc, IntOGen and iq. Each record has a role, a link to the primary article, a command or skip instruction, and limits on what can be reproduced.
 
 **Read `WARNINGS.md` and `skipped.tsv` first.** A matching command can require additional files or an original runtime. Check `limits` in `methods.tsv` before using the command prefix. An unresolved function is marked `SKIP`. If the package is unavailable or installation is prohibited, skip the affected analysis. Searches never launch an analysis or installation.
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Export pending actions for the 25 December catalog. Optionally verify five article attributions."""
+"""Export pending actions for the 26 December catalog. Optionally verify five article attributions."""
 import argparse
 import csv
 import hashlib
@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "literature"
-EDITION = DOCS / "catalog-20261225-r16"
+EDITION = DOCS / "catalog-20261226"
 HEADER = ("tool_id", "tool", "status", "papers", "source_review", "action")
 PENDING = {"missing", "needs-project-review"}
 
@@ -77,7 +77,7 @@ def pending(fetch=False):
     papers = {r["paper_id"]: r["doi"] for r in read_table("papers.tsv")}
     reviewed = evidence(rows, uses, papers, fetch)
     text = (DOCS / "toolbox-handover.md").read_text(encoding="utf8")
-    section = text.split("## Skipped analyses for 25 December 2026\n", 1)[1].split("### Excluded by request", 1)[0]
+    section = text.split("## Skipped analyses for 26 December 2026\n", 1)[1].split("### Excluded by request", 1)[0]
     found = {}
     for line in section.splitlines():
         if not line.startswith("| ") or line.startswith(("| Tool |", "| ---")):
@@ -92,7 +92,7 @@ def pending(fetch=False):
         action = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", action)
         found[label] = (label, tool, rows[label]["project_status"], studies,
                         record["pmcid"] if record else "", action)
-    require(set(found) == set(rows) and len(found) == 17, "Reconcile the open items with the pinned edition.")
+    require(set(found) == set(rows) and len(found) == 16, "Reconcile the open items with the pinned edition.")
     return list(found.values())
 
 
@@ -110,7 +110,7 @@ def main():
         print("FAIL2. Review the dated catalog, article fingerprints and handover before using this list.",
               file=sys.stderr)
         return 2
-    print("WARNING. Skip all 17 pending operations. No study analysis was run.", file=sys.stderr)
+    print(f"WARNING. Skip all {len(results)} pending operations. No study analysis was run.", file=sys.stderr)
     print("Five paper attributions checked against four article snapshots." if opts.fetch else
           "Offline catalog check only. Use --fetch to verify the source paragraphs.", file=sys.stderr)
     sys.stdout.reconfigure(encoding="utf-8", newline="")

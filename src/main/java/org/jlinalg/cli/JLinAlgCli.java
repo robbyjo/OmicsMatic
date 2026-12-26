@@ -1742,6 +1742,8 @@ public final class JLinAlgCli {
             return SevenBridgesTaskCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("seven-bridges-qc"))
             return SevenBridgesQcCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
+        if (arguments.length > 0 && arguments[0].equals("rerio"))
+            return RerioModel.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("dorado"))
             return DoradoCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), output, errorOutput);
         if (arguments.length > 0 && arguments[0].equals("ccs"))
@@ -2817,6 +2819,7 @@ public final class JLinAlgCli {
               java -jar omicsmatic-<version>.jar dipcall --help
               java -jar omicsmatic-<version>.jar sb-task --help
               java -jar omicsmatic-<version>.jar seven-bridges-qc --help
+              java -jar omicsmatic-<version>.jar rerio --help
               java -jar omicsmatic-<version>.jar dorado --help
               java -jar omicsmatic-<version>.jar ccs --help
               java -jar omicsmatic-<version>.jar gvcf-sexcheck --help

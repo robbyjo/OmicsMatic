@@ -834,6 +834,27 @@ def verify_p137_plot_calls(data):
                     "Changed P137 patient selection")
 
 
+def verify_rerio_review(manifest, retained, uses):
+    """Only the P110 model operation changes status. Guppy is a separate observation."""
+    if edition_id(manifest) != "20261226":
+        return
+    require(manifest["previous"] == "20261225-r16" and
+            not any(manifest.get(k) for k in ("retired", "added", "additional_uses", "new_tools", "publish_sources")),
+            "Expected a qualification only, relative to the last December 25 edition")
+    require(manifest.get("qualified_tools") == [{
+        "tool_id": "review-rerio",
+        "project_status": "native-subset-validated",
+        "implementation_source": "src/main/java/org/jlinalg/cli/RerioModel.java",
+        "scope": "P110 model retrieval, verification and unpacking for res_dna_r941_min_modbases-all-context_v001 "
+                 "only. Licensed Guppy 6.5.7 execution remains skipped."
+    }], "Only the reviewed P110 Rerio model operation is qualified")
+    roles = [(u["tool_id"], u["version"]) for u in uses
+             if u["paper_id"] == "P110" and u["tool_id"] in {"review-rerio", "guppy"}]
+    require(retained["P110"]["pmcid"] == "PMC12695648" and
+            sorted(roles) == [("guppy", "6.5.7"), ("review-rerio", "")],
+            "Expected the original P110 model and separate Guppy release")
+
+
 def verify_webgestalt_review(manifest, retained, uses):
     """The new provider record describes the existing GSEA proteomics analysis."""
     if edition_id(manifest) != "20261225-r16":
@@ -1149,6 +1170,7 @@ def build(previous, manifest, sources=None, release_sources=None):
     verify_p051_density_review(manifest, retained)
     verify_p137_plot_review(manifest, retained, kept, sources)
     verify_webgestalt_review(manifest, retained, kept)
+    verify_rerio_review(manifest, retained, kept)
     require(len(result) == 250, "Expected 250 papers")
     for name in ("paper_id", "doi", "pmid", "pmcid"):
         ids = [p[name].strip().casefold() for p in result]
@@ -1177,7 +1199,7 @@ def build(previous, manifest, sources=None, release_sources=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", default="20261225-r16")
+    parser.add_argument("--edition", default="20261226")
     parser.add_argument("--sources", type=Path, help="Folder containing the exact public reference files")
     parser.add_argument("--release-sources", type=Path, help="Verify the separately reviewed release files and text anchors")
     parser.add_argument("--write", action="store_true", help="Create missing tables. Existing tables must agree.")
@@ -1228,7 +1250,9 @@ def main():
                 f.write(data)
         require(path.read_bytes() == data, "Unexpected contents in " + name)
         print(name, len(data.splitlines()) - 1, digest(data))
-    if not args.sources:
+    if args.edition == "20261226":
+        print("Checked the existing P110 model and Guppy records. No new article observations.")
+    elif not args.sources:
         print("New study and additional-use files were not checked. Use --sources for their hashes and paragraph anchors.")
 
 
