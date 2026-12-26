@@ -243,7 +243,7 @@ final class IntogenOriginal {
         }
     }
 
-    private void invoke(List<String> cmd,String label) throws Exception {
+    void invoke(List<String> cmd,String label) throws Exception {
         Path stdout=stage.resolve(label+".stdout"),stderr=stage.resolve(label+".stderr");
         var builder=new ProcessBuilder(cmd).directory(work.toFile()).redirectOutput(stdout.toFile()).redirectError(stderr.toFile());
         builder.environment().putAll(env);

@@ -1,0 +1,588 @@
+{
+  "scope": "P042 CBaSE positive selection on generated controls. The installed revision, study inputs and seed remain unknown.",
+  "paper": {
+    "paper_id": "P042",
+    "article": {
+      "pmcid": "PMC12851938",
+      "doi": "10.1038/s41586-025-09812-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d"
+    },
+    "paragraph_sha256": "a49a22ebc6de76c07baffda0bc23980f6ea94a230e2ccd208e0418aa4f33ba43",
+    "body_paragraph_zero_based": 47,
+    "workflow": "IntOGen v2023",
+    "component": "cBaSE",
+    "installed_version": null,
+    "seed": null,
+    "replayed": false
+  },
+  "controls": {
+    "release": {
+      "legacy": {
+        "source": "4d7488f44390a89834187131a6d1b55a9bd9685304f8c161ef98df93bbc5a2fa",
+        "jar": "63fa8a64760f21545ee25b2d53348939dd58c6da4a09f1db1dd3251d41af26eb",
+        "verifier": "9ccc93bcde167b4e94ffa1a052742132529a287165eb9ce368f7761a161a6358",
+        "seed": 17,
+        "exits": {
+          "prepare-small": 0,
+          "small": 0,
+          "prepare-mix": 0,
+          "mix": 0,
+          "prepare-large": 0,
+          "large": 0,
+          "missing": 3,
+          "unavailable": 3,
+          "invalid": 2
+        },
+        "cases": {
+          "small": {
+            "model": 2,
+            "fitted": "InverseGamma(a,b): [a,b] =\t[1.414356286315737, 1.162413788484951]",
+            "version": [
+              "python2-original",
+              "2.7.18",
+              "1.16.6",
+              "1.2.3",
+              "0.10.2",
+              "1.1.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 279,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": true,
+            "compressed_sha256": "b82a05562befc92d5077cb0c84873e249aa16760c40762d90516a8aba25d9dd3"
+          },
+          "mix": {
+            "model": 4,
+            "fitted": "w Exp(t) + (1-w) InverseGamma(a,b): [a,b,t,w] =\t[15.11251713016736, 85.21099334217064, 1.140988819161925, 0.7836968420448914]",
+            "version": [
+              "python2-original",
+              "2.7.18",
+              "1.16.6",
+              "1.2.3",
+              "0.10.2",
+              "1.1.0"
+            ],
+            "runtime_diagnostic": true,
+            "substitutions": 12000,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": true,
+            "compressed_sha256": "0c6cfb3b550e553f75340e16f5495a318d0ddaf12bf6a78a87152cd5a1e10d72"
+          },
+          "large": {
+            "model": 6,
+            "fitted": "w Gamma(a,b) + (1-w) InverseGamma(g,d): [a,b,g,d,w] =\t[85.21099334217064, 0.07265204527771205, 55.508102445860594, 38.46562465709123, 0.2359687178977943]",
+            "version": [
+              "python2-original",
+              "2.7.18",
+              "1.16.6",
+              "1.2.3",
+              "0.10.2",
+              "1.1.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 65001,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": true,
+            "compressed_sha256": "15d9906dfce08fc301b48c1962543b07f4ecf8d6ca36cd77d17421f5975f7984"
+          }
+        },
+        "runtime": "9856aeb5a4cfcd3e768ae183cbb330bfdcf1a2fe4c9634bb1a59ba53047f43a4",
+        "status": "PASS"
+      },
+      "modern": {
+        "source": "4d7488f44390a89834187131a6d1b55a9bd9685304f8c161ef98df93bbc5a2fa",
+        "jar": "63fa8a64760f21545ee25b2d53348939dd58c6da4a09f1db1dd3251d41af26eb",
+        "verifier": "9ccc93bcde167b4e94ffa1a052742132529a287165eb9ce368f7761a161a6358",
+        "seed": 17,
+        "exits": {
+          "prepare-small": 0,
+          "small": 0,
+          "prepare-mix": 0,
+          "mix": 0,
+          "prepare-large": 0,
+          "large": 0,
+          "missing": 3,
+          "unavailable": 3,
+          "invalid": 2
+        },
+        "cases": {
+          "small": {
+            "model": 2,
+            "fitted": "InverseGamma(a,b): [a,b] =\t[1.4143562845300999, 1.1624137858689076]",
+            "version": [
+              "python3-compatibility",
+              "3.12.14",
+              "1.26.4",
+              "1.14.1",
+              "0.14.4",
+              "1.3.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 279,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": false,
+            "compressed_sha256": "b82a05562befc92d5077cb0c84873e249aa16760c40762d90516a8aba25d9dd3"
+          },
+          "mix": {
+            "model": 4,
+            "fitted": "w Exp(t) + (1-w) InverseGamma(a,b): [a,b,t,w] =\t[15.11250357805239, 85.21099334217064, 1.1409882549601897, 0.7836976492236187]",
+            "version": [
+              "python3-compatibility",
+              "3.12.14",
+              "1.26.4",
+              "1.14.1",
+              "0.14.4",
+              "1.3.0"
+            ],
+            "runtime_diagnostic": true,
+            "substitutions": 12000,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": false,
+            "compressed_sha256": "0c6cfb3b550e553f75340e16f5495a318d0ddaf12bf6a78a87152cd5a1e10d72"
+          },
+          "large": {
+            "model": 6,
+            "fitted": "w Gamma(a,b) + (1-w) InverseGamma(g,d): [a,b,g,d,w] =\t[85.21099334217064, 0.07265338964794772, 55.508102445860594, 38.46535348014384, 0.23597806301660693]",
+            "version": [
+              "python3-compatibility",
+              "3.12.14",
+              "1.26.4",
+              "1.14.1",
+              "0.14.4",
+              "1.3.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 65001,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": false,
+            "compressed_sha256": "15d9906dfce08fc301b48c1962543b07f4ecf8d6ca36cd77d17421f5975f7984"
+          }
+        },
+        "runtime": "b95409b2edc04f3db3f2a5021fa52d2e0791ae978c13cdeb857cab0f35476919",
+        "status": "PASS"
+      },
+      "fit": {
+        "control": "Four independent generated CBaSE, OncodriveCLUSTL, OncodriveFML and SMRegions outputs with three additional synthetic method tables. Interface only. No real cohort or optional stochastic refinement.",
+        "qc": {
+          "METHOD": "cbase",
+          "ROWS": "9",
+          "FINITE_P": "9",
+          "NOMINATED": "9",
+          "ABSOLUTE": "0.9199199303431314",
+          "RELATIVE": "0.20246680232202668",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "selection_pairs_verified": 9,
+        "hashes": {
+          "method-qc.tsv": "64708598852454ef35a2e81f5af17243b85270b48f8c699958730787855b8c3f",
+          "pvalues.tsv": "d1ea197155a7e28610f01e2d56d5221c1d7a7390f60ecbd1c617e61ab08c9aca",
+          "ballots.tsv": "863bf75f55a59c29b478caea99cebfd6168af320306b0d04490c5b2f210fb9b1",
+          "ranking.tsv": "b22ac1d040a108ea52ba081cd3aebaf8c45513777421fe8597f2a2836a2ea01c",
+          "weights.tsv": "626331cdd956b6478d57841a811679610ee01c72963b73f244b5f4288c9ea9e6",
+          "stouffer.tsv": "a154c43b066f15283c5ba673c6ec37a472bacc0fc5296770d9107104eba8a14a",
+          "excluded.tsv": "68a06d2a2520a195d7f229d9bc4b6f1efa45df6e6e9dafea9081d3f9830da347"
+        }
+      }
+    },
+    "cum": {
+      "legacy": {
+        "source": "4d7488f44390a89834187131a6d1b55a9bd9685304f8c161ef98df93bbc5a2fa",
+        "jar": "74c40e54fbb0d73c83ede0001957d9b10e1d1369657ee943d3218244418a9cfd",
+        "verifier": "9ccc93bcde167b4e94ffa1a052742132529a287165eb9ce368f7761a161a6358",
+        "seed": 17,
+        "exits": {
+          "prepare-small": 0,
+          "small": 0,
+          "prepare-mix": 0,
+          "mix": 0,
+          "prepare-large": 0,
+          "large": 0,
+          "missing": 3,
+          "unavailable": 3,
+          "invalid": 2
+        },
+        "cases": {
+          "small": {
+            "model": 2,
+            "fitted": "InverseGamma(a,b): [a,b] =\t[1.414356286315737, 1.162413788484951]",
+            "version": [
+              "python2-original",
+              "2.7.18",
+              "1.16.6",
+              "1.2.3",
+              "0.10.2",
+              "1.1.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 279,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": true,
+            "compressed_sha256": "b82a05562befc92d5077cb0c84873e249aa16760c40762d90516a8aba25d9dd3"
+          },
+          "mix": {
+            "model": 4,
+            "fitted": "w Exp(t) + (1-w) InverseGamma(a,b): [a,b,t,w] =\t[15.11251713016736, 85.21099334217064, 1.140988819161925, 0.7836968420448914]",
+            "version": [
+              "python2-original",
+              "2.7.18",
+              "1.16.6",
+              "1.2.3",
+              "0.10.2",
+              "1.1.0"
+            ],
+            "runtime_diagnostic": true,
+            "substitutions": 12000,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": true,
+            "compressed_sha256": "0c6cfb3b550e553f75340e16f5495a318d0ddaf12bf6a78a87152cd5a1e10d72"
+          },
+          "large": {
+            "model": 6,
+            "fitted": "w Gamma(a,b) + (1-w) InverseGamma(g,d): [a,b,g,d,w] =\t[85.21099334217064, 0.07265204527771205, 55.508102445860594, 38.46562465709123, 0.2359687178977943]",
+            "version": [
+              "python2-original",
+              "2.7.18",
+              "1.16.6",
+              "1.2.3",
+              "0.10.2",
+              "1.1.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 65001,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": true,
+            "compressed_sha256": "15d9906dfce08fc301b48c1962543b07f4ecf8d6ca36cd77d17421f5975f7984"
+          }
+        },
+        "runtime": "9856aeb5a4cfcd3e768ae183cbb330bfdcf1a2fe4c9634bb1a59ba53047f43a4",
+        "status": "PASS"
+      },
+      "modern": {
+        "source": "4d7488f44390a89834187131a6d1b55a9bd9685304f8c161ef98df93bbc5a2fa",
+        "jar": "74c40e54fbb0d73c83ede0001957d9b10e1d1369657ee943d3218244418a9cfd",
+        "verifier": "9ccc93bcde167b4e94ffa1a052742132529a287165eb9ce368f7761a161a6358",
+        "seed": 17,
+        "exits": {
+          "prepare-small": 0,
+          "small": 0,
+          "prepare-mix": 0,
+          "mix": 0,
+          "prepare-large": 0,
+          "large": 0,
+          "missing": 3,
+          "unavailable": 3,
+          "invalid": 2
+        },
+        "cases": {
+          "small": {
+            "model": 2,
+            "fitted": "InverseGamma(a,b): [a,b] =\t[1.4143562845300999, 1.1624137858689076]",
+            "version": [
+              "python3-compatibility",
+              "3.12.14",
+              "1.26.4",
+              "1.14.1",
+              "0.14.4",
+              "1.3.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 279,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": false,
+            "compressed_sha256": "b82a05562befc92d5077cb0c84873e249aa16760c40762d90516a8aba25d9dd3"
+          },
+          "mix": {
+            "model": 4,
+            "fitted": "w Exp(t) + (1-w) InverseGamma(a,b): [a,b,t,w] =\t[15.11250357805239, 85.21099334217064, 1.1409882549601897, 0.7836976492236187]",
+            "version": [
+              "python3-compatibility",
+              "3.12.14",
+              "1.26.4",
+              "1.14.1",
+              "0.14.4",
+              "1.3.0"
+            ],
+            "runtime_diagnostic": true,
+            "substitutions": 12000,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": false,
+            "compressed_sha256": "0c6cfb3b550e553f75340e16f5495a318d0ddaf12bf6a78a87152cd5a1e10d72"
+          },
+          "large": {
+            "model": 6,
+            "fitted": "w Gamma(a,b) + (1-w) InverseGamma(g,d): [a,b,g,d,w] =\t[85.21099334217064, 0.07265338964794772, 55.508102445860594, 38.46535348014384, 0.23597806301660693]",
+            "version": [
+              "python3-compatibility",
+              "3.12.14",
+              "1.26.4",
+              "1.14.1",
+              "0.14.4",
+              "1.3.0"
+            ],
+            "runtime_diagnostic": false,
+            "substitutions": 65001,
+            "genes": 9,
+            "retained": 900,
+            "exact_selection_table": true,
+            "exact_preparation": true,
+            "same_parameters": false,
+            "compressed_sha256": "15d9906dfce08fc301b48c1962543b07f4ecf8d6ca36cd77d17421f5975f7984"
+          }
+        },
+        "runtime": "b95409b2edc04f3db3f2a5021fa52d2e0791ae978c13cdeb857cab0f35476919",
+        "status": "PASS"
+      },
+      "fit": {
+        "control": "Four independent generated CBaSE, OncodriveCLUSTL, OncodriveFML and SMRegions outputs with three additional synthetic method tables. Interface only. No real cohort or optional stochastic refinement.",
+        "qc": {
+          "METHOD": "cbase",
+          "ROWS": "9",
+          "FINITE_P": "9",
+          "NOMINATED": "9",
+          "ABSOLUTE": "0.9199199303431314",
+          "RELATIVE": "0.20246680232202668",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "selection_pairs_verified": 9,
+        "hashes": {
+          "method-qc.tsv": "64708598852454ef35a2e81f5af17243b85270b48f8c699958730787855b8c3f",
+          "pvalues.tsv": "d1ea197155a7e28610f01e2d56d5221c1d7a7390f60ecbd1c617e61ab08c9aca",
+          "ballots.tsv": "863bf75f55a59c29b478caea99cebfd6168af320306b0d04490c5b2f210fb9b1",
+          "ranking.tsv": "b22ac1d040a108ea52ba081cd3aebaf8c45513777421fe8597f2a2836a2ea01c",
+          "weights.tsv": "626331cdd956b6478d57841a811679610ee01c72963b73f244b5f4288c9ea9e6",
+          "stouffer.tsv": "a154c43b066f15283c5ba673c6ec37a472bacc0fc5296770d9107104eba8a14a",
+          "excluded.tsv": "68a06d2a2520a195d7f229d9bc4b6f1efa45df6e6e9dafea9081d3f9830da347"
+        }
+      }
+    }
+  },
+  "original_output": {
+    "small": {
+      "q_values_output.txt": "InverseGamma(a,b): [a,b] =\t[1.414356286315737, 1.162413788484951]\ngene\tp_pos\tq_pos\tmis_obs\tnon_obs\tsyn_obs\nA\t7.100000e-01\t7.987500e-01\t2\t0\t0\nB\t2.311111e-01\t7.185714e-01\t1\t1\t0\nC\t5.188889e-01\t7.185714e-01\t3\t0\t0\nD\t1.566667e-01\t7.185714e-01\t4\t1\t1\nE\t9.166667e-01\t9.166667e-01\t1\t0\t1\nF\t3.355556e-01\t7.185714e-01\t6\t0\t1\nG\t3.677778e-01\t7.185714e-01\t3\t1\t2\nH\t5.588889e-01\t7.185714e-01\t13\t0\t5\nI\t4.644444e-01\t7.185714e-01\t17\t2\t8\n",
+      "output_data_preparation.txt": "A\t4.333333\t0.333333\t1.333333\t2\t0\t0\t6\nB\t4.333333\t0.333333\t1.333333\t1\t1\t0\t6\nC\t4.333333\t0.333333\t1.333333\t3\t0\t0\t6\nD\t4.333333\t0.333333\t1.333333\t4\t1\t1\t6\nE\t4.333333\t0.333333\t1.333333\t1\t0\t1\t6\nF\t4.333333\t0.333333\t1.333333\t6\t0\t1\t6\nG\t4.333333\t0.333333\t1.333333\t3\t1\t2\t6\nH\t4.333333\t0.333333\t1.333333\t13\t0\t5\t6\nI\t4.333333\t0.333333\t1.333333\t17\t2\t8\t6\n"
+    },
+    "mix": {
+      "q_values_output.txt": "w Exp(t) + (1-w) InverseGamma(a,b): [a,b,t,w] =\t[15.11251713016736, 85.21099334217064, 1.140988819161925, 0.7836968420448914]\ngene\tp_pos\tq_pos\tmis_obs\tnon_obs\tsyn_obs\nA\t5.000000e-01\t6.428571e-01\t2\t0\t0\nB\t1.233333e-01\t6.100000e-01\t1\t1\t0\nC\t3.466667e-01\t6.383333e-01\t3\t0\t0\nD\t1.355556e-01\t6.100000e-01\t4\t1\t1\nE\t8.244444e-01\t8.244444e-01\t1\t0\t1\nF\t2.800000e-01\t6.383333e-01\t6\t0\t1\nG\t3.633333e-01\t6.383333e-01\t3\t1\t2\nH\t7.466667e-01\t8.244444e-01\t13\t0\t5\nI\t4.255556e-01\t6.383333e-01\t17\t2\t8\n",
+      "output_data_preparation.txt": "A\t4.333333\t0.333333\t1.333333\t2\t0\t0\t6\nB\t4.333333\t0.333333\t1.333333\t1\t1\t0\t6\nC\t4.333333\t0.333333\t1.333333\t3\t0\t0\t6\nD\t4.333333\t0.333333\t1.333333\t4\t1\t1\t6\nE\t4.333333\t0.333333\t1.333333\t1\t0\t1\t6\nF\t4.333333\t0.333333\t1.333333\t6\t0\t1\t6\nG\t4.333333\t0.333333\t1.333333\t3\t1\t2\t6\nH\t4.333333\t0.333333\t1.333333\t13\t0\t5\t6\nI\t4.333333\t0.333333\t1.333333\t17\t2\t8\t6\n"
+    },
+    "large": {
+      "q_values_output.txt": "w Gamma(a,b) + (1-w) InverseGamma(g,d): [a,b,g,d,w] =\t[85.21099334217064, 0.07265204527771205, 55.508102445860594, 38.46562465709123, 0.2359687178977943]\ngene\tp_pos\tq_pos\tmis_obs\tnon_obs\tsyn_obs\nA\t6.533333e-01\t8.400000e-01\t2\t0\t0\nB\t2.022222e-01\t4.550000e-01\t1\t1\t0\nC\t4.611111e-01\t6.916667e-01\t3\t0\t0\nD\t6.555556e-02\t3.300000e-01\t4\t1\t1\nE\t9.155556e-01\t9.344444e-01\t1\t0\t1\nF\t7.333333e-02\t3.300000e-01\t6\t0\t1\nG\t1.600000e-01\t4.550000e-01\t3\t1\t2\nH\t9.344444e-01\t9.344444e-01\t13\t0\t5\nI\t3.966667e-01\t6.916667e-01\t17\t2\t8\n",
+      "output_data_preparation.txt": "A\t4.333333\t0.333333\t1.333333\t2\t0\t0\t6\nB\t4.333333\t0.333333\t1.333333\t1\t1\t0\t6\nC\t4.333333\t0.333333\t1.333333\t3\t0\t0\t6\nD\t4.333333\t0.333333\t1.333333\t4\t1\t1\t6\nE\t4.333333\t0.333333\t1.333333\t1\t0\t1\t6\nF\t4.333333\t0.333333\t1.333333\t6\t0\t1\t6\nG\t4.333333\t0.333333\t1.333333\t3\t1\t2\t6\nH\t4.333333\t0.333333\t1.333333\t13\t0\t5\t6\nI\t4.333333\t0.333333\t1.333333\t17\t2\t8\t6\n"
+    }
+  },
+  "runtime": {
+    "source": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/containers/cbase/cbase.py",
+    "source_sha256": "4d7488f44390a89834187131a6d1b55a9bd9685304f8c161ef98df93bbc5a2fa",
+    "source_bytes": 53464,
+    "distribution": "Modified v1.0 positive selection, marked Public Domain in source. Pinned from the IntOGen v2023 release.",
+    "workflow": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/intogen.nf",
+    "formatter": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/core/intogen_core/formatters/cbase.py",
+    "formatter_sha256": "8511638f59d9d25685a2351129080cbe55e092f2c46765362444bb39c5015425",
+    "reference_recipe": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/datasets/cbase/download.sh",
+    "legacy": {
+      "python": "Python Software Foundation 2.7.18 Windows x64",
+      "distribution": "https://api.nuget.org/v3-flatcontainer/python2/2.7.18/python2.2.7.18.nupkg",
+      "sha512_base64": "CoiwtlbQcWAxsvXGcv7vPkZtzHhNwrR5HgniC+bbQJdiEn3GbI/zA7Kku5NP9HYVKMO+KMZrgBnigPgsc68zyA==",
+      "wheels": {
+        "numpy": [
+          "numpy-1.16.6-cp27-cp27m-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/14/ef/9f2eeb4ff0c733ad9149f17266e388c308e171fdb8c2415dbb472e2bbc0f/numpy-1.16.6-cp27-cp27m-win_amd64.whl",
+          "7a5a1f49a643aa1ab3e0579da0a48b8a48ea4369eb63c5065459d0a37f430237",
+          11864111
+        ],
+        "scipy": [
+          "scipy-1.2.3-cp27-cp27m-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/91/46/3c982996646325c8c11a33956ee0d944d9f1b04e02b147e70eec3efee942/scipy-1.2.3-cp27-cp27m-win_amd64.whl",
+          "8533e8c2e467eed913a0aa4fac09c9fb824f32d1ab1121db3a50845f9b347825",
+          30481328
+        ],
+        "pandas": [
+          "pandas-0.24.2-cp27-cp27m-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/61/57/6c233cc63597c6aa6337e717bdeabf791e8b618e9c893922a223e4e41cf4/pandas-0.24.2-cp27-cp27m-win_amd64.whl",
+          "c9a4b7c55115eb278c19aa14b34fcf5920c8fe7797a09b7b053ddd6195ea89b3",
+          8280306
+        ],
+        "statsmodels": [
+          "statsmodels-0.10.2-cp27-none-win_amd64.whl",
+          "https://files.pythonhosted.org/packages/4c/d1/4509d0d3643360294e41982334c697c7d22739d86e5ea0bf84a4030f2af6/statsmodels-0.10.2-cp27-none-win_amd64.whl",
+          "a7e6d67d986ef9776b80d30fba4dca1db534986ee2023bab121d70bd78d06c49",
+          7759897
+        ],
+        "mpmath": [
+          "mpmath-1.1.0.tar.gz",
+          "https://files.pythonhosted.org/packages/ca/63/3384ebb3b51af9610086b23ea976e6d27d6d97bf140a76a365bd77a3eb32/mpmath-1.1.0.tar.gz",
+          "fc17abe05fbab3382b61a123c398508183406fa132e0223874578e20946499f6",
+          512600
+        ],
+        "six": [
+          "six-1.16.0-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl",
+          "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+          11053
+        ],
+        "patsy": [
+          "patsy-0.5.1-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/ea/0c/5f61f1a3d4385d6bf83b83ea495068857ff8dfb89e74824c6e9eb63286d8/patsy-0.5.1-py2.py3-none-any.whl",
+          "5465be1c0e670c3a965355ec09e9a502bf2c4cbe4875e8528b0221190a8a5d40",
+          231210
+        ],
+        "pytz": [
+          "pytz-2021.3-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/d3/e3/d9f046b5d1c94a3aeab15f1f867aa414f8ee9d196fae6865f1d6a0ee1a0b/pytz-2021.3-py2.py3-none-any.whl",
+          "3672058bc3453457b622aab7a1c3bfd5ab0bdae451512f6cf25f64ed37f5b87c",
+          503471
+        ],
+        "python-dateutil": [
+          "python_dateutil-2.8.2-py2.py3-none-any.whl",
+          "https://files.pythonhosted.org/packages/36/7a/87837f39d0296e723bb9b62bbb257d0355c7f6128853c78955f57342a56d/python_dateutil-2.8.2-py2.py3-none-any.whl",
+          "961d03dc3453ebbc59dbdea9e4e11c5651520a876d0f4db161e8674aae935da9",
+          247702
+        ]
+      }
+    },
+    "modern": {
+      "python": "Python 3.12.14",
+      "packages": {
+        "numpy": [
+          "1.26.4",
+          "08beddf13648eb95f8d867350f6a018a4be2e5ad54c8d8caed89ebca558b2818"
+        ],
+        "scipy": [
+          "1.14.1",
+          "2ff38e22128e6c03ff73b6bb0f85f897d2362f8c052e3b8ad00532198fbdae3f"
+        ],
+        "pandas": [
+          "2.2.3",
+          "59ef3764d0fe818125a5097d2ae867ca3fa64df032331b7e0917cf5d7bf66b13"
+        ],
+        "statsmodels": [
+          "0.14.4",
+          "7f7917a51766b4e074da283c507a25048ad29a18e527207883d73535e0dc6184"
+        ],
+        "mpmath": [
+          "1.3.0",
+          "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+        ],
+        "patsy": [
+          "1.0.1",
+          "751fb38f9e97e62312e921a1954b81e1bb2bcda4f5eeabaf94db251ee791509c"
+        ],
+        "packaging": [
+          "26.4",
+          "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        ],
+        "python-dateutil": [
+          "4.0.0",
+          "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+        ],
+        "pytz": [
+          "2026.6",
+          "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"
+        ],
+        "tzdata": [
+          "2026.6",
+          "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+        ]
+      }
+    },
+    "execution": "Windows x64. The legacy comparison used execfile on the unmodified script. Python 3 mode adjusts four print statements and gzip text input only. Both seed random and numpy.random with 17.",
+    "historical_container_rebuilt": false,
+    "actual_paper_data": false
+  },
+  "warnings": [
+    "Both runtime profiles reported an invalid subtraction while estimating derivatives during the model 4 optimization. They selected finite parameter estimates. The script does not expose an optimizer convergence flag.",
+    "Fitted parameters differ between the legacy and modern numerical libraries. Printed selection tables agree on the three controls."
+  ],
+  "whole_study_replayed": false,
+  "example": {
+    "command": "intogen cbase-prepare --vep example/vep.tsv --reference example/ref.fa --out prepared",
+    "selection": "intogen cbase-original --mutations prepared/cohort.tsv --datasets example/cbase --python PYTHON_EXECUTABLE --seed 17 --out selected",
+    "files": {
+      "cbase/codons_by_gene.txt.gz": "92cead28adb1c239a48194822f24829bcb1623f4ae09f78da9b38fe576d41660",
+      "cbase/COSMIC_genes_v80.txt": "bfea4fb81a044d30691449b57992726b9a81644acb4baafa6a41821c2cbac963",
+      "cbase/quintuplets.txt": "3f8e7332647ac8137db4a8a531aa339d19e70400941b97d59ece88c065b42c47",
+      "cbase/trinucleotide_occurrences_exons.txt": "1f980c784a31021a827ec619a5254b4e54852786c8103b184706797755057888",
+      "cbase/Wang_cell_essential_genes.txt": "ddd8b8400a71b9dcfd97d7d6d0ee07ed4656caf31b74e0a974b50ae7998bf52c",
+      "cbase/zero_genes.txt": "34b50065067e73d0b1296151c4cdf925d93b6eb3ce9e8b8bafa038bb09c060d2",
+      "cohort.tsv": "f6ab9da7eff928862794e2d77191d0159798b325dd280772c8a31ac8865b14e3",
+      "expected/cbase-model.txt": "4d85d2d147d0a39629130fa021150df8a5ea63fcc9d113958895d7aa2a6def77",
+      "expected/cbase.tsv.gz": "b82a05562befc92d5077cb0c84873e249aa16760c40762d90516a8aba25d9dd3",
+      "expected/output_data_preparation.txt": "69f1f19ced21b513f20d7c6c8cc2995c80296cf285219449d4fb3b07ab5ef4d8",
+      "expected/param_estimates_2.txt": "6f1a2a28edb89c79bc948528c9b8f51cbd98d08a67bd94fa334a6dd4e60d09c1",
+      "expected/runtime.tsv": "a880dfc3027ab5dbbe413ed6f532e68af94fc0acfa9776f46ef1b9e575874e8c",
+      "expected/simulations.tsv": "4b479701bc1348025b3b807a4b9f0138326b27063ddadd95d405b226ff6c243c",
+      "expected/WARNINGS.md": "6102297fb38ef9e04643671973b9c36c0b3ec43ebec881900a9432ca02cc6696",
+      "ref.fa": "4afc9bbfb2d1f6d4a7282520d3ebf27d46d1a0ad74bf15b8fbf2c967acc4a1dc",
+      "vep.tsv": "4ad53cfa137ec342054c55e09001350e1401564ad0c156601138f314ef67d17f"
+    },
+    "synthetic": true
+  },
+  "java_per_build": 1366,
+  "remaining_skips_per_build": 0,
+  "python_per_checkout": 120,
+  "local_source_hashes": {
+    "src/main/java/org/jlinalg/cli/IntogenCli.java": "9980b3fd8a380a3fe626ee6b6a788575d1d34eec0fbf0e48d1daef5ed612b7c5",
+    "src/main/java/org/jlinalg/cli/IntogenCbase.java": "0ac8707955d82ad71b76976351fc28b75292a1406c268b9b8d8bb45bb8809a88",
+    "src/main/java/org/jlinalg/cli/IntogenOriginal.java": "6369adb3195401e183235bb24493b57565b285ec9fd825bbadbabb3216a044d5",
+    "src/main/java/org/jlinalg/cli/IntogenCbaseInputs.java": "a80e56280c533b4d2dfeaddf5430dc0bc91655362feb1722b4abdb6ceafd3245",
+    "src/main/java/org/jlinalg/cli/IntogenCbaseResults.java": "cc6eae99cf90dd8c7d45defe6492856642019fe34f0a7918a37635917bf87598",
+    "src/test/java/org/jlinalg/cli/IntogenCbaseTest.java": "5a6e137ef6b80ff7698332b138fefed27fd56c6c61380a4f812196e0be39aa2a",
+    "src/test/java/org/jlinalg/cli/IntogenCbaseInputsTest.java": "d10e54200e0c6d49567625677107cfe986dea39e61605710cd89e06c848e1d88",
+    "src/test/java/org/jlinalg/cli/IntogenCbaseResultsTest.java": "f0aae07464f7a803dcceae3aedb6a9e06878becb6b853584e3ab64823fbfd607",
+    "src/main/resources/org/jlinalg/omics/intogen/cbase.py.gz": "d1aae478d3a43fc24c5bf0654c7edcd317c06cfbf0c4586c4b7ccdf126fda3ab",
+    "tools/literature/intogen/verify_cbase.py": "9ccc93bcde167b4e94ffa1a052742132529a287165eb9ce368f7761a161a6358",
+    "src/main/resources/org/jlinalg/catalog-20261225-r16/methods.tsv": "643d7d02ea63d508e18719ad3e8325b0b593cf96f769b02fee7678feff6130b0",
+    "docs/literature/catalog-methods.json": "ee7fcf4452740c91410c722e7aeff6165af26bc661fa1b76fe29a04f3a30a2fa"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "methods.tsv": "643d7d02ea63d508e18719ad3e8325b0b593cf96f769b02fee7678feff6130b0",
+    "observations.tsv": "c1cfa478d56dafad0fb9a6f0b6df1eea272e1f3aeb1bf6821461a1e45a452adf",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "7840768ccc3c9c9c770bf93726d2dcabc469cae1fa43615ae8ee339723fd366d",
+    "summary.tsv": "4c87021731b08bd5b921126eaff00fc8336190debffd1d700d05508fb73233da",
+    "tools.tsv": "3f382278e0959addb8e26a05c043de2caf872ce649a5f53ecc9a2effa0ff4258"
+  },
+  "jars": {
+    "public": "63fa8a64760f21545ee25b2d53348939dd58c6da4a09f1db1dd3251d41af26eb",
+    "cumulative": "74c40e54fbb0d73c83ede0001957d9b10e1d1369657ee943d3218244418a9cfd"
+  }
+}
