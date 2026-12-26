@@ -1,5 +1,7 @@
 # Seven Bridges RHEO local validation and automation
 
+[Review a draft or automation before launch](sevenbridges-review.md). The reviewed path stops when the inputs, package or deployment details change or a type cannot be checked.
+
 [Check completed task files](sevenbridges-outputs.md) with `sb-task outputs`. Use a local task export or one authorized read-only SDK request. Hosted execution remains pending.
 
 [Review saved RHEO runs](sevenbridges-rheo/report.md) in Java with `sb-task rheo-report`. Identify missing, failed and incomplete runs before using any outputs.

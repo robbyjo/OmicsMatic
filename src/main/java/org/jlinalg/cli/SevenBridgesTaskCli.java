@@ -18,6 +18,13 @@ public final class SevenBridgesTaskCli {
               draft also requires --allow create-draft. Creates one remote DRAFT without execution.
               start also requires --allow start-task. Starts one DRAFT and can incur charges.
               status reads one task. No automatic retries or polling.
+            sb-task review|rheo-review --input request.json --python EXE --out NEW --live eu
+              One read only. Omit --allow. Review a non-batch DRAFT with project, app, task, name
+              and exact inputs, or a full rheo-run request with supported types and defaults.
+              Inspect review.tsv and the platform. Keep the reviewed JSON file unchanged.
+              For start or rheo-run, add --reviewed-sha256 HEX from review.tsv to the same
+              request and supply the separate --allow option. A new read must match before submission.
+              The platform can still change after the final read. Check state before retrying.
             sb-task outputs --input expected.json (--task exported.json | --python EXE --live eu) --out NEW
               Supply project, app, task and ports. Each port needs type File or File[] (include array count).
               Set secondary for the exact companion count per file. Default zero. Omit --allow.
@@ -43,7 +50,7 @@ public final class SevenBridgesTaskCli {
             For API calls supply sevenbridges-python 2.11.2 and a private SB_AUTH_TOKEN environment variable.
             Do not put credentials in the command or input. Use --no-log --no-config.
             draft JSON fields are project, app, name, inputs. Use deployed CWL port names.
-            start and status JSON fields are project, app, task (canonical UUID).
+            Unreviewed start and status JSON fields are project, app, task (canonical UUID).
             Use owner/project and owner/project/app/revision. Verify data permissions before use.
             For synthetic tests only replace --live eu with --test-port PORT --test-ca CERT.
             Local HTTPS tests never use the platform credential.
@@ -63,15 +70,15 @@ public final class SevenBridgesTaskCli {
             boolean outputs = action.equals("outputs");
             boolean localTask = outputs && Arrays.asList(args).contains("--task");
             boolean offline = report || action.equals("rheo-validate");
-            if (!offline && !outputs && !Set.of("draft","start","status","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
-                throw new IllegalArgumentException("Choose draft, start, status, outputs or a RHEO operation");
+            if (!offline && !outputs && !Set.of("draft","start","review","status","rheo-review","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
+                throw new IllegalArgumentException("Choose draft, review, start, status, outputs or a RHEO operation");
             var opts = options(Arrays.copyOfRange(args,1,args.length), localTask
                     ? Set.of("input","task","out")
                     : report
                     ? Set.of("input","runs","out")
                     : offline
                     ? Set.of("input","out","package","schema","python","allow","live","test-port","test-ca")
-                    : Set.of("python","input","out",
+                    : Set.of("python","input","out","reviewed-sha256",
                     "allow","live","test-port","test-ca"));
             int[] exit = {0};
             var warnings = new ArrayList<String>();
@@ -79,7 +86,8 @@ public final class SevenBridgesTaskCli {
             transaction(job,"sb-task",(dir,manifest) -> {
                 manifest.put("action",action);
                 manifest.put("client", offline || localTask ? "local Java" : "sevenbridges-python 2.11.2");
-                if (offline || outputs) manifest.put("options", Map.of());
+                if (offline || outputs || opts.containsKey("reviewed-sha256") || action.endsWith("review"))
+                    manifest.put("options", Map.of());
                 try {
                     if (report) RheoReport.write(opts,dir,manifest,warnings);
                     else if (offline) SevenBridgesValidation.validate(opts,dir,manifest,warnings);
@@ -105,6 +113,7 @@ public final class SevenBridgesTaskCli {
                 if (exit[0] != 0) {
                     if (outputs) Files.deleteIfExists(dir.resolve("outputs.tsv"));
                     if (report) Files.deleteIfExists(dir.resolve("run-report.tsv"));
+                    Files.deleteIfExists(dir.resolve("review.tsv"));
                     Files.deleteIfExists(dir.resolve("validation.tsv"));
                     Files.deleteIfExists(dir.resolve("task.tsv"));
                     Files.deleteIfExists(dir.resolve("automation.tsv"));
@@ -159,6 +168,16 @@ public final class SevenBridgesTaskCli {
         if (!Objects.equals(permission, opts.get("allow")))
             throw new IllegalArgumentException(permission == null ? "Omit --allow for read-only operations."
                     : "Use --allow " + permission + " only for an authorized operation.");
+        boolean review = action.equals("review") || action.equals("rheo-review");
+        String approved = opts.getOrDefault("reviewed-sha256", "");
+        if (opts.containsKey("reviewed-sha256")) {
+            if (!Set.of("start", "rheo-run").contains(action) || !approved.matches("[a-f0-9]{64}"))
+                throw new IllegalArgumentException("Use --reviewed-sha256 with the lowercase 64-digit review hash only on start or rheo-run.");
+            manifest.put("reviewed_sha256", approved);
+        } else if (Set.of("start", "rheo-run").contains(action)) {
+            warnings.add("UNPINNED SUBMISSION. No review hash supplied. Review deployment settings and inputs manually. "
+                    + "Use review or rheo-review before future submissions.");
+        }
         if (action.startsWith("rheo-")) {
             warnings.add("RHEO requires an activated account and authorized code package. Keep requests private.");
             if (action.equals("rheo-run"))
@@ -198,7 +217,7 @@ public final class SevenBridgesTaskCli {
             manifest.put("python_sha256",hash(python));
             manifest.put("endpoint", test ? "loopback" : "eu");
             ProcessBuilder builder = new ProcessBuilder(python.toString(),"-I","-B","-X","utf8",
-                    driver.toAbsolutePath().toString(),action,file.toString(),expected,port,ca);
+                    driver.toAbsolutePath().toString(),action,file.toString(),expected,port,ca,approved);
             builder.directory(dir.toFile()).redirectOutput(response.toFile()).redirectError(ProcessBuilder.Redirect.DISCARD);
             if (test) builder.environment().remove("SB_AUTH_TOKEN");
             Process child = builder.start();
@@ -225,11 +244,30 @@ public final class SevenBridgesTaskCli {
                 case "APP" -> "Supply an app with its numerical revision.";
                 case "FILE" -> "Check supplied and default File or Folder paths for valid platform IDs.";
                 case "MISMATCH" -> "Verify task ID, project and exact app revision.";
-                case "DRAFT" -> "Only a DRAFT without validation errors can be started.";
+                case "DRAFT" -> "Use a single DRAFT without errors. Reviewed starts require an explicit false batch flag.";
+                case "INPUTS" -> "Draft name or inputs differ. Compare the complete draft including file IDs and array order.";
+                case "STALE" -> "Review no longer matches. Inspect the current task or package and repeat the read-only review.";
+                case "REVIEW" -> "Use one complete, unambiguous task or package response. Check the deployment before retrying.";
+                case "PARTIAL" -> "PARTIAL. Review stopped. Resolve unsupported RHEO input and default types with the deployment owner.";
+                case "PRECISION" -> "Check nonfinite or excessively precise JSON numbers before review.";
                 case "CHANGED" -> "Request changed. Supply a stable file.";
                 case "SERVICE" -> "Check access, account, HTTPS connection and platform availability.";
                 default -> "Check JSON, task state, deployment and sb-task --help.";
             });
+            if (review) {
+                String[] fields = reply.split("\t", -1);
+                if (fields.length != 4 || !action.equals(fields[0]) || !fields[1].equals(test ? "loopback" : "eu")
+                        || !expected.equals(fields[2]) || !fields[3].matches("[0-9a-f]{64}"))
+                    throw new IOException("Unexpected review response");
+                Files.writeString(dir.resolve("review.tsv"), "action\tendpoint\trequest_sha256\treview_sha256\n"
+                        + reply + "\n", StandardOpenOption.CREATE_NEW);
+                warnings.add("READ ONLY. Nothing was submitted. Check data, permissions, settings and cost on the platform. "
+                        + "Use the unchanged request and --reviewed-sha256 only after approval.");
+                return;
+            }
+            if (!approved.isEmpty())
+                warnings.add("REVIEW MATCHED before submission. This check cannot prevent changes after the final read. "
+                        + "Inspect the platform before retrying.");
             if (request != null) {
                 SevenBridgesOutputs.writeProjection(request, reply, dir, warnings);
                 return;
