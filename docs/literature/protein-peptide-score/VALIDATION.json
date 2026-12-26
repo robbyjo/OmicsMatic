@@ -1,0 +1,400 @@
+{
+  "method": "Independent multPEP scores from supplied peptide probabilities and group assignments, with optional capping and signed rank thresholds",
+  "studies": [
+    "P144"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P144",
+      "tool_id": "maxquant",
+      "tool": "MaxQuant",
+      "version": "1.6.14.0",
+      "use_summary": "Uses MaxQuant1.6.14.0/Andromeda to search human spectra and quantify TMT10plex MS2 reporter ions with manufacturer correction factors and PIF filtering before Perseus analysis.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Analysis of proteomic data",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12597822/"
+    }
+  ],
+  "tests_per_package": 1414,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "6a28cd4575068bb521bfaaa80f0d8d1c9047f42363c153f3abc8b6991726d863",
+    "public": "d3494861f82e923516400b661e9e9cd6c5e09bdab5e0801c0f1c17bc6c6c5321"
+  },
+  "reference_checks": {
+    "controls": "Independent membership and q-value checks on public P144 exports. Unmodified Picked Group FDR multPEP scores before capping. Even-ID calibration and odd-ID holdout. Two thresholds and nine-channel downstream comparison.",
+    "scripts": {
+      "docs/literature/maxquant-tmt/sources.json": "8c369dbf15028c4626421b311a6ab149d3eca456f27e9f924211aacd82dcf4d8",
+      "tools/literature/protein-fdr/check_scores.py": "26519d4cf8fac0c13d7ce0f07810e7ab65a6b709660c298d345417311821c49f",
+      "docs/literature/maxquant-tmt/prepare.py": "886b61349d7e51147f052272eb606fa913e7131c6b0ec873760d8fc9da4330ef",
+      "tools/literature/protein-fdr/check_multpep.py": "a2b28f78ac9ec6a1bd47b2772c6e18a759a8e08cb4a4c78c7d5dcd1fd22ef61a",
+      "src/main/java/org/jlinalg/cli/ProteinPeptideScore.java": "84473090529467132ab3fd702ea0bc1983f5d5b700b3f4793f9b5ab11c5b81f6",
+      "src/main/java/org/jlinalg/cli/ProteinGroupsCli.java": "4df2c168ac91f7de6d663d199b4efcaa525bd746004969ca74769bf8bd8c3245",
+      "src/main/java/org/jlinalg/cli/ProteinGroupFdr.java": "406aee387fac28f5e615c36184a9382d9fa46ff1ec1e0cae001e792e24152509",
+      "src/main/java/org/jlinalg/cli/HumanPsmCurve.java": "ebe88035d79c33aaa0210adb971bff093bfc0a22c744f1cecd2b8d72848166bb",
+      "src/test/java/org/jlinalg/cli/ProteinPeptideScoreTest.java": "abf64198bbfcc43b1c6ea4e4796a60124837def15d7cd7064be6db8661ab1ee5"
+    },
+    "articles": {
+      "P144": {
+        "article": {
+          "paper_id": "P144",
+          "pmcid": "PMC12597822",
+          "doi": "10.1038/s41588-025-02374-0",
+          "pmid": "41184543",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/PMC12597822.1.xml",
+          "bytes": 169031,
+          "md5": "04e7565b5d93b0c329d44523898cfe53",
+          "sha256": "084f83cf713abecdee19731c157de0d166428cd5dd7cd00efc1a41c335288fc0",
+          "paragraphs": 64,
+          "verified": true
+        },
+        "versions": {
+          "PMC12597822.1": {
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12597822.1/PMC12597822.1.xml",
+            "sha256": "084f83cf713abecdee19731c157de0d166428cd5dd7cd00efc1a41c335288fc0",
+            "bytes": 169031,
+            "paragraphs": 64,
+            "evidence_paragraphs": {
+              "49": "65750a5ad785f5e0c5d1a7fe94855eb7a472a5d1a0d0c276d67971babd5eccf4"
+            }
+          }
+        },
+        "scope": "MaxQuant and Andromeda, protein-level FDR. Public group and peptide exports only."
+      }
+    },
+    "runtime": "Java 21 targeting 17, Python standard library for the independent check, NumPy for the upstream class",
+    "sources": {
+      "parameters.txt": {
+        "offset": 785366343,
+        "crc32": "0x913ff617",
+        "bytes": 3569,
+        "compressed": 1163,
+        "sha256": "b1efdb9f58bbd483c77bc3bafc0dd8ce97bef61bf6d9dbaba314fefd4fc138cb"
+      },
+      "mqpar.xml": {
+        "offset": 240109374,
+        "crc32": "0x3475af68",
+        "bytes": 30064,
+        "compressed": 4327,
+        "sha256": "14f059e455ddcf78e39cf1e70780889d36266c5ab64d22410c8b51aa773b61d8"
+      },
+      "peptides.txt": {
+        "offset": 785367550,
+        "crc32": "0x61ac31fc",
+        "bytes": 49513895,
+        "compressed": 18596722,
+        "sha256": "b6ee07f5177cf3414eaa16655c375c0d094ae7d29b755052e1c083396584bd22"
+      },
+      "proteinGroups.txt": {
+        "offset": 804471545,
+        "crc32": "0x70ee4e0e",
+        "bytes": 12137912,
+        "compressed": 3631017,
+        "sha256": "2c9b68dcba7a69c493a56b6192b3b15e97adb34a07a67f2899cb638b46d8af18"
+      }
+    },
+    "archive": {
+      "url": "https://ftp.ebi.ac.uk/pride/data/archive/2025/09/PXD057390/MQ_txt.zip",
+      "bytes": 808146115,
+      "tail_bytes": 65536,
+      "tail_sha256": "58c8ce8d89544cc94645deeda16b2f10896733c477929885c2efff8a35b33433"
+    },
+    "upstream": {
+      "scoring.py": {
+        "url": "https://raw.githubusercontent.com/kusterlab/picked_group_fdr/7fbb770df6d2c73bb469608799b97d797dbdb9b7/picked_group_fdr/scoring.py",
+        "sha256": "a4576659884c373555030998fba8abc20a1084e3e357521d4d7b1ee91b2c34c1",
+        "bytes": 6846,
+        "revision": "7fbb770df6d2c73bb469608799b97d797dbdb9b7",
+        "release": "rel-0-10-1"
+      },
+      "fdr.py": {
+        "url": "https://raw.githubusercontent.com/kusterlab/picked_group_fdr/7fbb770df6d2c73bb469608799b97d797dbdb9b7/picked_group_fdr/fdr.py",
+        "sha256": "5cab92688195df05623081a1f3666e6e0670f22145038f640b122b5a321dd506",
+        "bytes": 8014,
+        "revision": "7fbb770df6d2c73bb469608799b97d797dbdb9b7",
+        "release": "rel-0-10-1"
+      }
+    },
+    "wheel": {
+      "url": "https://files.pythonhosted.org/packages/04/dc/5de83b67708b78e884ea6993cb4834c720d02e6a3d406ed4fc345d7b2b2a/picked_group_fdr-0.10.1-py3-none-any.whl",
+      "sha256": "fb4107d94f10f14616b29b84b62a987578b31c938d7f0e51ebda836dbc221fdf",
+      "bytes": 250809
+    },
+    "settings": {
+      "razor_protein_fdr": true,
+      "protein_fdr": 0.01,
+      "reported_min_len": 6,
+      "export_min_len": 7
+    },
+    "warnings": [
+      "These are scores of supplied peptide memberships. MaxQuant and Andromeda searches were skipped.",
+      "A filtered export cannot establish the discovery rate of the original search. Preserve original scores and reported ratios.",
+      "The fitted divisor is specific to the observed export. It does not establish the original setting.",
+      "The paper gives a minimum peptide length of six and both exported settings files give seven. The score comparison uses supplied memberships."
+    ]
+  },
+  "verifier_sha256": "26519d4cf8fac0c13d7ce0f07810e7ab65a6b709660c298d345417311821c49f",
+  "matched_between_packages": true,
+  "matching_tsv_files": 11,
+  "comparisons": {
+    "absolute_tolerance": 1e-10,
+    "calibration": {
+      "divisor": 0.05549211750880893,
+      "log10_divisor": -1.2557687027431406,
+      "training": "Scored even IDs with reported Score below 300.",
+      "training_rows": 4287
+    },
+    "counts": {
+      "memberships": 109028,
+      "peptides": 99225,
+      "single_listed_group_marked_nonunique": 777,
+      "zero_peps": 21
+    },
+    "fdr": {
+      "decoys": 89,
+      "q_threshold": 0.01,
+      "score_blocks": 8611,
+      "selected": 8867,
+      "selected_ids_sha256": "64f6df540b26f2069361eab600847608a7f915276ba871cfc24a3e61c1639986",
+      "targets": 8978,
+      "tied_blocks": 15
+    },
+    "input_sha256": {
+      "peptides.txt": "b6ee07f5177cf3414eaa16655c375c0d094ae7d29b755052e1c083396584bd22",
+      "proteinGroups.txt": "2c9b68dcba7a69c493a56b6192b3b15e97adb34a07a67f2899cb638b46d8af18"
+    },
+    "paper": "P144",
+    "relative_tolerance": 1e-12,
+    "runs": {
+      "all": {
+        "capped_groups": 0,
+        "groups": 9280,
+        "maximum_absolute_errors": {
+          "delta": 1.8189894035458565e-12,
+          "export": 1.8189894035458565e-12,
+          "raw_score": 1.8189894035458565e-12,
+          "reported_score": 0,
+          "score": 1.8189894035458565e-12
+        },
+        "statuses": {
+          "SCORED": 9067,
+          "SITE_ONLY": 213
+        },
+        "used_peptides": 107468,
+        "zero_peps": 29
+      },
+      "calibrated": {
+        "capped_groups": 443,
+        "groups": 9280,
+        "held_out": {
+          "fraction_within_0_01": 0.9993390614672836,
+          "largest_discrepancies": [
+            {
+              "calculated": 2.9326233203341103,
+              "delta": 0.40602332033411015,
+              "id": "3333",
+              "reported": 2.5266
+            },
+            {
+              "calculated": 1.8563945397703105,
+              "delta": 0.1541945397703106,
+              "id": "2481",
+              "reported": 1.7022
+            },
+            {
+              "calculated": 0.9750058333239866,
+              "delta": -0.0966941666760135,
+              "id": "8661",
+              "reported": 1.0717
+            }
+          ],
+          "population": "All scored odd IDs.",
+          "rows": 4539,
+          "within_0_01": 4536
+        },
+        "maximum_absolute_errors": {
+          "delta": 2.8421709430404007e-13,
+          "export": 2.8421709430404007e-13,
+          "raw_score": 1.8189894035458565e-12,
+          "reported_score": 0,
+          "score": 2.8421709430404007e-13
+        },
+        "statuses": {
+          "SCORED": 9067,
+          "SITE_ONLY": 213
+        },
+        "used_peptides": 98962,
+        "zero_peps": 21
+      },
+      "razor": {
+        "capped_groups": 0,
+        "groups": 9280,
+        "maximum_absolute_errors": {
+          "delta": 1.8189894035458565e-12,
+          "export": 1.8189894035458565e-12,
+          "raw_score": 1.8189894035458565e-12,
+          "reported_score": 0,
+          "score": 1.8189894035458565e-12
+        },
+        "statuses": {
+          "SCORED": 9067,
+          "SITE_ONLY": 213
+        },
+        "used_peptides": 98962,
+        "zero_peps": 21
+      },
+      "unique": {
+        "capped_groups": 0,
+        "groups": 9280,
+        "maximum_absolute_errors": {
+          "delta": 1.8189894035458565e-12,
+          "export": 1.8189894035458565e-12,
+          "raw_score": 1.8189894035458565e-12,
+          "reported_score": 0,
+          "score": 1.8189894035458565e-12
+        },
+        "statuses": {
+          "NO_PEPTIDES": 54,
+          "SCORED": 9013,
+          "SITE_ONLY": 213
+        },
+        "used_peptides": 90115,
+        "zero_peps": 13
+      }
+    },
+    "status": "PASS",
+    "warnings": [
+      "The fitted divisor is a diagnostic for this export. The historical setting is unknown.",
+      "Filtered groups cannot validate the original search FDR. Licensed execution was skipped."
+    ]
+  },
+  "upstream_comparison": {
+    "counts": {
+      "memberships": 109028,
+      "peptides": 99225,
+      "single_listed_group_marked_nonunique": 777,
+      "zero_peps": 21
+    },
+    "input_sha256": {
+      "peptides.txt": "b6ee07f5177cf3414eaa16655c375c0d094ae7d29b755052e1c083396584bd22",
+      "proteinGroups.txt": "2c9b68dcba7a69c493a56b6192b3b15e97adb34a07a67f2899cb638b46d8af18"
+    },
+    "modes": {
+      "all": {
+        "divisor": 1.0,
+        "max_abs_difference": 4.440892098500626e-16,
+        "rows": 9067
+      },
+      "calibrated": {
+        "divisor": 0.05549211750880893,
+        "max_abs_difference": 0.0,
+        "rows": 9067
+      },
+      "razor": {
+        "divisor": 1.0,
+        "max_abs_difference": 4.440892098500626e-16,
+        "rows": 9067
+      },
+      "unique": {
+        "divisor": 1.0,
+        "max_abs_difference": 4.440892098500626e-16,
+        "rows": 9013
+      }
+    },
+    "numpy": "2.3.5",
+    "version": "0.10.1",
+    "wheel_sha256": "fb4107d94f10f14616b29b84b62a987578b31c938d7f0e51ebda836dbc221fdf"
+  },
+  "sensitivity": {
+    "fdr": 0.005,
+    "scope": "Sensitivity only. D/T on exported groups, keeping score ties intact. Gain and loss relative to the published-score cutoff on the same export.",
+    "both_packages": true,
+    "runs": {
+      "original": {
+        "cutoff": 1.4121,
+        "selected": 8671,
+        "gained": 0,
+        "lost": 0,
+        "targets": 8978,
+        "decoys": 89,
+        "sha256": "a982d7b2e8258718dcf152b9a971bff3dcf15826a6454979d8950aa4d13eee52"
+      },
+      "razor": {
+        "cutoff": 2.8008209739488734,
+        "selected": 8700,
+        "gained": 71,
+        "lost": 42,
+        "targets": 8978,
+        "decoys": 89,
+        "sha256": "3c3a9259679aaffb395cb0e92ff01e675e5790731b0ae8d2ab2821a43ec8b2c4"
+      },
+      "unique": {
+        "cutoff": 2.8054579085579627,
+        "selected": 8626,
+        "gained": 67,
+        "lost": 112,
+        "targets": 8924,
+        "decoys": 89,
+        "sha256": "189cebc89e65ab1345addc0da84182986bd5bc4dfdcd339243c94681f82f6b0e"
+      },
+      "all": {
+        "cutoff": 2.8054579085579627,
+        "selected": 8760,
+        "gained": 115,
+        "lost": 26,
+        "targets": 8978,
+        "decoys": 89,
+        "sha256": "b3254ee309dcb3b1e292d17cad4c7556e39c38473a956e9399e8b36e2ecf78ef"
+      },
+      "calibrated": {
+        "cutoff": 1.4120959392369377,
+        "selected": 8671,
+        "gained": 0,
+        "lost": 0,
+        "targets": 8978,
+        "decoys": 89,
+        "sha256": "a982d7b2e8258718dcf152b9a971bff3dcf15826a6454979d8950aa4d13eee52"
+      }
+    }
+  },
+  "tmt": {
+    "both_packages": true,
+    "reporter_design_sha256": "9aa367bd7db3b6997c12e8a9f16e3e1c010a17d251c771173224486d259b1c36",
+    "design_source": "docs/literature/protein-group-fdr.md",
+    "results": {
+      "original": {
+        "rows": 8558,
+        "sha256": "58b1725852bd4c545572ab835a28047fa7fe66d88c27f98ed132dd6c644c6efa"
+      },
+      "rescored": {
+        "rows": 8558,
+        "sha256": "58b1725852bd4c545572ab835a28047fa7fe66d88c27f98ed132dd6c644c6efa"
+      },
+      "original-005": {
+        "rows": 8417,
+        "sha256": "e55816afc1738256e9269f5fd545fba93ae51f241c9764faa1d395848bc10d0f"
+      },
+      "razor-005": {
+        "rows": 8453,
+        "sha256": "ecf4b723811116fee3fa9f56ceb817c94e9ac31111dc06ed16e12d8b22c791c6"
+      },
+      "unique-005": {
+        "rows": 8432,
+        "sha256": "8ae28dc3cb23601d90b40f44887b6c43d63d84abf64edbb52ee6573d82e7a3e1"
+      },
+      "all-005": {
+        "rows": 8489,
+        "sha256": "8de937683a536de48878b44cd35f3b607369bcf0ab7d548e93e92d2250269e57"
+      },
+      "calibrated-005": {
+        "rows": 8417,
+        "sha256": "e55816afc1738256e9269f5fd545fba93ae51f241c9764faa1d395848bc10d0f"
+      }
+    },
+    "note": "Nine existing reporter channels, excluding the pooled channel. Values checked by exact matrix comparison. The assignment sensitivity changes the score inputs only."
+  },
+  "scope": "P144 human protein exports only. Independent scoring and threshold diagnostics. Original licensed search, historical score fitting and full study reproduction remain unverified."
+}

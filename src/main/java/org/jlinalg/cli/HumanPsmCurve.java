@@ -12,10 +12,15 @@ final class HumanPsmCurve {
                 double fdr, double q) {}
 
     private final NavigableMap<Double,long[]> counts;
-    private final boolean plusOne;
+    private final boolean plusOne, signed;
     private long targets, decoys;
 
     HumanPsmCurve(boolean descending, boolean plusOne) {
+        this(descending,plusOne,false);
+    }
+
+    HumanPsmCurve(boolean descending, boolean plusOne, boolean signed) {
+        this.signed = signed;
         // A lookup with either sign of zero should resolve to the same score tier.
         Comparator<Double> numeric = (a,b) -> a.doubleValue()==b.doubleValue() ? 0 : Double.compare(a,b);
         counts = new TreeMap<>(descending ? numeric.reversed() : numeric);
@@ -23,7 +28,8 @@ final class HumanPsmCurve {
     }
 
     void add(double score, boolean decoy) {
-        if (!Double.isFinite(score) || score<0)
+        if (!Double.isFinite(score)) throw new IllegalArgumentException("Expected a finite score");
+        if (!signed && score<0)
             throw new IllegalArgumentException("Expected a finite nonnegative PSM score");
         long[] bin = counts.computeIfAbsent(score==0 ? 0.0 : score, k -> new long[2]);
         if (decoy) {

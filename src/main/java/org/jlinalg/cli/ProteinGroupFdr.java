@@ -28,7 +28,16 @@ final class ProteinGroupFdr {
         double cutoff = number(opts.getOrDefault("fdr","0.01"),"FDR cutoff");
         if (cutoff < 0 || cutoff > 1) throw new IOException("Supply an --fdr between 0 and 1");
         var rows = new ArrayList<Group>();
-        var scores = new HumanPsmCurve(true, plus);
+        boolean signed = switch (opts.getOrDefault("signed-scores","no")) {
+            case "no" -> false;
+            case "yes" -> true;
+            default -> throw new IOException("Choose --signed-scores yes or no");
+        };
+        var scores = new HumanPsmCurve(true, plus, signed);
+        if (signed) {
+            meta.put("signed_scores",true);
+            warnings.add("Signed scores enabled. Check that larger scores rank higher, including negative values.");
+        }
         Map<Double,List<Observation>> byScore = new HashMap<>();
         Set<String> ids = new HashSet<>();
         int site = 0, atypical = 0, contaminants = 0;
@@ -60,7 +69,7 @@ final class ProteinGroupFdr {
                     if (value != -2 || (reported && exported.compareTo(BigDecimal.ONE)!=0)) atypical++;
                     continue;
                 }
-                if (value < 0) throw new IOException("Negative Score on a scored group at row " + n);
+                if (value < 0 && !signed) throw new IOException("Negative Score on a scored group at row " + n);
                 if (g.contaminant) contaminants++;
                 scores.add(g.score,g.reverse);
                 byScore.computeIfAbsent(g.score,k -> new ArrayList<>()).add(new Observation(g.reverse,g.reported));
