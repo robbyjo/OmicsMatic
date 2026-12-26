@@ -1,5 +1,7 @@
 # Seven Bridges RHEO local validation and automation
 
+[Review saved RHEO runs](sevenbridges-rheo/report.md) in Java with `sb-task rheo-report`. Identify missing, failed and incomplete runs before using any outputs.
+
 [Compute sample NRD from bcftools reports](sevenbridges-nrd.md) for R047. Review informative SNP counts before accepting identity. Hosted execution remains pending.
 
 **Skip live use without a RHEO-enabled EU account, an approved deployment and permission to use the data and billing group.** A run can start work immediately and incur charges. There is no draft step for automation runs. Check the platform before retrying any uncertain submission.

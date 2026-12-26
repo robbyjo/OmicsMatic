@@ -1,0 +1,193 @@
+{
+  "boundary_checks": {
+    "limits": {
+      "exit_code": 0,
+      "expected_bytes": 2097152,
+      "export_bytes": 33554432,
+      "reports": {
+        "analysis-status.json": "f2d681da8371cf782d10334f1efee6fa475c19d5a61c336da460048a969a91f1",
+        "run-report.tsv": "40046af1cd51c61b6bad79e0e9eaa10af033e40e9d4141a6c2d500166395e919",
+        "WARNINGS.md": "b5f22ca97a376097fc4714380ac490df504bcb250db235dab835b063ad572f26"
+      }
+    },
+    "oversize_input": {
+      "exit_code": 2,
+      "expected_bytes": 2097153,
+      "export_bytes": 570,
+      "reports": {
+        "analysis-status.json": "e9ee2e3c62f4ad2c5428a6bb3cbebbd693ab1f81a639af3ef129b77640f3ce75",
+        "WARNINGS.md": "f9dea7d06a969c401f670762dc756e08543261f5aeb75473f5f9264a041b7291"
+      }
+    },
+    "oversize_export": {
+      "exit_code": 2,
+      "expected_bytes": 395,
+      "export_bytes": 33554433,
+      "reports": {
+        "analysis-status.json": "e9ee2e3c62f4ad2c5428a6bb3cbebbd693ab1f81a639af3ef129b77640f3ce75",
+        "WARNINGS.md": "4d17c60fa7bee6eee5f9045d9a1fe5f6c800de47326e8e73e41346a5467033f8"
+      }
+    },
+    "private_time": {
+      "exit_code": 2,
+      "expected_bytes": 395,
+      "export_bytes": 562,
+      "reports": {
+        "analysis-status.json": "e9ee2e3c62f4ad2c5428a6bb3cbebbd693ab1f81a639af3ef129b77640f3ce75",
+        "WARNINGS.md": "da9a92f6dfcfe3a6423211ea61347d770a18721b0428d75193b78f92cf50c205"
+      }
+    },
+    "invalid_utf8": {
+      "exit_code": 2,
+      "expected_bytes": 395,
+      "export_bytes": 571,
+      "reports": {
+        "analysis-status.json": "e9ee2e3c62f4ad2c5428a6bb3cbebbd693ab1f81a639af3ef129b77640f3ce75",
+        "WARNINGS.md": "8ace434f880e92aec5a5fa462f570dc0883168a87190347899eae9c3621c9c75"
+      }
+    }
+  },
+  "boundary_method": "Guide JSON blocks encoded as UTF-8 with LF and one final newline. Pad with spaces to each indicated length for size checks. Replace end_time with private-time or append byte 0xff for the other failure checks.",
+  "method": "RHEO detailed run export reconciliation",
+  "studies": [
+    "R047"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "R047",
+      "tool_id": "seven-bridges-rheo",
+      "tool": "Seven Bridges RHEO",
+      "version": "",
+      "use_summary": "Automated processing in the main phase alongside the Seven Bridges Python client.",
+      "evidence_kind": "supplementary methods",
+      "evidence_section": "Supplementary Note 3, main phase / supplement paragraph 2276",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx"
+    }
+  ],
+  "tests_per_package": 1283,
+  "catalog_python_tests_per_checkout": 109,
+  "jars": {
+    "cumulative": "dce6183959c42bcd2a1d842963eb03dd03e7686720bd7608b406945621efd8a0",
+    "public": "7e8ca6df1d8b20c30c2833e14208fc4abd4da12f963c075bc2e664ee30821675"
+  },
+  "reference_checks": {
+    "controls": "Published RHEO run response with masked IDs replaced, generated run histories and the guide example.",
+    "scripts": {
+      "docs/literature/catalog-20261220/verify_sb_rheo.py": "f300da29ec3c5b41642d0f69f355f7ae718822e51034fdfa3e65c41c94102955",
+      "tools/literature/sevenbridges/verify_report.py": "d96c838d230a58fd0d4234e58c77a562ee257a059dc30f53219ed5eb26725560",
+      "docs/literature/catalog-20261220/verify_sb_task.py": "a222eac7bec3a60a0b276e74835774d9a01580acc676836882487df20001b0b7"
+    },
+    "articles": {
+      "R047": {
+        "article": {
+          "paper_id": "R047",
+          "pmcid": "PMC12443626",
+          "doi": "10.1038/s41586-025-09272-9",
+          "pmid": "40770095",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/PMC12443626.1.xml",
+          "bytes": 199596,
+          "md5": "48ee044ab38bae69fcfb35564f11bd1d",
+          "sha256": "172605c82458a985adda4641543cef493468794378f9c8d41a395a856b1ab175",
+          "paragraphs": 63,
+          "verified": true
+        },
+        "methods_paragraphs": [
+          2276
+        ],
+        "supplement_sha256": "6321a014eb442239930e6ccc830256e4cf351950671a9c5f0c484a9b286d4b13",
+        "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12443626.1/41586_2025_9272_MOESM1_ESM.docx",
+        "verified_pmc_metadata": true,
+        "usage": "Sanger main-phase automation with RHEO and the Seven Bridges Python client. No historical run exports were used."
+      }
+    },
+    "runtime": "Python 3.14 standard library and Java 21 targeting 17",
+    "repeat_identical_files": 4,
+    "scope": "Offline reconciliation of saved run details against a user-supplied list. Status, timings and output presence only.",
+    "warnings": [
+      "Hosted Seven Bridges and RHEO execution remain pending. No account or private history was used.",
+      "A completed report can contain remote failures. Review every ordinal before using workflow outputs."
+    ]
+  },
+  "verifier_sha256": "d96c838d230a58fd0d4234e58c77a562ee257a059dc30f53219ed5eb26725560",
+  "matched_between_packages": true,
+  "comparisons": {
+    "check_count": 12,
+    "checks": {
+      "backwards_time": "failed",
+      "cohort": "completed",
+      "duplicate_export": "failed",
+      "duplicate_request": "failed",
+      "empty_export": "completed",
+      "missing_file": "skipped",
+      "mixed": "completed",
+      "parent_mismatch": "failed",
+      "tutorial": "completed",
+      "unexpected_run": "failed",
+      "unknown_status": "failed",
+      "version_mismatch": "failed"
+    },
+    "cohort_exports": 1920,
+    "cohort_reviews": {
+      "MISSING": 128,
+      "STOP": 128,
+      "VERIFY": 1792
+    },
+    "cohort_rows": 2048,
+    "hosted_execution": false,
+    "mixed_rows": 11,
+    "mixed_states": [
+      "ABORTED",
+      "CREATED",
+      "FAILED",
+      "FINISHED",
+      "QUEUED_FOR_EXECUTION",
+      "QUEUED_FOR_TERMINATION",
+      "RUNNING",
+      "SENT_TO_EXECUTION"
+    ],
+    "status": "verified",
+    "tutorial_response_sha256": "5d353340eb5db2c548af8b1730d3642e31eef8c77fb062ed09b506fff6a2c330",
+    "tutorial_row": {
+      "absent": 0,
+      "declared": 0,
+      "nulls": 0,
+      "ordinal": 1,
+      "present": 0,
+      "queue_ms": 20200,
+      "review": "NO_OUTPUTS",
+      "runtime_ms": 213002,
+      "status": "FINISHED",
+      "unexpected": 0
+    }
+  },
+  "guide_example": [
+    {
+      "ordinal": "1",
+      "status": "MISSING",
+      "queue_ms": "NA",
+      "runtime_ms": "NA",
+      "declared": "NA",
+      "present": "NA",
+      "nulls": "NA",
+      "absent": "NA",
+      "unexpected": "NA",
+      "review": "MISSING"
+    },
+    {
+      "ordinal": "2",
+      "status": "FINISHED",
+      "queue_ms": "10000",
+      "runtime_ms": "55000",
+      "declared": "2",
+      "present": "1",
+      "nulls": "1",
+      "absent": "0",
+      "unexpected": "0",
+      "review": "CHECK_OUTPUTS"
+    }
+  ],
+  "scope": "Tool validation only. No UK Biobank runs were replayed. Expected negative controls are recorded as failed or skipped."
+}

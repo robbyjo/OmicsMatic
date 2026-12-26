@@ -18,6 +18,11 @@ public final class SevenBridgesTaskCli {
               draft also requires --allow create-draft. Creates one remote DRAFT without execution.
               start also requires --allow start-task. Starts one DRAFT and can incur charges.
               status reads one task. No automatic retries or polling.
+            sb-task rheo-report --input expected.json --runs exported.json --out NEW
+              Offline Java. Use one rheo-status request and its detailed run export, or two arrays.
+              Include nested automation and package objects. No network, Python or --allow.
+              Inspect run-report.tsv in expected order. STOP, WAIT or MISSING means hold outputs.
+              A completed audit does not establish workflow success. Check WARNINGS.md.
             sb-task rheo-validate --input request.json (--package exported.json | --schema schema.json) --out NEW
               Java only. Include inputs, even if empty. No account, network, Python or --allow.
               Check validation.tsv and WARNINGS.md. LOCAL_PARTIAL requires a manual type check.
@@ -49,10 +54,13 @@ public final class SevenBridgesTaskCli {
         }
         try {
             String action = args[0];
-            boolean offline = action.equals("rheo-validate");
+            boolean report = action.equals("rheo-report");
+            boolean offline = report || action.equals("rheo-validate");
             if (!offline && !Set.of("draft","start","status","rheo-check","rheo-run","rheo-status","rheo-state").contains(action))
                 throw new IllegalArgumentException("Choose draft, start, status or a RHEO operation");
-            var opts = options(Arrays.copyOfRange(args,1,args.length), offline
+            var opts = options(Arrays.copyOfRange(args,1,args.length), report
+                    ? Set.of("input","runs","out")
+                    : offline
                     ? Set.of("input","out","package","schema","python","allow","live","test-port","test-ca")
                     : Set.of("python","input","out",
                     "allow","live","test-port","test-ca"));
@@ -64,7 +72,8 @@ public final class SevenBridgesTaskCli {
                 manifest.put("client", offline ? "local Java" : "sevenbridges-python 2.11.2");
                 if (offline) manifest.put("options", Map.of());
                 try {
-                    if (offline) SevenBridgesValidation.validate(opts,dir,manifest,warnings);
+                    if (report) RheoReport.write(opts,dir,manifest,warnings);
+                    else if (offline) SevenBridgesValidation.validate(opts,dir,manifest,warnings);
                     else execute(opts,action,dir,manifest,warnings);
                 } catch (NoSuchFileException missing) {
                     exit[0] = 3;
@@ -78,6 +87,7 @@ public final class SevenBridgesTaskCli {
                             : "FAIL2. ANALYSIS FAILED. Check the Python installation, connection and output permissions.");
                 }
                 if (exit[0] != 0) {
+                    if (report) Files.deleteIfExists(dir.resolve("run-report.tsv"));
                     Files.deleteIfExists(dir.resolve("validation.tsv"));
                     Files.deleteIfExists(dir.resolve("task.tsv"));
                     Files.deleteIfExists(dir.resolve("automation.tsv"));
@@ -95,6 +105,10 @@ public final class SevenBridgesTaskCli {
             out.println("Review WARNINGS.md and analysis-status.json. Keep reports private.");
             return exit[0];
         } catch (Exception error) {
+            if (args[0].equals("rheo-report")) {
+                err.println("FAIL2. Supply --input and --runs with a new writable --out. Omit all API options. No remote call was made.");
+                return 2;
+            }
             if (args[0].equals("rheo-validate")) {
                 err.println("FAIL2. Use --input with --package or --schema and a new writable --out. No remote call was made.");
                 return 2;

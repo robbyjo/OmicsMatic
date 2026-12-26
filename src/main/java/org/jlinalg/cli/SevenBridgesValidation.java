@@ -35,13 +35,18 @@ final class SevenBridgesValidation {
     }
 
     private static Map<?,?> read(Map<String,String> opts, String key, Map<String,Object> manifest) throws Exception {
+        return object(readJson(opts, key, manifest), "Check --" + key + " for one UTF-8 JSON object.");
+    }
+
+    static Object readJson(Map<String,String> opts, String key, Map<String,Object> manifest) throws Exception {
         Path file = SevenBridgesTaskCli.readable(opts, key);
         byte[] bytes;
-        if (key.equals("input")) {
+        if (key.equals("input") || key.equals("runs")) {
+            int limit = key.equals("input") ? SevenBridgesTaskCli.MAX_REQUEST_BYTES : 32 * 1024 * 1024;
             try (var stream = Files.newInputStream(file)) {
-                bytes = stream.readNBytes(SevenBridgesTaskCli.MAX_REQUEST_BYTES + 1);
+                bytes = stream.readNBytes(limit + 1);
             }
-            require(bytes.length <= SevenBridgesTaskCli.MAX_REQUEST_BYTES,
+            require(bytes.length <= limit, key.equals("runs") ? "Split exports into batches of at most 32 MiB." :
                     "Use a request of at most 2 MiB, as required by the API adapter.");
         } else {
             bytes = Files.readAllBytes(file);
@@ -49,10 +54,10 @@ final class SevenBridgesValidation {
         manifest.put(key + "_sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)));
         try {
             String text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
-            return object(SimpleJson.parse(text), "Expected a JSON object");
+            return SimpleJson.parse(text);
         } catch (IOException | IllegalArgumentException ex) {
             throw new IllegalArgumentException("Check --" + key
-                    + " for one UTF-8 JSON object with unique keys, finite numbers and signed 64-bit integers.");
+                    + " for UTF-8 JSON with unique keys, finite numbers and signed 64-bit integers.");
         }
     }
 

@@ -17,7 +17,7 @@ final class SevenBridgesRheo {
     static final Pattern VERSION = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._+-]{0,127}");
     private static final Pattern SHA256 = Pattern.compile("[0-9a-f]{64}");
     private static final Set<String> ACTIONS = Set.of("rheo-check","rheo-run","rheo-status","rheo-state");
-    private static final Set<String> STATES = Set.of("CREATED","RUNNING","ABORTED","FINISHED","FAILED",
+    static final Set<String> STATES = Set.of("CREATED","RUNNING","ABORTED","FINISHED","FAILED",
             "QUEUED_FOR_EXECUTION","SENT_TO_EXECUTION","QUEUED_FOR_TERMINATION");
 
     static void write(String action, String reply, Path dir, List<String> warnings) throws IOException {
