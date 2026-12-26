@@ -20,19 +20,29 @@ final class EnrichmentRuntime {
         Unavailable(String message,Exception cause){super(message,cause);}
     }
     EnrichmentRuntime(Map<String,String> options,Path directory,Map<String,Object> session)throws Exception {
+        this(options, directory, session, false);
+    }
+    static final Map<String,String> PINS410 = Map.of("clusterProfiler", "4.10.1", "DOSE", "3.28.2",
+            "fgsea", "1.28.0", "BiocParallel", "1.36.0", "jsonlite", "2.0.0", "qvalue", "2.34.0");
+    private final boolean historical;
+    EnrichmentRuntime(Map<String,String> options, Path directory, Map<String,Object> session, boolean historical) throws Exception {
         this.session=session;
+        this.historical = historical;
+        String prefix = historical ? "JLINALG_CP410_" : "JLINALG_ENRICHMENT_";
+        String profile = historical ? "cp410" : "enrichment";
+        String version = historical ? "4.3.3" : "4.6.1";
         try {
-            if(!RegenieRuntime.windows())throw new IOException("The sealed enrichment profile requires Windows x86_64 R4.6.1");
-            rscript=path(options,"rscript","JLINALG_ENRICHMENT_RSCRIPT");
+            if(!RegenieRuntime.windows())throw new IOException("The sealed enrichment profile requires Windows x86_64 R" + version);
+            rscript=path(options,"rscript",prefix + "RSCRIPT");
             if(!Files.isRegularFile(rscript))throw new IOException("Rscript is absent: "+rscript);
-            hashes.put(rscript,hash(rscript));library=path(options,"r-library","JLINALG_ENRICHMENT_R_LIBRARY");
-            Path marker=library.resolve(".jlinalg-enrichment-runtime.json");var metadata=RegenieRuntime.object(marker);
-            if(!Objects.equals(metadata.get("pins"),PINS))throw new IOException("Main enrichment package pins differ");
-            seal(library,marker,metadata,"jlinalg-enrichment-runtime-v1");
+            hashes.put(rscript,hash(rscript));library=path(options,"r-library",prefix + "R_LIBRARY");
+            Path marker=library.resolve(".jlinalg-" + profile + "-runtime.json");var metadata=RegenieRuntime.object(marker);
+            if(!Objects.equals(metadata.get("pins"),historical ? PINS410 : PINS))throw new IOException("Main enrichment package pins differ");
+            seal(library,marker,metadata,"jlinalg-" + profile + "-runtime-v1");
             Files.copy(marker,directory.resolve("enrichment-runtime.json"));
             session.put("runtime_marker_sha256",hash(marker));session.put("runtime_library",library.toString());
             session.put("installed_package_versions",metadata.get("package_versions"));
-            if(options.get("engine").equals("dose")) {
+            if("dose".equals(options.get("engine"))) {
                 doseLibrary=path(options,"dose-library","JLINALG_DOSE_LEGACY_R_LIBRARY");Path old=doseLibrary.resolve(".jlinalg-dose-legacy-runtime.json");var legacy=RegenieRuntime.object(old);
                 if(!Objects.equals(legacy.get("version"),"4.5.0")||!Objects.equals(legacy.get("dependency_marker_sha256"),hash(marker)))throw new IOException("Legacy DOSE version or dependency profile changed");
                 seal(doseLibrary,old,legacy,"jlinalg-dose-legacy-v1");Files.copy(old,directory.resolve("dose-legacy-runtime.json"));
@@ -40,8 +50,8 @@ final class EnrichmentRuntime {
             } else doseLibrary=null;
             session.put("rscript",rscript.toString());session.put("rscript_sha256",hash(rscript));
             execute(List.of(rscript.toString(),"--version"),directory,"r-version",30);
-            if(!Files.readString(directory.resolve("r-version.log")).contains("version 4.6.1"))throw new IOException("Rscript version differs from R4.6.1");
-        }catch(IOException|IllegalArgumentException failure){throw new Unavailable("Enrichment dependency unavailable or changed: "+failure.getMessage()+". "+setup(),failure);}
+            if(!Files.readString(directory.resolve("r-version.log")).contains("version " + version))throw new IOException("Rscript version differs from R" + version);
+        }catch(IOException|IllegalArgumentException failure){throw new Unavailable("Enrichment dependency unavailable or changed: "+failure.getMessage()+". "+(historical ? ClusterProfiler410Cli.SETUP : setup()),failure);}
     }
     private static Path path(Map<String,String> options,String key,String environment)throws IOException {
         String value=options.get(key);if(value==null)value=System.getenv(environment);
@@ -69,11 +79,17 @@ final class EnrichmentRuntime {
     private void execute(List<String> command,Path directory,String stage,int timeout)throws Exception {
         session.put(stage+"_command",List.copyOf(command));var builder=new ProcessBuilder(command).directory(directory.toFile()).redirectErrorStream(true).redirectOutput(directory.resolve(stage+".log").toFile());
         var env=builder.environment();env.put("LC_ALL","C");env.put("R_LIBS_SITE","");env.put("R_LIBS_USER",library.toString());env.remove("R_HOME");
+        if (historical) {
+            env.remove("R_LIBS");
+            env.put("R_LIBS_SITE", library.toString());
+            env.put("R_DEFAULT_PACKAGES", "datasets,utils,grDevices,graphics,stats,methods");
+            env.put("TZ", "UTC");
+        }
         for(String key:List.of("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","VECLIB_MAXIMUM_THREADS"))env.put(key,"1");
         Process child=builder.start();try {
             if(!child.waitFor(timeout,TimeUnit.SECONDS)){stop(child);throw new IOException("Original enrichment stage "+stage+" timed out; inspect "+stage+".log and rerun into a new directory after correcting the resource bound");}
             session.put(stage+"_exit_code",child.exitValue());
-            if(child.exitValue()==3)throw new Unavailable("Original enrichment runtime could not load; inspect "+stage+".log and dependency-error.txt. "+setup(),null);
+            if(child.exitValue()==3)throw new Unavailable("Original enrichment runtime could not load; inspect "+stage+".log and dependency-error.txt. "+(historical ? ClusterProfiler410Cli.SETUP : setup()),null);
             if(child.exitValue()!=0)throw new IOException("Original enrichment stage "+stage+" exited "+child.exitValue()+"; inspect "+stage+".log");
         }catch(InterruptedException failure){stop(child);Thread.currentThread().interrupt();throw failure;}
     }

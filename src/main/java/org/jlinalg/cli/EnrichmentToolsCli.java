@@ -25,7 +25,9 @@ final class EnrichmentToolsCli {
             Ranking ranking,List<String> universe,List<String> query,Map<String,String> disposition,
             List<String[]> membershipAudit,int expectedQuerySize) { }
     static int run(String[] arguments,PrintStream out,PrintStream err) {
-        if(Arrays.asList(arguments).contains("--help")){out.println(GseaPlotCli.HELP + StringExtractCli.HELP + PathfindRCli.HELP + help());return 0;}
+        if (arguments.length > 0 && arguments[0].equals("gsea-410"))
+            return ClusterProfiler410Cli.run(Arrays.copyOfRange(arguments, 1, arguments.length), out, err);
+        if(Arrays.asList(arguments).contains("--help")){out.println(ClusterProfiler410Cli.HELP + GseaPlotCli.HELP + StringExtractCli.HELP + PathfindRCli.HELP + help());return 0;}
         try {
             if (arguments.length > 0 && arguments[0].equals("gseaplot"))
                 return GseaPlotCli.run(Arrays.copyOfRange(arguments, 1, arguments.length), out, err);

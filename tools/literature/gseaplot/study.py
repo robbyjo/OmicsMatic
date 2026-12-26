@@ -92,7 +92,7 @@ def plot_calls(raw, meta):
                 function="enrichplot::gseaplot", by="all", geneSetID=TARGET, title=TARGET,
                 unfiltered_source=UNFILTERED, unfiltered_source_in_supplied_archives=False,
                 ranking="Nonmissing log2FoldChange named by gene_name, sorted descending within each condition.",
-                membership="Human msigdbr gs_name and gene_symbol. Exact version unreported.")
+                membership="All human msigdbr 7.5.1 gs_name and gene_symbol pairs per paper Methods and script 10.")
 
 
 def worksheet(raw, meta):
@@ -165,7 +165,7 @@ def audit(tables, scripts):
     targets = summary(raw18, m18)
     warnings = [
         "S18 contains reported statistics. The two original GSEA plots remain unverified.",
-        "Recover the full unfiltered ranked input and exact msigdbr release or saved GSEA objects. Do not use the significant-only S6 table.",
+        "Recover the full unfiltered ranked input and the human msigdbr 7.5.1 memberships or saved GSEA objects. Do not use the significant-only S6 table.",
         "S18 core_enrichment contains leading-edge tokens only. Eleven rows contain repeated tokens. These lists cannot recover complete memberships.",
         "S18 rank is a result statistic. Compute the plot marker as the first position closest to the reported ES on the complete running curve.",
         "Script 02 labels are a separate string extraction fixture. They are unrelated to the plotted ranking."

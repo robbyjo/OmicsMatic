@@ -1,0 +1,177 @@
+{
+  "scope": "Archived clusterProfiler GSEA on supplied rankings. Direct R result slots compared with the adapter for two generated conditions and a filtered empty control.",
+  "paper": {
+    "paper": "P032",
+    "doi": "10.1038/s41586-024-08314-y",
+    "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754113/",
+    "release": "https://zenodo.org/records/13924126",
+    "script": {
+      "name": "Statistical_analyses/10_GSEA_analysis_MED12_KO.R",
+      "bytes": 2354,
+      "sha256": "6e43f327290353b2f9357ece08b3ced83062269c72ae57d02351811ee2cd588f",
+      "archive": {
+        "name": "Statistical_analyses.zip",
+        "bytes": 32489,
+        "sha256": "76920639f2941c920ef1ed46c7fc2924dd1e4bfe0955b08e66bda24ee1fc9d78",
+        "url": "https://zenodo.org/api/records/13924126/files/Statistical_analyses.zip/content"
+      },
+      "lines": [
+        3,
+        13,
+        20,
+        21,
+        24,
+        25,
+        28,
+        29,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41,
+        45,
+        46
+      ],
+      "function": "enrichplot::gseaplot",
+      "by": "all",
+      "geneSetID": "MYC_UP.V1_UP",
+      "title": "MYC_UP.V1_UP",
+      "unfiltered_source": "20230119_DESeq2_output_independent_comparisons.csv",
+      "unfiltered_source_in_supplied_archives": false,
+      "ranking": "Nonmissing log2FoldChange named by gene_name, sorted descending within each condition.",
+      "membership": "All human msigdbr 7.5.1 gs_name and gene_symbol pairs per paper Methods and script 10."
+    },
+    "reported_table": {
+      "name": "data_tables/S18_GSEA_output_clusterprofiler_MED12_KO.xlsx",
+      "bytes": 194770,
+      "sha256": "a82c6d0462e6becae90b62ef8d37484de24a6d81361e39ca7d947b493eadb802",
+      "archive": {
+        "name": "data_tables.zip",
+        "bytes": 57967623,
+        "sha256": "dc9e2efb04d24f1a6d4b8db6a8b1d5cd01c935777c3740088be339de5b5062b4",
+        "url": "https://zenodo.org/api/records/13924126/files/data_tables.zip/content"
+      },
+      "sheet": "20240515_GSEA_output_clusterpro",
+      "rows": 573,
+      "unique_terms": 525,
+      "by_condition": {
+        "Resting": {
+          "rows": 376,
+          "positive_ES": 178,
+          "negative_ES": 198,
+          "repeated_core_tokens_rows": 5
+        },
+        "Stimulated": {
+          "rows": 197,
+          "positive_ES": 29,
+          "negative_ES": 168,
+          "repeated_core_tokens_rows": 6
+        }
+      }
+    },
+    "original_fit_reproduced": false,
+    "limitations": "Full unfiltered DESeq2 output absent from both checked archives. Script 10 has no explicit seed. Study memberships and full rankings were not run."
+  },
+  "controls": {
+    "release": {
+      "jar": "a62e1eb14fa61a9adcae62126858f929ebdbb8266365fc05f8ea37e43884c772",
+      "verifier": "654eb12a28b2b90c9e9b38c8f7e7fb5db30dee1a121d497ba4b7148592b7182d",
+      "seed": 4819,
+      "paired_rows": 4,
+      "direct_r_results_identical": true,
+      "empty_rows": 0,
+      "repeated_core_rows": 2,
+      "missing_library_exit": 3,
+      "invalid_ranking_exit": 2,
+      "unmatched_identifiers_exit": 2,
+      "results_sha256": "fea0be88f5fc010004095fd2a4d7991e9c9f69e571e590e685ff1ff4e7e15197",
+      "empty_sha256": "734c8163ff63ac0aed67fe99f4b1eb8b177802a03faa76042da08ca6771f5ab1",
+      "synthetic": true,
+      "status": "PASS"
+    },
+    "cum": {
+      "jar": "61e98483424870b8341e64d21cf69264fd62025be9873b999efbf675489c32ba",
+      "verifier": "654eb12a28b2b90c9e9b38c8f7e7fb5db30dee1a121d497ba4b7148592b7182d",
+      "seed": 4819,
+      "paired_rows": 4,
+      "direct_r_results_identical": true,
+      "empty_rows": 0,
+      "repeated_core_rows": 2,
+      "missing_library_exit": 3,
+      "invalid_ranking_exit": 2,
+      "unmatched_identifiers_exit": 2,
+      "results_sha256": "fea0be88f5fc010004095fd2a4d7991e9c9f69e571e590e685ff1ff4e7e15197",
+      "empty_sha256": "734c8163ff63ac0aed67fe99f4b1eb8b177802a03faa76042da08ca6771f5ab1",
+      "synthetic": true,
+      "status": "PASS"
+    }
+  },
+  "runtime": {
+    "r": {
+      "url": "https://cran.r-project.org/bin/windows/base/old/4.3.3/R-4.3.3-win.exe",
+      "sha256": "f1f8c839b143571a696383de5a91a4692363a2e7a4e77ce697743bef10692ae5",
+      "bytes": 82637800
+    },
+    "package_lock": "tools/literature/clusterprofiler410/packages.json",
+    "lock_sha256": "4d8010325fa717f3bbd0646e69ab38b97cd2ddaa69b58e99416db83f232c1f42",
+    "packages": 109,
+    "installed_file_count": 5230,
+    "pins": {
+      "BiocParallel": "1.36.0",
+      "DOSE": "3.28.2",
+      "clusterProfiler": "4.10.1",
+      "fgsea": "1.28.0",
+      "jsonlite": "2.0.0",
+      "qvalue": "2.34.0"
+    },
+    "checked_source_archives": {
+      "https://bioconductor.uib.no/packages/3.18/bioc/src/contrib/clusterProfiler_4.10.1.tar.gz": "ae47868112290cfe205765620239d5f0a9c6cf8af995b32151eff896044891cb",
+      "https://bioconductor.uib.no/packages/3.18/bioc/src/contrib/DOSE_3.28.2.tar.gz": "ee22b726664304643116a88c40eb8b2032e2a4faa92c2b2523986ddf19a2644e",
+      "https://bioconductor.uib.no/packages/3.18/bioc/src/contrib/fgsea_1.28.0.tar.gz": "14938064e7a492b9a0edb8ac068b107a86e613df232f58820984df672369d36b"
+    }
+  },
+  "whole_study_replayed": false,
+  "example": {
+    "synthetic": true,
+    "files": {
+      "conditions.csv": "f59ef978036d3667f266416649b63baeca277419b0d3af3dc913ca11484d18ee",
+      "inputs.tsv": "12fe3141f581637beaf59872324a0af6c1ae87bd8d3ddb6d1bbc4eaf40d5cbe6",
+      "results.tsv": "fea0be88f5fc010004095fd2a4d7991e9c9f69e571e590e685ff1ff4e7e15197",
+      "sets.tsv": "001e7cfd13806eb512c82445e437d963494c730102c4102eb42e7da2143997e9",
+      "WARNINGS.md": "41f05f4eafc96b574109432ad1b661730d1a2f9c2ee36b17f592ffbf1cd7ce71"
+    },
+    "command": "enrichment-tools gsea-410 --p032 example/conditions.csv --memberships example/sets.tsv --seed 4819 --rscript $r --r-library $lib --out paired --no-config"
+  },
+  "java_per_build": 1259,
+  "initially_skipped_per_build": 4,
+  "additional_original_R_tests_per_build": 9,
+  "remaining_skips_per_build": 0,
+  "python_per_checkout": 115,
+  "local_source_hashes": {
+    "tools/literature/clusterprofiler410/verify.py": "654eb12a28b2b90c9e9b38c8f7e7fb5db30dee1a121d497ba4b7148592b7182d",
+    "src/main/resources/org/jlinalg/omics/clusterprofiler410.R": "56e18d69e9bc28c311ac6b3dc71a3fdd91901eef60f1b8f63c09a913ebb47155",
+    "src/main/java/org/jlinalg/cli/EnrichmentToolsCli.java": "88523b8a9623e722290369b76b2740d57f58d20ae8ca0438779a748df2a4e634",
+    "src/main/java/org/jlinalg/cli/EnrichmentRuntime.java": "28eceded42e03770721096c1799a17b931be56653805c3bca375aa17fa8d90f1",
+    "src/main/java/org/jlinalg/cli/ClusterProfiler410Cli.java": "432fb07205180e206fde96e6915f8f3a64526016f34ed096902c03f16eb64574",
+    "src/main/java/org/jlinalg/cli/ClusterProfiler410Input.java": "f43d9b91084fb1496a61a9d0bb8cb47881b4c58adf16e83cbe49819a82262cf0",
+    "src/main/java/org/jlinalg/cli/ClusterProfiler410Audit.java": "f4abf157ef5e256908730e218cfb57348a6c56ca83cb370ea77dac5bb816d50c",
+    "src/test/java/org/jlinalg/cli/ClusterProfiler410Test.java": "7bbc3ac82394534ffc3d8628551e8f855376f6077c70a0e229f1705c806fdca9",
+    "tools/literature/clusterprofiler410/setup.py": "a1b17355e8c8763c6a29cef24146c493607ce09f24101a1c35f8940cdef15e08",
+    "tools/literature/clusterprofiler410/packages.json": "4d8010325fa717f3bbd0646e69ab38b97cd2ddaa69b58e99416db83f232c1f42",
+    "tools/literature/gseaplot/study.py": "63100fe66032f2c14d00c5a924dc7c7cd885ca4ee6663031a62c6f1c35318a52"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "methods.tsv": "855d4804da1aceb5ccc28906c65a4b4590c7d85aaf9a3074cc5bec596cd75d91",
+    "observations.tsv": "1d06a90f460a51721c7282ab397383cfb7f97277f7c477c57b10c688f27ef4d5",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "ba726c425852fc74a326db15991f471bf1b18cd79a4d2596402eb45f37aa8d8e",
+    "summary.tsv": "f6b85b1398b64adf42180b7931e57d2e881f9df5bf4cb2ddef091740e47b5b60",
+    "tools.tsv": "294028ca6e429db7370b5e0945225683a4af37ad23baee57eac9f05bff9f9788"
+  },
+  "jars": {
+    "public": "a62e1eb14fa61a9adcae62126858f929ebdbb8266365fc05f8ea37e43884c772",
+    "cumulative": "61e98483424870b8341e64d21cf69264fd62025be9873b999efbf675489c32ba"
+  }
+}
