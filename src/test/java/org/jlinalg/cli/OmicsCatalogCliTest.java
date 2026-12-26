@@ -1725,6 +1725,55 @@ class OmicsCatalogCliTest {
         assertTrue(console.contains("No study analyses ran"));
     }
 
+    @ParameterizedTest
+    @CsvSource({"ice-analysis,P011,EditCo ICE CRISPR Analysis v3.0",
+            "deepstarr,P138,study-specific adaptation",
+            "review-alphafold-3,R042,AlphaFold Server",
+            "review-longread-umi,P054,exact study revision",
+            "review-medaka,P054,software version is unspecified"})
+    void reviewedSkipIsConsistent(String id, String study, String detail) throws IOException {
+        String console = run(0,"--id",id);
+        assertEquals(1,totals().get("skip_labels"));
+        var line = read("skipped.tsv").lines().skip(1).findFirst().orElseThrow().split("\t",-1);
+        assertEquals(id,line[0]);
+        assertEquals(study,line[6]);
+        String action = line[7];
+        assertTrue(action.startsWith("Skip " + study + " execution."));
+        assertTrue(action.contains(detail));
+        for (String text : List.of(console,read("WARNINGS.md"),read("tools.tsv")))
+            assertTrue(text.contains(action),detail);
+        assertTrue(console.contains("No study analyses ran"));
+    }
+
+    @Test void twoPendingToolsKeepDistinctWarningsInEarlySnapshot() throws IOException {
+        run(0,"--snapshot","20261215","--paper","P054","--status","needs-project-review");
+        assertEquals(2,totals().get("skip_labels"));
+        String warnings = read("WARNINGS.md");
+        assertTrue(warnings.contains("exact study revision"));
+        assertTrue(warnings.contains("software version is unspecified"));
+        assertFalse(warnings.contains("AlphaFold Server"));
+    }
+
+    @Test void foreignPaperWithSameLocalIdDoesNotInheritReview() throws IOException {
+        var catalog = Files.createDirectory(tmp.resolve("catalog"));
+        for (String file : List.of("papers.tsv","tool-uses.tsv","implementation-status.tsv","version-evidence.tsv")) {
+            try (var in = getClass().getResourceAsStream("/org/jlinalg/catalog-20261225-r16/" + file)) {
+                assertNotNull(in);
+                Files.copy(in,catalog.resolve(file));
+            }
+        }
+        var papers = catalog.resolve("papers.tsv");
+        String prior = Files.readString(papers);
+        String changed = prior.replace("PMC13645644","PMC99999999");
+        assertNotEquals(prior,changed);
+        Files.writeString(papers,changed);
+        run(0,"--id","ice-analysis","--catalog",catalog.toString());
+        assertEquals(1,totals().get("skip_labels"));
+        assertTrue(read("skipped.tsv").contains("No validated implementation"));
+        assertFalse(read("tools.tsv").contains("EditCo ICE"));
+        assertFalse(read("WARNINGS.md").contains("EditCo ICE"));
+    }
+
     @Test void searchByTitle() throws IOException {
         run(0,"--search","a cross-population compendium");
         assertEquals(1,totals().get("papers"));

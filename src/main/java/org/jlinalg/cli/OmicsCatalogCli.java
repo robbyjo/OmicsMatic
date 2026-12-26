@@ -136,6 +136,7 @@ final class OmicsCatalogCli {
     private static Map<Integer,CSVRecord> validate(Map<String,CSVRecord> papers, Map<String,CSVRecord> tools,
                                                    List<CSVRecord> uses, List<CSVRecord> versions) {
         var counts = new HashMap<String,Counts>();
+        var reviews = new HashMap<String,String>();
         for (var u : uses) {
             String id = u.get("tool_id");
             require(papers.containsKey(u.get("paper_id")) && tools.containsKey(id)
@@ -178,6 +179,35 @@ final class OmicsCatalogCli {
                 + "--scope variant --out NEW for shared frequencies. Choose --scope gene for gene-specific markers. "
                 + "Check forward alleles and METAL weights. See docs/literature/apex/FREQUENCIES.md.";
     }
+
+    // The evidence in docs/literature/pending-source-review.json applies only to these observations.
+    private record SkipReview(String status, String study, String pmcid, String version, String advice) {
+        boolean matches(CSVRecord tool, CSVRecord paper, CSVRecord use) {
+            return status.equals(tool.get("project_status")) && tool.get("source_publication").isBlank()
+                    && study.equals(use.get("paper_id")) && pmcid.equals(paper.get("pmcid"))
+                    && version.equals(use.get("version"));
+        }
+    }
+
+    private static final Map<String,SkipReview> REVIEWED_SKIPS = Map.of(
+            "ice-analysis", new SkipReview("missing","P011","PMC13645644","3",
+                    "Skip P011 execution. The study cites EditCo ICE CRISPR Analysis v3.0. Check a matching "
+                    + "study report and the reported software version before comparing results."),
+            "review-longread-umi", new SkipReview("needs-project-review","P054","PMC12823411","0.3.2",
+                    "Skip P054 execution. The paper reports study-modified longread_umi v0.3.2. Establish the "
+                    + "exact study revision and its provenance. A public base release alone cannot verify the "
+                    + "changes."),
+            "review-medaka", new SkipReview("needs-project-review","P054","PMC12823411","",
+                    "Skip P054 execution. The medaka software version is unspecified in the cited passage. "
+                    + "Verify the software build from the authors’ environment record. A model identifier does "
+                    + "not identify the software release."),
+            "deepstarr", new SkipReview("missing","P138","PMC13553301","",
+                    "Skip P138 execution. The paper reports a study-specific adaptation of the DeepSTARR "
+                    + "architecture. Require independent evidence for the study’s adapted model before treating "
+                    + "a public implementation as equivalent."),
+            "review-alphafold-3", new SkipReview("needs-project-review","R042","PMC13391353","3",
+                    "Skip R042 execution. The study used AlphaFold 3 via AlphaFold Server. Require authorized "
+                    + "study-specific evaluation. A database lookup cannot validate the server results."));
 
     private static String action(CSVRecord t) {
         if ("pending publication".equals(t.get("source_publication")))
@@ -981,6 +1011,7 @@ final class OmicsCatalogCli {
         var uses = read(source,snapshot,"tool-uses.tsv",USE,m);
         var versions = validate(papers,tools,uses,read(source,snapshot,"version-evidence.tsv",VERSION,m));
         var counts = new HashMap<String,Counts>();
+        var reviews = new HashMap<String,String>();
         var found = new HashSet<String>();
         int selected = 0, cited = 0, differences = 0;
         String columns = "observation_row " + USE + " supplementary_version supplementary_type supplementary_url"
@@ -996,6 +1027,8 @@ final class OmicsCatalogCli {
                 if (!select(opts,papers.get(paper),u,t,v)) continue;
                 found.add(paper);
                 counts.computeIfAbsent(tool,k -> new Counts()).add(u);
+                var review = REVIEWED_SKIPS.get(tool);
+                if (review != null && review.matches(t,papers.get(paper),u)) reviews.put(tool,review.advice());
                 selected++;
                 var route = OmicsCatalogFamilies.find(t);
                 if (route != null && skipReason(t).isEmpty()) {
@@ -1025,6 +1058,7 @@ final class OmicsCatalogCli {
         }
         int pairs = 0;
         var held = new ArrayList<String>();
+        var steps = new HashMap<String,String>();
         var identifiers = new TreeSet<String>();
         try (var f = output(dir,"tools.tsv","tool_id","tool","project_status","matching_papers","matching_uses",
                 "source_publication","public_source_url","next_step")) {
@@ -1033,8 +1067,11 @@ final class OmicsCatalogCli {
                 var n = counts.get(id);
                 if (n == null) continue;
                 String state = t.get("project_status"), publication = t.get("source_publication");
-                String advice = action(t);
-                if (!skipReason(t).isEmpty()) held.add(id);
+                String advice = n.uses == 1 && reviews.containsKey(id) ? reviews.get(id) : action(t);
+                if (!skipReason(t).isEmpty()) {
+                    held.add(id);
+                    steps.put(id,advice);
+                }
                 pairs += n.papers.size();
                 identifiers.add(id);
                 f.printRecord(id,t.get("tool"),state,n.papers.size(),n.uses,publication,
@@ -1052,7 +1089,7 @@ final class OmicsCatalogCli {
                 var t = tools.get(id);
                 var n = counts.get(id);
                 f.printRecord(id,t.get("tool"),t.get("project_status"),skipReason(t),n.papers.size(),n.uses,
-                        String.join(",",new TreeSet<>(n.papers)),action(t));
+                        String.join(",",new TreeSet<>(n.papers)),steps.get(id));
             }
         }
         if (selected == 0) warnings.add("No matches. Remove a filter or use --search for a partial name.");
@@ -1065,9 +1102,12 @@ final class OmicsCatalogCli {
         if (hold > 0) warnings.add("Skip analyses for " + hold + " unavailable, excluded or unverified "
                 + (hold == 1 ? "label" : "labels") + " in the public build. Read skipped.tsv for affected papers, "
                 + "reasons and next steps. If installation is unavailable or prohibited, skip that analysis.");
-        if (hold == 1) {
-            var t = tools.get(held.get(0));
-            warnings.add(t.get("tool") + " [" + held.get(0) + "] " + skipReason(t) + ". " + action(t));
+        // Keep the complete next steps in skipped.tsv for broad queries.
+        if (hold <= 5) {
+            for (String id : held) {
+                var t = tools.get(id);
+                warnings.add(t.get("tool") + " [" + id + "] " + skipReason(t) + ". " + steps.get(id));
+            }
         }
         var totals = new LinkedHashMap<String,Integer>();
         totals.put("papers",found.size());

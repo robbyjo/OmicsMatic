@@ -488,6 +488,14 @@ Review [seven Genomic SEM uses](genetic-parallel/study-uses.md). [Run genetic pa
 
 Use the [catalog search](catalog-20261225-r16/README.md) to narrow the list to a particular study. Check `skipped.tsv` even when the search succeeds. A supported command for an exported file covers only the operation in its guide. Keep the original acquisition, search or hosted analysis marked as skipped until it has been independently verified.
 
+**Read the next step for each skipped tool.** In a new output directory, run
+`java -jar omicsmatic.jar omics-catalog search --paper P054 --out review`.
+For up to five skipped labels the console and `WARNINGS.md` show each reason and action.
+For larger searches use the `next_step` column in `skipped.tsv`. The same advice appears in
+`tools.tsv`. The five study reviews below apply only to a single matching observation with
+the reviewed paper ID, PMC ID, version field and status. A missing version stays blank.
+Catalog searches do not run the underlying analyses.
+
 **Source review updated 26 December 2026.** [Five attributions from four papers](pending-source-review.json) distinguish the software named by each study from the evidence still needed for validation. The review leaves all execution statuses in place. For P054 the [public release](https://github.com/SorenKarst/longread_umi/releases/tag/v0.3.2) establishes the base version only.
 
 From the repository root, run `python tools/literature/check_pending_evidence.py` to list all 17 outstanding actions as TSV. Add `--fetch` to check the four public article snapshots against their recorded SHA-256 digests, DOIs and paragraph anchors in memory. Paragraph hashes cover the UTF-8 text of each XML paragraph with inline nodes joined in document order and outer whitespace removed. The [checker](../../tools/literature/check_pending_evidence.py) performs no study analysis. An unavailable input returns SKIP3. A mismatch returns FAIL2 and withholds the list.
