@@ -8,6 +8,7 @@ import java.util.*;
 /** Ordered one-based GATK copy-number tables with SAM sample and sequence metadata. */
 final class GatkCopyTable implements AutoCloseable {
     static final String LOCUS="CONTIG\tSTART\tEND\t";
+    static final String GC=LOCUS+"GC_CONTENT";
     static final String RATIOS=LOCUS+"LOG2_COPY_RATIO";
     static final String COUNTS="CONTIG\tPOSITION\tREF_COUNT\tALT_COUNT\tREF_NUCLEOTIDE\tALT_NUCLEOTIDE";
     static final String SEGMENTS=LOCUS+"NUM_POINTS_COPY_RATIO\tMEAN_LOG2_COPY_RATIO";
@@ -25,14 +26,26 @@ final class GatkCopyTable implements AutoCloseable {
     private final String header;
     private final int width;
     private int rank=-1,last,line;
+    int gcColumn=-1;
     String sample;
     int start,end;
 
     GatkCopyTable(Path file,String header) throws IOException {
+        this(file,header,Files.newBufferedReader(file));
+    }
+
+    // Native GATK HDF5 files store a SAM dictionary separately from the samples.
+    static Map<String,Contig> dictionary(Path path,String text) throws IOException {
+        try (var stream=new BufferedReader(new StringReader(text));
+             var table=new GatkCopyTable(path,"",stream)) {
+            return table.contigs;
+        }
+    }
+
+    private GatkCopyTable(Path file,String header,BufferedReader input) throws IOException {
         this.file=file;
         this.header=header;
-        width=header.split("\t").length;
-        in=Files.newBufferedReader(file);
+        in=input;
         try {
             String s;
             while ((s=in.readLine())!=null) {
@@ -50,8 +63,22 @@ final class GatkCopyTable implements AutoCloseable {
                     sample=name;
                 }
             }
-            if (sample==null || contigs.isEmpty()) throw bad("Supply @SQ dictionary and @RG sample (SM)");
-            if (!header.equals(s)) throw bad("Expected "+header.replace('\t',' '));
+            if (contigs.isEmpty()) throw bad("Supply @SQ dictionary");
+            if (header.isEmpty()) {
+                if (s!=null || sample!=null) throw bad("Expected only a SAM sequence dictionary");
+                width=0;
+            } else if (header.equals(GC)) {
+                if (s==null || !s.startsWith(LOCUS)) throw bad("Expected CONTIG START END followed by GC_CONTENT");
+                var fields=Arrays.asList(s.split("\t",-1));
+                width=fields.size();
+                gcColumn=fields.indexOf("GC_CONTENT");
+                if (gcColumn<3 || new HashSet<>(fields).size()!=width || fields.stream().anyMatch(String::isBlank))
+                    throw bad("Supply unique annotation headers including GC_CONTENT");
+            } else {
+                if (sample==null) throw bad("Supply @SQ dictionary and @RG sample (SM)");
+                if (!header.equals(s)) throw bad("Expected "+header.replace('\t',' '));
+                width=header.split("\t").length;
+            }
         } catch (IOException | RuntimeException ex) {
             in.close();
             throw ex;

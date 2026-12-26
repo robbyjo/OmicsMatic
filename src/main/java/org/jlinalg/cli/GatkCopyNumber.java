@@ -13,6 +13,10 @@ import static org.jlinalg.cli.GatkCopyTable.Segment;
 final class GatkCopyNumber {
     private GatkCopyNumber() {}
     static final String HELP="""
+        gatk-tools --method denoise-read-counts --input COUNTS.tsv|COUNTS.hdf5 --out NEW
+          [--annotated-intervals GC.tsv] [--count-panel PON.hdf5] [--number-of-eigensamples N]
+          Native Java. A panel supplies its own GC settings. With no panel only standardization runs.
+          Check normalization.tsv, intervals.tsv and WARNINGS.md. See docs/literature/gatk-denoise.md.
         gatk-tools --method model-segments --ratios DENOISED.tsv [--tumor-counts T.tsv [--normal-counts N.tsv]]
           --gatk OFFICIAL_LOCAL.jar [--gatk-version 4.7.0.0|4.1.9.0 --java JAVA --memory-mb 2048 --timeout 3600] --out NEW
         gatk-tools --method call-copy-ratio-segments --input SAMPLE.cr.seg --out NEW   (native Java)
@@ -29,6 +33,7 @@ final class GatkCopyNumber {
 
         """;
     static final Map<String,Set<String>> OPTIONS=Map.of(
+            "denoise-read-counts",GatkDenoise.OPTIONS,
             "plot-modeled-segments",GatkSegmentPlot.OPTIONS,
             "genotype-hets",GatkHets.OPTIONS,
             "model-segments",Set.of("ratios","tumor-counts","normal-counts","gatk","gatk-version","java","memory-mb","timeout"),
@@ -38,6 +43,16 @@ final class GatkCopyNumber {
     static int run(String method,Map<String,String> o,PrintStream out,PrintStream err) {
         return VariantScoreAnalysis.execute("gatk-tools",method,o,out,err,(dir,m,w)->{
             Map<String,Pin> files=new LinkedHashMap<>();
+            if (method.equals("denoise-read-counts")) {
+                for (String k:o.keySet()) if (!GatkDenoise.OPTIONS.contains(k))
+                    throw new IOException("--"+k+" does not apply to "+method);
+                Path counts=pin(o,"input",files);
+                Path panel=o.containsKey("count-panel") ? pin(o,"count-panel",files) : null;
+                Path gc=o.containsKey("annotated-intervals") ? pin(o,"annotated-intervals",files) : null;
+                GatkDenoise.run(o,dir,counts,panel,gc,m,w);
+                checkInputs(files,m);
+                return;
+            }
             if (method.equals("plot-modeled-segments")) {
                 for (String k:o.keySet()) if (!GatkSegmentPlot.OPTIONS.contains(k))
                     throw new IOException("--"+k+" does not apply to "+method);

@@ -1,5 +1,7 @@
 # GATK copy ratios in human exomes
 
+[Normalize interval counts and denoise copy ratios](gatk-denoise.md) with Java from TSV or HDF5. Check retained targets and GC correction before fitting segments.
+
 [Plot modeled copy ratios and allele fractions](gatk-segment-plots.md) locally. Check segment boundaries and missing values in the offline viewer.
 
 [Count copy-number events and affected patients](cna-burden.md) from R006, event ledgers or GATK segments. Resolve the conflicting R006 group totals before interpreting comparisons.
