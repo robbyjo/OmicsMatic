@@ -1,0 +1,240 @@
+{
+  "scope": "P042 MutPanning formatting and post-significance filtering. Generated controls only. Study inputs and installed revision unknown.",
+  "paper": {
+    "paper_id": "P042",
+    "article": {
+      "pmcid": "PMC12851938",
+      "doi": "10.1038/s41586-025-09812-3",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12851938.1/PMC12851938.1.xml",
+      "sha256": "f0afc65188e9145ff67bf07b2368a662d51fa8661da21a7cad0ea07e94230c9d"
+    },
+    "paragraph_sha256": "a49a22ebc6de76c07baffda0bc23980f6ea94a230e2ccd208e0418aa4f33ba43",
+    "body_paragraph_zero_based": 47,
+    "workflow": "IntOGen v2023",
+    "component": "MutPanning",
+    "installed_version": null,
+    "seed": null,
+    "replayed": false
+  },
+  "controls": {
+    "cum": {
+      "upstream": {
+        "upstream": true,
+        "matched": [
+          "prepare/mutations.maf",
+          "prepare/samples.tsv",
+          "standard/masked.tsv",
+          "uniform/masked.tsv",
+          "standard/mutpanning.tsv",
+          "uniform/mutpanning.tsv"
+        ],
+        "hashes": {
+          "prepare/mutations.maf": "f07b5da72ac7ce405ea3e26dd3b4a4e3185e27d837c6980780ad3444aeae4c54",
+          "prepare/samples.tsv": "a0e8a027dfac53ef8da76cc2da4e985ba4aaa6abc599a1bcda7ea2e91cef40a5",
+          "standard/filter-audit.tsv": "267230aa77d5d014544687c4469eb325ecc1cd30564478464cc0f440214a588c",
+          "standard/masked.tsv": "569e37c621339d215caa0ec7a2bec67fd34c7296d0d33a0b1a264ef12557296e",
+          "standard/mutpanning.tsv": "ff06090530f0015af9bb1b897b73ae1ce416f14889bac305c08402ccf579f5a4",
+          "uniform/filter-audit.tsv": "d761269d4119bd131d402b86b6398f42c6042da4f1c126c9ad9060533c25c518",
+          "uniform/masked.tsv": "3b9abcb260c172e3cf8bcdc17dc35f885b48e551bc755be88c67cee7fdd48685",
+          "uniform/mutpanning.tsv": "5bfedad543560e4e7a016a9c1ba5e3a77bab6984958d7695e632f6c1439fe6a4"
+        },
+        "exits": {
+          "prepare": 0,
+          "standard": 0,
+          "uniform": 0,
+          "reuse": 0,
+          "missing": 3,
+          "invalid": 2
+        }
+      },
+      "boundaries": {
+        "queries": 180,
+        "masked": 66,
+        "unmasked": 114
+      },
+      "fit": {
+        "control": "Five independent generated MutPanning, CBaSE, OncodriveCLUSTL, OncodriveFML and SMRegions outputs with two synthetic companion tables. Interface only. No real cohort or optional stochastic refinement.",
+        "qc": {
+          "METHOD": "mutpanning",
+          "ROWS": "5",
+          "FINITE_P": "5",
+          "NOMINATED": "5",
+          "ABSOLUTE": "1.6671712444176519",
+          "RELATIVE": "0.5044900422766018",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "selection_pairs_verified": 5,
+        "hashes": {
+          "method-qc.tsv": "515ffc5a1abe7ed142b1db124de8c09344d3ae214ce7e297b743e3aa6a295ef1",
+          "pvalues.tsv": "6f6c7fe9f20af82611da70347d3d0b61c6d1b7080aca3f43faae4988b3bdb10d",
+          "ballots.tsv": "2e5cbf27dc6f3d6e5d7560d71df27bc2bfe39412ffbfcb723a4adf495b336376",
+          "ranking.tsv": "4e2708ff5195d98f5e05a6f2b0ac7433f53f974bc8734a61191cc3c8622fb4d4",
+          "weights.tsv": "aada7866142d1373e6fa55dbd9fbc56781821b724c36baf8a3739b132b759847",
+          "stouffer.tsv": "3ed9ff5763104d773287a7417c780dd40781f29fd11c6ba912a307872bdfc493",
+          "excluded.tsv": "68a06d2a2520a195d7f229d9bc4b6f1efa45df6e6e9dafea9081d3f9830da347"
+        }
+      }
+    },
+    "release": {
+      "upstream": {
+        "upstream": true,
+        "matched": [
+          "prepare/mutations.maf",
+          "prepare/samples.tsv",
+          "standard/masked.tsv",
+          "uniform/masked.tsv",
+          "standard/mutpanning.tsv",
+          "uniform/mutpanning.tsv"
+        ],
+        "hashes": {
+          "prepare/mutations.maf": "f07b5da72ac7ce405ea3e26dd3b4a4e3185e27d837c6980780ad3444aeae4c54",
+          "prepare/samples.tsv": "a0e8a027dfac53ef8da76cc2da4e985ba4aaa6abc599a1bcda7ea2e91cef40a5",
+          "standard/filter-audit.tsv": "267230aa77d5d014544687c4469eb325ecc1cd30564478464cc0f440214a588c",
+          "standard/masked.tsv": "569e37c621339d215caa0ec7a2bec67fd34c7296d0d33a0b1a264ef12557296e",
+          "standard/mutpanning.tsv": "ff06090530f0015af9bb1b897b73ae1ce416f14889bac305c08402ccf579f5a4",
+          "uniform/filter-audit.tsv": "d761269d4119bd131d402b86b6398f42c6042da4f1c126c9ad9060533c25c518",
+          "uniform/masked.tsv": "3b9abcb260c172e3cf8bcdc17dc35f885b48e551bc755be88c67cee7fdd48685",
+          "uniform/mutpanning.tsv": "5bfedad543560e4e7a016a9c1ba5e3a77bab6984958d7695e632f6c1439fe6a4"
+        },
+        "exits": {
+          "prepare": 0,
+          "standard": 0,
+          "uniform": 0,
+          "reuse": 0,
+          "missing": 3,
+          "invalid": 2
+        }
+      },
+      "boundaries": {
+        "queries": 180,
+        "masked": 66,
+        "unmasked": 114
+      },
+      "fit": {
+        "control": "Five independent generated MutPanning, CBaSE, OncodriveCLUSTL, OncodriveFML and SMRegions outputs with two synthetic companion tables. Interface only. No real cohort or optional stochastic refinement.",
+        "qc": {
+          "METHOD": "mutpanning",
+          "ROWS": "5",
+          "FINITE_P": "5",
+          "NOMINATED": "5",
+          "ABSOLUTE": "1.6671712444176519",
+          "RELATIVE": "0.5044900422766018",
+          "LOWER_ABSOLUTE": "0.0",
+          "LOWER_RELATIVE": "0.0",
+          "EXCLUDED": "false"
+        },
+        "selection_pairs_verified": 5,
+        "hashes": {
+          "method-qc.tsv": "515ffc5a1abe7ed142b1db124de8c09344d3ae214ce7e297b743e3aa6a295ef1",
+          "pvalues.tsv": "6f6c7fe9f20af82611da70347d3d0b61c6d1b7080aca3f43faae4988b3bdb10d",
+          "ballots.tsv": "2e5cbf27dc6f3d6e5d7560d71df27bc2bfe39412ffbfcb723a4adf495b336376",
+          "ranking.tsv": "4e2708ff5195d98f5e05a6f2b0ac7433f53f974bc8734a61191cc3c8622fb4d4",
+          "weights.tsv": "aada7866142d1373e6fa55dbd9fbc56781821b724c36baf8a3739b132b759847",
+          "stouffer.tsv": "3ed9ff5763104d773287a7417c780dd40781f29fd11c6ba912a307872bdfc493",
+          "excluded.tsv": "68a06d2a2520a195d7f229d9bc4b6f1efa45df6e6e9dafea9081d3f9830da347"
+        }
+      }
+    }
+  },
+  "runtime": {
+    "sources": {
+      "Filter_Step2.java": [
+        "https://raw.githubusercontent.com/vanallenlab/MutPanningV2/b0bb2430aa0ddd1f346259973249c6e89dc7564d/Filter_Step2.java",
+        "2150fab231211963a1284705508537a77017597b5b56482dd98faacffcacfca7"
+      ],
+      "Filter_Step3.java": [
+        "https://raw.githubusercontent.com/vanallenlab/MutPanningV2/b0bb2430aa0ddd1f346259973249c6e89dc7564d/Filter_Step3.java",
+        "7789a1e0c583754557b77e0272f17d292030c44b23a4a2657d995d47874f5080"
+      ],
+      "intogen_core/readers.py": [
+        "https://raw.githubusercontent.com/bbglab/intogen-plus/ac28bb1326985aa49103914ef3c6b8474e063d89/core/intogen_core/readers.py",
+        "a7aed9f31c23849aa40ebdfd29eb28fb943db87d3e23d1572e5f3bd0b3f652b7"
+      ],
+      "mutpanning_muts.py": [
+        "https://raw.githubusercontent.com/bbglab/intogen-plus/ac28bb1326985aa49103914ef3c6b8474e063d89/core/intogen_core/formatters/mutpanning_muts.py",
+        "b8ed9511b8285b604c2b33be89d5c6caf8012c97eb9363664cf0f36f84ed079f"
+      ],
+      "mutpanning_samples.py": [
+        "https://raw.githubusercontent.com/bbglab/intogen-plus/ac28bb1326985aa49103914ef3c6b8474e063d89/core/intogen_core/formatters/mutpanning_samples.py",
+        "fc422562893e5c5cba70caad9d76eeb24cd81315c03750edf6a19f4be6725633"
+      ],
+      "lift.whl": [
+        "https://files.pythonhosted.org/packages/b1/61/e3afcf369fe45223cfebfbb8cde46d521e2786889c1b3eed01ee08adb626/pyliftover-0.4.1-py3-none-any.whl",
+        "49ef8938010d2e934abb483d3ef8073897ed6b88bcd978c486c8f7631c24dbc1"
+      ]
+    },
+    "reference_tag": "b0bb2430aa0ddd1f346259973249c6e89dc7564d",
+    "workflow": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/intogen.nf",
+    "reference_recipe": "https://github.com/bbglab/intogen-plus/blob/ac28bb1326985aa49103914ef3c6b8474e063d89/build/datasets/mutpanning/download.sh",
+    "execution": "Generated inputs on Windows. Compiled and called the unmodified upstream Filter_Step2 and Filter_Step3 classes in a fresh JVM. Imported the pinned formatters and reader with pyliftover 0.4.1 in an isolated Python process.",
+    "normalization": "Universal line endings. Samples compared by name and cohort, independently requiring contiguous zero-based IDs.",
+    "actual_paper_data": false,
+    "blat_executed": false,
+    "significance_model_executed": false,
+    "python": "3.15.3",
+    "java": "openjdk 21.0.4 2024-07-16 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)"
+  },
+  "warnings": [
+    "The IntOGen formatter retains source strand, chromosome and allele fields for a single-base projection. Review reverse and cross-chromosome mappings.",
+    "No original scoring, hotspot query generation, BLAT execution or study analysis. Supply verified alignment evidence from the correct model."
+  ],
+  "whole_study_replayed": false,
+  "example": {
+    "command": "intogen mutpanning-prepare --vep example/TEST.parsed.tsv --chain example/liftover/hg38ToHg19.over.chain.gz --out prepared",
+    "selection": "intogen mutpanning-filter --raw example/SignificanceRaw/SignificanceTEST.txt --filter-dir example/SignificanceFilter --query example/PostSignFilter/Query.fa --pslx example/PostSignFilter/OutputBLAT.txt --cohort TEST --out filtered",
+    "files": {
+      "expected/prepare/mutations.maf": "f07b5da72ac7ce405ea3e26dd3b4a4e3185e27d837c6980780ad3444aeae4c54",
+      "expected/prepare/samples.tsv": "a0e8a027dfac53ef8da76cc2da4e985ba4aaa6abc599a1bcda7ea2e91cef40a5",
+      "expected/standard/filter-audit.tsv": "267230aa77d5d014544687c4469eb325ecc1cd30564478464cc0f440214a588c",
+      "expected/standard/masked.tsv": "569e37c621339d215caa0ec7a2bec67fd34c7296d0d33a0b1a264ef12557296e",
+      "expected/standard/mutpanning.tsv": "ff06090530f0015af9bb1b897b73ae1ce416f14889bac305c08402ccf579f5a4",
+      "expected/uniform/filter-audit.tsv": "d761269d4119bd131d402b86b6398f42c6042da4f1c126c9ad9060533c25c518",
+      "expected/uniform/masked.tsv": "3b9abcb260c172e3cf8bcdc17dc35f885b48e551bc755be88c67cee7fdd48685",
+      "expected/uniform/mutpanning.tsv": "5bfedad543560e4e7a016a9c1ba5e3a77bab6984958d7695e632f6c1439fe6a4",
+      "invalid/WARNINGS.md": "6d6c38e6badf2d8338bad4a417cbbed946628c2659ff324099b7eb4cdb45db6b",
+      "liftover/hg38ToHg19.over.chain.gz": "cafdb015585652086f089f89203a79d8c113bfb40812b4160563a704b32df32a",
+      "missing/WARNINGS.md": "ec8da163a601d2eaaf4348914fddda10a1b78258617df5463ef02d8d0691db12",
+      "PostSignFilter/OutputBLAT.txt": "546da68e15d8a70e0cfb3e245fa86fe7c83dfe4d75c8b6f03ac85efe43af314b",
+      "PostSignFilter/Query.fa": "5be3060740add03c67d9141749164b6407e03caaab18bef06d7bc75b7d525bb2",
+      "prepare/WARNINGS.md": "82bdbe8f0b9a85e79333a2549bfa5065076d2f2eca3db75ae8b9e33cef19387f",
+      "SignificanceFilter/ApprovedSymbols.txt": "d7fba499790810e6914296a10dda6f5531be8f6b2533e47104f10b5ea47e6c34",
+      "SignificanceFilter/BlackList.txt": "1c579593ba89128a31ef79baf9d2d7c016e82ae2e6c2da575749091784c143d5",
+      "SignificanceFilter/census.csv": "2de3ddb3029f3d5afcf9706a84f2595351437d9f3ae68fd6585ffe0f3206bff9",
+      "SignificanceRaw/SignificanceTEST.txt": "2fc73d21c07b48ef9324abfc773cd7c5d2b2dbbd749507511c65cbdbbaa7d250",
+      "TEST.parsed.tsv": "0037b15fd4efe3ce8bf32ca17c82ef2c68573bcc7e3f17f4f39a83e3aa331d3d"
+    },
+    "synthetic": true
+  },
+  "java_per_build": 1386,
+  "remaining_skips_per_build": 0,
+  "python_per_checkout": 120,
+  "local_source_hashes": {
+    "src/main/java/org/jlinalg/cli/IntogenCli.java": "91ab858728b7912a3f344ea7b47743e4a7cc80a333561c810fce45e4b63d8dff",
+    "src/main/java/org/jlinalg/cli/IntogenMutPanning.java": "b1fb5170d45da971d8d1ea1bc2873564a35a6d11b61618ccc19ecbd09af9bc00",
+    "src/main/java/org/jlinalg/cli/IntogenMutPanningFilter.java": "8175da6a6562911f2dc3d7ea31c91dff676f7effd24dbf409fa60adddb155e93",
+    "src/main/java/org/jlinalg/cli/IntogenMutPanningMask.java": "9b93cf123beea8e254c69d66048535e033f6abf1fcf3a93336e8bda3c9281e92",
+    "src/main/java/org/jlinalg/cli/IntogenMutPanningInputs.java": "173f5ce1015a843f92e13457eb28e7ffb568fc3a337253f1cb91d6524770217b",
+    "src/test/java/org/jlinalg/cli/IntogenMutPanningTest.java": "2149edf76d53a3707019b0a75188826bf39bbe517a4cfc0e2d958e487012ce73",
+    "src/test/java/org/jlinalg/cli/IntogenMutPanningInputsTest.java": "41914bcab26d7896ff336af478fc00f37a7a1751701b525f2eb99366ff1650f3",
+    "src/test/java/org/jlinalg/cli/IntogenMutPanningFilterTest.java": "d35c71d2fb6de0b858598646daa31dee0cfca54e2fac89381c44ffb1a0b0cce3",
+    "src/test/java/org/jlinalg/cli/IntogenMutPanningMaskTest.java": "bd1b10fc9f10ba77e04ea512a53d9de65b8631f495180661f2900a1abe6034bc",
+    "tools/literature/intogen/verify_mutpanning.py": "959469364aa079751704bcdec6c421c9bd4fa30c8c8d30909fc570d05ee57d6b",
+    "src/main/resources/org/jlinalg/catalog-20261225-r16/methods.tsv": "925757322612bcd50e092a5bd8a3da0d01087428834829e206bb5fb5771b7bf8",
+    "docs/literature/catalog-methods.json": "4a9e3be6f6a3597aed699e98b2918f8b0c9035190a7517568ac12f6089a3deda"
+  },
+  "exported": {
+    "families.tsv": "1b046340fb4e934f03d45d13493a830ce8a23abe67eb05c05f537ffc5198b54f",
+    "methods.tsv": "925757322612bcd50e092a5bd8a3da0d01087428834829e206bb5fb5771b7bf8",
+    "observations.tsv": "c1cfa478d56dafad0fb9a6f0b6df1eea272e1f3aeb1bf6821461a1e45a452adf",
+    "papers.tsv": "b30b6e725f13e40187c88a3777b949e986743ae7884909a284f741a1ea2b8e52",
+    "skipped.tsv": "7840768ccc3c9c9c770bf93726d2dcabc469cae1fa43615ae8ee339723fd366d",
+    "summary.tsv": "4c87021731b08bd5b921126eaff00fc8336190debffd1d700d05508fb73233da",
+    "tools.tsv": "3f382278e0959addb8e26a05c043de2caf872ce649a5f53ecc9a2effa0ff4258"
+  },
+  "jars": {
+    "public": "2e3736b5fa8f60ee5254df1f8ba59def2edc2906a749bc63aca767da7ba3e13e",
+    "cumulative": "7184031ecee2f35ce8314e35f3df17ce5bce62a2fe69d25344ee1a1f1b4bb5cb"
+  }
+}
