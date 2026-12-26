@@ -1,5 +1,7 @@
 # METAL summary-statistic meta-analysis in Java
 
+[Pool deletion and duplication tests by gene](metal-cnv.md) with `metal-native --cnv p114`. Check the P114 summary files and the two permutation threshold calculations separately.
+
 [Run batch METAL analyses and compare cohort exclusions](metal-sensitivity.md) with `metal-native --cohorts`. Use `--exclusions` to omit named cohorts or `--leave-one-out true` to assess each cohort in turn. Check the input roster for shared participants before interpreting changes.
 
 [Pool binary SAIGE results across ancestries](metal-saige.md) with `metal-native --saige p191`. Check the phenotype case count, second-allele frequency and excluded rows before interpreting the estimates.

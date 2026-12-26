@@ -58,9 +58,15 @@ public final class MetalNative {
         try {
             var flags = Arrays.stream(args).filter(x -> !x.equals("--no-config") && !x.equals("--no-log")).toList();
             if (flags.isEmpty() || flags.contains("-h") || flags.contains("--help")) {
+                out.print(MetalCnv.HELP);
                 out.print(MetalSensitivity.HELP);
                 out.print(HELP);
                 return 0;
+            }
+            if (flags.contains("--cnv")) {
+                var opts = FollowupSupport.options(flags.toArray(String[]::new),MetalCnv.OPTIONS);
+                return VariantScoreAnalysis.execute("metal-native","cnv",opts,out,err,
+                        (dir,meta,warnings) -> MetalCnv.run(opts,dir,meta,warnings));
             }
             if (flags.contains("--cohorts")) {
                 var opts = FollowupSupport.options(flags.toArray(String[]::new),MetalSensitivity.OPTIONS);

@@ -1,0 +1,259 @@
+{
+  "method": "METAL sample-size pooling by gene and CNV type, deposited summary checks and empirical threshold comparison",
+  "studies": [
+    "P114"
+  ],
+  "study_uses": [
+    {
+      "paper_id": "P114",
+      "tool_id": "metal",
+      "tool": "METAL",
+      "version": "v2011_03_25",
+      "use_summary": "Combine EAS and EUR gene-level CNV associations using a sample-size-weighted fixed-effect model, retaining genes present in either analysis.",
+      "evidence_kind": "frozen article review",
+      "evidence_section": "Methods / Meta-analysis of gene-level associations",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13649597/"
+    }
+  ],
+  "tests_per_package": 1383,
+  "catalog_python_tests_per_checkout": 112,
+  "jars": {
+    "cumulative": "bde9a2bb3104b00e72b5505e1473967b5c5be8bfbec6ffa010ec3d0956d9b43f",
+    "public": "d677f233bb095753b25a759ec8df0ff82ba187f46e5082e53a9c70ba723ef13f"
+  },
+  "reference_checks": {
+    "controls": "All deposited EAS and META event rows. ST14 estimates with two EUR sample counts and two EAS sources. ST15 membership and reported statistics. Independent synthetic pooling and permutation controls.",
+    "scripts": {
+      "src/main/java/org/jlinalg/cli/MetalPooling.java": "2c279bc07732a3a47da84adea37afef07df10eb7a9cea43de70c9c1688d1ce82",
+      "tools/literature/metal_native/check_cnv.py": "fa6dc7076383405e42362711c643e3a2a13b47a923b2529a4c10caafd37c24be",
+      "src/main/java/org/jlinalg/cli/MetalCnv.java": "090102bfe44c88459c6d7aa7ad78a96ee976bff3cd7ccb7289dab6eae6982cf2",
+      "src/main/java/org/jlinalg/cli/MetalNative.java": "3183429f36812a7194b7c5444db1811e5e7d2217ba25464085e336381402c51f",
+      "src/test/java/org/jlinalg/cli/MetalCnvTest.java": "a65848ecaaf9f8239a5a5471060791039004e390111ad94f72bdd82de6a43f7b"
+    },
+    "articles": {
+      "P114": {
+        "article": {
+          "paper_id": "P114",
+          "pmcid": "PMC13649597",
+          "doi": "10.1038/s41588-026-02732-6",
+          "pmid": "42728386",
+          "retracted": false,
+          "license": "CC BY",
+          "version": 1,
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649597.1/PMC13649597.1.xml",
+          "bytes": 243030,
+          "md5": "7393fbb310cada9fcda3369a42b389ce",
+          "sha256": "90a9fa5f9d8751955545e2e39397e4048856c26d9da065789503188d2510e37c",
+          "paragraphs": 70,
+          "verified": true
+        },
+        "versions": {
+          "1": {
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649597.1/PMC13649597.1.xml",
+            "sha256": "90a9fa5f9d8751955545e2e39397e4048856c26d9da065789503188d2510e37c",
+            "bytes": 243030,
+            "paragraphs": 70,
+            "evidence_paragraphs": {
+              "47": "9a829be5e644f9c1bff5fa270b7699cc51f59d57d9835705ca288fdb865e1a55",
+              "56": "a191b9ce07f7b78d44608264104fccdc291deeac2a78fa3b03d7e43f2cdff070"
+            }
+          },
+          "2": {
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649597.2/PMC13649597.2.xml",
+            "sha256": "670bb8a9561b634710d334b0b716c62b64f17fbb87e2c7248398f96c49e00e50",
+            "bytes": 222116,
+            "paragraphs": 61,
+            "evidence_paragraphs": {
+              "37": "af433233f416dfb71a8e3042a31991bc420d4569b8f7020813d44b80e7e83f59",
+              "46": "59af338ef75f49972962e72131d8d0d60bbf1de5a2b64ea54de4d2cfc5832ffe"
+            }
+          }
+        },
+        "section": "Meta-analysis of gene-level associations",
+        "verified_pmc_record": true,
+        "scope": "Public summary tables and the reported sample-size scheme. The deposit lacks the independent European table and the original permutation statistics. The released threshold script differs from the per-permutation minimum method."
+      }
+    },
+    "runtime": "Java 21 targeting 17, Python standard library",
+    "sources": {
+      "gene_assoc_META.txt": {
+        "sha256": "a285dc4991a9b482c064361673384413a3aad65782bc0b5348a9334bad45a792",
+        "bytes": 221310,
+        "url": "https://zenodo.org/api/records/19057959/files/gene_assoc_META.txt/content",
+        "checksum": "md5:fa46b1eaabd960acd1b72c27141eebdf",
+        "record": "19057959"
+      },
+      "gene_assoc_EAS_final.txt": {
+        "sha256": "8c5735d8c9d0aad82e2bcb8c19b3ecec5ab6e59b301850d648f646b284152615",
+        "bytes": 171516,
+        "url": "https://zenodo.org/api/records/19057959/files/gene_assoc_EAS_final.txt/content",
+        "checksum": "md5:19a65efaf784b832c96c6be9041e8534",
+        "record": "19057959"
+      },
+      "EAS_SCZ_rCNV_analysis.zip": {
+        "sha256": "4972138b4b934f6be9cee6c230f85e987407d28a483e035b452e78993ecf5783",
+        "bytes": 1867156,
+        "url": "https://zenodo.org/api/records/20802211/files/EAS_SCZ_rCNV_analysis.zip/content",
+        "checksum": "md5:a698dadfeafaa0265436c655a1d13a29",
+        "record": "20802211"
+      },
+      "41588_2026_2732_MOESM4_ESM.xlsx": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13649597.1/41588_2026_2732_MOESM4_ESM.xlsx",
+        "sha256": "01b41be3a949dd56548907c04e604fa8029c7e83743aac1979fe1696fff6cdaa",
+        "bytes": 717995,
+        "record": "PMC13649597.1",
+        "file": "41588_2026_2732_MOESM4_ESM.xlsx"
+      }
+    },
+    "author_scripts": {
+      "EAS_SCZ_rCNV_analysis-main/analysis_code/gene_focus_assoc_meta/01_meta.sh": {
+        "sha256": "34e3f5d0e7dc5ae454f8c9ce79f9d4de11b6d10a0e662bdf52e5a1793b4a2514",
+        "bytes": 900
+      },
+      "EAS_SCZ_rCNV_analysis-main/analysis_code/gene_focus_assoc_meta/05_summary_info.r": {
+        "sha256": "b4c0d1b1e4f926b33acfb7972a2f14bd0ef315ef013d91a2ca58a8d93c9f56f2",
+        "bytes": 3094
+      },
+      "EAS_SCZ_rCNV_analysis-main/analysis_code/gene_focus_assoc_meta/02_permute_input_format.sh": {
+        "sha256": "215eb9e8489f7dde797d8a38ece528a14d96b30ceeea3e9256caa32d72ac3eed",
+        "bytes": 883
+      },
+      "EAS_SCZ_rCNV_analysis-main/analysis_code/gene_focus_assoc_meta/04_permute_threshold.py": {
+        "sha256": "4ea2edf2b47b2f1555d1e20f9307b2f62f61f574133dbd0714ff38cb122f689a",
+        "bytes": 1007
+      },
+      "EAS_SCZ_rCNV_analysis-main/analysis_code/gene_focus_assoc_meta/03_permute_meta.sh": {
+        "sha256": "59db92794deba3e85f77d30064cc0646a9898aa6a8b5e856959e41b05b3bf01a",
+        "bytes": 1007
+      }
+    },
+    "warnings": [
+      "EAS and META are available in the deposit. The full EUR data, original per-test N and permutation tables were not supplied.",
+      "Some ST14 estimates differ from the EAS export. Preserve discrepancies, missing keys and ambiguous directions.",
+      "Table 1 reports EUR N of 34,257. The permutation input script uses 34,256. Neither establishes the exact historical per-test weights.",
+      "The article describes permutation minima. The archived script pools the lower tail, and the note refers to a missing v2 file. Do not infer which script was run."
+    ]
+  },
+  "verifier_sha256": "fa6dc7076383405e42362711c643e3a2a13b47a923b2529a4c10caafd37c24be",
+  "matched_between_packages": true,
+  "matching_tsv_files": 19,
+  "comparisons": {
+    "audit": {
+      "below_cutoff": 155,
+      "below_cutoff_by_type": {
+        "del": 102,
+        "dup": 53
+      },
+      "checked_signed_scores": 2183,
+      "counts": {
+        "EAS": {
+          "both_types": 253,
+          "events": {
+            "del": 1121,
+            "dup": 1062
+          },
+          "rows": 2183,
+          "unique_genes": 1930
+        },
+        "META": {
+          "both_types": 556,
+          "events": {
+            "del": 1506,
+            "dup": 1907
+          },
+          "rows": 3413,
+          "unique_genes": 2857
+        }
+      },
+      "maximum_absolute_errors": {
+        "EAS_Z": 2.6645352591003757e-15
+      },
+      "meta_only": 1230,
+      "sha256": {
+        "EAS": "8c5735d8c9d0aad82e2bcb8c19b3ecec5ab6e59b301850d648f646b284152615",
+        "META": "a285dc4991a9b482c064361673384413a3aad65782bc0b5348a9334bad45a792"
+      },
+      "source": "https://doi.org/10.5281/zenodo.19057959"
+    },
+    "cutoff": 3.17e-05,
+    "permutations": {
+      "maximum_absolute_errors": {
+        "threshold": 0.0
+      },
+      "permutations": 100,
+      "rows": 12800,
+      "tests_per_permutation": 128,
+      "thresholds": {
+        "MIN_PER_PERMUTATION": 0.00043714852302188524,
+        "POOLED_LOWEST_FIVE_PERCENT": 0.002565423363259489
+      }
+    },
+    "pool": {
+      "below_cutoff": 53,
+      "coverage": {
+        "both": 98,
+        "eas_only": 15,
+        "eur_only": 15
+      },
+      "maximum_absolute_errors": {
+        "I2": 6.750155989720952e-14,
+        "P": 9.992007221626409e-16,
+        "Q": 2.842170943040401e-14,
+        "Z": 3.552713678800501e-15,
+        "log10HetP": 8.881784197001252e-15,
+        "log10P": 4.263256414560601e-14
+      },
+      "rows": 128
+    },
+    "scope": "Public EAS and META audit, partial ST14 pooling, ST15 check and synthetic controls.",
+    "supplementary": {
+      "compared_by_eur_n": {
+        "34256": {
+          "abs_delta_z_above_01": 9,
+          "called_below_cutoff": 131,
+          "matching_cutoff_calls": 212,
+          "max_abs_delta_published_z": 0.5876923477454983,
+          "maximum_absolute_errors": {
+            "P": 4.996003610813204e-16,
+            "Z": 5.329070518200751e-15
+          },
+          "rows": 212,
+          "within_half_last_z_digit": 167
+        },
+        "34257": {
+          "abs_delta_z_above_01": 9,
+          "called_below_cutoff": 131,
+          "matching_cutoff_calls": 212,
+          "max_abs_delta_published_z": 0.5876893129108409,
+          "maximum_absolute_errors": {
+            "P": 3.3306690738754696e-16,
+            "Z": 3.552713678800501e-15
+          },
+          "rows": 212,
+          "within_half_last_z_digit": 167
+        }
+      },
+      "exclusions": {
+        "INVALID_ID": 3,
+        "UNMATCHED": 21
+      },
+      "scope": "EAS export plus ST14 EUR estimates at stated cohort sizes. Residual differences retained. The primary historical weights are unavailable.",
+      "st14_only": {
+        "excluded_zero_beta": 1,
+        "matching_cutoff_calls": 211,
+        "max_abs_delta_published_z": 2.2873099125956537,
+        "maximum_absolute_errors": {
+          "P": 2.220446049250313e-16,
+          "Z": 3.552713678800501e-15
+        },
+        "rows": 211,
+        "within_half_last_z_digit": 142
+      },
+      "st14_rows": 236,
+      "st15_exact_rows": 155,
+      "workbook_sha256": "01b41be3a949dd56548907c04e604fa8029c7e83743aac1979fe1696fff6cdaa"
+    },
+    "tolerance": 5e-11
+  },
+  "scope": "P114. Native calculations without the historical METAL v2011_03_25 executable. Partial study replay and separate synthetic controls."
+}
